@@ -353,10 +353,10 @@ box-shadow: var(--shadow-glow);
 
 .btn-primary:hover {
 transform: translateY(-3px);
-box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+box-shadow: 0 10px 25px rgba(212, 175, 55, 0.28);
 }
 
- .btn-ghost {
+.btn-ghost {
 background: var(--bg-card);
 color: var(--brand-primary);
 border: 1px solid var(--brand-primary);
