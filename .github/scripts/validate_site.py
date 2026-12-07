@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Validate the static Larache Web Dev site before publishing."""
+from __future__ import annotations
+
+import json
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE_URL = "https://larache.xyz"
+
+
+class PageParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.ids: set[str] = set()
+        self.duplicates: set[str] = set()
+        self.references: list[tuple[str, str]] = []
+        self.canonicals: list[str] = []
+        self.main_count = 0
+        self.language = ""
+        self.direction = ""
+        self.json_ld: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        data = dict(attrs)
+        element_id = data.get("id")
+        if element_id:
+            if element_id in self.ids:
+                self.duplicates.add(element_id)
+            self.ids.add(element_id)
+        if tag == "main":
+            self.main_count += 1
+        if tag == "html":
+            self.language = data.get("lang") or ""
+            self.direction = data.get("dir") or ""
+        if tag in {"a", "link", "script", "img", "source", "video", "audio", "iframe"}:
+            for key in ("href", "src", "poster"):
+                value = data.get(key)
+                if value:
+                    self.references.append((key, value))
+        if tag == "link" and "canonical" in (data.get("rel") or "").lower().split():
+            href = data.get("href")
+            if href:
+                self.canonicals.append(href)
+        if tag == "script" and data.get("type") == "application/ld+json":
+            self._collect_json_ld = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script":
+            self._collect_json_ld = False
+
+    def handle_data(self, data: str) -> None:
+        if getattr(self, "_collect_json_ld", False):
+            self.json_ld.append(data)
+
+
+def fail(message: str) -> None:
+    print(f"ERROR: {message}")
+    errors.append(message)
+
+
+errors: list[str] = []
+html_files = sorted(ROOT.glob("*.html"))
+parsed: dict[str, PageParser] = {}
+
+for file_path in html_files:
+    relative = file_path.relative_to(ROOT).as_posix()
+    parser = PageParser()
+    try:
+        parser.feed(file_path.read_text(encoding="utf-8"))
+        parser.close()
+    except (OSError, UnicodeError) as exc:
+        fail(f"{relative}: cannot read HTML ({exc})")
+        continue
+    parsed[relative] = parser
+    if parser.duplicates:
+        fail(f"{relative}: duplicate id(s): {', '.join(sorted(parser.duplicates))}")
+    if parser.main_count != 1:
+        fail(f"{relative}: expected exactly one <main>, found {parser.main_count}")
+    if parser.language != "ar" or parser.direction != "rtl":
+        fail(f"{relative}: expected <html lang='ar' dir='rtl'>")
+    if relative != "404.html":
+        expected = BASE_URL + ("/" if relative == "index.html" else f"/{relative}")
+        if parser.canonicals != [expected]:
+            fail(f"{relative}: canonical must be exactly {expected}")
+
+for relative, parser in parsed.items():
+    for attribute, raw_reference in parser.references:
+        parts = urlsplit(raw_reference)
+        if parts.scheme or raw_reference.startswith("//") or not parts.path and not parts.fragment:
+            continue
+        target_path = unquote(parts.path)
+        target_file = (ROOT / target_path.lstrip("/")) if target_path.startswith("/") else (ROOT / relative).parent / target_path
+        if not target_path:
+            target_file = ROOT / relative
+        elif target_file.is_dir():
+            target_file = target_file / "index.html"
+        if not target_file.exists():
+            fail(f"{relative}: broken local {attribute} reference: {raw_reference}")
+            continue
+        if parts.fragment and target_file.suffix.lower() == ".html":
+            target_relative = target_file.relative_to(ROOT).as_posix()
+            target_parser = parsed.get(target_relative)
+            if target_parser and unquote(parts.fragment) not in target_parser.ids:
+                fail(f"{relative}: missing anchor #{parts.fragment} in {target_relative}")
+
+for relative, parser in parsed.items():
+    for payload in parser.json_ld:
+        try:
+            json.loads(payload)
+        except json.JSONDecodeError as exc:
+            fail(f"{relative}: invalid JSON-LD ({exc})")
+
+manifest_path = ROOT / "manifest.webmanifest"
+try:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for icon in manifest.get("icons", []):
+        icon_path = ROOT / unquote(icon["src"].lstrip("/"))
+        if not icon_path.is_file():
+            fail(f"manifest.webmanifest: missing icon {icon['src']}")
+except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+    fail(f"manifest.webmanifest: invalid or unreadable ({exc})")
+
+try:
+    sitemap = ET.parse(ROOT / "sitemap.xml")
+    namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    for location in sitemap.findall(".//sm:loc", namespace):
+        value = (location.text or "").strip()
+        if not value.startswith(BASE_URL + "/") and value != BASE_URL:
+            fail(f"sitemap.xml: unexpected URL {value}")
+except (OSError, ET.ParseError) as exc:
+    fail(f"sitemap.xml: invalid or unreadable ({exc})")
+
+robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+if "Sitemap: https://larache.xyz/sitemap.xml" not in robots:
+    fail("robots.txt: sitemap declaration is missing")
+
+if errors:
+    print(f"Site validation failed with {len(errors)} error(s).")
+    sys.exit(1)
+
+print(f"Site validation passed: {len(parsed)} HTML pages, local references, canonical URLs, JSON-LD, PWA manifest and XML sitemap.")
