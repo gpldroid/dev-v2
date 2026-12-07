@@ -1289,8 +1289,32 @@ to { opacity: 1; transform: scale(1); }
 
 /* Premium responsive experience */
 :root{--text-secondary:#e8e8e8;--text-muted:#c7c7c7;--border-color:rgba(212,175,55,.24)}
-.ad-container,.ad-container .adsbygoogle,.adsbygoogle{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
-.ad-container{isolation:isolate}
+/* Ad slots stay visually neutral and inherit the page background. */
+.ad-container,
+.ad-container::before,
+.ad-container::after,
+.ad-container .adsbygoogle,
+.ad-container ins.adsbygoogle,
+.ad-container iframe {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.ad-container {
+  isolation: auto;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: inherit;
+}
+.ad-container .adsbygoogle {
+  max-width: 100%;
+  margin-inline: auto;
+}
+.ad-container iframe {
+  max-width: 100%;
+}
 .card,.hero-card,.metric,.guide-card,.contact-item,.form,.price,.platform,.faq-item{transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.75,.25,1),border-color .35s ease,box-shadow .4s ease}
 .card:hover,.guide-card:hover,.contact-item:hover,.platform:hover{transform:perspective(1000px) translateY(-6px) rotateX(1deg);border-color:rgba(240,207,101,.55);box-shadow:0 20px 44px rgba(0,0,0,.48),0 0 26px rgba(212,175,55,.12)}
 .btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(212,175,55,.2)}
