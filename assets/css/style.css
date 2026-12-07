@@ -3,83 +3,58 @@
 FONTS IMPORT & ROOT VARIABLES
 ========================================================================== */
 :root {
-/* Typography */
---font-main: 'Tajawal', 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
---lh-body: 1.7;
---lh-heading: 1.35;
+  /* Typography */
+  --font-main: 'Tajawal', 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --lh-body: 1.7;
+  --lh-heading: 1.35;
 
-/* Font Scale (Fluid Typography) */
---fs-xs: clamp(0.75rem, 0.72rem + 0.2vw, 0.85rem);
---fs-sm: clamp(0.85rem, 0.8rem + 0.3vw, 0.95rem);
---fs-base: clamp(0.95rem, 0.9rem + 0.35vw, 1.05rem);
---fs-md: clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
---fs-lg: clamp(1.35rem, 1.25rem + 0.7vw, 1.65rem);
---fs-xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.3rem);
---fs-2xl: clamp(2.2rem, 1.8rem + 1.8vw, 3.2rem);
+  /* Fluid typography */
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.2vw, 0.85rem);
+  --fs-sm: clamp(0.85rem, 0.8rem + 0.3vw, 0.95rem);
+  --fs-base: clamp(0.95rem, 0.9rem + 0.35vw, 1.05rem);
+  --fs-md: clamp(1.1rem, 1rem + 0.5vw, 1.25rem);
+  --fs-lg: clamp(1.35rem, 1.25rem + 0.7vw, 1.65rem);
+  --fs-xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.3rem);
+  --fs-2xl: clamp(2.2rem, 1.8rem + 1.8vw, 3.2rem);
 
-/* Light Theme Colors */
---bg-main: #f8fafc;
---bg-card: #ffffff;
---bg-alt: #f1f5f9;
---bg-header: rgba(255, 255, 255, 0.85);
---bg-glass: rgba(255, 255, 255, 0.75);
+  /* Permanent black and gold brand palette */
+  --bg-main: #050505;
+  --bg-card: #101010;
+  --bg-alt: #181818;
+  --bg-header: rgba(5, 5, 5, 0.92);
+  --bg-glass: rgba(16, 16, 16, 0.88);
 
---text-primary: #0f172a;
---text-secondary: #475569;
---text-muted: #64748b;
+  --text-primary: #ffffff;
+  --text-secondary: #f2f2f2;
+  --text-muted: #c9c9c9;
 
---border-color: rgba(226, 232, 240, 0.9);
---border-glass: rgba(255, 255, 255, 0.4);
+  --border-color: rgba(212, 175, 55, 0.22);
+  --border-glass: rgba(212, 175, 55, 0.16);
 
-/* Brand Colors & Gradients */
---brand-primary: #2563eb;
---brand-hover: #1d4ed8;
---brand-accent: #06b6d4;
---brand-gradient: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
---brand-glow: rgba(37, 99, 235, 0.12);
+  --brand-primary: #d4af37;
+  --brand-hover: #f0cf65;
+  --brand-accent: #f0cf65;
+  --brand-gradient: linear-gradient(135deg, #b8860b 0%, #d4af37 55%, #f0cf65 100%);
+  --brand-glow: rgba(212, 175, 55, 0.14);
+  --brand-text: #ffffff;
 
-/* Shadows & Glassmorphism */
---shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
---shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.06);
---shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.1);
---shadow-glow: 0 0 25px rgba(37, 99, 235, 0.2);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.58);
+  --shadow-glow: 0 0 25px rgba(212, 175, 55, 0.18);
 
-/* Layout & Corners */
---radius-sm: 8px;
---radius-md: 14px;
---radius-lg: 20px;
---radius-full: 9999px;
---transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
---container-max: 1200px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --container-max: 1200px;
 }
 
-/* Dark Theme Overrides (Controlled via html.dark in app.js) */
+/* Keep the approved palette consistent regardless of saved theme preference. */
 html.dark {
---bg-main: #0b1220;
---bg-card: #111a2e;
---bg-alt: #0e1628;
---bg-header: rgba(11, 18, 32, 0.85);
---bg-glass: rgba(17, 26, 46, 0.75);
-
---text-primary: #f8fafc;
---text-secondary: #cbd5e1;
---text-muted: #94a3b8;
-
---border-color: rgba(255, 255, 255, 0.08);
---border-glass: rgba(255, 255, 255, 0.12);
-
---brand-primary: #3b82f6;
---brand-hover: #60a5fa;
---brand-accent: #22d3ee;
---brand-gradient: linear-gradient(135deg, #3b82f6 0%, #22d3ee 100%);
---brand-glow: rgba(59, 130, 246, 0.2);
-
---shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
---shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
---shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
---shadow-glow: 0 0 30px rgba(59, 130, 246, 0.25);
+  color-scheme: dark;
 }
-
 /* ==========================================================================
 2. GLOBAL BASE STYLES & RESET
 ========================================================================== */
@@ -188,7 +163,7 @@ padding-inline: 1.25rem;
 ========================================================================== */
 h1, h2, h3, h4, h5, h6 {
 line-height: var(--lh-heading);
-color: var(--text-primary);
+color: var(--brand-primary);
 font-weight: 800;
 letter-spacing: -0.01em;
 }
@@ -370,7 +345,7 @@ cursor: pointer;
 white-space: nowrap;
 }
 
-.btn-primary {
+ .btn-primary {
 background: var(--brand-gradient);
 color: #ffffff !important;
 box-shadow: var(--shadow-glow);
@@ -381,10 +356,10 @@ transform: translateY(-3px);
 box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
 }
 
-.btn-ghost {
+ .btn-ghost {
 background: var(--bg-card);
-color: var(--text-primary);
-border: 1px solid var(--border-color);
+color: var(--brand-primary);
+border: 1px solid var(--brand-primary);
 }
 
 .btn-ghost:hover {
@@ -510,7 +485,7 @@ font-weight: 600;
 ========================================================================== */
 .section {
 padding: 5rem 0;
-  border:0.5px solid black;
+  border: 1px solid var(--border-color);
 }
 
 .section.alt {
@@ -1056,7 +1031,7 @@ position: fixed;
 bottom: 0;
 left: 0;
 right: 0;
-  border-raduis:50%;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 background: var(--bg-card);
 border-top: 1px solid var(--border-color);
 padding: 1.25rem;
