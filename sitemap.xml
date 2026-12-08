@@ -37,4 +37,5 @@
   <url><loc>https://larache.xyz/guide-sitemap-robots.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://larache.xyz/guide-github-pages-domain.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://larache.xyz/guide-cloudflare-cache.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/platform-woocommerce.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
