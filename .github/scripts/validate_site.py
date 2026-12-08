@@ -99,7 +99,7 @@ for file_path in html_files:
     if parser.language != "ar" or parser.direction != "rtl":
         fail(f"{relative}: expected <html lang='ar' dir='rtl'>")
     if relative != "404.html":
-        expected = BASE_URL + ("/" if relative == "index.html" else f"/{relative}")
+        expected = BASE_URL + ("/" if relative == "index.html" else ("/blog/" if relative == "blog/index.html" else f"/{relative}"))
         if parser.canonicals != [expected]:
             fail(f"{relative}: canonical must be exactly {expected}")
 
@@ -149,7 +149,7 @@ try:
         if not value.startswith(BASE_URL + "/") and value != BASE_URL:
             fail(f"sitemap.xml: unexpected URL {value}")
         sitemap_urls.add(value)
-    expected_urls = {BASE_URL + ("/" if relative == "index.html" else f"/{relative}") for relative in parsed if relative != "404.html"}
+    expected_urls = {BASE_URL + ("/" if relative == "index.html" else ("/blog/" if relative == "blog/index.html" else f"/{relative}")) for relative in parsed if relative != "404.html"}
     for missing in sorted(expected_urls - sitemap_urls):
         fail(f"sitemap.xml: missing indexable page {missing}")
     for extra in sorted(sitemap_urls - expected_urls):
