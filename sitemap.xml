@@ -1,14 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://larache.xyz/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://larache.xyz/services.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://larache.xyz/platforms.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://larache.xyz/process.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://larache.xyz/pricing.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://larache.xyz/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://larache.xyz/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://larache.xyz/instructions.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://larache.xyz/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-<url><loc>https://larache.xyz/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-<url><loc>https://larache.xyz/sitemap.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://larache.xyz/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://larache.xyz/services.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://larache.xyz/platforms.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://larache.xyz/process.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/pricing.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/instructions.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/privacy.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/terms.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/sitemap.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guides.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://larache.xyz/service-web-development.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/service-ecommerce.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/service-content-management.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/service-hosting-domains.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/service-seo-analytics.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/service-security-maintenance.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/platform-wordpress.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/platform-blogger.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/platform-php-mysql.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/platform-cloudflare.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/platform-github-pages.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/platform-hosting-dns.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/platform-ssl-tls.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/platform-seo-analytics.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-business-website.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-connect-domain-dns.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-wordpress-performance.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-wordpress-security.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-blogger-domain.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-blogger-seo.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-woocommerce-store.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-technical-seo.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-sitemap-robots.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-github-pages-domain.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://larache.xyz/guide-cloudflare-cache.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
