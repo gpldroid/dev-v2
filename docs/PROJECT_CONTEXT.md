@@ -170,7 +170,7 @@ python3 -m http.server 8000
 
 ### صفحات المنصات والتقنيات
 
-platform-wordpress.html, platform-blogger.html, platform-php-mysql.html, platform-cloudflare.html, platform-github-pages.html, platform-hosting-dns.html, platform-ssl-tls.html, platform-seo-analytics.html.
+platform-wordpress.html, platform-woocommerce.html, platform-blogger.html, platform-php-mysql.html, platform-cloudflare.html, platform-github-pages.html, platform-hosting-dns.html, platform-ssl-tls.html, platform-seo-analytics.html.
 
 ### مركز الأدلة
 
