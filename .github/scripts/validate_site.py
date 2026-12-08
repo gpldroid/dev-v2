@@ -21,6 +21,14 @@ class PageParser(HTMLParser):
         self.references: list[tuple[str, str]] = []
         self.canonicals: list[str] = []
         self.main_count = 0
+        self.header_count = 0
+        self.footer_count = 0
+        self.tab_bar_count = 0
+        self.tab_bar_links = 0
+        self.in_tab_bar = False
+        self.missing_image_alt = 0
+        self.tajawal_stylesheets = 0
+        self.og_image = ""
         self.language = ""
         self.direction = ""
         self.json_ld: list[str] = []
@@ -37,6 +45,21 @@ class PageParser(HTMLParser):
             self.ids.add(element_id)
         if tag == "main":
             self.main_count += 1
+        if tag == "header":
+            self.header_count += 1
+        if tag == "footer":
+            self.footer_count += 1
+        if tag == "nav" and "tab-bar" in (data.get("class") or "").split():
+            self.tab_bar_count += 1
+            self.in_tab_bar = True
+        if tag == "a" and self.in_tab_bar:
+            self.tab_bar_links += 1
+        if tag == "img" and not (data.get("alt") or "").strip():
+            self.missing_image_alt += 1
+        if tag == "link" and "fonts.googleapis.com/css2?family=Tajawal" in (data.get("href") or ""):
+            self.tajawal_stylesheets += 1
+        if tag == "meta" and data.get("property") == "og:image":
+            self.og_image = data.get("content") or ""
         if tag == "title":
             self._collect_title = True
         if tag == "meta" and (data.get("name") or "").lower() == "description":
@@ -57,6 +80,8 @@ class PageParser(HTMLParser):
             self._collect_json_ld = True
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "nav" and self.in_tab_bar:
+            self.in_tab_bar = False
         if tag == "title":
             self._collect_title = False
         if tag == "script":
@@ -96,6 +121,24 @@ for file_path in html_files:
         fail(f"{relative}: missing meta description")
     if parser.main_count != 1:
         fail(f"{relative}: expected exactly one <main>, found {parser.main_count}")
+    if relative != "404.html":
+        if parser.header_count != 1 or parser.footer_count != 1:
+            fail(f"{relative}: expected exactly one shared header and footer")
+        if parser.tab_bar_count != 1 or parser.tab_bar_links != 6:
+            fail(f"{relative}: expected one mobile tab bar with exactly six links")
+        if "main" not in parser.ids:
+            fail(f"{relative}: skip navigation target #main is missing")
+        if parser.tajawal_stylesheets != 1:
+            fail(f"{relative}: expected exactly one Tajawal font stylesheet")
+    if relative.startswith("blog/") and parser.missing_image_alt:
+        fail(f"{relative}: image(s) missing descriptive alt text")
+    if relative.startswith("blog/articles/"):
+        slug = Path(relative).stem
+        expected_image = f"/assets/images/blog/articles/{slug}.svg"
+        if not any(key == "src" and value == expected_image for key, value in parser.references):
+            fail(f"{relative}: unique article cover image is missing")
+        if parser.og_image != BASE_URL + expected_image:
+            fail(f"{relative}: og:image must use the article's unique cover")
     if parser.language != "ar" or parser.direction != "rtl":
         fail(f"{relative}: expected <html lang='ar' dir='rtl'>")
     if relative != "404.html":
