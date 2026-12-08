@@ -75,7 +75,7 @@ def fail(message: str) -> None:
 
 
 errors: list[str] = []
-html_files = sorted(ROOT.glob("*.html"))
+html_files = sorted(ROOT.rglob("*.html"))
 parsed: dict[str, PageParser] = {}
 
 for file_path in html_files:
