@@ -155,3 +155,35 @@ python3 -m http.server 8000
 5. نفذ جميع فحوص الجودة وافحص الموقع يدوياً على الهاتف والحاسوب.
 6. حدّث `CHANGELOG.md` وREADME وهذا الملف إذا تغيرت البنية أو طريقة التشغيل.
 7. افتح Pull Request، وبعد الدمج تحقق من CI ثم من GitHub Pages deployment.
+
+
+## خريطة المحتوى الحالية — 2026-12
+
+### مجموعات الخدمات
+
+- تطوير المواقع والواجهات: service-web-development.html.
+- المتاجر الإلكترونية: service-ecommerce.html.
+- إدارة المحتوى والمدونات: service-content-management.html.
+- الاستضافة والدومينات وDNS: service-hosting-domains.html.
+- SEO والتحليلات: service-seo-analytics.html.
+- الأمان والصيانة: service-security-maintenance.html.
+
+### صفحات المنصات والتقنيات
+
+platform-wordpress.html, platform-blogger.html, platform-php-mysql.html, platform-cloudflare.html, platform-github-pages.html, platform-hosting-dns.html, platform-ssl-tls.html, platform-seo-analytics.html.
+
+### مركز الأدلة
+
+مركز المعرفة: guides.html.
+الأدلة: guide-business-website.html, guide-connect-domain-dns.html, guide-wordpress-performance.html, guide-wordpress-security.html, guide-blogger-domain.html, guide-blogger-seo.html, guide-woocommerce-store.html, guide-technical-seo.html, guide-sitemap-robots.html, guide-github-pages-domain.html, guide-cloudflare-cache.html.
+
+جميع الصفحات الجديدة محفوظة في جذر الموقع للحفاظ على توافق المسارات المطلقة الحالية وفاحص HTML. يجب تحديث sitemap.xml وsitemap.html عند إضافة صفحة قابلة للفهرسة أو حذفها. لا تضف منصات جديدة إلا بعد التأكد من وجود خدمة فعلية ومحتوى متخصص حولها.
+
+### معايير التحرير
+
+- صفحة واحدة لكل نية بحث متميزة، دون صفحات متطابقة تستهدف اختلافات لفظية فقط.
+- توضيح ما تتضمنه الخدمة وما لا تتضمنه، ومتطلبات العميل والقيود العملية.
+- ربط الأدلة بصفحات الخدمات والمنصات ذات الصلة، مع نصوص روابط وصفية.
+- تجنب وعود ترتيب Google أو ضمان الزيارات أو الحماية المطلقة.
+- لكل صفحة عنوان ووصف وcanonical وبيانات مشاركة ومحتوى ظاهر.
+- فاحص الجودة يتحقق من العنوان والوصف وcanonical والروابط وJSON-LD وPWA، ويقارن صفحات HTML القابلة للفهرسة مع sitemap.

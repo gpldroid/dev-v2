@@ -24,6 +24,9 @@ class PageParser(HTMLParser):
         self.language = ""
         self.direction = ""
         self.json_ld: list[str] = []
+        self.title_text = ""
+        self.description = ""
+        self._collect_title = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = dict(attrs)
@@ -34,6 +37,10 @@ class PageParser(HTMLParser):
             self.ids.add(element_id)
         if tag == "main":
             self.main_count += 1
+        if tag == "title":
+            self._collect_title = True
+        if tag == "meta" and (data.get("name") or "").lower() == "description":
+            self.description = data.get("content") or ""
         if tag == "html":
             self.language = data.get("lang") or ""
             self.direction = data.get("dir") or ""
@@ -50,10 +57,14 @@ class PageParser(HTMLParser):
             self._collect_json_ld = True
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self._collect_title = False
         if tag == "script":
             self._collect_json_ld = False
 
     def handle_data(self, data: str) -> None:
+        if self._collect_title:
+            self.title_text += data
         if getattr(self, "_collect_json_ld", False):
             self.json_ld.append(data)
 
@@ -79,6 +90,10 @@ for file_path in html_files:
     parsed[relative] = parser
     if parser.duplicates:
         fail(f"{relative}: duplicate id(s): {', '.join(sorted(parser.duplicates))}")
+    if not parser.title_text.strip():
+        fail(f"{relative}: missing non-empty <title>")
+    if relative != "404.html" and not parser.description.strip():
+        fail(f"{relative}: missing meta description")
     if parser.main_count != 1:
         fail(f"{relative}: expected exactly one <main>, found {parser.main_count}")
     if parser.language != "ar" or parser.direction != "rtl":
@@ -128,10 +143,17 @@ except (OSError, UnicodeError, json.JSONDecodeError) as exc:
 try:
     sitemap = ET.parse(ROOT / "sitemap.xml")
     namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sitemap_urls: set[str] = set()
     for location in sitemap.findall(".//sm:loc", namespace):
         value = (location.text or "").strip()
         if not value.startswith(BASE_URL + "/") and value != BASE_URL:
             fail(f"sitemap.xml: unexpected URL {value}")
+        sitemap_urls.add(value)
+    expected_urls = {BASE_URL + ("/" if relative == "index.html" else f"/{relative}") for relative in parsed if relative != "404.html"}
+    for missing in sorted(expected_urls - sitemap_urls):
+        fail(f"sitemap.xml: missing indexable page {missing}")
+    for extra in sorted(sitemap_urls - expected_urls):
+        fail(f"sitemap.xml: URL has no matching HTML page {extra}")
 except (OSError, ET.ParseError) as exc:
     fail(f"sitemap.xml: invalid or unreadable ({exc})")
 
