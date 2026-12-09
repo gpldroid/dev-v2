@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="استكشف تسعة تأثيرات للظلال والتوهج مع معاينات حية وأكواد جاهزة للنسخ، من نبض النيون إلى الظل المغناطيسي وتوهج الحواف.">
+<meta name="author" content="عماد لمراني">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://larache.xyz/blog/articles/shadow-animated.html">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_MA">
+<meta property="og:title" content="مكتبة حركات الظل والتوهج: 9 تأثيرات CSS وJavaScript وJavaFX">
+<meta property="og:description" content="استكشف تسعة تأثيرات للظلال والتوهج مع معاينات حية وأكواد جاهزة للنسخ، من نبض النيون إلى الظل المغناطيسي وتوهج الحواف.">
+<meta property="og:url" content="https://larache.xyz/blog/articles/shadow-animated.html">
+<meta property="og:image" content="https://larache.xyz/assets/images/blog/articles/shadow-animated.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://larache.xyz/assets/images/blog/articles/shadow-animated.svg">
+<title>مكتبة حركات الظل والتوهج: 9 تأثيرات CSS وJavaScript وJavaFX | Larache Web Dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --border-subtle: rgba(148, 163, 184, 0.15);
+    }
+
+    .shadow-lab {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      color: #f1f5f9;
+      overflow-x: hidden;
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+    }
+
+    .shadow-lab .demo-intro {
+      max-width: 72rem;
+      margin: 0 auto 1.5rem;
+      color: #cbd5e1;
+      line-height: 1.9;
+    }
+
+    .shadow-lab .demo-toolbar {
+      max-width: 72rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .shadow-lab #cards-grid {
+      max-width: 72rem;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .shadow-lab { padding: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shadow-lab *,
+      .shadow-lab *::before,
+      .shadow-lab *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    code, pre {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* 1. النبض النيوني (Neon Pulse Shadow) */
+    .anim-neon-pulse {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      animation: neonPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes neonPulse {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.4), 0 0 28px rgba(56, 189, 248, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(168, 85, 247, 0.8), 0 0 52px rgba(56, 189, 248, 0.45);
+      }
+    }
+
+    /* 2. التوهج المتدرج الدوار (Rotating Conic Glow) */
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    .anim-rotating-glow {
+      position: relative;
+      z-index: 1;
+      background: #0f172a;
+    }
+    .anim-rotating-glow::before,
+    .anim-rotating-glow::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: inherit;
+      background: conic-gradient(from var(--angle), #06b6d4, #8b5cf6, #ec4899, #f59e0b, #06b6d4);
+      z-index: -1;
+      animation: spinGradient 3.5s linear infinite;
+    }
+    .anim-rotating-glow::after {
+      filter: blur(16px);
+      opacity: 0.75;
+    }
+    @keyframes spinGradient {
+      to { --angle: 360deg; }
+    }
+
+    /* 3. الموجة المتوسعة (Expanding Radar Ripple) */
+    .anim-ripple-ring {
+      position: relative;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+    }
+    .anim-ripple-ring::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      border: 2px solid rgba(16, 185, 129, 0.7);
+      animation: rippleOut 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+    @keyframes rippleOut {
+      0% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.22);
+        opacity: 0;
+      }
+    }
+
+    /* 4. ظل يتتبع المؤشر ديناميكياً (JS Interactive Magnetic Shadow) */
+    .anim-js-magnetic {
+      --sx: 0px;
+      --sy: 10px;
+      --scolor: rgba(244, 63, 94, 0.65);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      box-shadow: var(--sx) var(--sy) 28px var(--scolor);
+      transition: box-shadow 0.12s ease-out, transform 0.15s ease-out;
+      cursor: pointer;
+    }
+
+    /* 5. الإضاءة الموضعية حول الحدود (JS Spotlight Border Glow) */
+    .anim-js-spotlight {
+      position: relative;
+      background: #111827;
+      overflow: hidden;
+    }
+    .anim-js-spotlight::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      background: radial-gradient(
+        140px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(56, 189, 248, 0.95),
+        rgba(168, 85, 247, 0.4) 40%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* 6. الظل المزدوج المتأرجح (Cyber Dual-Color Shift) */
+    .anim-cyber-dual {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      animation: cyberDual 3s alternate ease-in-out infinite;
+    }
+    @keyframes cyberDual {
+      0% {
+        box-shadow: -8px -6px 22px rgba(6, 182, 212, 0.65), 8px 6px 22px rgba(236, 72, 153, 0.2);
+      }
+      100% {
+        box-shadow: 8px 6px 24px rgba(236, 72, 153, 0.7), -8px -6px 22px rgba(6, 182, 212, 0.25);
+      }
+    }
+
+    /* 7. زر التوهج السائل عند التحويم (Liquid Hover Glow Pill) */
+    .anim-liquid-btn {
+      position: relative;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+      transition: all 0.35s ease;
+    }
+    .anim-liquid-btn:hover {
+      box-shadow:
+        0 0 20px rgba(251, 191, 36, 0.8),
+        0 0 42px rgba(245, 158, 11, 0.5),
+        inset 0 0 12px rgba(251, 191, 36, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* 8. الظل الداخلي والخارجي النابض (Inset & Outset Breathing) */
+    .anim-inset-breathe {
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      animation: insetBreathe 3.2s ease-in-out infinite;
+    }
+    @keyframes insetBreathe {
+      0%, 100% {
+        box-shadow: inset 0 0 10px rgba(139, 92, 246, 0.25), 0 0 10px rgba(139, 92, 246, 0.25);
+      }
+      50% {
+        box-shadow: inset 0 0 24px rgba(139, 92, 246, 0.7), 0 0 32px rgba(139, 92, 246, 0.65);
+      }
+    }
+
+    /* تخصيص شريط التمرير للأكواد */
+    pre::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    pre::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+  </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"مكتبة حركات الظل والتوهج: 9 تأثيرات CSS وJavaScript وJavaFX","description":"استكشف تسعة تأثيرات للظلال والتوهج مع معاينات حية وأكواد جاهزة للنسخ، من نبض النيون إلى الظل المغناطيسي وتوهج الحواف.","author":{"@type":"Person","name":"عماد لمراني"},"publisher":{"@type":"Organization","name":"Larache Web Dev","url":"https://larache.xyz/"},"mainEntityOfPage":"https://larache.xyz/blog/articles/shadow-animated.html","inLanguage":"ar","articleSection":"CSS وJavaScript","image":"https://larache.xyz/assets/images/blog/articles/shadow-animated.svg"}</script>
+</head>
+<body class="article-page">
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+<div class="progress" id="progress"></div>
+<header class="header"><div class="container nav"><a class="brand" href="/" aria-label="Larache Web Dev"><img src="/assets/LARACHE%20LOGO.webp" width="92" height="46" alt="شعار Larache Web Dev"></a><nav class="navlinks" aria-label="التنقل الرئيسي"><a href="/">الرئيسية</a><a href="/services.html">الخدمات</a><a href="/platforms.html">المنصات</a><a href="/process.html">طريقة العمل</a><a href="/pricing.html">الأسعار</a><a href="/guides.html">الأدلة</a><a href="/blog/">المقالات</a><a href="/contact.html">اتصل بنا</a></nav><button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars"></i></button></div><nav class="mobile-nav container" id="mobileNav" aria-label="التنقل على الهاتف"><a href="/">الرئيسية</a><a href="/services.html">الخدمات</a><a href="/platforms.html">المنصات</a><a href="/process.html">طريقة العمل</a><a href="/pricing.html">الأسعار</a><a href="/guides.html">الأدلة</a><a href="/blog/">المقالات</a><a href="/contact.html">اتصل بنا</a></nav></header>
+<main id="main" class="post">
+<p><a href="/">الرئيسية</a> / <a href="/blog/">المقالات</a> / CSS وJavaScript</p>
+<p class="meta">مقال مميز · تصنيف: CSS وJavaScript · بقلم: عماد لمراني · قراءة تطبيقية</p>
+<h1>مكتبة حركات الظل والتوهج: 9 تأثيرات CSS وJavaScript وJavaFX</h1>
+<p>استكشف تسعة تأثيرات للظلال والتوهج مع معاينات حية وأكواد جاهزة للنسخ، من نبض النيون إلى الظل المغناطيسي وتوهج الحواف.</p>
+<figure class="article-hero"><img src="/assets/images/blog/articles/shadow-animated.svg" alt="معاينة لتأثيرات الظل والتوهج المتحركة في واجهات الويب" width="1200" height="675" fetchpriority="high"></figure>
+<article class="content">
+<p>أحياناً لا يحتاج العنصر إلى لون جديد أو إطار أكثر سماكة حتى يلفت الانتباه؛ لمسة ظل محسوبة قد تمنحه عمقاً وحركة وشخصية مختلفة تماماً. في هذا الدليل جمعنا تسعة أساليب عملية، من التوهج النيوني الهادئ إلى الإضاءة التي تتبع حركة المؤشر، مع معاينة مباشرة وكود يمكنك نسخه وتجربته.</p>
+<h2>ما الذي ستجده في هذه المكتبة؟</h2>
+<p>ستشاهد تأثيرات مبنية أساساً على <strong>CSS</strong>، وأخرى تستفيد من <strong>JavaScript</strong> لقراءة موضع المؤشر وتحديث خصائص CSS لحظياً، بالإضافة إلى مثال مستقل بلغة <strong>JavaFX</strong> لتوضيح تحريك DropShadow في تطبيقات سطح المكتب. استخدم أزرار التصفية للانتقال بين الفئات، ثم انسخ المثال الذي يناسب واجهتك.</p>
+<h2>جرّب التأثيرات وانسخ الكود</h2>
+<p>المعاينات التالية حية؛ حرّك المؤشر فوق البطاقات التفاعلية، وجرّب الزر المتوهج، ولاحظ كيف تتغير الظلال مع الزمن أو مع حركة المستخدم. زر «نسخ الكود» ينسخ المقطع الخاص بكل تأثير لتتمكن من تكييفه داخل مشروعك.</p>
+</article>
+<section class="shadow-lab" aria-label="معرض تجريبي لتأثيرات الظل والتوهج">
+<div class="demo-intro">تسع تجارب صغيرة قابلة للتعديل. ابدأ بعرض الكل، ثم صفِّ الأمثلة حسب التقنية التي تريد استخدامها.</div>
+<div class="demo-toolbar flex flex-wrap items-center gap-2" id="filter-bar">
+        <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-white transition">الكل (9)</button>
+        <button data-filter="css" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">CSS فقط</button>
+        <button data-filter="js" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">CSS + JS تفاعلي</button>
+        <button data-filter="java" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Java (JavaFX)</button>
+      </div>
+<main class="max-w-7xl mx-auto px-0 sm:px-2 lg:px-4 py-4">
+<div id="cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
+</main>
+<div id="toast" class="fixed bottom-6 left-6 z-50 flex items-center gap-2.5 bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-2xl shadow-emerald-950/80 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+<span class="text-sm font-bold">تم نسخ الكود إلى الحافظة بنجاح!</span>
+</div>
+</section>
+<article class="content">
+<h2>كيف تختار التأثير المناسب؟</h2>
+<p>اجعل الحركة تخدم وظيفة واضحة: استخدم النبض أو موجة الرادار للإشارة إلى حالة تستحق الانتباه، والتوهج الدوار للعناصر البارزة، والظل المغناطيسي أو كشاف الحواف عندما تكون الاستجابة للمؤشر جزءاً من التجربة. أما الأزرار، فالأفضل أن يبقى تأثير التحويم خفيفاً وألا يحجب النص أو يقلل وضوحه.</p>
+<h2>نصائح قبل استخدام الحركات في مشروع حقيقي</h2>
+<ul>
+<li>اختبر التباين ووضوح النص فوق الخلفيات المضيئة، خصوصاً في الشاشات الصغيرة.</li>
+<li>لا تكثر من الحركات المتزامنة؛ اختر تأثيراً أو اثنين لكل مساحة واجهة.</li>
+<li>احترم إعداد تقليل الحركة في نظام المستخدم، وراقب استهلاك الأداء على الأجهزة الضعيفة.</li>
+<li>اختبر التفاعلات باللمس ولوحة المفاتيح، وليس بالماوس وحده.</li>
+<li>راجع الأكواد المنسوخة وعدّل الأسماء والألوان والأبعاد لتناسب نظام التصميم لديك.</li>
+</ul>
+<h2>الخلاصة</h2>
+<p>الظل ليس مجرد زينة؛ عند استخدامه باعتدال يمكنه توضيح التسلسل البصري وإضافة إحساس بالعمق والاستجابة. جرّب الأمثلة، ابدأ بتأثير بسيط، ثم قِس أثره على سهولة الاستخدام قبل اعتماده في الواجهة النهائية.</p>
+<p><a href="/blog/">العودة إلى مكتبة المقالات</a> · <a href="/guides.html">استكشف الأدلة التقنية</a></p>
+</article>
+</main>
+<nav class="tab-bar" aria-label="التنقل السريع"><a href="/" data-page="index.html"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a><a href="/services.html" data-page="services.html"><i class="fa-solid fa-code"></i><span>الخدمات</span></a><a href="/platforms.html" data-page="platforms.html"><i class="fa-solid fa-layer-group"></i><span>المنصات</span></a><a href="/guides.html" data-page="guides.html"><i class="fa-solid fa-book-open"></i><span>الأدلة</span></a><a href="/blog/" data-page="blog/index.html"><i class="fa-solid fa-newspaper"></i><span>المقالات</span></a><a href="/contact.html" data-page="contact.html"><i class="fa-solid fa-message"></i><span>تواصل</span></a></nav>
+<a class="float-wa" href="https://wa.me/212783539816" target="_blank" rel="noopener" aria-label="تواصل عبر WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<footer class="footer"><div class="container footer-grid"><div><strong>Larache Web Dev</strong><p>حلول الويب والاستضافة وSEO — © <span id="year"></span> عماد الدين لمراني</p><p><a href="/privacy.html">الخصوصية</a> · <a href="/terms.html">الشروط</a> · <a href="/sitemap.html">خريطة الموقع</a> · <a href="/instructions.html">دليل العميل</a></p></div><div class="social"><a href="https://github.com/gpldroid/" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="https://wa.me/212783539816" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a><a href="mailto:info@larache.xyz" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></div></div></footer>
+<script src="/assets/js/app.js" defer></script><script src="/assets/js/consent.js" defer></script>
+<script>
+// مصفوفة التصاميم والأشكال مع الأكواد الخاصة بكل شكل
+    const showcaseItems = [
+      {
+        id: "neon-pulse",
+        category: "css",
+        badge: "CSS Keyframes",
+        badgeColor: "bg-sky-500/15 text-sky-400 border-sky-500/30",
+        title: "1. بطاقة النبض النيوني (Neon Pulse Card)",
+        desc: "تأثير توهج ناعم يتنفس باستمرار مع انتقال لوني بين الأزرق السماوي والبنفسجي.",
+        previewHTML: `
+          <div class="anim-neon-pulse w-64 h-36 rounded-2xl bg-slate-900/90 flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-sky-400 font-bold text-base mb-1">بطاقة نيون نابضة</span>
+            <span class="text-xs text-slate-400">box-shadow + @keyframes</span>
+          </div>
+        `,
+        code: `<!-- HTML -->
+<div class="neon-card">بطاقة نيون نابضة</div>
+
+<style>
+.neon-card {
+  width: 260px;
+  height: 140px;
+  border-radius: 16px;
+  background: #0f172a;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  animation: neonPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4),
+                0 0 28px rgba(56, 189, 248, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.8),
+                0 0 52px rgba(56, 189, 248, 0.45);
+  }
+}
+</style>`
+      },
+      {
+        id: "rotating-glow",
+        category: "css",
+        badge: "CSS @property",
+        badgeColor: "bg-purple-500/15 text-purple-400 border-purple-500/30",
+        title: "2. التوهج المتدرج الدوار (Rotating Conic Glow)",
+        desc: "حدود وتوهج ضبابي متعدد الألوان يدور بزاوية 360 درجة بسلاسة حول العنصر.",
+        previewHTML: `
+          <div class="anim-rotating-glow w-64 h-36 rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-white font-bold text-base mb-1">توهج RGB دوار</span>
+            <span class="text-xs text-slate-300">conic-gradient + blur</span>
+          </div>
+        `,
+        code: `<!-- HTML -->
+<div class="rotating-glow-box">توهج RGB دوار</div>
+
+<style>
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.rotating-glow-box {
+  position: relative;
+  width: 260px;
+  height: 140px;
+  border-radius: 16px;
+  background: #0f172a;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.rotating-glow-box::before,
+.rotating-glow-box::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), #06b6d4, #8b5cf6, #ec4899, #f59e0b, #06b6d4);
+  z-index: -1;
+  animation: spinGradient 3.5s linear infinite;
+}
+
+.rotating-glow-box::after {
+  filter: blur(16px);
+  opacity: 0.75;
+}
+
+@keyframes spinGradient {
+  to { --angle: 360deg; }
+}
+</style>`
+      },
+      {
+        id: "circle-radar",
+        category: "css",
+        badge: "CSS Shape: Circle",
+        badgeColor: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+        title: "3. دائرة بموجة رادار متوسعة (Circular Radar Ripple)",
+        desc: "شكل دائري مثالي للأزرار العائمة أو مؤشرات الحالة المتصلة مع حلقة ظل تتوسع وتتلاشى.",
+        previewHTML: `
+          <div class="anim-ripple-ring w-32 h-32 rounded-full bg-slate-900 flex flex-col items-center justify-center text-center">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 mb-1.5"></span>
+            <span class="text-emerald-300 font-bold text-sm">متصل الآن</span>
+          </div>
+        `,
+        code: `<!-- HTML -->
+<div class="radar-circle">متصل الآن</div>
+
+<style>
+.radar-circle {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #6ee7b7;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+}
+
+.radar-circle::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(16, 185, 129, 0.7);
+  animation: rippleOut 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes rippleOut {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+</style>`
+      },
+      {
+        id: "js-magnetic",
+        category: "js",
+        badge: "CSS + JS Interactive",
+        badgeColor: "bg-rose-500/15 text-rose-400 border-rose-500/30",
+        title: "4. ظل مغناطيسي يتتبع المؤشر (JS Dynamic Shadow)",
+        desc: "حرّك الفأرة فوق البطاقة! يقوم JavaScript بحساب موقع المؤشر وتوجيه الظل في الاتجاه المعاكس.",
+        previewHTML: `
+          <div id="demo-magnetic" class="anim-js-magnetic w-64 h-36 rounded-2xl bg-slate-900 flex flex-col items-center justify-center p-4 text-center select-none">
+            <span class="text-rose-400 font-bold text-base mb-1">حرّك المؤشر هنا</span>
+            <span class="text-xs text-slate-400">يتحرك الظل ديناميكياً بالماوس</span>
+          </div>
+        `,
+        code: `<!-- HTML -->
+<div id="magnetic-box" class="magnetic-box">حرّك المؤشر هنا</div>
+
+<style>
+.magnetic-box {
+  --sx: 0px;
+  --sy: 10px;
+  width: 260px;
+  height: 140px;
+  border-radius: 16px;
+  background: #0f172a;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  box-shadow: var(--sx) var(--sy) 28px rgba(244, 63, 94, 0.65);
+  transition: box-shadow 0.12s ease-out;
+}
+</style>
+
+<script>
+const box = document.getElementById('magnetic-box');
+box.addEventListener('mousemove', (e) => {
+  const rect = box.getBoundingClientRect();
+  const offsetX = ((e.clientX - (rect.left + rect.width / 2)) / rect.width) * -32;
+  const offsetY = ((e.clientY - (rect.top + rect.height / 2)) / rect.height) * -32;
+  box.style.setProperty('--sx', \`\${offsetX.toFixed(1)}px\`);
+  box.style.setProperty('--sy', \`\${offsetY.toFixed(1)}px\`);
+});
+box.addEventListener('mouseleave', () => {
+  box.style.setProperty('--sx', '0px');
+  box.style.setProperty('--sy', '10px');
+});
+<\/script>`
+      },
+      {
+        id: "js-spotlight",
+        category: "js",
+        badge: "CSS + JS Spotlight",
+        badgeColor: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
+        title: "5. كشاف إضاءة على الحواف (JS Border Spotlight)",
+        desc: "مرّر المؤشر فوق البطاقة لإضاءة الحافة القريبة من الفأرة بتأثير مصباح يدوي عصري.",
+        previewHTML: `
+          <div id="demo-spotlight" class="anim-js-spotlight w-64 h-36 rounded-2xl border border-slate-800 flex flex-col items-center justify-center p-4 text-center select-none">
+            <span class="text-cyan-300 font-bold text-base mb-1">كشاف الحواف التفاعلي</span>
+            <span class="text-xs text-slate-400">مرّر المؤشر على الإطار</span>
+          </div>
+        `,
+        code: `<!-- HTML -->
+<div id="spotlight-card" class="spotlight-card">كشاف الحواف التفاعلي</div>
+
+<style>
+.spotlight-card {
+  position: relative;
+  width: 260px;
+  height: 140px;
+  border-radius: 16px;
+  background: #111827;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border: 1px solid #1e293b;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: radial-gradient(
+    140px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.95),
+    rgba(168, 85, 247, 0.4) 40%,
+    transparent 75%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+</style>
+
+<script>
+const card = document.getElementById('spotlight-card');
+card.addEventListener('mousemove', (e) => {
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--mx', \`\${e.clientX - rect.left}px\`);
+  card.style.setProperty('--my', \`\${e.clientY - rect.top}px\`);
+});
+<\/script>`
+      },
+      {
+        id: "cyber-dual",
+        category: "css",
+        badge: "CSS Multi-Shadow",
+        badgeColor: "bg-pink-500/15 text-pink-400 border-pink-500/30",
+        title: "6. ظل سايبربانك مزدوج (Cyberpunk Dual Shift)",
+        desc: "ظلان متعاكسان باللون السماوي والوردي يتبادلان المواقع والشدة حول العنصر.",
+        previewHTML: `
+          <div class="anim-cyber-dual w-64 h-36 rounded-xl bg-slate-900 flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-pink-400 font-bold text-base mb-1">Cyberpunk Glow</span>
+            <span class="text-xs text-slate-400">ظل مزدوج متأرجح</span>
+          </div>
+        `,
+        code: `<!-- HTML -->
+<div class="cyber-card">Cyberpunk Glow</div>
+
+<style>
+.cyber-card {
+  width: 260px;
+  height: 140px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: cyberDual 3s alternate ease-in-out infinite;
+}
+
+@keyframes cyberDual {
+  0% {
+    box-shadow: -8px -6px 22px rgba(6, 182, 212, 0.65),
+                 8px  6px 22px rgba(236, 72, 153, 0.2);
+  }
+  100% {
+    box-shadow:  8px  6px 24px rgba(236, 72, 153, 0.7),
+                -8px -6px 22px rgba(6, 182, 212, 0.25);
+  }
+}
+</style>`
+      },
+      {
+        id: "pill-button",
+        category: "css",
+        badge: "CSS Shape: Pill Button",
+        badgeColor: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+        title: "7. زر كبسولة متوهج عند التحويم (Glowing Pill Button)",
+        desc: "تصميم مخصص للأزرار الدائرية الحواف (Pill) يجمع بين الظل الخارجي والداخلي (inset) عند التحويم.",
+        previewHTML: `
+          <button class="anim-liquid-btn px-8 py-3.5 rounded-full bg-slate-900 text-amber-300 font-bold text-sm tracking-wide">
+            مرّر المؤشر لتفعيل التوهج
+          </button>
+        `,
+        code: `<!-- HTML -->
+<button class="glow-pill-btn">ابدأ الآن</button>
+
+<style>
+.glow-pill-btn {
+  padding: 14px 34px;
+  border-radius: 9999px;
+  background: #0f172a;
+  color: #fcd34d;
+  font-weight: bold;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.glow-pill-btn:hover {
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.8),
+              0 0 42px rgba(245, 158, 11, 0.5),
+              inset 0 0 12px rgba(251, 191, 36, 0.35);
+  transform: translateY(-2px);
+}
+</style>`
+      },
+      {
+        id: "inset-breathe",
+        category: "css",
+        badge: "CSS Inset + Outset",
+        badgeColor: "bg-violet-500/15 text-violet-400 border-violet-500/30",
+        title: "8. توهج داخلي وخارجي متزامن (Inset & Outset Glow)",
+        desc: "يمنح العنصر عمقاً زجاجياً ثلاثي الأبعاد عبر تحريك الظل الداخلي والخارجي في آنٍ واحد.",
+        previewHTML: `
+          <div class="anim-inset-breathe w-64 h-36 rounded-2xl bg-slate-950/80 flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-violet-300 font-bold text-base mb-1">عمق زجاجي متوهج</span>
+            <span class="text-xs text-slate-400">inset + outset box-shadow</span>
+          </div>
+        `,
+        code: `<!-- HTML -->
+<div class="glass-glow-box">عمق زجاجي متوهج</div>
+
+<style>
+.glass-glow-box {
+  width: 260px;
+  height: 140px;
+  border-radius: 16px;
+  background: #090d16;
+  color: #ddd6fe;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  animation: insetBreathe 3.2s ease-in-out infinite;
+}
+
+@keyframes insetBreathe {
+  0%, 100% {
+    box-shadow: inset 0 0 10px rgba(139, 92, 246, 0.25),
+                      0 0 10px rgba(139, 92, 246, 0.25);
+  }
+  50% {
+    box-shadow: inset 0 0 24px rgba(139, 92, 246, 0.7),
+                      0 0 32px rgba(139, 92, 246, 0.65);
+  }
+}
+</style>`
+      },
+      {
+        id: "javafx-shadow",
+        category: "java",
+        badge: "Java (JavaFX)",
+        badgeColor: "bg-orange-500/15 text-orange-400 border-orange-500/30",
+        title: "9. حركة الظل بلغة Java الحقيقية (JavaFX DropShadow)",
+        desc: "إذا كنت تقصد لغة Java لتطبيقات سطح المكتب (وليس JavaScript)، فهذا هو الكود الكامل لتحريك الظل في JavaFX.",
+        previewHTML: `
+          <div class="anim-neon-pulse w-64 h-36 rounded-2xl bg-slate-900 flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-orange-400 font-bold text-base mb-1">JavaFX DropShadow</span>
+            <span class="text-xs text-slate-400">Timeline + KeyValue Animation</span>
+          </div>
+        `,
+        code: `// Java (JavaFX) - تحريك ظل متوهج حول أي عنصر Node
+import javafx.animation.*;
+import javafx.scene.Node;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.paint.Color;
+import javafx.util.Duration;
+
+public class BorderShadowAnimator {
+    public static void applyGlowAnimation(Node targetNode) {
+        DropShadow shadow = new DropShadow();
+        shadow.setColor(Color.web("#38bdf8", 0.5));
+        shadow.setRadius(14);
+        shadow.setSpread(0.25);
+        targetNode.setEffect(shadow);
+
+        Timeline timeline = new Timeline(
+            new KeyFrame(Duration.ZERO,
+                new KeyValue(shadow.radiusProperty(), 14),
+                new KeyValue(shadow.colorProperty(), Color.web("#38bdf8", 0.45))
+            ),
+            new KeyFrame(Duration.seconds(1.5),
+                new KeyValue(shadow.radiusProperty(), 34),
+                new KeyValue(shadow.colorProperty(), Color.web("#a855f7", 0.85))
+            )
+        );
+        timeline.setAutoReverse(true);
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
+}`
+      }
+    ];
+
+    const grid = document.getElementById('cards-grid');
+
+    // بناء البطاقات ديناميكياً في الصفحة
+    function renderCards(filter = 'all') {
+      grid.innerHTML = '';
+      const filtered = filter === 'all'
+        ? showcaseItems
+        : showcaseItems.filter(item => item.category === filter);
+
+      filtered.forEach((item) => {
+        const cardEl = document.createElement('article');
+        cardEl.className = 'rounded-2xl bg-slate-900/60 border border-slate-800/90 overflow-hidden flex flex-col shadow-xl';
+
+        cardEl.innerHTML = `
+          <!-- رأس البطاقة -->
+          <div class="p-5 border-b border-slate-800/80 flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${item.badgeColor} mb-2">
+                ${item.badge}
+              </span>
+              <h2 class="text-base sm:text-lg font-bold text-white">${item.title}</h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+
+          <!-- منطقة المعاينة الحية -->
+          <div class="relative py-12 px-4 bg-[#070b14] flex items-center justify-center border-b border-slate-800/80 min-h-[220px]">
+            ${item.previewHTML}
+          </div>
+
+          <!-- خانة الكود وزر النسخ -->
+          <div class="bg-[#0b101d] flex-1 flex flex-col">
+            <div class="px-4 py-2.5 bg-slate-950/90 border-b border-slate-800/80 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="mr-2">كود الإنشاء</span>
+              </span>
+              <button
+                onclick="copySnippet('${item.id}', this)"
+                class="copy-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-sky-600 text-slate-200 hover:text-white transition active:scale-95"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                </svg>
+                <span>نسخ الكود</span>
+              </button>
+            </div>
+            <pre dir="ltr" class="p-4 text-xs text-slate-300 overflow-x-auto leading-relaxed max-h-64"><code>${escapeHTML(item.code)}</code></pre>
+          </div>
+        `;
+
+        grid.appendChild(cardEl);
+      });
+
+      // تفعيل التفاعل لعناصر JavaScript بعد إضافتها للـ DOM
+      initInteractiveDemos();
+    }
+
+    // تهريب رموز HTML لعرضها بأمان داخل وسم code
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // نسخ الكود إلى الحافظة باستخدام execCommand لضمان العمل في كافة البيئات
+    function copySnippet(id, btnElement) {
+      const item = showcaseItems.find(i => i.id === id);
+      if (!item) return;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = item.code;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast();
+
+        const originalHTML = btnElement.innerHTML;
+        btnElement.classList.remove('bg-slate-800', 'hover:bg-sky-600');
+        btnElement.classList.add('bg-emerald-600', 'text-white');
+        btnElement.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>تم النسخ!</span>
+        `;
+
+        setTimeout(() => {
+          btnElement.classList.remove('bg-emerald-600', 'text-white');
+          btnElement.classList.add('bg-slate-800', 'hover:bg-sky-600');
+          btnElement.innerHTML = originalHTML;
+        }, 1800);
+      } catch (err) {
+        console.error('فشل النسخ:', err);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // إظهار رسالة التأكيد المنبثقة
+    let toastTimer;
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2200);
+    }
+
+    // تفعيل الحركات التفاعلية المعتمدة على JavaScript
+    function initInteractiveDemos() {
+      // 1. الظل المغناطيسي
+      const magBox = document.getElementById('demo-magnetic');
+      if (magBox) {
+        const updateMag = (clientX, clientY) => {
+          const rect = magBox.getBoundingClientRect();
+          const offsetX = ((clientX - (rect.left + rect.width / 2)) / rect.width) * -32;
+          const offsetY = ((clientY - (rect.top + rect.height / 2)) / rect.height) * -32;
+          magBox.style.setProperty('--sx', `${offsetX.toFixed(1)}px`);
+          magBox.style.setProperty('--sy', `${offsetY.toFixed(1)}px`);
+        };
+        magBox.addEventListener('mousemove', (e) => updateMag(e.clientX, e.clientY));
+        magBox.addEventListener('touchmove', (e) => {
+          if (e.touches[0]) updateMag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        magBox.addEventListener('mouseleave', () => {
+          magBox.style.setProperty('--sx', '0px');
+          magBox.style.setProperty('--sy', '10px');
+        });
+      }
+
+      // 2. كشاف الحواف
+      const spotCard = document.getElementById('demo-spotlight');
+      if (spotCard) {
+        const updateSpot = (clientX, clientY) => {
+          const rect = spotCard.getBoundingClientRect();
+          spotCard.style.setProperty('--mx', `${clientX - rect.left}px`);
+          spotCard.style.setProperty('--my', `${clientY - rect.top}px`);
+        };
+        spotCard.addEventListener('mousemove', (e) => updateSpot(e.clientX, e.clientY));
+        spotCard.addEventListener('touchmove', (e) => {
+          if (e.touches[0]) updateSpot(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+      }
+    }
+
+    // تفعيل أزرار التصفية في الشريط العلوي
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-sky-500', 'text-white');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+        btn.classList.add('bg-sky-500', 'text-white');
+        renderCards(btn.dataset.filter);
+      });
+    });
+
+    // التشغيل الأولي
+    renderCards('all');
+  
+</script>
+</body>
+</html>
