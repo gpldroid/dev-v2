@@ -90,19 +90,4 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
     link.setAttribute('aria-current','page');
   }
 });
-})();),'')||'/';
-const current=path==='/'?'index.html':path==='/blog'?'blog/index.html':path.split('/').pop();
-$$('a',tabBar).forEach(link=>{
-  const active=link.dataset.page===current||(link.dataset.page==='blog/index.html'&&path.startsWith('/blog/'));
-  link.classList.toggle('active',active);
-  if(active)link.setAttribute('aria-current','page');
-  else link.removeAttribute('aria-current');
-});
-$$('.navlinks a,.mobile-nav a').forEach(link=>{
-  const href=link.getAttribute('href');
-  if(href===location.pathname||(href==='/'&&current==='index.html')||(href==='/blog/'&&(path==='/blog'||path.startsWith('/blog/')))){
-    link.classList.add('active');
-    link.setAttribute('aria-current','page');
-  }
-});
 })();
