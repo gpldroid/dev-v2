@@ -1439,3 +1439,368 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
   .float-wa { bottom: calc(108px + env(safe-area-inset-bottom)); }
 }
+
+
+/* ==========================================================================
+   Global cyan / purple shadow and glow system
+   Balanced ambient motion, touch-first fallbacks, and reduced-motion support.
+   ========================================================================== */
+:root {
+  --glow-cyan: #22d3ee;
+  --glow-purple: #a78bfa;
+  --glow-cyan-soft: rgba(34, 211, 238, 0.16);
+  --glow-purple-soft: rgba(167, 139, 250, 0.15);
+  --glow-line: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.68), rgba(167, 139, 250, 0.72), transparent);
+  --glow-surface-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.28),
+    0 0 16px rgba(34, 211, 238, 0.075),
+    0 0 26px rgba(167, 139, 250, 0.065);
+}
+
+@keyframes laracheGlowBreath {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.48; }
+}
+
+@keyframes laracheIconGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.26));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 5px rgba(34, 211, 238, 0.42))
+      drop-shadow(0 0 8px rgba(167, 139, 250, 0.28));
+  }
+}
+
+/* Sticky header: a restrained ambient halo and animated gradient edge. */
+.header {
+  border-bottom-color: rgba(34, 211, 238, 0.22);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.34),
+    0 3px 18px rgba(34, 211, 238, 0.055),
+    0 5px 22px rgba(167, 139, 250, 0.05);
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 1px;
+  background: var(--glow-line);
+  opacity: 0.72;
+  pointer-events: none;
+  animation: laracheGlowBreath 7s ease-in-out infinite;
+}
+
+.header > .container.nav,
+.header .mobile-nav {
+  position: relative;
+  z-index: 1;
+}
+
+.header .navlinks a,
+.header .mobile-nav a {
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.header .navlinks a:hover,
+.header .navlinks a:focus-visible,
+.header .mobile-nav a:hover,
+.header .mobile-nav a:focus-visible {
+  color: #b9f4ff;
+  text-shadow:
+    0 0 8px rgba(34, 211, 238, 0.42),
+    0 0 16px rgba(167, 139, 250, 0.28);
+}
+
+.header .menu-btn {
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.08),
+    0 0 16px rgba(34, 211, 238, 0.08);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.header .menu-btn:hover,
+.header .menu-btn:focus-visible {
+  border-color: rgba(34, 211, 238, 0.58);
+  box-shadow:
+    0 0 0 3px rgba(34, 211, 238, 0.08),
+    0 0 18px rgba(34, 211, 238, 0.18),
+    0 0 24px rgba(167, 139, 250, 0.12);
+}
+
+/* Mobile tab bar and its icons. */
+.tab-bar {
+  border-color: rgba(34, 211, 238, 0.28);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.62),
+    0 0 18px rgba(34, 211, 238, 0.075),
+    0 0 26px rgba(167, 139, 250, 0.07);
+}
+
+.tab-bar a {
+  transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tab-bar a i {
+  color: var(--glow-cyan);
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.3);
+  animation: laracheIconGlow 7s ease-in-out infinite;
+}
+
+.tab-bar a:nth-child(even) i {
+  animation-delay: -3.5s;
+}
+
+.tab-bar a.active {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(167, 139, 250, 0.13));
+  box-shadow:
+    inset 0 0 0 1px rgba(34, 211, 238, 0.3),
+    0 0 14px rgba(34, 211, 238, 0.1);
+}
+
+.tab-bar a.active i {
+  color: #c4b5fd;
+  text-shadow:
+    0 0 8px rgba(34, 211, 238, 0.55),
+    0 0 14px rgba(167, 139, 250, 0.42);
+}
+
+/* Social links and the floating contact shortcut. */
+.social a {
+  border-color: rgba(34, 211, 238, 0.2);
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.22),
+    0 0 10px rgba(34, 211, 238, 0.055);
+}
+
+.social a i {
+  text-shadow: 0 0 7px rgba(34, 211, 238, 0.22);
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.social a:hover,
+.social a:focus-visible {
+  border-color: rgba(34, 211, 238, 0.62);
+  box-shadow:
+    0 0 0 2px rgba(34, 211, 238, 0.07),
+    0 0 16px rgba(34, 211, 238, 0.18),
+    0 0 24px rgba(167, 139, 250, 0.14);
+}
+
+.social a:hover i,
+.social a:focus-visible i {
+  color: #b9f4ff;
+  text-shadow:
+    0 0 8px rgba(34, 211, 238, 0.55),
+    0 0 14px rgba(167, 139, 250, 0.34);
+}
+
+.float-wa {
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.42),
+    0 0 14px rgba(34, 211, 238, 0.12),
+    0 0 20px rgba(167, 139, 250, 0.09);
+}
+
+/* Cards, article reading surfaces, and common content panels. */
+.card,
+.hero-card,
+.metric,
+.guide-card,
+.guide-note,
+.contact-item,
+.form,
+.article-page .content,
+.article-page .body,
+.blog-page .card {
+  border-color: rgba(34, 211, 238, 0.16);
+  box-shadow: var(--glow-surface-shadow);
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.card,
+.hero-card,
+.metric,
+.guide-card,
+.guide-note,
+.contact-item,
+.form,
+.article-page .content,
+.article-page .body,
+.blog-page .card {
+  position: relative;
+}
+
+.card::after,
+.hero-card::after,
+.metric::after,
+.guide-card::after,
+.guide-note::after,
+.contact-item::after,
+.form::after,
+.article-page .content::after,
+.article-page .body::after,
+.blog-page .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  border-radius: inherit;
+  box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.035);
+  opacity: 0.3;
+  pointer-events: none;
+  animation: laracheGlowBreath 8s ease-in-out infinite;
+}
+
+.card:nth-child(even)::after,
+.blog-page .card:nth-child(even)::after,
+.guide-card:nth-child(even)::after {
+  animation-delay: -4s;
+  border-color: rgba(167, 139, 250, 0.2);
+}
+
+.card:hover,
+.hero-card:hover,
+.metric:hover,
+.guide-card:hover,
+.contact-item:hover,
+.blog-page .card:hover {
+  border-color: rgba(34, 211, 238, 0.42);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.34),
+    0 0 20px rgba(34, 211, 238, 0.12),
+    0 0 30px rgba(167, 139, 250, 0.1);
+}
+
+.article-page .post .article-hero img {
+  border-color: rgba(34, 211, 238, 0.28);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.32),
+    0 0 18px rgba(34, 211, 238, 0.08),
+    0 0 24px rgba(167, 139, 250, 0.075);
+}
+
+.service-icon,
+.platform-icon,
+.contact-item > i {
+  filter:
+    drop-shadow(0 0 5px rgba(34, 211, 238, 0.22))
+    drop-shadow(0 0 8px rgba(167, 139, 250, 0.12));
+}
+
+/* Keyboard users receive a clear glow outline, not a hover-only cue. */
+.header a:focus-visible,
+.header button:focus-visible,
+.tab-bar a:focus-visible,
+.social a:focus-visible,
+.card a:focus-visible,
+.article-page .content a:focus-visible,
+.article-page .body a:focus-visible {
+  outline: 2px solid var(--glow-cyan);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12);
+}
+
+/* Touch devices get a quieter static treatment and no hover lift. */
+@media (hover: none), (pointer: coarse) {
+  .card:hover,
+  .hero-card:hover,
+  .metric:hover,
+  .guide-card:hover,
+  .contact-item:hover,
+  .blog-page .card:hover {
+    transform: none;
+  }
+
+  .card,
+  .hero-card,
+  .metric,
+  .guide-card,
+  .guide-note,
+  .contact-item,
+  .form,
+  .article-page .content,
+  .article-page .body,
+  .blog-page .card {
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.25),
+      0 0 10px rgba(34, 211, 238, 0.055),
+      0 0 14px rgba(167, 139, 250, 0.045);
+  }
+
+  .card::after,
+  .hero-card::after,
+  .metric::after,
+  .guide-card::after,
+  .guide-note::after,
+  .contact-item::after,
+  .form::after,
+  .article-page .content::after,
+  .article-page .body::after,
+  .blog-page .card::after {
+    animation-duration: 12s;
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 520px) {
+  .tab-bar a i {
+    animation-duration: 9s;
+  }
+
+  .header {
+    box-shadow:
+      0 5px 18px rgba(0, 0, 0, 0.3),
+      0 0 12px rgba(34, 211, 238, 0.045);
+  }
+
+  .article-page .content,
+  .article-page .body {
+    padding: clamp(16px, 4vw, 22px);
+  }
+}
+
+/* Motion preferences always take precedence over ambient effects. */
+@media (prefers-reduced-motion: reduce) {
+  .header::after,
+  .tab-bar a i,
+  .card::after,
+  .hero-card::after,
+  .metric::after,
+  .guide-card::after,
+  .guide-note::after,
+  .contact-item::after,
+  .form::after,
+  .article-page .content::after,
+  .article-page .body::after,
+  .blog-page .card::after {
+    animation: none !important;
+    opacity: 0.18;
+  }
+
+  .card,
+  .hero-card,
+  .metric,
+  .guide-card,
+  .guide-note,
+  .contact-item,
+  .form,
+  .article-page .content,
+  .article-page .body,
+  .blog-page .card,
+  .social a,
+  .tab-bar a {
+    transition: none !important;
+  }
+}
