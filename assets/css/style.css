@@ -1852,7 +1852,7 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
 .tab-bar a i {
   display: block;
   color: #d4af37;
-  font-size: 1.2rem;
+  font-size: 1.42rem;
   line-height: 1;
   text-shadow:
     0 0 7px rgba(212, 175, 55, 0.42),
@@ -1905,7 +1905,7 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   }
 
   .tab-bar a i {
-    font-size: 1.12rem;
+    font-size: 1.32rem;
     animation-duration: 9s;
   }
 }
@@ -1922,7 +1922,7 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   }
 
   .tab-bar a i {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
   }
 }
 
