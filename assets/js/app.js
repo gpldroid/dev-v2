@@ -75,7 +75,7 @@ if(form)form.addEventListener('submit',event=>{
 const year=$('#year');
 if(year)year.textContent=String(new Date().getFullYear());
 
-const path=location.pathname.replace(new RegExp('/+||'/';
+const path=location.pathname.replace(new RegExp('[/]+$'),'')||'/';
 const current=path==='/'?'index.html':path==='/blog'?'blog/index.html':path.split('/').pop();
 $$('a',tabBar).forEach(link=>{
   const active=link.dataset.page===current||(link.dataset.page==='blog/index.html'&&path.startsWith('/blog/'));
