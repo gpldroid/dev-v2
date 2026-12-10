@@ -90,7 +90,7 @@ def check_site(base_url: str, preview: bool) -> None:
     require(parser.nonces, f"{base_url} homepage has no script elements to validate")
     require(
         all(nonce == csp_nonce.group(1) for nonce in parser.nonces),
-        f"{base_url} HTML script nonces do not match the CSP nonce",
+        f"{base_url} HTML script nonces do not match CSP nonce {csp_nonce.group(1)}; observed={parser.nonces}",
     )
 
     css_status, css_headers, css_body, _ = fetch(base_url, "/assets/css/style.css")
