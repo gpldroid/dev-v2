@@ -11,6 +11,11 @@ const themeColor=document.querySelector('meta[name="theme-color"]')||document.cr
 themeColor.name='theme-color';
 themeColor.content='#f04416';
 if(!themeColor.isConnected)document.head.append(themeColor);
+document.querySelectorAll('.header .brand img').forEach(image=>{
+  image.src='/assets/brand/larache-logo.svg';
+  image.width=62;
+  image.height=62;
+});
 
 
 const mountTabBar=()=>{
