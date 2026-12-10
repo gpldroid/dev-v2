@@ -65,7 +65,7 @@ def check_headers(headers: object) -> dict[str, str]:
     for name in REQUIRED_HEADERS:
         require(name in lowered, f"Missing response header: {name}")
     require(lowered["x-content-type-options"].lower() == "nosniff", "X-Content-Type-Options must be nosniff")
-    require(lowered["x-frame-options"].upper() == "DENY", "X-Frame-Options must be DENY")
+    require(lowered["x-frame-options"].upper() == "DENY", f"X-Frame-Options must be DENY; got {lowered['x-frame-options']!r}; headers={lowered}")
     require("strict-origin-when-cross-origin" in lowered["referrer-policy"], "Unexpected Referrer-Policy")
     require("max-age=31536000" in lowered["strict-transport-security"], "HSTS must use a one-year max-age")
     return lowered
