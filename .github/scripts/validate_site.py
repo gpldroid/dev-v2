@@ -19,6 +19,7 @@ class PageParser(HTMLParser):
         self.ids: set[str] = set()
         self.duplicates: set[str] = set()
         self.references: list[tuple[str, str]] = []
+        self.site_stylesheets: list[str] = []
         self.canonicals: list[str] = []
         self.main_count = 0
         self.header_count = 0
