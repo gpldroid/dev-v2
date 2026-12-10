@@ -83,7 +83,7 @@ if(form)form.addEventListener('submit',event=>{
   const service=String(data.get('service')||'').trim();
   const message=String(data.get('message')||'').trim();
   if(!name||!message){form.reportValidity();return;}
-  const text=['مرحباً Larache Web Dev،','الاسم: '+name,'الخدمة: '+service,'التفاصيل: '+message].join('\\n');
+  const text=['مرحباً Larache Web Dev،','الاسم: '+name,'الخدمة: '+service,'التفاصيل: '+message].join('\n');
   window.open('https://wa.me/212783539816?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
 });
 
