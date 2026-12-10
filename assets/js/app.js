@@ -2,6 +2,16 @@
 const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
 document.documentElement.classList.add('dark');
+const siteIcon=document.querySelector('link[rel~="icon"]')||document.createElement('link');
+siteIcon.rel='icon';
+siteIcon.type='image/svg+xml';
+siteIcon.href='/favicon.svg';
+if(!siteIcon.isConnected)document.head.append(siteIcon);
+const themeColor=document.querySelector('meta[name="theme-color"]')||document.createElement('meta');
+themeColor.name='theme-color';
+themeColor.content='#f04416';
+if(!themeColor.isConnected)document.head.append(themeColor);
+
 
 const mountTabBar=()=>{
   $$('.tab-bar').forEach(element=>element.remove());
