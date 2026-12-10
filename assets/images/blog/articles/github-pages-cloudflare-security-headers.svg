@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Pages وCloudflare Worker وترويسات الأمان</title>
+  <desc id="desc">مخطط تقني يوضح انتقال طلب الموقع من المتصفح عبر Cloudflare Worker إلى GitHub Pages مع طبقة ترويسات الأمان.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101114"/>
+      <stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a45"/>
+      <stop offset="1" stop-color="#ff3f1b"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eef1f5"/>
+      <stop offset="1" stop-color="#aeb7c4"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" rx="32" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="230" fill="#ff4b1f" opacity=".07"/>
+  <circle cx="120" cy="600" r="210" fill="#d7dde6" opacity=".045"/>
+  <path d="M80 145H1120M80 530H1120" stroke="#30343b" stroke-width="2"/>
+  <text x="600" y="92" text-anchor="middle" fill="#f4f6f8" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="2">STATIC HOSTING · EDGE SECURITY</text>
+  <text x="600" y="155" text-anchor="middle" fill="url(#silver)" font-family="Arial,sans-serif" font-size="46" font-weight="800">GitHub Pages + Cloudflare Worker</text>
+  <text x="600" y="198" text-anchor="middle" fill="#ff7548" font-family="Arial,sans-serif" font-size="23" font-weight="700">HTTP SECURITY HEADERS</text>
+  <g transform="translate(95 270)">
+    <rect width="270" height="170" rx="22" fill="#171a20" stroke="#59616d" stroke-width="2"/>
+    <circle cx="135" cy="55" r="28" fill="#222831" stroke="#dce2ea" stroke-width="2"/>
+    <path d="M125 57l8 8 16-19" fill="none" stroke="#ff7043" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="135" y="112" text-anchor="middle" fill="#f0f2f5" font-family="Arial,sans-serif" font-size="25" font-weight="700">Browser</text>
+    <text x="135" y="143" text-anchor="middle" fill="#aab2bf" font-family="Arial,sans-serif" font-size="17">HTTPS request</text>
+  </g>
+  <g transform="translate(465 250)">
+    <rect width="270" height="210" rx="24" fill="#241a17" stroke="#ff6034" stroke-width="3"/>
+    <rect x="88" y="25" width="94" height="70" rx="17" fill="url(#orange)" filter="url(#glow)"/>
+    <path d="M110 60h50M135 42v36" stroke="#fff5f0" stroke-width="6" stroke-linecap="round"/>
+    <text x="135" y="135" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="800">Cloudflare</text>
+    <text x="135" y="165" text-anchor="middle" fill="#ffb39a" font-family="Arial,sans-serif" font-size="20">Worker + CSP</text>
+    <text x="135" y="190" text-anchor="middle" fill="#d5d9df" font-family="Arial,sans-serif" font-size="15">Nonce · HSTS · XFO</text>
+  </g>
+  <g transform="translate(835 270)">
+    <rect width="270" height="170" rx="22" fill="#171a20" stroke="#59616d" stroke-width="2"/>
+    <rect x="104" y="22" width="62" height="52" rx="9" fill="#252b34" stroke="#dce2ea" stroke-width="2"/>
+    <path d="M114 38h42M114 50h42M114 62h26" stroke="#ff7043" stroke-width="4" stroke-linecap="round"/>
+    <text x="135" y="112" text-anchor="middle" fill="#f0f2f5" font-family="Arial,sans-serif" font-size="25" font-weight="700">GitHub Pages</text>
+    <text x="135" y="143" text-anchor="middle" fill="#aab2bf" font-family="Arial,sans-serif" font-size="17">Static origin</text>
+  </g>
+  <g stroke="url(#orange)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M375 355h75m-15-14 15 14-15 14"/>
+    <path d="M745 355h75m-15-14 15 14-15 14"/>
+  </g>
+  <g transform="translate(330 570)">
+    <rect width="540" height="56" rx="28" fill="#191d23" stroke="#3d444f"/>
+    <text x="270" y="36" text-anchor="middle" fill="#d8dee7" font-family="Arial,sans-serif" font-size="21" font-weight="700">Keep GitHub Pages · Add an HTTP security layer</text>
+  </g>
+</svg>
