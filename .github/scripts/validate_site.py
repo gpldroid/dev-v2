@@ -64,7 +64,7 @@ class PageParser(HTMLParser):
             self.tab_bar_links += 1
         if tag == "img" and "alt" not in data:
             self.missing_image_alt += 1
-        if tag == "link" and "fonts.googleapis.com/css2?family=Tajawal" in (data.get("href") or ""):
+        if tag == "link" and "stylesheet" in (data.get("rel") or "").lower().split() and "fonts.googleapis.com/css2" in (data.get("href") or "") and "family=Tajawal" in (data.get("href") or "") and not self.in_noscript:
             self.tajawal_stylesheets += 1
         if tag == "link" and "stylesheet" in (data.get("rel") or "").lower().split():
             href = data.get("href") or ""
