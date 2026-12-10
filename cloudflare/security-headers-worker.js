@@ -94,6 +94,7 @@ export default {
 
     const htmlRequest = isHtmlPath(originUrl.pathname);
     const originHeaders = new Headers(request.headers);
+    originHeaders.delete("host");
 
     if (htmlRequest) {
       originHeaders.delete("if-none-match");
