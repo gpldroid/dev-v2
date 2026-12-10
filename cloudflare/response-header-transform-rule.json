@@ -1,0 +1,38 @@
+{
+  "name": "Larache response security headers",
+  "description": "Enforce static browser security headers after origin response processing for larache.xyz.",
+  "kind": "zone",
+  "phase": "http_response_headers_transform",
+  "rules": [
+    {
+      "ref": "larache_response_security_headers",
+      "description": "Enforce static browser security headers after origin response processing.",
+      "expression": "true",
+      "action": "rewrite",
+      "action_parameters": {
+        "headers": {
+          "Permissions-Policy": {
+            "operation": "set",
+            "value": "camera=(), geolocation=(), microphone=()"
+          },
+          "Referrer-Policy": {
+            "operation": "set",
+            "value": "strict-origin-when-cross-origin"
+          },
+          "Strict-Transport-Security": {
+            "operation": "set",
+            "value": "max-age=31536000"
+          },
+          "X-Content-Type-Options": {
+            "operation": "set",
+            "value": "nosniff"
+          },
+          "X-Frame-Options": {
+            "operation": "set",
+            "value": "DENY"
+          }
+        }
+      }
+    }
+  ]
+}

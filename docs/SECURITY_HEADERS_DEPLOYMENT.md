@@ -29,6 +29,9 @@ CSP تستخدم nonce للسكربتات الموجودة في HTML، مع قا
 ## ملفات المصدر
 
 - Worker source: `cloudflare/security-headers-worker.js`
+- Worker deployment script: `cloudflare/deploy-worker.sh`
+- Response Header Transform rule source: `cloudflare/response-header-transform-rule.json`
+- Production route inventory: `cloudflare/worker-routes.json`
 - Worker name: `larache-security-headers`
 - Canonical origin: `https://larache.xyz`
 - Production routes: `larache.xyz/*` و`www.larache.xyz/*`
@@ -66,6 +69,16 @@ CSP تستخدم nonce للسكربتات الموجودة في HTML، مع قا
 رابط الاختبار الناجح: https://github.com/gpldroid/dev-v2/actions/runs/48651940022
 
 يجب الاستمرار في مراجعة Console بصرياً بعد أي تغيير في مكتبات الإعلانات أو سكربتات المنصة. اختبار CI يتحقق من الاستجابات والـ headers، لكنه لا يحل محل فحص بصري كامل لكل الصفحات. قياس PageSpeed/Lighthouse ما زال منفصلاً ولم تُعلن له درجة.
+
+## إعادة نشر Worker من المستودع
+
+بعد توفير متغيري البيئة `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` باستخدام Token محدود الصلاحيات، نفّذ من جذر المستودع:
+
+```bash
+bash cloudflare/deploy-worker.sh
+```
+
+هذا السكربت يرفع ملف Worker فقط؛ لا يغيّر DNS أو مسارات Zone أو قواعد Response Header Transform. تبقى تغييرات DNS والمسارات وقاعدة الترويسات خطوات منفصلة موثقة لتجنب تغيير حركة المرور دون مراجعة.
 
 ## التراجع
 
