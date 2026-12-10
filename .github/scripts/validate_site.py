@@ -28,6 +28,9 @@ class PageParser(HTMLParser):
         self.tab_bar_links = 0
         self.in_tab_bar = False
         self.missing_image_alt = 0
+        self.h1_count = 0
+        self.stylesheet_hrefs: list[str] = []
+        self.in_noscript = False
         self.tajawal_stylesheets = 0
         self.og_image = ""
         self.language = ""
@@ -46,6 +49,10 @@ class PageParser(HTMLParser):
             self.ids.add(element_id)
         if tag == "main":
             self.main_count += 1
+        if tag == "h1":
+            self.h1_count += 1
+        if tag == "noscript":
+            self.in_noscript = True
         if tag == "header":
             self.header_count += 1
         if tag == "footer":
@@ -55,12 +62,14 @@ class PageParser(HTMLParser):
             self.in_tab_bar = True
         if tag == "a" and self.in_tab_bar:
             self.tab_bar_links += 1
-        if tag == "img" and not (data.get("alt") or "").strip():
+        if tag == "img" and "alt" not in data:
             self.missing_image_alt += 1
         if tag == "link" and "fonts.googleapis.com/css2?family=Tajawal" in (data.get("href") or ""):
             self.tajawal_stylesheets += 1
         if tag == "link" and "stylesheet" in (data.get("rel") or "").lower().split():
             href = data.get("href") or ""
+            if href and not self.in_noscript:
+                self.stylesheet_hrefs.append(href)
             if href.startswith("/assets/css/"):
                 self.site_stylesheets.append(href)
         if tag == "meta" and data.get("property") == "og:image":
@@ -87,6 +96,8 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "nav" and self.in_tab_bar:
             self.in_tab_bar = False
+        if tag == "noscript":
+            self.in_noscript = False
         if tag == "title":
             self._collect_title = False
         if tag == "script":
@@ -122,6 +133,13 @@ for file_path in html_files:
         fail(f"{relative}: expected exactly one site stylesheet at /assets/css/style.css; found {parser.site_stylesheets}")
     if parser.duplicates:
         fail(f"{relative}: duplicate id(s): {', '.join(sorted(parser.duplicates))}")
+    repeated_stylesheets = sorted({href for href in parser.stylesheet_hrefs if parser.stylesheet_hrefs.count(href) > 1})
+    if repeated_stylesheets:
+        fail(f"{relative}: duplicate active stylesheet(s): {', '.join(repeated_stylesheets)}")
+    if parser.h1_count != 1:
+        fail(f"{relative}: expected exactly one <h1>, found {parser.h1_count}")
+    if parser.missing_image_alt:
+        fail(f"{relative}: image(s) missing the alt attribute ({parser.missing_image_alt})")
     if not parser.title_text.strip():
         fail(f"{relative}: missing non-empty <title>")
     if relative != "404.html" and not parser.description.strip():
@@ -137,8 +155,6 @@ for file_path in html_files:
             fail(f"{relative}: skip navigation target #main is missing")
         if parser.tajawal_stylesheets != 1:
             fail(f"{relative}: expected exactly one Tajawal font stylesheet")
-    if relative.startswith("blog/") and parser.missing_image_alt:
-        fail(f"{relative}: image(s) missing descriptive alt text")
     if relative.startswith("blog/articles/"):
         slug = Path(relative).stem
         expected_image = f"/assets/images/blog/articles/{slug}.svg"
@@ -198,6 +214,8 @@ try:
         value = (location.text or "").strip()
         if not value.startswith(BASE_URL + "/") and value != BASE_URL:
             fail(f"sitemap.xml: unexpected URL {value}")
+        if value in sitemap_urls:
+            fail(f"sitemap.xml: duplicate URL {value}")
         sitemap_urls.add(value)
     expected_urls = {BASE_URL + ("/" if relative == "index.html" else ("/blog/" if relative == "blog/index.html" else f"/{relative}")) for relative in parsed if relative != "404.html"}
     for missing in sorted(expected_urls - sitemap_urls):
@@ -207,9 +225,12 @@ try:
 except (OSError, ET.ParseError) as exc:
     fail(f"sitemap.xml: invalid or unreadable ({exc})")
 
-robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-if "Sitemap: https://larache.xyz/sitemap.xml" not in robots:
-    fail("robots.txt: sitemap declaration is missing")
+try:
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if "Sitemap: https://larache.xyz/sitemap.xml" not in robots:
+        fail("robots.txt: sitemap declaration is missing")
+except (OSError, UnicodeError) as exc:
+    fail(f"robots.txt: invalid or unreadable ({exc})")
 
 if errors:
     print(f"Site validation failed with {len(errors)} error(s).")
