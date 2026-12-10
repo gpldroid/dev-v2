@@ -39,6 +39,7 @@
 - [WordPress performance guide](https://larache.xyz/guide-wordpress-performance.html)
 - [WordPress security guide](https://larache.xyz/guide-wordpress-security.html)
 - [Cloudflare caching guide](https://larache.xyz/guide-cloudflare-cache.html)
+- [GitHub Pages security headers with Cloudflare Worker](https://larache.xyz/blog/articles/${slug}.html)
 
 ## Editorial and factual notes
 
