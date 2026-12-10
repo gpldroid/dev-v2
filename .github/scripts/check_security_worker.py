@@ -77,8 +77,8 @@ def main() -> int:
     )
     require("max-age=60" in header_map.get("cache-control", ""), "HTML cache policy must be nonce-safe")
 
-    css_status, css_headers, _ = fetch("/assets/css/style.css")
-    require(css_status == 200, f"CSS returned HTTP {css_status}")
+    css_status, css_headers, css_body = fetch("/assets/css/style.css")
+    require(css_status == 200, f"CSS returned HTTP {css_status}; headers={dict(css_headers.items())}; body={css_body[:240]!r}")
     check_headers(css_headers)
 
     missing_status, missing_headers, _ = fetch("/__security-worker-smoke-test-missing-page__.html")
