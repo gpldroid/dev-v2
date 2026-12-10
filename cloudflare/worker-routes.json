@@ -1,0 +1,26 @@
+{
+  "script": "larache-security-headers",
+  "routes": [
+    "larache.xyz/*",
+    "www.larache.xyz/*"
+  ],
+  "canonical_origin": "https://larache.xyz",
+  "workers_dev_preview": {
+    "enabled": true,
+    "robots": "noindex, nofollow"
+  },
+  "dns_proxy": {
+    "proxied_web_records": [
+      "larache.xyz A (all four GitHub Pages addresses)",
+      "www.larache.xyz CNAME"
+    ],
+    "dns_only_records": [
+      "MX",
+      "TXT",
+      "SPF",
+      "DKIM",
+      "DMARC",
+      "verification records"
+    ]
+  }
+}

@@ -24,6 +24,8 @@
 - .github/scripts/validate_site.py: فحص HTML والروابط وSEO وPWA وsitemap.
 - .github/workflows/site-quality.yml: فحوص GitHub Actions.
 - cloudflare/security-headers-worker.js: مصدر طبقة ترويسات الأمان أمام GitHub Pages.
+- cloudflare/deploy-worker.sh: نشر Worker عبر Cloudflare API دون Wrangler.
+- cloudflare/response-header-transform-rule.json: نسخة قابلة للمراجعة من قاعدة الترويسات الثابتة.
 
 ## تشغيل محلي
 

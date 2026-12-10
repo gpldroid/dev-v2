@@ -1,5 +1,12 @@
 # سجل التغييرات — Larache Web Dev
 
+## [2026-12-10] — تثبيت إعدادات Cloudflare كملفات قابلة للمراجعة
+
+- إضافة نسخة JSON من Response Header Transform وقائمة مسارات Worker الإنتاجية.
+- إضافة سكربت نشر Worker عبر Cloudflare API مع متغيرات بيئة، دون حفظ أسرار أو تغيير DNS.
+- توسيع CI لفحص صياغة shell وملفات JSON الخاصة بإعدادات Cloudflare.
+
+
 ## [2026-12-10] — تفعيل طبقة الأمان الإنتاجية والتحقق منها
 
 - تفعيل Cloudflare Worker أمام GitHub Pages مع إبقاء GitHub Pages أصل الملفات الثابتة.
