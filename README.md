@@ -58,7 +58,7 @@ node --check assets/js/consent.js
 ## مكتبة المقالات
 
 - `/blog/` مكتبة قابلة للبحث والتصفية حسب 15 تصنيفاً.
-- 45 صفحة مقال مستقلة داخل `blog/articles/`، ولكل مقال غلاف SVG أصلي مستقل بنسبة 16:9 ومقاس 1200×675، مع بيانات Article وcanonical وOpen Graph.
+- 46 صفحة مقال مستقلة داخل `blog/articles/`، ولكل مقال غلاف SVG أصلي مستقل بنسبة 16:9 ومقاس 1200×675، مع بيانات Article وcanonical وOpen Graph.
 - بطاقات الصفحة الرئيسية ومكتبة المقالات تستخدم صورة المقال نفسه، ولا تعتمد على غلاف تصنيفي عام.
 - توحيد Header وMobile Menu وFooter وMobile Tab Bar على جميع صفحات الموقع، مع ستة عناصر ثابتة في شريط الهاتف.
 - اعتماد خط Tajawal وحده للعربية، مع مقياس أحجام واستطالات سطرية وألوان ومسافات مشتركة في `assets/css/style.css`.
@@ -67,6 +67,13 @@ node --check assets/js/consent.js
 ## سير العمل
 
 استخدم فرعاً مستقلاً لكل مجموعة تغييرات، ثم افتح Pull Request إلى main. لا تدفع مباشرة إلى الفرع الرئيسي. بعد الدمج، تحقق من Site Quality checks ومن GitHub Pages deployment، ثم اختبر النطاق https://larache.xyz.
+
+## النشر والاستضافة
+
+- النشر الإنتاجي عبر **GitHub Pages** من الفرع `main`، مع النطاق المخصص `larache.xyz` المحفوظ في `CNAME`.
+- لا يعتمد تشغيل الموقع أو بناؤه على Cloudflare Workers أو Wrangler أو أي build runtime؛ الموقع ملفات ثابتة HTML/CSS/JavaScript.
+- صفحات Cloudflare الموجودة ضمن المنصات والأدلة والمقالات محتوى تعليمي فقط، وليست وصفاً لمنصة استضافة الموقع.
+- بعد كل دمج، راجع `Site quality checks` و`pages build and deployment` في GitHub Actions، ثم اختبر النطاق الحي.
 
 ## روابط المشروع
 
