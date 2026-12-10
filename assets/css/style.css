@@ -2000,3 +2000,20 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   .tab-bar a { font-size: .62rem !important; }
   .tab-bar a i { font-size: 1.3rem !important; }
 }
+
+/* Enforce device-width visibility for the injected mobile tab bar. */
+@media (min-width: 981px) {
+  .tab-bar {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (max-width: 980px) {
+  .tab-bar {
+    display: grid !important;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
