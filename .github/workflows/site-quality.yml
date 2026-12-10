@@ -30,3 +30,6 @@ jobs:
           node --check assets/js/app.js
           node --check assets/js/consent.js
           node --check cloudflare/security-headers-worker.js
+
+      - name: Smoke-test deployed security headers Worker
+        run: python3 .github/scripts/check_security_worker.py
