@@ -83,10 +83,8 @@ if(form)form.addEventListener('submit',event=>{
   const service=String(data.get('service')||'').trim();
   const message=String(data.get('message')||'').trim();
   if(!name||!message){form.reportValidity();return;}
-  const subject='طلب مشروع جديد من '+name+' - Larache Web Dev';
-  const body=['مرحباً Larache Web Dev،','الاسم: '+name,'الخدمة: '+service,'التفاصيل: '+message,'','تم تجهيز هذه الرسالة من نموذج التواصل على larache.xyz.'].join('\\n');
-  const mailto='mailto:info@larache.xyz?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  window.location.href=mailto;
+  const text=['مرحباً Larache Web Dev،','الاسم: '+name,'الخدمة: '+service,'التفاصيل: '+message].join('\n');
+  window.open('https://wa.me/212783539816?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
 });
 
 const year=$('#year');
