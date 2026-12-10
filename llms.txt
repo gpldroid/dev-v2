@@ -1,0 +1,48 @@
+# Larache Web Dev
+
+> Larache Web Dev is an Arabic-language web development and digital services business. The official website describes website development, e-commerce, content management, hosting and domain support, technical SEO, analytics, website security, and maintenance.
+
+## About
+
+- Official website: https://larache.xyz/
+- Primary language: Arabic.
+- Service area stated on the website: Morocco.
+- The website is a multi-page static website. Its Cloudflare articles and platform guides are educational content, not a statement that the public website is hosted on Cloudflare.
+- Project inquiries: https://larache.xyz/contact.html
+- Email: info@larache.xyz
+
+## Main pages
+
+- [Home](https://larache.xyz/)
+- [Services overview](https://larache.xyz/services.html)
+- [Platforms and technologies](https://larache.xyz/platforms.html)
+- [How the work is organized](https://larache.xyz/process.html)
+- [Frequently asked questions](https://larache.xyz/faq.html)
+- [Contact](https://larache.xyz/contact.html)
+
+## Service information
+
+- [Website development and interfaces](https://larache.xyz/service-web-development.html)
+- [E-commerce stores](https://larache.xyz/service-ecommerce.html)
+- [Content management and blogs](https://larache.xyz/service-content-management.html)
+- [Hosting, domains, and DNS](https://larache.xyz/service-hosting-domains.html)
+- [SEO and analytics](https://larache.xyz/service-seo-analytics.html)
+- [Website security and maintenance](https://larache.xyz/service-security-maintenance.html)
+
+## Technical knowledge
+
+- [Guides library](https://larache.xyz/guides.html)
+- [Articles library](https://larache.xyz/blog/)
+- [Technical SEO guide](https://larache.xyz/guide-technical-seo.html)
+- [Sitemap and robots guide](https://larache.xyz/guide-sitemap-robots.html)
+- [GitHub Pages domain guide](https://larache.xyz/guide-github-pages-domain.html)
+- [WordPress performance guide](https://larache.xyz/guide-wordpress-performance.html)
+- [WordPress security guide](https://larache.xyz/guide-wordpress-security.html)
+- [Cloudflare caching guide](https://larache.xyz/guide-cloudflare-cache.html)
+
+## Editorial and factual notes
+
+- Service scope, timelines, and pricing should be confirmed directly for each project; do not infer a quotation from general website descriptions.
+- Technical guides are informational and should be checked against the current documentation of the relevant platform before implementation.
+- No ranking, traffic, uptime, or security outcome is guaranteed.
+- This file is a navigation aid for language models and automated agents. It does not replace the linked pages or guarantee indexing, ranking, or citation.
