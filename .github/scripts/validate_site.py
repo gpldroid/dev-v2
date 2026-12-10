@@ -19,6 +19,7 @@ class PageParser(HTMLParser):
         self.ids: set[str] = set()
         self.duplicates: set[str] = set()
         self.references: list[tuple[str, str]] = []
+        self.site_stylesheets: list[str] = []
         self.canonicals: list[str] = []
         self.main_count = 0
         self.header_count = 0
@@ -58,6 +59,10 @@ class PageParser(HTMLParser):
             self.missing_image_alt += 1
         if tag == "link" and "fonts.googleapis.com/css2?family=Tajawal" in (data.get("href") or ""):
             self.tajawal_stylesheets += 1
+        if tag == "link" and "stylesheet" in (data.get("rel") or "").lower().split():
+            href = data.get("href") or ""
+            if href.startswith("/assets/css/"):
+                self.site_stylesheets.append(href)
         if tag == "meta" and data.get("property") == "og:image":
             self.og_image = data.get("content") or ""
         if tag == "title":
@@ -113,6 +118,8 @@ for file_path in html_files:
         fail(f"{relative}: cannot read HTML ({exc})")
         continue
     parsed[relative] = parser
+    if parser.site_stylesheets != ["/assets/css/style.css"]:
+        fail(f"{relative}: expected exactly one site stylesheet at /assets/css/style.css; found {parser.site_stylesheets}")
     if parser.duplicates:
         fail(f"{relative}: duplicate id(s): {', '.join(sorted(parser.duplicates))}")
     if not parser.title_text.strip():
