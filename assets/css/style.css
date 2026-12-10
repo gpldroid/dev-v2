@@ -362,7 +362,7 @@ box-shadow: var(--shadow-glow);
 
 .btn-primary:hover {
 transform: translateY(-3px);
-box-shadow: 0 10px 25px rgba(212, 175, 55, 0.28);
+box-shadow: 0 10px 25px rgba(255, 75, 31, 0.28);
 }
 
 .btn-ghost {
@@ -1552,20 +1552,20 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
 
 @keyframes laracheGoldIconGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 3px rgba(212, 175, 55, 0.3));
+    filter: drop-shadow(0 0 3px rgba(255, 75, 31, 0.3));
   }
   50% {
     filter:
-      drop-shadow(0 0 5px rgba(212, 175, 55, 0.52))
-      drop-shadow(0 0 9px rgba(212, 175, 55, 0.28));
+      drop-shadow(0 0 5px rgba(255, 75, 31, 0.52))
+      drop-shadow(0 0 9px rgba(255, 75, 31, 0.28));
   }
 }
 
 .tab-bar a i {
   color: var(--brand-gold);
   text-shadow:
-    0 0 7px rgba(212, 175, 55, 0.38),
-    0 0 13px rgba(212, 175, 55, 0.18);
+    0 0 7px rgba(255, 75, 31, 0.38),
+    0 0 13px rgba(255, 75, 31, 0.18);
   animation: laracheGoldIconGlow 7s ease-in-out infinite;
 }
 
@@ -1583,8 +1583,8 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
 .tab-bar a.active i {
   color: var(--brand-gold);
   text-shadow:
-    0 0 8px rgba(212, 175, 55, 0.62),
-    0 0 15px rgba(212, 175, 55, 0.38);
+    0 0 8px rgba(255, 75, 31, 0.62),
+    0 0 15px rgba(255, 75, 31, 0.38);
 }
 
 /* Social links and the floating contact shortcut. */
@@ -1827,7 +1827,7 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   align-items: stretch;
   gap: 5px;
   padding: 9px 8px;
-  border: 1px solid rgba(212, 175, 55, 0.42);
+  border: 1px solid rgba(255, 75, 31, 0.42);
   background: rgba(8, 8, 8, 0.96);
   box-shadow:
     0 14px 40px rgba(0, 0, 0, 0.62),
@@ -1857,8 +1857,8 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   font-size: 1.42rem;
   line-height: 1;
   text-shadow:
-    0 0 7px rgba(212, 175, 55, 0.42),
-    0 0 14px rgba(212, 175, 55, 0.2);
+    0 0 7px rgba(255, 75, 31, 0.42),
+    0 0 14px rgba(255, 75, 31, 0.2);
   animation: laracheGoldIconGlow 7s ease-in-out infinite;
 }
 
@@ -1870,13 +1870,13 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   color: #fff4cf;
   background: linear-gradient(
     135deg,
-    rgba(212, 175, 55, 0.18),
+    rgba(255, 75, 31, 0.18),
     rgba(34, 211, 238, 0.09),
     rgba(167, 139, 250, 0.1)
   );
   box-shadow:
-    inset 0 0 0 1px rgba(212, 175, 55, 0.42),
-    0 0 15px rgba(212, 175, 55, 0.12),
+    inset 0 0 0 1px rgba(255, 75, 31, 0.42),
+    0 0 15px rgba(255, 75, 31, 0.12),
     0 0 18px rgba(34, 211, 238, 0.07);
 }
 
@@ -1884,7 +1884,7 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   color: #ff8a52;
   text-shadow:
     0 0 8px rgba(240, 207, 101, 0.68),
-    0 0 16px rgba(212, 175, 55, 0.4);
+    0 0 16px rgba(255, 75, 31, 0.4);
 }
 
 .tab-bar a:focus-visible {
@@ -1936,3 +1936,12 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   }
 }
 
+
+
+/* Orange-chrome editorial artwork treatment */
+.article-thumb,
+.editorial-cover,
+.article-hero img {
+  filter: hue-rotate(-20deg) saturate(1.22) contrast(1.04);
+}
+.header .brand img { border-radius: 50%; }
