@@ -24,7 +24,7 @@ Browser
 | X-Frame-Options | DENY |
 | Strict-Transport-Security | max-age=31536000 دون includeSubDomains أو preload |
 
-CSP تسمح بمصادر الخطوط والأيقونات وإعلانات Google المستخدمة في الموقع. تستخدم nonce مع strict-dynamic للسكربتات حتى لا نضطر إلى السماح بـ unsafe-inline للـ JavaScript. تبقى inline styles مسموحة مؤقتاً لأن صفحات الموقع تحتوي على style attributes؛ يمكن إزالة ذلك بعد نقل الأنماط المضمنة إلى CSS مشترك.
+CSP تستخدم nonce للسكربتات الموجودة في HTML، مع قائمة مصادر محددة للسكربتات الخارجية. تتضمن القائمة مصدر Cloudflare Insights والـ bridge الذي تضيفه المنصة إلى صفحات النطاق، إضافة إلى مصادر Google Ads. لا نستخدم strict-dynamic لأن بعض سكربتات المنصة تُحقن بعد مرور الاستجابة عبر Worker؛ السماح بمصادرها محدد بدلاً من فتح جميع مصادر HTTPS. تبقى inline styles مسموحة مؤقتاً لأن صفحات الموقع تحتوي على style attributes؛ يمكن إزالة ذلك بعد نقل الأنماط المضمنة إلى CSS مشترك.
 
 ## ملفات المصدر
 

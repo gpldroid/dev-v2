@@ -9,6 +9,7 @@ import sys
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
+from urllib.parse import urljoin, urlparse
 
 PREVIEW_URL = os.environ.get(
     "SECURITY_WORKER_URL",
@@ -88,9 +89,23 @@ def check_site(base_url: str, preview: bool) -> None:
     parser = ScriptNonceParser()
     parser.feed(body.decode("utf-8", errors="replace"))
     require(parser.scripts, f"{base_url} homepage has no script elements to validate")
+    disallowed_scripts = []
+    base_host = urlparse(base_url).hostname
+    for script in parser.scripts:
+        source = script.get("src")
+        if source is None:
+            if script.get("nonce") != csp_nonce.group(1):
+                disallowed_scripts.append(script)
+            continue
+        script_host = urlparse(urljoin(f"{base_url}/", source)).hostname
+        if script.get("nonce") != csp_nonce.group(1) and script_host not in {
+            base_host,
+            "static.cloudflareinsights.com",
+        }:
+            disallowed_scripts.append(script)
     require(
-        all(script.get("nonce") == csp_nonce.group(1) for script in parser.scripts),
-        f"{base_url} HTML script nonces do not match CSP nonce {csp_nonce.group(1)}; observed={parser.scripts}",
+        not disallowed_scripts,
+        f"{base_url} contains inline or external scripts outside the CSP nonce/source allowlist: {disallowed_scripts}",
     )
 
     css_status, css_headers, css_body, _ = fetch(base_url, "/assets/css/style.css")
