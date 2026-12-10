@@ -8,7 +8,7 @@
 - النطاق: https://larache.xyz
 - المستودع: https://github.com/gpldroid/dev-v2
 - الفرع الأساسي: `main`
-- نوع النشر: GitHub Pages مع نطاق مخصص محفوظ في `CNAME`.
+- أصل النشر: GitHub Pages من الفرع `main` مع النطاق المخصص المحفوظ في `CNAME`، وخلفه Cloudflare Worker كطبقة HTTP أمامية لترويسات الأمان.
 - طبيعة التطبيق: موقع ثابت متعدد الصفحات (HTML/CSS/Vanilla JavaScript).
 - اللغة والاتجاه: العربية RTL.
 - لا يوجد Node build pipeline أو `package.json` أو framework حالياً.
@@ -114,13 +114,15 @@ python3 -m http.server 8000
 
 ### GitHub Actions
 
-- `.github/workflows/site-quality.yml`: يشغّل validator و`node --check` عند push إلى `main` والفروع ذات البادئات المحددة، وعند Pull Request إلى `main`، وكذلك يدوياً.
+- `.github/workflows/site-quality.yml`: يشغّل validator و`node --check` واختبار Worker على preview والنطاق الإنتاجي، عند push إلى `main` والفروع ذات البادئات المحددة، وعند Pull Request إلى `main`، وكذلك يدوياً.
+- `cloudflare/security-headers-worker.js`: مصدر Worker الذي يضيف CSP nonce ويعيد تمرير طلبات الإنتاج إلى أصل GitHub Pages.
+- `docs/SECURITY_HEADERS_DEPLOYMENT.md`: إعداد Cloudflare Proxy والمسارات وقاعدة Response Header Transform وخطوات التحقق والتراجع.
 - `.github/workflows/create-initial-release.yml`: ينشئ release `v1.0.0` إذا لم يكن موجوداً بعد push إلى main.
 - GitHub Pages build/deployment يدار عبر تكامل Pages في إعدادات المستودع؛ لا تفترض أن نجاح فحص الجودة يعني أن النشر الحي اكتمل. راجع صفحة Actions وDeployments.
 
 ## التشغيل المحلي
 
-لا حاجة إلى تثبيت حزم. الموقع لا يستخدم Cloudflare Workers أو Wrangler للنشر؛ GitHub Pages هو مسار النشر الإنتاجي. صفحات Cloudflare داخل الموقع مواد توثيقية/تعليمية فقط.
+لا حاجة إلى تثبيت حزم أو build runtime. GitHub Pages ما زال يستضيف الملفات الثابتة، بينما يمر طلب HTTP العام عبر Cloudflare DNS Proxy وWorker `larache-security-headers` لإضافة ترويسات الأمان ثم إعادة الطلب إلى GitHub Pages. لا يستخدم الموقع Cloudflare Pages أو Wrangler في مسار النشر. صفحات Cloudflare داخل الموقع مواد توثيقية/تعليمية فقط.
 
 لا حاجة إلى تثبيت حزم. استخدم:
 

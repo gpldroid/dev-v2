@@ -33,31 +33,48 @@ CSP تستخدم nonce للسكربتات الموجودة في HTML، مع قا
 - Canonical origin: `https://larache.xyz`
 - Production routes: `larache.xyz/*` و`www.larache.xyz/*`
 
-## متطلبات تشغيل المسار الإنتاجي
+## الحالة الإنتاجية الحالية
 
-1. يجب أن تكون سجلات الويب فقط (سجلات A الأربعة للنطاق الجذري وسجل CNAME لـ www) مفعّلة عبر Cloudflare Proxy.
-2. يجب إبقاء سجلات MX وTXT وDKIM وSPF وDMARC وسجلات التحقق الأخرى DNS-only.
-3. يجب أن يكون SSL/TLS mode على Full (strict) مع شهادة أصل صالحة؛ إعداد النطاق الحالي كان Full (strict).
-4. ينشر Worker أولاً ويختبر على workers.dev قبل تفعيل مسارات الإنتاج.
-5. بعد التحقق، تُنشأ مسارات Worker ثم يُفعّل Proxy لسجلات الويب فقط.
+- Worker باسم `larache-security-headers` منشور ومفعّل.
+- المساران الإنتاجيان `larache.xyz/*` و`www.larache.xyz/*` مرتبطان بالـ Worker.
+- سجلات A الأربعة للنطاق الجذري وسجل CNAME لـ www تعمل عبر Cloudflare Proxy.
+- سجلات MX وTXT وDKIM وSPF وDMARC وسجلات التحقق الأخرى بقيت DNS-only دون تعديل.
+- GitHub Pages ما زال أصل الملفات الثابتة؛ لا يستخدم الموقع Cloudflare Pages.
+- SSL/TLS mode هو Full (strict).
+- Workers.dev preview مفعّل للاختبار ويعيد `X-Robots-Tag: noindex, nofollow`.
+- إعداد Zone `security_header` معطّل لتجنب قيم HSTS متعارضة؛ قاعدة Response Header Transform تفرض الترويسات الثابتة بعد معالجة الاستجابة، بينما يضيف Worker CSP الديناميكية.
 
-## الاختبار بعد النشر
+قاعدة Response Header Transform باسم `Larache response security headers` تفرض:
+- `X-Frame-Options: DENY`
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy: camera=(), geolocation=(), microphone=()`
+- `Strict-Transport-Security: max-age=31536000`
 
-- افتح `/` وصفحة خدمة وصفحة مقال وملف CSS وملف JS وصفحة 404.
-- تحقق من وجود كل ترويسات الأمان على استجابات HTML، بما فيها 404.
-- تأكد من أن www يعيد 301 إلى النطاق الجذري مع الاحتفاظ بالمسار والاستعلام.
-- تأكد من تحميل الخطوط والأيقونات والإعلانات وعدم وجود CSP violations في Console.
-- افحص HTML وتأكد أن كل عنصر script يحمل nonce يطابق قيمة nonce في CSP.
-- أعد اختبار GitHub Pages origin عند الحاجة للتأكد أن محتوى الموقع لا يتغير.
-- اختبر PageSpeed/Lighthouse على الهاتف والحاسوب بعد استقرار المسار؛ لا تفترض تحسن الأداء من مجرد إضافة Worker.
+لا تستخدم `includeSubDomains` أو `preload` لأن جميع النطاقات الفرعية لم تخضع لجرد HTTPS.
+
+## التحقق الإنتاجي المنفذ
+
+نجح GitHub Actions في تشغيل اختبار Worker على كل من preview والنطاق الإنتاجي:
+- الصفحة الرئيسية تعيد HTTP 200 وتحمل CSP nonce.
+- جميع السكربتات المضمنة تحمل nonce مطابقاً لـ CSP؛ سكربتات المنصة الخارجية المعروفة مسموح بها من خلال قائمة مصادر محددة.
+- ملف CSS يعيد HTTP 200.
+- صفحة غير موجودة تعيد HTTP 404 مع ترويسات الأمان.
+- www يعيد 301 إلى النطاق الجذري مع الحفاظ على المسار والاستعلام.
+- تم التحقق من القيم الخمس الثابتة وHSTS على النطاق الإنتاجي.
+
+رابط الاختبار الناجح: https://github.com/gpldroid/dev-v2/actions/runs/48651940022
+
+يجب الاستمرار في مراجعة Console بصرياً بعد أي تغيير في مكتبات الإعلانات أو سكربتات المنصة. اختبار CI يتحقق من الاستجابات والـ headers، لكنه لا يحل محل فحص بصري كامل لكل الصفحات. قياس PageSpeed/Lighthouse ما زال منفصلاً ولم تُعلن له درجة.
 
 ## التراجع
 
-1. احذف مساري Worker من إعدادات Zone أو عطّلهما.
+1. احذف مساري Worker `larache.xyz/*` و`www.larache.xyz/*` من Zone.
 2. أعد سجلات A الأربعة وسجل www إلى DNS-only؛ لا تعدّل قيم IP أو CNAME.
-3. اترك GitHub Pages كما هو؛ فهو الأصل الذي يخدم المحتوى.
-4. أعد التحقق من النطاق الجذري وwww وHTTPS.
-5. لا تحذف Worker أو مصدره قبل التأكد من عودة المرور إلى GitHub Pages.
+3. احذف قاعدة Response Header Transform المسماة `Larache response security headers` إذا كان التراجع كاملاً مطلوباً.
+4. اترك GitHub Pages كما هو؛ فهو أصل المحتوى.
+5. أعد التحقق من النطاق الجذري وwww وHTTPS.
+6. لا تحذف Worker أو مصدره قبل التأكد من عودة المرور إلى GitHub Pages.
 
 ## حدود الحماية
 
