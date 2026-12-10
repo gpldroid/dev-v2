@@ -28,11 +28,11 @@ REQUIRED_HEADERS = (
 class ScriptNonceParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
-        self.nonces: list[str | None] = []
+        self.scripts: list[dict[str, str | None]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag.lower() == "script":
-            self.nonces.append(dict(attrs).get("nonce"))
+            self.scripts.append(dict(attrs))
 
 
 class NoRedirectHandler(HTTPRedirectHandler):
@@ -87,10 +87,10 @@ def check_site(base_url: str, preview: bool) -> None:
     require(csp_nonce is not None, f"{base_url} CSP nonce was not found")
     parser = ScriptNonceParser()
     parser.feed(body.decode("utf-8", errors="replace"))
-    require(parser.nonces, f"{base_url} homepage has no script elements to validate")
+    require(parser.scripts, f"{base_url} homepage has no script elements to validate")
     require(
-        all(nonce == csp_nonce.group(1) for nonce in parser.nonces),
-        f"{base_url} HTML script nonces do not match CSP nonce {csp_nonce.group(1)}; observed={parser.nonces}",
+        all(script.get("nonce") == csp_nonce.group(1) for script in parser.scripts),
+        f"{base_url} HTML script nonces do not match CSP nonce {csp_nonce.group(1)}; observed={parser.scripts}",
     )
 
     css_status, css_headers, css_body, _ = fetch(base_url, "/assets/css/style.css")
