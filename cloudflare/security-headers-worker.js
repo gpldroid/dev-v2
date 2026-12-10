@@ -9,11 +9,13 @@ function createNonce() {
 }
 
 function createContentSecurityPolicy(nonce, allowInlineFallback = false) {
+  const scriptSources =
+    "'self' https://static.cloudflareinsights.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://www.googletagservices.com https://cdnjs.cloudflare.com";
   const scriptPolicy = nonce
-    ? `'nonce-${nonce}' 'strict-dynamic' 'self' https:`
+    ? `'nonce-${nonce}' ${scriptSources}`
     : allowInlineFallback
-      ? `'unsafe-inline' 'self' https:`
-      : `'self' https:`;
+      ? `'unsafe-inline' ${scriptSources}`
+      : scriptSources;
 
   return [
     "default-src 'self'",
