@@ -2,7 +2,7 @@
 
 الموقع الرسمي: https://larache.xyz — المستودع: https://github.com/gpldroid/dev-v2.
 
-موقع عربي ثابت متعدد الصفحات، مبني باستخدام HTML5 وCSS3 وVanilla JavaScript دون إطار عمل أو مدير حزم. الواجهة RTL والهوية البصرية فحمية وبرتقالية محمرة وفضية، والنشر عبر GitHub Pages مع النطاق المخصص.
+موقع عربي ثابت متعدد الصفحات، مبني باستخدام HTML5 وCSS3 وVanilla JavaScript دون إطار عمل أو مدير حزم. الواجهة RTL والهوية البصرية فحمية وبرتقالية محمرة وفضية. GitHub Pages هو أصل الملفات الثابتة، وCloudflare Worker طبقة HTTP أمامية لترويسات الأمان فقط.
 
 ## أقسام الموقع
 
@@ -23,6 +23,7 @@
 - sitemap.xml وrobots.txt: ملفات محركات البحث.
 - .github/scripts/validate_site.py: فحص HTML والروابط وSEO وPWA وsitemap.
 - .github/workflows/site-quality.yml: فحوص GitHub Actions.
+- cloudflare/security-headers-worker.js: مصدر طبقة ترويسات الأمان أمام GitHub Pages.
 
 ## تشغيل محلي
 
@@ -76,9 +77,10 @@ node --check assets/js/consent.js
 
 ## النشر والاستضافة
 
-- النشر الإنتاجي عبر **GitHub Pages** من الفرع `main`، مع النطاق المخصص `larache.xyz` المحفوظ في `CNAME`.
-- لا يعتمد تشغيل الموقع أو بناؤه على Cloudflare Workers أو Wrangler أو أي build runtime؛ الموقع ملفات ثابتة HTML/CSS/JavaScript.
-- صفحات Cloudflare الموجودة ضمن المنصات والأدلة والمقالات محتوى تعليمي فقط، وليست وصفاً لمنصة استضافة الموقع.
+- نشر الملفات الثابتة عبر **GitHub Pages** من الفرع `main`، مع النطاق المخصص `larache.xyz` المحفوظ في `CNAME`.
+- يمر مرور HTTP العام عبر Cloudflare DNS Proxy وWorker `larache-security-headers` لإضافة ترويسات الأمان ثم تمرير الطلب إلى GitHub Pages. هذا ليس Cloudflare Pages ولا ينقل ملفات الموقع إلى Cloudflare.
+- سجلات الويب فقط (A للنطاق الجذري وCNAME لـ www) مفعّلة عبر Proxy؛ سجلات البريد وDKIM وSPF وDMARC وسجلات التحقق تبقى DNS-only.
+- صفحات Cloudflare الموجودة ضمن المنصات والأدلة والمقالات محتوى تعليمي مستقل عن طبقة Proxy.
 - بعد كل دمج، راجع `Site quality checks` و`pages build and deployment` في GitHub Actions، ثم اختبر النطاق الحي.
 
 ## روابط المشروع
@@ -86,5 +88,7 @@ node --check assets/js/consent.js
 - CHANGELOG.md
 - CONTRIBUTING.md
 - docs/PROJECT_CONTEXT.md
+- docs/SECURITY_HEADERS_DEPLOYMENT.md
+- docs/AI_VISIBILITY_PLAN.md
 
 © 2026 Larache Web Dev.
