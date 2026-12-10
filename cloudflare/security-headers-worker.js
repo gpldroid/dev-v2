@@ -8,10 +8,12 @@ function createNonce() {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-function createContentSecurityPolicy(nonce) {
+function createContentSecurityPolicy(nonce, allowInlineFallback = false) {
   const scriptPolicy = nonce
     ? `'nonce-${nonce}' 'strict-dynamic' 'self' https:`
-    : `'self' https:`;
+    : allowInlineFallback
+      ? `'unsafe-inline' 'self' https:`
+      : `'self' https:`;
 
   return [
     "default-src 'self'",
@@ -31,9 +33,9 @@ function createContentSecurityPolicy(nonce) {
   ].join("; ");
 }
 
-function addSecurityHeaders(response, nonce, isPreview = false) {
+function addSecurityHeaders(response, nonce, isPreview = false, allowInlineFallback = false) {
   const headers = new Headers(response.headers);
-  headers.set("Content-Security-Policy", createContentSecurityPolicy(nonce));
+  headers.set("Content-Security-Policy", createContentSecurityPolicy(nonce, allowInlineFallback));
   headers.set("Permissions-Policy", "camera=(), geolocation=(), microphone=()");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("X-Content-Type-Options", "nosniff");
@@ -93,22 +95,27 @@ export default {
     originUrl.port = "";
 
     const htmlRequest = isHtmlPath(originUrl.pathname);
-    const originHeaders = new Headers(request.headers);
-    originHeaders.delete("host");
+    let originRequest = request;
 
-    if (htmlRequest) {
-      originHeaders.delete("if-none-match");
-      originHeaders.delete("if-modified-since");
+    if (isPreview) {
+      const originHeaders = new Headers(request.headers);
+      originHeaders.delete("host");
+      if (htmlRequest) {
+        originHeaders.delete("if-none-match");
+        originHeaders.delete("if-modified-since");
+      }
+      originRequest = new Request(originUrl.toString(), {
+        method: request.method,
+        headers: originHeaders,
+        redirect: "follow",
+      });
     }
-
-    const originRequest = new Request(originUrl.toString(), {
-      method: request.method,
-      headers: originHeaders,
-      redirect: "follow",
-    });
 
     let originResponse;
     try {
+      // On a production Route, fetch the original incoming Request so Cloudflare
+      // forwards it to the configured origin instead of re-entering this Route.
+      // The workers.dev preview uses an explicit request to the public origin.
       originResponse = await fetch(originRequest);
     } catch {
       return addSecurityHeaders(
@@ -141,7 +148,8 @@ export default {
         .transform(originResponse);
     }
 
-    const securedResponse = addSecurityHeaders(response, nonce, isPreview);
+    const isHtmlRevalidation = htmlRequest && originResponse.status === 304;
+    const securedResponse = addSecurityHeaders(response, nonce, isPreview, isHtmlRevalidation);
     const finalHeaders = new Headers(securedResponse.headers);
 
     if (shouldRewriteHtml) {
