@@ -103,6 +103,32 @@
     }
   });
 
+  function explainEmailAuthError(error) {
+    console.error("Larache email sign-in failed", {
+      code: error?.code, status: error?.status, name: error?.name,
+      message: error?.message, cause: error?.cause
+    });
+    const code = String(error?.code || "").toLowerCase();
+    const message = String(error?.message || "");
+    if (code === "invalid_credentials" || /invalid login credentials/i.test(message)) {
+      return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+    }
+    if (code === "email_not_confirmed" || /email not confirmed/i.test(message)) {
+      return "هذا البريد غير مؤكّد في Supabase Auth. أكّد البريد أولاً ثم أعد المحاولة.";
+    }
+    if (/email logins are disabled|email provider is disabled|email sign.?in.*disabled/i.test(message)) {
+      return "تسجيل الدخول بالبريد معطّل في إعدادات Supabase. فعّل Email provider من Authentication → Sign In / Providers.";
+    }
+    if (code === "too_many_requests" || /rate limit|too many requests/i.test(message)) {
+      return "تجاوزت محاولات تسجيل الدخول المسموح بها مؤقتاً. انتظر قليلاً ثم أعد المحاولة.";
+    }
+    if (/failed to fetch|networkerror|load failed/i.test(message)) {
+      return "تعذر الاتصال بخدمة Supabase. تحقق من الاتصال بالإنترنت أو حظر الطلبات.";
+    }
+    const diagnostic = code || (error?.status ? "HTTP " + error.status : "AUTH_ERROR");
+    return "رفض Supabase تسجيل الدخول (" + diagnostic + "). افتح Console في المتصفح لمعرفة تفاصيل الخطأ.";
+  }
+
   $("emailLoginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = $("emailLogin");
@@ -116,18 +142,23 @@
     button.disabled = true;
     button.textContent = "جارٍ التحقق من بيانات الدخول…";
     $("loginMessage").textContent = "";
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
-    button.disabled = false;
-    button.textContent = "تسجيل الدخول بالبريد الإلكتروني";
-
-    if (error || !data?.user) {
-      const invalidCredentials = /invalid login credentials/i.test(error?.message || "");
-      $("loginMessage").textContent = invalidCredentials
-        ? "البريد الإلكتروني أو كلمة المرور غير صحيحة."
-        : "تعذر تسجيل الدخول بالبريد الإلكتروني. تحقق من إعداد Supabase وحاول مجدداً.";
-      return;
+    try {
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error) {
+        $("loginMessage").textContent = explainEmailAuthError(error);
+        return;
+      }
+      if (!data?.user) {
+        $("loginMessage").textContent = "لم يُرجع Supabase مستخدماً بعد تسجيل الدخول. أعد المحاولة.";
+        return;
+      }
+      await verifyMember(data.user, "البريد الإلكتروني");
+    } catch (error) {
+      $("loginMessage").textContent = explainEmailAuthError(error);
+    } finally {
+      button.disabled = false;
+      button.textContent = "تسجيل الدخول بالبريد الإلكتروني";
     }
-    await verifyMember(data.user, "البريد الإلكتروني");
   });
 
   $("signOut").addEventListener("click", async () => {
