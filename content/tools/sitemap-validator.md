@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "فاحص Sitemap XML"
 description: "تحقق من صحة XML وعدد روابط خريطة الموقع."
 tool: "sitemap-validator"
