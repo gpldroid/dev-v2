@@ -1,6 +1,4 @@
 ---
-type: "tools"
-layout: "single"
 title: "مصغّر JavaScript"
 description: "قلّل المسافات والتعليقات في JavaScript محلياً."
 tool: "javascript-minifier"
@@ -9,7 +7,11 @@ category_label: "Developer"
 icon: "fa-js"
 weight: 9
 draft: false
+build:
+  list: never
 ---
 قلّل المسافات والتعليقات في JavaScript محلياً.
+
+<div class="tool-workspace" id="toolApp" data-tool="javascript-minifier"><div class="tool-loading">جارٍ تجهيز الأداة...</div></div>
 
 تعالج هذه الأداة المدخلات داخل متصفحك. راجع النتيجة قبل اعتمادها في موقعك.
