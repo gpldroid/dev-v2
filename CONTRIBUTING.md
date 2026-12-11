@@ -1,106 +1,84 @@
 # المساهمة والتطوير
 
-هذا المستودع يشغّل موقع Larache Web Dev الثابت. الهدف من هذا الدليل هو جعل التعديلات المستقبلية صغيرة، قابلة للمراجعة، وسهلة الرجوع إليها.
+هذا المستودع يشغّل موقع Larache Web Dev المبني باستخدام Hugo. الهدف هو إبقاء التغييرات محددة وقابلة للمراجعة والاختبار والرجوع.
 
-## 1. بيئة العمل
+## 1. المتطلبات
 
 - Git
-- Python 3 لتشغيل الموقع وفحص HTML والمراجع
-- Node.js لفحص syntax ملفات JavaScript
+- Hugo Extended (نسخة حديثة)
+- Python 3 لفاحص مخرجات Hugo
+- Node.js لفحص ملفات JavaScript
 - متصفح حديث للاختبار اليدوي
 
-لا يوجد `package.json` أو dependencies مطلوبة حالياً.
+لا يوجد `package.json` مطلوب لبناء الموقع.
 
 ## 2. إعداد نسخة محلية
 
 ```bash
 git clone https://github.com/gpldroid/dev-v2.git
 cd dev-v2
-python3 -m http.server 8000
+hugo server
 ```
 
-ثم افتح <http://localhost:8000>.
-
-## 3. سير العمل المقترح
+## 3. سير العمل
 
 ```bash
 git checkout main
 git pull origin main
-git checkout -b feat/short-feature-name
+git checkout -b docs/short-change-name
 ```
 
-استخدم بادئة مناسبة مثل `feat/` أو `fix/` أو `docs/` أو `maintenance/`. نفّذ تغييراً محدد النطاق، ثم شغّل الفحوصات، وبعدها ادفع الفرع وافتح Pull Request إلى `main`.
+استخدم بادئة مناسبة مثل `feat/` أو `fix/` أو `docs/` أو `maintenance/`. لا تدفع مباشرة إلى `main` في التغييرات الاعتيادية.
+
+## 4. بناء وفحوصات محلية
 
 ```bash
-git add .
-git commit -m "feat: describe the change"
-git push -u origin feat/short-feature-name
+hugo --minify --destination public
+mkdir -p public/admin
+cp -a static/admin/. public/admin/
+python .github/scripts/validate_hugo_output.py
+node --check static/admin/portal.js
+node --check static/admin/supabase-config.js
 ```
 
-لا تدفع مباشرة إلى `main` عند إجراء تغييرات اعتيادية.
+افحص الملفات الأساسية الناتجة في `public/admin/` عند تعديل لوحة الإدارة. شغّل أي فحوص إضافية يفرضها workflow الحالي.
 
-## 4. فحوصات إلزامية قبل Pull Request
+## 5. المحتوى والمسارات
 
-```bash
-python3 .github/scripts/validate_site.py
-node --check assets/js/app.js
-node --check assets/js/consent.js
-```
+- المحتوى التحريري محفوظ في `content/` بصيغة Markdown وfront matter.
+- حافظ على قيم `url` والمسارات القديمة، خصوصاً المقالات ذات الامتداد `.html`.
+- عند إضافة أو حذف أو نقل صفحة، راجع الروابط الداخلية وcanonical وOpen Graph وsitemap.
+- لا تنشئ صفحات متكررة تستهدف نفس نية البحث.
+- استخدم بيانات منظمة تطابق المحتوى الظاهر فقط.
+- لا تعد بترتيب بحث أو زيارات أو حماية مطلقة.
 
-افتح كل صفحة تم تعديلها في المتصفح، واختبرها على عرض هاتف وحاسوب. تحقق من الروابط والتنقل والـ console وأي نموذج أو تفاعل متأثر.
+## 6. الواجهة والأصول
 
-## 5. قواعد HTML وSEO
+- راجع `assets/` و`static/` قبل إضافة ملفات جديدة.
+- حافظ على دعم العربية RTL والتجاوب وإمكانية الوصول.
+- حافظ على `:focus-visible` والتباين و`prefers-reduced-motion`.
+- لا تضف أسراراً أو رموز وصول إلى HTML أو JavaScript أو ملفات الإعداد العامة.
 
-- استخدم `lang="ar"` و`dir="rtl"` على عنصر HTML.
-- يجب أن تحتوي كل صفحة على عنصر `<main>` واحد فقط.
-- حافظ على معرفات IDs فريدة داخل الصفحة.
-- لكل صفحة محتوى canonical واحد يطابق عنوانها النهائي على `https://larache.xyz`.
-- حدّث Open Graph وTwitter metadata والعنوان والوصف.
-- حافظ على JSON-LD صالح إن كان مستخدماً.
-- افحص الروابط الداخلية بعد نقل الصفحات أو تغيير أسماء الملفات.
-- حدّث `sitemap.xml` و`sitemap.html` وبيانات التنقل عند إضافة أو إزالة صفحة.
+## 7. لوحة الإدارة
 
-## 6. قواعد CSS والتصميم
+- `/admin/portal.html`: بوابة Supabase Auth.
+- `/admin/`: Sveltia CMS مع GitHub backend.
+- اعتماد Supabase واعتماد GitHub منفصلان.
+- لا تضع GitHub PAT أو Supabase secret/service_role في المستودع.
+- راجع `docs/ADMIN_SETUP.md` و`docs/PROJECT_STATUS.md` قبل تعديل الإدارة.
+- وجود الملف في artifact لا يثبت وحده أن المسار متاح على النطاق الحي؛ اختبره بعد النشر.
 
-- استخدم `assets/css/style.css` كمصدر التنسيق المشترك.
-- استعمل متغيرات CSS الموجودة في `:root` للألوان والخطوط والمسافات والظلال.
-- الهوية الحالية: خلفيات فحمية `#050505`، بطاقات داكنة، نص فاتح، وبرتقالي محمر `#FF4B1F` مع تفاصيل فضية `#CBD1DA`؛ المرجع النهائي هو متغيرات `:root` في `assets/css/style.css`.
-- حافظ على التباين و`:focus-visible` والتصميم المتجاوب.
-- احترم `prefers-reduced-motion`.
-- لا تضف خلفيات أو حدوداً أو ظلالاً لحاويات الإعلانات دون حاجة واضحة.
-- تجنب إضافة قواعد متضاربة أو تكرار selectors في نهاية الملف؛ عدّل القاعدة الأصلية أو وثّق override الضروري.
+## 8. Pull Request
 
-## 7. قواعد JavaScript
-
-- `assets/js/app.js`: سلوك القائمة، التنقل، FAQ، نموذج التواصل، التمرير، والسنة الحالية.
-- `assets/js/consent.js`: واجهة موافقة ملفات الارتباط وتفضيلاتها.
-- استخدم JavaScript الأصلي ولا تضف مكتبات دون مبرر.
-- تعامل مع غياب العناصر في صفحات معينة بأمان؛ الملفات مشتركة بين صفحات متعددة.
-- لا تكسر أسماء IDs أو classes التي تعتمد عليها السكربتات دون تحديث الطرفين.
-- لا تضع أسراراً أو بيانات اعتماد في ملفات الواجهة.
-
-## 8. الإعلانات وملفات الارتباط
-
-- يمكن تنسيق الحاوية وعنصر iframe من CSS الصفحة.
-- لا يمكن للصفحة التحكم في DOM أو الخلفية الداخلية لإعلان Google داخل cross-origin iframe.
-- لا تغيّر آلية الموافقة أو تحميل الإعلانات دون مراجعة أثر الخصوصية والمتطلبات والسياسات ذات الصلة.
+- اجعل التغيير محدوداً مع وصف السبب والنتيجة.
+- حدّث `CHANGELOG.md` والتوثيق عند تغيير البنية أو السلوك.
+- حدّث `docs/PROJECT_STATUS.md` و`docs/WORKLOG.md` عند إنجاز أو اكتشاف خطوة مهمة.
+- تحقق من نجاح GitHub Actions.
+- لا تدمج تغييراً يغير مسارات عامة دون مراجعة أثره.
 
 ## 9. بعد الدمج
 
-- راجع GitHub Actions للتأكد من نجاح Site quality checks.
-- تحقق من GitHub Pages build/deployment قبل إعلان اكتمال النشر.
-- اختبر النطاق الحي بعد النشر، مع مراعاة cache المتصفح وCDN.
-- أضف ملخصاً مؤرخاً إلى `CHANGELOG.md`.
-- حدّث `README.md` و`docs/PROJECT_CONTEXT.md` إذا تغيرت البنية أو طريقة التشغيل أو تدفق العمل.
-
-## 10. Pull Request checklist
-
-- [ ] التغيير محدود وواضح.
-- [ ] لا توجد ملفات أو أسرار غير مقصودة.
-- [ ] تم تحديث كل الروابط والتنقلات المتأثرة.
-- [ ] تم تحديث SEO وcanonical عند الحاجة.
-- [ ] نجح Python validator.
-- [ ] نجح فحص JavaScript.
-- [ ] تم اختبار الهاتف والحاسوب.
-- [ ] تم تحديث CHANGELOG والتوثيق عند الحاجة.
-- [ ] تم التحقق من نتائج GitHub Actions بعد الدمج.
+- راجع Build and validate وDeploy to GitHub Pages.
+- اختبر النطاق الحي والمسارات المتأثرة.
+- لا تعتبر CI ناجحاً بديلاً عن اختبار المتصفح.
+- سجل النتائج المؤكدة، بما فيها أي مشكلة مفتوحة، في ملفات الحالة.
