@@ -94,3 +94,4 @@ jobs:
           check_url "/admin/portal.css" ".shell"
           check_url "/admin/portal.js" "LARACHE_SUPABASE_CONFIG"
           check_url "/admin/supabase-config.js" "LARACHE_SUPABASE_CONFIG"
+          check_url "/admin/site-stats.json" "articleCount"
