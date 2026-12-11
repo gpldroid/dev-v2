@@ -14,7 +14,7 @@
 - `layouts/`: قوالب العرض.
 - `assets/`: الأصول التي يعالجها Hugo.
 - `static/`: ملفات ثابتة تُنسخ إلى جذر الموقع المنشور.
-- `static/admin/`: واجهات الإدارة وملفات إعداد Sveltia CMS.
+- `static/admin/`: واجهة الإدارة وإعداد Supabase؛ إحصاءات المحتوى تُولّد داخل Pages artifact من ملفات Markdown الحالية.
 - `supabase/migrations/`: مخطط قاعدة بيانات بوابة الإدارة وسياسات RLS.
 - `.github/workflows/hugo-build.yml`: بناء Hugo والتحقق ورفع artifact ونشر Pages.
 - `.github/workflows/site-quality.yml`: فحوص جودة الموقع وملفات الإدارة.
@@ -50,6 +50,7 @@ hugo server
 hugo --minify --destination public
 mkdir -p public/admin
 cp -a static/admin/. public/admin/
+python3 .github/scripts/generate_admin_stats.py
 python .github/scripts/validate_hugo_output.py
 ```
 
