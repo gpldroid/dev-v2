@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build Hugo migration scaffold
+    name: Build Hugo migration
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -31,7 +31,10 @@ jobs:
       - name: Build site
         run: hugo --minify --destination public
 
-      - name: Validate generated routes and SEO\n        run: python .github/scripts/validate_hugo_output.py\n\n      - name: Upload build artifact
+      - name: Validate generated routes and SEO
+        run: python .github/scripts/validate_hugo_output.py
+
+      - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: hugo-public-preview
