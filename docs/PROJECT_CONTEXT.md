@@ -1,113 +1,96 @@
 # السياق التقني للمشروع — Project Context
 
-> مرجع تسليم للمطور. راجع أحدث `main` والملفات الفعلية قبل أي تغيير؛ الحالة التشغيلية والخطوات المفتوحة موثقة في `docs/PROJECT_STATUS.md` و`docs/WORKLOG.md`.
+> المرجع الحالي للمطور. ابدأ دائماً من أحدث `main`، وراجع `docs/PROJECT_STATUS.md` و`docs/WORKLOG.md` قبل أي تعديل.
 
 ## تعريف المشروع
 
 - الاسم: Larache Web Dev
-- النطاق: <https://larache.xyz/>
-- المستودع: <https://github.com/gpldroid/dev-v2>
+- النطاق: https://larache.xyz/
+- المستودع: https://github.com/gpldroid/dev-v2
 - الفرع الأساسي: `main`
 - التقنية: Hugo للموقع الثابت، مع HTML/CSS/JavaScript للواجهات.
 - اللغة: العربية RTL.
-- النشر: GitHub Pages عبر GitHub Actions workflow في `.github/workflows/hugo-build.yml`.
-- لا يوجد تكامل Cloudflare تشغيلي في مسار البناء أو النشر. ذكر Cloudflare في المحتوى هو لأغراض تعليمية فقط.
+- النشر: GitHub Pages عبر GitHub Actions في `.github/workflows/hugo-build.yml`.
+- لا يوجد تكامل Cloudflare تشغيلي في مسار البناء أو النشر الحالي؛ ذكر Cloudflare في المقالات محتوى تحريري فقط.
 
-## البنية الحالية
+## البنية المعتمدة
 
-- `hugo.toml`: إعداد Hugo، baseURL هو `https://larache.xyz/`.
-- `content/blog/articles/`: المقالات.
-- `content/guides/`: الأدلة.
-- `content/services/`: صفحات الخدمات.
-- `content/platforms/`: صفحات المنصات.
-- `content/pages/`: صفحات المحتوى العامة.
-- `layouts/`: قوالب Hugo.
-- `assets/`: الأصول التي يعالجها Hugo.
-- `static/`: ملفات ثابتة تُنسخ إلى جذر مخرجات الموقع.
-- `static/admin/`: ملفات Sveltia CMS وبوابة الإدارة.
-- `supabase/migrations/`: migrations الخاصة بقاعدة بيانات بوابة الإدارة.
-- `.github/workflows/hugo-build.yml`: بناء Hugo والتحقق ورفع artifact ونشر Pages.
-- `.github/workflows/site-quality.yml`: فحوص الجودة.
-- `.github/scripts/validate_hugo_output.py`: التحقق من المخرجات والمسارات القديمة.
-- `docs/ADMIN_SETUP.md`: دليل إعداد الإدارة.
-- `docs/PROJECT_STATUS.md`: الحالة الحالية والخطوات المتبقية.
-- `docs/WORKLOG.md`: سجل العمل الزمني.
+- `hugo.toml`: إعداد Hugo وbaseURL.
+- `content/`: المصدر التحريري الحالي بصيغة Markdown:
+  - `blog/articles/`: المقالات.
+  - `guides/`: الأدلة.
+  - `services/`: صفحات الخدمات.
+  - `platforms/`: صفحات المنصات.
+  - `pages/`: الصفحات العامة والقانونية.
+- `layouts/`: قوالب Hugo والأجزاء المشتركة.
+- `assets/`: CSS وJavaScript والصور والخطوط وأصول العلامة التجارية.
+- `static/`: الملفات العامة التي تُنسخ كما هي إلى جذر النشر، وتشمل CNAME وrobots.txt وads.txt وfavicon وmanifest وllms.txt وملفات لوحة الإدارة.
+- `legacy/`: لقطات HTML القديمة وملفات الجذر العامة. هذه الملفات ليست مصدر النشر؛ يحتفظ بها المشروع كمرجع تاريخي ومجموعة regression للتحقق من المسارات والمحتوى المحلي.
+- `static/admin/`: بوابة الإدارة الموحدة وملفاتها فقط. لا يوجد محرر Sveltia نشط في نقطة الدخول.
+- `supabase/migrations/`: migrations الخاصة بهوية أعضاء لوحة الإدارة وسجل نشاطها.
+- `.github/scripts/`: فاحص مخرجات Hugo وفاحص جودة مصادر الموقع وتوليد إحصاءات لوحة الإدارة.
+- `.github/workflows/`: بناء Hugo والنشر وفحوص الجودة.
+- `docs/`: أدلة التشغيل والحالة وسجل العمل وخطط الصيانة.
+- `docs/archive/`: إعدادات قديمة محفوظة وغير مستخدمة في الإنتاج.
 
-## نظام الإدارة
+راجع `docs/REPOSITORY_STRUCTURE.md` للخريطة التفصيلية.
 
-### بوابة الإدارة
+## لوحة الإدارة
 
-- المسار المقصود: `/admin/portal.html`.
-- الملفات: `portal.html`, `portal.css`, `portal.js`, `supabase-config.js`.
-- تسجيل الدخول عبر Supabase Auth.
-- العضوية والصلاحيات في `public.admin_members`.
-- سجل النشاط في `public.admin_activity`.
-- الأدوار: owner/admin/editor/viewer.
+- المسار الوحيد لتسجيل الدخول: `/admin/portal.html`.
+- `/admin/` و`/admin/index.html` يحوّلان إلى البوابة الموحدة.
+- تسجيل الدخول عبر Supabase Auth باستخدام GitHub OAuth أو البريد وكلمة المرور.
+- العضوية والصلاحيات في `public.admin_members` وسجل النشاط في `public.admin_activity`.
+- إحصاءات المحتوى تُولّد من ملفات Markdown أثناء البناء.
+- تحرير المحتوى يتم مباشرة عبر GitHub بعد تسجيل الدخول إلى GitHub؛ لا يُطلب لصق GitHub PAT في واجهة الموقع.
+- لا يوجد محرر CMS مدمج نشط حالياً. ملف إعداد Sveltia القديم محفوظ في `docs/archive/` ولا يدخل في Pages artifact.
 
-### محرر المحتوى
+## قاعدة البيانات والأمان
 
-- المسار المقصود: `/admin/`.
-- يعتمد Sveltia CMS.
-- backend من نوع GitHub للمستودع `gpldroid/dev-v2` والفرع `main`.
-- مجموعات المحتوى مضبوطة في `static/admin/config.yml`.
-- يتطلب GitHub PAT داخل واجهة المحرر، منفصلاً عن حساب Supabase.
-
-### قاعدة البيانات والأمان
-
-Migration: `supabase/migrations/202612110001_admin_dashboard.sql`.
-
-لا تضع GitHub PAT أو كلمة مرور أو Supabase service_role/secret في ملفات الواجهة أو المستودع. مفتاح Publishable وحده مخصص للمتصفح مع سياسات RLS. لا تشارك بيانات الاعتماد في issues أو commits.
-
-**الحالة:** ملفات الإدارة موجودة في المصدر وضمن artifact موثق، لكن المسار الحي `/admin/portal.html` أبلغ عنه أنه يعرض 404. لا تعتبر الإدارة جاهزة حتى يتم حل المسار واختبار الدخول. راجع `docs/PROJECT_STATUS.md`.
+- migrations في `supabase/migrations/`.
+- مفتاح Supabase Publishable فقط موجود في إعداد الواجهة العامة مع سياسات RLS.
+- لا تضع GitHub PAT أو كلمة مرور أو Supabase service_role/secret في HTML أو JavaScript أو commits.
+- Leaked Password Protection غير متاحة ضمن خطة Supabase المجانية الحالية؛ لا تتطلب ترقية لإكمال بقية العمل.
 
 ## البناء والتحقق
-
-البناء المحلي:
 
 ```bash
 hugo --minify --destination public
 mkdir -p public/admin
 cp -a static/admin/. public/admin/
-python .github/scripts/validate_hugo_output.py
+python3 .github/scripts/generate_admin_stats.py
+python3 .github/scripts/validate_hugo_output.py
+python3 .github/scripts/validate_site.py
+node --check assets/js/app.js
+node --check assets/js/consent.js
 node --check static/admin/portal.js
 node --check static/admin/supabase-config.js
 ```
 
-خطوات workflow:
-1. checkout للمستودع.
-2. تثبيت Hugo Extended.
-3. بناء `public/`.
-4. نسخ ملفات `static/admin/.` إلى `public/admin/.`.
-5. تشغيل `validate_hugo_output.py`.
-6. رفع Pages artifact.
-7. نشر GitHub Pages عند push إلى `main`.
+ملفات HTML المرجعية في `legacy/` تُستخدم لمقارنة المسارات القديمة مع مخرجات Hugo. لا تنقلها أو تحذفها دون تحديث الفاحصين وخريطة المسارات معاً.
 
-نجاح workflow لا يغني عن اختبار الروابط الحية بعد النشر.
+## الحفاظ على المسارات وSEO
 
-## الحفاظ على المسارات القديمة
-
-- حافظ على المسارات القديمة للمقالات وصفحات الموقع، وبالأخص الروابط المنتهية بـ `.html`.
-- عند تعديل permalink أو front matter، راجع canonical والروابط الداخلية وsitemap.
-- لا تحذف صفحات قديمة دون تحويل مناسب ومراجعة أثر SEO.
-- ملفات الإدارة في `static/admin/` يجب أن تظهر في `public/admin/` بعد البناء.
+- حافظ على المسارات العامة الحالية، خصوصاً المقالات المنتهية بـ `.html`.
+- راجع canonical وOpen Graph وJSON-LD والروابط الداخلية وsitemap عند تعديل أي permalink.
+- لا تحذف أو تغيّر مساراً عاماً دون تحويل مناسب واختبار مخرجات Hugo والنطاق المنشور.
+- `static/llms.txt` هو مصدر ملف `/llms.txt` المنشور.
+- sitemap.xml يُنشأ بواسطة Hugo؛ لا تستخدم لقطة sitemap التاريخية في `legacy/root-public/` بوصفها sitemap إنتاجية.
 
 ## سير العمل
 
-1. اسحب أحدث `main`.
-2. أنشئ فرعاً مستقلاً.
-3. نفّذ التغيير واختبره محلياً.
-4. حدّث README/CHANGELOG/ملفات الحالة إذا تغيرت البنية أو الحالة.
-5. افتح PR إلى main.
-6. راجع فحوص CI وPages deployment.
-7. اختبر المسارات الحية فعلياً.
-
-لا تدفع مباشرة إلى main في التغييرات الاعتيادية. لا تغيّر إعدادات النطاق أو DNS دون دليل واضح.
+1. ابدأ من أحدث `main`.
+2. أنشئ فرعاً مستقلاً باسم واضح.
+3. نفّذ تغييراً محدوداً واختبر الفاحصين والبناء.
+4. حدّث README وCHANGELOG وملفات الحالة عند تغير البنية أو التشغيل.
+5. افتح Pull Request إلى `main`.
+6. راجع GitHub Actions ثم تحقق من مسارات النشر المتأثرة.
+7. اختبر وظائف تسجيل الدخول يدوياً من متصفح المالك؛ نجاح CI لا يثبت صحة بيانات الاعتماد.
 
 ## مراجع
 
 - `README.md`
-- `CHANGELOG.md`
-- `CONTRIBUTING.md`
+- `docs/REPOSITORY_STRUCTURE.md`
 - `docs/ADMIN_SETUP.md`
 - `docs/PROJECT_STATUS.md`
 - `docs/WORKLOG.md`
