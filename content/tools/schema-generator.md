@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "مولّد Schema JSON-LD"
 description: "أنشئ بيانات منظمة JSON-LD لموقعك أو نشاطك."
 tool: "schema-generator"
