@@ -108,35 +108,38 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
 })();
 
 /* Premium motion: reveal content as it enters view and add a restrained pointer glow. */
-const motionTargets=$$('.hero-card,.metric,.card,.guide-card,.guide-note,.contact-item,.form,.section-head');
-const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduceMotion&&'IntersectionObserver' in window){
-  const revealObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
+(()=>{
+  'use strict';
+  const motionTargets=[...document.querySelectorAll('.hero-card,.metric,.card,.guide-card,.guide-note,.contact-item,.form,.section-head')];
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion&&'IntersectionObserver' in window){
+    const revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:.10,rootMargin:'0px 0px -35px 0px'});
+    motionTargets.forEach((element,index)=>{
+      element.classList.add('js-reveal');
+      element.style.transitionDelay=Math.min(index%5,4)*55+'ms';
+      revealObserver.observe(element);
     });
-  },{threshold:.10,rootMargin:'0px 0px -35px 0px'});
-  motionTargets.forEach((element,index)=>{
-    element.classList.add('js-reveal');
-    element.style.transitionDelay=Math.min(index%5,4)*55+'ms';
-    revealObserver.observe(element);
-  });
-}else{
-  motionTargets.forEach(element=>element.classList.add('is-visible'));
-}
-if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduceMotion){
-  $$('.card,.hero-card,.metric,.guide-card,.guide-note,.contact-item').forEach(element=>{
-    element.addEventListener('pointermove',event=>{
-      const rect=element.getBoundingClientRect();
-      element.style.setProperty('--pointer-x',(event.clientX-rect.left)+'px');
-      element.style.setProperty('--pointer-y',(event.clientY-rect.top)+'px');
-    },{passive:true});
-    element.addEventListener('pointerleave',()=>{
-      element.style.removeProperty('--pointer-x');
-      element.style.removeProperty('--pointer-y');
-    },{passive:true});
-  });
-}
+  }else{
+    motionTargets.forEach(element=>element.classList.add('is-visible'));
+  }
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduceMotion){
+    document.querySelectorAll('.card,.hero-card,.metric,.guide-card,.guide-note,.contact-item').forEach(element=>{
+      element.addEventListener('pointermove',event=>{
+        const rect=element.getBoundingClientRect();
+        element.style.setProperty('--pointer-x',(event.clientX-rect.left)+'px');
+        element.style.setProperty('--pointer-y',(event.clientY-rect.top)+'px');
+      },{passive:true});
+      element.addEventListener('pointerleave',()=>{
+        element.style.removeProperty('--pointer-x');
+        element.style.removeProperty('--pointer-y');
+      },{passive:true});
+    });
+  }
+})();
