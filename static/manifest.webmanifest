@@ -1,0 +1,30 @@
+{
+  "name": "LARACHE WEB DEV",
+  "short_name": "LARACHE WEB DEV",
+  "description": "LARACHE WEB DEV — تصميم وتطوير المواقع والحلول الرقمية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#f04416",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الخدمات",
+      "url": "/#services"
+    },
+    {
+      "name": "اتصل بنا",
+      "url": "/#contact"
+    }
+  ]
+}
