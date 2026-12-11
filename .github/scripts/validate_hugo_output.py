@@ -117,7 +117,6 @@ if homepage_path.is_file():
     if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
         fail("homepage: replaced generic article-library button is still present")
 
-print("DEBUG generated article samples:", [(p.name, "article-page" in p.read_text(encoding="utf-8"), "recommended-title" in p.read_text(encoding="utf-8"), "related-title" in p.read_text(encoding="utf-8")) for p in generated_articles[:5]])
 discovery_pages = 0
 for article_path in generated_articles:
     article_html = article_path.read_text(encoding="utf-8")
