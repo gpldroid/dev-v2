@@ -2463,3 +2463,24 @@ html { scroll-behavior: smooth; }
   text-shadow: none !important;
   filter: none !important;
 }
+
+
+/* Final footer brand-color enforcement: explicit glyph fill prevents inherited gold text effects. */
+.footer .social > a.social-facebook,
+.footer .social > a.social-facebook > i { color:#0866FF !important; -webkit-text-fill-color:#0866FF !important; }
+.footer .social > a.social-github,
+.footer .social > a.social-github > i { color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
+.footer .social > a.social-email,
+.footer .social > a.social-email > i { color:#EA4335 !important; -webkit-text-fill-color:#EA4335 !important; }
+.footer .social > a.social-facebook:hover > i,
+.footer .social > a.social-facebook:focus-visible > i { color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
+.footer .social > a > i { text-shadow:none !important; filter:none !important; opacity:1 !important; }
+
+/* Place scroll controls on the side opposite the floating WhatsApp shortcut. */
+.scroll-controls { left:auto !important; right:20px !important; }
+@media(max-width:980px) {
+  .scroll-controls { left:auto !important; right:12px !important; }
+}
+@media(max-width:520px) {
+  .scroll-controls { left:auto !important; right:9px !important; }
+}
