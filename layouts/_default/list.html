@@ -3,9 +3,11 @@
     <header class="section-head">
       <h1>{{ .Title }}</h1>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
     </header>
     <div class="grid">
-      {{ range .Pages.ByDate.Reverse }}\n        {{ $page := . }}
+      {{ range .RegularPagesRecursive.ByDate.Reverse }}
+        {{ $page := . }}
         <article class="card">
           {{ with .Params.images }}<a href="{{ $page.RelPermalink }}"><img class="article-thumb" src="{{ index . 0 | relURL }}" alt="" loading="lazy"></a>{{ end }}
           <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
