@@ -1,0 +1,17 @@
+---
+title: "منسّق ومصغّر CSS"
+description: "نسّق قواعد CSS أو صغّرها."
+tool: "css-formatter"
+category: "developer"
+category_label: "Developer"
+icon: "fa-palette"
+weight: 8
+draft: false
+build:
+  list: never
+---
+نسّق قواعد CSS أو صغّرها.
+
+<div class="tool-workspace" id="toolApp" data-tool="css-formatter"><div class="tool-loading">جارٍ تجهيز الأداة...</div></div>
+
+تعالج هذه الأداة المدخلات داخل متصفحك. راجع النتيجة قبل اعتمادها في موقعك.

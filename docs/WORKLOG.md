@@ -250,3 +250,13 @@ node --check static/admin/supabase-config.js
 - إزالة رابط WhatsApp من أيقونات التواصل داخل Footer مع الإبقاء على زر WhatsApp العائم.
 - تشديد ألوان أيقونات Facebook وGitHub والبريد في Footer على مستوى الرابط ورمز Font Awesome نفسه، بما في ذلك `-webkit-text-fill-color` لمنع تأثيرات النص الذهبية الموروثة.
 - الإبقاء على ألوان وروابط التواصل الأخرى وعدم تغيير هوية الموقع العامة.
+
+
+## 2026-12-11 — مركز أدوات الويب (PR #66)
+
+- إنشاء قسم Hugo مستقل على `/tools/` مع بحث فوري وفلاتر SEO والمطورين وBlogger.
+- إضافة 12 صفحة أدوات عملية: Meta Generator، SERP Preview، Robots.txt، Sitemap XML، Schema JSON-LD، JSON Formatter، HTML Formatter، CSS Formatter، JavaScript Minifier، Word Counter، SEO Slug، وBlogger HTML Cleaner.
+- المعالجة محلية في المتصفح ولا يتم إرسال مدخلات المستخدم إلى خادم خارجي.
+- إضافة رابط مركز الأدوات إلى القائمة الرئيسية وقائمة الهاتف.
+- تصحيح Hover أيقونة Facebook: أزرق في الحالة العادية وذهبي عند المرور أو التركيز.
+- لم يتم تعديل إعدادات AdSense أو Search Console أو Analytics أو Supabase أو روابط المقالات الحالية.

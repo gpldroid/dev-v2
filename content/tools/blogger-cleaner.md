@@ -1,0 +1,17 @@
+---
+title: "منظّف HTML لمقالات Blogger"
+description: "نظّف HTML المنسوخ من Blogger من السكربتات والسمات غير المرغوبة."
+tool: "blogger-cleaner"
+category: "blogger"
+category_label: "Blogger"
+icon: "fa-broom"
+weight: 12
+draft: false
+build:
+  list: never
+---
+نظّف HTML المنسوخ من Blogger من السكربتات والسمات غير المرغوبة.
+
+<div class="tool-workspace" id="toolApp" data-tool="blogger-cleaner"><div class="tool-loading">جارٍ تجهيز الأداة...</div></div>
+
+تعالج هذه الأداة المدخلات داخل متصفحك. راجع النتيجة قبل اعتمادها في موقعك.

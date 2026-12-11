@@ -1,0 +1,17 @@
+---
+title: "منسّق ومصغّر HTML"
+description: "رتّب كود HTML أو قلّل حجمه."
+tool: "html-formatter"
+category: "developer"
+category_label: "Developer"
+icon: "fa-code"
+weight: 7
+draft: false
+build:
+  list: never
+---
+رتّب كود HTML أو قلّل حجمه.
+
+<div class="tool-workspace" id="toolApp" data-tool="html-formatter"><div class="tool-loading">جارٍ تجهيز الأداة...</div></div>
+
+تعالج هذه الأداة المدخلات داخل متصفحك. راجع النتيجة قبل اعتمادها في موقعك.

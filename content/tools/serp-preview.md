@@ -1,0 +1,17 @@
+---
+title: "معاينة نتيجة Google SERP"
+description: "عاين شكل عنوان الصفحة والوصف والرابط في نتائج البحث."
+tool: "serp-preview"
+category: "seo"
+category_label: "SEO"
+icon: "fa-magnifying-glass"
+weight: 2
+draft: false
+build:
+  list: never
+---
+عاين شكل عنوان الصفحة والوصف والرابط في نتائج البحث.
+
+<div class="tool-workspace" id="toolApp" data-tool="serp-preview"><div class="tool-loading">جارٍ تجهيز الأداة...</div></div>
+
+تعالج هذه الأداة المدخلات داخل متصفحك. راجع النتيجة قبل اعتمادها في موقعك.
