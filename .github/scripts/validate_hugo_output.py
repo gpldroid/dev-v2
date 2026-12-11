@@ -108,6 +108,27 @@ for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favi
     if not (PUBLIC / required).is_file():
         fail(f"missing required public file: {required}")
 
+# Validate the editorial homepage category cloud and article discovery sections.
+homepage_path = PUBLIC / "index.html"
+if homepage_path.is_file():
+    homepage_html = homepage_path.read_text(encoding="utf-8")
+    if "category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
+        fail("homepage: editorial category cloud is missing")
+    if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
+        fail("homepage: replaced generic article-library button is still present")
+
+discovery_pages = 0
+for article_path in generated_articles:
+    article_html = article_path.read_text(encoding="utf-8")
+    if "recommended-title" in article_html and "related-title" in article_html:
+        if article_html.count("discovery-card") < 8:
+            fail(f"{article_path.name}: both discovery sections must render at least four cards each")
+        if article_html.count("discovery-load-more") != 2:
+            fail(f"{article_path.name}: each discovery section must have its own load-more control")
+        discovery_pages += 1
+if not discovery_pages:
+    fail("blog articles: no page renders both recommendation and related-content sections")
+
 # Validate generated dashboard statistics.
 stats_path = PUBLIC / "admin" / "site-stats.json"
 if stats_path.is_file():
@@ -184,6 +205,11 @@ if tools_index.is_file():
             page = route.read_text(encoding="utf-8")
             if not ('id="toolApp"' in page or "id=toolApp" in page) or not (f'data-tool="{slug}"' in page or f"data-tool={slug}" in page):
                 fail(f"tools/{slug}/: tool application mount point is missing")
+            cover = PUBLIC / "assets" / "images" / "tools" / f"{slug}.svg"
+            if not cover.is_file():
+                fail(f"missing tool cover illustration: assets/images/tools/{slug}.svg")
+            if f"/assets/images/tools/{slug}.svg" not in page:
+                fail(f"tools/{slug}/: tool cover is not rendered in the page")
 
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
