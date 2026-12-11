@@ -1,0 +1,36 @@
+baseURL = "https://larache.xyz/"
+languageCode = "ar-MA"
+defaultContentLanguage = "ar"
+title = "Larache Web Dev"
+enableRobotsTXT = true
+canonifyURLs = false
+relativeURLs = false
+disableKinds = ["taxonomy", "term"]
+
+[frontmatter]
+  date = [":filename", ":default"]
+
+[permalinks]
+  blog = "/blog/:slug/"
+
+[params]
+  description = "تطوير المواقع والمتاجر وإدارة المحتوى والاستضافة وتهيئة SEO والحماية."
+  author = "Larache Web Dev"
+  defaultImage = "/assets/images/pages/home.svg"
+  brandName = "Larache Web Dev"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "assets"
+    target = "static/assets"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
