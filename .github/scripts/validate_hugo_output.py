@@ -105,9 +105,31 @@ generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUB
 if len(generated_articles) != len(article_sources):
     fail(f"article count mismatch: {len(article_sources)} legacy sources, {len(generated_articles)} Hugo outputs")
 
-for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml"):
+for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/config.yml", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js"):
     if not (PUBLIC / required).is_file():
         fail(f"missing required public file: {required}")
+
+# Validate the admin portal HTML entry point and same-origin dependencies.
+portal_path = PUBLIC / "admin" / "portal.html"
+if portal_path.is_file():
+    portal = OutputParser()
+    try:
+        portal_html = portal_path.read_text(encoding="utf-8")
+        portal.feed(portal_html)
+        portal.close()
+        if not portal.title_text.strip():
+            fail("admin/portal.html: missing title element")
+        for raw in portal.refs:
+            parts = urlsplit(raw)
+            if parts.scheme or raw.startswith("//") or not parts.path:
+                continue
+            target = PUBLIC / unquote(parts.path).lstrip("/")
+            if parts.path.endswith("/") or not target.suffix:
+                target = target / "index.html"
+            if not target.is_file():
+                fail(f"admin/portal.html: missing local dependency {raw}")
+    except (OSError, UnicodeError) as exc:
+        fail(f"admin/portal.html: cannot parse portal HTML ({exc})")
 
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
