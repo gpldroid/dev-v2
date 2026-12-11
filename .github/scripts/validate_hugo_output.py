@@ -151,6 +151,11 @@ if portal_path.is_file():
             fail("admin/portal.js: GitHub OAuth provider is not configured")
         if "signInWithPassword" not in portal_script:
             fail("admin/portal.js: Supabase email/password authentication is not configured")
+        if "diagnoseAuthTransport" not in portal_script or "AuthRetryableFetchError" not in portal_script:
+            fail("admin/portal.js: Supabase transport failures must trigger an actionable health diagnostic")
+        if "await diagnoseAuthTransport(error)" not in portal_script:
+            fail("admin/portal.js: resolved and thrown auth transport errors must use the health diagnostic")
+
         if "تعذر التحقق من صلاحيات الحساب" not in portal_script:
             fail("admin/portal.js: database membership errors must not be treated as unknown users")
         if "loadSiteStats" not in portal_script or 'id="articleCount"' not in portal_html:
