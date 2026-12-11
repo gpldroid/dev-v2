@@ -1,0 +1,116 @@
+# سجل العمل — Worklog
+
+**المشروع:** Larache Web Dev  
+**المستودع:** `gpldroid/dev-v2`  
+**آخر تحديث:** 2026-12-11
+
+يسجل هذا الملف القرارات والتنفيذ والتحقق وما بقي مفتوحاً. التواريخ أدناه هي تواريخ الأحداث المسجلة في GitHub وسياق المشروع.
+
+## 2026-12-07 إلى 2026-12-10 — الموقع والمحتوى
+
+- تنظيم الموقع كتجربة متعددة الصفحات، وتحسين التنقل وتجربة الهاتف.
+- إنشاء مكتبة المقالات والأدلة وصفحات الخدمات والمنصات.
+- توحيد الهوية البصرية والخط العربي والأغلفة المتجهية للمقالات.
+- تحسين canonical وOpen Graph وsitemap وبيانات JSON-LD.
+- إضافة فحوص الجودة والروابط وSEO وPWA.
+- أرشفة التجارب غير المنشورة في `docs/demos/`.
+
+## 2026-12-11 — ترحيل Hugo (PR #43)
+
+- ترحيل الموقع إلى Hugo.
+- الحفاظ على المقالات الـ47 والمسارات القديمة `.html`.
+- تحديث وصف المشروع ومسار التحقق ليتوافقا مع البنية الجديدة.
+- الحالة: مدمج في `main`.
+
+## 2026-12-11 — إزالة التكامل التشغيلي غير المعتمد
+
+أزيلت ملفات تكامل Worker والنشر والفحوص التشغيلية، ومنها:
+- `.github/scripts/check_security_worker.py`
+- `cloudflare/deploy-worker.sh`
+- `cloudflare/response-header-transform-rule.json`
+- `cloudflare/security-headers-worker.js`
+- `cloudflare/worker-routes.json`
+
+وأزيلت اختبارات Worker من workflow الجودة. بقيت المقالات والأدلة التي تتناول Cloudflare كمحتوى تحريري مستقل. لا تعتمد على وثائق تاريخية تصف Worker كجزء من التشغيل الحالي.
+
+## 2026-12-11 — بوابة الإدارة وSupabase (PR #45)
+
+أضيفت الملفات الأساسية:
+- `static/admin/config.yml`: إعداد Sveltia CMS ومجموعات المحتوى.
+- `static/admin/index.html`: نقطة دخول محرر المحتوى.
+- `static/admin/portal.html` و`portal.css` و`portal.js`: بوابة الإدارة.
+- `static/admin/supabase-config.js`: URL ومفتاح Publishable للواجهة.
+- `supabase/migrations/202612110001_admin_dashboard.sql`: جداول الإدارة وسياسات RLS.
+- `docs/ADMIN_SETUP.md`: دليل الإعداد.
+
+قرارات التنفيذ:
+- ملفات Markdown في GitHub هي مصدر المحتوى؛ لا توجد مزامنة مقالات إلى Supabase.
+- Supabase مسؤول عن هوية أعضاء البوابة وسجل نشاطها.
+- Sveltia CMS يستخدم GitHub PAT مستقلاً عن جلسة Supabase.
+- لا تحفظ service_role أو GitHub PAT أو كلمة مرور في ملفات المستودع.
+
+تم التحقق من وجود Auth user والعضوية الأولية بدور `owner` وفق سجل العمل. لم يتم اختبار تسجيل الدخول الفعلي بكلمة مرور المستخدم من المتصفح في هذه المراجعة.
+
+## 2026-12-11 — نشر Hugo إلى GitHub Pages (PR #46)
+
+- إضافة `.github/workflows/hugo-build.yml`.
+- تثبيت Hugo Extended، بناء `public/`، تشغيل `validate_hugo_output.py`، ثم رفع Pages artifact.
+- النشر إلى Pages عند push على `main`.
+- الحالة: PR مدمج.
+
+## 2026-12-11 — إصلاح تضمين ملفات الإدارة (PR #47)
+
+- إضافة خطوة بعد بناء Hugo لنسخ `static/admin/.` إلى `public/admin/`.
+- دمج PR #47.
+- commit الدمج: `e17f388cc052cd17d8fcbdc95268a0f5657ce8ce`.
+- تشغيل workflow رقم 167، ID `48701326707` اكتمل بنجاح.
+- نجاح build وvalidation وupload artifact وdeploy.
+- فحص artifact رقم `16481082737` والتأكد من وجود `admin/portal.html` و`admin/index.html` وبقية الملفات.
+
+## 2026-12-11 — مشكلة مسار لوحة الإدارة (مفتوحة)
+
+أبلغ مالك الموقع أن:
+- الصفحة الرئيسية `https://larache.xyz/` تعمل.
+- `https://larache.xyz/admin/portal.html` يعرض صفحة 404 المخصصة للموقع باللغة العربية.
+
+الاستنتاج المحدود:
+- المشكلة محصورة بحسب البلاغ في مسار لوحة الإدارة وليست عطل الصفحة الرئيسية.
+- وجود الملف في الفرع وداخل artifact، ونجاح deployment job، لا يثبتان أن المسار الحي يقدم الملف.
+- لا يوجد حتى الآن تشخيص مؤكد للسبب الجذري.
+- لم يتم إثبات أن المشكلة من Supabase؛ طلب 404 يعني أن اختبار واجهة المصادقة لم يبدأ بعد.
+
+الخطوة التشخيصية التي طُلبت ولم تسجل نتيجتها بعد:
+- فتح `https://larache.xyz/admin/index.html` لمعرفة هل 404 تشمل مجلد الإدارة كله أم صفحة البوابة وحدها.
+
+## نقاط التسليم للمهمة التالية
+
+1. ابدأ من أحدث `main`.
+2. اختبر `/admin/index.html` و`/admin/` و`/admin/portal.html` كلّاً على حدة، وسجل النتيجة.
+3. افحص deployment الحالي وملفات Pages المنشورة قبل تغيير الكود.
+4. لا تكرر نسخ ملفات الإدارة إلى `public/admin`؛ هذه الخطوة موجودة بالفعل.
+5. لا تغيّر DNS أو إعدادات النطاق دون دليل.
+6. أصلح السبب الجذري بفرع مستقل وPR، ثم تحقق من النشر والمسارات الحية.
+7. بعد اختفاء 404 اختبر تسجيل دخول Supabase بواسطة مالك الحساب، ثم محرر Sveltia باستخدام GitHub PAT منفصل.
+8. حدّث `PROJECT_STATUS.md` و`CHANGELOG.md` بهذا الدليل بعد كل تقدم مؤكد.
+
+## فحوصات التنفيذ
+
+```bash
+hugo --minify --destination public
+mkdir -p public/admin
+cp -a static/admin/. public/admin/
+python .github/scripts/validate_hugo_output.py
+node --check static/admin/portal.js
+node --check static/admin/supabase-config.js
+```
+
+ثم تحقق من:
+- `public/admin/portal.html`
+- `public/admin/index.html`
+- `public/admin/portal.css`
+- `public/admin/portal.js`
+- `public/admin/supabase-config.js`
+- نتائج GitHub Actions ونشر Pages
+- استجابة الروابط على النطاق الحي
+
+**آخر حالة معروفة:** فحوص workflow والنشر ناجحة، لكن وصول `/admin/portal.html` ما زال غير محلول بحسب آخر بلاغ. لا تغيّر هذه الحالة إلى "مكتمل" إلا بعد اختبار فعلي ناجح.
