@@ -32,5 +32,6 @@ jobs:
         run: |
           node --check assets/js/app.js
           node --check assets/js/consent.js
+          node --check assets/js/tools.js
           node --check static/admin/portal.js
           node --check static/admin/supabase-config.js
