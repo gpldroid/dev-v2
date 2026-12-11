@@ -5,7 +5,6 @@ backend:
   repo: gpldroid/dev-v2
   branch: refactor/hugo-foundation
   auth_methods:
-    - oauth
     - token
 
 locale: ar
