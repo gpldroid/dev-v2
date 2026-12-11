@@ -24,14 +24,16 @@ Sveltia CMS لا يستخدم Supabase كـ Git backend أو كموفر تسجي
 
 المشروع الحالي معرف في `static/admin/supabase-config.js`. تم تطبيق migration التالية:
 
-`supabase/migrations/202612110001_admin_dashboard.sql` (سجل Supabase يبين تطبيق إعداد الإدارة بإصدار `20261211023013`).
+- `supabase/migrations/20261211023013_admin_dashboard_setup.sql`
+- `supabase/migrations/20261211032739_lock_down_admin_table_grants.sql`
+- `supabase/migrations/20261211032755_restrict_rls_event_trigger_function.sql`
 
 وتنشئ:
 - `public.admin_members`: قائمة أعضاء الإدارة والأدوار.
 - `public.admin_activity`: سجل نشاط البوابة.
 - `private.is_larache_admin()`: دالة مساعدة لسياسات RLS ضمن schema غير مكشوفة.
 
-تم التحقق من مشروع Supabase `cmshugo` بحالة `ACTIVE_HEALTHY`، ومن وجود migration الإدارة والجداول `admin_members` و`admin_activity` مع تفعيل RLS وسياسات القراءة/الإدخال المتوقعة. يوجد سجل عضوية واحد بدور `owner` مرتبط بمستخدم Auth مؤكد البريد. لم يُنفذ تسجيل دخول بكلمة مرور المالك؛ يجب أن ينفذه المالك من المتصفح دون مشاركة كلمة المرور في المحادثة أو المستودع.
+تم التحقق من مشروع Supabase `cmshugo` بحالة `ACTIVE_HEALTHY`، ومن وجود migration الإدارة والجداول `admin_members` و`admin_activity` مع تفعيل RLS وسياسات القراءة/الإدخال المتوقعة. أُزيلت صلاحيات `anon` و`PUBLIC` على جدولي الإدارة، وأُبقيت لـ`authenticated` صلاحية القراءة على `admin_members` والقراءة/الإدخال على `admin_activity` فقط. كما أزيل تنفيذ دالة `public.rls_auto_enable()` من أدوار API العامة والمصادق عليها، مع بقاء حدث PostgreSQL مفعلاً. يوجد سجل عضوية واحد بدور `owner` مرتبط بمستخدم Auth مؤكد البريد. لم يُنفذ تسجيل دخول بكلمة مرور المالك؛ يجب أن ينفذه المالك من المتصفح دون مشاركة كلمة المرور في المحادثة أو المستودع. ما زال Supabase Security Advisor ينبه إلى أن Leaked Password Protection غير مفعّل؛ يمكن لمالك المشروع تفعيله من Authentication > Settings > Password Security.
 
 لإضافة مسؤول آخر:
 
