@@ -117,16 +117,12 @@ def fail(message: str) -> None:
 
 errors: list[str] = []
 # Hugo templates are source files, not deployable HTML documents.
-html_files = sorted(
-    path for path in ROOT.rglob("*.html")
-    if "layouts" not in path.relative_to(ROOT).parts
-    and "public" not in path.relative_to(ROOT).parts
-    and "static" not in path.relative_to(ROOT).parts
-)
+LEGACY = ROOT / "legacy"
+html_files = sorted(LEGACY.rglob("*.html"))
 parsed: dict[str, PageParser] = {}
 
 for file_path in html_files:
-    relative = file_path.relative_to(ROOT).as_posix()
+    relative = file_path.relative_to(LEGACY).as_posix()
     parser = PageParser()
     try:
         parser.feed(file_path.read_text(encoding="utf-8"))
@@ -175,22 +171,40 @@ for file_path in html_files:
         if parser.canonicals != [expected]:
             fail(f"{relative}: canonical must be exactly {expected}")
 
+def resolve_local_target(relative: str, raw_path: str) -> Path:
+    decoded = unquote(raw_path)
+    if decoded.startswith("/"):
+        clean = decoded.lstrip("/")
+        candidates = [ROOT / clean, LEGACY / clean, ROOT / "static" / clean]
+    else:
+        candidates = [
+            (ROOT / relative).parent / decoded,
+            (LEGACY / relative).parent / decoded,
+            ROOT / "static" / decoded,
+        ]
+    for candidate in candidates:
+        if candidate.is_dir():
+            candidate = candidate / "index.html"
+        if candidate.exists():
+            return candidate
+    return candidates[0]
+
+
 for relative, parser in parsed.items():
     for attribute, raw_reference in parser.references:
         parts = urlsplit(raw_reference)
         if parts.scheme or raw_reference.startswith("//") or not parts.path and not parts.fragment:
             continue
-        target_path = unquote(parts.path)
-        target_file = (ROOT / target_path.lstrip("/")) if target_path.startswith("/") else (ROOT / relative).parent / target_path
-        if not target_path:
-            target_file = ROOT / relative
-        elif target_file.is_dir():
-            target_file = target_file / "index.html"
+        target_file = resolve_local_target(relative, parts.path) if parts.path else LEGACY / relative
         if not target_file.exists():
             fail(f"{relative}: broken local {attribute} reference: {raw_reference}")
             continue
         if parts.fragment and target_file.suffix.lower() == ".html":
-            target_relative = target_file.relative_to(ROOT).as_posix()
+            resolved = target_file.resolve()
+            try:
+                target_relative = resolved.relative_to(LEGACY.resolve()).as_posix()
+            except ValueError:
+                target_relative = resolved.relative_to(ROOT.resolve()).as_posix()
             target_parser = parsed.get(target_relative)
             if target_parser and unquote(parts.fragment) not in target_parser.ids:
                 fail(f"{relative}: missing anchor #{parts.fragment} in {target_relative}")
@@ -202,18 +216,18 @@ for relative, parser in parsed.items():
         except json.JSONDecodeError as exc:
             fail(f"{relative}: invalid JSON-LD ({exc})")
 
-manifest_path = ROOT / "manifest.webmanifest"
+manifest_path = ROOT / "static" / "manifest.webmanifest"
 try:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     for icon in manifest.get("icons", []):
-        icon_path = ROOT / unquote(icon["src"].lstrip("/"))
+        icon_path = ROOT / "static" / unquote(icon["src"].lstrip("/"))
         if not icon_path.is_file():
             fail(f"manifest.webmanifest: missing icon {icon['src']}")
 except (OSError, UnicodeError, json.JSONDecodeError) as exc:
     fail(f"manifest.webmanifest: invalid or unreadable ({exc})")
 
 try:
-    sitemap = ET.parse(ROOT / "sitemap.xml")
+    sitemap = ET.parse(LEGACY / "root-public" / "sitemap.xml")
     namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     sitemap_urls: set[str] = set()
     for location in sitemap.findall(".//sm:loc", namespace):
@@ -232,7 +246,7 @@ except (OSError, ET.ParseError) as exc:
     fail(f"sitemap.xml: invalid or unreadable ({exc})")
 
 try:
-    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    robots = (ROOT / "static" / "robots.txt").read_text(encoding="utf-8")
     if "Sitemap: https://larache.xyz/sitemap.xml" not in robots:
         fail("robots.txt: sitemap declaration is missing")
 except (OSError, UnicodeError) as exc:
