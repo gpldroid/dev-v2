@@ -155,11 +155,56 @@
     if (code === "too_many_requests" || /rate limit|too many requests/i.test(message)) {
       return "تجاوزت محاولات تسجيل الدخول المسموح بها مؤقتاً. انتظر قليلاً ثم أعد المحاولة.";
     }
-    if (/failed to fetch|networkerror|load failed/i.test(message)) {
-      return "تعذر إرسال طلب تسجيل الدخول إلى Supabase. جارٍ اختبار اتصال المتصفح بالخدمة…";
+    if (/failed to fetch|networkerror|load failed|network request failed/i.test(message) || error?.name === "AuthRetryableFetchError") {
+      return "تعذر إكمال اتصال المتصفح بخدمة المصادقة. جارٍ فحص نقطة اتصال Supabase…";
     }
     const diagnostic = code || (error?.status ? "HTTP " + error.status : "AUTH_ERROR");
     return "رفض Supabase تسجيل الدخول (" + diagnostic + "). افتح Console في المتصفح لمعرفة تفاصيل الخطأ.";
+  }
+
+  async function diagnoseAuthTransport(error) {
+    const details = {
+      name: error?.name || "UnknownError",
+      code: error?.code || null,
+      status: Number.isFinite(error?.status) ? error.status : null,
+      message: String(error?.message || "No error message")
+    };
+    const isTransportFailure = details.name === "AuthRetryableFetchError" ||
+      details.status === 0 ||
+      /failed to fetch|networkerror|load failed|network request failed|fetch failed/i.test(details.message);
+
+    if (!isTransportFailure && details.status && details.status >= 500) {
+      console.error("Supabase Auth server returned an error", details);
+      return "خدمة Supabase Auth ردّت بخطأ HTTP " + details.status + ". المشكلة من خدمة المصادقة أو إعدادها، وليست من كلمة المرور. راجع سجلات Auth وإعداد Authentication → Sessions.";
+    }
+
+    try {
+      const response = await fetch(config.url + "/auth/v1/health", {
+        method: "GET",
+        headers: { apikey: config.publishableKey },
+        cache: "no-store"
+      });
+      console.info("Supabase Auth health probe", {
+        status: response.status,
+        ok: response.ok,
+        authError: details
+      });
+
+      if (response.ok) {
+        return "خدمة Supabase تستجيب (HTTP " + response.status + ")، لكن طلب تسجيل الدخول لم يكتمل. الاحتمال الأقرب أن المتصفح أو الشبكة يحظر طلب POST/فحص CORS إلى /auth/v1/token. جرّب نافذة خاصة أو متصفحاً آخر، وأوقف VPN ومانع الإعلانات مؤقتاً. إذا استمرت المشكلة، افحص طلب token في تبويب Network.";
+      }
+      if (response.status >= 500) {
+        return "نقطة اتصال Supabase Auth أعادت HTTP " + response.status + ". هذا خلل في خدمة المصادقة أو إعداد Sessions؛ تحقق من سجلات Auth في Supabase.";
+      }
+      return "تعذر فحص خدمة Supabase Auth (HTTP " + response.status + "). تحقق من مفتاح Publishable واتصال الشبكة، ثم أعد المحاولة.";
+    } catch (probeError) {
+      console.error("Supabase Auth health probe failed", {
+        name: probeError?.name,
+        message: probeError?.message,
+        authError: details
+      });
+      return "المتصفح لا يستطيع الوصول إلى Supabase Auth. لم يصل طلب تسجيل الدخول إلى الخادم على الأرجح. جرّب تعطيل VPN/مانع الإعلانات أو التبديل بين Wi-Fi وبيانات الهاتف، ثم أعد المحاولة.";
+    }
   }
 
   $("emailLoginForm").addEventListener("submit", async (event) => {
@@ -178,7 +223,12 @@
     try {
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) {
-        $("loginMessage").textContent = explainEmailAuthError(error);
+        const transportFailure = error?.name === "AuthRetryableFetchError" ||
+          error?.status === 0 ||
+          /failed to fetch|networkerror|load failed|network request failed|fetch failed/i.test(String(error?.message || ""));
+        $("loginMessage").textContent = transportFailure
+          ? await diagnoseAuthTransport(error)
+          : explainEmailAuthError(error);
         return;
       }
       if (!data?.user) {
@@ -187,28 +237,12 @@
       }
       await verifyMember(data.user, "البريد الإلكتروني");
     } catch (error) {
-      const message = explainEmailAuthError(error);
-      if (/failed to fetch|networkerror|load failed/i.test(String(error?.message || ""))) {
-        try {
-          const probe = await fetch(config.url + "/auth/v1/health", {
-            method: "GET",
-            headers: { apikey: config.publishableKey },
-            cache: "no-store"
-          });
-          if (probe.ok) {
-            $("loginMessage").textContent = "وصل المتصفح إلى Supabase بنجاح، لكن طلب تسجيل الدخول تعذر إرساله. يرجّح وجود حظر لطلب POST أو لمتطلبات CORS/OPTIONS إلى /auth/v1/token. جرّب تعطيل VPN أو مانع الإعلانات، أو استخدام شبكة أخرى. (اختبار الاتصال: HTTP " + probe.status + ")";
-          } else {
-            $("loginMessage").textContent = "فشل اختبار اتصال المتصفح بـ Supabase (HTTP " + probe.status + "). تحقق من حظر الشبكة أو إعدادات المتصفح.";
-          }
-        } catch (probeError) {
-          console.error("Larache Supabase connectivity probe failed", {
-            name: probeError?.name, message: probeError?.message, cause: probeError?.cause
-          });
-          $("loginMessage").textContent = "المتصفح لم يتمكن من الوصول إلى Supabase باستخدام مفتاح المشروع؛ قد يكون السبب حظر النطاق أو CORS أو DNS أو VPN/مانع الإعلانات. جرّب شبكة أخرى أو متصفحاً آخر.";
-        }
-      } else {
-        $("loginMessage").textContent = message;
-      }
+      const transportFailure = error?.name === "AuthRetryableFetchError" ||
+        error?.status === 0 ||
+        /failed to fetch|networkerror|load failed|network request failed|fetch failed/i.test(String(error?.message || ""));
+      $("loginMessage").textContent = transportFailure
+        ? await diagnoseAuthTransport(error)
+        : explainEmailAuthError(error);
     } finally {
       button.disabled = false;
       button.textContent = "تسجيل الدخول بالبريد الإلكتروني";
