@@ -20,6 +20,8 @@
 <meta name="twitter:image" content="{{ $image | absURL }}">
 {{- with .Params.structureddata }}
 <script type="application/ld+json">{{ . | safeHTML }}</script>
-{{- else if and .IsPage (eq .Section "blog") }}
+{{- else }}
+  {{- if and .IsPage (eq .Section "blog") }}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "headline" $.Title "description" $description "author" (dict "@type" "Person" "name" $author) "publisher" (dict "@type" "Organization" "name" site.Title "url" site.BaseURL) "mainEntityOfPage" $.Permalink "inLanguage" "ar" "image" ($image | absURL) | jsonify | safeHTML }}</script>
+  {{- end }}
 {{- end }}
