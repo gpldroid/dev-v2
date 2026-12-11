@@ -1,8 +1,0 @@
-{{ define "main" }}
-<section class="container section tool-page">
-<nav class="tool-breadcrumb" aria-label="مسار التنقل"><a href="{{ "/" | relURL }}">الرئيسية</a><i class="fa-solid fa-angle-left"></i><a href="{{ "/tools/" | relURL }}">مركز الأدوات</a><i class="fa-solid fa-angle-left"></i><span>{{ .Title }}</span></nav>
-<header class="section-head tool-page-heading"><span class="eyebrow">{{ .Params.category_label }} · أداة مجانية</span><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
-<div class="tool-workspace" id="toolApp" data-tool="{{ .Params.tool }}"><div class="tool-loading">جارٍ تجهيز الأداة...</div></div>
-<div class="tool-description content">{{ .Content }}</div><div class="tool-back"><a class="btn btn-ghost" href="{{ "/tools/" | relURL }}">العودة إلى جميع الأدوات</a></div>
-</section>
-{{ end }}
