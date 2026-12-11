@@ -68,3 +68,13 @@
 - واجهة التنسيق والتفاعل: `assets/css/tools.css` و`assets/js/tools.js`.
 - فحوص المسارات والأصول المنشورة: `.github/scripts/validate_hugo_output.py` وworkflow `site-quality.yml`.
 - مكتبات التنسيق: Prettier وTerser تُحمّلان عند الحاجة من CDN؛ لا تُرفع مدخلات المستخدم.
+
+
+## تحسينات المقالات والأدوات
+
+- `layouts/_default/single.html`: غلاف الأداة وأقسام توصية المقالات.
+- `layouts/partials/article-recommendation-card.html`: بطاقة المقال المقترح.
+- `assets/images/tools/`: 17 غلاف SVG مستقل للأدوات، كل ملف باسم slug الأداة.
+- `content/_index.md`: سحابة تصنيفات المقالات على الصفحة الرئيسية.
+- `assets/js/app.js` و`assets/css/style.css`: فلترة التصنيفات، التحميل التدريجي، والتنسيق المتجاوب.
+- `hugo.toml`: أوزان Hugo Related Content للتصنيفات والكلمات المفتاحية والسنة.

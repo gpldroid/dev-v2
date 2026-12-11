@@ -1,4 +1,4 @@
-<article class="card article-card">
+<article class="card article-card" data-categories="{{ with .Params.categories }}{{ range $index, $category := . }}{{ if $index }},{{ end }}{{ $category }}{{ end }}{{ end }}">
   {{ with .Params.images }}
     <a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
       <img class="article-thumb" src="{{ index . 0 | relURL }}" alt="" loading="lazy" decoding="async">
