@@ -104,7 +104,7 @@ generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUB
 if len(generated_articles) != len(article_sources):
     fail(f"article count mismatch: {len(article_sources)} legacy sources, {len(generated_articles)} Hugo outputs")
 
-for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js", "admin/site-stats.json", "llms.txt"):
+for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js", "admin/site-stats.json", "llms.txt", "assets/css/tools.css", "assets/js/tools.js", "tools/index.html"):
     if not (PUBLIC / required).is_file():
         fail(f"missing required public file: {required}")
 
@@ -169,6 +169,21 @@ if portal_path.is_file():
                 fail(f"admin/portal.html: missing local dependency {raw}")
     except (OSError, UnicodeError) as exc:
         fail(f"admin/portal.html: cannot parse portal HTML ({exc})")
+
+# Validate the generated developer tools hub and all tool detail routes.
+tools_index = PUBLIC / "tools" / "index.html"
+if tools_index.is_file():
+    tools_html = tools_index.read_text(encoding="utf-8")
+    if tools_html.count('class="tool-card"') != 12:
+        fail("tools/index.html: expected exactly 12 tool cards")
+    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner"):
+        route = PUBLIC / "tools" / slug / "index.html"
+        if not route.is_file():
+            fail(f"missing generated tool route: /tools/{slug}/")
+        else:
+            page = route.read_text(encoding="utf-8")
+            if 'id="toolApp"' not in page or f'data-tool="{slug}"' not in page:
+                fail(f"tools/{slug}/: tool application mount point is missing")
 
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
