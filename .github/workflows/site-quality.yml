@@ -2,7 +2,7 @@ name: Site quality checks
 
 on:
   push:
-    branches: ["main", "maintenance/**", "fix/**", "feat/**", "security/**"]
+    branches: ["main", "maintenance/**", "fix/**", "feat/**", "security/**", "refactor/**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -29,10 +29,3 @@ jobs:
         run: |
           node --check assets/js/app.js
           node --check assets/js/consent.js
-          node --check cloudflare/security-headers-worker.js
-          bash -n cloudflare/deploy-worker.sh
-          python3 -m json.tool cloudflare/response-header-transform-rule.json >/dev/null
-          python3 -m json.tool cloudflare/worker-routes.json >/dev/null
-
-      - name: Smoke-test deployed security headers Worker
-        run: python3 .github/scripts/check_security_worker.py

@@ -1,0 +1,35 @@
+baseURL = "https://larache.xyz/"
+locale = "ar-MA"
+defaultContentLanguage = "ar"
+title = "Larache Web Dev"
+canonifyURLs = false
+relativeURLs = false
+disableKinds = ["taxonomy", "term"]
+
+[frontmatter]
+  date = [":filename", ":default"]
+
+[permalinks]
+  blog = "/blog/:slug/"
+
+[params]
+  description = "تطوير المواقع والمتاجر وإدارة المحتوى والاستضافة وتهيئة SEO والحماية."
+  author = "عماد الدين لمراني"
+  defaultImage = "/assets/images/pages/home.svg"
+  brandName = "Larache Web Dev"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "assets"
+    target = "static/assets"
+  [[module.mounts]]
+    source = "static"
+    target = "static"

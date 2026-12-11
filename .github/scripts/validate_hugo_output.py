@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Validate Hugo output against the legacy public URL inventory."""
+from __future__ import annotations
+
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+PUBLIC = ROOT / "public"
+BASE = "https://larache.xyz"
+
+
+class OutputParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.canonicals: list[str] = []
+        self.h1 = 0
+        self.main = 0
+        self.title = False
+        self.title_text = ""
+        self.refs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        data = dict(attrs)
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "main":
+            self.main += 1
+        if tag == "title":
+            self.title = True
+        if tag == "link" and "canonical" in (data.get("rel") or "").split():
+            if data.get("href"):
+                self.canonicals.append(data["href"])
+        if tag in {"a", "img", "script", "link", "source"}:
+            for key in ("href", "src"):
+                value = data.get(key)
+                if value:
+                    self.refs.append(value)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.title = False
+
+    def handle_data(self, data: str) -> None:
+        if self.title:
+            self.title_text += data
+
+
+def fail(message: str) -> None:
+    errors.append(message)
+    print("ERROR:", message)
+
+
+errors: list[str] = []
+if not PUBLIC.is_dir():
+    print("ERROR: Hugo public/ output directory is missing.")
+    sys.exit(1)
+
+source_html = sorted(
+    path for path in ROOT.rglob("*.html")
+    if not {"layouts", "static", "public"}.intersection(path.relative_to(ROOT).parts)
+)
+expected_urls: set[str] = set()
+article_sources = [p for p in source_html if p.relative_to(ROOT).as_posix().startswith("blog/articles/")]
+
+for source in source_html:
+    relative = source.relative_to(ROOT)
+    output = PUBLIC / relative
+    if not output.is_file():
+        fail(f"missing generated legacy route: /{relative.as_posix()}")
+        continue
+    if relative.as_posix() == "404.html":
+        continue
+    parser = OutputParser()
+    try:
+        parser.feed(output.read_text(encoding="utf-8"))
+        parser.close()
+    except (OSError, UnicodeError) as exc:
+        fail(f"{relative.as_posix()}: cannot parse generated HTML ({exc})")
+        continue
+    expected = BASE + ("/" if relative.as_posix() == "index.html" else ("/blog/" if relative.as_posix() == "blog/index.html" else f"/{relative.as_posix()}"))
+    expected_urls.add(expected)
+    if parser.canonicals != [expected]:
+        fail(f"{relative.as_posix()}: canonical mismatch; expected exactly {expected}")
+    if parser.h1 != 1:
+        fail(f"{relative.as_posix()}: expected exactly one h1, found {parser.h1}")
+    if parser.main != 1:
+        fail(f"{relative.as_posix()}: expected exactly one main, found {parser.main}")
+    if not parser.title_text.strip():
+        fail(f"{relative.as_posix()}: missing title element")
+    for raw in parser.refs:
+        parts = urlsplit(raw)
+        if parts.scheme or raw.startswith("//") or not parts.path:
+            continue
+        target = PUBLIC / unquote(parts.path).lstrip("/")
+        if parts.path.endswith("/") or not target.suffix:
+            target = target / "index.html"
+        if not target.exists():
+            fail(f"{relative.as_posix()}: broken generated local reference {raw}")
+
+generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUBLIC / "blog" / "articles").is_dir() else []
+if len(generated_articles) != len(article_sources):
+    fail(f"article count mismatch: {len(article_sources)} legacy sources, {len(generated_articles)} Hugo outputs")
+
+for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml"):
+    if not (PUBLIC / required).is_file():
+        fail(f"missing required public file: {required}")
+
+try:
+    sitemap = ET.parse(PUBLIC / "sitemap.xml")
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sitemap_urls = {(node.text or "").strip() for node in sitemap.findall(".//sm:loc", ns)}
+    missing = expected_urls - sitemap_urls
+    if missing:
+        fail(f"sitemap missing {len(missing)} migrated canonical URL(s): {', '.join(sorted(missing)[:5])}")
+except (OSError, ET.ParseError) as exc:
+    fail(f"invalid generated sitemap.xml ({exc})")
+
+if errors:
+    print(f"Hugo output validation failed: {len(errors)} error(s).")
+    sys.exit(1)
+
+print(f"Hugo output validation passed: {len(source_html) - 1} legacy routes, {len(generated_articles)} articles, canonical URLs, local references, required assets and sitemap.")
