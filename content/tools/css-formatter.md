@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "منسّق ومصغّر CSS"
 description: "نسّق قواعد CSS أو صغّرها."
 tool: "css-formatter"
