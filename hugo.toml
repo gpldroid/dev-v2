@@ -21,7 +21,7 @@ disableKinds = ["taxonomy", "term"]
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
-      unsafe = false
+      unsafe = true
 
 [module]
   [[module.mounts]]
