@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "عداد الكلمات والأحرف"
 description: "احسب الكلمات والأحرف والجمل ووقت القراءة."
 tool: "word-counter"
