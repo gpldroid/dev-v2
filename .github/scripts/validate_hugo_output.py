@@ -105,7 +105,7 @@ generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUB
 if len(generated_articles) != len(article_sources):
     fail(f"article count mismatch: {len(article_sources)} legacy sources, {len(generated_articles)} Hugo outputs")
 
-for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml"):
+for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/index.html", "admin/config.yml", "admin/portal.html", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js"):
     if not (PUBLIC / required).is_file():
         fail(f"missing required public file: {required}")
 
