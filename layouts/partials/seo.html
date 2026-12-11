@@ -7,7 +7,7 @@
 <meta name="author" content="{{ .Params.author | default $author }}">
 <meta name="robots" content="{{ if .Draft }}noindex,nofollow{{ else }}index,follow,max-image-preview:large{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if eq .Section "blog" }}article{{ else }}website{{ end }}">
 <meta property="og:locale" content="ar_MA">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ .Title | default site.Title }}">
