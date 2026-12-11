@@ -7,6 +7,16 @@
 - `/admin/portal.html` هي شاشة تسجيل الدخول الوحيدة وتعتمد Supabase Auth.
 - لا ينبغي أن تظهر شاشة تطلب لصق GitHub Access Token عند فتح أي من مسارات الإدارة السابقة؛ أزيل Sveltia CMS من نقطة الدخول العامة لأنه كان ينشئ مسار مصادقة ثانياً مستقلاً.
 
+## تسجيل الدخول عبر GitHub OAuth
+
+تم اعتماد GitHub كطريقة الدخول إلى البوابة باستخدام Supabase Auth (signInWithOAuth مع provider: github). تحقق من إعداد الطرفين:
+
+1. في Supabase Dashboard > Authentication > Sign In / Providers > GitHub: فعّل المزود واحفظ GitHub Client ID وClient Secret.
+2. في إعدادات GitHub OAuth App اجعل Homepage URL هو https://larache.xyz، واجعل Authorization callback URL هو https://snkvsoevpqwmoflplhzh.supabase.co/auth/v1/callback (عنوان callback الخاص بـ Supabase، وليس صفحة /admin/portal.html).
+3. في Supabase Dashboard > Authentication > URL Configuration أضف https://larache.xyz/admin/portal.html إلى Redirect URLs.
+4. بعد الموافقة لدى GitHub، تعود الجلسة إلى /admin/portal.html، ثم تتحقق البوابة من UUID المستخدم في public.admin_members. نجاح OAuth وحده لا يمنح صلاحية الإدارة.
+5. إذا ظهر تنبيه بأن المستخدم غير مضاف إلى admin_members، فتحقق من UUID حساب GitHub الذي أنشأه Supabase وأضفه يدوياً بالدور المناسب. لا تستبدل فحص UUID بفحص البريد الإلكتروني وحده.
+
 ## إعداد Supabase
 
 المشروع الحالي معرف في `static/admin/supabase-config.js`. تم تطبيق migrations التالية:
