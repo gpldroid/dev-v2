@@ -1,6 +1,7 @@
 ---
 title: "المنصات"
 description: "المنصات والتقنيات التي ندعمها."
-url: "/platforms.html"
-draft: true
+build:
+  list: never
+  render: never
 ---
