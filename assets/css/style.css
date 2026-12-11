@@ -2423,3 +2423,5 @@ html { scroll-behavior: smooth; }
 @media(prefers-reduced-motion:reduce){
   .load-more-btn .fa-arrow-down,.load-more-btn.is-loading .fa-arrow-down{animation:none;transition:none}
 }
+
+.social .social-facebook:hover i,.social .social-facebook:focus-visible i{color:#fff!important}
