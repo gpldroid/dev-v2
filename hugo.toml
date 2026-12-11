@@ -1,5 +1,5 @@
 baseURL = "https://larache.xyz/"
-languageCode = "ar-MA"
+locale = "ar-MA"
 defaultContentLanguage = "ar"
 title = "Larache Web Dev"
 enableRobotsTXT = true
