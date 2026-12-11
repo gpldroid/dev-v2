@@ -33,3 +33,18 @@ disableKinds = ["taxonomy", "term"]
   [[module.mounts]]
     source = "static"
     target = "static"
+
+[related]
+  includeNewer = true
+  threshold = 35
+  toLower = true
+  [[related.indices]]
+    name = "categories"
+    weight = 100
+  [[related.indices]]
+    name = "keywords"
+    weight = 70
+  [[related.indices]]
+    name = "date"
+    weight = 10
+    pattern = "2006"
