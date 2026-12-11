@@ -1,15 +1,3 @@
 {{ define "main" }}
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Larache Web Dev</span>
-        <h1>{{ .Title }}</h1>
-        {{ with .Description }}<p>{{ . }}</p>{{ end }}
-        <div class="cta">
-          <a class="btn btn-primary" href="https://wa.me/212783539816">ناقش مشروعك</a>
-          <a class="btn btn-ghost" href="/services.html">استعرض الخدمات</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  {{ .Content }}
 {{ end }}
