@@ -2027,3 +2027,169 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
 .guide-card-image img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
 .guide-card-image:hover img { transform: scale(1.035); }
 @media (prefers-reduced-motion: reduce) { .guide-card-image img { transition: none; } }
+
+
+/* ==========================================================================
+   Larache dark-premium visual refinement
+   Keep the black / charcoal foundation with orange-red and chrome accents.
+   ========================================================================== */
+:root {
+  --brand-primary: #ff5428;
+  --brand-hover: #ff956f;
+  --brand-accent: #d5d8dc;
+  --brand-gradient: linear-gradient(120deg, #ff4b1f 0%, #ff7548 52%, #d7dbe0 100%);
+  --brand-glow: rgba(255, 84, 40, .13);
+  --border-color: rgba(255, 84, 40, .22);
+  --border-glass: rgba(213, 216, 220, .14);
+  --text-primary: #f7f7f7;
+  --text-secondary: #e2e2e2;
+  --text-muted: #aaaeb4;
+  --brand-gold: #ff5428;
+  --brand-gold-light: #ff956f;
+  --brand-line: rgba(255, 84, 40, .24);
+  --brand-muted: #b9bbc0;
+  --glow-cyan: #ff7548;
+  --glow-purple: #cbd0d6;
+  --glow-cyan-soft: rgba(255, 84, 40, .14);
+  --glow-purple-soft: rgba(203, 208, 214, .10);
+  --glow-line: linear-gradient(90deg, transparent, rgba(255, 84, 40, .72), rgba(203, 208, 214, .48), transparent);
+  --glow-surface-shadow:
+    0 10px 28px rgba(0, 0, 0, .34),
+    0 0 16px rgba(255, 84, 40, .055),
+    0 0 22px rgba(203, 208, 214, .035);
+}
+
+/* Clear hierarchy: white leads, orange highlights, chrome supports. */
+h1, h2, h3, h4, h5, h6 {
+  color: #f5f5f5;
+  text-wrap: balance;
+}
+h1 {
+  color: #fff;
+  text-shadow: 0 2px 22px rgba(255, 84, 40, .10);
+}
+h2 { color: #f0f0f0; }
+h3 { color: #ffb08f; }
+h4, h5, h6 { color: #d5d8dc; }
+.article-page .post h1,
+.article-page .post h2 { color: #ff956f !important; }
+.article-page .post h3 { color: #f2c2ad !important; }
+.section-head h2::after,
+.page-intro h1::after {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 3px;
+  margin: .7rem auto 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ff5428, #d5d8dc);
+  box-shadow: 0 0 12px rgba(255, 84, 40, .2);
+}
+.page-intro h1::after { margin-inline-start: 0; margin-inline-end: auto; }
+
+/* Categories, tags, labels and metadata: readable on charcoal surfaces. */
+.tag,
+.chips span,
+.eyebrow,
+.kicker,
+.badge,
+.category,
+.category-tag,
+.post-category,
+.article-category,
+.blog-page .count {
+  color: #ffb08f;
+}
+.tag,
+.chips span,
+.category,
+.category-tag,
+.post-category,
+.article-category {
+  background: rgba(255, 84, 40, .09);
+  border: 1px solid rgba(255, 84, 40, .24);
+  border-radius: 999px;
+  padding: .28rem .72rem;
+}
+.eyebrow, .kicker {
+  background: rgba(255, 84, 40, .10);
+  border: 1px solid rgba(255, 84, 40, .18);
+}
+.badge {
+  border: 1px solid rgba(255, 149, 111, .35);
+}
+.blog-page .card h2 { color: #f4f4f4; }
+.blog-page .card .category,
+.blog-page .card .category-tag,
+.blog-page .card .post-category { display: inline-flex; width: fit-content; }
+
+/* Controls, links and icons follow the same orange/chrome language. */
+a { color: #ff956f; }
+a:hover { color: #ffc0a8; }
+.btn-ghost {
+  color: #ff956f;
+  border-color: rgba(255, 84, 40, .55);
+}
+.btn-ghost:hover {
+  color: #fff;
+  background: rgba(255, 84, 40, .12);
+  border-color: #ff956f;
+}
+.service-icon, .platform-icon { color: #ff956f; }
+.metric b, .guide-card b, .footer strong { color: #ff956f; }
+.notice { border-color: rgba(255, 84, 40, .45); }
+.notice i { color: #ff956f; }
+
+/* Replace legacy cyan/purple glows with restrained orange and chrome. */
+.header {
+  border-bottom-color: rgba(255, 84, 40, .28);
+  box-shadow: 0 8px 28px rgba(0,0,0,.42), 0 3px 16px rgba(255,84,40,.045);
+}
+.header .navlinks a:hover,
+.header .navlinks a:focus-visible,
+.header .mobile-nav a:hover,
+.header .mobile-nav a:focus-visible,
+.social a:hover i,
+.social a:focus-visible i {
+  color: #ffb08f;
+  text-shadow: 0 0 9px rgba(255,84,40,.32);
+}
+.header .menu-btn:hover,
+.header .menu-btn:focus-visible {
+  border-color: rgba(255,149,111,.65);
+  box-shadow: 0 0 0 3px rgba(255,84,40,.08), 0 0 18px rgba(255,84,40,.12);
+}
+.tab-bar,
+.tab-bar a.active {
+  border-color: rgba(255,84,40,.42);
+}
+.tab-bar a.active {
+  background: linear-gradient(135deg, rgba(255,84,40,.20), rgba(203,208,214,.07)) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,149,111,.35), 0 0 14px rgba(255,84,40,.09) !important;
+}
+.social a,
+.card, .hero-card, .metric, .guide-card, .guide-note, .contact-item,
+.form, .article-page .content, .article-page .body, .blog-page .card {
+  border-color: rgba(255,84,40,.18);
+}
+.card::after, .hero-card::after, .metric::after, .guide-card::after,
+.guide-note::after, .contact-item::after, .form::after,
+.article-page .content::after, .article-page .body::after, .blog-page .card::after {
+  border-color: rgba(255,149,111,.12);
+  box-shadow: inset 0 0 18px rgba(255,84,40,.025);
+}
+.card:hover, .hero-card:hover, .metric:hover, .guide-card:hover,
+.contact-item:hover, .blog-page .card:hover {
+  border-color: rgba(255,149,111,.48);
+  box-shadow: 0 14px 32px rgba(0,0,0,.38), 0 0 18px rgba(255,84,40,.09);
+}
+.service-icon, .platform-icon, .contact-item > i {
+  filter: drop-shadow(0 0 5px rgba(255,84,40,.16));
+}
+.header a:focus-visible, .header button:focus-visible,
+.tab-bar a:focus-visible, .social a:focus-visible,
+.card a:focus-visible, .article-page .content a:focus-visible,
+.article-page .body a:focus-visible {
+  outline-color: #ff956f;
+  box-shadow: 0 0 0 4px rgba(255,84,40,.12);
+}
