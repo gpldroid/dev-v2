@@ -101,9 +101,6 @@
 
   $("refreshActivity").addEventListener("click", loadActivity);
 
-  document.querySelectorAll('.workspace-card[href="/admin/"]').forEach((link) => {
-    link.addEventListener("click", () => recordActivity("فتح محرر محتوى Hugo"));
-  });
 
   client.auth.getSession().then(({ data }) => {
     if (data.session?.user) verifyMember(data.session.user);
