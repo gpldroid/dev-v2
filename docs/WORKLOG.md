@@ -171,3 +171,15 @@ node --check static/admin/supabase-config.js
 الهدف النهائي: يفتح كل من `https://larache.xyz/admin/` و`https://larache.xyz/admin/portal.html` شاشة Supabase نفسها، ولا يطلب الموقع لصق GitHub token. إدارة المحتوى مؤقتاً عبر GitHub مباشرة بعد تسجيل الدخول المعتاد إلى GitHub.
 
 **الحالة:** التغييرات محفوظة في فرع إصلاح مستقل؛ يلزم تشغيل الفحوص ثم مراجعة PR ودمجه ونشره قبل اعتبار الإصلاح حياً.
+
+
+## نتيجة توحيد الدخول — PR #53 (مكتمل)
+
+- دُمج PR #53 في `main`: <https://github.com/gpldroid/dev-v2/pull/53>.
+- commit الدمج: `dd82545284f9483351001a8963cc0d23e89db158`.
+- GitHub Actions run #181، ID `48787313218`: <https://github.com/gpldroid/dev-v2/actions/runs/48787313218>.
+- نجح Hugo build والتحقق من المسارات وSEO.
+- نجح نشر GitHub Pages.
+- نجح HTTP smoke test بعد النشر لمسارات الإدارة، بما فيها `/admin/` و`/admin/index.html` و`/admin/portal.html` وأصول CSS/JS.
+- النتيجة: كلا المسارين القديمين يحوّلان الآن إلى بوابة Supabase الموحدة؛ شاشة لصق GitHub Access Token لم تعد جزءاً من نقطة دخول الإدارة.
+- تحرير المحتوى يتم عبر مستودع GitHub مباشرة حتى اعتماد تدفق OAuth آمن إذا أُعيد CMS مستقبلاً.
