@@ -2272,3 +2272,122 @@ i[class*="fa-"][class*="brand"],
 .tab-bar a.active:nth-child(4) i, .tab-bar a:hover:nth-child(4) i, .tab-bar a:focus-visible:nth-child(4) i { color: #FBBF24 !important; }
 .tab-bar a.active:nth-child(5) i, .tab-bar a:hover:nth-child(5) i, .tab-bar a:focus-visible:nth-child(5) i { color: #F472B6 !important; }
 .tab-bar a.active:nth-child(6) i, .tab-bar a:hover:nth-child(6) i, .tab-bar a:focus-visible:nth-child(6) i { color: #25D366 !important; }
+
+
+/* ==========================================================================
+   LARACHE PREMIUM MOTION LAYER
+   Lightweight shadows, ambient glow, reveal motion and tactile hover depth.
+   ========================================================================== */
+:root {
+  --motion-gold: #D4AF37;
+  --motion-gold-soft: rgba(212,175,55,.18);
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+}
+html { scroll-behavior: smooth; }
+.header, .tab-bar, .btn, .card, .hero-card, .metric, .guide-card,
+.guide-note, .contact-item, .form, .platform-icon, .service-icon {
+  transition:
+    transform .32s var(--motion-ease),
+    box-shadow .32s var(--motion-ease),
+    border-color .32s ease,
+    background-color .32s ease;
+}
+.header {
+  box-shadow: 0 8px 28px rgba(0,0,0,.42), 0 1px 0 rgba(212,175,55,.16);
+}
+.hero-card, .card, .metric, .guide-card, .guide-note, .contact-item, .form {
+  box-shadow:
+    0 10px 26px rgba(0,0,0,.30),
+    0 1px 0 rgba(255,255,255,.035) inset,
+    0 0 18px rgba(212,175,55,.045);
+}
+.card, .hero-card, .metric, .guide-card, .guide-note, .contact-item {
+  overflow: hidden;
+}
+.card::before, .hero-card::before, .metric::before, .guide-card::before,
+.guide-note::before, .contact-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--pointer-x,50%) var(--pointer-y,50%), rgba(212,175,55,.13), transparent 66%);
+  transition: opacity .3s ease;
+  z-index: 0;
+}
+.card:hover::before, .hero-card:hover::before, .metric:hover::before,
+.guide-card:hover::before, .guide-note:hover::before, .contact-item:hover::before {
+  opacity: 1;
+}
+.card > *, .hero-card > *, .metric > *, .guide-card > *, .guide-note > *, .contact-item > * {
+  position: relative;
+  z-index: 1;
+}
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 7px 20px rgba(166,124,0,.20), 0 0 0 1px rgba(255,230,154,.16) inset;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: -60% auto -60% -45%;
+  width: 32%;
+  transform: rotate(22deg) translateX(-220%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent);
+  transition: transform .7s ease;
+  z-index: -1;
+}
+.btn-primary:hover::after { transform: rotate(22deg) translateX(620%); }
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(166,124,0,.28), 0 0 20px rgba(212,175,55,.16);
+}
+.btn-ghost:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212,175,55,.10); }
+.service-icon, .platform-icon {
+  box-shadow: 0 6px 14px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.card:hover .service-icon, .card:hover .platform-icon {
+  transform: translateY(-3px) scale(1.045);
+  box-shadow: 0 9px 18px rgba(0,0,0,.30), 0 0 15px rgba(212,175,55,.14);
+}
+.tab-bar {
+  box-shadow: 0 16px 42px rgba(0,0,0,.68), 0 0 22px rgba(212,175,55,.09);
+}
+.tab-bar a { transform: translateZ(0); }
+.tab-bar a:active { transform: translateY(1px) scale(.97); }
+.tab-bar a i {
+  transition: transform .28s var(--motion-ease), filter .28s ease;
+}
+.tab-bar a:hover i, .tab-bar a.active i {
+  transform: translateY(-2px) scale(1.08);
+}
+.progress {
+  box-shadow: 0 0 10px rgba(212,175,55,.45);
+}
+.js-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .65s ease, transform .65s var(--motion-ease);
+  will-change: opacity, transform;
+}
+.js-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (hover:hover) and (pointer:fine) {
+  .card:hover, .hero-card:hover, .metric:hover, .guide-card:hover, .contact-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212,175,55,.42);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .js-reveal { opacity: 1 !important; transform: none !important; }
+}
