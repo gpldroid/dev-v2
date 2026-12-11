@@ -31,7 +31,7 @@
 
 ## مركز أدوات الويب
 
-المسار: <https://larache.xyz/tools/>. يحتوي حالياً على 12 أداة SEO وتطوير وBlogger: Meta Generator، SERP Preview، Robots.txt، Sitemap XML Validator، Schema JSON-LD، JSON Formatter، HTML Formatter، CSS Formatter، JavaScript Minifier، Word/Character Counter، SEO Slug، وBlogger HTML Cleaner.
+المسار: <https://larache.xyz/tools/>. يحتوي حالياً على 17 أداة SEO وتطوير وBlogger: Meta Generator، SERP Preview، Robots.txt، Sitemap XML Validator، Schema JSON-LD، JSON Formatter، HTML Formatter، CSS Formatter، JavaScript Minifier، Word/Character Counter، SEO Slug، وBlogger HTML Cleaner، Open Graph/Twitter Cards، .htaccess Generator، JSON ↔ CSV Converter، FAQ Schema Generator، وKeyword Density Checker.
 
 تنسيق HTML/CSS/JavaScript يستخدم Prettier 3، وتصغير JavaScript يستخدم Terser. تُحمّل المكتبات عند الحاجة من jsDelivr؛ المدخلات والأكواد لا تُرسل إلى API أو خادم معالجة. يتطلب أول تحميل للمكتبة اتصالاً بالإنترنت. يمكن نسخ النتائج أو تنزيلها كملفات.
 
