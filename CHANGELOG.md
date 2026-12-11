@@ -11,6 +11,9 @@
 - إصلاح workflow لنسخ `static/admin/` إلى `public/admin/` بعد بناء Hugo.
 - إزالة تكامل Cloudflare التشغيلي وملفات Worker والنشر والفحوص المرتبطة به. بقيت مقالات Cloudflare التعليمية كمحتوى تحريري فقط.
 - توثيق الوضع التشغيلي والخطوات المفتوحة في `docs/PROJECT_STATUS.md` و`docs/WORKLOG.md`.
+- إضافة تحقق بناء وفحص HTTP بعد النشر لمسارات بوابة الإدارة ومحرر Sveltia وملفات الاعتماد؛ أُغلقت مشكلة 404 بعد نجاح الفحص الحي.
+- مراجعة مشروع Supabase والتحقق من الجداول وسياسات RLS وعضوية المالك ومطابقة Publishable Key.
+- تصحيح متطلبات GitHub PAT في دليل الإدارة لتشمل Pull requests: Read and write عند استخدام Editorial Workflow.
 
 ### التحقق والحالة
 
@@ -20,7 +23,10 @@
 - PR #47 تضمين ملفات الإدارة في artifact: مدمج.
 - تشغيل GitHub Actions رقم 167، run ID `48701326707` على commit `e17f388cc052cd17d8fcbdc95268a0f5657ce8ce`: البناء والتحقق ورفع artifact والنشر اكتملت بنجاح.
 - فُحص artifact وتأكد وجود `admin/portal.html` و`admin/index.html` وملفات الإدارة المصاحبة داخله.
-- **لا يزال الوصول إلى `https://larache.xyz/admin/portal.html` يعرض صفحة 404 المخصصة للموقع حسب البلاغ الأخير.** لذلك لا نعتبر لوحة الإدارة متاحة إنتاجياً حتى يُحل هذا المسار ويُختبر. نجاح الـworkflow ووجود الملفات في artifact لا يحسمان هذه النقطة.
+- PR #49 مدمج؛ تشغيل GitHub Actions رقم 171، run ID `48705475068` نجح في البناء والنشر وفحص HTTP الحي.
+- نجحت الاستجابة للمسارات الخمسة: `admin/portal.html` و`admin/index.html` و`admin/portal.css` و`admin/portal.js` و`admin/supabase-config.js`.
+- تم التحقق من مشروع Supabase النشط والجداول وسياسات RLS ووجود حساب owner مؤكد.
+- **المتبقي:** اختبار تسجيل دخول المالك من المتصفح، واختبار Fine-grained GitHub PAT داخل Sveltia؛ لا تُشارك بيانات الاعتماد.
 
 ## [2026-12-10] — نشر دليل تطبيقي عن ترويسات الأمان لـ GitHub Pages
 
