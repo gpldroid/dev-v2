@@ -128,6 +128,15 @@ if portal_path.is_file():
         portal.close()
         if not portal.title_text.strip():
             fail("admin/portal.html: missing title element")
+        if 'id="githubLogin"' not in portal_html:
+            fail("admin/portal.html: GitHub OAuth sign-in button is missing")
+        if 'id="password"' in portal_html or 'id="email"' in portal_html:
+            fail("admin/portal.html: legacy email/password sign-in fields must not be published")
+        portal_script = (PUBLIC / "admin" / "portal.js").read_text(encoding="utf-8")
+        if 'provider: "github"' not in portal_script:
+            fail("admin/portal.js: GitHub OAuth provider is not configured")
+        if "signInWithPassword" in portal_script:
+            fail("admin/portal.js: legacy password authentication must not be published")
         for raw in portal.refs:
             parts = urlsplit(raw)
             if parts.scheme or raw.startswith("//") or not parts.path:
