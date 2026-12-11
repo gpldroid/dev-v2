@@ -174,7 +174,7 @@ if portal_path.is_file():
 tools_index = PUBLIC / "tools" / "index.html"
 if tools_index.is_file():
     tools_html = tools_index.read_text(encoding="utf-8")
-    if tools_html.count('class="tool-card"') != 12:
+    if tools_html.count("tool-card") != 12:
         fail("tools/index.html: expected exactly 12 tool cards")
     for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner"):
         route = PUBLIC / "tools" / slug / "index.html"
@@ -182,8 +182,8 @@ if tools_index.is_file():
             fail(f"missing generated tool route: /tools/{slug}/")
         else:
             page = route.read_text(encoding="utf-8")
-            if 'id="toolApp"' not in page or f'data-tool="{slug}"' not in page:
-                fail(f"tools/{slug}/: tool application mount point is missing; HTML sample: {page[:4500]!r}")
+            if not ('id="toolApp"' in page or "id=toolApp" in page) or not (f'data-tool="{slug}"' in page or f"data-tool={slug}" in page):
+                fail(f"tools/{slug}/: tool application mount point is missing")
 
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
