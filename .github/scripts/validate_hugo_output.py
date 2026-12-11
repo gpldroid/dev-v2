@@ -90,6 +90,8 @@ for source in source_html:
         fail(f"{relative.as_posix()}: expected exactly one main, found {parser.main}")
     if not parser.title_text.strip():
         fail(f"{relative.as_posix()}: missing title element")
+    if "global-category-cloud" not in output.read_text(encoding="utf-8"):
+        fail(f"{relative.as_posix()}: global category cloud is missing")
     for raw in parser.refs:
         parts = urlsplit(raw)
         if parts.scheme or raw.startswith("//") or not parts.path:
@@ -112,14 +114,16 @@ for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favi
 homepage_path = PUBLIC / "index.html"
 if homepage_path.is_file():
     homepage_html = homepage_path.read_text(encoding="utf-8")
-    if "category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
-        fail("homepage: editorial category cloud is missing")
+    if "global-category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
+        fail("homepage: global category cloud is missing")
     if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
         fail("homepage: replaced generic article-library button is still present")
 
 discovery_pages = 0
 for article_path in generated_articles:
     article_html = article_path.read_text(encoding="utf-8")
+    if "global-category-cloud" not in article_html:
+        fail(f"{article_path.name}: global category cloud is missing")
     if "recommended-title" in article_html and "related-title" in article_html:
         if article_html.count("discovery-card") < 8:
             fail(f"{article_path.name}: both discovery sections must render at least four cards each")
@@ -128,6 +132,11 @@ for article_path in generated_articles:
         discovery_pages += 1
 if not discovery_pages:
     fail("blog articles: no page renders both recommendation and related-content sections")
+
+# Catch regressions where a published tool route has no matching executable configuration.
+tools_source = (ROOT / "assets" / "js" / "tools.js").read_text(encoding="utf-8")
+if "'keyword-density-checker':" not in tools_source:
+    fail("tools.js: keyword-density-checker route has no matching tool configuration")
 
 # Validate generated dashboard statistics.
 stats_path = PUBLIC / "admin" / "site-stats.json"
@@ -203,6 +212,8 @@ if tools_index.is_file():
             fail(f"missing generated tool route: /tools/{slug}/")
         else:
             page = route.read_text(encoding="utf-8")
+            if "global-category-cloud" not in page:
+                fail(f"tools/{slug}/: global category cloud is missing")
             if not ('id="toolApp"' in page or "id=toolApp" in page) or not (f'data-tool="{slug}"' in page or f"data-tool={slug}" in page):
                 fail(f"tools/{slug}/: tool application mount point is missing")
             cover = PUBLIC / "assets" / "images" / "tools" / f"{slug}.svg"
