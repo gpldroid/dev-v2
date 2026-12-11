@@ -60,15 +60,13 @@ if not PUBLIC.is_dir():
     print("ERROR: Hugo public/ output directory is missing.")
     sys.exit(1)
 
-source_html = sorted(
-    path for path in ROOT.rglob("*.html")
-    if not {"layouts", "static", "public"}.intersection(path.relative_to(ROOT).parts)
-)
+LEGACY = ROOT / "legacy"
+source_html = sorted(LEGACY.rglob("*.html"))
 expected_urls: set[str] = set()
-article_sources = [p for p in source_html if p.relative_to(ROOT).as_posix().startswith("blog/articles/")]
+article_sources = [p for p in source_html if p.relative_to(LEGACY).as_posix().startswith("blog/articles/")]
 
 for source in source_html:
-    relative = source.relative_to(ROOT)
+    relative = source.relative_to(LEGACY)
     output = PUBLIC / relative
     if not output.is_file():
         fail(f"missing generated legacy route: /{relative.as_posix()}")
@@ -106,7 +104,7 @@ generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUB
 if len(generated_articles) != len(article_sources):
     fail(f"article count mismatch: {len(article_sources)} legacy sources, {len(generated_articles)} Hugo outputs")
 
-for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/config.yml", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js", "admin/site-stats.json"):
+for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js", "admin/site-stats.json", "llms.txt"):
     if not (PUBLIC / required).is_file():
         fail(f"missing required public file: {required}")
 
