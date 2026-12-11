@@ -114,3 +114,23 @@ node --check static/admin/supabase-config.js
 - استجابة الروابط على النطاق الحي
 
 **آخر حالة معروفة:** فحوص workflow والنشر ناجحة، لكن وصول `/admin/portal.html` ما زال غير محلول بحسب آخر بلاغ. لا تغيّر هذه الحالة إلى "مكتمل" إلا بعد اختبار فعلي ناجح.
+
+
+## 2026-12-11 — إصلاح إتاحة الإدارة والتحقق الحي (PR #49)
+
+- إضافة تحقق Hugo إلزامي من وجود ملفات `/admin/` الأساسية وفحص روابط البوابة الداخلية.
+- إضافة فحص HTTP بعد نشر GitHub Pages، مع query فريد مرتبط بالـcommit لمنع الاعتماد على استجابة مخبأة.
+- دمج PR #49 في `main`؛ commit الدمج `7e7034850e155cb764508b53332eb9ef172748db`.
+- workflow run #171، ID `48705475068` اكتمل بنجاح.
+- نجح فحص النشر الحي لكل من `/admin/portal.html` و`/admin/index.html` و`/admin/portal.css` و`/admin/portal.js` و`/admin/supabase-config.js` على `https://larache.xyz`.
+- تم فحص مشروع Supabase `snkvsoevpqwmoflplhzh` وتأكدت حالة `ACTIVE_HEALTHY`، وجود جدولي الإدارة مع RLS، ووجود عضوية واحدة بدور `owner` مرتبطة بمستخدم Auth مؤكد البريد.
+- تم التحقق من أن مفتاح Publishable في `static/admin/supabase-config.js` يطابق مفتاح المشروع النشط.
+- لم يتم تسجيل دخول فعلي بكلمة مرور المالك، ولم يتم اختبار GitHub PAT داخل Sveltia؛ يجب على المالك إكمالهما من متصفحه دون مشاركة أسرار الدخول.
+
+## نقاط التسليم الحالية
+
+1. افتح `https://larache.xyz/admin/portal.html` وسجل الدخول بحساب Supabase المالك.
+2. بعد الدخول، تأكد من ظهور دور `owner` وسجل النشاط.
+3. افتح محرر المحتوى من البوابة أو `https://larache.xyz/admin/`.
+4. استخدم Fine-grained PAT للمستودع `gpldroid/dev-v2` بصلاحيات Contents وPull requests (Read and write) وMetadata (Read-only).
+5. أنشئ مسودة اختبارية فقط، وتحقق من عمل Editorial Workflow دون نشرها قبل المراجعة.
