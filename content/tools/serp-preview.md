@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "معاينة نتيجة Google SERP"
 description: "عاين شكل عنوان الصفحة والوصف والرابط في نتائج البحث."
 tool: "serp-preview"
