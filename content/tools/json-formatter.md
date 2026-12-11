@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "منسّق JSON ومدقق الصيغة"
 description: "نسّق JSON أو صغّره وتحقق من صحته."
 tool: "json-formatter"
