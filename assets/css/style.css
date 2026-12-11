@@ -2036,11 +2036,11 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
 :root {
   --brand-primary: #D4AF37;
   --brand-hover: #F5D76E;
-  --brand-accent: #d5d8dc;
-  --brand-gradient: linear-gradient(120deg, #D4AF37 0%, #E6C45A 52%, #d7dbe0 100%);
+  --brand-accent: #FFE69A;
+  --brand-gradient: linear-gradient(120deg, #8A6508 0%, #D4AF37 52%, #FFE69A 100%);
   --brand-glow: rgba(212, 175, 55, .13);
   --border-color: rgba(212, 175, 55, .22);
-  --border-glass: rgba(213, 216, 220, .14);
+  --border-glass: rgba(212, 175, 55, .14);
   --text-primary: #f7f7f7;
   --text-secondary: #e2e2e2;
   --text-muted: #aaaeb4;
@@ -2049,14 +2049,14 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   --brand-line: rgba(212, 175, 55, .24);
   --brand-muted: #b9bbc0;
   --glow-cyan: #E6C45A;
-  --glow-purple: #cbd0d6;
+  --glow-purple: #A67C00;
   --glow-cyan-soft: rgba(212, 175, 55, .14);
-  --glow-purple-soft: rgba(203, 208, 214, .10);
-  --glow-line: linear-gradient(90deg, transparent, rgba(212, 175, 55, .72), rgba(203, 208, 214, .48), transparent);
+  --glow-purple-soft: rgba(166, 124, 0, .10);
+  --glow-line: linear-gradient(90deg, transparent, rgba(212, 175, 55, .72), rgba(245, 215, 110, .48), transparent);
   --glow-surface-shadow:
     0 10px 28px rgba(0, 0, 0, .34),
     0 0 16px rgba(212, 175, 55, .055),
-    0 0 22px rgba(203, 208, 214, .035);
+    0 0 22px rgba(245, 215, 110, .035);
 }
 
 /* Clear hierarchy: white leads, orange highlights, chrome supports. */
@@ -2201,4 +2201,17 @@ a:hover { color: #FFE69A; }
 i[class*="fa-"][class*="brand"],
 .social a i[class*="fa-"] {
   animation: none;
+}
+
+
+/* Preserve original social brand glyph colors on hover and focus. */
+.social a:hover i,
+.social a:focus-visible i {
+  color: revert;
+  text-shadow: none;
+}
+.fa-brands,
+.fab {
+  animation: none !important;
+  filter: none !important;
 }
