@@ -5,9 +5,9 @@
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
     </header>
     <div class="grid">
-      {{ range .Pages.ByDate.Reverse }}
+      {{ range .Pages.ByDate.Reverse }}\n        {{ $page := . }}
         <article class="card">
-          {{ with .Params.images }}<a href="{{ $.RelPermalink }}"><img class="article-thumb" src="{{ index . 0 | relURL }}" alt="" loading="lazy"></a>{{ end }}
+          {{ with .Params.images }}<a href="{{ $page.RelPermalink }}"><img class="article-thumb" src="{{ index . 0 | relURL }}" alt="" loading="lazy"></a>{{ end }}
           <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
           {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary }}</p>{{ end }}
           {{ with .Params.categories }}<p class="chips">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
