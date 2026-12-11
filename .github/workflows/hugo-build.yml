@@ -62,3 +62,29 @@ jobs:
       - name: Publish site
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Smoke-test published admin routes
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          base_url="${PAGES_URL%/}"
+          check_url() {
+            local path="$1" marker="$2" output
+            output="$(mktemp)"
+            echo "Checking ${base_url}${path}"
+            curl --fail --silent --show-error --location \
+              --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 \
+              "${base_url}${path}?deploy=${GITHUB_SHA}" -o "${output}"
+            if ! grep -Fq "${marker}" "${output}"; then
+              echo "Expected content marker not found at ${path}" >&2
+              head -c 500 "${output}" >&2 || true
+              exit 1
+            fi
+            rm -f "${output}"
+          }
+          check_url "/admin/portal.html" "CONTROL CENTER"
+          check_url "/admin/index.html" "sveltia-cms.js"
+          check_url "/admin/portal.css" ".shell"
+          check_url "/admin/portal.js" "LARACHE_SUPABASE_CONFIG"
+          check_url "/admin/supabase-config.js" "LARACHE_SUPABASE_CONFIG"
