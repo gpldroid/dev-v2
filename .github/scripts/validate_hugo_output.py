@@ -151,6 +151,10 @@ if portal_path.is_file():
             fail("admin/portal.js: GitHub OAuth provider is not configured")
         if "signInWithPassword" not in portal_script:
             fail("admin/portal.js: Supabase email/password authentication is not configured")
+        if "تعذر التحقق من صلاحيات الحساب" not in portal_script:
+            fail("admin/portal.js: database membership errors must not be treated as unknown users")
+        if "loadSiteStats" not in portal_script or 'id="articleCount"' not in portal_html:
+            fail("admin portal: generated content statistics are missing")
         for raw in portal.refs:
             parts = urlsplit(raw)
             if parts.scheme or raw.startswith("//") or not parts.path:
