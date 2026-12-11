@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "منسّق ومصغّر HTML"
 description: "رتّب كود HTML أو قلّل حجمه."
 tool: "html-formatter"
