@@ -4,7 +4,7 @@ description: "قلّل المسافات والتعليقات في JavaScript م�
 tool: "javascript-minifier"
 category: "developer"
 category_label: "Developer"
-icon: "fa-js"
+icon: "fa-code"
 weight: 9
 draft: false
 build:
