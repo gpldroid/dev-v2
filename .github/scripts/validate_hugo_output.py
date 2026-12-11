@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -105,9 +106,20 @@ generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUB
 if len(generated_articles) != len(article_sources):
     fail(f"article count mismatch: {len(article_sources)} legacy sources, {len(generated_articles)} Hugo outputs")
 
-for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/config.yml", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js"):
+for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/config.yml", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js", "admin/site-stats.json"):
     if not (PUBLIC / required).is_file():
         fail(f"missing required public file: {required}")
+
+# Validate generated dashboard statistics.
+stats_path = PUBLIC / "admin" / "site-stats.json"
+if stats_path.is_file():
+    try:
+        stats = json.loads(stats_path.read_text(encoding="utf-8"))
+        for key in ("articleCount", "sectionCount", "contentCount"):
+            if not isinstance(stats.get(key), int) or stats[key] < 0:
+                fail(f"admin/site-stats.json: {key} must be a non-negative integer")
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        fail(f"admin/site-stats.json: invalid or unreadable ({exc})")
 
 # /admin/ is the single canonical entry point and must forward to Supabase login.
 admin_index_path = PUBLIC / "admin" / "index.html"
