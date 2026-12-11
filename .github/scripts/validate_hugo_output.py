@@ -109,6 +109,15 @@ for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favi
     if not (PUBLIC / required).is_file():
         fail(f"missing required public file: {required}")
 
+# /admin/ is the single canonical entry point and must forward to Supabase login.
+admin_index_path = PUBLIC / "admin" / "index.html"
+if admin_index_path.is_file():
+    admin_index = admin_index_path.read_text(encoding="utf-8")
+    if 'window.location.replace("/admin/portal.html")' not in admin_index:
+        fail("admin/index.html: must redirect to the unified Supabase portal")
+    if "sveltia-cms.js" in admin_index.lower():
+        fail("admin/index.html: legacy token-based CMS entry point must not be published")
+
 # Validate the admin portal HTML entry point and same-origin dependencies.
 portal_path = PUBLIC / "admin" / "portal.html"
 if portal_path.is_file():
