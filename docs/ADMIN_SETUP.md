@@ -7,7 +7,7 @@
 - `/admin/portal.html`: بوابة عربية لتسجيل الدخول عبر Supabase Auth والتحقق من العضوية في `admin_members` وقراءة سجل `admin_activity`.
 - `/admin/`: محرر Sveltia CMS لإدارة محتوى Hugo في GitHub.
 
-ملفات الواجهتين موجودة في `static/admin/`، ويقوم workflow بنسخها إلى `public/admin/` بعد بناء Hugo. آخر artifact موثق احتوى ملفات الإدارة، ونجحت مهمة النشر، لكن الرابط الحي `https://larache.xyz/admin/portal.html` أبلغ عنه أنه يعرض صفحة 404 المخصصة للموقع. لذلك افصل بين وجود الملفات في المستودع/الحزمة وبين إتاحة المسار فعلياً على النطاق. راجع `docs/PROJECT_STATUS.md` قبل اعتبار الإدارة جاهزة.
+ملفات الواجهتين موجودة في `static/admin/`، ويقوم workflow بنسخها إلى `public/admin/` بعد بناء Hugo. في 2026-12-11 أضيف فحص بناء وفحص HTTP بعد النشر، ثم نجح النشر رقم 171 على commit `7e7034850e155cb764508b53332eb9ef172748db`. أكد الفحص الحي استجابة بوابة الإدارة ومحرر Sveltia وملفات CSS/JS على `https://larache.xyz`. لذلك تم حل مشكلة 404 لمسارات الإدارة على مستوى النشر. بقي اختبار تسجيل الدخول الفعلي بحساب المالك، واختبار GitHub PAT داخل Sveltia، وهما لا يمكن إكمالهما دون إدخال بيانات اعتماد المالك من متصفحه.
 
 ## فصل صلاحيات الدخول
 
@@ -24,14 +24,14 @@ Sveltia CMS لا يستخدم Supabase كـ Git backend أو كموفر تسجي
 
 المشروع الحالي معرف في `static/admin/supabase-config.js`. تم تطبيق migration التالية:
 
-`supabase/migrations/202612110001_admin_dashboard.sql`
+`supabase/migrations/202612110001_admin_dashboard.sql` (سجل Supabase يبين تطبيق إعداد الإدارة بإصدار `20261211023013`).
 
 وتنشئ:
 - `public.admin_members`: قائمة أعضاء الإدارة والأدوار.
 - `public.admin_activity`: سجل نشاط البوابة.
 - `private.is_larache_admin()`: دالة مساعدة لسياسات RLS ضمن schema غير مكشوفة.
 
-تمت إضافة عضوية المالك الأولية للحساب الذي زود مالك المشروع UUID الخاص به. لم يُختبر تسجيل الدخول بكلمة مرور الحساب من خلال جلسة المستخدم؛ يجب أن ينفذ مالك الحساب الاختبار بنفسه دون مشاركة كلمة المرور في المحادثات أو المستودع.
+تم التحقق من مشروع Supabase `cmshugo` بحالة `ACTIVE_HEALTHY`، ومن وجود migration الإدارة والجداول `admin_members` و`admin_activity` مع تفعيل RLS وسياسات القراءة/الإدخال المتوقعة. يوجد سجل عضوية واحد بدور `owner` مرتبط بمستخدم Auth مؤكد البريد. لم يُنفذ تسجيل دخول بكلمة مرور المالك؛ يجب أن ينفذه المالك من المتصفح دون مشاركة كلمة المرور في المحادثة أو المستودع.
 
 لإضافة مسؤول آخر:
 
@@ -53,9 +53,11 @@ on conflict (user_id) do update set role = excluded.role;
 
 1. افتح `/admin/` بعد التأكد من أن المسار متاح على النطاق.
 2. اختر Sign in with Token في Sveltia.
-3. أنشئ GitHub Personal Access Token محدوداً للمستودع `gpldroid/dev-v2` بصلاحية Contents: Read and write وMetadata: Read-only.
+3. أنشئ GitHub Personal Access Token محدوداً للمستودع `gpldroid/dev-v2` بصلاحية Contents: Read and write وPull requests: Read and write وMetadata: Read-only. صلاحية Pull requests مطلوبة لأن الإعداد يستخدم `publish_mode: editorial_workflow`.
 4. ألصق الرمز في شاشة Sveltia فقط؛ لا تحفظه في `config.yml` أو المستودع.
 5. الإعداد الحالي في `static/admin/config.yml` يستخدم GitHub backend والمستودع `gpldroid/dev-v2` والفرع `main`.
+
+مرجع الصلاحيات: [Sveltia CMS — GitHub Backend](https://sveltiacms.app/docs/backends/github). لا تستخدم token واسع الصلاحيات إذا أمكن إنشاء Fine-grained PAT خاص بهذا المستودع فقط.
 
 ## 3. سير العمل التحريري
 
@@ -71,6 +73,6 @@ on conflict (user_id) do update set role = excluded.role;
 - بوابة Supabase تسجل الدخول وتقرأ سجل النشاط، لكنها لا تتحكم في جلسة GitHub داخل Sveltia.
 - محتوى الموقع يبقى في ملفات Markdown داخل GitHub؛ Supabase مخصص لهوية مشرفي البوابة وسجل نشاطها.
 - أرقام المقالات المعروضة في البوابة ثابتة وليست استعلاماً حياً من GitHub.
-- لا تعتبر نجاح CI أو وجود ملفات الإدارة في artifact دليلاً كافياً على عمل الروابط الحية.
-- لم يتم تأكيد اختبار تسجيل الدخول الفعلي من المتصفح في هذه المراجعة.
+- يتضمن workflow الآن فحص HTTP بعد النشر لكل مسارات الإدارة الأساسية؛ يجب إبقاء هذا الاختبار مفعلاً وعدم اعتباره بديلاً عن اختبار المصادقة الفعلي.
+- تم تأكيد وصول HTTP الحي إلى ملفات البوابة والمحرر بعد النشر، لكن لم يتم اختبار إدخال كلمة مرور المالك أو GitHub PAT من جلسة متصفح المالك.
 - لا تُشارك كلمات المرور أو GitHub PAT أو مفاتيح Supabase السرية مع أي شخص أو في issue/commit.
