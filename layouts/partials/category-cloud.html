@@ -1,0 +1,17 @@
+<section class="global-category-cloud" aria-labelledby="global-category-title">
+  <div class="container">
+    <div class="category-cloud-heading">
+      <span class="kicker">اكتشف المحتوى</span><h2 id="global-category-title">تصفّح حسب التصنيف</h2>
+      <p>انتقل مباشرة إلى الموضوع الذي تبحث عنه.</p>
+    </div>
+    <nav class="category-cloud" aria-label="تصفح الموقع حسب التصنيف">
+      <a class="cloud-tag cloud-tag-featured" href="{{ "/blog/" | relURL }}"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> جميع المقالات</a>
+      <a class="cloud-tag" href="{{ printf "/blog/?category=%s" ("تطوير المواقع" | urlquery) | safeURL }}"><i class="fa-solid fa-code" aria-hidden="true"></i> تطوير المواقع</a>
+      <a class="cloud-tag" href="{{ printf "/blog/?category=%s" ("المتاجر الإلكترونية" | urlquery) | safeURL }}"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> المتاجر الإلكترونية</a>
+      <a class="cloud-tag" href="{{ printf "/blog/?category=%s" ("إدارة المحتوى" | urlquery) | safeURL }}"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> إدارة المحتوى</a>
+      <a class="cloud-tag" href="{{ printf "/blog/?category=%s" ("الاستضافة والدومينات" | urlquery) | safeURL }}"><i class="fa-solid fa-server" aria-hidden="true"></i> الاستضافة والدومينات</a>
+      <a class="cloud-tag" href="{{ printf "/blog/?category=%s" ("SEO والتحليلات" | urlquery) | safeURL }}"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> SEO والتحليلات</a>
+      <a class="cloud-tag" href="{{ printf "/blog/?category=%s" ("الأمان والصيانة" | urlquery) | safeURL }}"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> الأمان والصيانة</a>
+    </nav>
+  </div>
+</section>
