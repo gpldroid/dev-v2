@@ -2,6 +2,10 @@
 -- Create the first Auth user in Supabase Dashboard, then insert that user's UUID
 -- into public.admin_members as owner (instructions in docs/ADMIN_SETUP.md).
 
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
+
 create table if not exists public.admin_members (
   user_id uuid primary key references auth.users(id) on delete cascade,
   role text not null default 'editor'
@@ -25,7 +29,8 @@ create index if not exists admin_activity_user_id_idx
 alter table public.admin_members enable row level security;
 alter table public.admin_activity enable row level security;
 
-create or replace function public.is_larache_admin()
+-- Keep the SECURITY DEFINER helper outside exposed API schemas to avoid an RPC endpoint.
+create or replace function private.is_larache_admin()
 returns boolean
 language sql
 stable
@@ -39,18 +44,18 @@ as $$
   );
 $$;
 
-revoke all on function public.is_larache_admin() from public;
-grant execute on function public.is_larache_admin() to authenticated;
+revoke all on function private.is_larache_admin() from public, anon;
+grant execute on function private.is_larache_admin() to authenticated;
 
 drop policy if exists "Members can read their own membership" on public.admin_members;
 create policy "Members can read their own membership"
   on public.admin_members for select to authenticated
-  using (user_id = (select auth.uid()) or (select public.is_larache_admin()));
+  using (user_id = (select auth.uid()) or (select private.is_larache_admin()));
 
 drop policy if exists "Members can read permitted activity" on public.admin_activity;
 create policy "Members can read permitted activity"
   on public.admin_activity for select to authenticated
-  using (user_id = (select auth.uid()) or (select public.is_larache_admin()));
+  using (user_id = (select auth.uid()) or (select private.is_larache_admin()));
 
 drop policy if exists "Members can log their own activity" on public.admin_activity;
 create policy "Members can log their own activity"
