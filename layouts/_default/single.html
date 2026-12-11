@@ -11,7 +11,6 @@
     <article class="article-page">
       <header class="post">
         {{ with .Params.categories }}<p class="post-categories">{{ range . }}<span class="category-tag">{{ . }}</span>{{ end }}</p>{{ end }}
-{{ end }}
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
         {{ with .Params.authors }}<p class="meta">بقلم: {{ index . 0 }}{{ with $.Params.categories }} · {{ delimit . "، " }}{{ end }}</p>{{ end }}
@@ -20,4 +19,5 @@
       <div class="content">{{ .Content }}</div>
     </article>
   {{ end }}
+{{ end }}
 {{ end }}
