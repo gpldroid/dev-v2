@@ -215,6 +215,7 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
       const fragment=document.createDocumentFragment();
       newCards.forEach(card=>fragment.append(document.importNode(card,true)));
       grid.append(fragment);
+      grid.dispatchEvent(new CustomEvent('articles:updated'));
       const nextButton=parsed.querySelector('#loadMoreArticles');
       if(nextButton){
         button.href=nextButton.getAttribute('href');
@@ -264,4 +265,41 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
    if(!section.querySelector('.discovery-card.is-hidden'))button.remove();
   });
  });
+})();
+
+/* Search, sort and category filtering for the archive; works with progressively loaded cards. */
+(()=>{'use strict';
+ const grid=document.getElementById('articleGrid');
+ if(!grid)return;
+ const search=document.getElementById('articleSearch');
+ const sort=document.getElementById('articleSort');
+ const status=document.getElementById('articleFilterStatus');
+ const empty=document.getElementById('articleNoResults');
+ const category=new URLSearchParams(location.search).get('category')||'';
+ const normalize=value=>String(value||'').toLocaleLowerCase('ar').normalize('NFKC').trim();
+ const apply=()=>{
+  const term=normalize(search?.value),cards=[...grid.querySelectorAll(':scope > article')];
+  const visible=[];
+  cards.forEach(card=>{
+   const categories=(card.dataset.categories||'').split(',').map(normalize);
+   const matchesCategory=!category||categories.includes(normalize(category));
+   const matchesTerm=!term||normalize(card.textContent).includes(term);
+   card.hidden=!(matchesCategory&&matchesTerm);
+   if(!card.hidden)visible.push(card);
+  });
+  const mode=sort?.value||'newest';
+  visible.sort((a,b)=>{
+   const at=a.querySelector('h2')?.textContent.trim()||'',bt=b.querySelector('h2')?.textContent.trim()||'';
+   if(mode==='title')return at.localeCompare(bt,'ar');
+   const ad=Date.parse(a.dataset.date||'')||0,bd=Date.parse(b.dataset.date||'')||0;
+   return mode==='oldest'?ad-bd:bd-ad;
+  });
+  visible.forEach(card=>grid.append(card));
+  if(status)status.textContent='عرض '+visible.length+' من '+cards.length+' مقالات محمّلة'+(category?' ضمن تصنيف '+category:'')+'.';
+  if(empty)empty.hidden=visible.length!==0;
+ };
+ search?.addEventListener('input',apply);
+ sort?.addEventListener('change',apply);
+ grid.addEventListener('articles:updated',apply);
+ apply();
 })();
