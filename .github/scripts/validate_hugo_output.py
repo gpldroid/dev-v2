@@ -204,6 +204,9 @@ if portal_path.is_file():
 tools_index = PUBLIC / "tools" / "index.html"
 if tools_index.is_file():
     tools_html = tools_index.read_text(encoding="utf-8")
+    blog_index = PUBLIC / "blog" / "index.html"
+    if not blog_index.is_file() or "articleSearch" not in blog_index.read_text(encoding="utf-8") or "articleSort" not in blog_index.read_text(encoding="utf-8"):
+        fail("blog archive: search and sorting controls are missing")
     if (tools_html.count("<article class=tool-card") + tools_html.count('<article class="tool-card"')) != 17:
         fail("tools/index.html: expected exactly 17 tool cards")
     for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker"):
