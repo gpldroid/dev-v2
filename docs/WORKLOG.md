@@ -144,3 +144,12 @@ node --check static/admin/supabase-config.js
 - أُعيد التحقق من ACLs: anon لا يستطيع قراءة أو إدخال بيانات الإدارة؛ authenticated يستطيع قراءة العضوية وقراءة/إدخال النشاط فقط.
 - اختفى تحذيرا SECURITY DEFINER المتعلقان بـ `rls_auto_enable` من Supabase Security Advisor. بقي تحذير واحد: Leaked Password Protection غير مفعّل.
 - وُحّدت أسماء ملفات migration في المستودع مع الإصدارات الفعلية المسجلة في Supabase.
+
+
+## 2026-12-11 — دمج تشديد Supabase والتحقق النهائي (PR #51)
+
+- دمج PR #51 في `main`؛ commit الدمج `41f4dd4a4ee52ef6213512b24c25baaf5a65c34e`.
+- مزامنة ملفات migrations مع الإصدارات المسجلة فعلياً في مشروع Supabase.
+- إعادة نشر GitHub Pages عبر run #177، ID `48706196515`؛ البناء والنشر وفحص HTTP للمسارات الإدارية اكتملت بنجاح.
+- artifact `github-pages` رقم `16482879022`.
+- بقيت خطوات تتطلب مالك الحساب: اختبار كلمة مرور Supabase، إنشاء/إدخال Fine-grained GitHub PAT في Sveltia، وتفعيل Leaked Password Protection من إعدادات Auth.
