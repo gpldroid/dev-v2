@@ -8,9 +8,38 @@
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
         {{ with .Params.authors }}<p class="meta">بقلم: {{ index . 0 }}{{ with $.Params.categories }} · {{ delimit . "، " }}{{ end }}</p>{{ end }}
-        {{ with .Params.images }}<figure class="article-hero"><img src="{{ index . 0 | relURL }}" alt="{{ $.Title }}" loading="eager"></figure>{{ end }}
+        {{ if and (eq .Section "tools") .File }}
+          {{ $cover := printf "/assets/images/tools/%s.svg" .File.ContentBaseName }}
+          <figure class="tool-page-cover"><img src="{{ $cover | relURL }}" alt="رسم توضيحي لأداة {{ .Title }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></figure>
+        {{ else }}
+          {{ with .Params.images }}<figure class="article-hero"><img src="{{ index . 0 | relURL }}" alt="{{ $.Title }}" loading="eager" fetchpriority="high" decoding="async"></figure>{{ end }}
+        {{ end }}
       </header>
       <div class="content">{{ .Content }}</div>
+      {{ if and (eq .Section "blog") (not .Params.legacyhtml) }}
+        {{ $allBlog := where site.RegularPages "Section" "blog" }}
+        {{ $related := $allBlog.Related . | first 12 }}
+        {{ $excluded := union $related (slice .) }}
+        {{ $recommended := complement ($allBlog.ByDate.Reverse) $excluded | first 12 }}
+        {{ with $recommended }}
+          <section class="article-discovery" aria-labelledby="recommended-title" data-discovery-section>
+            <div class="discovery-heading"><span class="kicker">اختيارات المحرر</span><h2 id="recommended-title">قد يعجبك</h2><p>موضوعات أخرى تستحق القراءة من مكتبة Larache Web Dev.</p></div>
+            <div class="discovery-grid">
+              {{ range $index, $page := . }}{{ partial "article-recommendation-card.html" (dict "page" $page "hidden" (ge $index 4)) }}{{ end }}
+            </div>
+            {{ if gt (len .) 4 }}<div class="discovery-more"><a class="btn btn-ghost discovery-load-more" href="/blog/">تحميل المزيد</a><p class="discovery-status" role="status" aria-live="polite"></p></div>{{ end }}
+          </section>
+        {{ end }}
+        {{ with $related }}
+          <section class="article-discovery related-discovery" aria-labelledby="related-title" data-discovery-section>
+            <div class="discovery-heading"><span class="kicker">قراءة مرتبطة</span><h2 id="related-title">ذات صلة</h2><p>مقالات تشترك مع هذا الموضوع في التصنيف أو المجال.</p></div>
+            <div class="discovery-grid">
+              {{ range $index, $page := . }}{{ partial "article-recommendation-card.html" (dict "page" $page "hidden" (ge $index 4)) }}{{ end }}
+            </div>
+            {{ if gt (len .) 4 }}<div class="discovery-more"><a class="btn btn-ghost discovery-load-more" href="/blog/">تحميل المزيد</a><p class="discovery-status" role="status" aria-live="polite"></p></div>{{ end }}
+          </section>
+        {{ end }}
+      {{ end }}
     </article>
   {{ end }}
 {{ end }}
