@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-11 — بعد تشديد صلاحيات Supabase  
+**آخر تحديث:** 2026-12-11 — بعد PR #51 ونشر run #177  
 **المستودع:** `gpldroid/dev-v2`  
 **الفرع الأساسي:** `main`  
 **النطاق:** <https://larache.xyz/>
@@ -13,7 +13,7 @@
 |---|---|---|
 | ترحيل الموقع إلى Hugo | مكتمل | PR #43 مدمج، مع الحفاظ على 47 مقالاً والمسارات القديمة. |
 | بوابة الإدارة وSupabase | **البنية جاهزة؛ اختبار كلمة المرور متبقٍ** | الجداول وRLS وعضوية owner مؤكدة؛ صلاحيات anon مقيدة. Leaked Password Protection ما زال غير مفعّل. |
-| بناء ونشر GitHub Pages | **ناجح** | PR #49 مدمج؛ run #171 نجح مع فحص HTTP حي للمسارات. |
+| بناء ونشر GitHub Pages | **ناجح** | PR #49 وPR #51 مدمجان؛ run #177 نجح مع فحص HTTP حي للمسارات. |
 | تضمين ملفات الإدارة في artifact | **تحقق + اختبار حي** | PR #47 وPR #49 مدمجان؛ ملفات الإدارة موجودة وتم التحقق من الاستجابة الحية. |
 | الوصول الحي إلى بوابة الإدارة | **تم التحقق** | اختبار HTTP بعد النشر نجح للمسارات الخمسة: البوابة، CMS، CSS، JavaScript، وإعداد Supabase. |
 | وصول محرر المحتوى | **المسار متاح؛ المصادقة متبقية** | `/admin/index.html` يستجيب بمحتوى Sveltia؛ يلزم إدخال GitHub PAT من المالك لاختبار backend. |
@@ -42,11 +42,11 @@
 
 ## سجل تحقق النشر الأخير
 
-- Workflow run ID: `48705475068` (run #171) بعد دمج PR #49.
-- الرابط: <https://github.com/gpldroid/dev-v2/actions/runs/48705475068>
+- Workflow run ID: `48706196515` (run #177) بعد دمج PR #51.
+- الرابط: <https://github.com/gpldroid/dev-v2/actions/runs/48706196515>
 - الحالة: completed / success.
 - نجحت مهام Build and validate وDeploy to GitHub Pages.
-- artifact باسم `github-pages`، artifact ID `16483605739`.
+- artifact باسم `github-pages`، artifact ID `16482879022`.
 - تم فحص الأرشيف ووجدت الملفات، ثم نجح فحص HTTP الحي بعلامات محتوى مميزة لهذه المسارات:
   - `admin/portal.html`
   - `admin/index.html`
@@ -65,6 +65,7 @@
 - [x] إضافة فحص HTTP بعد النشر مع cache-busting query.
 - [x] التحقق الحي من جميع المسارات الخمسة على النطاق `larache.xyz`.
 - [x] دمج PR #49 ونشره بنجاح.
+- [x] دمج PR #51 ونشر تحديثات migrations وصلاحيات Supabase؛ أعيد فحص المسارات بعد النشر في run #177.
 
 لم تعد هناك حاجة لتغيير DNS أو إعدادات النطاق بناءً على الأدلة الحالية؛ فالمسارات الحية تستجيب الآن.
 
@@ -107,4 +108,7 @@
 - [PR #45 — Supabase admin portal](https://github.com/gpldroid/dev-v2/pull/45)
 - [PR #46 — GitHub Pages deployment](https://github.com/gpldroid/dev-v2/pull/46)
 - [PR #47 — Admin files in Pages output](https://github.com/gpldroid/dev-v2/pull/47)
+- [PR #49 — Admin route smoke tests](https://github.com/gpldroid/dev-v2/pull/49)
+- [PR #50 — Admin verification docs](https://github.com/gpldroid/dev-v2/pull/50)
+- [PR #51 — Supabase least-privilege grants and migration sync](https://github.com/gpldroid/dev-v2/pull/51)
 - [آخر تشغيل موثق للنشر](https://github.com/gpldroid/dev-v2/actions/runs/48701326707)
