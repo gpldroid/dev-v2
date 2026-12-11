@@ -2425,3 +2425,41 @@ html { scroll-behavior: smooth; }
 }
 
 .social .social-facebook:hover i,.social .social-facebook:focus-visible i{color:#fff!important}
+
+
+/* Footer social brand colors: keep each platform's official color in every state.
+   These rules intentionally come last to override the site's global gold link/hover effects. */
+.footer .social a.social-facebook,
+.footer .social a.social-facebook i,
+.footer .social a.social-facebook:hover,
+.footer .social a.social-facebook:focus-visible { color: #0866FF !important; }
+.footer .social a.social-facebook:hover i,
+.footer .social a.social-facebook:focus-visible i { color: #FFFFFF !important; }
+
+.footer .social a.social-whatsapp,
+.footer .social a.social-whatsapp i,
+.footer .social a.social-whatsapp:hover,
+.footer .social a.social-whatsapp:hover i,
+.footer .social a.social-whatsapp:focus-visible,
+.footer .social a.social-whatsapp:focus-visible i { color: #25D366 !important; }
+
+.footer .social a.social-github,
+.footer .social a.social-github i,
+.footer .social a.social-github:hover,
+.footer .social a.social-github:hover i,
+.footer .social a.social-github:focus-visible,
+.footer .social a.social-github:focus-visible i { color: #FFFFFF !important; }
+
+.footer .social a.social-email,
+.footer .social a.social-email i,
+.footer .social a.social-email:hover,
+.footer .social a.social-email:hover i,
+.footer .social a.social-email:focus-visible,
+.footer .social a.social-email:focus-visible i { color: #EA4335 !important; }
+
+.footer .social a i,
+.footer .social a:hover i,
+.footer .social a:focus-visible i {
+  text-shadow: none !important;
+  filter: none !important;
+}
