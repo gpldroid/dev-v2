@@ -21,13 +21,12 @@
     </section>
     <section id="loginView" class="login-layout">
       <div class="intro"><span class="eyebrow">PRIVATE WORKSPACE · 01</span><h1>مساحة عملك،<br><em>في مكان واحد.</em></h1><p>إدارة محتوى Larache Web Dev ومتابعة نشاط لوحة التحكم من واجهة واحدة.</p><div class="feature-line"><i>✦</i> إدارة المحتوى والمقالات عبر Hugo CMS</div><div class="feature-line"><i>✦</i> جلسات آمنة وصلاحيات عبر Supabase Auth</div><div class="feature-line"><i>✦</i> سجل نشاط مركزي مع حماية RLS</div></div>
-      <form id="loginForm" class="login-card">
-        <div class="card-kicker">ADMIN ACCESS</div><h2>تسجيل الدخول</h2><p>استخدم حساب الإدارة الذي أنشأته في Supabase.</p>
-        <label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
-        <label for="password">كلمة المرور</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••••" required>
-        <button class="primary" type="submit">دخول آمن <span>←</span></button><p id="loginMessage" class="message" role="status"></p>
-        <small>الدخول مخصص للحسابات المضافة يدوياً إلى جدول admin_members فقط.</small>
-      </form>
+      <section id="loginForm" class="login-card">
+        <div class="card-kicker">ADMIN ACCESS · GITHUB OAUTH</div><h2>تسجيل الدخول</h2><p>استخدم حساب GitHub المصرّح له بالدخول إلى لوحة الإدارة.</p>
+        <button id="githubLogin" class="primary" type="button"><span aria-hidden="true">GH</span> المتابعة باستخدام GitHub</button>
+        <p id="loginMessage" class="message" role="status"></p>
+        <small>بعد موافقتك لدى GitHub ستعود إلى هذه الصفحة. يجب أن يكون حسابك مضافاً مسبقاً إلى قائمة مديري الموقع في Supabase.</small>
+      </section>
     </section>
     <section id="dashboardView" class="dashboard hidden">
       <div class="welcome"><div><span class="eyebrow">OVERVIEW · CONTROL CENTER</span><h1>مرحباً بعودتك<span class="accent">.</span></h1><p id="welcomeText">هذه نظرة عامة على مساحة الإدارة.</p></div><span class="status-pill"><i></i> جلسة موثقة</span></div>
