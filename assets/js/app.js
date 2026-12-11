@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
-document.documentElement.classList.add('dark');
+document.documentElement.classList.add('dark','js');
 const siteIcon=document.querySelector('link[rel~="icon"]')||document.createElement('link');
 siteIcon.rel='icon';
 siteIcon.type='image/svg+xml';
@@ -234,4 +234,32 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
       }
     }
   });
+})();
+
+/* Article category cloud: query-string filters preserve shareable category URLs. */
+(()=>{'use strict';
+ const params=new URLSearchParams(location.search),category=params.get('category');
+ const grid=document.getElementById('articleGrid');
+ if(!grid||!category||category==='all')return;
+ const cards=[...grid.querySelectorAll('[data-categories]')];let visible=0;
+ cards.forEach(card=>{const match=(card.dataset.categories||'').split(',').includes(category);card.hidden=!match;if(match)visible++});
+ const heading=document.querySelector('.section-head');
+ if(heading&&visible===0){const notice=document.createElement('p');notice.className='category-empty';notice.textContent='لا توجد مقالات في هذا التصنيف حالياً.';grid.after(notice)}
+ const status=document.getElementById('loadMoreStatus');if(status)status.textContent='عدد المقالات في هذا التصنيف: '+visible;
+ const load=document.getElementById('loadMoreWrap');if(load)load.hidden=true;
+})();
+ 
+/* Progressive reveal: each article discovery section reveals four more cards per click. */
+(()=>{'use strict';
+ document.querySelectorAll('[data-discovery-section]').forEach(section=>{
+  const button=section.querySelector('.discovery-load-more'),status=section.querySelector('.discovery-status');
+  if(!button)return;
+  button.addEventListener('click',event=>{
+   event.preventDefault();
+   const hidden=[...section.querySelectorAll('.discovery-card.is-hidden')].slice(0,4);
+   hidden.forEach(card=>{card.classList.remove('is-hidden');card.removeAttribute('aria-hidden')});
+   if(status)status.textContent=hidden.length?'تم عرض '+hidden.length+' مقالات إضافية.':'لا توجد مقالات أخرى.';
+   if(!section.querySelector('.discovery-card.is-hidden'))button.remove();
+  });
+ });
 })();
