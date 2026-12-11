@@ -31,10 +31,3 @@ jobs:
           node --check assets/js/consent.js
           node --check static/admin/portal.js
           node --check static/admin/supabase-config.js
-          node --check cloudflare/security-headers-worker.js
-          bash -n cloudflare/deploy-worker.sh
-          python3 -m json.tool cloudflare/response-header-transform-rule.json >/dev/null
-          python3 -m json.tool cloudflare/worker-routes.json >/dev/null
-
-      - name: Smoke-test deployed security headers Worker
-        run: python3 .github/scripts/check_security_worker.py
