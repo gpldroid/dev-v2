@@ -207,3 +207,14 @@ node --check static/admin/supabase-config.js
 - نجح GitHub Actions run #194 لبناء Hugo والتحقق من المخرجات.
 - بعد الدمج، نجح Pages run #195، بما في ذلك النشر وفحوص HTTP الحية لمسارات الإدارة وملف `/admin/site-stats.json`.
 - لا تزال المصادقة النهائية تحتاج تجربة من متصفح المالك؛ لا يمكن للـCI إدخال كلمة المرور أو تأكيد تجربة المستخدم.
+
+
+## 2026-12-11 — تنظيم بنية المستودع
+
+- نقل صفحات HTML القديمة ونسخ ملفات الجذر العامة إلى `legacy/` مع الاحتفاظ بمساراتها النسبية داخل الأرشيف.
+- أصبح `legacy/` مجموعة مرجعية لاختبارات regression؛ لم تُحذف صفحات أو مقالات.
+- نقل ملف `llms.txt` إلى `static/llms.txt` ليكون ضمن Hugo/Pages output.
+- أرشفة إعداد Sveltia CMS القديم في `docs/archive/` لأنه لم يعد جزءاً من مسار الإدارة النشط.
+- تحديث فاحصي الموقع لقراءة صفحات legacy والتحقق من الملفات العامة من `static/`.
+- توثيق الهيكل في `docs/REPOSITORY_STRUCTURE.md` وتحديث `README.md` و`PROJECT_CONTEXT.md` وخطة ترحيل Hugo.
+- الحفاظ على `content/` و`layouts/` و`assets/` و`static/admin/` وmigrations وإعدادات النطاق دون تغيير وظيفي.
