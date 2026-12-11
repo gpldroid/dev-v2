@@ -2215,3 +2215,51 @@ i[class*="fa-"][class*="brand"],
   animation: none !important;
   filter: none !important;
 }
+
+
+/* Mobile tab bar: original-style individual icon colors with a subtle 3D finish. */
+.tab-bar a i {
+  position: relative;
+  display: block;
+  font-size: 1.5rem !important;
+  line-height: 1;
+  -webkit-text-stroke: .35px rgba(255,255,255,.22);
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.28),
+    0 2px 0 rgba(0,0,0,.48),
+    0 4px 5px rgba(0,0,0,.72) !important;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.16))
+    drop-shadow(0 3px 2px rgba(0,0,0,.72))
+    drop-shadow(0 0 7px currentColor) !important;
+  animation: none !important;
+}
+
+/* Distinct, recognizable colors for each navigation symbol. */
+.tab-bar a:nth-child(1) i { color: #42BDF5 !important; } /* Home */
+.tab-bar a:nth-child(2) i { color: #A78BFA !important; } /* Services / code */
+.tab-bar a:nth-child(3) i { color: #34D399 !important; } /* Platforms */
+.tab-bar a:nth-child(4) i { color: #FBBF24 !important; } /* Guides / book */
+.tab-bar a:nth-child(5) i { color: #F472B6 !important; } /* Articles */
+.tab-bar a:nth-child(6) i { color: #25D366 !important; } /* Contact */
+
+/* Keep each icon's own color even when its tab is selected or touched. */
+.tab-bar a.active i,
+.tab-bar a:hover i,
+.tab-bar a:focus-visible i {
+  color: inherit;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.2))
+    drop-shadow(0 3px 2px rgba(0,0,0,.72))
+    drop-shadow(0 0 9px currentColor) !important;
+  transform: translateY(-1px);
+}
+.tab-bar a.active {
+  background: linear-gradient(145deg, rgba(212,175,55,.20), rgba(212,175,55,.07)) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(212,175,55,.42),
+    0 4px 12px rgba(0,0,0,.28) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-bar a i { transform: none !important; }
+}
