@@ -84,7 +84,8 @@ jobs:
             rm -f "${output}"
           }
           check_url "/admin/portal.html" "CONTROL CENTER"
-          check_url "/admin/index.html" "sveltia-cms.js"
+          check_url "/admin/index.html" "window.location.replace(\"/admin/portal.html\")"
+          check_url "/admin/" "window.location.replace(\"/admin/portal.html\")"
           check_url "/admin/portal.css" ".shell"
           check_url "/admin/portal.js" "LARACHE_SUPABASE_CONFIG"
           check_url "/admin/supabase-config.js" "LARACHE_SUPABASE_CONFIG"
