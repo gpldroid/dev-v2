@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Hugo migration is merged; CMS content changes now target main.
+backend:
+  name: github
+  repo: gpldroid/dev-v2
+  branch: main
+  auth_methods:
+    - token
+
+locale: ar
+locales:
+  - ar
+
+site_url: https://larache.xyz
+display_url: https://larache.xyz
+app_title: Larache Web Dev — إدارة المحتوى
+
+media_folder: static/uploads
+public_folder: /uploads
+publish_mode: editorial_workflow
+
+slug:
+  encoding: unicode
+  clean_accents: false
+  sanitize_replacement: "-"
+
+collections:
+  - name: articles
+    label: المقالات
+    label_singular: مقال
+    folder: content/blog/articles
+    create: true
+    extension: md
+    format: frontmatter
+    preview_path: /blog/articles/{{slug}}.html
+    permalink_field: url
+    sortable_fields: [date, title]
+    summary: "{{title}} — {{date}}"
+    fields:
+      - { name: title, label: العنوان, widget: string }
+      - { name: description, label: الوصف لمحركات البحث, widget: text }
+      - { name: date, label: تاريخ النشر, widget: datetime, type: date, required: false }
+      - { name: authors, label: الكاتب, widget: list, default: ["عماد لمراني"] }
+      - { name: categories, label: التصنيفات, widget: list }
+      - { name: images, label: صور المقال, widget: list, field: { label: صورة, name: image, widget: image } }
+      - { name: url, label: الرابط الدائم القديم, widget: string, hint: "حافظ على مسار .html الحالي لضمان عدم كسر الروابط." }
+      - { name: draft, label: مسودة, widget: boolean, default: false }
+      - { name: body, label: المحتوى, widget: markdown }
+
+  - name: guides
+    label: الأدلة
+    label_singular: دليل
+    folder: content/guides
+    create: true
+    extension: md
+    format: frontmatter
+    preview_path: "{{url}}"
+    permalink_field: url
+    fields:
+      - { name: title, label: العنوان, widget: string }
+      - { name: description, label: الوصف, widget: text }
+      - { name: image, label: صورة الغلاف, widget: image, required: false }
+      - { name: url, label: المسار القديم, widget: string }
+      - { name: legacyHTML, label: استخدام قالب HTML القديم, widget: boolean, default: true }
+      - { name: draft, label: مسودة, widget: boolean, default: false }
+      - { name: body, label: المحتوى, widget: markdown }
+
+  - name: services
+    label: صفحات الخدمات
+    label_singular: صفحة خدمة
+    folder: content/services
+    create: true
+    extension: md
+    format: frontmatter
+    preview_path: "{{url}}"
+    permalink_field: url
+    fields:
+      - { name: title, label: العنوان, widget: string }
+      - { name: description, label: الوصف, widget: text }
+      - { name: image, label: الصورة, widget: image, required: false }
+      - { name: url, label: المسار القديم, widget: string }
+      - { name: legacyHTML, label: استخدام قالب HTML القديم, widget: boolean, default: true }
+      - { name: draft, label: مسودة, widget: boolean, default: false }
+      - { name: body, label: المحتوى, widget: markdown }
+
+  - name: platforms
+    label: صفحات المنصات
+    label_singular: صفحة منصة
+    folder: content/platforms
+    create: true
+    extension: md
+    format: frontmatter
+    preview_path: "{{url}}"
+    permalink_field: url
+    fields:
+      - { name: title, label: العنوان, widget: string }
+      - { name: description, label: الوصف, widget: text }
+      - { name: image, label: الصورة, widget: image, required: false }
+      - { name: url, label: المسار القديم, widget: string }
+      - { name: legacyHTML, label: استخدام قالب HTML القديم, widget: boolean, default: true }
+      - { name: draft, label: مسودة, widget: boolean, default: false }
+      - { name: body, label: المحتوى, widget: markdown }
+
+  - name: pages
+    label: الصفحات العامة
+    label_singular: صفحة
+    folder: content/pages
+    create: true
+    extension: md
+    format: frontmatter
+    preview_path: "{{url}}"
+    permalink_field: url
+    fields:
+      - { name: title, label: العنوان, widget: string }
+      - { name: description, label: الوصف, widget: text }
+      - { name: image, label: الصورة, widget: image, required: false }
+      - { name: url, label: المسار القديم, widget: string }
+      - { name: legacyHTML, label: استخدام قالب HTML القديم, widget: boolean, default: true }
+      - { name: draft, label: مسودة, widget: boolean, default: false }
+      - { name: body, label: المحتوى, widget: markdown }
