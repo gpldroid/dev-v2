@@ -111,7 +111,7 @@ for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favi
 
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
-    ns = {"sm": "https://www.sitemaps.org/schemas/sitemap/0.9"}
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     sitemap_urls = {(node.text or "").strip() for node in sitemap.findall(".//sm:loc", ns)}
     missing = expected_urls - sitemap_urls
     if missing:
