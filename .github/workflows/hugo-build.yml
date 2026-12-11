@@ -85,7 +85,9 @@ jobs:
           }
           check_url "/admin/portal.html" "GITHUB OAUTH"
           check_url "/admin/portal.html" "githubLogin"
+          check_url "/admin/portal.html" "emailLoginForm"
           check_url "/admin/portal.js" "provider: \"github\""
+          check_url "/admin/portal.js" "signInWithPassword"
           check_url "/admin/index.html" "window.location.replace(\"/admin/portal.html\")"
           check_url "/admin/" "window.location.replace(\"/admin/portal.html\")"
           check_url "/admin/portal.css" ".shell"

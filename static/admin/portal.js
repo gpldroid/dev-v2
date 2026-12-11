@@ -12,6 +12,10 @@
     $("githubLogin").addEventListener("click", () => {
       $("loginMessage").textContent = "أكمل إعداد بيانات Supabase أولاً.";
     });
+    $("emailLoginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      $("loginMessage").textContent = "أكمل إعداد بيانات Supabase أولاً.";
+    });
     return;
   }
 
@@ -68,16 +72,16 @@
     }));
   }
 
-  async function verifyMember(user) {
+  async function verifyMember(user, method) {
     const { data, error } = await client.from("admin_members")
       .select("role").eq("user_id", user.id).maybeSingle();
     if (error || !data) {
       await client.auth.signOut();
-      showLogin("تم التحقق من GitHub، لكن هذا الحساب غير مضاف إلى admin_members في Supabase.");
+      showLogin("تم تسجيل الدخول، لكن هذا الحساب غير مضاف إلى admin_members في Supabase.");
       return;
     }
     showDashboard(user, data.role);
-    await recordActivity("تسجيل دخول عبر GitHub إلى لوحة الإدارة");
+    await recordActivity("تسجيل دخول عبر " + method + " إلى لوحة الإدارة");
   }
 
   $("githubLogin").addEventListener("click", async (event) => {
@@ -94,9 +98,36 @@
     });
     if (error) {
       button.disabled = false;
-      button.textContent = "GH المتابعة باستخدام GitHub";
-      $("loginMessage").textContent = "تعذر بدء تسجيل الدخول عبر GitHub: " + error.message;
+      button.innerHTML = '<span aria-hidden="true">GH</span> المتابعة باستخدام GitHub';
+      $("loginMessage").textContent = "تعذر بدء تسجيل الدخول عبر GitHub. تحقق من إعداد المزود وحاول مجدداً.";
     }
+  });
+
+  $("emailLoginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = $("emailLogin");
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    if (!email || !password) {
+      $("loginMessage").textContent = "أدخل البريد الإلكتروني وكلمة المرور.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "جارٍ التحقق من بيانات الدخول…";
+    $("loginMessage").textContent = "";
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    button.disabled = false;
+    button.textContent = "تسجيل الدخول بالبريد الإلكتروني";
+
+    if (error || !data?.user) {
+      const invalidCredentials = /invalid login credentials/i.test(error?.message || "");
+      $("loginMessage").textContent = invalidCredentials
+        ? "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+        : "تعذر تسجيل الدخول بالبريد الإلكتروني. تحقق من إعداد Supabase وحاول مجدداً.";
+      return;
+    }
+    await verifyMember(data.user, "البريد الإلكتروني");
   });
 
   $("signOut").addEventListener("click", async () => {
@@ -112,7 +143,7 @@
       showLogin("تعذر استعادة جلسة الدخول. حاول تسجيل الدخول مجدداً.");
       return;
     }
-    if (data.session?.user) verifyMember(data.session.user);
+    if (data.session?.user) verifyMember(data.session.user, "جلسة محفوظة");
   });
   client.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT") showLogin();
