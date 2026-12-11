@@ -134,3 +134,13 @@ node --check static/admin/supabase-config.js
 3. افتح محرر المحتوى من البوابة أو `https://larache.xyz/admin/`.
 4. استخدم Fine-grained PAT للمستودع `gpldroid/dev-v2` بصلاحيات Contents وPull requests (Read and write) وMetadata (Read-only).
 5. أنشئ مسودة اختبارية فقط، وتحقق من عمل Editorial Workflow دون نشرها قبل المراجعة.
+
+
+## 2026-12-11 — تشديد صلاحيات Supabase وتوثيق migrations
+
+- روجعت ACLs الفعلية لجداول `admin_members` و`admin_activity`؛ كانت أدوار anon تملك grants افتراضية رغم أن RLS لم تسمح لها بقراءة الصفوف.
+- طُبقت migration `20261211032739_lock_down_admin_table_grants`: إزالة جميع صلاحيات anon وPUBLIC، وإعادة منح authenticated الحد الأدنى المطلوب فقط.
+- طُبقت migration `20261211032755_restrict_rls_event_trigger_function`: سحب EXECUTE عن دالة `public.rls_auto_enable()` من anon وauthenticated وPUBLIC؛ event trigger `ensure_rls` بقي مفعلاً.
+- أُعيد التحقق من ACLs: anon لا يستطيع قراءة أو إدخال بيانات الإدارة؛ authenticated يستطيع قراءة العضوية وقراءة/إدخال النشاط فقط.
+- اختفى تحذيرا SECURITY DEFINER المتعلقان بـ `rls_auto_enable` من Supabase Security Advisor. بقي تحذير واحد: Leaked Password Protection غير مفعّل.
+- وُحّدت أسماء ملفات migration في المستودع مع الإصدارات الفعلية المسجلة في Supabase.
