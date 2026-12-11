@@ -23,11 +23,11 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
-  function showLogin(message = "") {
+  function showLogin(message = "", showSignOut = false) {
     currentUser = null;
     loginView.classList.remove("hidden");
     dashboardView.classList.add("hidden");
-    $("signOut").classList.add("hidden");
+    $("signOut").classList.toggle("hidden", !showSignOut);
     $("loginMessage").textContent = message;
   }
 
@@ -98,7 +98,7 @@
     const { data, error } = await client.from("admin_members")
       .select("role").eq("user_id", user.id).maybeSingle();
     if (error) {
-      showLogin("تم تسجيل الدخول، لكن تعذر التحقق من صلاحيات الحساب بسبب مشكلة اتصال أو صلاحيات قاعدة البيانات. لم يتم حذف الجلسة؛ أعد المحاولة بعد قليل.");
+      showLogin("تم تسجيل الدخول، لكن تعذر التحقق من صلاحيات الحساب بسبب مشكلة اتصال أو صلاحيات قاعدة البيانات. لم يتم حذف الجلسة؛ أعد المحاولة بعد قليل.", true);
       console.error("Larache membership verification failed", { code: error.code, message: error.message });
       return;
     }
@@ -225,13 +225,13 @@
 
   client.auth.getSession().then(({ data, error }) => {
     if (error) {
-      showLogin("تعذر استعادة جلسة الدخول. حاول تسجيل الدخول مجدداً.");
+      showLogin("تعذر استعادة جلسة الدخول. حاول تسجيل الدخول مجدداً.", true);
       return;
     }
     if (data.session?.user) verifyMember(data.session.user, "جلسة محفوظة");
   }).catch((error) => {
     console.error("Larache session restore failed", { name: error?.name, message: error?.message });
-    showLogin("تعذر الاتصال بخدمة المصادقة لاستعادة الجلسة. تحقق من الشبكة ثم أعد تحميل الصفحة.");
+    showLogin("تعذر الاتصال بخدمة المصادقة لاستعادة الجلسة. تحقق من الشبكة ثم أعد تحميل الصفحة.", true);
   });
   client.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT") showLogin();
