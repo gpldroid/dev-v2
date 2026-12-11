@@ -24,7 +24,7 @@ Sveltia CMS لا يستخدم Supabase كـ Git backend أو كموفر تسجي
 
 المشروع الحالي معرف في `static/admin/supabase-config.js`. تم تطبيق migration التالية:
 
-`supabase/migrations/202612110001_admin_dashboard.sql`
+`supabase/migrations/202612110001_admin_dashboard.sql` (سجل Supabase يبين تطبيق إعداد الإدارة بإصدار `20261211023013`).
 
 وتنشئ:
 - `public.admin_members`: قائمة أعضاء الإدارة والأدوار.
@@ -73,6 +73,6 @@ on conflict (user_id) do update set role = excluded.role;
 - بوابة Supabase تسجل الدخول وتقرأ سجل النشاط، لكنها لا تتحكم في جلسة GitHub داخل Sveltia.
 - محتوى الموقع يبقى في ملفات Markdown داخل GitHub؛ Supabase مخصص لهوية مشرفي البوابة وسجل نشاطها.
 - أرقام المقالات المعروضة في البوابة ثابتة وليست استعلاماً حياً من GitHub.
-- لا تعتبر نجاح CI أو وجود ملفات الإدارة في artifact دليلاً كافياً على عمل الروابط الحية.
+- يتضمن workflow الآن فحص HTTP بعد النشر لكل مسارات الإدارة الأساسية؛ يجب إبقاء هذا الاختبار مفعلاً وعدم اعتباره بديلاً عن اختبار المصادقة الفعلي.
 - تم تأكيد وصول HTTP الحي إلى ملفات البوابة والمحرر بعد النشر، لكن لم يتم اختبار إدخال كلمة مرور المالك أو GitHub PAT من جلسة متصفح المالك.
 - لا تُشارك كلمات المرور أو GitHub PAT أو مفاتيح Supabase السرية مع أي شخص أو في issue/commit.
