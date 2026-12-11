@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "مولّد Meta Title وDescription"
 description: "إنشاء عنوان SEO ووصف Meta مع عدّاد للأحرف."
 tool: "meta-generator"
