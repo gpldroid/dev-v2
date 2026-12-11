@@ -183,7 +183,7 @@ if tools_index.is_file():
         else:
             page = route.read_text(encoding="utf-8")
             if 'id="toolApp"' not in page or f'data-tool="{slug}"' not in page:
-                fail(f"tools/{slug}/: tool application mount point is missing")
+                fail(f"tools/{slug}/: tool application mount point is missing; HTML sample: {page[:4500]!r}")
 
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
