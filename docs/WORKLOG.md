@@ -40,7 +40,7 @@
 - `static/admin/index.html`: نقطة دخول محرر المحتوى.
 - `static/admin/portal.html` و`portal.css` و`portal.js`: بوابة الإدارة.
 - `static/admin/supabase-config.js`: URL ومفتاح Publishable للواجهة.
-- `supabase/migrations/202612110001_admin_dashboard.sql`: جداول الإدارة وسياسات RLS.
+- `supabase/migrations/20261211023013_admin_dashboard_setup.sql`: جداول الإدارة وسياسات RLS.
 - `docs/ADMIN_SETUP.md`: دليل الإعداد.
 
 قرارات التنفيذ:
@@ -82,7 +82,7 @@
 الخطوة التشخيصية التي طُلبت ولم تسجل نتيجتها بعد:
 - حُسمت المشكلة بفحص HTTP بعد النشر؛ المسارات الخمسة تعمل الآن.
 
-## نقاط التسليم للمهمة التالية
+## نقاط التسليم وقت بلاغ 404 (سجل تاريخي)
 
 1. ابدأ من أحدث `main`.
 2. اختبر `/admin/index.html` و`/admin/` و`/admin/portal.html` كلّاً على حدة، وسجل النتيجة.
