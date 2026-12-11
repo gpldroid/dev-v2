@@ -123,7 +123,7 @@
       return "تجاوزت محاولات تسجيل الدخول المسموح بها مؤقتاً. انتظر قليلاً ثم أعد المحاولة.";
     }
     if (/failed to fetch|networkerror|load failed/i.test(message)) {
-      return "تعذر الاتصال بخدمة Supabase. تحقق من الاتصال بالإنترنت أو حظر الطلبات.";
+      return "تعذر إرسال طلب تسجيل الدخول إلى Supabase. جارٍ اختبار اتصال المتصفح بالخدمة…";
     }
     const diagnostic = code || (error?.status ? "HTTP " + error.status : "AUTH_ERROR");
     return "رفض Supabase تسجيل الدخول (" + diagnostic + "). افتح Console في المتصفح لمعرفة تفاصيل الخطأ.";
@@ -154,7 +154,28 @@
       }
       await verifyMember(data.user, "البريد الإلكتروني");
     } catch (error) {
-      $("loginMessage").textContent = explainEmailAuthError(error);
+      const message = explainEmailAuthError(error);
+      if (/failed to fetch|networkerror|load failed/i.test(String(error?.message || ""))) {
+        try {
+          const probe = await fetch(config.url + "/auth/v1/health", {
+            method: "GET",
+            headers: { apikey: config.publishableKey },
+            cache: "no-store"
+          });
+          if (probe.ok) {
+            $("loginMessage").textContent = "وصل المتصفح إلى Supabase بنجاح، لكن طلب تسجيل الدخول تعذر إرساله. يرجّح وجود حظر لطلب POST أو لمتطلبات CORS/OPTIONS إلى /auth/v1/token. جرّب تعطيل VPN أو مانع الإعلانات، أو استخدام شبكة أخرى. (اختبار الاتصال: HTTP " + probe.status + ")";
+          } else {
+            $("loginMessage").textContent = "فشل اختبار اتصال المتصفح بـ Supabase (HTTP " + probe.status + "). تحقق من حظر الشبكة أو إعدادات المتصفح.";
+          }
+        } catch (probeError) {
+          console.error("Larache Supabase connectivity probe failed", {
+            name: probeError?.name, message: probeError?.message, cause: probeError?.cause
+          });
+          $("loginMessage").textContent = "المتصفح لم يتمكن من الوصول إلى Supabase باستخدام مفتاح المشروع؛ قد يكون السبب حظر النطاق أو CORS أو DNS أو VPN/مانع الإعلانات. جرّب شبكة أخرى أو متصفحاً آخر.";
+        }
+      } else {
+        $("loginMessage").textContent = message;
+      }
     } finally {
       button.disabled = false;
       button.textContent = "تسجيل الدخول بالبريد الإلكتروني";
