@@ -2432,9 +2432,9 @@ html { scroll-behavior: smooth; }
 .footer .social a.social-facebook,
 .footer .social a.social-facebook i,
 .footer .social a.social-facebook:hover,
+.footer .social a.social-facebook:focus-visible { color: #0866FF !important; }
 .footer .social a.social-facebook:hover i,
-.footer .social a.social-facebook:focus-visible,
-.footer .social a.social-facebook:focus-visible i { color: #0866FF !important; }
+.footer .social a.social-facebook:focus-visible i { color: #FFFFFF !important; }
 
 .footer .social a.social-whatsapp,
 .footer .social a.social-whatsapp i,
