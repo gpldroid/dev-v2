@@ -218,3 +218,8 @@ node --check static/admin/supabase-config.js
 - تحديث فاحصي الموقع لقراءة صفحات legacy والتحقق من الملفات العامة من `static/`.
 - توثيق الهيكل في `docs/REPOSITORY_STRUCTURE.md` وتحديث `README.md` و`PROJECT_CONTEXT.md` وخطة ترحيل Hugo.
 - الحفاظ على `content/` و`layouts/` و`assets/` و`static/admin/` وmigrations وإعدادات النطاق دون تغيير وظيفي.
+
+
+- اكتمل تنظيم المستودع عبر PR #62، ودمج في `main` بالالتزام `9ee429660833d56f5d113f256dae210b7c580114`.
+- نجح فحص الجودة بعد الدمج (run #1005)، ونجح بناء Hugo والتحقق من المخرجات ونشر GitHub Pages (run #208، ID `48882808541`).
+- نجح فحص HTTP بعد النشر لمسارات لوحة الإدارة؛ وضمن فاحص Hugo وجود `llms.txt` في المخرجات المنشورة.
