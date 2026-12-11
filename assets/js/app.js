@@ -209,6 +209,8 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
       const nextGrid=parsed.querySelector('#articleGrid');
       if(!nextGrid)throw new Error('Article list not found');
       const newCards=[...nextGrid.querySelectorAll(':scope > article')];
+      const activeCategory=new URLSearchParams(location.search).get('category');
+      if(activeCategory)newCards.forEach(card=>{card.hidden=!(card.dataset.categories||'').split(',').some(value=>value.trim().toLocaleLowerCase()===activeCategory.trim().toLocaleLowerCase())});
       if(!newCards.length)throw new Error('No additional articles');
       const fragment=document.createDocumentFragment();
       newCards.forEach(card=>fragment.append(document.importNode(card,true)));
@@ -242,11 +244,11 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
  const grid=document.getElementById('articleGrid');
  if(!grid||!category||category==='all')return;
  const cards=[...grid.querySelectorAll('[data-categories]')];let visible=0;
- cards.forEach(card=>{const match=(card.dataset.categories||'').split(',').includes(category);card.hidden=!match;if(match)visible++});
+ cards.forEach(card=>{const match=(card.dataset.categories||'').split(',').some(value=>value.trim().toLocaleLowerCase()===category.trim().toLocaleLowerCase());card.hidden=!match;if(match)visible++});
  const heading=document.querySelector('.section-head');
  if(heading&&visible===0){const notice=document.createElement('p');notice.className='category-empty';notice.textContent='لا توجد مقالات في هذا التصنيف حالياً.';grid.after(notice)}
  const status=document.getElementById('loadMoreStatus');if(status)status.textContent='عدد المقالات في هذا التصنيف: '+visible;
- const load=document.getElementById('loadMoreWrap');if(load)load.hidden=true;
+ 
 })();
  
 /* Progressive reveal: each article discovery section reveals four more cards per click. */
