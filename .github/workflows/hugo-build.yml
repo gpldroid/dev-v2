@@ -31,6 +31,11 @@ jobs:
       - name: Build site
         run: hugo --minify --destination public
 
+      - name: Ensure admin portal files are included in Pages output
+        run: |
+          mkdir -p public/admin
+          cp -a static/admin/. public/admin/
+
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
 
