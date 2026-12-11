@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "منظّف HTML لمقالات Blogger"
 description: "نظّف HTML المنسوخ من Blogger من السكربتات والسمات غير المرغوبة."
 tool: "blogger-cleaner"
