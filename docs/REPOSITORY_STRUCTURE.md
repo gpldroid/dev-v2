@@ -78,3 +78,12 @@
 - `content/_index.md`: سحابة تصنيفات المقالات على الصفحة الرئيسية.
 - `assets/js/app.js` و`assets/css/style.css`: فلترة التصنيفات، التحميل التدريجي، والتنسيق المتجاوب.
 - `hugo.toml`: أوزان Hugo Related Content للتصنيفات والكلمات المفتاحية والسنة.
+
+
+## نتيجة PR #76
+
+- أضيفت سحابة تصنيفات المقالات في `content/_index.md`.
+- أضيفت أقسام المقالات في `layouts/_default/single.html` وبطاقة موحدة في `layouts/partials/article-recommendation-card.html`.
+- أضيفت 17 صورة SVG في `assets/images/tools/`، ويُعرض كل غلاف حسب اسم ملف الأداة.
+- أضيفت سلوكيات الفلترة والتحميل التدريجي في `assets/js/app.js` والتنسيقات في `assets/css/style.css`.
+- التحقق الآلي في `.github/scripts/validate_hugo_output.py` و`.github/workflows/hugo-build.yml`.
