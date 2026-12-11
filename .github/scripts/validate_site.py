@@ -121,6 +121,7 @@ html_files = sorted(
     path for path in ROOT.rglob("*.html")
     if "layouts" not in path.relative_to(ROOT).parts
     and "public" not in path.relative_to(ROOT).parts
+    and "static" not in path.relative_to(ROOT).parts
 )
 parsed: dict[str, PageParser] = {}
 
