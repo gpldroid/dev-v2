@@ -153,3 +153,21 @@ node --check static/admin/supabase-config.js
 - إعادة نشر GitHub Pages عبر run #177، ID `48706196515`؛ البناء والنشر وفحص HTTP للمسارات الإدارية اكتملت بنجاح.
 - artifact `github-pages` رقم `16482879022`.
 - بقيت خطوات تتطلب مالك الحساب: اختبار كلمة مرور Supabase، إنشاء/إدخال Fine-grained GitHub PAT في Sveltia، وتفعيل Leaked Password Protection من إعدادات Auth.
+
+
+## 2026-12-11 — توحيد مسار الدخول وإزالة طلب GitHub Access Token
+
+بلاغ المالك: مساران للدخول إلى الإدارة، حيث كان `/admin/` يفتح Sveltia CMS ويطلب لصق Access Token بدلاً من شاشة دخول Supabase.
+
+التنفيذ على الفرع `fix/admin-single-entry`:
+- استبدال `static/admin/index.html` بتحويل فوري (meta refresh + JavaScript) إلى `/admin/portal.html`.
+- إزالة تحميل Sveltia CMS من نقطة الدخول العامة.
+- إزالة بطاقة CMS التي كانت تعيد المستخدم إلى `/admin/`، واستبدالها برابط إلى مجلد المحتوى في GitHub.
+- إزالة معالج نشاط CMS القديم من `portal.js`.
+- تحديث فاحص Hugo ليفشل إذا لم يحوّل `admin/index.html` إلى بوابة Supabase أو إذا عاد تحميل Sveltia.
+- تحديث فحص النشر للتحقق من أن كلا المسارين `/admin/` و`/admin/index.html` يعرضان التحويل إلى بوابة الدخول الموحدة.
+- تحديث README وADMIN_SETUP وPROJECT_STATUS وCHANGELOG.
+
+الهدف النهائي: يفتح كل من `https://larache.xyz/admin/` و`https://larache.xyz/admin/portal.html` شاشة Supabase نفسها، ولا يطلب الموقع لصق GitHub token. إدارة المحتوى مؤقتاً عبر GitHub مباشرة بعد تسجيل الدخول المعتاد إلى GitHub.
+
+**الحالة:** التغييرات محفوظة في فرع إصلاح مستقل؛ يلزم تشغيل الفحوص ثم مراجعة PR ودمجه ونشره قبل اعتبار الإصلاح حياً.
