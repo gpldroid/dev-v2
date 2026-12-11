@@ -2,9 +2,9 @@ name: Hugo build validation
 
 on:
   push:
-    branches: ["refactor/**"]
+    branches: ["refactor/**", "feature/**"]
   pull_request:
-    branches: ["main"]
+    branches: ["main", "refactor/**"]
   workflow_dispatch:
 
 permissions:
