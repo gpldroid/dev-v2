@@ -4,7 +4,7 @@ description: "نسّق JSON أو صغّره وتحقق من صحته."
 tool: "json-formatter"
 category: "developer"
 category_label: "Developer"
-icon: "fa-brackets-curly"
+icon: "fa-code"
 weight: 6
 draft: false
 build:
