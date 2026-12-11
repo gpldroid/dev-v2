@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "مصغّر JavaScript"
 description: "قلّل المسافات والتعليقات في JavaScript محلياً."
 tool: "javascript-minifier"
