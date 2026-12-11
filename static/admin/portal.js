@@ -23,11 +23,11 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
-  function showLogin(message = "") {
+  function showLogin(message = "", showSignOut = false) {
     currentUser = null;
     loginView.classList.remove("hidden");
     dashboardView.classList.add("hidden");
-    $("signOut").classList.add("hidden");
+    $("signOut").classList.toggle("hidden", !showSignOut);
     $("loginMessage").textContent = message;
   }
 
@@ -38,7 +38,7 @@
     $("signOut").classList.remove("hidden");
     $("welcomeText").textContent = user.email || "تم تسجيل الدخول بنجاح";
     $("userRole").textContent = "الصلاحية: " + role;
-    loadActivity();
+    loadSiteStats();
   }
 
   async function recordActivity(action, detail = {}) {
@@ -47,6 +47,28 @@
       user_id: currentUser.id, action, detail
     });
     if (error) console.warn("Activity logging:", error.message);
+  }
+
+  async function loadSiteStats() {
+    const articleCount = $("articleCount");
+    const sectionCount = $("sectionCount");
+    const note = $("articleStatsNote");
+    try {
+      const response = await fetch("/admin/site-stats.json?ts=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const stats = await response.json();
+      if (!Number.isInteger(stats.articleCount) || !Number.isInteger(stats.sectionCount)) {
+        throw new Error("Invalid stats payload");
+      }
+      articleCount.textContent = stats.articleCount.toLocaleString("ar-MA");
+      sectionCount.textContent = stats.sectionCount.toLocaleString("ar-MA");
+      note.textContent = "إحصاءات ملفات المحتوى المنشورة في آخر بناء";
+    } catch (error) {
+      articleCount.textContent = "—";
+      sectionCount.textContent = "—";
+      note.textContent = "تعذر تحميل إحصاءات البناء؛ أعد تحميل الصفحة لاحقاً.";
+      console.warn("Larache site stats unavailable", error);
+    }
   }
 
   async function loadActivity() {
@@ -75,13 +97,21 @@
   async function verifyMember(user, method) {
     const { data, error } = await client.from("admin_members")
       .select("role").eq("user_id", user.id).maybeSingle();
-    if (error || !data) {
-      await client.auth.signOut();
-      showLogin("تم تسجيل الدخول، لكن هذا الحساب غير مضاف إلى admin_members في Supabase.");
+    if (error) {
+      showLogin("تم تسجيل الدخول، لكن تعذر التحقق من صلاحيات الحساب بسبب مشكلة اتصال أو صلاحيات قاعدة البيانات. لم يتم حذف الجلسة؛ أعد المحاولة بعد قليل.", true);
+      console.error("Larache membership verification failed", { code: error.code, message: error.message });
       return;
     }
+    if (!data) {
+      await client.auth.signOut();
+      showLogin("هذا الحساب غير مضاف إلى قائمة مديري الموقع في Supabase.");
+      return;
+    }
+    $("dbStatus").textContent = "متصل";
+    $("dbSub").textContent = "تم التحقق من عضوية الحساب وصلاحياته";
     showDashboard(user, data.role);
     await recordActivity("تسجيل دخول عبر " + method + " إلى لوحة الإدارة");
+    await loadActivity();
   }
 
   $("githubLogin").addEventListener("click", async (event) => {
@@ -89,17 +119,20 @@
     button.disabled = true;
     button.textContent = "جارٍ تحويلك إلى GitHub…";
     $("loginMessage").textContent = "";
-    const { error } = await client.auth.signInWithOAuth({
-      provider: "github",
-      options: {
-        redirectTo: window.location.origin + "/admin/portal.html",
-        scopes: "read:user user:email"
-      }
-    });
-    if (error) {
+    try {
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "github",
+        options: {
+          redirectTo: window.location.origin + "/admin/portal.html",
+          scopes: "read:user user:email"
+        }
+      });
+      if (error) throw error;
+    } catch (error) {
       button.disabled = false;
       button.innerHTML = '<span aria-hidden="true">GH</span> المتابعة باستخدام GitHub';
-      $("loginMessage").textContent = "تعذر بدء تسجيل الدخول عبر GitHub. تحقق من إعداد المزود وحاول مجدداً.";
+      $("loginMessage").textContent = "تعذر بدء تسجيل الدخول عبر GitHub. تحقق من اتصال الشبكة وإعداد مزود GitHub في Supabase ثم أعد المحاولة.";
+      console.error("Larache GitHub OAuth start failed", { code: error?.code, message: error?.message });
     }
   });
 
@@ -192,10 +225,13 @@
 
   client.auth.getSession().then(({ data, error }) => {
     if (error) {
-      showLogin("تعذر استعادة جلسة الدخول. حاول تسجيل الدخول مجدداً.");
+      showLogin("تعذر استعادة جلسة الدخول. حاول تسجيل الدخول مجدداً.", true);
       return;
     }
     if (data.session?.user) verifyMember(data.session.user, "جلسة محفوظة");
+  }).catch((error) => {
+    console.error("Larache session restore failed", { name: error?.name, message: error?.message });
+    showLogin("تعذر الاتصال بخدمة المصادقة لاستعادة الجلسة. تحقق من الشبكة ثم أعد تحميل الصفحة.", true);
   });
   client.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT") showLogin();

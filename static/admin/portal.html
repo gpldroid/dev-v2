@@ -41,9 +41,9 @@
     <section id="dashboardView" class="dashboard hidden">
       <div class="welcome"><div><span class="eyebrow">OVERVIEW · CONTROL CENTER</span><h1>مرحباً بعودتك<span class="accent">.</span></h1><p id="welcomeText">هذه نظرة عامة على مساحة الإدارة.</p></div><span class="status-pill"><i></i> جلسة موثقة</span></div>
       <div class="stats-grid">
-        <article class="stat-card"><span>مقالات Hugo</span><strong>47</strong><small>ملفات Markdown مستوردة</small><b class="stat-icon">✎</b></article>
-        <article class="stat-card"><span>مجموعات المحتوى</span><strong>5</strong><small>مقالات، أدلة، خدمات، منصات، صفحات</small><b class="stat-icon">▤</b></article>
-        <article class="stat-card"><span>قاعدة البيانات</span><strong id="dbStatus">متصل</strong><small id="dbSub">Supabase Auth + PostgreSQL</small><b class="stat-icon">◈</b></article>
+        <article class="stat-card"><span>المقالات المنشورة</span><strong id="articleCount">—</strong><small id="articleStatsNote">جارٍ تحميل إحصاءات الموقع…</small><b class="stat-icon">✎</b></article>
+        <article class="stat-card"><span>أقسام المحتوى</span><strong id="sectionCount">—</strong><small>مجموعات Markdown المنشورة</small><b class="stat-icon">▤</b></article>
+        <article class="stat-card"><span>قاعدة البيانات</span><strong id="dbStatus">تم التحقق</strong><small id="dbSub">Supabase Auth + PostgreSQL</small><b class="stat-icon">◈</b></article>
       </div>
       <div class="section-heading"><div><span class="eyebrow">QUICK ACCESS</span><h2>مساحات العمل</h2></div></div>
       <div class="workspace-grid">
@@ -57,6 +57,6 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/admin/supabase-config.js?v=20261211-authfix"></script>
-  <script src="/admin/portal.js?v=20261211-networkdiag" defer></script>
+  <script src="/admin/portal.js?v=20261211-operationalfix" defer></script>
 </body>
 </html>

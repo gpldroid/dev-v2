@@ -35,6 +35,7 @@ jobs:
         run: |
           mkdir -p public/admin
           cp -a static/admin/. public/admin/
+          python3 .github/scripts/generate_admin_stats.py
 
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
@@ -93,3 +94,4 @@ jobs:
           check_url "/admin/portal.css" ".shell"
           check_url "/admin/portal.js" "LARACHE_SUPABASE_CONFIG"
           check_url "/admin/supabase-config.js" "LARACHE_SUPABASE_CONFIG"
+          check_url "/admin/site-stats.json" "articleCount"

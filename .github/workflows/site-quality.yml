@@ -25,6 +25,9 @@ jobs:
       - name: Validate HTML, local references, SEO and PWA metadata
         run: python3 .github/scripts/validate_site.py
 
+      - name: Compile Python validation scripts
+        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/generate_admin_stats.py
+
       - name: Check JavaScript syntax
         run: |
           node --check assets/js/app.js
