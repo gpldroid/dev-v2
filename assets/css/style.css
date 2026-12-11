@@ -2263,3 +2263,12 @@ i[class*="fa-"][class*="brand"],
 @media (prefers-reduced-motion: reduce) {
   .tab-bar a i { transform: none !important; }
 }
+
+
+/* Preserve the assigned icon color in active, hover and keyboard-focus states. */
+.tab-bar a.active:nth-child(1) i, .tab-bar a:hover:nth-child(1) i, .tab-bar a:focus-visible:nth-child(1) i { color: #42BDF5 !important; }
+.tab-bar a.active:nth-child(2) i, .tab-bar a:hover:nth-child(2) i, .tab-bar a:focus-visible:nth-child(2) i { color: #A78BFA !important; }
+.tab-bar a.active:nth-child(3) i, .tab-bar a:hover:nth-child(3) i, .tab-bar a:focus-visible:nth-child(3) i { color: #34D399 !important; }
+.tab-bar a.active:nth-child(4) i, .tab-bar a:hover:nth-child(4) i, .tab-bar a:focus-visible:nth-child(4) i { color: #FBBF24 !important; }
+.tab-bar a.active:nth-child(5) i, .tab-bar a:hover:nth-child(5) i, .tab-bar a:focus-visible:nth-child(5) i { color: #F472B6 !important; }
+.tab-bar a.active:nth-child(6) i, .tab-bar a:hover:nth-child(6) i, .tab-bar a:focus-visible:nth-child(6) i { color: #25D366 !important; }
