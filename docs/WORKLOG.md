@@ -40,7 +40,7 @@
 - `static/admin/index.html`: نقطة دخول محرر المحتوى.
 - `static/admin/portal.html` و`portal.css` و`portal.js`: بوابة الإدارة.
 - `static/admin/supabase-config.js`: URL ومفتاح Publishable للواجهة.
-- `supabase/migrations/202612110001_admin_dashboard.sql`: جداول الإدارة وسياسات RLS.
+- `supabase/migrations/20261211023013_admin_dashboard_setup.sql`: جداول الإدارة وسياسات RLS.
 - `docs/ADMIN_SETUP.md`: دليل الإعداد.
 
 قرارات التنفيذ:
@@ -82,7 +82,7 @@
 الخطوة التشخيصية التي طُلبت ولم تسجل نتيجتها بعد:
 - حُسمت المشكلة بفحص HTTP بعد النشر؛ المسارات الخمسة تعمل الآن.
 
-## نقاط التسليم للمهمة التالية
+## نقاط التسليم وقت بلاغ 404 (سجل تاريخي)
 
 1. ابدأ من أحدث `main`.
 2. اختبر `/admin/index.html` و`/admin/` و`/admin/portal.html` كلّاً على حدة، وسجل النتيجة.
@@ -134,3 +134,13 @@ node --check static/admin/supabase-config.js
 3. افتح محرر المحتوى من البوابة أو `https://larache.xyz/admin/`.
 4. استخدم Fine-grained PAT للمستودع `gpldroid/dev-v2` بصلاحيات Contents وPull requests (Read and write) وMetadata (Read-only).
 5. أنشئ مسودة اختبارية فقط، وتحقق من عمل Editorial Workflow دون نشرها قبل المراجعة.
+
+
+## 2026-12-11 — تشديد صلاحيات Supabase وتوثيق migrations
+
+- روجعت ACLs الفعلية لجداول `admin_members` و`admin_activity`؛ كانت أدوار anon تملك grants افتراضية رغم أن RLS لم تسمح لها بقراءة الصفوف.
+- طُبقت migration `20261211032739_lock_down_admin_table_grants`: إزالة جميع صلاحيات anon وPUBLIC، وإعادة منح authenticated الحد الأدنى المطلوب فقط.
+- طُبقت migration `20261211032755_restrict_rls_event_trigger_function`: سحب EXECUTE عن دالة `public.rls_auto_enable()` من anon وauthenticated وPUBLIC؛ event trigger `ensure_rls` بقي مفعلاً.
+- أُعيد التحقق من ACLs: anon لا يستطيع قراءة أو إدخال بيانات الإدارة؛ authenticated يستطيع قراءة العضوية وقراءة/إدخال النشاط فقط.
+- اختفى تحذيرا SECURITY DEFINER المتعلقان بـ `rls_auto_enable` من Supabase Security Advisor. بقي تحذير واحد: Leaked Password Protection غير مفعّل.
+- وُحّدت أسماء ملفات migration في المستودع مع الإصدارات الفعلية المسجلة في Supabase.

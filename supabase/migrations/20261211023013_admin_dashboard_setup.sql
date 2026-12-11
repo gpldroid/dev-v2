@@ -62,12 +62,10 @@ create policy "Members can log their own activity"
   on public.admin_activity for insert to authenticated
   with check (user_id = (select auth.uid()));
 
-grant select on public.admin_members to authenticated;
-grant select, insert on public.admin_activity to authenticated;
-revoke insert, update, delete, truncate, references, trigger
-  on public.admin_members from anon, authenticated;
-revoke update, delete, truncate, references, trigger
-  on public.admin_activity from anon, authenticated;
+revoke all on table public.admin_members, public.admin_activity from anon, public;
+revoke all on table public.admin_members, public.admin_activity from authenticated;
+grant select on table public.admin_members to authenticated;
+grant select, insert on table public.admin_activity to authenticated;
 
 -- No public signup is required. Create users from Supabase Dashboard > Authentication.
 -- Add each approved user's UUID to admin_members using the SQL in docs/ADMIN_SETUP.md.

@@ -13,6 +13,9 @@
 - توثيق الوضع التشغيلي والخطوات المفتوحة في `docs/PROJECT_STATUS.md` و`docs/WORKLOG.md`.
 - إضافة تحقق بناء وفحص HTTP بعد النشر لمسارات بوابة الإدارة ومحرر Sveltia وملفات الاعتماد؛ أُغلقت مشكلة 404 بعد نجاح الفحص الحي.
 - مراجعة مشروع Supabase والتحقق من الجداول وسياسات RLS وعضوية المالك ومطابقة Publishable Key.
+- تشديد صلاحيات جداول الإدارة: إزالة anon/PUBLIC وإبقاء أقل صلاحيات مطلوبة للمستخدمين المصادق عليهم.
+- تقييد تنفيذ دالة event trigger ذات SECURITY DEFINER عن أدوار API، وتوحيد ملفات migrations مع سجل Supabase الفعلي.
+- إعادة فحص Security Advisor؛ بقي تنبيه واحد حول Leaked Password Protection غير المفعّل.
 - تصحيح متطلبات GitHub PAT في دليل الإدارة لتشمل Pull requests: Read and write عند استخدام Editorial Workflow.
 
 ### التحقق والحالة
