@@ -16,47 +16,46 @@
         {{ end }}
       </header>
       <div class="content">{{ .Content }}</div>
-      {{ if and (eq .Type "blog") (not .Params.legacyhtml) }}
-        {{ $allBlog := where site.RegularPages "Type" "blog" }}
-        {{ $current := . }}
-        {{ $related := slice }}
-        {{ with .Params.categories }}
-          {{ $pageCategories := . }}
-          {{ range $allBlog }}
-            {{ $candidate := . }}
-            {{ with $candidate.Params.categories }}
-              {{ if and (ne $candidate.RelPermalink $current.RelPermalink) (gt (len (intersect . $pageCategories)) 0) }}
-                {{ $related = $related | append $candidate }}
-              {{ end }}
-            {{ end }}
-          {{ end }}
-        {{ end }}
-        {{ $related = sort $related "Date" "desc" | first 12 }}
-        {{ if lt (len $related) 4 }}
-          {{ $fallbackRelated := where ($allBlog.ByDate.Reverse) "RelPermalink" "ne" $current.RelPermalink | first 12 }}
-          {{ $related = $fallbackRelated }}
-        {{ end }}
-        {{ $excluded := union $related (slice $current) }}
-        {{ $recommended := complement ($allBlog.ByDate.Reverse) $excluded | first 12 }}
-        {{ with $recommended }}
-          <section class="article-discovery" aria-labelledby="recommended-title" data-discovery-section>
-            <div class="discovery-heading"><span class="kicker">اختيارات المحرر</span><h2 id="recommended-title">قد يعجبك</h2><p>موضوعات أخرى تستحق القراءة من مكتبة Larache Web Dev.</p></div>
-            <div class="discovery-grid">
-              {{ range $index, $page := . }}{{ partial "article-recommendation-card.html" (dict "page" $page "hidden" (ge $index 4)) }}{{ end }}
-            </div>
-            {{ if gt (len .) 4 }}<div class="discovery-more"><a class="btn btn-ghost discovery-load-more" href="/blog/">تحميل المزيد</a><p class="discovery-status" role="status" aria-live="polite"></p></div>{{ end }}
-          </section>
-        {{ end }}
-        {{ with $related }}
-          <section class="article-discovery related-discovery" aria-labelledby="related-title" data-discovery-section>
-            <div class="discovery-heading"><span class="kicker">قراءة مرتبطة</span><h2 id="related-title">ذات صلة</h2><p>مقالات تشترك مع هذا الموضوع في التصنيف أو المجال.</p></div>
-            <div class="discovery-grid">
-              {{ range $index, $page := . }}{{ partial "article-recommendation-card.html" (dict "page" $page "hidden" (ge $index 4)) }}{{ end }}
-            </div>
-            {{ if gt (len .) 4 }}<div class="discovery-more"><a class="btn btn-ghost discovery-load-more" href="/blog/">تحميل المزيد</a><p class="discovery-status" role="status" aria-live="polite"></p></div>{{ end }}
-          </section>
+    </article>
+  {{ end }}
+
+  {{ with .Params.categories }}
+    {{ $current := $ }}
+    {{ $eligible := slice }}
+    {{ $related := slice }}
+    {{ range site.RegularPages }}
+      {{ $candidate := . }}
+      {{ with $candidate.Params.categories }}
+        {{ $eligible = $eligible | append $candidate }}
+        {{ if and (ne $candidate.RelPermalink $current.RelPermalink) (gt (len (intersect . $current.Params.categories)) 0) }}
+          {{ $related = $related | append $candidate }}
         {{ end }}
       {{ end }}
-    </article>
+    {{ end }}
+    {{ $eligible = sort $eligible "Date" "desc" }}
+    {{ $related = sort $related "Date" "desc" | first 12 }}
+    {{ if lt (len $related) 4 }}
+      {{ $related = where $eligible "RelPermalink" "ne" $current.RelPermalink | first 12 }}
+    {{ end }}
+    {{ $excluded := union $related (slice $current) }}
+    {{ $recommended := complement $eligible $excluded | first 12 }}
+    {{ with $recommended }}
+      <section class="article-discovery" aria-labelledby="recommended-title" data-discovery-section>
+        <div class="discovery-heading"><span class="kicker">اختيارات المحرر</span><h2 id="recommended-title">قد يعجبك</h2><p>موضوعات أخرى تستحق القراءة من مكتبة Larache Web Dev.</p></div>
+        <div class="discovery-grid">
+          {{ range $index, $page := . }}{{ partial "article-recommendation-card.html" (dict "page" $page "hidden" (ge $index 4)) }}{{ end }}
+        </div>
+        {{ if gt (len .) 4 }}<div class="discovery-more"><a class="btn btn-ghost discovery-load-more" href="/blog/">تحميل المزيد</a><p class="discovery-status" role="status" aria-live="polite"></p></div>{{ end }}
+      </section>
+    {{ end }}
+    {{ with $related }}
+      <section class="article-discovery related-discovery" aria-labelledby="related-title" data-discovery-section>
+        <div class="discovery-heading"><span class="kicker">قراءة مرتبطة</span><h2 id="related-title">ذات صلة</h2><p>مقالات تشترك مع هذا الموضوع في التصنيف أو المجال.</p></div>
+        <div class="discovery-grid">
+          {{ range $index, $page := . }}{{ partial "article-recommendation-card.html" (dict "page" $page "hidden" (ge $index 4)) }}{{ end }}
+        </div>
+        {{ if gt (len .) 4 }}<div class="discovery-more"><a class="btn btn-ghost discovery-load-more" href="/blog/">تحميل المزيد</a><p class="discovery-status" role="status" aria-live="polite"></p></div>{{ end }}
+      </section>
+    {{ end }}
   {{ end }}
 {{ end }}
