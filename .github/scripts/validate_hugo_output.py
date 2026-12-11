@@ -174,9 +174,9 @@ if portal_path.is_file():
 tools_index = PUBLIC / "tools" / "index.html"
 if tools_index.is_file():
     tools_html = tools_index.read_text(encoding="utf-8")
-    if (tools_html.count("<article class=tool-card") + tools_html.count('<article class="tool-card"')) != 12:
-        fail("tools/index.html: expected exactly 12 tool cards")
-    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner"):
+    if (tools_html.count("<article class=tool-card") + tools_html.count('<article class="tool-card"')) != 17:
+        fail("tools/index.html: expected exactly 17 tool cards")
+    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker"):
         route = PUBLIC / "tools" / slug / "index.html"
         if not route.is_file():
             fail(f"missing generated tool route: /tools/{slug}/")
