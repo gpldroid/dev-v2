@@ -1,8 +1,8 @@
-# Hugo migration architecture
+# Hugo migration architecture and execution plan
 
 ## Current state
 
-The production site is a multi-page static HTML website. Pages live at the repository root, the blog index is `blog/index.html`, and 47 article documents live under `blog/articles/`. Guides, service pages, and platform pages are individual root HTML files. Shared presentation and behavior live in `assets/css/style.css` and `assets/js/`.
+The repository contains the legacy static HTML site and a parallel Hugo implementation on the `refactor/hugo-foundation` branch. Production remains on `main`; no production publishing workflow has been switched.
 
 ## Target structure
 
@@ -10,56 +10,56 @@ The production site is a multi-page static HTML website. Pages live at the repos
 .
 ├── hugo.toml
 ├── archetypes/
-│   └── default.md
 ├── content/
 │   ├── _index.md
 │   ├── blog/
 │   │   ├── _index.md
-│   │   └── articles/
-│   ├── guides/
-│   ├── services/
-│   ├── platforms/
-│   └── pages/
+│   │   └── articles/             # 47 migrated articles
+│   ├── guides/                   # Guide index and guide pages
+│   ├── services/                 # Service index and service pages
+│   ├── platforms/                # Platform index and platform pages
+│   └── pages/                    # Contact, FAQ, pricing, legal, support
 ├── layouts/
 │   ├── _default/
-│   │   ├── baseof.html
-│   │   ├── single.html
-│   │   └── list.html
 │   └── partials/
-│       ├── head.html
-│       ├── seo.html
-│       ├── header.html
-│       ├── footer.html
-│       └── scripts.html
-├── assets/                 # Existing source assets; mounted to static/assets
-├── static/                 # Root-level public files and generated static assets
-├── cloudflare/              # Deployment/security source; not public site content
+├── assets/                       # Shared CSS, JS, fonts, images
+├── static/                       # Public root files
+├── docs/
 └── .github/
+    ├── scripts/
+    └── workflows/
 ```
+
+## Completed migration work
+
+1. **Foundation:** Hugo configuration, archetype, shared base layout, SEO/head/header/footer/script partials, and content sections are in place.
+2. **Blog import:** all 47 legacy article pages have been imported to `content/blog/articles/*.md`. Article body HTML is retained, with front matter for title, description, author, category, cover image, and the exact old `.html` URL.
+3. **Page import:** homepage, blog index, guides, service pages, platform pages, contact, FAQ, instructions, pricing, process, sitemap, privacy, and terms content have been imported into their respective content sections.
+4. **Shared shell:** navigation, mobile navigation, quick tab bar, WhatsApp contact, footer, and common scripts are rendered by shared partials.
+5. **Public files and assets:** `static/` preserves CNAME, robots, ads, favicon, manifest, and 404. Existing `/assets/...` URLs are retained through the Hugo module mount.
+6. **Validation:** a dedicated Hugo build workflow runs the build and validates generated legacy routes, canonical URLs, local references, required public files, article count, and sitemap. The legacy site-quality workflow remains enabled.
 
 ## URL preservation rules
 
-- Keep the homepage at `/`.
-- Keep `/blog/` for the blog index.
-- Preserve existing article URLs during import using explicit front matter `url` values where the old path ends in `.html`. Do not silently change these to pretty URLs.
-- Preserve root-page URLs such as `/services.html`, `/contact.html`, and `/guide-wordpress-security.html` using explicit `url` front matter or aliases.
-- Preserve canonical URLs, Open Graph images, Article/ProfessionalService JSON-LD, and sitemap coverage.
-- Any URL change must have a deliberate 301 redirect/alias plan and sitemap update.
+- Keep the homepage at `/` and the blog index at `/blog/`.
+- Preserve all 47 article paths as `/blog/articles/{slug}.html`.
+- Preserve root page paths such as `/services.html`, `/contact.html`, and `/guide-wordpress-security.html` with explicit `url` front matter.
+- Keep canonical, Open Graph, Twitter, and JSON-LD metadata in the Hugo output.
+- Do not introduce pretty URLs or remove legacy HTML sources until route and SEO parity has been verified.
 
-## Asset path rules
+## HTML content safety
 
-- Existing references use root-absolute paths such as `/assets/css/style.css`. The Hugo module mount in `hugo.toml` maps the existing repository `assets/` directory to published `/assets/`, so these URLs remain valid.
-- Root public files (`favicon.svg`, `robots.txt`, `ads.txt`, `manifest.webmanifest`, and `CNAME`) will be moved/copied into `static/` in the content migration phase.
-- Keep Cloudflare Worker source and deployment configuration outside `static/`; these are infrastructure source files, not public assets.
+Imported first-party content contains semantic HTML that must survive the migration. Goldmark's `unsafe` renderer option is enabled for this trusted repository-authored content. Do not place untrusted user-generated HTML into these Markdown files without sanitization.
 
-## Migration phases
+## Remaining release gates
 
-1. **Foundation (this branch):** add Hugo configuration, shared base templates, SEO partials, archetype, content root, and migration documentation. Keep the current production HTML untouched.
-2. **Content inventory/import:** convert each existing HTML page into Markdown/front matter or a page bundle. Preserve original slugs/URLs, metadata, structured data, and image references.
-3. **Template parity:** port the current home, blog, guide, service, platform, legal, and utility-page layouts into Hugo templates and partials. Avoid duplicating the header/footer.
-4. **Path and SEO verification:** validate every internal link, asset, canonical, social image, JSON-LD block, robots rule, and sitemap entry against the generated `public/` output.
-5. **Build and deployment:** add Hugo build checks and a separate preview deployment. Switch production publishing only after parity checks pass.
+1. Confirm Hugo build and generated-output validation pass on the current branch head.
+2. Review representative pages visually at desktop and mobile widths, especially the homepage, article page, blog listing, service page, and contact page.
+3. Verify forms, analytics/consent scripts, ad placements, and interactive controls in a browser preview.
+4. Compare the generated sitemap and SEO metadata with the production site.
+5. Open a pull request for review. Keep production deployment unchanged until the review and parity checks are accepted.
+6. Only then plan the production workflow cutover and legacy-source cleanup as a separate, reversible release.
 
-## Important safety boundary
+## Production safety boundary
 
-Do not remove or rename the legacy HTML pages, replace the current GitHub Pages workflow, or change the production branch until all routes and content have been imported and verified. The scaffold is intentionally not a production replacement yet.
+Never deploy this branch directly to the production domain. Keep the current production HTML and its deployment workflow intact until all release gates pass and the change is explicitly approved.
