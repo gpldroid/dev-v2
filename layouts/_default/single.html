@@ -16,8 +16,8 @@
         {{ end }}
       </header>
       <div class="content">{{ .Content }}</div>
-      {{ if and (eq .Section "blog") (not .Params.legacyhtml) }}
-        {{ $allBlog := where site.RegularPages "Section" "blog" }}
+      {{ if and (eq .Type "blog") (not .Params.legacyhtml) }}
+        {{ $allBlog := where site.RegularPages "Type" "blog" }}
         {{ $current := . }}
         {{ $related := slice }}
         {{ with .Params.categories }}
