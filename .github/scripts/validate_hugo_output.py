@@ -124,6 +124,8 @@ if portal_path.is_file():
             if parts.scheme or raw.startswith("//") or not parts.path:
                 continue
             target = PUBLIC / unquote(parts.path).lstrip("/")
+            if parts.path.endswith("/") or not target.suffix:
+                target = target / "index.html"
             if not target.is_file():
                 fail(f"admin/portal.html: missing local dependency {raw}")
     except (OSError, UnicodeError) as exc:
