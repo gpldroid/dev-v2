@@ -2,7 +2,7 @@
 title: "الصفحات المساندة"
 description: "الصفحات التعريفية والسياسات ومعلومات التواصل."
 draft: true
-_build:
+build:
   list: never
   render: never
 ---
