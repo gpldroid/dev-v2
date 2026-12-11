@@ -18,8 +18,25 @@
       <div class="content">{{ .Content }}</div>
       {{ if and (eq .Section "blog") (not .Params.legacyhtml) }}
         {{ $allBlog := where site.RegularPages "Section" "blog" }}
-        {{ $related := $allBlog.Related . | first 12 }}
-        {{ $excluded := union $related (slice .) }}
+        {{ $current := . }}
+        {{ $related := slice }}
+        {{ with .Params.categories }}
+          {{ $pageCategories := . }}
+          {{ range $allBlog }}
+            {{ $candidate := . }}
+            {{ with $candidate.Params.categories }}
+              {{ if and (ne $candidate.RelPermalink $current.RelPermalink) (gt (len (intersect . $pageCategories)) 0) }}
+                {{ $related = $related | append $candidate }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        {{ $related = sort $related "Date" "desc" | first 12 }}
+        {{ if lt (len $related) 4 }}
+          {{ $fallbackRelated := where ($allBlog.ByDate.Reverse) "RelPermalink" "ne" $current.RelPermalink | first 12 }}
+          {{ $related = $fallbackRelated }}
+        {{ end }}
+        {{ $excluded := union $related (slice $current) }}
         {{ $recommended := complement ($allBlog.ByDate.Reverse) $excluded | first 12 }}
         {{ with $recommended }}
           <section class="article-discovery" aria-labelledby="recommended-title" data-discovery-section>
