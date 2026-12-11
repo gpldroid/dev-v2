@@ -14,7 +14,7 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
   description = "تطوير المواقع والمتاجر وإدارة المحتوى والاستضافة وتهيئة SEO والحماية."
-  author = "Larache Web Dev"
+  author = "عماد الدين لمراني"
   defaultImage = "/assets/images/pages/home.svg"
   brandName = "Larache Web Dev"
 
