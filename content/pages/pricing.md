@@ -1,0 +1,10 @@
+---
+title: "الأسعار والباقات | Larache Web Dev"
+description: "باقات تطوير المواقع والأسعار المبدئية وخيارات طلب عرض سعر مخصص."
+url: "/pricing.html"
+image: "/assets/images/pages/pricing.svg"
+legacyHTML: true
+draft: false
+---
+
+<section class="page-intro"><div class="container"><span class="kicker">Larache Web Dev</span><h1>الأسعار والباقات</h1><p>باقات تطوير المواقع والأسعار المبدئية وخيارات طلب عرض سعر مخصص.</p><nav class="breadcrumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a><span>/</span><span aria-current="page">الأسعار والباقات</span></nav></div></section><section class="section alt" id="pricing"><div class="container"><div class="section-head"><span class="kicker">الأسعار</span><h2>باقات بسيطة للانطلاق</h2><p>أسعار بداية واضحة، ويمكن تخصيص العرض حسب المتطلبات الفعلية.</p></div><div class="grid pricing"><article class="card price"><h3>Launch</h3><p>صفحة أو موقع بداية بسيط.</p><div class="amount">600<small>MAD</small></div><ul class="features"><li>✓ صفحة متجاوبة</li><li>✓ تصميم أساسي</li><li>✓ أساسيات SEO</li><li>✓ إعداد أولي</li></ul><a class="btn btn-primary" href="https://wa.me/212783539816?text=أريد%20باقة%20Launch%20بسعر%20600%20درهم"><i class="fa-brands fa-whatsapp"></i> اطلب Launch</a></article><article class="card price featured"><span class="badge">الأكثر طلباً</span><h3>Business</h3><p>موقع احترافي للأعمال والخدمات.</p><div class="amount">1500 <small>MAD</small></div><ul class="features"><li>✓ موقع أعمال متجاوب</li><li>✓ صفحات أساسية</li><li>✓ SEO تقني أولي</li><li>✓ ربط واتساب</li></ul><a class="btn btn-primary" href="https://wa.me/212783539816?text=أريد%20باقة%20Business%20بسعر%201500%20درهم"><i class="fa-brands fa-whatsapp"></i> اطلب Business</a></article><article class="card price"><h3>E-commerce</h3><p>متجر إلكتروني حسب المتطلبات.</p><div class="amount">حسب الطلب</div><ul class="features"><li>✓ متجر متجاوب</li><li>✓ منتجات وفئات</li><li>✓ وظائف حسب المشروع</li></ul><a class="btn btn-primary" href="https://wa.me/212783539816?text=أريد%20عرض%20سعر%20لمتجر%20إلكتروني"><i class="fa-brands fa-whatsapp"></i> اطلب عرضاً</a></article></div></div></section>
