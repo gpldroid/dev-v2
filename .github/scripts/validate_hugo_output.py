@@ -174,7 +174,7 @@ if portal_path.is_file():
 tools_index = PUBLIC / "tools" / "index.html"
 if tools_index.is_file():
     tools_html = tools_index.read_text(encoding="utf-8")
-    if tools_html.count("tool-card") != 12:
+    if (tools_html.count("<article class=tool-card") + tools_html.count('<article class="tool-card"')) != 12:
         fail("tools/index.html: expected exactly 12 tool cards")
     for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner"):
         route = PUBLIC / "tools" / slug / "index.html"
