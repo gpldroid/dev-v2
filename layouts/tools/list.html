@@ -1,0 +1,33 @@
+{{ define "main" }}
+<section class="container section tools-hub">
+  <header class="section-head tools-heading">
+    <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> أدوات مجانية للمطورين وأصحاب المواقع</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+  </header>
+  <div class="tools-toolbar">
+    <label class="tools-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="toolsSearch" type="search" placeholder="ابحث عن أداة..." aria-label="ابحث عن أداة"></label>
+    <div class="tools-filters" role="group" aria-label="تصفية الأدوات">
+      <button type="button" class="tool-filter is-active" data-filter="all" aria-pressed="true">الكل</button>
+      <button type="button" class="tool-filter" data-filter="seo" aria-pressed="false">SEO</button>
+      <button type="button" class="tool-filter" data-filter="developer" aria-pressed="false">المطورون</button>
+      <button type="button" class="tool-filter" data-filter="blogger" aria-pressed="false">Blogger</button>
+    </div>
+  </div>
+  <p class="tools-results" id="toolsResults" aria-live="polite"></p>
+  <div class="grid tools-grid" id="toolsGrid">
+    {{ range .RegularPages.ByWeight }}
+      <article class="tool-card" data-category="{{ .Params.category }}" data-search="{{ printf "%s %s %s" .Title .Description .Params.category_label | lower }}">
+        <div class="tool-card-icon"><i class="fa-solid {{ .Params.icon }}" aria-hidden="true"></i></div>
+        <span class="tool-category">{{ .Params.category_label }}</span>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Description }}</p>
+        <a class="tool-open" href="{{ .RelPermalink }}">استخدام الأداة <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+      </article>
+    {{ end }}
+  </div>
+  <p class="tools-empty" id="toolsEmpty" hidden>لم نعثر على أدوات تطابق بحثك.</p>
+  <aside class="tools-privacy"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><p><strong>خصوصيتك أولاً:</strong> تتم معالجة المدخلات داخل المتصفح ولا يتم إرسال النصوص أو الأكواد إلى خادم خارجي.</p></aside>
+</section>
+{{ end }}
