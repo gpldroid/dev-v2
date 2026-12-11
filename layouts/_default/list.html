@@ -5,16 +5,29 @@
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
       {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
     </header>
-    <div class="grid">
-      {{ range .RegularPagesRecursive.ByDate.Reverse }}
-        {{ $page := . }}
-        <article class="card">
-          {{ with .Params.images }}<a href="{{ $page.RelPermalink }}"><img class="article-thumb" src="{{ index . 0 | relURL }}" alt="" loading="lazy"></a>{{ end }}
-          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-          {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary }}</p>{{ end }}
-          {{ with .Params.categories }}<p class="chips">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
-        </article>
+
+    {{ if eq .Section "blog" }}
+      {{ $paginator := .Paginate (.RegularPagesRecursive.ByDate.Reverse) 8 }}
+      <div class="grid blog-article-grid" id="articleGrid" aria-live="polite">
+        {{ range $paginator.Pages }}
+          {{ partial "article-card.html" . }}
+        {{ end }}
+      </div>
+      {{ with $paginator.Next }}
+        <div class="load-more-wrap" id="loadMoreWrap">
+          <a class="btn btn-primary load-more-btn" id="loadMoreArticles" href="{{ .URL }}" aria-label="تحميل المزيد من المقالات" data-loading-text="جارٍ تحميل المقالات...">
+            <span class="load-more-label">تحميل المزيد</span>
+            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          </a>
+          <p class="load-more-status" id="loadMoreStatus" role="status" aria-live="polite"></p>
+        </div>
       {{ end }}
-    </div>
+    {{ else }}
+      <div class="grid">
+        {{ range .RegularPagesRecursive.ByDate.Reverse }}
+          {{ partial "article-card.html" . }}
+        {{ end }}
+      </div>
+    {{ end }}
   </section>
 {{ end }}

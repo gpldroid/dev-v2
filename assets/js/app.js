@@ -143,3 +143,95 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
     });
   }
 })();
+
+
+/* Accessible scroll-to-top and scroll-to-bottom controls. */
+(()=>{
+  'use strict';
+  if(document.querySelector('.scroll-controls'))return;
+  const controls=document.createElement('div');
+  controls.className='scroll-controls';
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','أزرار التنقل داخل الصفحة');
+  controls.innerHTML=`
+    <button class="scroll-control" id="scrollTopBtn" type="button" aria-label="العودة إلى أعلى الصفحة" title="إلى الأعلى">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+    <button class="scroll-control" id="scrollDownBtn" type="button" aria-label="الانتقال إلى أسفل الصفحة" title="إلى الأسفل">
+      <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+    </button>`;
+  document.body.append(controls);
+  const topButton=controls.querySelector('#scrollTopBtn');
+  const downButton=controls.querySelector('#scrollDownBtn');
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const behavior=reduceMotion?'auto':'smooth';
+  const update=()=>{
+    const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+    const current=window.scrollY||document.documentElement.scrollTop;
+    controls.classList.toggle('visible',maxScroll>120);
+    topButton.hidden=current<80;
+    downButton.hidden=maxScroll-current<80;
+  };
+  topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior}));
+  downButton.addEventListener('click',()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior}));
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update,{passive:true});
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(update);
+    observer.observe(document.body);
+  }
+  update();
+})();
+
+/* Progressive "Load more" for the Hugo-paginated article archive. */
+(()=>{
+  'use strict';
+  const button=document.getElementById('loadMoreArticles');
+  const grid=document.getElementById('articleGrid');
+  const status=document.getElementById('loadMoreStatus');
+  const wrapper=document.getElementById('loadMoreWrap');
+  if(!button||!grid||!wrapper)return;
+  const initialLabel=button.querySelector('.load-more-label')?.textContent||'تحميل المزيد';
+  let loading=false;
+  button.addEventListener('click',async event=>{
+    if(loading||!button.href)return;
+    event.preventDefault();
+    loading=true;
+    button.setAttribute('aria-busy','true');
+    button.classList.add('is-loading');
+    button.querySelector('.load-more-label').textContent=button.dataset.loadingText||'جارٍ تحميل المقالات...';
+    if(status)status.textContent='جارٍ تحميل المقالات...';
+    try{
+      const response=await fetch(button.href,{headers:{'X-Requested-With':'fetch'},credentials:'same-origin'});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      const html=await response.text();
+      const parsed=new DOMParser().parseFromString(html,'text/html');
+      const nextGrid=parsed.querySelector('#articleGrid');
+      if(!nextGrid)throw new Error('Article list not found');
+      const newCards=[...nextGrid.querySelectorAll(':scope > article')];
+      if(!newCards.length)throw new Error('No additional articles');
+      const fragment=document.createDocumentFragment();
+      newCards.forEach(card=>fragment.append(document.importNode(card,true)));
+      grid.append(fragment);
+      const nextButton=parsed.querySelector('#loadMoreArticles');
+      if(nextButton){
+        button.href=nextButton.getAttribute('href');
+        button.dataset.loadingText=nextButton.dataset.loadingText||'جارٍ تحميل المقالات...';
+        button.querySelector('.load-more-label').textContent=initialLabel;
+      }else{
+        wrapper.remove();
+      }
+      if(status&&wrapper.isConnected)status.textContent='تم تحميل '+newCards.length+' مقالات إضافية.';
+    }catch(error){
+      console.error('Load more articles failed:',error);
+      button.querySelector('.load-more-label').textContent='تعذر التحميل — أعد المحاولة';
+      if(status)status.textContent='تعذر تحميل المقالات. تحقق من الاتصال ثم أعد المحاولة.';
+    }finally{
+      loading=false;
+      if(button.isConnected){
+        button.removeAttribute('aria-busy');
+        button.classList.remove('is-loading');
+      }
+    }
+  });
+})();
