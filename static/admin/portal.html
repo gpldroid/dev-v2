@@ -22,10 +22,20 @@
     <section id="loginView" class="login-layout">
       <div class="intro"><span class="eyebrow">PRIVATE WORKSPACE · 01</span><h1>مساحة عملك،<br><em>في مكان واحد.</em></h1><p>إدارة محتوى Larache Web Dev ومتابعة نشاط لوحة التحكم من واجهة واحدة.</p><div class="feature-line"><i>✦</i> إدارة المحتوى والمقالات عبر Hugo CMS</div><div class="feature-line"><i>✦</i> جلسات آمنة وصلاحيات عبر Supabase Auth</div><div class="feature-line"><i>✦</i> سجل نشاط مركزي مع حماية RLS</div></div>
       <section id="loginForm" class="login-card">
-        <div class="card-kicker">ADMIN ACCESS · GITHUB OAUTH</div><h2>تسجيل الدخول</h2><p>استخدم حساب GitHub المصرّح له بالدخول إلى لوحة الإدارة.</p>
+        <div class="card-kicker">GITHUB OAUTH · EMAIL / PASSWORD</div>
+        <h2>تسجيل الدخول</h2>
+        <p>اختر طريقة الدخول باستخدام GitHub أو البريد الإلكتروني.</p>
         <button id="githubLogin" class="primary" type="button"><span aria-hidden="true">GH</span> المتابعة باستخدام GitHub</button>
-        <p id="loginMessage" class="message" role="status"></p>
-        <small>بعد موافقتك لدى GitHub ستعود إلى هذه الصفحة. يجب أن يكون حسابك مضافاً مسبقاً إلى قائمة مديري الموقع في Supabase.</small>
+        <div class="auth-divider" aria-hidden="true"><span>أو عبر البريد الإلكتروني</span></div>
+        <form id="emailLoginForm" novalidate>
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com" required>
+          <label for="password">كلمة المرور</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required>
+          <button id="emailLogin" class="primary email-primary" type="submit">تسجيل الدخول بالبريد الإلكتروني</button>
+        </form>
+        <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+        <small>الدخول بالبريد متاح للحسابات الموجودة مسبقاً في Supabase Auth. يجب أن يكون UUID الحساب مضافاً إلى قائمة مديري الموقع في Supabase؛ لا تمنح المصادقة وحدها صلاحية الإدارة.</small>
       </section>
     </section>
     <section id="dashboardView" class="dashboard hidden">
