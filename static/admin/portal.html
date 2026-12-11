@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080808">
+  <title>لوحة الإدارة | Larache Web Dev</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/portal.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Larache Web Dev"><span class="brand-mark">L</span><span>Larache <b>Web Dev</b><small>CONTROL CENTER</small></span></a>
+      <div class="top-actions"><a class="site-link" href="/" target="_blank" rel="noopener">عرض الموقع <span>↗</span></a><button id="signOut" class="quiet hidden" type="button">تسجيل الخروج</button></div>
+    </header>
+    <section id="setupNotice" class="notice hidden" aria-live="polite">
+      <span class="notice-icon">!</span><div><strong>يلزم إعداد اتصال Supabase</strong><p>أضف رابط مشروع Supabase ومفتاح Publishable في ملف <code>/admin/supabase-config.js</code>، ثم نفّذ ملف SQL المرفق في مشروعك.</p><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">فتح Supabase Dashboard ↗</a></div>
+    </section>
+    <section id="loginView" class="login-layout">
+      <div class="intro"><span class="eyebrow">PRIVATE WORKSPACE · 01</span><h1>مساحة عملك،<br><em>في مكان واحد.</em></h1><p>إدارة محتوى Larache Web Dev ومتابعة نشاط لوحة التحكم من واجهة واحدة.</p><div class="feature-line"><i>✦</i> إدارة المحتوى والمقالات عبر Hugo CMS</div><div class="feature-line"><i>✦</i> جلسات آمنة وصلاحيات عبر Supabase Auth</div><div class="feature-line"><i>✦</i> سجل نشاط مركزي مع حماية RLS</div></div>
+      <form id="loginForm" class="login-card">
+        <div class="card-kicker">ADMIN ACCESS</div><h2>تسجيل الدخول</h2><p>استخدم حساب الإدارة الذي أنشأته في Supabase.</p>
+        <label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+        <label for="password">كلمة المرور</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••••" required>
+        <button class="primary" type="submit">دخول آمن <span>←</span></button><p id="loginMessage" class="message" role="status"></p>
+        <small>الدخول مخصص للحسابات المضافة يدوياً إلى جدول admin_members فقط.</small>
+      </form>
+    </section>
+    <section id="dashboardView" class="dashboard hidden">
+      <div class="welcome"><div><span class="eyebrow">OVERVIEW · CONTROL CENTER</span><h1>مرحباً بعودتك<span class="accent">.</span></h1><p id="welcomeText">هذه نظرة عامة على مساحة الإدارة.</p></div><span class="status-pill"><i></i> جلسة موثقة</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>مقالات Hugo</span><strong>47</strong><small>ملفات Markdown مستوردة</small><b class="stat-icon">✎</b></article>
+        <article class="stat-card"><span>مجموعات المحتوى</span><strong>5</strong><small>مقالات، أدلة، خدمات، منصات، صفحات</small><b class="stat-icon">▤</b></article>
+        <article class="stat-card"><span>قاعدة البيانات</span><strong id="dbStatus">متصل</strong><small id="dbSub">Supabase Auth + PostgreSQL</small><b class="stat-icon">◈</b></article>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">QUICK ACCESS</span><h2>مساحات العمل</h2></div></div>
+      <div class="workspace-grid">
+        <a class="workspace-card featured" href="/admin/" target="_blank" rel="noopener"><span class="workspace-icon">✎</span><span class="workspace-tag">CONTENT STUDIO</span><h3>محرر محتوى Hugo</h3><p>إدارة المقالات والأدلة والخدمات والصفحات والصور. يتطلب GitHub token منفصلاً.</p><b>فتح محرر المحتوى <span>↗</span></b></a>
+        <a class="workspace-card" href="https://supabase.com/dashboard" target="_blank" rel="noopener"><span class="workspace-icon">◈</span><span class="workspace-tag">DATABASE & AUTH</span><h3>Supabase</h3><p>إدارة المستخدمين وصلاحيات الفريق وجداول البيانات وسجلات النشاط.</p><b>فتح لوحة Supabase <span>↗</span></b></a>
+        <a class="workspace-card" href="https://github.com/gpldroid/dev-v2" target="_blank" rel="noopener"><span class="workspace-icon">⌘</span><span class="workspace-tag">SOURCE CONTROL</span><h3>مستودع الموقع</h3><p>مراجعة تغييرات المحتوى والكود وسجل الإصدارات وطلبات الدمج.</p><b>فتح GitHub <span>↗</span></b></a>
+      </div>
+      <div class="activity-panel"><div class="section-heading"><div><span class="eyebrow">AUDIT TRAIL</span><h2>آخر الأنشطة</h2></div><button id="refreshActivity" class="quiet" type="button">تحديث ↻</button></div><div id="activityList" class="activity-list"><p class="muted">جارٍ تحميل سجل النشاط…</p></div></div>
+      <footer class="dashboard-footer"><span>Larache Web Dev <b>·</b> Admin workspace</span><span id="userRole">صلاحية الإدارة</span></footer>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/admin/supabase-config.js"></script>
+  <script src="/admin/portal.js" defer></script>
+</body>
+</html>
