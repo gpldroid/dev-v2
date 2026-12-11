@@ -1,0 +1,17 @@
+---
+title: "مولّد FAQ Schema"
+description: "أنشئ بيانات FAQPage بصيغة JSON-LD من الأسئلة والأجوبة لتضمينها في صفحات موقعك."
+tool: "faq-schema-generator"
+category: "seo"
+category_label: "SEO"
+icon: "fa-circle-question"
+weight: 16
+draft: false
+build:
+  list: never
+---
+حوّل الأسئلة والأجوبة إلى بيانات منظمة FAQPage بصيغة JSON-LD قابلة للمراجعة والنسخ.
+
+<div class="tool-workspace" id="toolApp" data-tool="faq-schema-generator"><div class="tool-loading">جارٍ تجهيز الأداة...</div></div>
+
+أضف فقط الأسئلة والأجوبة الظاهرة فعلياً للزوار، وتأكد من مطابقة البيانات لمحتوى الصفحة وسياسات محركات البحث.
