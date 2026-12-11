@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "مولّد ملف Robots.txt"
 description: "أنشئ ملف robots.txt مع قواعد الزحف ورابط خريطة الموقع."
 tool: "robots-generator"
