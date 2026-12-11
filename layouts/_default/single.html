@@ -37,8 +37,20 @@
     {{ if lt (len $related) 4 }}
       {{ $related = where $eligible "RelPermalink" "ne" $current.RelPermalink | first 12 }}
     {{ end }}
-    {{ $excluded := union $related (slice $current) }}
-    {{ $recommended := complement $eligible $excluded | first 12 }}
+    {{ $recommended := slice }}
+    {{ range $eligible }}
+      {{ $candidate := . }}
+      {{ $excludedFromRecommendations := eq $candidate.RelPermalink $current.RelPermalink }}
+      {{ range $related }}
+        {{ if eq .RelPermalink $candidate.RelPermalink }}
+          {{ $excludedFromRecommendations = true }}
+        {{ end }}
+      {{ end }}
+      {{ if not $excludedFromRecommendations }}
+        {{ $recommended = $recommended | append $candidate }}
+      {{ end }}
+    {{ end }}
+    {{ $recommended = sort $recommended "Date" "desc" | first 12 }}
     {{ with $recommended }}
       <section class="article-discovery" aria-labelledby="recommended-title" data-discovery-section>
         <div class="discovery-heading"><span class="kicker">اختيارات المحرر</span><h2 id="recommended-title">قد يعجبك</h2><p>موضوعات أخرى تستحق القراءة من مكتبة Larache Web Dev.</p></div>
