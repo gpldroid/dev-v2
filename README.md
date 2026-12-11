@@ -1,96 +1,106 @@
 # Larache Web Dev
 
-الموقع الرسمي: https://larache.xyz — المستودع: https://github.com/gpldroid/dev-v2.
+الموقع الرسمي: <https://larache.xyz/>  
+المستودع: <https://github.com/gpldroid/dev-v2>
 
-موقع عربي ثابت متعدد الصفحات، مبني باستخدام HTML5 وCSS3 وVanilla JavaScript دون إطار عمل أو مدير حزم. الواجهة RTL والهوية البصرية فحمية وبرتقالية محمرة وفضية. GitHub Pages هو أصل الملفات الثابتة، وCloudflare Worker طبقة HTTP أمامية لترويسات الأمان فقط.
+موقع عربي ثابت متعدد الصفحات، انتقل إلى **Hugo** مع الحفاظ على المسارات العامة القديمة، ويُنشر عبر **GitHub Pages** من الفرع `main`. واجهة الموقع عربية RTL، ومحتوى الموقع محفوظ في ملفات Markdown، بينما ملفات الواجهة والأصول الثابتة في `static/` و`assets/`.
 
-## أقسام الموقع
+> **الحالة التشغيلية:** بناء Hugo ونشر GitHub Pages نجحا في آخر تشغيل موثق (11 ديسمبر 2026)، كما تم تضمين ملفات `static/admin/` في artifact. لكن مسار لوحة الإدارة على النطاق الحي ما زال قيد التحقق لأنه يعرض صفحة 404 المخصصة للموقع. نجاح CI ووجود الملف في artifact لا يعنيان أن المسار الحي قد تم التحقق منه.
 
-- **الرئيسية:** مدخل إلى الخدمات والمنصات ومركز المعرفة.
-- **الخدمات:** ست مجموعات: تطوير المواقع، المتاجر الإلكترونية، إدارة المحتوى، الاستضافة والدومينات، SEO والتحليلات، الأمان والصيانة.
-- **المنصات:** WordPress، Blogger، PHP/MySQL، Cloudflare، GitHub Pages، Hosting/DNS، SSL/TLS، Search Console/Analytics.
-- **الأدلة:** مكتبة مقالات عملية مرتبطة بالخدمات والمنصات.
-- **الصفحات المساندة:** طريقة العمل والأسعار والأسئلة والتواصل والسياسات ودليل العميل.
+## البنية الحالية
 
-## البنية
+- `hugo.toml`: إعداد Hugo و`baseURL = https://larache.xyz/`.
+- `content/`: محتوى Hugo المنظم إلى مقالات وأدلة وخدمات ومنصات وصفحات.
+- `layouts/`: قوالب العرض.
+- `assets/`: الأصول التي يعالجها Hugo.
+- `static/`: ملفات ثابتة تُنسخ إلى جذر الموقع المنشور.
+- `static/admin/`: واجهات الإدارة وملفات إعداد Sveltia CMS.
+- `supabase/migrations/`: مخطط قاعدة بيانات بوابة الإدارة وسياسات RLS.
+- `.github/workflows/hugo-build.yml`: بناء Hugo والتحقق ورفع artifact ونشر Pages.
+- `.github/workflows/site-quality.yml`: فحوص جودة الموقع وملفات الإدارة.
+- `.github/scripts/validate_hugo_output.py`: التحقق من المسارات القديمة وHTML وcanonical والروابط وsitemap.
+- `docs/ADMIN_SETUP.md`: خطوات إعداد واستخدام بوابة الإدارة.
+- `docs/PROJECT_STATUS.md`: الحالة الحالية وما اكتمل وما بقي.
+- `docs/WORKLOG.md`: سجل زمني للعمل والقرارات والتحقق.
+- `docs/PROJECT_CONTEXT.md`: السياق التقني التفصيلي.
 
-- `docs/demos/`: أرشيف نصي لتجارب واجهات مستقلة غير منشورة ضمن الموقع.
+## لوحة الإدارة
 
-- assets/css/style.css: الأنماط المشتركة ومتغيرات الهوية والتجاوب.
-- assets/js/app.js: التنقل والتفاعلات ونموذج التواصل.
-- assets/js/consent.js: واجهة تفضيلات ملفات الارتباط.
-- ملفات HTML في جذر الموقع.
-- sitemap.xml وrobots.txt: ملفات محركات البحث.
-- .github/scripts/validate_site.py: فحص HTML والروابط وSEO وPWA وsitemap.
-- .github/workflows/site-quality.yml: فحوص GitHub Actions.
-- cloudflare/security-headers-worker.js: مصدر طبقة ترويسات الأمان أمام GitHub Pages.
-- cloudflare/deploy-worker.sh: نشر Worker عبر Cloudflare API دون Wrangler.
-- cloudflare/response-header-transform-rule.json: نسخة قابلة للمراجعة من قاعدة الترويسات الثابتة.
+توجد واجهتان منفصلتان تحت `/admin/`:
+
+1. **بوابة الإدارة:** `/admin/portal.html`، تسجيل دخول عبر Supabase Auth، والتحقق من عضوية المستخدم في `admin_members`، وقراءة سجل `admin_activity`.
+2. **محرر المحتوى:** `/admin/`، يستخدم Sveltia CMS مع GitHub backend لتعديل ملفات Markdown في المستودع.
+
+مسارا الدخول مستقلان: Supabase للبوابة، وGitHub Personal Access Token داخل محرر Sveltia. تسجيل الدخول إلى أحدهما لا يمنح صلاحية الآخر. لا تحفظ أي token أو secret في المستودع أو ملفات الواجهة.
+
+**تنبيه مهم:** لوحة الإدارة ليست معلنة كخدمة متاحة بعد؛ تحقق من المسارين على النطاق الحي أولاً. تفاصيل الإشكال الحالي وخطوات التشخيص في `docs/PROJECT_STATUS.md`.
 
 ## تشغيل محلي
 
-لا حاجة إلى تثبيت حزم. يتطلب التشغيل Python 3:
+المتطلبات: Git وHugo Extended (النسخة الحديثة) وPython 3، وNode.js لفحص JavaScript.
 
 ```bash
-python3 -m http.server 8000
+git clone https://github.com/gpldroid/dev-v2.git
+cd dev-v2
+hugo server
 ```
 
-ثم افتح http://localhost:8000.
-
-## فحوص ما قبل الدمج
+لإنشاء نسخة إنتاج محلية:
 
 ```bash
-python3 .github/scripts/validate_site.py
-node --check assets/js/app.js
-node --check assets/js/consent.js
+hugo --minify --destination public
+mkdir -p public/admin
+cp -a static/admin/. public/admin/
+python .github/scripts/validate_hugo_output.py
 ```
 
-تأكد أيضاً من فتح الصفحات الجديدة على الهاتف والحاسوب، واختبر النماذج وروابط الاتصال وملفات CSS/JS. GitHub Actions يشغل فحوص الجودة عند Pull Request إلى main.
+يمكن أيضاً تشغيل خادم ملفات محلي بعد البناء:
 
-## قواعد المحتوى وSEO
+```bash
+python3 -m http.server 8000 --directory public
+```
 
-1. صفحة واحدة لكل هدف واضح؛ لا تنشئ صفحات متشابهة لمجرد اختلاف كلمة مفتاحية.
-2. اكتب محتوى أصلياً يجيب عن سؤال محدد، مع خطوات وحدود وأمثلة عملية عند توفرها.
-3. اربط كل دليل بصفحات الخدمة أو المنصة المناسبة.
-4. حافظ على عنوان فريد ووصف موجز وcanonical صحيح لكل صفحة.
-5. أضف الصفحات القابلة للفهرسة إلى sitemap.xml وخريطة الموقع المرئية.
-6. استخدم البيانات المنظمة فقط عندما تطابق المحتوى الظاهر في الصفحة.
-7. لا تَعِد بترتيب بحث أو زيارات أو حماية مطلقة.
-8. راجع معلومات الأسعار والتراخيص والخدمات الخارجية قبل نشرها.
+ثم افتح <http://localhost:8000/>.
 
-## مكتبة المقالات
+## الفحوصات
 
-- `/blog/` مكتبة قابلة للبحث والتصفية حسب 15 تصنيفاً.
-- 47 صفحة مقال مستقلة داخل `blog/articles/`، ولكل مقال غلاف SVG أصلي مستقل بنسبة 16:9 ومقاس 1200×675، مع بيانات Article وcanonical وOpen Graph.
-- بطاقات الصفحة الرئيسية ومكتبة المقالات تستخدم صورة المقال نفسه، ولا تعتمد على غلاف تصنيفي عام.
-- توحيد Header وMobile Menu وFooter وMobile Tab Bar على جميع صفحات الموقع، مع ستة عناصر ثابتة في شريط الهاتف.
-- اعتماد خط Tajawal وحده للعربية، مع مقياس أحجام واستطالات سطرية وألوان ومسافات مشتركة في `assets/css/style.css`.
-- اسم الكاتب التحريري: عماد لمراني. ينبغي اعتماد المراجعة النهائية للمحتوى من المؤلف قبل اعتبار المقالات مراجعة بشرية نهائية.
+```bash
+python .github/scripts/validate_hugo_output.py
+node --check static/admin/portal.js
+node --check static/admin/supabase-config.js
+``
 
-## الاكتشاف والظهور في محركات الإجابة
+راجع أيضاً نتائج GitHub Actions، ولا تعتبر نجاح بناء Hugo وحده إثباتاً لعمل تسجيل الدخول أو توفر المسارات على النطاق الحي.
 
-- `llms.txt`: فهرس موجز يعرّف بالموقع ويوجه أنظمة الإجابة إلى الصفحات المرجعية.
-- `docs/AI_VISIBILITY_PLAN.md`: خطة تحرير وانتشار وقياس لمدة 90 يوماً؛ لا تعد بظهور أو ترتيب مضمون.
-- صفحات الخدمات الأساسية تتضمن بيانات منظمة من نوع `Service` مرتبطة بكيان النشاط في الصفحة الرئيسية.
+## النشر وسير العمل
 
-## سير العمل
+1. أنشئ فرعاً مستقلاً من `main`.
+2. نفّذ تغييراً محدوداً ووثّق ما تغير.
+3. شغّل فحوص Hugo وJavaScript المناسبة.
+4. افتح Pull Request إلى `main`.
+5. راجع CI ثم ادمج بعد نجاح الفحوص.
+6. تحقق من تشغيل GitHub Pages deployment.
+7. اختبر المسارات الحية المتأثرة، بما فيها المسارات القديمة وروابط الإدارة.
+8. حدّث `CHANGELOG.md` وملفات الحالة وسجل العمل.
 
-استخدم فرعاً مستقلاً لكل مجموعة تغييرات، ثم افتح Pull Request إلى main. لا تدفع مباشرة إلى الفرع الرئيسي. بعد الدمج، تحقق من Site Quality checks ومن GitHub Pages deployment، ثم اختبر النطاق https://larache.xyz.
+لا تدفع مباشرة إلى `main` في التغييرات الاعتيادية. لا تُجرِ تغييرات DNS أو إعدادات النطاق دون تشخيص واضح وطلب/موافقة مناسبة.
 
-## النشر والاستضافة
+## قرارات وحدود معروفة
 
-- نشر الملفات الثابتة عبر **GitHub Pages** من الفرع `main`، مع النطاق المخصص `larache.xyz` المحفوظ في `CNAME`.
-- يمر مرور HTTP العام عبر Cloudflare DNS Proxy وWorker `larache-security-headers` لإضافة ترويسات الأمان ثم تمرير الطلب إلى GitHub Pages. هذا ليس Cloudflare Pages ولا ينقل ملفات الموقع إلى Cloudflare.
-- سجلات الويب فقط (A للنطاق الجذري وCNAME لـ www) مفعّلة عبر Proxy؛ سجلات البريد وDKIM وSPF وDMARC وسجلات التحقق تبقى DNS-only.
-- صفحات Cloudflare الموجودة ضمن المنصات والأدلة والمقالات محتوى تعليمي مستقل عن طبقة Proxy.
-- بعد كل دمج، راجع `Site quality checks` و`pages build and deployment` في GitHub Actions، ثم اختبر النطاق الحي.
+- GitHub Pages هو نظام نشر الملفات الثابتة الحالي.
+- **لا يوجد تكامل تشغيلي مع Cloudflare في مسار البناء أو النشر الحالي.** أي ذكر لـCloudflare في المقالات أو الأدلة هو محتوى تحريري فقط.
+- محتوى الموقع مصدره ملفات Markdown في GitHub؛ لا تُنقل المقالات إلى Supabase.
+- Supabase مخصص لهوية بوابة الإدارة وسجل نشاطها.
+- لا يوجد مفتاح `service_role` أو secret في الواجهة؛ المفتاح Publishable يستخدم مع RLS.
+- حافظ على عناوين URL القديمة، خصوصاً مسارات المقالات المنتهية بـ `.html`.
 
-## روابط المشروع
+## ملفات مرجعية
 
-- CHANGELOG.md
-- CONTRIBUTING.md
-- docs/PROJECT_CONTEXT.md
-- docs/SECURITY_HEADERS_DEPLOYMENT.md
-- docs/AI_VISIBILITY_PLAN.md
+- [سجل التغييرات](CHANGELOG.md)
+- [إعداد لوحة الإدارة](docs/ADMIN_SETUP.md)
+- [حالة المشروع والخطوات المتبقية](docs/PROJECT_STATUS.md)
+- [سجل العمل](docs/WORKLOG.md)
+- [السياق التقني](docs/PROJECT_CONTEXT.md)
+- [إرشادات المساهمة](CONTRIBUTING.md)
 
 © 2026 Larache Web Dev.
