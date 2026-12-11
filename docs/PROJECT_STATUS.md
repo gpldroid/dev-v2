@@ -135,3 +135,14 @@
 - [PR #50 — Admin verification docs](https://github.com/gpldroid/dev-v2/pull/50)
 - [PR #51 — Supabase least-privilege grants and migration sync](https://github.com/gpldroid/dev-v2/pull/51)
 - [آخر تشغيل موثق للنشر](https://github.com/gpldroid/dev-v2/actions/runs/48701326707)
+
+
+## تنظيم المستودع — 2026-12-11
+
+- [x] تجميع HTML التاريخي تحت `legacy/` مع الاحتفاظ بالملفات لاستخدامها في فحوص المسارات.
+- [x] نقل ملفات الجذر العامة التاريخية إلى `legacy/root-public/`؛ ملفات الإنتاج الفعلية مصدرها `static/` أو مولد Hugo.
+- [x] وضع `llms.txt` في `static/llms.txt` ليظهر في Pages artifact.
+- [x] أرشفة إعداد Sveltia CMS غير النشط خارج `static/admin/`.
+- [x] تحديث فاحصي الجودة والبناء وخريطة البنية.
+- [ ] تشغيل فحوص Pull Request بعد هذا التنظيم والتحقق من نشر `/llms.txt` وملفات الإدارة.
+- [ ] يبقى اختبار تسجيل الدخول الفعلي بحساب المالك واختبار الواجهة responsive يدوياً مطلوباً؛ لا يُعد نجاح CI بديلاً عنهما.
