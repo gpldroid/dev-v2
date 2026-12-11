@@ -5,29 +5,26 @@
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
       {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
     </header>
-
     {{ if eq .Section "blog" }}
+      <div class="archive-toolbar" role="search" aria-label="البحث في المقالات">
+        <label class="archive-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="articleSearch" type="search" placeholder="ابحث في عناوين المقالات ووصفها..." autocomplete="off" aria-label="ابحث في المقالات"></label>
+        <label class="archive-sort-label" for="articleSort">ترتيب المقالات</label>
+        <select id="articleSort" class="archive-sort"><option value="newest">الأحدث أولاً</option><option value="oldest">الأقدم أولاً</option><option value="title">العنوان: أ–ي</option></select>
+        <p id="articleFilterStatus" class="archive-filter-status" role="status" aria-live="polite"></p>
+      </div>
       {{ $paginator := .Paginate (.RegularPagesRecursive.ByDate.Reverse) 8 }}
       <div class="grid blog-article-grid" id="articleGrid" aria-live="polite">
-        {{ range $paginator.Pages }}
-          {{ partial "article-card.html" . }}
-        {{ end }}
+        {{ range $paginator.Pages }}{{ partial "article-card.html" . }}{{ end }}
       </div>
+      <p id="articleNoResults" class="category-empty" hidden>لا توجد مقالات تطابق كلمات البحث أو التصنيف المحدد.</p>
       {{ with $paginator.Next }}
         <div class="load-more-wrap" id="loadMoreWrap">
-          <a class="btn btn-primary load-more-btn" id="loadMoreArticles" href="{{ .URL }}" aria-label="تحميل المزيد من المقالات" data-loading-text="جارٍ تحميل المقالات...">
-            <span class="load-more-label">تحميل المزيد</span>
-            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-          </a>
+          <a class="btn btn-primary load-more-btn" id="loadMoreArticles" href="{{ .URL }}" aria-label="تحميل المزيد من المقالات" data-loading-text="جارٍ تحميل المقالات..."><span class="load-more-label">تحميل المزيد</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
           <p class="load-more-status" id="loadMoreStatus" role="status" aria-live="polite"></p>
         </div>
       {{ end }}
     {{ else }}
-      <div class="grid">
-        {{ range .RegularPagesRecursive.ByDate.Reverse }}
-          {{ partial "article-card.html" . }}
-        {{ end }}
-      </div>
+      <div class="grid">{{ range .RegularPagesRecursive.ByDate.Reverse }}{{ partial "article-card.html" . }}{{ end }}</div>
     {{ end }}
   </section>
 {{ end }}

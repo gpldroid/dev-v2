@@ -2519,3 +2519,22 @@ html { scroll-behavior: smooth; }
 @media(max-width:900px){.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.category-cloud{gap:.5rem}.cloud-tag{font-size:.82rem;padding:.5rem .78rem;min-height:42px}.discovery-grid{grid-template-columns:1fr;gap:.9rem}.article-discovery{margin-top:2.4rem;padding-top:1.5rem}.discovery-card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}.discovery-image{height:100%;min-height:112px;aspect-ratio:auto}.discovery-card-body{padding:.7rem}.discovery-card h3{font-size:.92rem}.discovery-card p{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.cloud-tag,.discovery-card,.discovery-image img{transition:none}.cloud-tag:hover,.discovery-card:hover{transform:none}}
+
+
+/* Global category navigation — consistently placed above the footer on every route. */
+.global-category-cloud{padding:1.8rem 0 2rem;margin-top:2rem;border-top:1px solid var(--border-color);background:linear-gradient(180deg,rgba(212,175,55,.035),transparent)}
+.category-cloud-heading{text-align:center;margin:0 auto 1rem;max-width:680px}
+.category-cloud-heading h2{margin:.35rem 0;font-size:clamp(1.15rem,2.5vw,1.55rem)}
+.category-cloud-heading p{margin:0;color:var(--text-muted);font-size:.9rem}
+.global-category-cloud .category-cloud{display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem}
+.global-category-cloud .cloud-tag{display:inline-flex;align-items:center;gap:.45rem;padding:.58rem .9rem;border:1px solid var(--border-color);border-radius:999px;color:var(--text-color,#eee);background:rgba(255,255,255,.025);text-decoration:none;transition:border-color .2s,background .2s,color .2s}
+.global-category-cloud .cloud-tag:hover,.global-category-cloud .cloud-tag:focus-visible{border-color:var(--brand-primary);color:var(--brand-primary);outline-offset:3px}
+.global-category-cloud .cloud-tag-featured{border-color:rgba(212,175,55,.45);color:var(--brand-primary)}
+.archive-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(170px,220px);align-items:center;gap:.75rem;margin:1.5rem 0}
+.archive-search{display:flex;align-items:center;gap:.65rem;min-width:0;padding:.75rem 1rem;border:1px solid var(--border-color);border-radius:12px;background:#101010;color:var(--brand-primary)}
+.archive-search input{width:100%;min-width:0;background:transparent;color:#fff;outline:none}
+.archive-sort-label{color:var(--text-muted);font-size:.88rem}
+.archive-sort{width:100%;padding:.72rem .85rem;border:1px solid var(--border-color);border-radius:12px;background:#101010;color:#fff}
+.archive-filter-status{grid-column:1/-1;margin:0;color:var(--text-muted);font-size:.82rem}
+.blog-article-grid>article[hidden]{display:none!important}
+@media(max-width:640px){.archive-toolbar{grid-template-columns:1fr 1fr}.archive-search{grid-column:1/-1}.archive-sort-label{grid-column:1}.archive-sort{grid-column:2}.global-category-cloud .category-cloud{gap:.45rem}.global-category-cloud .cloud-tag{font-size:.82rem;padding:.5rem .7rem}}
