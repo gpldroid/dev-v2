@@ -2395,8 +2395,8 @@ html { scroll-behavior: smooth; }
 
 /* Facebook keeps its recognizable brand color, independent from the gold theme. */
 .social .social-facebook{color:#0866FF}
-.social .social-facebook:hover{color:#fff;background:#0866FF;border-color:#0866FF;box-shadow:0 6px 18px rgba(8,102,255,.32)}
-.social .social-facebook i{filter:drop-shadow(0 1px 2px rgba(8,102,255,.25))}
+.social .social-facebook:hover{color:#D4AF37;background:rgba(212,175,55,.10);border-color:#D4AF37;box-shadow:0 6px 18px rgba(212,175,55,.18)}
+.social .social-facebook i{filter:none}
 
 /* Scroll controls: clear 3D contrast while respecting mobile safe areas. */
 .scroll-controls{bottom:calc(24px + env(safe-area-inset-bottom));left:20px}
@@ -2424,7 +2424,7 @@ html { scroll-behavior: smooth; }
   .load-more-btn .fa-arrow-down,.load-more-btn.is-loading .fa-arrow-down{animation:none;transition:none}
 }
 
-.social .social-facebook:hover i,.social .social-facebook:focus-visible i{color:#fff!important}
+.social .social-facebook:hover i,.social .social-facebook:focus-visible i{color:#D4AF37!important;-webkit-text-fill-color:#D4AF37!important}
 
 
 /* Footer social brand colors: keep each platform's official color in every state.
