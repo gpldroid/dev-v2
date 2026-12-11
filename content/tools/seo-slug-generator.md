@@ -1,4 +1,6 @@
 ---
+type: "tools"
+layout: "single"
 title: "مولّد SEO Slug"
 description: "حوّل العناوين العربية والإنجليزية إلى روابط قصيرة."
 tool: "seo-slug-generator"
