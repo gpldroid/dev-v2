@@ -9,8 +9,7 @@
 
   if (!configured || !window.supabase?.createClient) {
     setupNotice.classList.remove("hidden");
-    $("loginForm").addEventListener("submit", (event) => {
-      event.preventDefault();
+    $("githubLogin").addEventListener("click", () => {
       $("loginMessage").textContent = "أكمل إعداد بيانات Supabase أولاً.";
     });
     return;
@@ -74,23 +73,30 @@
       .select("role").eq("user_id", user.id).maybeSingle();
     if (error || !data) {
       await client.auth.signOut();
-      showLogin("هذا الحساب غير مضاف إلى قائمة مديري الموقع.");
+      showLogin("تم التحقق من GitHub، لكن هذا الحساب غير مضاف إلى admin_members في Supabase.");
       return;
     }
     showDashboard(user, data.role);
-    await recordActivity("تسجيل دخول إلى لوحة الإدارة");
+    await recordActivity("تسجيل دخول عبر GitHub إلى لوحة الإدارة");
   }
 
-  $("loginForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const button = event.submitter;
-    button.disabled = true; button.textContent = "جارٍ التحقق…";
+  $("githubLogin").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    button.textContent = "جارٍ تحويلك إلى GitHub…";
     $("loginMessage").textContent = "";
-    const email = $("email").value.trim(), password = $("password").value;
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
-    button.disabled = false; button.innerHTML = 'دخول آمن <span>←</span>';
-    if (error) { $("loginMessage").textContent = "تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور."; return; }
-    await verifyMember(data.user);
+    const { error } = await client.auth.signInWithOAuth({
+      provider: "github",
+      options: {
+        redirectTo: window.location.origin + "/admin/portal.html",
+        scopes: "read:user user:email"
+      }
+    });
+    if (error) {
+      button.disabled = false;
+      button.textContent = "GH المتابعة باستخدام GitHub";
+      $("loginMessage").textContent = "تعذر بدء تسجيل الدخول عبر GitHub: " + error.message;
+    }
   });
 
   $("signOut").addEventListener("click", async () => {
@@ -101,8 +107,11 @@
 
   $("refreshActivity").addEventListener("click", loadActivity);
 
-
-  client.auth.getSession().then(({ data }) => {
+  client.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      showLogin("تعذر استعادة جلسة الدخول. حاول تسجيل الدخول مجدداً.");
+      return;
+    }
     if (data.session?.user) verifyMember(data.session.user);
   });
   client.auth.onAuthStateChange((event, session) => {
