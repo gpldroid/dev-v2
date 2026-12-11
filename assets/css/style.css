@@ -2484,3 +2484,38 @@ html { scroll-behavior: smooth; }
 @media(max-width:520px) {
   .scroll-controls { left:auto !important; right:9px !important; }
 }
+
+/* Editorial category cloud: compact, tactile tags instead of a generic archive CTA. */
+.category-cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.7rem;margin:1.7rem auto 0;max-width:1000px}
+.cloud-tag{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.58rem 1rem;border:1px solid rgba(212,175,55,.28);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(212,175,55,.045));color:#e9e9e9;font-size:.92rem;font-weight:700;box-shadow:0 5px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+.cloud-tag i{color:#D4AF37;font-size:.95rem}
+.cloud-tag:hover,.cloud-tag:focus-visible{color:#fff;transform:translateY(-3px);border-color:#D4AF37;background:rgba(212,175,55,.14);box-shadow:0 9px 22px rgba(0,0,0,.3),0 0 16px rgba(212,175,55,.11)}
+.cloud-tag-featured{background:linear-gradient(120deg,rgba(138,101,8,.35),rgba(212,175,55,.12));border-color:rgba(245,215,110,.55)}
+.cloud-tag:focus-visible{outline:2px solid #FFE69A;outline-offset:3px}
+.category-empty{grid-column:1/-1;text-align:center;padding:2rem;border:1px dashed var(--brand-line);border-radius:16px;color:var(--text-muted)}
+/* Article discovery sections use independent progressive reveal controls. */
+.article-discovery{max-width:1200px;margin:3.2rem auto 0;padding:2rem 0 0;border-top:1px solid rgba(212,175,55,.18)}
+.discovery-heading{text-align:center;margin:0 auto 1.5rem;max-width:700px}
+.discovery-heading h2{margin:.35rem 0 .45rem;color:#F5D76E}
+.discovery-heading p{color:var(--text-muted);margin:0}
+.discovery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem;align-items:stretch}
+.discovery-card{min-width:0;overflow:hidden;border:1px solid rgba(212,175,55,.2);border-radius:16px;background:linear-gradient(155deg,#141414,#0c0c0c);box-shadow:0 10px 26px rgba(0,0,0,.26);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.discovery-card:hover{transform:translateY(-4px);border-color:rgba(245,215,110,.55);box-shadow:0 14px 30px rgba(0,0,0,.34),0 0 18px rgba(212,175,55,.08)}
+.discovery-card.is-hidden{display:none}
+.discovery-image{display:block;overflow:hidden;aspect-ratio:16/9;background:#111}
+.discovery-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.discovery-card:hover .discovery-image img{transform:scale(1.035)}
+.discovery-card-body{padding:1rem}
+.discovery-card h3{font-size:1rem;line-height:1.55;margin:0 0 .5rem}
+.discovery-card h3 a{color:#f5f5f5}
+.discovery-card p{font-size:.86rem;line-height:1.65;color:var(--text-muted);margin:0}
+.discovery-card .chips{margin:.65rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem}
+.discovery-card .chips span{font-size:.72rem}
+.discovery-more{display:flex;flex-direction:column;align-items:center;gap:.4rem;margin:1.4rem auto 0}
+.discovery-status{min-height:1.4em;margin:0;color:var(--text-muted);font-size:.78rem}
+.related-discovery{margin-top:2.8rem}
+.article-page .tool-page-cover{max-width:1000px;margin:1.6rem auto 2rem;overflow:hidden;border-radius:22px;border:1px solid rgba(212,175,55,.3);background:#0d0d0d;box-shadow:0 18px 46px rgba(0,0,0,.38),0 0 28px rgba(212,175,55,.07)}
+.tool-page-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:900px){.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.category-cloud{gap:.5rem}.cloud-tag{font-size:.82rem;padding:.5rem .78rem;min-height:42px}.discovery-grid{grid-template-columns:1fr;gap:.9rem}.article-discovery{margin-top:2.4rem;padding-top:1.5rem}.discovery-card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}.discovery-image{height:100%;min-height:112px;aspect-ratio:auto}.discovery-card-body{padding:.7rem}.discovery-card h3{font-size:.92rem}.discovery-card p{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.cloud-tag,.discovery-card,.discovery-image img{transition:none}.cloud-tag:hover,.discovery-card:hover{transform:none}}
