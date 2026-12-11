@@ -95,3 +95,30 @@ jobs:
           check_url "/admin/portal.js" "LARACHE_SUPABASE_CONFIG"
           check_url "/admin/supabase-config.js" "LARACHE_SUPABASE_CONFIG"
           check_url "/admin/site-stats.json" "articleCount"
+          # Public tools hub and every standalone tool route must be reachable after deployment.
+          check_url "/" "ca-pub-6996931662051674"
+          check_url "/" "مكتبة المقالات"
+          check_url "/tools/" "toolsSearch"
+          check_url "/tools/" "tool-card"
+          check_url "/tools/meta-generator/" 'data-tool="meta-generator"'
+          check_url "/tools/serp-preview/" 'data-tool="serp-preview"'
+          check_url "/tools/robots-generator/" 'data-tool="robots-generator"'
+          check_url "/tools/sitemap-validator/" 'data-tool="sitemap-validator"'
+          check_url "/tools/schema-generator/" 'data-tool="schema-generator"'
+          check_url "/tools/json-formatter/" 'data-tool="json-formatter"'
+          check_url "/tools/html-formatter/" 'data-tool="html-formatter"'
+          check_url "/tools/css-formatter/" 'data-tool="css-formatter"'
+          check_url "/tools/javascript-minifier/" 'data-tool="javascript-minifier"'
+          check_url "/tools/word-counter/" 'data-tool="word-counter"'
+          check_url "/tools/seo-slug-generator/" 'data-tool="seo-slug-generator"'
+          check_url "/tools/blogger-cleaner/" 'data-tool="blogger-cleaner"'
+          homepage="$(mktemp)"
+          curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 \
+            "${base_url}/?deploy=${GITHUB_SHA}" -o "${homepage}"
+          for removed in "فهم احتياج المشروع" "طريقة العمل" "لديك مشروع أو مشكلة تقنية؟"; do
+            if grep -Fq "${removed}" "${homepage}"; then
+              echo "Removed homepage block is still present: ${removed}" >&2
+              exit 1
+            fi
+          done
+          rm -f "${homepage}"
