@@ -76,7 +76,7 @@ if(articleToc&&articleContent){
     let currentH2=null;
     let currentSublist=null;
     const makeId=text=>text.normalize('NFKC').toLocaleLowerCase()
-      .replace(/[^\\p{L}\\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')||'section';
+      .replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')||'section';
     headings.forEach(heading=>{
       let id=heading.id||makeId(heading.textContent);
       const base=id;
