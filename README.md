@@ -37,6 +37,14 @@
 - فهرس المقالات يُبنى من عناوين H2/H3 الفعلية في HTML حتى المقالات القديمة المكتوبة بعناوين HTML خام.
 - خط Tajawal يُحمّل كـstylesheet عادي مع `font-display=optional` لتجنب تبديل الخط بعد ظهور النص.
 
+## التنقل وتجربة القراءة
+
+- القائمة العلوية تحتوي على قائمة منبثقة ديناميكية لتصنيف الأدوات (SEO، المطورون، Blogger) مستمدة من صفحات `content/tools/` المنشورة.
+- قائمة «الخدمات» تجمع صفحات الخدمات والمنصات وطريقة العمل والأسعار.
+- قائمة الهاتف تستخدم القوائم القابلة للفتح نفسها مع دعم لوحة المفاتيح واللمس.
+- فهرس المقالات يُبنى من عناوين H2/H3 الفعلية في HTML حتى المقالات القديمة المكتوبة بعناوين HTML خام.
+- خط Tajawal يُحمّل كـstylesheet عادي مع `font-display=optional` لتجنب تبديل الخط بعد ظهور النص.
+
 ## مركز أدوات الويب
 
 المسار: <https://larache.xyz/tools/>. يحتوي حالياً على 17 أداة SEO وتطوير وBlogger: Meta Generator، SERP Preview، Robots.txt، Sitemap XML Validator، Schema JSON-LD، JSON Formatter، HTML Formatter، CSS Formatter، JavaScript Minifier، Word/Character Counter، SEO Slug، وBlogger HTML Cleaner، Open Graph/Twitter Cards، .htaccess Generator، JSON ↔ CSV Converter، FAQ Schema Generator، وKeyword Density Checker.
