@@ -77,11 +77,11 @@ if(articleToc&&articleContent){
     let currentSublist=null;
     const makeId=text=>text.normalize('NFKC').toLocaleLowerCase()
       .replace(/[^\\p{L}\\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')||'section';
-    headings.forEach((heading,index)=>{
+    headings.forEach(heading=>{
       let id=heading.id||makeId(heading.textContent);
       const base=id;
       let suffix=2;
-      while(usedIds.has(id)||document.querySelectorAll('#'+CSS.escape(id)).length>1){
+      while(usedIds.has(id)||(document.getElementById(id)&&document.getElementById(id)!==heading)){
         id=base+'-'+suffix++;
       }
       usedIds.add(id);
