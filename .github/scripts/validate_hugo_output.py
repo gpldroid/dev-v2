@@ -311,12 +311,29 @@ if tools_index.is_file():
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    sitemap_urls = {(node.text or "").strip() for node in sitemap.findall(".//sm:loc", ns)}
+    sitemap_values = [(node.text or "").strip() for node in sitemap.findall(".//sm:loc", ns)]
+    sitemap_urls = set(sitemap_values)
+    if len(sitemap_values) != len(sitemap_urls):
+        fail("sitemap.xml contains duplicate URL entries")
     missing = expected_urls - sitemap_urls
+    extra = sitemap_urls - expected_urls
     if missing:
-        fail(f"sitemap missing {len(missing)} migrated canonical URL(s): {', '.join(sorted(missing)[:5])}")
+        fail(f"sitemap missing {len(missing)} canonical URL(s): {', '.join(sorted(missing)[:5])}")
+    if extra:
+        fail(f"sitemap contains {len(extra)} URL(s) without a matching published page: {', '.join(sorted(extra)[:5])}")
+    for value in sitemap_urls:
+        if not value.startswith(BASE + "/") and value != BASE:
+            fail(f"sitemap.xml contains a URL outside the canonical host: {value}")
 except (OSError, ET.ParseError) as exc:
     fail(f"invalid generated sitemap.xml ({exc})")
+
+robots_path = PUBLIC / "robots.txt"
+if robots_path.is_file():
+    robots_text = robots_path.read_text(encoding="utf-8")
+    if "Sitemap: https://larache.xyz/sitemap.xml" not in robots_text:
+        fail("robots.txt must advertise the canonical sitemap URL")
+else:
+    fail("robots.txt is missing from the generated site")
 
 if errors:
     print(f"Hugo output validation failed: {len(errors)} error(s).")
