@@ -8,7 +8,7 @@ icon: "fa-broom"
 weight: 12
 draft: false
 build:
-  list: never
+  list: always
 ---
 نظّف HTML المنسوخ من Blogger من السكربتات والسمات غير المرغوبة.
 
