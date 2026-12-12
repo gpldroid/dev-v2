@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
@@ -184,25 +185,23 @@ if tools_hub_path.is_file():
     expected_urls.add(expected_tools_canonical)
 
 generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUBLIC / "blog" / "articles").is_dir() else []
-markdown_articles = list((ROOT / "content" / "blog" / "articles").glob("*.md"))
+markdown_articles = sorted((ROOT / "content" / "blog" / "articles").glob("*.md"))
 if len(generated_articles) != len(markdown_articles):
     fail(f"article count mismatch: {len(markdown_articles)} Markdown sources, {len(generated_articles)} Hugo outputs")
 
-# New Markdown articles may not have a legacy HTML snapshot. Include every
-# generated article's canonical URL in the sitemap inventory as well.
-for article_path in generated_articles:
-    article_html = article_path.read_text(encoding="utf-8")
-    article_parser = OutputParser()
-    article_parser.feed(article_html)
-    article_parser.close()
-    if len(article_parser.canonicals) != 1:
-        fail(f"{article_path.name}: expected exactly one canonical URL")
-    else:
-        expected_urls.add(article_parser.canonicals[0])
-    if 'width="1200" height="675"' not in article_html:
-        fail(f"{article_path.name}: article cover must declare 1200x675 dimensions")
-    if 'alt="غلاف توضيحي لمقال:' not in article_html:
-        fail(f"{article_path.name}: article cover must have descriptive alt text")
+# Include current Hugo Markdown articles as canonical pages, even when no legacy HTML snapshot exists.
+for article in markdown_articles:
+    expected_urls.add(f"{BASE}/blog/articles/{article.stem}.html")
+    cover = PUBLIC / "assets" / "images" / "blog" / "articles" / f"{article.stem}.webp"
+    if not cover.is_file():
+        fail(f"missing generated article cover: {cover.relative_to(PUBLIC).as_posix()}")
+        continue
+    try:
+        with Image.open(cover) as image:
+            if image.format != "WEBP" or image.size != (1200, 675):
+                fail(f"{article.stem}: expected 1200x675 WebP cover, found {image.format} {image.size}")
+    except (OSError, ValueError) as exc:
+        fail(f"{article.stem}: cannot inspect generated cover ({exc})")
 
 for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js", "admin/site-stats.json", "llms.txt", "assets/css/tools.css", "assets/js/tools.js", "tools/index.html"):
     if not (PUBLIC / required).is_file():

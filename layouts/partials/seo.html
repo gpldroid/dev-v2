@@ -1,12 +1,13 @@
 {{- $description := .Description | default .Summary | default site.Params.description -}}
 {{- $description = $description | plainify | htmlUnescape | strings.TrimSpace -}}
 {{- $image := .Params.image | default site.Params.defaultImage -}}
-{{- with .Params.images }}{{ $image = index . 0 }}{{ else }}{{ if and .IsPage (eq .Section "blog") .File }}{{ $image = printf "/assets/images/blog/articles/%s.svg" .File.ContentBaseName }}{{ end }}{{ end -}}
+{{- if and .IsPage (eq .Section "blog") .File -}}
+  {{- $image = printf "/assets/images/blog/articles/%s.webp" .File.ContentBaseName -}}
+{{- else -}}
+  {{- with .Params.images }}{{ $image = index . 0 }}{{ end -}}
+{{- end -}}
 {{- $imageURL := $image | absURL -}}
-{{- if and .IsPage (eq .Section "blog") (strings.HasSuffix (lower $image) ".svg") -}}
-  {{- $image = replaceRE "\\.svg$" ".webp" $image -}}
-  {{- $imageURL = $image | absURL -}}
-{{- else if strings.HasSuffix (lower $image) ".svg" -}}
+{{- if strings.HasSuffix (lower $image) ".svg" -}}
   {{- $imageURL = "/assets/brand/larache-logo-source.png" | absURL -}}
 {{- end -}}
 {{- $author := site.Params.author -}}
@@ -23,16 +24,14 @@
 <meta property="og:description" content="{{ $description | htmlEscape }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="{{ $imageURL }}">
-<meta property="og:image:secure_url" content="{{ $imageURL }}">
-<meta property="og:image:type" content="{{ if and .IsPage (eq .Section "blog") }}image/webp{{ else }}image/svg+xml{{ end }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="غلاف توضيحي لمقال: {{ $title | htmlEscape }}">
+<meta property="og:image:alt" content="صورة توضيحية لمقال: {{ $title | htmlEscape }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $title | htmlEscape }}">
 <meta name="twitter:description" content="{{ $description | htmlEscape }}">
 <meta name="twitter:image" content="{{ $imageURL }}">
-<meta name="twitter:image:alt" content="غلاف توضيحي لمقال: {{ $title | htmlEscape }}">
+<meta name="twitter:image:alt" content="صورة توضيحية لمقال: {{ $title | htmlEscape }}">
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Title "description" site.Params.description "inLanguage" "ar-MA" "publisher" (dict "@id" (printf "%s#organization" site.BaseURL)) | jsonify | safeHTML }}</script>
 {{- if and .IsPage (not .IsHome) }}
   {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "الرئيسية" "item" site.BaseURL) -}}
@@ -47,5 +46,5 @@
 {{- with .Params.structureddata }}
 <script type="application/ld+json">{{ . | safeHTML }}</script>
 {{- else }}{{- if and .IsPage (eq .Section "blog") }}
-<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "@id" (printf "%s#article" $.Permalink) "headline" $.Title "description" $description "author" (dict "@type" "Person" "name" $author) "publisher" (dict "@type" "Organization" "@id" (printf "%s#organization" site.BaseURL) "name" site.Title "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("/assets/brand/larache-logo-source.png" | absURL))) "mainEntityOfPage" $.Permalink "datePublished" ($.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (($.Lastmod | default $.Date).Format "2006-01-02T15:04:05Z07:00") "inLanguage" "ar-MA" "image" (dict "@type" "ImageObject" "url" $imageURL "width" 1200 "height" 675) | jsonify | safeHTML }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "@id" (printf "%s#article" $.Permalink) "headline" $.Title "description" $description "author" (dict "@type" "Person" "name" $author) "publisher" (dict "@type" "Organization" "@id" (printf "%s#organization" site.BaseURL) "name" site.Title "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("/assets/brand/larache-logo-source.png" | absURL))) "mainEntityOfPage" $.Permalink "datePublished" ($.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (($.Lastmod | default $.Date).Format "2006-01-02T15:04:05Z07:00") "inLanguage" "ar-MA" "image" $imageURL | jsonify | safeHTML }}</script>
 {{- end }}{{- end }}

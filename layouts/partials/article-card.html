@@ -1,8 +1,9 @@
 <article class="card article-card" data-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-categories="{{ with .Params.categories }}{{ range $index, $category := . }}{{ if $index }},{{ end }}{{ $category }}{{ end }}{{ end }}">
-  {{ with .Params.images }}
-    <a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
-      {{ $cover := index . 0 | replaceRE "\\.svg$" ".webp" }}<img class="article-thumb" src="{{ $cover | relURL }}" alt="" width="640" height="360" loading="lazy" decoding="async">
-    </a>
+  {{ if and (eq .Section "blog") .File }}
+    {{ $cover := printf "/assets/images/blog/articles/%s.webp" .File.ContentBaseName }}
+    <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"><img class="article-thumb" src="{{ $cover | relURL }}" alt="" width="640" height="360" loading="lazy" decoding="async"></a>
+  {{ else }}
+    {{ with .Params.images }}{{ $cover := index . 0 | replaceRE "\\.svg$" ".webp" }}<a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img class="article-thumb" src="{{ $cover | relURL }}" alt="" width="640" height="360" loading="lazy" decoding="async"></a>{{ end }}
   {{ end }}
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
   {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary }}</p>{{ end }}
