@@ -19,6 +19,8 @@ class OutputParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.canonicals: list[str] = []
         self.h1 = 0
+        self.h1_text = ""
+        self.in_h1 = False
         self.h2 = 0
         self.main = 0
         self.title = False
@@ -41,6 +43,7 @@ class OutputParser(HTMLParser):
         data = dict(attrs)
         if tag == "h1":
             self.h1 += 1
+            self.in_h1 = True
         if tag == "h2":
             self.h2 += 1
         if tag == "main":
@@ -87,12 +90,16 @@ class OutputParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.title = False
+        if tag == "h1":
+            self.in_h1 = False
         if tag == "noscript":
             self.in_noscript = False
 
     def handle_data(self, data: str) -> None:
         if self.title:
             self.title_text += data
+        if self.in_h1:
+            self.h1_text += data
 
 
 def fail(message: str) -> None:
@@ -131,6 +138,8 @@ for source in source_html:
         fail(f"{relative.as_posix()}: canonical mismatch; expected exactly {expected}")
     if parser.h1 != 1:
         fail(f"{relative.as_posix()}: expected exactly one h1, found {parser.h1}")
+    elif not " ".join(parser.h1_text.split()):
+        fail(f"{relative.as_posix()}: H1 element is empty; provide a visible, descriptive page heading")
     if parser.h2 < 1:
         fail(f"{relative.as_posix()}: missing meaningful h2 section headings")
     if parser.main != 1:
@@ -170,6 +179,8 @@ if tools_hub_path.is_file():
         fail(f"tools/index.html: canonical mismatch; expected exactly {expected_tools_canonical}")
     if tools_hub.h1 != 1 or tools_hub.h2 < 1:
         fail(f"tools/index.html: expected one H1 and at least one H2; found H1={tools_hub.h1}, H2={tools_hub.h2}")
+    elif not " ".join(tools_hub.h1_text.split()):
+        fail("tools/index.html: H1 element is empty; provide a visible, descriptive page heading")
     expected_urls.add(expected_tools_canonical)
 
 generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUBLIC / "blog" / "articles").is_dir() else []
