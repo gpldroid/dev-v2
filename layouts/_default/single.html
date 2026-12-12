@@ -8,13 +8,6 @@
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
         {{ with .Params.authors }}<p class="meta">بقلم: {{ index . 0 }}{{ with $.Params.categories }} · {{ delimit . "، " }}{{ end }}</p>{{ end }}
-        {{ if and (eq .Section "tools") .File }}
-          {{ $cover := printf "/assets/images/tools/%s.svg" .File.ContentBaseName }}
-          <figure class="tool-page-cover"><img src="{{ $cover | relURL }}" alt="رسم توضيحي لأداة {{ .Title }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></figure>
-        {{ else if and (eq .Section "blog") .File }}
-          {{ $cover := printf "/assets/images/blog/articles/%s.webp" .File.ContentBaseName }}
-          <figure class="article-hero"><img src="{{ $cover | relURL }}" alt="صورة توضيحية لمقال: {{ .Title }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></figure>
-        {{ end }}
       </header>
       {{ if and (eq .Section "blog") .TableOfContents }}
         <details class="article-toc" open aria-label="فهرس محتويات المقال">
