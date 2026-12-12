@@ -8,7 +8,7 @@ icon: "fa-link"
 weight: 11
 draft: false
 build:
-  list: never
+  list: always
 ---
 حوّل العناوين العربية والإنجليزية إلى روابط قصيرة.
 
