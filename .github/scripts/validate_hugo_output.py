@@ -322,6 +322,7 @@ if tools_index.is_file():
     if (tools_html.count("<article class=tool-card") + tools_html.count('<article class="tool-card"')) != 17:
         fail("tools/index.html: expected exactly 17 tool cards")
     for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker"):
+        expected_urls.add(f"{BASE}/tools/{slug}/")
         route = PUBLIC / "tools" / slug / "index.html"
         if not route.is_file():
             fail(f"missing generated tool route: /tools/{slug}/")
