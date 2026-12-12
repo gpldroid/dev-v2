@@ -30,6 +30,8 @@ class OutputParser(HTMLParser):
         self.robots = ""
         self.missing_image_alt = 0
         self.preloaded_stylesheets: set[str] = set()
+        self.deferred_stylesheets: set[str] = set()
+        self.inline_link_handlers = 0
         self.preconnects: set[str] = set()
         self.noscript_stylesheets: set[str] = set()
         self.in_noscript = False
@@ -52,6 +54,10 @@ class OutputParser(HTMLParser):
             href = data.get("href") or ""
             if rel == "preload" and (data.get("as") or "").lower() == "style":
                 self.preloaded_stylesheets.add(href)
+            if "data-late-stylesheet" in data and data.get("media") == "print":
+                self.deferred_stylesheets.add(href)
+            if "onload" in data:
+                self.inline_link_handlers += 1
             if rel == "preconnect":
                 self.preconnects.add(href.rstrip("/"))
             if self.in_noscript and "stylesheet" in rel.split():
@@ -172,9 +178,15 @@ if homepage_path.is_file():
     homepage_parser.feed(homepage_html)
     homepage_parser.close()
     if not any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.preloaded_stylesheets):
-        fail("homepage: Tajawal stylesheet should be preloaded asynchronously")
+        fail("homepage: Tajawal stylesheet should be preloaded")
     if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.preloaded_stylesheets):
-        fail("homepage: Font Awesome stylesheet should be preloaded asynchronously")
+        fail("homepage: Font Awesome stylesheet should be preloaded")
+    if not any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.deferred_stylesheets):
+        fail("homepage: Tajawal stylesheet must be media-gated and activated by external JavaScript")
+    if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.deferred_stylesheets):
+        fail("homepage: Font Awesome stylesheet must be media-gated and activated by external JavaScript")
+    if homepage_parser.inline_link_handlers:
+        fail("homepage: stylesheet links must not use inline event handlers blocked by CSP")
     if "https://cdnjs.cloudflare.com" not in homepage_parser.preconnects:
         fail("homepage: Font Awesome CDN preconnect is missing")
     if not any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.noscript_stylesheets) or not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.noscript_stylesheets):

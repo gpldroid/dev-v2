@@ -1,4 +1,5 @@
 (()=>{'use strict';
+document.querySelectorAll('link[data-late-stylesheet]').forEach(link=>{link.media='all';link.removeAttribute('data-late-stylesheet')});
 const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
 document.documentElement.classList.add('dark','js');
