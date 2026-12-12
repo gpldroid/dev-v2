@@ -7,6 +7,7 @@ type: "page"
 url: ""
 aliases: []
 images: []
+cover_icon: ""
 categories: []
 tags: []
 ---
