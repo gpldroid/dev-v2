@@ -2583,5 +2583,5 @@ html { scroll-behavior: smooth; }
 }
 @media(max-width:520px){
   .header .mobile-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .header .mobile-nav .nav-mobile-dropdown{grid-column:span 1}
+  .header .mobile-nav .nav-mobile-dropdown{grid-column:1/-1}
 }
