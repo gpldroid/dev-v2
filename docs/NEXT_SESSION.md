@@ -13,7 +13,8 @@
 - `assets/js/app.js`: بناء الفهرس من H2/H3 الحقيقية مع IDs عربية فريدة وروابط قابلة للنقر.
 - `hugo.toml`: تفعيل إعداد Hugo Table of Contents لعناوين Markdown.
 - `layouts/partials/head.html`: تحميل Tajawal مباشرة مع `display=optional` ومنع التبديل المتأخر.
-- `layouts/partials/header.html`: قائمتا «تصنيف الأدوات» و«الخدمات»، مع توليد روابط الأدوات من صفحات Hugo وتصنيفاتها.
+- `layouts/partials/header.html`: قائمتا «تصنيف الأدوات» و«الخدمات»، مع توليد روابط الأدوات من `site.RegularPages` وتصنيفاتها.
+- صفحات الأدوات الـ17 تستخدم `build.list: always` لتظهر في مجموعة Hugo؛ قالب قائمة `/tools/` يستثني البطاقات العامة لتجنب تكرار البطاقات اليدوية.
 - `assets/css/style.css`: تنسيق القوائم المنبثقة للهاتف والحاسوب.
 - `.github/scripts/validate_hugo_output.py`: فحوص TOC والخط وروابط القوائم.
 - `.github/scripts/validate_site.py`: مطابقة اسم الشعار القديم داخل ملفات legacy مع أصل العلامة الحالي دون تغيير ملف الشعار.
