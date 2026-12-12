@@ -8,7 +8,7 @@ icon: "fa-code"
 weight: 7
 draft: false
 build:
-  list: never
+  list: always
 ---
 رتّب كود HTML أو قلّل حجمه.
 
