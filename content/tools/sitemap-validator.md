@@ -8,7 +8,7 @@ icon: "fa-sitemap"
 weight: 4
 draft: false
 build:
-  list: never
+  list: always
 ---
 تحقق من صحة XML وعدد روابط خريطة الموقع.
 
