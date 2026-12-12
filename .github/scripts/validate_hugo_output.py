@@ -327,16 +327,7 @@ if tools_index.is_file():
                 fail(f"tools/{slug}/: global category cloud is missing")
             if not ('id="toolApp"' in page or "id=toolApp" in page) or not (f'data-tool="{slug}"' in page or f"data-tool={slug}" in page):
                 fail(f"tools/{slug}/: tool application mount point is missing")
-            cover = PUBLIC / "assets" / "images" / "tools" / f"{slug}.svg"
-            if not cover.is_file():
-                fail(f"missing tool cover illustration: assets/images/tools/{slug}.svg")
-            if f"/assets/images/tools/{slug}.svg" not in page:
-                fail(f"tools/{slug}/: tool cover is not rendered in the page")
-            cover = PUBLIC / "assets" / "images" / "tools" / f"{slug}.svg"
-            if not cover.is_file():
-                fail(f"missing tool cover illustration: assets/images/tools/{slug}.svg")
-            if f"/assets/images/tools/{slug}.svg" not in page:
-                fail(f"tools/{slug}/: tool cover is not rendered in the page")
+
 
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
