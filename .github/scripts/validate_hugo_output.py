@@ -159,6 +159,19 @@ for source in source_html:
         if not target.exists():
             fail(f"{relative.as_posix()}: broken generated local reference {raw}")
 
+# The tools hub is generated from content/tools/_index.md rather than legacy HTML.
+tools_hub_path = PUBLIC / "tools" / "index.html"
+if tools_hub_path.is_file():
+    tools_hub = OutputParser()
+    tools_hub.feed(tools_hub_path.read_text(encoding="utf-8"))
+    tools_hub.close()
+    expected_tools_canonical = BASE + "/tools/"
+    if tools_hub.canonicals != [expected_tools_canonical]:
+        fail(f"tools/index.html: canonical mismatch; expected exactly {expected_tools_canonical}")
+    if tools_hub.h1 != 1 or tools_hub.h2 < 1:
+        fail(f"tools/index.html: expected one H1 and at least one H2; found H1={tools_hub.h1}, H2={tools_hub.h2}")
+    expected_urls.add(expected_tools_canonical)
+
 generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUBLIC / "blog" / "articles").is_dir() else []
 if len(generated_articles) != len(article_sources):
     fail(f"article count mismatch: {len(article_sources)} legacy sources, {len(generated_articles)} Hugo outputs")
