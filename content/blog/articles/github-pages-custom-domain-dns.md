@@ -1,15 +1,14 @@
 ---
-
 title: "ربط نطاق مخصص بموقع GitHub Pages"
 description: "اربط سجلات DNS وCNAME وتحقق من HTTPS."
 url: "/blog/articles/github-pages-custom-domain-dns.html"
 authors: ["عماد لمراني"]
 categories: ["GitHub Pages"]
-images: ["/assets/images/blog/articles/github-pages-custom-domain-dns.svg"]
+images: ["/images/posts/github-pages-custom-domain-dns.webp"]
 type: blog
 draft: false
+image_alt: "غلاف مقال: ربط نطاق مخصص بموقع GitHub Pages"
 ---
-
 <p>ربط نطاق مخصص بموقع GitHub Pages يتطلب إعداد النطاق في إعدادات المستودع ثم إضافة سجلات DNS لدى مزود النطاق. يجب تنفيذ الخطوتين معاً والتحقق من سجلات النطاق قبل تفعيل HTTPS، مع مراعاة ما إذا كان الموقع يستخدم نطاقاً جذرياً أو نطاقاً فرعياً.</p>
 <h2>حدد النطاق الأساسي</h2><p>اختر ما إذا كنت ستستخدم example.com أو www.example.com كعنوان أساسي. يمكنك إعداد النطاقين مع تحويل أحدهما إلى الآخر، لكن يجب أن تكون الروابط الداخلية وcanonical متسقة. لا تخلط بين نطاق المستودع الافتراضي github.io والنطاق المخصص.</p>
 <h2>أضف النطاق في GitHub Pages</h2><p>من إعدادات المستودع افتح Pages وأدخل النطاق المخصص في حقل Custom domain. تحقق من ظهور ملف CNAME في مصدر النشر إذا كان مسار النشر يتطلبه. عند استخدام GitHub Actions، راجع طريقة النشر حتى لا يُحذف ملف CNAME عند بناء الموقع.</p>

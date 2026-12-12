@@ -1,15 +1,14 @@
 ---
-
 title: "نشر موقع HTML ثابت على GitHub Pages خطوة بخطوة"
 description: "اضبط مصدر النشر والفرع ومجلد الموقع وتحقق من الملفات."
 url: "/blog/articles/github-pages-static-site-deployment.html"
 authors: ["عماد لمراني"]
 categories: ["GitHub Pages"]
-images: ["/assets/images/blog/articles/github-pages-static-site-deployment.svg"]
+images: ["/images/posts/github-pages-static-site-deployment.webp"]
 type: blog
 draft: false
+image_alt: "غلاف مقال: نشر موقع HTML ثابت على GitHub Pages خطوة بخطوة"
 ---
-
 <p>نشر موقع ثابت على GitHub Pages يتكون من مصدر ملفات واضح، وخطوات بناء قابلة للتكرار، ومخرجات يتم رفعها ونشرها. الفصل بين البناء والنشر يجعل التحديثات أكثر أماناً ويساعد على اكتشاف الأخطاء قبل وصولها إلى الموقع العام.</p>
 <h2>اختر مصدر النشر</h2><p>يمكن نشر ملفات جاهزة من فرع أو مجلد محدد، أو استخدام GitHub Actions لبناء المشروع ثم رفع مجلد المخرجات. اختر الطريقة التي تتوافق مع أداة البناء واحتياجات المشروع، ولا تخلط بين ملفات المصدر والملفات التي يجب أن تظهر للزوار.</p>
 <h2>جهز المشروع للبناء</h2><p>حدد إصدار Node أو Hugo أو أداة البناء، وثبت الاعتماديات بإصدار مقفل قدر الإمكان. أضف أمر بناء واضحاً ينتج مجلداً مثل dist أو public. تأكد من أن إعدادات base path وcanonical وملفات Sitemap وrobots تستخدم النطاق والمسارات الصحيحة.</p>

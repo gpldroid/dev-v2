@@ -1,15 +1,14 @@
 ---
-
 title: "تركيب شهادة HTTPS والتحقق من سلسلة الثقة"
 description: "طابق اسم النطاق وسلسلة الشهادة وآلية التجديد."
 url: "/blog/articles/https-certificate-installation-checklist.html"
 authors: ["عماد لمراني"]
 categories: ["SSL وTLS"]
-images: ["/assets/images/blog/articles/https-certificate-installation-checklist.svg"]
+images: ["/images/posts/https-certificate-installation-checklist.webp"]
 type: blog
 draft: false
+image_alt: "غلاف مقال: تركيب شهادة HTTPS والتحقق من سلسلة الثقة"
 ---
-
 <p>تثبيت شهادة HTTPS يتطلب أكثر من رفع ملف الشهادة إلى الخادم. يجب أن تطابق الشهادة اسم النطاق، وأن يحتوي الخادم على السلسلة الصحيحة والمفتاح الخاص المقابل، وأن يكون التجديد والمراقبة جزءاً من التشغيل المعتاد.</p>
 <h2>حدد أسماء النطاقات المطلوبة</h2><p>احصر النطاق الجذري والنطاقات الفرعية التي يجب أن تغطيها الشهادة. تحقق من أن الشهادة تشمل الأسماء المطلوبة عبر SAN أو wildcard مناسب. لا تفترض أن شهادة www تغطي النطاق الجذري تلقائياً.</p>
 <h2>اختر طريقة إصدار الشهادة</h2><p>يمكن استخدام ACME مثل Let's Encrypt مع تحقق HTTP-01 أو DNS-01، أو شهادة يقدمها مزود الاستضافة. تحقق من صلاحية طريقة التحقق مع إعدادات DNS وProxy. يتطلب DNS-01 إضافة سجل TXT مؤقت، بينما يتطلب HTTP-01 وصول جهة الإصدار إلى مسار التحقق على الخادم.</p>

@@ -1,15 +1,14 @@
 ---
-
 title: "إضافة موقع إلى Google Search Console والتحقق من الملكية"
 description: "اختر نوع الخاصية وأثبت الملكية وراجع البيانات الأساسية."
 url: "/blog/articles/search-console-property-verification.html"
 authors: ["عماد لمراني"]
 categories: ["Search Console وAnalytics"]
-images: ["/assets/images/blog/articles/search-console-property-verification.svg"]
+images: ["/images/posts/search-console-property-verification.webp"]
 type: blog
 draft: false
+image_alt: "غلاف مقال: إضافة موقع إلى Google Search Console والتحقق من الملكية"
 ---
-
 <p>إثبات ملكية الموقع في Google Search Console يسمح لصاحب النطاق بإدارة بياناته ومراجعة الفهرسة والأداء. اختيار نوع الخاصية وطريقة التحقق مهم، خصوصاً عندما يستخدم الموقع نطاقاً جذرياً ونطاقات فرعية أو عدة بروتوكولات.</p>
 <h2>اختر نوع الخاصية المناسب</h2><p>خاصية Domain تغطي النطاق وبروتوكولاته ونطاقاته الفرعية، وتتطلب عادة تحقق DNS. أما URL-prefix فتغطي البادئة المحددة فقط، ويمكن التحقق منها بطرق متعددة مثل ملف HTML أو وسم HTML أو Google Analytics وفق المتاح. اختر النطاق إذا كنت تملك إدارة DNS وتريد نظرة شاملة.</p>
 <h2>التحقق عبر DNS</h2><p>انسخ سجل TXT الذي تعرضه Search Console وأضفه لدى مزود DNS في اسم المضيف المطلوب. لا تضع القيمة في سجل TXT موجود بطريقة تكسر SPF أو DKIM أو DMARC؛ أضف سجلاً مستقلاً وفق تعليمات المزود. احتفظ بالسجل بعد التحقق حتى لا تفقد الملكية.</p>

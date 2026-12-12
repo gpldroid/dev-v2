@@ -4,11 +4,11 @@ description: "استكشف تسعة تأثيرات للظلال والتوهج �
 url: "/blog/articles/shadow-animated.html"
 authors: ["عماد لمراني"]
 categories: ["CSS وJavaScript"]
-images: ["/assets/images/blog/articles/shadow-animated.svg"]
+images: ["/images/posts/shadow-animated.webp"]
 type: blog
 draft: false
+image_alt: "غلاف مقال: مكتبة حركات الظل والتوهج: 9 تأثيرات CSS وJavaScript وJavaFX"
 ---
-
 <p>أحياناً لا يحتاج العنصر إلى لون جديد أو إطار أكثر سماكة حتى يلفت الانتباه؛ لمسة ظل محسوبة قد تمنحه عمقاً وحركة وشخصية مختلفة تماماً. في هذا الدليل جمعنا تسعة أساليب عملية، من التوهج النيوني الهادئ إلى الإضاءة التي تتبع حركة المؤشر، مع معاينة مباشرة وكود يمكنك نسخه وتجربته.</p>
 <h2>ما الذي ستجده في هذه المكتبة؟</h2>
 <p>ستشاهد تأثيرات مبنية أساساً على <strong>CSS</strong>، وأخرى تستفيد من <strong>JavaScript</strong> لقراءة موضع المؤشر وتحديث خصائص CSS لحظياً، بالإضافة إلى مثال مستقل بلغة <strong>JavaFX</strong> لتوضيح تحريك DropShadow في تطبيقات سطح المكتب. استخدم أزرار التصفية للانتقال بين الفئات، ثم انسخ المثال الذي يناسب واجهتك.</p>

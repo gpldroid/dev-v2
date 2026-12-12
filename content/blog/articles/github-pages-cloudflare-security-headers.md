@@ -4,11 +4,11 @@ description: "تعرف على دور Cloudflare Worker في إضافة تروي�
 url: "/blog/articles/github-pages-cloudflare-security-headers.html"
 authors: ["عماد لمراني"]
 categories: ["Cloudflare"]
-images: ["/assets/images/blog/articles/github-pages-cloudflare-security-headers.svg"]
+images: ["/images/posts/github-pages-cloudflare-security-headers.webp"]
 type: blog
 draft: false
+image_alt: "غلاف مقال: إضافة ترويسات الأمان إلى موقع GitHub Pages عبر Cloudflare Worker"
 ---
-
 <p>يمكنك إبقاء ملفات الموقع الثابتة على GitHub Pages، مع استخدام Cloudflare Worker أمام النطاق لإضافة ترويسات HTTP الأمنية إلى الاستجابات. هذا الفصل يجعل الاستضافة مسؤولة عن تقديم الملفات، بينما يتولى Worker طبقة المعالجة الأمنية.</p>
 <h2>كيف يعمل المسار؟</h2>
 <p>يمر الطلب من المتصفح إلى سجلات DNS المفعّلة عبر Cloudflare، ثم إلى Worker المرتبط بمسار النطاق، وبعدها يجلب Worker الاستجابة من أصل GitHub Pages ويضيف الترويسات قبل إعادتها إلى الزائر. لا يعني ذلك نقل الموقع إلى Cloudflare Pages.</p>

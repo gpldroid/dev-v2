@@ -1,15 +1,14 @@
 ---
-
 title: "ضبط Cloudflare Cache للمحتوى الثابت والديناميكي"
 description: "وازن بين سرعة الملفات الثابتة وصحة المحتوى المتغير."
 url: "/blog/articles/cloudflare-cache-rules-practical.html"
 authors: ["عماد لمراني"]
 categories: ["Cloudflare"]
-images: ["/assets/images/blog/articles/cloudflare-cache-rules-practical.svg"]
+images: ["/images/posts/cloudflare-cache-rules-practical.webp"]
 type: blog
 draft: false
+image_alt: "غلاف مقال: ضبط Cloudflare Cache للمحتوى الثابت والديناميكي"
 ---
-
 <p>تساعد قواعد Cache في Cloudflare على تقليل زمن تحميل الملفات المتكررة، لكن التخزين المؤقت غير المناسب قد يعرض المستخدم لمحتوى قديم أو بيانات تخص جلسة أخرى. ابدأ بتقسيم الموارد بحسب طبيعتها، ولا تطبق قاعدة عامة على الموقع كله قبل معرفة سلوك الصفحات الديناميكية.</p>
 <h2>افهم أنواع المحتوى قبل إنشاء القاعدة</h2>
 <p>الصور والخطوط وملفات CSS وJavaScript ذات الأسماء المرقمة أو التي تستخدم بصمة إصدار مناسبة عادة للتخزين لفترات أطول. أما صفحات الحساب والسلة ولوحات الإدارة ونتائج البحث الشخصية فتحتاج سياسة مختلفة، وقد يجب تجاوز التخزين المؤقت لها.</p>

@@ -1,15 +1,14 @@
 ---
-
 title: "اختيار إعدادات SSL في Cloudflare وفهم وضع الاتصال"
 description: "افهم اتصال الزائر وCloudflare والخادم الأصلي."
 url: "/blog/articles/cloudflare-ssl-mode-origin-security.html"
 authors: ["عماد لمراني"]
 categories: ["Cloudflare"]
-images: ["/assets/images/blog/articles/cloudflare-ssl-mode-origin-security.svg"]
+images: ["/images/posts/cloudflare-ssl-mode-origin-security.webp"]
 type: blog
 draft: false
+image_alt: "غلاف مقال: اختيار إعدادات SSL في Cloudflare وفهم وضع الاتصال"
 ---
-
 <p>وضع SSL/TLS في Cloudflare يحدد كيفية تشفير الاتصال بين الزائر وشبكة Cloudflare، وكذلك بين Cloudflare والخادم الأصلي. اختيار وضع غير مناسب قد يؤدي إلى أخطاء اتصال أو إلى اتصال غير مشفر مع الأصل. افهم مسار الاتصال كاملاً قبل تعديل الإعداد.</p>
 <h2>مسارا التشفير</h2><p>هناك اتصال من المتصفح إلى Cloudflare واتصال آخر من Cloudflare إلى الخادم الأصلي. ظهور قفل HTTPS في المتصفح لا يثبت وحده أن الاتصال بين Cloudflare والأصل مشفر بطريقة صحيحة. يجب أن تكون شهادة الخادم الأصلي صالحة ومطابقة لاسم المضيف عند استخدام التحقق الصارم.</p>
 <h2>مقارنة أوضاع SSL/TLS</h2><p>وضع Flexible يشفر الاتصال بين الزائر وCloudflare فقط، ولا يحقق تشفيراً كاملاً إلى الأصل؛ كما قد يسبب حلقات إعادة توجيه إذا فرض الخادم HTTPS. وضع Full يشفر الاتصال إلى الأصل لكنه لا يتحقق بالصرامة نفسها من صحة الشهادة. وضع Full (strict) يتطلب شهادة صالحة وغير منتهية ومطابقة للنطاق أو شهادة Origin CA مقبولة لدى Cloudflare.</p>

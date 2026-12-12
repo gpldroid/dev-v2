@@ -1,15 +1,14 @@
 ---
-
 title: "ربط نطاق خاص بمدونة Blogger والتحقق من DNS"
 description: "افهم متطلبات CNAME وA وتحقق من النطاق دون تعطيل البريد."
 url: "/blog/articles/blogger-custom-domain-dns-setup.html"
 authors: ["عماد لمراني"]
 categories: ["Blogger"]
-images: ["/assets/images/blog/articles/blogger-custom-domain-dns-setup.svg"]
+images: ["/images/posts/blogger-custom-domain-dns-setup.webp"]
 type: blog
 draft: false
+image_alt: "غلاف مقال: ربط نطاق خاص بمدونة Blogger والتحقق من DNS"
 ---
-
 <p>ربط نطاق خاص بمدونة Blogger يمنح الموقع عنواناً مستقلاً، لكنه يتطلب إعداد سجلات DNS والتحقق من ملكية النطاق. تختلف القيم الدقيقة بحسب النطاق ولوحة DNS، لذلك استخدم القيم التي يعرضها Blogger لحسابك ولا تنسخ سجلات من موقع آخر.</p>
 <h2>قبل تعديل DNS</h2>
 <p>تأكد من إمكانية إدارة منطقة DNS لدى مسجل النطاق أو مزود DNS. احفظ نسخة من السجلات الحالية، خصوصاً MX وTXT وسجلات DKIM وSPF وDMARC إن كانت تستخدم بريداً على النطاق. لا تحذف سجلات البريد عند ربط الموقع، فاستضافة المدونة والبريد خدمتان منفصلتان.</p>
