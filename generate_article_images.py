@@ -89,11 +89,12 @@ def make_cover(data,slug,dest):
     cat=str(cats[0] if isinstance(cats,list) else cats)
     seed=hashlib.sha256((slug+cat).encode()).digest()
     bg,secondary,accent=PALETTES[seed[0]%len(PALETTES)]
-    im=Image.new("RGB",(W,H)); px=im.load()
+    im=Image.new("RGB",(W,H)); gradient=ImageDraw.Draw(im)
+    # Draw the gradient as horizontal scanlines instead of a Python loop per pixel.
     for y in range(H):
-        for x in range(W):
-            t=min(1,max(0,x*.58/W+y*.42/H))
-            px[x,y]=tuple(round(bg[i]*(1-t)+secondary[i]*t) for i in range(3))
+        t=y/(H-1)
+        color=tuple(round(bg[i]*(1-t)+secondary[i]*t) for i in range(3))
+        gradient.line((0,y,W,y),fill=color)
     glow=Image.new("RGBA",(W,H),(0,0,0,0)); gd=ImageDraw.Draw(glow)
     gd.ellipse((80,110,620,650),fill=(*accent,40)); gd.ellipse((760,-330,1420,330),fill=(*accent,28))
     im=Image.alpha_composite(im.convert("RGBA"),glow.filter(ImageFilter.GaussianBlur(70)))
