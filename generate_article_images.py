@@ -18,7 +18,7 @@ PALETTES=[((12,22,34),(34,95,112),(62,210,190)),((24,18,42),(87,52,126),(190,145
 def font(size,bold=False):
     if not ARABIC_FONT.is_file():
         raise FileNotFoundError(f"Required bundled Arabic font is missing: {ARABIC_FONT}")
-    loaded=ImageFont.truetype(str(ARABIC_FONT),size,layout_engine=ImageFont.Layout.RAQM)
+    loaded=ImageFont.truetype(str(ARABIC_FONT),size,layout_engine=ImageFont.Layout.BASIC)
     if not hasattr(loaded,"get_variation_axes") or not hasattr(loaded,"set_variation_by_axes"):
         raise RuntimeError("Pillow/FreeType variable-font support is required for bundled Noto Sans Arabic.")
     axes=loaded.get_variation_axes()
