@@ -67,7 +67,7 @@ const articleToc=document.querySelector('[data-article-toc]');
 const articleContent=document.querySelector('.article-page .content');
 if(articleToc&&articleContent){
   const tocNav=articleToc.querySelector('.article-toc-nav');
-  const headings=$('h2,h3',articleContent).filter(heading=>heading.textContent.trim());
+  const headings=$$('h2,h3',articleContent).filter(heading=>heading.textContent.trim());
   if(!headings.length){
     articleToc.hidden=true;
   }else if(tocNav){
