@@ -216,20 +216,24 @@ if homepage_path.is_file():
         fail("homepage: Tajawal stylesheet should be preloaded")
     if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.preloaded_stylesheets):
         fail("homepage: Font Awesome stylesheet should be preloaded")
-    if not any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.deferred_stylesheets):
-        fail("homepage: Tajawal stylesheet must be media-gated and activated by external JavaScript")
+    if "fonts.googleapis.com/css2?family=Tajawal" not in homepage_html or "display=optional" not in homepage_html:
+        fail("homepage: Tajawal must use a stable font-display=optional stylesheet")
+    if any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.deferred_stylesheets):
+        fail("homepage: Tajawal must not be activated after the initial render")
     if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.deferred_stylesheets):
-        fail("homepage: Font Awesome stylesheet must be media-gated and activated by external JavaScript")
+        fail("homepage: Font Awesome stylesheet must remain media-gated and activated by external JavaScript")
     if homepage_parser.inline_link_handlers:
         fail("homepage: stylesheet links must not use inline event handlers blocked by CSP")
     if "https://cdnjs.cloudflare.com" not in homepage_parser.preconnects:
         fail("homepage: Font Awesome CDN preconnect is missing")
-    if not any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.noscript_stylesheets) or not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.noscript_stylesheets):
-        fail("homepage: external stylesheet fallbacks for no-JavaScript browsers are missing")
+    if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.noscript_stylesheets):
+        fail("homepage: Font Awesome fallback for no-JavaScript browsers is missing")
 
 discovery_pages = 0
 for article_path in generated_articles:
     article_html = article_path.read_text(encoding="utf-8")
+    if 'data-article-toc' not in article_html:
+        fail(f"{article_path.name}: article TOC container is missing")
     if "global-category-cloud" not in article_html:
         fail(f"{article_path.name}: global category cloud is missing")
     if "recommended-title" in article_html and "related-title" in article_html:
@@ -328,6 +332,24 @@ if tools_index.is_file():
             if not ('id="toolApp"' in page or "id=toolApp" in page) or not (f'data-tool="{slug}"' in page or f"data-tool={slug}" in page):
                 fail(f"tools/{slug}/: tool application mount point is missing")
 
+
+# Validate that the client-side TOC builder is present for raw HTML headings.
+app_script_path = PUBLIC / "assets" / "js" / "app.js"
+if app_script_path.is_file():
+    app_script = app_script_path.read_text(encoding="utf-8")
+    for marker in ("data-article-toc", "tocNav.replaceChildren", "heading.id=id"):
+        if marker not in app_script:
+            fail(f"assets/js/app.js: article TOC builder is missing {marker}")
+else:
+    fail("assets/js/app.js is missing from the generated site")
+
+# The global navigation must expose every published tool and both grouped menus.
+if tools_index.is_file():
+    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker"):
+        if homepage_html.count(f"/tools/{slug}/") < 2:
+            fail(f"homepage navigation: tool route {slug} must appear in desktop and mobile dropdowns")
+    if "nav-dropdown-panel" not in homepage_html or "pricing.html" not in homepage_html or "process.html" not in homepage_html:
+        fail("homepage navigation: grouped tools/services menus or their links are missing")
 
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
