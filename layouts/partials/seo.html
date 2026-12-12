@@ -3,7 +3,10 @@
 {{- $image := .Params.image | default site.Params.defaultImage -}}
 {{- with .Params.images }}{{ $image = index . 0 }}{{ end -}}
 {{- $imageURL := $image | absURL -}}
-{{- if strings.HasSuffix (lower $image) ".svg" -}}
+{{- if and .IsPage (eq .Section "blog") (strings.HasSuffix (lower $image) ".svg") -}}
+  {{- $image = replaceRE "\\.svg$" ".webp" $image -}}
+  {{- $imageURL = $image | absURL -}}
+{{- else if strings.HasSuffix (lower $image) ".svg" -}}
   {{- $imageURL = "/assets/brand/larache-logo-source.png" | absURL -}}
 {{- end -}}
 {{- $author := site.Params.author -}}
