@@ -31,10 +31,14 @@ jobs:
       - name: Build site
         run: hugo --minify --destination public
 
-      - name: Convert article covers to optimized WebP
+      - name: Install image-processing dependencies and Arabic fonts
         run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
           python -m pip install --disable-pip-version-check cairosvg pillow rcssmin
-          python .github/scripts/convert_article_images.py
+
+      - name: Generate branded article WebP covers
+        run: python .github/scripts/convert_article_images.py
 
       - name: Ensure admin portal files are included in Pages output
         run: |
