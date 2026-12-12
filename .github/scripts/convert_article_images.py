@@ -63,11 +63,10 @@ def add_branding(image: Image.Image, title: str, logo: Image.Image) -> Image.Ima
     image = image.convert("RGBA")
     # A dark lower gradient guarantees title contrast without obscuring the artwork.
     shade = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    pixels = shade.load()
+    shade_draw = ImageDraw.Draw(shade)
     for y in range(420, HEIGHT):
         alpha = int(205 * ((y - 420) / (HEIGHT - 420)))
-        for x in range(WIDTH):
-            pixels[x, y] = (5, 8, 13, alpha)
+        shade_draw.line((0, y, WIDTH, y), fill=(5, 8, 13, alpha))
     image = Image.alpha_composite(image, shade)
     draw = ImageDraw.Draw(image)
     font = load_font(38)
