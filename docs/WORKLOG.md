@@ -329,3 +329,16 @@ node --check static/admin/supabase-config.js
 - تعديل فاحص legacy فقط لقبول اسم الشعار القديم المحذوف كمرجع تاريخي لأصل العلامة الحالي؛ لم يتم تغيير صورة الشعار أو اسمها أو مسارها الحالي.
 - لا تغيير على روابط المقالات أو AdSense أو Search Console أو Analytics أو Supabase/RLS أو النطاق أو إعدادات النشر.
 - الحالة: على فرع مراجعة مستقل؛ ينتظر CI وPR ثم الدمج والنشر والتحقق الحي.
+
+
+## التسليم النهائي — 2026-12-12
+
+- دمج Pull Request #87 إلى `main` باستخدام Squash Merge.
+- Merge commit: `d70c01b21412aa9715f3ee71838c7e0b77bb5973`.
+- Site Quality: نجاح.
+- Hugo build، توليد الأغلفة الـ53، والتحقق من المسارات وSEO: نجاح.
+- Lighthouse mobile/desktop: نجاح؛ CLS يساوي 0 في التقريرين.
+- GitHub Pages deployment وsmoke tests لفهرس المقالات والقائمة والخط: نجاح.
+- الموقع المنشور: https://larache.xyz/.
+- تقارير Lighthouse: artifact ضمن https://github.com/gpldroid/dev-v2/actions/runs/49038762441.
+- توثيق حالة التسليم ونقطة الانطلاق التالية في `docs/NEXT_SESSION.md`.
