@@ -109,7 +109,7 @@ for source in source_html:
         fail(f"{relative.as_posix()}: expected exactly one main, found {parser.main}")
     if not parser.title_text.strip():
         fail(f"{relative.as_posix()}: missing title element")
-    if parser.viewport != "width=device-width, initial-scale=1":
+    if parser.viewport.replace(" ", "") != "width=device-width,initial-scale=1":
         fail(f"{relative.as_posix()}: missing or invalid mobile viewport")
     if not parser.language.startswith("ar") or parser.direction != "rtl":
         fail(f"{relative.as_posix()}: expected Arabic RTL document language")
