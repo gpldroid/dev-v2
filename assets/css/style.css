@@ -2581,9 +2581,6 @@ html { scroll-behavior: smooth; }
 @media(max-width:1080px){
   .header .navlinks>.nav-dropdown{display:none}
 }
-@media(min-width:1081px){
-  .header .navlinks>.nav-dropdown:hover>.nav-dropdown-panel{display:grid}
-}
 @media(max-width:520px){
   .header .mobile-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   .header .mobile-nav .nav-mobile-dropdown{grid-column:span 1}
