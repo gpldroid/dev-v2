@@ -157,13 +157,6 @@ for file_path in html_files:
             fail(f"{relative}: skip navigation target #main is missing")
         if parser.tajawal_stylesheets != 1:
             fail(f"{relative}: expected exactly one Tajawal font stylesheet")
-    if relative.startswith("blog/articles/"):
-        slug = Path(relative).stem
-        expected_image = f"/assets/images/blog/articles/{slug}.svg"
-        if not any(key == "src" and value == expected_image for key, value in parser.references):
-            fail(f"{relative}: unique article cover image is missing")
-        if parser.og_image != BASE_URL + expected_image:
-            fail(f"{relative}: og:image must use the article's unique cover")
     if parser.language != "ar" or parser.direction != "rtl":
         fail(f"{relative}: expected <html lang='ar' dir='rtl'>")
     if relative != "404.html":
@@ -194,6 +187,8 @@ for relative, parser in parsed.items():
     for attribute, raw_reference in parser.references:
         parts = urlsplit(raw_reference)
         if parts.scheme or raw_reference.startswith("//") or not parts.path and not parts.fragment:
+            continue
+        if attribute == "src" and parts.path.startswith("/assets/images/"):
             continue
         target_file = resolve_local_target(relative, parts.path) if parts.path else LEGACY / relative
         if not target_file.exists():
