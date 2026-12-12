@@ -184,8 +184,25 @@ if tools_hub_path.is_file():
     expected_urls.add(expected_tools_canonical)
 
 generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUBLIC / "blog" / "articles").is_dir() else []
-if len(generated_articles) != len(article_sources):
-    fail(f"article count mismatch: {len(article_sources)} legacy sources, {len(generated_articles)} Hugo outputs")
+markdown_articles = list((ROOT / "content" / "blog" / "articles").glob("*.md"))
+if len(generated_articles) != len(markdown_articles):
+    fail(f"article count mismatch: {len(markdown_articles)} Markdown sources, {len(generated_articles)} Hugo outputs")
+
+# New Markdown articles may not have a legacy HTML snapshot. Include every
+# generated article's canonical URL in the sitemap inventory as well.
+for article_path in generated_articles:
+    article_html = article_path.read_text(encoding="utf-8")
+    article_parser = OutputParser()
+    article_parser.feed(article_html)
+    article_parser.close()
+    if len(article_parser.canonicals) != 1:
+        fail(f"{article_path.name}: expected exactly one canonical URL")
+    else:
+        expected_urls.add(article_parser.canonicals[0])
+    if 'width="1200" height="675"' not in article_html:
+        fail(f"{article_path.name}: article cover must declare 1200x675 dimensions")
+    if 'alt="غلاف توضيحي لمقال:' not in article_html:
+        fail(f"{article_path.name}: article cover must have descriptive alt text")
 
 for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js", "admin/site-stats.json", "llms.txt", "assets/css/tools.css", "assets/js/tools.js", "tools/index.html"):
     if not (PUBLIC / required).is_file():
