@@ -56,6 +56,9 @@ node --check static/admin/supabase-config.js
 
 - راجع `assets/` و`static/` قبل إضافة ملفات جديدة.
 - حافظ على دعم العربية RTL والتجاوب وإمكانية الوصول.
+- أضف الأدوات الجديدة إلى front matter في `content/tools/` مع `category` من `seo` أو `developer` أو `blogger`؛ القائمة العلوية تُولّد روابطها آلياً.
+- لا تُفعّل خط Tajawal عبر `media=print` أو JavaScript بعد بدء العرض؛ استخدم إعداد التحميل المستقر الحالي.
+- عند تعديل قوالب المقالات، اختبر فهرس TOC لعناوين Markdown وعناوين HTML الخام معاً.
 - حافظ على `:focus-visible` والتباين و`prefers-reduced-motion`.
 - لا تضف أسراراً أو رموز وصول إلى HTML أو JavaScript أو ملفات الإعداد العامة.
 
