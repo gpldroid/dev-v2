@@ -1,6 +1,6 @@
 {{ define "main" }}
   {{ if .Params.legacyhtml }}
-    {{ replaceRE "(?is)<img[^>]*>" "" .Content }}
+    {{ replaceRE .Content "(?i)<img[^>]*>" "" }}
   {{ else }}
     <article class="article-page">
       <header class="post">
