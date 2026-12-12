@@ -23,7 +23,7 @@
           <p class="load-more-status" id="loadMoreStatus" role="status" aria-live="polite"></p>
         </div>
       {{ end }}
-    {{ else }}
+    {{ else if ne .Section "tools" }}
       <div class="grid">{{ range .RegularPagesRecursive.ByDate.Reverse }}{{ partial "article-card.html" . }}{{ end }}</div>
     {{ end }}
   </section>

@@ -8,7 +8,7 @@ icon: "fa-table"
 weight: 15
 draft: false
 build:
-  list: never
+  list: always
 ---
 حوّل البيانات بين JSON وCSV مباشرة داخل المتصفح، مع دعم الفواصل وعلامات الاقتباس والأسطر الجديدة في الحقول.
 

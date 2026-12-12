@@ -8,7 +8,7 @@ icon: "fa-magnifying-glass"
 weight: 2
 draft: false
 build:
-  list: never
+  list: always
 ---
 عاين شكل عنوان الصفحة والوصف والرابط في نتائج البحث.
 

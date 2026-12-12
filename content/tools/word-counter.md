@@ -8,7 +8,7 @@ icon: "fa-file-lines"
 weight: 10
 draft: false
 build:
-  list: never
+  list: always
 ---
 احسب الكلمات والأحرف والجمل ووقت القراءة.
 

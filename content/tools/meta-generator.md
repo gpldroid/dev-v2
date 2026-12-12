@@ -8,7 +8,7 @@ icon: "fa-heading"
 weight: 1
 draft: false
 build:
-  list: never
+  list: always
 ---
 إنشاء عنوان SEO ووصف Meta مع عدّاد للأحرف.
 

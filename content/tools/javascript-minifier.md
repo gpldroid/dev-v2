@@ -8,7 +8,7 @@ icon: "fa-code"
 weight: 9
 draft: false
 build:
-  list: never
+  list: always
 ---
 قلّل المسافات والتعليقات في JavaScript محلياً.
 

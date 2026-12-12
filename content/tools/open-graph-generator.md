@@ -8,7 +8,7 @@ icon: "fa-share-nodes"
 weight: 13
 draft: false
 build:
-  list: never
+  list: always
 ---
 أنشئ وسوم Open Graph وTwitter Cards لتجهيز معاينة روابط موقعك عند مشاركتها.
 

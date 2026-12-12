@@ -8,7 +8,7 @@ icon: "fa-server"
 weight: 14
 draft: false
 build:
-  list: never
+  list: always
 ---
 أنشئ قواعد Apache شائعة لإعادة التوجيه وتحسين التخزين المؤقت.
 

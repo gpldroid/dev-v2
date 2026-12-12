@@ -200,6 +200,14 @@ jobs:
           check_url "/blog/articles/planning-business-website.html" "recommended-title"
           check_url "/blog/articles/planning-business-website.html" "related-title"
           check_url "/blog/articles/planning-business-website.html" "discovery-load-more"
+          # Verify the new article TOC, stable font stylesheet and grouped navigation after deployment.
+          check_url "/blog/articles/planning-business-website.html" "data-article-toc"
+          check_url "/assets/js/app.js" "tocNav.replaceChildren"
+          check_url "/" "تصنيف الأدوات"
+          check_url "/" "nav-dropdown-panel"
+          check_url "/" "display=optional"
+          check_url "/" "pricing.html"
+          check_url "/" "process.html"
           homepage="$(mktemp)"
           curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 \
             "${base_url}/?deploy=${GITHUB_SHA}" -o "${homepage}"

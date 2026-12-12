@@ -8,7 +8,7 @@ icon: "fa-code-branch"
 weight: 5
 draft: false
 build:
-  list: never
+  list: always
 ---
 أنشئ بيانات منظمة JSON-LD لموقعك أو نشاطك.
 
