@@ -1,111 +1,131 @@
 #!/usr/bin/env python3
-"""Generate branded 1200x675 WebP covers for Hugo Markdown articles."""
+"""Generate topic-aware 1200x675 WebP covers for Hugo articles."""
 from __future__ import annotations
-import json, re
+import hashlib, json, re
 from pathlib import Path
 import yaml
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT=Path(__file__).resolve().parent
-ARTICLES=ROOT/"content"/"blog"/"articles"
-OUTPUT=ROOT/"static"/"images"/"posts"
-RAW=ROOT/"assets"/"raw-images"
-LOGO=ROOT/"assets"/"brand"/"larache-logo-source.png"
+ARTICLES=ROOT/"content/blog/articles"
+OUTPUT=ROOT/"static/images/posts"
+LOGO=ROOT/"assets/brand/larache-logo-source.png"
 W,H=1200,675
-GOLD=(212,175,55); WHITE=(250,248,240); MUTED=(210,202,180)
-
-def font_path(bold=False):
-    paths=[
-      "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf" if bold else "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf",
-      "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
-    for p in paths:
-        if Path(p).is_file(): return p
-    raise FileNotFoundError("Arabic font missing; install fonts-noto-core.")
+PALETTES=[((12,22,34),(34,95,112),(62,210,190)),((24,18,42),(87,52,126),(190,145,255)),((12,28,25),(30,104,82),(105,224,160)),((35,22,14),(125,73,30),(255,190,90)),((16,24,43),(45,75,132),(125,174,255))]
+FONTS=[("/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf","/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf"),("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf","/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")]
 
 def font(size,bold=False):
-    return ImageFont.truetype(font_path(bold),size,layout_engine=ImageFont.Layout.RAQM)
+    for pair in FONTS:
+        p=Path(pair[0 if bold else 1])
+        if p.is_file(): return ImageFont.truetype(str(p),size,layout_engine=ImageFont.Layout.RAQM)
+    raise FileNotFoundError("Arabic fonts missing; install fonts-noto-core.")
 
-def wrap(text,limit=25):
-    lines=[]; current=""
-    for word in str(text).split():
-        candidate=(current+" "+word).strip()
-        if current and len(candidate)>limit: lines.append(current); current=word
-        else: current=candidate
-    if current: lines.append(current)
-    return lines[:3] or ["مقال جديد"]
+def visual(data,slug,cat):
+    if data.get("cover_icon"): return str(data["cover_icon"]).lower()
+    s=" ".join([slug,cat,str(data.get("title",""))," ".join(map(str,data.get("tags") or []))]).lower()
+    rules=[(("wordpress","woocommerce","blogger","cms"),"cms"),(("cloudflare","dns","domain","hosting","vps","server"),"cloud"),(("seo","search-console","google","analytics","ga4"),"analytics"),(("security","https","ssl","tls","password"),"shield"),(("php","mysql","database","sql"),"database"),(("ecommerce","checkout","shop","product","payment"),"commerce"),(("email","mail","smtp"),"mail"),(("mobile","responsive","accessibility"),"mobile"),(("github","code","html","website","web"),"code")]
+    return next((icon for words,icon in rules if any(w in s for w in words)),"document")
 
-def raw_bg(slug):
-    for ext in (".jpg",".jpeg",".png",".webp"):
-        p=RAW/(slug+ext)
-        if p.is_file():
-            try:
-                im=Image.open(p).convert("RGB")
-                scale=max(W/im.width,H/im.height)
-                im=im.resize((round(im.width*scale),round(im.height*scale)),Image.Resampling.LANCZOS)
-                x=(im.width-W)//2; y=(im.height-H)//2
-                return im.crop((x,y,x+W,y+H)).filter(ImageFilter.GaussianBlur(2))
-            except Exception as e: print(f"Warning: {p}: {e}")
-    return None
+def pictogram(d,kind,a,b):
+    cx,cy=345,345
+    d.ellipse((145,145,545,545),fill=(*b,72),outline=(*a,190),width=3)
+    d.ellipse((180,180,510,510),outline=(*a,90),width=2)
+    white=(245,248,255,255); accent=(*a,255)
+    if kind in ("code","cms"):
+        d.rounded_rectangle((245,260,445,420),radius=22,outline=white,width=13)
+        d.line((292,310,255,340,292,370),fill=accent,width=13)
+        d.line((398,310,435,340,398,370),fill=accent,width=13)
+        d.line((365,298,330,382),fill=accent,width=12)
+        if kind=="cms": d.ellipse((310,205,380,275),fill=accent)
+    elif kind=="cloud":
+        d.ellipse((250,305,385,435),fill=white); d.ellipse((320,255,470,425),fill=white)
+        d.rounded_rectangle((235,350,465,435),radius=40,fill=white)
+        d.line((350,325,350,400),fill=(*b,255),width=12); d.line((320,370,350,400,380,370),fill=(*b,255),width=12)
+    elif kind=="analytics":
+        d.line((245,435,245,255,450,255),fill=white,width=12)
+        d.line((270,395,325,340,370,365,430,285),fill=accent,width=17,joint="curve")
+        for x,y in ((270,395),(325,340),(370,365),(430,285)): d.ellipse((x-12,y-12,x+12,y+12),fill=white)
+    elif kind=="shield":
+        d.polygon([(345,230),(450,275),(430,385),(345,455),(260,385),(240,275)],fill=(*b,130),outline=white)
+        d.line((300,345,335,380,400,305),fill=accent,width=17,joint="curve")
+    elif kind=="database":
+        d.ellipse((260,245,430,315),fill=(*b,255),outline=white,width=9); d.rectangle((260,280,430,420),fill=(*b,255))
+        d.arc((260,275,430,345),0,180,fill=white,width=9); d.arc((260,345,430,415),0,180,fill=white,width=9)
+        d.arc((260,385,430,455),0,180,fill=white,width=9)
+    elif kind=="commerce":
+        d.line((245,260,280,260,310,405,425,405),fill=white,width=12)
+        d.line((295,300,455,300,425,370,310,370),fill=accent,width=13)
+        d.ellipse((315,425,350,460),fill=white); d.ellipse((395,425,430,460),fill=white)
+    elif kind=="mail":
+        d.rounded_rectangle((235,275,455,420),radius=20,outline=white,width=12)
+        d.line((250,300,345,370,440,300),fill=accent,width=15,joint="curve")
+    elif kind=="mobile":
+        d.rounded_rectangle((285,220,410,465),radius=24,outline=white,width=13)
+        d.line((315,255,380,255),fill=accent,width=9); d.ellipse((337,420,357,440),fill=accent)
+    else:
+        d.rounded_rectangle((245,250,445,440),radius=22,outline=white,width=12)
+        for y,x2 in ((300,405),(345,405),(390,365)): d.line((285,y,x2,y),fill=accent if y==300 else white,width=10)
 
-def make_cover(title,category,slug,dest):
-    im=raw_bg(slug)
-    if im is None:
-        im=Image.new("RGB",(W,H),(8,10,13))
-        base=ImageDraw.Draw(im)
-        base.ellipse((-320,260,760,1120),fill=(24,19,10))
-        base.ellipse((760,-420,1500,330),fill=(20,17,11))
-        base.ellipse((280,430,900,1050),fill=(13,15,17))
-    overlay=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(overlay)
-    d.rectangle((0,0,W,H),fill=(4,5,7,118))
-    d.ellipse((760,-270,1420,390),outline=(*GOLD,100),width=3)
-    d.ellipse((850,-190,1330,290),outline=(*GOLD,55),width=2)
-    d.arc((760,270,1370,880),190,330,fill=(*GOLD,110),width=4)
-    for x in range(70,560,42): d.line((x,0,x-240,H),fill=(255,255,255,13),width=1)
-    d.rounded_rectangle((70,72,1130,603),radius=30,outline=(*GOLD,125),width=2)
-    im=Image.alpha_composite(im.convert("RGBA"),overlay); d=ImageDraw.Draw(im)
-    d.rounded_rectangle((850,100,1080,154),radius=18,fill=(*GOLD,235))
-    d.text((1055,110),"LARACHE WEB DEV",font=font(22,True),fill=(12,12,12),anchor="ra")
-    d.text((1080,205),str(category)[:30],font=font(28,True),fill=(*GOLD,255),anchor="ra",direction="rtl",language="ar")
-    lines=wrap(title); size=70 if len(lines)==1 else 62; tf=font(size,True)
-    while size>44:
-        widths=[d.textbbox((0,0),line,font=tf,direction="rtl",language="ar")[2] for line in lines]
-        if max(widths)<=920: break
-        size-=3; tf=font(size,True)
-    y=270 if len(lines)==1 else 245
+def make_cover(data,slug,dest):
+    title=str(data.get("title") or slug.replace("-"," "))
+    cats=data.get("categories") or ["مقالات تقنية"]
+    cat=str(cats[0] if isinstance(cats,list) else cats)
+    seed=hashlib.sha256((slug+cat).encode()).digest()
+    bg,secondary,accent=PALETTES[seed[0]%len(PALETTES)]
+    im=Image.new("RGB",(W,H)); px=im.load()
+    for y in range(H):
+        for x in range(W):
+            t=min(1,max(0,x*.58/W+y*.42/H))
+            px[x,y]=tuple(round(bg[i]*(1-t)+secondary[i]*t) for i in range(3))
+    glow=Image.new("RGBA",(W,H),(0,0,0,0)); gd=ImageDraw.Draw(glow)
+    gd.ellipse((80,110,620,650),fill=(*accent,40)); gd.ellipse((760,-330,1420,330),fill=(*accent,28))
+    im=Image.alpha_composite(im.convert("RGBA"),glow.filter(ImageFilter.GaussianBlur(70)))
+    d=ImageDraw.Draw(im); d.rounded_rectangle((44,44,1156,631),radius=34,outline=(*accent,150),width=2)
+    d.rounded_rectangle((650,100,1090,154),radius=18,fill=(*accent,235))
+    d.text((1060,111),cat[:34],font=font(23,True),fill=(9,15,22,255),anchor="ra",direction="rtl",language="ar")
+    pictogram(d,visual(data,slug,cat),accent,secondary)
+    # Wrap and size the title inside a dedicated right-hand text column.
+    words=title.split(); lines=[]; line=""
+    for word in words:
+        candidate=(line+" "+word).strip()
+        if line and d.textbbox((0,0),candidate,font=font(51,True),direction="rtl",language="ar")[2]>565:
+            lines.append(line); line=word
+        else: line=candidate
+    if line: lines.append(line)
+    lines=lines[:3] or ["مقال تقني"]
+    size=58 if len(lines)==1 else 50; tf=font(size,True)
+    while size>38 and max(d.textbbox((0,0),v,font=tf,direction="rtl",language="ar")[2] for v in lines)>565:
+        size-=2; tf=font(size,True)
+    y=235 if len(lines)==1 else 215
     for line in lines:
-        d.text((1080,y),line,font=tf,fill=WHITE,anchor="ra",direction="rtl",language="ar",stroke_width=1,stroke_fill=(0,0,0,100))
-        y+=size+24
-    d.line((770,510,1080,510),fill=(*GOLD,210),width=3)
-    d.text((1080,535),"محتوى عملي • حلول رقمية • معرفة موثوقة",font=font(23),fill=MUTED,anchor="ra",direction="rtl",language="ar")
+        d.text((1080,y),line,font=tf,fill=(250,251,255,255),anchor="ra",direction="rtl",language="ar",stroke_width=1,stroke_fill=(0,0,0,150))
+        y+=size+25
+    d.rounded_rectangle((720,500,1080,505),radius=3,fill=(*accent,230))
+    d.text((1080,526),"دليل عملي • معرفة تقنية • حلول رقمية",font=font(21,True),fill=(220,229,240,255),anchor="ra",direction="rtl",language="ar")
+    # Logo anchored at bottom-right with a 44px safe margin.
     if LOGO.is_file():
-        try:
-            logo=Image.open(LOGO).convert("RGBA"); logo.thumbnail((112,112),Image.Resampling.LANCZOS); im.alpha_composite(logo,(100,95))
-        except Exception as e: print(f"Warning: logo: {e}")
+        logo=Image.open(LOGO).convert("RGBA"); logo.thumbnail((86,86),Image.Resampling.LANCZOS)
+        im.alpha_composite(logo,(W-44-logo.width,H-44-logo.height))
     dest.parent.mkdir(parents=True,exist_ok=True)
     im.convert("RGB").save(dest,"WEBP",quality=88,method=6)
 
 def main():
-    if not ARTICLES.is_dir(): raise SystemExit(f"Missing: {ARTICLES}")
+    if not ARTICLES.is_dir(): raise SystemExit(f"Missing article directory: {ARTICLES}")
     OUTPUT.mkdir(parents=True,exist_ok=True); made=changed=0
     for article in sorted(ARTICLES.glob("*.md")):
         raw=article.read_text(encoding="utf-8")
         m=re.match(r"\A---\s*\n(.*?)\n---\s*\n?",raw,re.S)
-        if not m: print(f"Skip no YAML front matter: {article}"); continue
+        if not m: print(f"SKIP: no YAML front matter: {article}"); continue
         data=yaml.safe_load(m.group(1)) or {}
         if data.get("draft") is True: continue
-        title=str(data.get("title") or article.stem.replace("-"," "))
-        cats=data.get("categories") or ["مقالات تقنية"]
-        category=str(cats[0] if isinstance(cats,list) else cats)
-        rel=f"/images/posts/{article.stem}.webp"
-        make_cover(title,category,article.stem,OUTPUT/(article.stem+".webp")); made+=1
-        fm=m.group(1); line="images: ["+json.dumps(rel,ensure_ascii=False)+"]"
-        if re.search(r"(?m)^images\s*:",fm): fm=re.sub(r"(?m)^images\s*:.*$",line,fm,count=1)
-        else: fm+="\n"+line
-        alt="image_alt: "+json.dumps("غلاف مقال: "+title,ensure_ascii=False)
-        if re.search(r"(?m)^image_alt\s*:",fm): fm=re.sub(r"(?m)^image_alt\s*:.*$",alt,fm,count=1)
-        else: fm+="\n"+alt
-        updated="---\n"+fm.strip()+"\n---\n"+raw[m.end():]
+        slug=article.stem; rel=f"/images/posts/{slug}.webp"
+        make_cover(data,slug,OUTPUT/(slug+".webp")); made+=1
+        front=m.group(1)
+        for key,line in (("images","images: ["+json.dumps(rel,ensure_ascii=False)+"]"),("image_alt","image_alt: "+json.dumps("غلاف توضيحي لمقال: "+str(data.get("title") or slug),ensure_ascii=False))):
+            pattern=rf"(?m)^{key}\s*:.*$"
+            front=re.sub(pattern,lambda _:line,front,count=1) if re.search(pattern,front) else front+"\n"+line
+        updated="---\n"+front.strip()+"\n---\n"+raw[m.end():]
         if updated!=raw: article.write_text(updated,encoding="utf-8"); changed+=1
-    print(f"Generated {made} WebP covers (1200x675); updated {changed} article front matters.")
+    print(f"Generated {made} topic-specific 1200x675 WebP covers; normalized {changed} front matters.")
 
 if __name__=="__main__": main()
