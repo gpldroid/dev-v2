@@ -6,7 +6,7 @@
 .tools-search input{min-height:2.5rem;outline:none}
 .tool-workspace{background:linear-gradient(155deg,#141922,#0c0f15);border-color:var(--tool-border)}
 .tool-field input:focus,.tool-field textarea:focus,.tool-field select:focus,.tool-output textarea:focus{outline:2px solid var(--brand-primary);outline-offset:1px;border-color:var(--brand-primary)}
-.tool-field textarea,.tool-output textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;line-height:1.75}
+.tool-field textarea,.tool-output textarea{font-family:inherit;tab-size:2;line-height:1.75}
 .tool-actions,.tool-output-actions{display:flex;flex-wrap:wrap;gap:.65rem}
 .tool-actions button:disabled{opacity:.6;cursor:wait}
 .tool-output-actions{align-items:center}
