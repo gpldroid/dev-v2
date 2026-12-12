@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate branded 1200x675 WebP covers for Hugo Markdown articles."""
 from __future__ import annotations
-import json, math, re
+import json, re
 from pathlib import Path
 import yaml
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -50,11 +50,11 @@ def raw_bg(slug):
 def make_cover(title,category,slug,dest):
     im=raw_bg(slug)
     if im is None:
-        im=Image.new("RGB",(W,H),(8,10,13)); px=im.load()
-        for y in range(H):
-            for x in range(W):
-                glow=max(0,1-math.sqrt(((x-180)/900)**2+((y-560)/700)**2))
-                px[x,y]=(int(8+glow*20),int(10+glow*16),int(13+glow*7))
+        im=Image.new("RGB",(W,H),(8,10,13))
+        base=ImageDraw.Draw(im)
+        base.ellipse((-320,260,760,1120),fill=(24,19,10))
+        base.ellipse((760,-420,1500,330),fill=(20,17,11))
+        base.ellipse((280,430,900,1050),fill=(13,15,17))
     overlay=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(overlay)
     d.rectangle((0,0,W,H),fill=(4,5,7,118))
     d.ellipse((760,-270,1420,390),outline=(*GOLD,100),width=3)
