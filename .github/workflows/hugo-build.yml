@@ -61,6 +61,13 @@ jobs:
           name: github-pages
           path: public
 
+      - name: Extract GitHub Pages artifact
+        run: |
+          test -f public/artifact.tar
+          tar -xf public/artifact.tar -C public
+          rm public/artifact.tar
+          test -f public/index.html
+
       - name: Install Lighthouse
         run: npm install --global lighthouse@12
 
