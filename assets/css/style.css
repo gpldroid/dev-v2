@@ -2556,3 +2556,35 @@ html { scroll-behavior: smooth; }
 .article-toc-nav a:hover,.article-toc-nav a:focus-visible{color:var(--brand-primary,#d4af37);text-decoration:underline;text-underline-offset:3px}
 .article-page .content h2,.article-page .content h3{scroll-margin-top:6rem}
 @media(max-width:640px){.article-toc{padding:.85rem}.article-toc>summary{align-items:flex-start}.article-toc .toc-hint{display:none}.article-toc-nav a{font-size:.94rem}}
+
+
+/* Accessible dropdown navigation: tool links are generated from Hugo tool pages. */
+.header .navlinks > .nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.nav-dropdown>summary{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;cursor:pointer;list-style:none;padding:8px 4px;color:#eee;font-size:clamp(.76rem,.82vw,.9rem);font-weight:700;line-height:1.4;white-space:nowrap}
+.nav-dropdown>summary::-webkit-details-marker{display:none}
+.nav-dropdown>summary i{font-size:.68rem;transition:transform .2s ease}
+.nav-dropdown[open]>summary i{transform:rotate(180deg)}
+.nav-dropdown>summary:hover,.nav-dropdown>summary:focus-visible{color:var(--brand-gold-light);outline-offset:4px}
+.nav-dropdown-panel{position:absolute;z-index:1100;top:calc(100% + 12px);right:0;display:grid;grid-template-columns:repeat(3,minmax(170px,1fr));gap:1rem;width:min(760px,88vw);max-height:min(72vh,620px);overflow:auto;padding:1.1rem;border:1px solid var(--brand-line);border-radius:16px;background:rgba(12,12,12,.98);box-shadow:0 18px 48px rgba(0,0,0,.58),0 0 24px rgba(212,175,55,.08);backdrop-filter:blur(18px)}
+.service-dropdown-panel{grid-template-columns:1fr;min-width:230px;width:max-content;max-width: min(320px,85vw);gap:.25rem}
+.nav-dropdown-group{display:flex;flex-direction:column;gap:.22rem;min-width:0}
+.nav-dropdown-group h3{margin:0 0 .45rem;padding-bottom:.45rem;border-bottom:1px solid var(--brand-line);font-size:.9rem;color:var(--brand-gold-light)}
+.nav-dropdown-panel a{display:block;min-width:0;padding:.42rem .55rem;border-radius:8px;color:#eee;font-size:.84rem;line-height:1.5;text-decoration:none;white-space:normal}
+.nav-dropdown-panel a:hover,.nav-dropdown-panel a:focus-visible{background:rgba(212,175,55,.1);color:#FFE69A}
+.nav-dropdown-panel .nav-dropdown-all{grid-column:1/-1;margin-top:.3rem;padding:.65rem .8rem;border-top:1px solid var(--brand-line);color:var(--brand-gold-light);font-weight:800}
+.header .mobile-nav .nav-mobile-dropdown{display:block;min-width:0}
+.header .mobile-nav .nav-mobile-dropdown>summary{display:flex;justify-content:space-between;width:100%;min-height:44px;padding:11px 14px;border:1px solid var(--brand-line);border-radius:10px;background:#101010;color:#eee}
+.header .mobile-nav .nav-mobile-dropdown .nav-dropdown-panel{position:static;display:none;grid-template-columns:1fr;width:100%;max-height:50vh;margin-top:6px;padding:.65rem;border-radius:12px;box-shadow:none;backdrop-filter:none}
+.header .mobile-nav .nav-mobile-dropdown[open] .nav-dropdown-panel{display:grid}
+.header .mobile-nav .nav-dropdown-group h3{margin-top:.35rem}
+.header .mobile-nav .nav-dropdown-panel a{font-size:.88rem;padding:.48rem .6rem}
+@media(max-width:1080px){
+  .header .navlinks>.nav-dropdown{display:none}
+}
+@media(min-width:1081px){
+  .header .navlinks>.nav-dropdown:hover>.nav-dropdown-panel{display:grid}
+}
+@media(max-width:520px){
+  .header .mobile-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header .mobile-nav .nav-mobile-dropdown{grid-column:span 1}
+}
