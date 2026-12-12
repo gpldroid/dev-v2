@@ -141,7 +141,7 @@ def main():
         slug=article.stem; rel=f"/images/posts/{slug}.webp"
         make_cover(data,slug,OUTPUT/(slug+".webp")); made+=1
         front=m.group(1)
-        for key,line in (("images","images: ["+json.dumps(rel,ensure_ascii=False)+"]"),("image_alt","image_alt: "+json.dumps("غلاف توضيحي لمقال: "+str(data.get("title") or slug),ensure_ascii=False)),("image_width","image_width: 1200"),("image_height","image_height: 675)):
+        for key,line in (("images","images: ["+json.dumps(rel,ensure_ascii=False)+"]"),("image_alt","image_alt: "+json.dumps("غلاف توضيحي لمقال: "+str(data.get("title") or slug),ensure_ascii=False)),("image_width","image_width: 1200"),("image_height","image_height: 675")):
             pattern=rf"(?m)^{key}\s*:.*$"
             front=re.sub(pattern,lambda _:line,front,count=1) if re.search(pattern,front) else front+"\n"+line
         updated="---\n"+front.strip()+"\n---\n"+raw[m.end():]
