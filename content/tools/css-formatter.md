@@ -8,7 +8,7 @@ icon: "fa-palette"
 weight: 8
 draft: false
 build:
-  list: never
+  list: always
 ---
 نسّق قواعد CSS أو صغّرها.
 
