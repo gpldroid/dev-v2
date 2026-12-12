@@ -11,8 +11,10 @@
         {{ if and (eq .Section "tools") .File }}
           {{ $cover := printf "/assets/images/tools/%s.svg" .File.ContentBaseName }}
           <figure class="tool-page-cover"><img src="{{ $cover | relURL }}" alt="رسم توضيحي لأداة {{ .Title }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></figure>
-        {{ else }}
-          {{ with .Params.images }}{{ $cover := index . 0 | replaceRE "\\.svg$" ".webp" }}<figure class="article-hero"><img src="{{ $cover | relURL }}" alt="غلاف توضيحي لمقال: {{ $.Title }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></figure>{{ end }}
+        {{ else if eq .Section "blog" }}
+          {{ $cover := printf "/assets/images/blog/articles/%s.webp" .File.ContentBaseName }}
+          {{ with .Params.images }}{{ $cover = index . 0 | replaceRE "\\.svg$" ".webp" }}{{ end }}
+          <figure class="article-hero"><img src="{{ $cover | relURL }}" alt="غلاف توضيحي لمقال: {{ .Title }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></figure>
         {{ end }}
       </header>
       {{ if and (eq .Section "blog") .TableOfContents }}
