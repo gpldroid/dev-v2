@@ -8,7 +8,7 @@ icon: "fa-circle-question"
 weight: 16
 draft: false
 build:
-  list: never
+  list: always
 ---
 حوّل الأسئلة والأجوبة إلى بيانات منظمة FAQPage بصيغة JSON-LD قابلة للمراجعة والنسخ.
 
