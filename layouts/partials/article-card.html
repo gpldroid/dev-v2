@@ -1,7 +1,7 @@
 <article class="card article-card" data-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-categories="{{ with .Params.categories }}{{ range $index, $category := . }}{{ if $index }},{{ end }}{{ $category }}{{ end }}{{ end }}">
   {{ with .Params.images }}
     <a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
-      <img class="article-thumb" src="{{ index . 0 | relURL }}" alt="" loading="lazy" decoding="async">
+      {{ $cover := index . 0 | replaceRE "\\.svg$" ".webp" }}<img class="article-thumb" src="{{ $cover | relURL }}" alt="" width="640" height="360" loading="lazy" decoding="async">
     </a>
   {{ end }}
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
