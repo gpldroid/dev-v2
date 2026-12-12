@@ -8,7 +8,7 @@ icon: "fa-robot"
 weight: 3
 draft: false
 build:
-  list: never
+  list: always
 ---
 أنشئ ملف robots.txt مع قواعد الزحف ورابط خريطة الموقع.
 
