@@ -1,3 +1,3 @@
 {{ define "main" }}
-  {{ replaceRE "(?is)<figure[^>]*>[^<]*<img[^>]*>[^<]*</figure>" "" .Content | replaceRE "(?is)<img[^>]*>" "" }}
+  {{ replaceRE "(?is)<img[^>]*>" "" .Content }}
 {{ end }}
