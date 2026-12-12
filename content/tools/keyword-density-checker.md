@@ -8,7 +8,7 @@ icon: "fa-chart-column"
 weight: 17
 draft: false
 build:
-  list: never
+  list: always
 ---
 حلل الكلمات الأكثر تكراراً في المقال، واحصل على عدد مرات الظهور والنسبة التقريبية لكل كلمة.
 
