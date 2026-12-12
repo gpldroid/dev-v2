@@ -29,6 +29,10 @@ class OutputParser(HTMLParser):
         self.description = ""
         self.robots = ""
         self.missing_image_alt = 0
+        self.preloaded_stylesheets: set[str] = set()
+        self.preconnects: set[str] = set()
+        self.noscript_stylesheets: set[str] = set()
+        self.in_noscript = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = dict(attrs)
@@ -41,6 +45,17 @@ class OutputParser(HTMLParser):
         if tag == "html":
             self.language = data.get("lang") or ""
             self.direction = data.get("dir") or ""
+        if tag == "noscript":
+            self.in_noscript = True
+        if tag == "link":
+            rel = (data.get("rel") or "").lower()
+            href = data.get("href") or ""
+            if rel == "preload" and (data.get("as") or "").lower() == "style":
+                self.preloaded_stylesheets.add(href)
+            if rel == "preconnect":
+                self.preconnects.add(href.rstrip("/"))
+            if self.in_noscript and "stylesheet" in rel.split():
+                self.noscript_stylesheets.add(href)
         if tag == "img" and "alt" not in data:
             self.missing_image_alt += 1
         if tag == "meta":
@@ -63,6 +78,8 @@ class OutputParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.title = False
+        if tag == "noscript":
+            self.in_noscript = False
 
     def handle_data(self, data: str) -> None:
         if self.title:
@@ -151,6 +168,17 @@ if homepage_path.is_file():
         fail("homepage: AdSense ad unit container must be removed")
     if "adsbygoogle.js?client=ca-pub-6996931662051674" not in homepage_html:
         fail("homepage: AdSense loader was removed; preserve site-wide AdSense integration")
+    homepage_parser = OutputParser()
+    homepage_parser.feed(homepage_html)
+    homepage_parser.close()
+    if not any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.preloaded_stylesheets):
+        fail("homepage: Tajawal stylesheet should be preloaded asynchronously")
+    if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.preloaded_stylesheets):
+        fail("homepage: Font Awesome stylesheet should be preloaded asynchronously")
+    if "https://cdnjs.cloudflare.com" not in homepage_parser.preconnects:
+        fail("homepage: Font Awesome CDN preconnect is missing")
+    if not any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.noscript_stylesheets) or not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.noscript_stylesheets):
+        fail("homepage: external stylesheet fallbacks for no-JavaScript browsers are missing")
 
 discovery_pages = 0
 for article_path in generated_articles:

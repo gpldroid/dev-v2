@@ -2,7 +2,7 @@ name: Site quality checks
 
 on:
   push:
-    branches: ["main", "maintenance/**", "fix/**", "feat/**", "security/**", "refactor/**"]
+    branches: ["main", "maintenance/**", "fix/**", "feat/**", "security/**", "refactor/**", "perf/**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
