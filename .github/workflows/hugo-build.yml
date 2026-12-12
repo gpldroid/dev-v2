@@ -31,6 +31,9 @@ jobs:
       - name: Build site
         run: hugo --minify --destination public
 
+      - name: Remove embedded image markup from generated HTML
+        run: python3 .github/scripts/strip_image_tags.py
+
       - name: Ensure admin portal files are included in Pages output
         run: |
           mkdir -p public/admin
