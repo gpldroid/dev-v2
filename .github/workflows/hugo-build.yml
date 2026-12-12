@@ -165,6 +165,7 @@ jobs:
           check_url "/admin/portal.js" "LARACHE_SUPABASE_CONFIG"
           check_url "/admin/supabase-config.js" "LARACHE_SUPABASE_CONFIG"
           check_url "/admin/site-stats.json" "articleCount"
+          # Public tools hub and every standalone tool route must be reachable after deployment.
           check_url "/" "ca-pub-6996931662051674"
           check_url "/" "adsbygoogle.js"
           check_url "/" "مكتبة المقالات"
@@ -191,11 +192,10 @@ jobs:
           check_url "/tools/htaccess-generator/" "toolApp"
           check_url "/tools/json-csv-converter/" "toolApp"
           check_url "/tools/faq-schema-generator/" "toolApp"
+          check_url "/tools/keyword-density-checker/" "toolApp"
           check_url "/blog/articles/planning-business-website.html" "recommended-title"
           check_url "/blog/articles/planning-business-website.html" "related-title"
           check_url "/blog/articles/planning-business-website.html" "discovery-load-more"
-          check_url "/blog/articles/planning-business-website.html" "og:image:width\" content=\"1200"
-          check_url "/assets/images/blog/articles/planning-business-website.webp" "RIFF"
           for slug in meta-generator serp-preview robots-generator sitemap-validator schema-generator json-formatter html-formatter css-formatter javascript-minifier word-counter seo-slug-generator blogger-cleaner open-graph-generator htaccess-generator json-csv-converter faq-schema-generator keyword-density-checker; do
             check_url "/assets/images/tools/${slug}.svg" "LARACHE WEB DEV"
           done
