@@ -31,6 +31,11 @@ jobs:
       - name: Build site
         run: hugo --minify --destination public
 
+      - name: Convert article covers to optimized WebP
+        run: |
+          python -m pip install --disable-pip-version-check cairosvg pillow
+          python .github/scripts/convert_article_images.py
+
       - name: Ensure admin portal files are included in Pages output
         run: |
           mkdir -p public/admin
