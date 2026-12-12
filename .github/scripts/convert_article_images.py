@@ -42,13 +42,13 @@ def font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 
 
 def fallback_artwork(title: str) -> Image.Image:
-    image = Image.new("RGB", (WIDTH, HEIGHT))
-    pixels = image.load()
-    for y in range(HEIGHT):
-        for x in range(WIDTH):
-            glow = max(0.0, 1.0 - (((x - 880) / 650) ** 2 + ((y - 260) / 520) ** 2) ** 0.5)
-            pixels[x, y] = (int(13 + 24 * glow), int(16 + 12 * glow), int(22 + 9 * glow))
+    image = Image.new("RGB", (WIDTH, HEIGHT), (13, 16, 22))
     draw = ImageDraw.Draw(image, "RGBA")
+    # Lightweight abstract artwork; avoid per-pixel Python loops during CI builds.
+    for y in range(0, HEIGHT, 3):
+        shade = int(18 * (1 - abs(y - 260) / 675))
+        draw.rectangle((0, y, WIDTH, y + 3), fill=(13 + shade, 16 + shade // 2, 22 + shade // 3, 255))
+    draw.ellipse((570, -70, 1240, 600), fill=(255, 84, 41, 24))
     for x in range(0, WIDTH, 100):
         draw.line((x, 0, x, HEIGHT), fill=(220, 230, 240, 18), width=1)
     for y in range(0, HEIGHT, 100):
