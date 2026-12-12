@@ -12,7 +12,7 @@
           {{ $cover := printf "/assets/images/tools/%s.svg" .File.ContentBaseName }}
           <figure class="tool-page-cover"><img src="{{ $cover | relURL }}" alt="رسم توضيحي لأداة {{ .Title }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></figure>
         {{ else }}
-          {{ with .Params.images }}<figure class="article-hero"><img src="{{ index . 0 | relURL }}" alt="{{ $.Title }}" loading="eager" fetchpriority="high" decoding="async"></figure>{{ end }}
+          {{ with .Params.images }}{{ $cover := index . 0 | replaceRE "\\.svg$" ".webp" }}<figure class="article-hero"><img src="{{ $cover | relURL }}" alt="{{ $.Title }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></figure>{{ end }}
         {{ end }}
       </header>
       {{ if and (eq .Section "blog") .TableOfContents }}
