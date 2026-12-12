@@ -8,7 +8,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
@@ -192,16 +191,7 @@ if len(generated_articles) != len(markdown_articles):
 # Include current Hugo Markdown articles as canonical pages, even when no legacy HTML snapshot exists.
 for article in markdown_articles:
     expected_urls.add(f"{BASE}/blog/articles/{article.stem}.html")
-    cover = PUBLIC / "assets" / "images" / "blog" / "articles" / f"{article.stem}.webp"
-    if not cover.is_file():
-        fail(f"missing generated article cover: {cover.relative_to(PUBLIC).as_posix()}")
-        continue
-    try:
-        with Image.open(cover) as image:
-            if image.format != "WEBP" or image.size != (1200, 675):
-                fail(f"{article.stem}: expected 1200x675 WebP cover, found {image.format} {image.size}")
-    except (OSError, ValueError) as exc:
-        fail(f"{article.stem}: cannot inspect generated cover ({exc})")
+ 
 
 for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js", "admin/site-stats.json", "llms.txt", "assets/css/tools.css", "assets/js/tools.js", "tools/index.html"):
     if not (PUBLIC / required).is_file():

@@ -31,15 +31,6 @@ jobs:
       - name: Build site
         run: hugo --minify --destination public
 
-      - name: Install image-processing dependencies and Arabic fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-core
-          python -m pip install --disable-pip-version-check cairosvg pillow rcssmin
-
-      - name: Generate branded article WebP covers
-        run: python .github/scripts/convert_article_images.py
-
       - name: Ensure admin portal files are included in Pages output
         run: |
           mkdir -p public/admin
@@ -196,9 +187,6 @@ jobs:
           check_url "/blog/articles/planning-business-website.html" "recommended-title"
           check_url "/blog/articles/planning-business-website.html" "related-title"
           check_url "/blog/articles/planning-business-website.html" "discovery-load-more"
-          for slug in meta-generator serp-preview robots-generator sitemap-validator schema-generator json-formatter html-formatter css-formatter javascript-minifier word-counter seo-slug-generator blogger-cleaner open-graph-generator htaccess-generator json-csv-converter faq-schema-generator keyword-density-checker; do
-            check_url "/assets/images/tools/${slug}.svg" "LARACHE WEB DEV"
-          done
           homepage="$(mktemp)"
           curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 \
             "${base_url}/?deploy=${GITHUB_SHA}" -o "${homepage}"
