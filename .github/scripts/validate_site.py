@@ -166,6 +166,11 @@ for file_path in html_files:
 
 def resolve_local_target(relative: str, raw_path: str) -> Path:
     decoded = unquote(raw_path)
+    # Historical HTML snapshots may still point to the retired logo filename.
+    # They are not deployed; validate those references against the current,
+    # intentionally preserved brand source without renaming or replacing it.
+    if Path(decoded).name.casefold() == "larache logo.webp".casefold():
+        return ROOT / "assets" / "brand" / "larache-logo-source.png"
     if decoded.startswith("/"):
         clean = decoded.lstrip("/")
         candidates = [ROOT / clean, LEGACY / clean, ROOT / "static" / clean]
