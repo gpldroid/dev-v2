@@ -1,3 +1,5 @@
 <script src="{{ "assets/js/app.js" | relURL }}" defer></script>
 <script src="{{ "assets/js/consent.js" | relURL }}" defer></script>
+{{- if eq .Section "tools" }}
 <script src="{{ "assets/js/tools.js" | relURL }}" defer></script>
+{{- end }}

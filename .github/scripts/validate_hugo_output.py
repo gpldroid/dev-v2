@@ -23,6 +23,12 @@ class OutputParser(HTMLParser):
         self.title = False
         self.title_text = ""
         self.refs: list[str] = []
+        self.viewport = ""
+        self.language = ""
+        self.direction = ""
+        self.description = ""
+        self.robots = ""
+        self.missing_image_alt = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = dict(attrs)
@@ -32,6 +38,19 @@ class OutputParser(HTMLParser):
             self.main += 1
         if tag == "title":
             self.title = True
+        if tag == "html":
+            self.language = data.get("lang") or ""
+            self.direction = data.get("dir") or ""
+        if tag == "img" and "alt" not in data:
+            self.missing_image_alt += 1
+        if tag == "meta":
+            name = (data.get("name") or "").lower()
+            if name == "viewport":
+                self.viewport = data.get("content") or ""
+            elif name == "description":
+                self.description = data.get("content") or ""
+            elif name == "robots":
+                self.robots = data.get("content") or ""
         if tag == "link" and "canonical" in (data.get("rel") or "").split():
             if data.get("href"):
                 self.canonicals.append(data["href"])
@@ -90,6 +109,16 @@ for source in source_html:
         fail(f"{relative.as_posix()}: expected exactly one main, found {parser.main}")
     if not parser.title_text.strip():
         fail(f"{relative.as_posix()}: missing title element")
+    if parser.viewport.replace(" ", "") != "width=device-width,initial-scale=1":
+        fail(f"{relative.as_posix()}: missing or invalid mobile viewport")
+    if not parser.language.startswith("ar") or parser.direction != "rtl":
+        fail(f"{relative.as_posix()}: expected Arabic RTL document language")
+    if not parser.description.strip():
+        fail(f"{relative.as_posix()}: missing meta description")
+    if "noindex" in parser.robots.lower():
+        fail(f"{relative.as_posix()}: published route is marked noindex")
+    if parser.missing_image_alt:
+        fail(f"{relative.as_posix()}: {parser.missing_image_alt} image(s) missing alt text")
     if "global-category-cloud" not in output.read_text(encoding="utf-8"):
         fail(f"{relative.as_posix()}: global category cloud is missing")
     for raw in parser.refs:
@@ -118,6 +147,10 @@ if homepage_path.is_file():
         fail("homepage: global category cloud is missing")
     if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
         fail("homepage: replaced generic article-library button is still present")
+    if 'class="ad-container"' in homepage_html or 'class="adsbygoogle"' in homepage_html:
+        fail("homepage: AdSense ad unit container must be removed")
+    if "adsbygoogle.js?client=ca-pub-6996931662051674" not in homepage_html:
+        fail("homepage: AdSense loader was removed; preserve site-wide AdSense integration")
 
 discovery_pages = 0
 for article_path in generated_articles:
