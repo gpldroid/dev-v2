@@ -1,7 +1,11 @@
 {{ $page := .page }}
 <article class="discovery-card{{ if .hidden }} is-hidden{{ end }}">
   {{ $cover := "/assets/images/pages/home.svg" }}
-  {{ with $page.Params.images }}{{ $cover = index . 0 | replaceRE "\\.svg$" ".webp" }}{{ end }}
+  {{ if and (eq $page.Section "blog") $page.File }}
+    {{ $cover = printf "/assets/images/blog/articles/%s.webp" $page.File.ContentBaseName }}
+  {{ else }}
+    {{ with $page.Params.images }}{{ $cover = index . 0 | replaceRE "\\.svg$" ".webp" }}{{ end }}
+  {{ end }}
   <a class="discovery-image" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ $cover | relURL }}" alt="" width="640" height="360" loading="lazy" decoding="async"></a>
   <div class="discovery-card-body">
     <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
