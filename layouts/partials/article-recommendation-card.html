@@ -1,5 +1,6 @@
 {{ $page := .page }}
 <article class="discovery-card{{ if .hidden }} is-hidden{{ end }}">
+  <a class="discovery-card-cover-link" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "article-cover.html" (dict "page" $page "class" "discovery-card-cover") }}</a>
   <div class="discovery-card-body">
     <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
     {{ with $page.Description }}<p>{{ . }}</p>{{ else }}<p>{{ $page.Summary | plainify | truncate 130 }}</p>{{ end }}
