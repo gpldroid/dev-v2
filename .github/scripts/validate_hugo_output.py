@@ -19,6 +19,7 @@ class OutputParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.canonicals: list[str] = []
         self.h1 = 0
+        self.h2 = 0
         self.main = 0
         self.title = False
         self.title_text = ""
@@ -40,6 +41,8 @@ class OutputParser(HTMLParser):
         data = dict(attrs)
         if tag == "h1":
             self.h1 += 1
+        if tag == "h2":
+            self.h2 += 1
         if tag == "main":
             self.main += 1
         if tag == "title":
@@ -128,6 +131,8 @@ for source in source_html:
         fail(f"{relative.as_posix()}: canonical mismatch; expected exactly {expected}")
     if parser.h1 != 1:
         fail(f"{relative.as_posix()}: expected exactly one h1, found {parser.h1}")
+    if parser.h2 < 1:
+        fail(f"{relative.as_posix()}: missing meaningful h2 section headings")
     if parser.main != 1:
         fail(f"{relative.as_posix()}: expected exactly one main, found {parser.main}")
     if not parser.title_text.strip():
