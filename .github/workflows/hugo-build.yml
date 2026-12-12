@@ -33,7 +33,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-noto-core
           python -m pip install --upgrade pip
-          python -m pip install Pillow PyYAML
+          python -m pip install Pillow PyYAML arabic-reshaper python-bidi
 
       - name: Generate article covers before Hugo build
         run: python generate_article_images.py

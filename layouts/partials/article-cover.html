@@ -3,5 +3,5 @@
 {{- with $page.Params.images -}}
   {{- $image := index . 0 -}}{{- $loading := "lazy" -}}
   {{- if eq $class "article-hero-cover" }}{{ $loading = "eager" }}{{ end -}}
-  <div class="{{ $class }}"><img src="{{ $image | relURL }}" alt="{{ $page.Params.image_alt | default (printf "غلاف توضيحي لمقال: %s" $page.Title) }}" width="1200" height="675" loading="{{ $loading }}" decoding="async"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }}></div>
+  <div class="{{ $class }}"><img src="{{ $image | relURL }}" alt="{{ $page.Params.image_alt | default (printf "غلاف توضيحي لمقال: %s" $page.Title) }}" width="{{ $page.Params.image_width | default 1200 }}" height="{{ $page.Params.image_height | default 675 }}" loading="{{ $loading }}" decoding="async"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }}></div>
 {{- end -}}

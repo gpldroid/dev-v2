@@ -4,7 +4,7 @@
 {{- $imageWidth := 512 -}}{{- $imageHeight := 512 -}}
 {{- $imageAlt := printf "شعار %s" site.Title -}}
 {{- if and .IsPage (eq .Section "blog") .Params.images -}}
-  {{- $image = index .Params.images 0 -}}{{- $imageWidth = 1200 -}}{{- $imageHeight = 675 -}}
+  {{- $image = index .Params.images 0 -}}{{- $imageWidth = .Params.image_width | default 1200 -}}{{- $imageHeight = .Params.image_height | default 675 -}}
   {{- $imageAlt = .Params.image_alt | default (printf "غلاف توضيحي لمقال: %s" .Title) -}}
 {{- end -}}
 {{- $imageURL := $image | absURL -}}
