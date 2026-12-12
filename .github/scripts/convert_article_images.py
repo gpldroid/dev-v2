@@ -12,10 +12,15 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "assets" / "images" / "blog" / "articles"
 OUTPUT = ROOT / "public" / "assets" / "images" / "blog" / "articles"
+PUBLIC = ROOT / "public"
 
 def main() -> int:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     sources = sorted(SOURCE.glob("*.svg"))
+    articles = sorted((ROOT / "content" / "blog" / "articles").glob("*.md"))
+    if len(sources) != len(articles):
+        print(f"Article/image count mismatch: {len(articles)} articles, {len(sources)} SVG covers", file=sys.stderr)
+        return 1
     if not sources:
         print(f"No article SVG covers found in {SOURCE}", file=sys.stderr)
         return 1
@@ -28,7 +33,12 @@ def main() -> int:
             image.save(destination, "WEBP", quality=84, method=6)
         converted += 1
         print(f"{source.name} -> {destination.name}")
-    print(f"Converted {converted} article covers to WebP.")
+    # Generate a real ICO file so browsers do not fall back to a missing /favicon.ico.
+    brand = ROOT / "assets" / "brand" / "larache-logo-source.png"
+    if brand.is_file():
+        with Image.open(brand) as logo:
+            logo.convert("RGBA").save(PUBLIC / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
+    print(f"Converted {converted} article covers to WebP and generated favicon.ico.")
     return 0
 
 if __name__ == "__main__":
