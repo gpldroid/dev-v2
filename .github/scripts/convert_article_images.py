@@ -56,7 +56,7 @@ def wrap_arabic(text: str, font: ImageFont.FreeTypeFont, max_width: int, draw: I
             current = candidate
     if current:
         lines.append(current)
-    return lines[:2]
+    return lines[:3]
 
 
 def add_branding(image: Image.Image, title: str, logo: Image.Image) -> Image.Image:
@@ -70,9 +70,9 @@ def add_branding(image: Image.Image, title: str, logo: Image.Image) -> Image.Ima
             pixels[x, y] = (5, 8, 13, alpha)
     image = Image.alpha_composite(image, shade)
     draw = ImageDraw.Draw(image)
-    font = load_font(43)
+    font = load_font(38)
     lines = wrap_arabic(title, font, 850, draw)
-    line_height = 62
+    line_height = 52
     block_height = len(lines) * line_height
     y = 545 - block_height // 2
     for line in lines:
