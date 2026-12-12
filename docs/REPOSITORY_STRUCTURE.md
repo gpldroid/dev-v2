@@ -87,3 +87,13 @@
 - أضيفت 17 صورة SVG في `assets/images/tools/`، ويُعرض كل غلاف حسب اسم ملف الأداة.
 - أضيفت سلوكيات الفلترة والتحميل التدريجي في `assets/js/app.js` والتنسيقات في `assets/css/style.css`.
 - التحقق الآلي في `.github/scripts/validate_hugo_output.py` و`.github/workflows/hugo-build.yml`.
+
+
+## مكونات التنقل وفهرس المقالات — 2026-12-12
+
+- `layouts/partials/header.html`: مصدر التنقل الرئيسي وقوائم الأدوات والخدمات. قائمة الأدوات تُبنى من صفحات Hugo في `content/tools/` ولا تعتمد قائمة ثابتة.
+- `layouts/_default/single.html`: يطبع حاوية فهرس المقالات لكل مقال.
+- `assets/js/app.js`: يبني روابط TOC من عناوين H2/H3 المعروضة فعلياً، بما فيها العناوين المكتوبة بصيغة HTML.
+- `assets/css/style.css`: تنسيق القوائم المنبثقة واستجابة الهاتف وفهرس المقالات.
+- `layouts/partials/head.html`: تحميل Tajawal باستخدام display=optional لمنع تبديل الخط المتأخر.
+- `.github/scripts/validate_hugo_output.py`: فحوص TOC والخط وروابط الأدوات في القوائم.
