@@ -3,7 +3,7 @@
 آخر تحديث: 2026-12-12
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: `main`
-فرع هذه المهمة: `fix/article-toc-font-navigation`
+الفرع الذي دُمج: `fix/article-toc-font-navigation`
 
 ## نطاق المهمة
 تنفيذ إصلاح فهرس المقالات، استقرار الخط، إعادة تنظيم القائمة العلوية، معالجة تحذير مسار الشعار التاريخي، وتحديث توثيق المشروع.
@@ -37,4 +37,20 @@
 7. التحقق من GitHub Pages deployment واختبار الموقع الحي.
 8. تحديث هذه الوثيقة بنتيجة الدمج ورقم commit ورقم workflow.
 
-**الحالة الحالية:** التنفيذ البرمجي والتوثيق على فرع مراجعة؛ لم يتم الدمج أو النشر بعد.
+**الحالة الحالية: مكتمل ومنشور.** تم دمج PR #87 إلى `main` باستخدام Squash Merge، commit: `d70c01b21412aa9715f3ee71838c7e0b77bb5973`.
+
+- Pull Request: https://github.com/gpldroid/dev-v2/pull/87
+- GitHub Actions: https://github.com/gpldroid/dev-v2/actions/runs/49038762441
+- الموقع المنشور: https://larache.xyz/
+- Site Quality: نجاح.
+- Hugo build وSEO validation: نجاح.
+- Deployment smoke tests: نجاح.
+- Lighthouse mobile/desktop: نجاح، CLS = 0 في الاختبارين.
+
+## نقطة الانطلاق في الجلسة القادمة
+
+1. مراجعة TOC بصرياً على عدة مقالات طويلة من الهاتف والحاسوب.
+2. اختبار فتح وإغلاق القائمتين المنبثقتين باللمس ولوحة المفاتيح.
+3. عند إضافة أداة جديدة، استخدم `category` و`weight` واضبط `build.list: always` في front matter؛ القائمة ستلتقطها تلقائياً.
+4. راقب Core Web Vitals الفعلية وبيانات Search Console بعد تراكم الزيارات؛ لا توجد تغييرات مطلوبة على الربط الحالي.
+5. لا تعدّل مسار الشعار الحالي أو تكاملات AdSense وAnalytics وSupabase دون طلب مستقل.
