@@ -8,7 +8,7 @@ icon: "fa-code"
 weight: 6
 draft: false
 build:
-  list: never
+  list: always
 ---
 نسّق JSON أو صغّره وتحقق من صحته.
 
