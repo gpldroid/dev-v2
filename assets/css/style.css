@@ -2538,3 +2538,20 @@ html { scroll-behavior: smooth; }
 .archive-filter-status{grid-column:1/-1;margin:0;color:var(--text-muted);font-size:.82rem}
 .blog-article-grid>article[hidden]{display:none!important}
 @media(max-width:640px){.archive-toolbar{grid-template-columns:1fr 1fr}.archive-search{grid-column:1/-1}.archive-sort-label{grid-column:1}.archive-sort{grid-column:2}.global-category-cloud .category-cloud{gap:.45rem}.global-category-cloud .cloud-tag{font-size:.82rem;padding:.5rem .7rem}}
+
+
+/* Automatic article table of contents */
+.article-toc{margin:1.5rem 0 2rem;padding:1rem 1.15rem;border:1px solid var(--border-color,rgba(212,175,55,.24));border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.075),rgba(255,255,255,.018));color:var(--text-color,#eee);direction:rtl}
+.article-toc>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none;font-weight:800;color:var(--brand-primary,#d4af37)}
+.article-toc>summary::-webkit-details-marker{display:none}
+.article-toc>summary:after{content:"＋";font-size:1.1rem;line-height:1;transition:transform .2s}
+.article-toc[open]>summary:after{content:"−"}
+.article-toc .toc-hint{margin-inline-start:auto;font-size:.78rem;font-weight:500;color:var(--text-muted,#aaa)}
+.article-toc-nav{margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--border-color,rgba(255,255,255,.1))}
+.article-toc-nav nav{margin:0}
+.article-toc-nav ul{margin:.35rem 0;padding-inline-start:1.25rem;list-style:disc}
+.article-toc-nav li{margin:.4rem 0;color:var(--text-muted,#aaa)}
+.article-toc-nav a{color:var(--text-color,#eee);text-decoration:none;line-height:1.7}
+.article-toc-nav a:hover,.article-toc-nav a:focus-visible{color:var(--brand-primary,#d4af37);text-decoration:underline;text-underline-offset:3px}
+.article-page .content h2,.article-page .content h3{scroll-margin-top:6rem}
+@media(max-width:640px){.article-toc{padding:.85rem}.article-toc>summary{align-items:flex-start}.article-toc .toc-hint{display:none}.article-toc-nav a{font-size:.94rem}}
