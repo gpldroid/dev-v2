@@ -1,4 +1,5 @@
 <article class="card article-card" data-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-categories="{{ with .Params.categories }}{{ range $index, $category := . }}{{ if $index }},{{ end }}{{ $category }}{{ end }}{{ end }}">
+  <a class="article-card-cover-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "article-cover.html" (dict "page" . "class" "article-card-cover") }}</a>
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
   {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary }}</p>{{ end }}
   {{ with .Params.categories }}<p class="chips">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}

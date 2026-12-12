@@ -9,6 +9,7 @@
         {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
         {{ with .Params.authors }}<p class="meta">بقلم: {{ index . 0 }}{{ with $.Params.categories }} · {{ delimit . "، " }}{{ end }}</p>{{ end }}
       </header>
+      {{ partial "article-cover.html" (dict "page" . "class" "article-hero-cover") }}
       {{ if and (eq .Section "blog") .TableOfContents }}
         <details class="article-toc" open aria-label="فهرس محتويات المقال">
           <summary><span>محتويات المقال</span><span class="toc-hint">انتقل مباشرة إلى القسم الذي تريده</span></summary>
