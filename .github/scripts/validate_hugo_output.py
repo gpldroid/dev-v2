@@ -19,6 +19,7 @@ class OutputParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.canonicals: list[str] = []
         self.h1 = 0
+        self.h2 = 0
         self.main = 0
         self.title = False
         self.title_text = ""
@@ -40,6 +41,8 @@ class OutputParser(HTMLParser):
         data = dict(attrs)
         if tag == "h1":
             self.h1 += 1
+        if tag == "h2":
+            self.h2 += 1
         if tag == "main":
             self.main += 1
         if tag == "title":
@@ -128,6 +131,8 @@ for source in source_html:
         fail(f"{relative.as_posix()}: canonical mismatch; expected exactly {expected}")
     if parser.h1 != 1:
         fail(f"{relative.as_posix()}: expected exactly one h1, found {parser.h1}")
+    if parser.h2 < 1:
+        fail(f"{relative.as_posix()}: missing meaningful h2 section headings")
     if parser.main != 1:
         fail(f"{relative.as_posix()}: expected exactly one main, found {parser.main}")
     if not parser.title_text.strip():
@@ -153,6 +158,19 @@ for source in source_html:
             target = target / "index.html"
         if not target.exists():
             fail(f"{relative.as_posix()}: broken generated local reference {raw}")
+
+# The tools hub is generated from content/tools/_index.md rather than legacy HTML.
+tools_hub_path = PUBLIC / "tools" / "index.html"
+if tools_hub_path.is_file():
+    tools_hub = OutputParser()
+    tools_hub.feed(tools_hub_path.read_text(encoding="utf-8"))
+    tools_hub.close()
+    expected_tools_canonical = BASE + "/tools/"
+    if tools_hub.canonicals != [expected_tools_canonical]:
+        fail(f"tools/index.html: canonical mismatch; expected exactly {expected_tools_canonical}")
+    if tools_hub.h1 != 1 or tools_hub.h2 < 1:
+        fail(f"tools/index.html: expected one H1 and at least one H2; found H1={tools_hub.h1}, H2={tools_hub.h2}")
+    expected_urls.add(expected_tools_canonical)
 
 generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUBLIC / "blog" / "articles").is_dir() else []
 if len(generated_articles) != len(article_sources):
@@ -306,12 +324,29 @@ if tools_index.is_file():
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    sitemap_urls = {(node.text or "").strip() for node in sitemap.findall(".//sm:loc", ns)}
+    sitemap_values = [(node.text or "").strip() for node in sitemap.findall(".//sm:loc", ns)]
+    sitemap_urls = set(sitemap_values)
+    if len(sitemap_values) != len(sitemap_urls):
+        fail("sitemap.xml contains duplicate URL entries")
     missing = expected_urls - sitemap_urls
+    extra = sitemap_urls - expected_urls
     if missing:
-        fail(f"sitemap missing {len(missing)} migrated canonical URL(s): {', '.join(sorted(missing)[:5])}")
+        fail(f"sitemap missing {len(missing)} canonical URL(s): {', '.join(sorted(missing)[:5])}")
+    if extra:
+        fail(f"sitemap contains {len(extra)} URL(s) without a matching published page: {', '.join(sorted(extra)[:5])}")
+    for value in sitemap_urls:
+        if not value.startswith(BASE + "/") and value != BASE:
+            fail(f"sitemap.xml contains a URL outside the canonical host: {value}")
 except (OSError, ET.ParseError) as exc:
     fail(f"invalid generated sitemap.xml ({exc})")
+
+robots_path = PUBLIC / "robots.txt"
+if robots_path.is_file():
+    robots_text = robots_path.read_text(encoding="utf-8")
+    if "Sitemap: https://larache.xyz/sitemap.xml" not in robots_text:
+        fail("robots.txt must advertise the canonical sitemap URL")
+else:
+    fail("robots.txt is missing from the generated site")
 
 if errors:
     print(f"Hugo output validation failed: {len(errors)} error(s).")
