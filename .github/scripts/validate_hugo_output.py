@@ -151,6 +151,14 @@ if homepage_path.is_file():
         fail("homepage: AdSense ad unit container must be removed")
     if "adsbygoogle.js?client=ca-pub-6996931662051674" not in homepage_html:
         fail("homepage: AdSense loader was removed; preserve site-wide AdSense integration")
+    if 'rel="preload" href="https://fonts.googleapis.com/css2?family=Tajawal' not in homepage_html:
+        fail("homepage: Tajawal stylesheet should be preloaded asynchronously")
+    if 'rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"' not in homepage_html:
+        fail("homepage: Font Awesome stylesheet should be preloaded asynchronously")
+    if 'href="https://cdnjs.cloudflare.com" crossorigin' not in homepage_html:
+        fail("homepage: Font Awesome CDN preconnect is missing")
+    if '<noscript><link' not in homepage_html:
+        fail("homepage: external stylesheet fallback for no-JavaScript browsers is missing")
 
 discovery_pages = 0
 for article_path in generated_articles:
