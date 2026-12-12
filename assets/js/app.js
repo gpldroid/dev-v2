@@ -61,6 +61,22 @@ if(menu&&mobile){
   });
 }
 
+/* Keep only one navigation dropdown open and dismiss it on outside click. */
+$('.header .nav-dropdown').forEach(dropdown=>{
+  dropdown.addEventListener('toggle',()=>{
+    if(dropdown.open){
+      $('.header .nav-dropdown[open]').forEach(other=>{
+        if(other!==dropdown)other.removeAttribute('open');
+      });
+    }
+  });
+});
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.header .nav-dropdown')){
+    $('.header .nav-dropdown[open]').forEach(dropdown=>dropdown.removeAttribute('open'));
+  }
+});
+
 /* Build the article table of contents from rendered headings.
    Many legacy articles use raw HTML headings, which Goldmark's TOC does not index. */
 const articleToc=document.querySelector('[data-article-toc]');
