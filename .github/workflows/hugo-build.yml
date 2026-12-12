@@ -2,7 +2,7 @@ name: Hugo build and GitHub Pages deployment
 
 on:
   push:
-    branches: ["main", "refactor/**", "feature/**"]
+    branches: ["main", "refactor/**", "feature/**", "fix/**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
