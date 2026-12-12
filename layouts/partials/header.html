@@ -3,7 +3,7 @@
     <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}"><img src="{{ "assets/brand/larache-logo-source.png" | relURL }}" width="92" height="46" alt="شعار Larache Web Dev"></a>
     <nav class="navlinks" aria-label="التنقل الرئيسي">
       <a href="{{ "/" | relURL }}">الرئيسية</a>
-      {{ $toolPages := where site.RegularPages "Section" "tools" }}
+      {{ $toolPages := where site.AllPages "Section" "tools" }}
       <details class="nav-dropdown nav-tools">
         <summary>تصنيف الأدوات <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <div class="nav-dropdown-panel tools-dropdown-panel">
