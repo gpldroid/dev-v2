@@ -40,6 +40,7 @@ const mobile=$('#mobileNav');
 const setMenu=open=>{
   if(!menu||!mobile)return;
   mobile.classList.toggle('open',open);
+  if(!open)mobile.querySelectorAll('details[open]').forEach(item=>item.removeAttribute('open'));
   menu.setAttribute('aria-expanded',String(open));
   menu.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
   menu.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
@@ -58,6 +59,53 @@ if(menu&&mobile){
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape')setMenu(false);
   });
+}
+
+/* Build the article table of contents from rendered headings.
+   Many legacy articles use raw HTML headings, which Goldmark's TOC does not index. */
+const articleToc=document.querySelector('[data-article-toc]');
+const articleContent=document.querySelector('.article-page .content');
+if(articleToc&&articleContent){
+  const tocNav=articleToc.querySelector('.article-toc-nav');
+  const headings=$('h2,h3',articleContent).filter(heading=>heading.textContent.trim());
+  if(!headings.length){
+    articleToc.hidden=true;
+  }else if(tocNav){
+    const list=document.createElement('ul');
+    const usedIds=new Set();
+    let currentH2=null;
+    let currentSublist=null;
+    const makeId=text=>text.normalize('NFKC').toLocaleLowerCase()
+      .replace(/[^\\p{L}\\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')||'section';
+    headings.forEach((heading,index)=>{
+      let id=heading.id||makeId(heading.textContent);
+      const base=id;
+      let suffix=2;
+      while(usedIds.has(id)||document.querySelectorAll('#'+CSS.escape(id)).length>1){
+        id=base+'-'+suffix++;
+      }
+      usedIds.add(id);
+      heading.id=id;
+      const item=document.createElement('li');
+      const link=document.createElement('a');
+      link.href='#'+id;
+      link.textContent=heading.textContent.trim();
+      item.append(link);
+      if(heading.tagName==='H2'||!currentH2){
+        list.append(item);
+        currentH2=item;
+        currentSublist=null;
+      }else{
+        if(!currentSublist){
+          currentSublist=document.createElement('ul');
+          currentH2.append(currentSublist);
+        }
+        currentSublist.append(item);
+      }
+    });
+    tocNav.replaceChildren(list);
+    articleToc.hidden=false;
+  }
 }
 
 const progress=$('#progress');
