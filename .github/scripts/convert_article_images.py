@@ -8,6 +8,7 @@ import sys
 
 import cairosvg
 from PIL import Image
+import rcssmin
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "assets" / "images" / "blog" / "articles"
@@ -33,6 +34,11 @@ def main() -> int:
             image.save(destination, "WEBP", quality=84, method=6)
         converted += 1
         print(f"{source.name} -> {destination.name}")
+    # Minify the mounted stylesheet (Hugo does not minify static assets).
+    stylesheet = PUBLIC / "assets" / "css" / "style.css"
+    if stylesheet.is_file():
+        stylesheet.write_text(rcssmin.cssmin(stylesheet.read_text(encoding="utf-8")), encoding="utf-8")
+
     # Generate a real ICO file so browsers do not fall back to a missing /favicon.ico.
     brand = ROOT / "assets" / "brand" / "larache-logo-source.png"
     if brand.is_file():
