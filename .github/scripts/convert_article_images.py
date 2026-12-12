@@ -89,18 +89,32 @@ def add_branding(image: Image.Image, title: str, logo: Image.Image) -> Image.Ima
     return image.convert("RGB")
 
 
+def create_fallback_svg(slug: str) -> None:
+    """Create a consistent editorial illustration when an article has no source artwork."""
+    SOURCE.mkdir(parents=True, exist_ok=True)
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101318"/><stop offset="1" stop-color="#292e36"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ff5429" stop-opacity=".42"/><stop offset="1" stop-color="#ff5429" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/><circle cx="850" cy="300" r="380" fill="url(#glow)"/>
+<g opacity=".12" stroke="#dce2e9"><path d="M0 100h1200M0 200h1200M0 300h1200M0 400h1200M0 500h1200M0 600h1200M150 0v675M300 0v675M450 0v675M600 0v675M750 0v675M900 0v675M1050 0v675"/></g>
+<g fill="none" stroke="#ff7043" stroke-width="10" opacity=".9"><rect x="660" y="125" width="360" height="360" rx="42"/><path d="M735 230h210M735 300h150M735 370h185"/></g>
+</svg>"""
+    (SOURCE / f"{slug}.svg").write_text(svg, encoding="utf-8")
+
+
 def main() -> int:
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    sources = sorted(SOURCE.glob("*.svg"))
     articles = sorted(CONTENT.glob("*.md"))
+    if not articles:
+        print(f"No Markdown articles found in {CONTENT}", file=sys.stderr)
+        return 1
+    for article in articles:
+        if not (SOURCE / f"{article.stem}.svg").is_file():
+            create_fallback_svg(article.stem)
+            print(f"Generated fallback artwork: {article.stem}.svg")
+    sources = sorted(SOURCE.glob("*.svg"))
     if not sources:
         print(f"No article SVG covers found in {SOURCE}", file=sys.stderr)
-        return 1
-    source_slugs = {item.stem for item in sources}
-    article_slugs = {item.stem for item in articles}
-    missing = sorted(article_slugs - source_slugs)
-    if missing:
-        print("Articles missing SVG cover artwork: " + ", ".join(missing), file=sys.stderr)
         return 1
 
     logo_png = cairosvg.svg2png(url=str(LOGO), output_width=320, output_height=320)
