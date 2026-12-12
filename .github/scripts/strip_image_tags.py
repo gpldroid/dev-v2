@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 
-PUBLIC = Path(__file__).resolve().parents[1] / "public"
+PUBLIC = Path(__file__).resolve().parents[2] / "public"
 IMAGE_ONLY_LINK = re.compile(r"(?is)<a\b[^>]*>\s*(?:<img\b[^>]*>\s*)+</a>")
 IMAGE_FIGURE = re.compile(r"(?is)<figure\b[^>]*>.*?</figure>")
 IMAGE_TAG = re.compile(r"(?is)<img\b[^>]*>")
