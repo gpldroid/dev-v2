@@ -51,3 +51,4 @@
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" $title "description" $description "inLanguage" "ar-MA" "isPartOf" (dict "@id" (printf "%s#website" site.BaseURL)) | jsonify | safeHTML }}</script>
 {{- end }}
 {{- end }}
+{{- end }}
