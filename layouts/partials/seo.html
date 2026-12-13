@@ -1,10 +1,18 @@
 {{- $description := .Params.seoDescription | default .Description | default .Summary | default site.Params.description -}}
 {{- $description = $description | plainify | htmlUnescape | strings.TrimSpace -}}
 {{- if gt (len $description) 160 -}}{{- $description = printf "%s…" (substr $description 0 159) -}}{{- end -}}
-{{- $seoTitle := .Params.seoTitle | default .Title | default site.Title -}}
-{{- if not (strings.Contains $seoTitle site.Title) -}}{{- $seoTitle = printf "%s | %s" $seoTitle site.Title -}}{{- end -}}
-{{- $seoTitle = $seoTitle | plainify | htmlUnescape | strings.TrimSpace -}}
-{{- if gt (len $seoTitle) 60 -}}{{- $seoTitle = printf "%s…" (substr $seoTitle 0 59) -}}{{- end -}}
+{{- $pageTitle := .Params.seoTitle | default .Title | default site.Title | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- $brandTitle := site.Title | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- $seoTitle := $pageTitle -}}
+{{- if not (strings.Contains $pageTitle $brandTitle) -}}
+  {{- $titleBudget := sub 60 (add (len $brandTitle) 3) -}}
+  {{- if gt (len $pageTitle) $titleBudget -}}
+    {{- $pageTitle = printf "%s…" (substr $pageTitle 0 (sub $titleBudget 1)) -}}
+  {{- end -}}
+  {{- $seoTitle = printf "%s | %s" $pageTitle $brandTitle -}}
+{{- else if gt (len $seoTitle) 60 -}}
+  {{- $seoTitle = printf "%s…" (substr $seoTitle 0 59) -}}
+{{- end -}}
 {{- $image := "/assets/brand/larache-logo-source.png" -}}
 {{- $imageWidth := 512 -}}{{- $imageHeight := 512 -}}
 {{- $imageAlt := printf "شعار %s" site.Title -}}
