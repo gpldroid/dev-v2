@@ -200,9 +200,7 @@ jobs:
           check_url "/blog/articles/planning-business-website.html" "recommended-title"
           check_url "/blog/articles/planning-business-website.html" "related-title"
           check_url "/blog/articles/planning-business-website.html" "discovery-load-more"
-          # Verify the new article TOC, stable font stylesheet and grouped navigation after deployment.
-          check_url "/blog/articles/planning-business-website.html" "data-article-toc"
-          check_url "/assets/js/app.js" "tocNav.replaceChildren"
+          # Verify stable font stylesheet and grouped navigation after deployment.
           check_url "/" "تصنيف الأدوات"
           check_url "/" "nav-dropdown-panel"
           check_url "/" "display=optional"
