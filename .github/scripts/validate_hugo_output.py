@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -250,8 +251,17 @@ if homepage_path.is_file():
 discovery_pages = 0
 for article_path in generated_articles:
     article_html = article_path.read_text(encoding="utf-8")
-    if "data-article-toc" in article_html or "محتويات المقال" in article_html:
-        fail(f"{article_path.name}: retired article TOC must not be rendered")
+    toc_match = re.search(r'<nav class="article-toc"[^>]*>(.*?)</nav>', article_html, re.DOTALL)
+    if not toc_match:
+        fail(f"{article_path.name}: article table of contents is missing")
+    else:
+        toc_ids = re.findall(r'href="#([^"]+)"', toc_match.group(1))
+        heading_ids = set(re.findall(r'<h[2-4][^>]*\\bid="([^"]+)"', article_html))
+        if not toc_ids:
+            fail(f"{article_path.name}: article table of contents has no section links")
+        for toc_id in toc_ids:
+            if toc_id not in heading_ids:
+                fail(f"{article_path.name}: TOC link target #{toc_id} does not match a heading ID")
     if "global-category-cloud" not in article_html:
         fail(f"{article_path.name}: global category cloud is missing")
     if "recommended-title" in article_html and "related-title" in article_html:

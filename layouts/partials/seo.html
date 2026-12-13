@@ -1,5 +1,10 @@
-{{- $description := .Description | default .Summary | default site.Params.description -}}
+{{- $description := .Params.seoDescription | default .Description | default .Summary | default site.Params.description -}}
 {{- $description = $description | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- if gt (len $description) 160 -}}{{- $description = printf "%s…" (substr $description 0 159) -}}{{- end -}}
+{{- $seoTitle := .Params.seoTitle | default .Title | default site.Title -}}
+{{- if not (strings.Contains $seoTitle site.Title) -}}{{- $seoTitle = printf "%s | %s" $seoTitle site.Title -}}{{- end -}}
+{{- $seoTitle = $seoTitle | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- if gt (len $seoTitle) 60 -}}{{- $seoTitle = printf "%s…" (substr $seoTitle 0 59) -}}{{- end -}}
 {{- $image := "/assets/brand/larache-logo-source.png" -}}
 {{- $imageWidth := 512 -}}{{- $imageHeight := 512 -}}
 {{- $imageAlt := printf "شعار %s" site.Title -}}
@@ -10,20 +15,21 @@
 {{- $imageURL := $image | absURL -}}
 {{- $author := site.Params.author -}}{{- with .Params.authors }}{{ $author = index . 0 }}{{ end -}}
 {{- $title := .Title | default site.Title -}}
+<title>{{ $seoTitle | htmlEscape }}</title>
 <meta name="description" content="{{ $description | htmlEscape }}">
 <meta name="author" content="{{ .Params.author | default $author | htmlEscape }}">
 <meta name="robots" content="{{ if .Draft }}noindex,nofollow{{ else }}index,follow,max-image-preview:large{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
 <meta property="og:locale" content="ar_MA"><meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ $title | htmlEscape }}"><meta property="og:description" content="{{ $description | htmlEscape }}">
+<meta property="og:title" content="{{ $seoTitle | htmlEscape }}"><meta property="og:description" content="{{ $description | htmlEscape }}">
 <meta property="og:url" content="{{ .Permalink }}"><meta property="og:image" content="{{ $imageURL }}">
 <meta property="og:image:secure_url" content="{{ $imageURL }}">
 <meta property="og:image:type" content="{{ if and .IsPage (eq .Section "blog") }}image/webp{{ else }}image/png{{ end }}">
 <meta property="og:image:width" content="{{ $imageWidth }}"><meta property="og:image:height" content="{{ $imageHeight }}">
 <meta property="og:image:alt" content="{{ $imageAlt | htmlEscape }}">
 <meta name="twitter:card" content="{{ if and .IsPage (eq .Section "blog") }}summary_large_image{{ else }}summary{{ end }}">
-<meta name="twitter:title" content="{{ $title | htmlEscape }}"><meta name="twitter:description" content="{{ $description | htmlEscape }}">
+<meta name="twitter:title" content="{{ $seoTitle | htmlEscape }}"><meta name="twitter:description" content="{{ $description | htmlEscape }}">
 <meta name="twitter:image" content="{{ $imageURL }}"><meta name="twitter:image:alt" content="{{ $imageAlt | htmlEscape }}">
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Title "description" site.Params.description "inLanguage" "ar-MA" "publisher" (dict "@id" (printf "%s#organization" site.BaseURL)) | jsonify | safeHTML }}</script>
 {{- if and .IsPage (not .IsHome) }}
@@ -34,9 +40,15 @@
   {{- else -}}{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" $title "item" .Permalink) -}}{{- end -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs | jsonify | safeHTML }}</script>
 {{- end }}
-{{- with .Params.structureddata }}
-<script type="application/ld+json">{{ . | safeHTML }}</script>
-{{- else }}{{- if and .IsPage (eq .Section "blog") }}
+{{- if .Params.structureddata }}
+<script type="application/ld+json">{{ .Params.structureddata | safeHTML }}</script>
+{{- else }}
+{{- if and .IsPage (eq .Section "blog") }}
 {{- $imageObject := dict "@type" "ImageObject" "url" $imageURL "width" $imageWidth "height" $imageHeight "caption" $imageAlt "representativeOfPage" true -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "@id" (printf "%s#article" $.Permalink) "headline" $.Title "description" $description "author" (dict "@type" "Person" "name" $author) "publisher" (dict "@type" "Organization" "@id" (printf "%s#organization" site.BaseURL) "name" site.Title "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("/assets/brand/larache-logo-source.png" | absURL) "width" 512 "height" 512)) "mainEntityOfPage" $.Permalink "datePublished" ($.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (($.Lastmod | default $.Date).Format "2006-01-02T15:04:05Z07:00") "inLanguage" "ar-MA" "image" $imageObject | jsonify | safeHTML }}</script>
-{{- end }}{{- end }}
+{{- else }}
+{{- if .IsPage }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" $title "description" $description "inLanguage" "ar-MA" "isPartOf" (dict "@id" (printf "%s#website" site.BaseURL)) | jsonify | safeHTML }}</script>
+{{- end }}
+{{- end }}
+{{- end }}
