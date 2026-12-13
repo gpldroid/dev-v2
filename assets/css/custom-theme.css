@@ -1,0 +1,162 @@
+/* Custom visual layer: charcoal + gold with restrained nature accents.
+   Loaded after style.css so the base theme remains untouched. */
+:root {
+  --custom-gold: #f5d76e;
+  --custom-gold-soft: #ffe9a8;
+  --custom-leaf: #55d6a0;
+  --custom-sky: #62c9f5;
+  --custom-clay: #ff987d;
+  --custom-lilac: #b7a0ff;
+  --custom-ink: #080b0d;
+}
+
+/* Headings: elegant gold highlights with readable solid-color fallbacks. */
+:where(h1, h2, .section-head h2, .page-intro h1, .discovery-heading h2) {
+  color: var(--custom-gold-soft);
+  text-wrap: balance;
+}
+:where(h1, .page-intro h1, .article-page .post h1) {
+  background: linear-gradient(105deg, #fff2c4 0%, #f5d76e 48%, #d8ae43 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:where(h2, .article-page .post h2, .article-page .content h2, .article-page .body h2) {
+  color: var(--custom-gold-soft) !important;
+  text-shadow: 0 1px 16px rgba(245, 215, 110, .10);
+}
+:where(h3, .article-page .post h3, .article-page .content h3, .article-page .body h3) {
+  color: #f4dca0;
+}
+:where(.section-head h2, .category-cloud-heading h2, .discovery-heading h2) {
+  position: relative;
+  display: inline-block;
+  padding-bottom: .55rem;
+}
+:where(.section-head h2, .category-cloud-heading h2, .discovery-heading h2)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18% 18%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--custom-gold), var(--custom-leaf), transparent);
+  opacity: .9;
+}
+
+/* Taxonomy chips: legible tinted surfaces, not low-contrast neon fills. */
+:where(.tag, .chips span, .category, .category-tag, .post-category, .article-category, .cloud-tag, .blog-page .count) {
+  color: #f3f5f6;
+  border: 1px solid rgba(98, 201, 245, .30);
+  background: linear-gradient(135deg, rgba(98, 201, 245, .13), rgba(98, 201, 245, .055));
+  border-radius: 999px;
+  font-weight: 700;
+}
+:where(.tag, .chips span, .category, .category-tag, .post-category, .article-category, .cloud-tag) {
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.category-cloud .cloud-tag:nth-child(4n + 1),
+.global-category-cloud .cloud-tag:nth-child(4n + 1) {
+  color: #c8f8df;
+  border-color: rgba(85, 214, 160, .42);
+  background: linear-gradient(135deg, rgba(40, 150, 103, .25), rgba(85, 214, 160, .08));
+}
+.category-cloud .cloud-tag:nth-child(4n + 2),
+.global-category-cloud .cloud-tag:nth-child(4n + 2) {
+  color: #d4efff;
+  border-color: rgba(98, 201, 245, .42);
+  background: linear-gradient(135deg, rgba(40, 130, 180, .25), rgba(98, 201, 245, .08));
+}
+.category-cloud .cloud-tag:nth-child(4n + 3),
+.global-category-cloud .cloud-tag:nth-child(4n + 3) {
+  color: #ffe0d5;
+  border-color: rgba(255, 152, 125, .42);
+  background: linear-gradient(135deg, rgba(180, 83, 61, .25), rgba(255, 152, 125, .08));
+}
+.category-cloud .cloud-tag:nth-child(4n),
+.global-category-cloud .cloud-tag:nth-child(4n) {
+  color: #f1e8ff;
+  border-color: rgba(183, 160, 255, .42);
+  background: linear-gradient(135deg, rgba(111, 82, 180, .25), rgba(183, 160, 255, .08));
+}
+:where(.tag, .chips span, .category, .category-tag, .post-category, .article-category):hover,
+.category-cloud .cloud-tag:hover,
+.global-category-cloud .cloud-tag:hover {
+  color: #fff;
+  border-color: var(--custom-gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, .24), rgba(85, 214, 160, .12));
+  transform: translateY(-2px);
+}
+.cloud-tag-featured,
+.global-category-cloud .cloud-tag-featured {
+  color: #fff0bd !important;
+  border-color: rgba(245, 215, 110, .65) !important;
+  background: linear-gradient(120deg, rgba(138, 101, 8, .42), rgba(212, 175, 55, .16)) !important;
+}
+
+/* Desktop and mobile top navigation: distinct, nature-inspired icon accents. */
+.header .navlinks > a,
+.header .mobile-nav > a,
+.header .nav-dropdown > summary {
+  gap: .5rem;
+}
+.header .navlinks > a::before,
+.header .mobile-nav > a::before,
+.header .nav-dropdown > summary::before {
+  display: inline-block;
+  flex: 0 0 auto;
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: .92em;
+  line-height: 1;
+}
+.header :is(.navlinks, .mobile-nav) a[href="/"]::before {
+  content: "\f015";
+  color: var(--custom-leaf);
+}
+.header :is(.navlinks, .mobile-nav) a[href$="/blog/"]::before {
+  content: "\f15c";
+  color: var(--custom-sky);
+}
+.header :is(.navlinks, .mobile-nav) a[href$="/contact.html"]::before {
+  content: "\f0e0";
+  color: var(--custom-clay);
+}
+.header .nav-dropdown.nav-tools > summary::before {
+  content: "\f121";
+  color: var(--custom-leaf);
+}
+.header .nav-dropdown:not(.nav-tools) > summary::before {
+  content: "\f0b1";
+  color: var(--custom-clay);
+}
+.header .nav-dropdown > summary > i {
+  color: var(--custom-gold);
+}
+.header .navlinks > a:hover::before,
+.header .mobile-nav > a:hover::before,
+.header .nav-dropdown > summary:hover::before {
+  filter: brightness(1.2) drop-shadow(0 0 5px currentColor);
+}
+.header .menu-btn {
+  color: var(--custom-sky);
+  border-color: rgba(98, 201, 245, .42);
+  box-shadow: 0 0 0 3px rgba(98, 201, 245, .06);
+}
+.header .menu-btn:hover,
+.header .menu-btn:focus-visible {
+  color: #d4f2ff;
+  border-color: var(--custom-sky);
+}
+
+/* Keep keyboard focus visible on every newly styled interactive element. */
+.header :is(a, button, summary):focus-visible,
+:where(.tag, .chips span, .category, .category-tag, .post-category, .article-category, .cloud-tag):focus-visible {
+  outline: 2px solid var(--custom-gold-soft);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.tag, .chips span, .category, .category-tag, .post-category, .article-category, .cloud-tag) {
+    transition: none;
+  }
+}
