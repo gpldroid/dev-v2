@@ -5,7 +5,7 @@
       <a href="{{ "/" | relURL }}">الرئيسية</a>
       {{ $toolPages := where site.RegularPages "Section" "tools" }}
       <details class="nav-dropdown nav-tools">
-        <summary>تصنيف الأدوات <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        الأدوات <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <div class="nav-dropdown-panel tools-dropdown-panel">
           {{ range slice (dict "key" "seo" "label" "أدوات SEO") (dict "key" "developer" "label" "أدوات المطورين") (dict "key" "blogger" "label" "أدوات Blogger") }}
             {{ $group := . }}
