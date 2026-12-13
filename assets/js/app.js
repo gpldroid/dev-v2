@@ -62,10 +62,10 @@ if(menu&&mobile){
 }
 
 /* Keep only one navigation dropdown open and dismiss it on outside click. */
-$('.header .nav-dropdown').forEach(dropdown=>{
+$$('.header .nav-dropdown').forEach(dropdown=>{
   dropdown.addEventListener('toggle',()=>{
     if(dropdown.open){
-      $('.header .nav-dropdown[open]').forEach(other=>{
+      $$('.header .nav-dropdown[open]').forEach(other=>{
         if(other!==dropdown)other.removeAttribute('open');
       });
     }
@@ -73,7 +73,7 @@ $('.header .nav-dropdown').forEach(dropdown=>{
 });
 document.addEventListener('click',event=>{
   if(!event.target.closest('.header .nav-dropdown')){
-    $('.header .nav-dropdown[open]').forEach(dropdown=>dropdown.removeAttribute('open'));
+    $$('.header .nav-dropdown[open]').forEach(dropdown=>dropdown.removeAttribute('open'));
   }
 });
 
