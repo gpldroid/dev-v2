@@ -13,7 +13,7 @@
 {{- if eq .Section "tools" }}
 <link rel="stylesheet" href="{{ "assets/css/tools.css" | relURL }}">
 {{- end }}
-{{- if eq .Section "blog" }}
+{{- if or .IsHome (eq .Section "blog") }}
 <link rel="stylesheet" href="{{ "assets/css/article-covers.css" | relURL }}">
 {{- end }}
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
