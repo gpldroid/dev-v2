@@ -207,6 +207,8 @@ if homepage_path.is_file():
         fail(f"homepage: expected {expected_homepage_cards} rendered article cards, found {actual_homepage_cards}")
     if "assets/css/article-covers.css" not in homepage_html:
         fail("homepage: article cover stylesheet is missing")
+    if 'class="btn btn-ghost homepage-articles-link" href="/blog/"' not in homepage_html:
+        fail("homepage: article archive link to /blog/ is missing")
     if "global-category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
         fail("homepage: global category cloud is missing")
     if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
