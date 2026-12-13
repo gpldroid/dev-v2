@@ -1,0 +1,11 @@
+{{- $page := . -}}
+{{- with $page.Fragments.Headings -}}
+<nav class="article-toc" aria-label="جدول محتويات المقال">
+  <details class="article-toc__details" open>
+    <summary class="article-toc__summary">جدول المحتويات</summary>
+    <div class="article-toc__links">
+      {{- $page.TableOfContents -}}
+    </div>
+  </details>
+</nav>
+{{- end -}}
