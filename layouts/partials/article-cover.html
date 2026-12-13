@@ -1,7 +1,21 @@
 {{- $page := .page -}}
 {{- $class := .class | default "article-cover" -}}
+{{- $image := "" -}}
 {{- with $page.Params.images -}}
-  {{- $image := index . 0 -}}{{- $loading := "lazy" -}}
+  {{- if reflect.IsSlice . -}}
+    {{- with index . 0 -}}{{ $image = . | strings.TrimSpace }}{{ end -}}
+  {{- else -}}
+    {{- $image = . | strings.TrimSpace -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $image -}}{{ with $page.Params.image }}{{ $image = . | strings.TrimSpace }}{{ end }}{{ end -}}
+{{- if $image -}}
+  {{- $loading := "lazy" -}}
   {{- if eq $class "article-hero-cover" }}{{ $loading = "eager" }}{{ end -}}
   <div class="{{ $class }}"><img src="{{ $image | relURL }}" alt="{{ $page.Params.image_alt | default (printf "غلاف توضيحي لمقال: %s" $page.Title) }}" width="{{ $page.Params.image_width | default 1200 }}" height="{{ $page.Params.image_height | default 675 }}" loading="{{ $loading }}" decoding="async"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }}></div>
+{{- else -}}
+  <div class="{{ $class }} article-cover-placeholder" role="img" aria-label="{{ printf "صورة توضيحية لمقال: %s" $page.Title }}">
+    <span class="article-cover-placeholder__mark" aria-hidden="true">LW</span>
+    <span class="article-cover-placeholder__title">{{ $page.Title }}</span>
+  </div>
 {{- end -}}
