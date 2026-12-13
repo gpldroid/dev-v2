@@ -10,6 +10,7 @@
         {{ with .Params.authors }}<p class="meta">بقلم: {{ index . 0 }}{{ with $.Params.categories }} · {{ delimit . "، " }}{{ end }}</p>{{ end }}
       </header>
       {{ partial "article-cover.html" (dict "page" . "class" "article-hero-cover") }}
+      {{ partial "table-of-contents.html" . }}
       <div class="content">{{ .Content }}</div>
     </article>
   {{ end }}
