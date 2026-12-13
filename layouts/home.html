@@ -1,3 +1,27 @@
 {{ define "main" }}
   {{ .Content }}
+
+  {{/* Render editorial cards in the Hugo template, not inside Markdown content. */}}
+  {{ with site.GetPage "/blog" }}
+    {{ $articles := .RegularPagesRecursive.ByDate.Reverse }}
+    {{ if gt (len $articles) 0 }}
+      <section class="section editorial-section" aria-labelledby="homepage-articles-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">مكتبة المقالات</span>
+            <h2 id="homepage-articles-title">مقالات تقنية عملية من واقع احتياجات المواقع</h2>
+            <p>أدلة عملية تغطي مجموعات الخدمات الست، مع صفحات مستقلة قابلة للمشاركة والفهرسة.</p>
+          </div>
+          <div class="grid services blog-article-grid homepage-article-grid">
+            {{ range first 6 $articles }}
+              {{ partial "article-card.html" . }}
+            {{ end }}
+          </div>
+          <div class="cta homepage-articles-cta">
+            <a class="btn btn-ghost homepage-articles-link" href="{{ .RelPermalink }}">عرض جميع المقالات</a>
+          </div>
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
 {{ end }}
