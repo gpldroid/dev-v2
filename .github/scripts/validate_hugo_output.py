@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import sys
 import json
-import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -208,14 +207,6 @@ if homepage_path.is_file():
         fail(f"homepage: expected {expected_homepage_cards} rendered article cards, found {actual_homepage_cards}")
     if "assets/css/article-covers.css" not in homepage_html:
         fail("homepage: article cover stylesheet is missing")
-    homepage_cover_dir = PUBLIC / "images" / "posts"
-    homepage_cover_sources = re.findall(r'<img\\b[^>]*\\bsrc=["\\']([^"\\']+)["\\']', homepage_html)
-    for source in homepage_cover_sources:
-        parsed_source = urlsplit(source)
-        if parsed_source.path.startswith("/images/posts/"):
-            cover_file = PUBLIC / unquote(parsed_source.path).lstrip("/")
-            if not cover_file.is_file():
-                fail(f"homepage: generated article cover is missing: {source}")
     if "global-category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
         fail("homepage: global category cloud is missing")
     if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
@@ -227,6 +218,16 @@ if homepage_path.is_file():
     homepage_parser = OutputParser()
     homepage_parser.feed(homepage_html)
     homepage_parser.close()
+    homepage_cover_sources = [
+        reference for reference in homepage_parser.refs
+        if urlsplit(reference).path.startswith("/images/posts/")
+    ]
+    for source in homepage_cover_sources:
+        cover_file = PUBLIC / unquote(urlsplit(source).path).lstrip("/")
+        if not cover_file.is_file():
+            fail(f"homepage: generated article cover is missing: {source}")
+    if len(homepage_cover_sources) != expected_homepage_cards:
+        fail(f"homepage: expected {expected_homepage_cards} article cover images, found {len(homepage_cover_sources)}")
     if not any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.preloaded_stylesheets):
         fail("homepage: Tajawal stylesheet should be preloaded")
     if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.preloaded_stylesheets):
