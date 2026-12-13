@@ -1,0 +1,52 @@
+{{- /*
+Build a static TOC for raw HTML headings (h2-h4), which Goldmark does not
+include in .Fragments. Preserve existing IDs and add stable, unique IDs
+to headings that do not have one. Fall back to Hugo's native Markdown TOC.
+*/ -}}
+{{- $page := . -}}
+{{- $content := $page.Content -}}
+{{- $items := slice -}}
+{{- $seen := newScratch -}}
+{{- $headings := findRE "(?s)<h[2-4][^>]*>.*?</h[2-4]>" $page.RawContent -}}
+{{- range $headings -}}
+  {{- $heading := . -}}
+  {{- $opening := index (findRE "(?s)^<h[2-4][^>]*>" $heading) 0 -}}
+  {{- $level := replaceRE "^<h([2-4]).*" "$1" $opening -}}
+  {{- $label := replaceRE "(?s)^<h[2-4][^>]*>|</h[2-4]>$" "" $heading -}}
+  {{- $label = plainify $label | strings.TrimSpace -}}
+  {{- $existing := findRE "id=\"[^\"]+\"" $opening -}}
+  {{- $id := "" -}}
+  {{- if $existing -}}
+    {{- $id = replaceRE "^id=\"|\"$" "" (index $existing 0) -}}
+  {{- else -}}
+    {{- $base := anchorize $label -}}
+    {{- if not $base -}}{{- $base = printf "section-%s" $level -}}{{- end -}}
+    {{- $count := $seen.Get $base -}}
+    {{- if $count -}}
+      {{- $count = add $count 1 -}}
+      {{- $id = printf "%s-%d" $base $count -}}
+    {{- else -}}
+      {{- $count = 1 -}}
+      {{- $id = $base -}}
+    {{- end -}}
+    {{- $seen.Set $base $count -}}
+    {{- $updated := replaceRE "^<h([2-4])" (printf "<h$1 id=\"%s\"" $id) $heading -}}
+    {{- $content = replace $content $heading $updated -}}
+  {{- end -}}
+  {{- if and $id $label -}}
+    {{- $items = $items | append (dict "id" $id "label" $label "level" $level) -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $items) 0 -}}
+  {{- $links := slice -}}
+  {{- range $items -}}
+    {{- $links = $links | append (printf "<li class=\"article-toc__level-%s\"><a href=\"#%s\">%s</a></li>" .level (.id | htmlEscape) (.label | htmlEscape)) -}}
+  {{- end -}}
+  {{- return (dict "content" $content "toc" (printf "<nav aria-label=\"روابط أقسام المقال\"><ul>%s</ul></nav>" (delimit $links "" ) | safeHTML)) -}}
+{{- else -}}
+  {{- $native := $page.TableOfContents -}}
+  {{- if and $page.Fragments.Headings (ne $native "") -}}
+    {{- return (dict "content" $content "toc" $native) -}}
+  {{- end -}}
+  {{- return (dict "content" $content "toc" "") -}}
+{{- end -}}
