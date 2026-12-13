@@ -256,7 +256,7 @@ for article_path in generated_articles:
         fail(f"{article_path.name}: article table of contents is missing")
     else:
         toc_ids = re.findall(r'href="#([^"]+)"', toc_match.group(1))
-        heading_ids = set(re.findall(r'<h[2-4][^>]*\\bid="([^"]+)"', article_html))
+        heading_ids = set(re.findall(r'<h[2-4][^>]*\bid="([^"]+)"', article_html))
         if not toc_ids:
             fail(f"{article_path.name}: article table of contents has no section links")
         for toc_id in toc_ids:
