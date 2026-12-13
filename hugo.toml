@@ -37,3 +37,9 @@ disableKinds = ["taxonomy", "term"]
 [minify]
   [minify.tdewolff.html]
     keepQuotes = true
+
+# Native Hugo table of contents for Markdown article headings.
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 4
+  ordered = false
