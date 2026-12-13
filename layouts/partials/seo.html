@@ -1,5 +1,5 @@
 {{- $description := .Params.seoDescription | default .Description | default .Summary | default site.Params.description -}}
-{{- $description = $description | plainify | htmlUnescape | strings.TrimSpace | htmlEscape -}}
+{{- $description = $description | plainify | htmlUnescape | strings.TrimSpace -}}
 {{- if gt (len $description) 160 -}}{{- $description = printf "%s…" (substr $description 0 159) -}}{{- end -}}
 {{- $seoTitle := .Params.seoTitle | default .Title | default site.Title -}}
 {{- if not (strings.Contains $seoTitle site.Title) -}}{{- $seoTitle = printf "%s | %s" $seoTitle site.Title -}}{{- end -}}
@@ -15,21 +15,21 @@
 {{- $imageURL := $image | absURL -}}
 {{- $author := site.Params.author -}}{{- with .Params.authors }}{{ $author = index . 0 }}{{ end -}}
 {{- $title := .Title | default site.Title -}}
-<title>{{ $seoTitle }}</title>
-<meta name="description" content="{{ $description }}">
+<title>{{ $seoTitle | htmlEscape }}</title>
+<meta name="description" content="{{ $description | htmlEscape }}">
 <meta name="author" content="{{ .Params.author | default $author | htmlEscape }}">
 <meta name="robots" content="{{ if .Draft }}noindex,nofollow{{ else }}index,follow,max-image-preview:large{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
 <meta property="og:locale" content="ar_MA"><meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ $seoTitle | htmlEscape }}"><meta property="og:description" content="{{ $description }}">
+<meta property="og:title" content="{{ $seoTitle | htmlEscape }}"><meta property="og:description" content="{{ $description | htmlEscape }}">
 <meta property="og:url" content="{{ .Permalink }}"><meta property="og:image" content="{{ $imageURL }}">
 <meta property="og:image:secure_url" content="{{ $imageURL }}">
 <meta property="og:image:type" content="{{ if and .IsPage (eq .Section "blog") }}image/webp{{ else }}image/png{{ end }}">
 <meta property="og:image:width" content="{{ $imageWidth }}"><meta property="og:image:height" content="{{ $imageHeight }}">
 <meta property="og:image:alt" content="{{ $imageAlt | htmlEscape }}">
 <meta name="twitter:card" content="{{ if and .IsPage (eq .Section "blog") }}summary_large_image{{ else }}summary{{ end }}">
-<meta name="twitter:title" content="{{ $seoTitle | htmlEscape }}"><meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:title" content="{{ $seoTitle | htmlEscape }}"><meta name="twitter:description" content="{{ $description | htmlEscape }}">
 <meta name="twitter:image" content="{{ $imageURL }}"><meta name="twitter:image:alt" content="{{ $imageAlt | htmlEscape }}">
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Title "description" site.Params.description "inLanguage" "ar-MA" "publisher" (dict "@id" (printf "%s#organization" site.BaseURL)) | jsonify | safeHTML }}</script>
 {{- if and .IsPage (not .IsHome) }}
