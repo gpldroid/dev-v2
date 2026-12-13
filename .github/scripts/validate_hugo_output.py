@@ -232,8 +232,8 @@ if homepage_path.is_file():
 discovery_pages = 0
 for article_path in generated_articles:
     article_html = article_path.read_text(encoding="utf-8")
-    if 'data-article-toc' not in article_html:
-        fail(f"{article_path.name}: article TOC container is missing")
+    if "data-article-toc" in article_html or "محتويات المقال" in article_html:
+        fail(f"{article_path.name}: retired article TOC must not be rendered")
     if "global-category-cloud" not in article_html:
         fail(f"{article_path.name}: global category cloud is missing")
     if "recommended-title" in article_html and "related-title" in article_html:
@@ -334,13 +334,12 @@ if tools_index.is_file():
                 fail(f"tools/{slug}/: tool application mount point is missing")
 
 
-# Validate that the client-side TOC builder is present for raw HTML headings.
+# Ensure the retired article TOC builder is not shipped; keep the shared app bundle.
 app_script_path = PUBLIC / "assets" / "js" / "app.js"
 if app_script_path.is_file():
     app_script = app_script_path.read_text(encoding="utf-8")
-    for marker in ("data-article-toc", "tocNav.replaceChildren", "heading.id=id"):
-        if marker not in app_script:
-            fail(f"assets/js/app.js: article TOC builder is missing {marker}")
+    if "tocNav.replaceChildren" in app_script or "data-article-toc" in app_script:
+        fail("assets/js/app.js: retired article TOC code is still present")
 else:
     fail("assets/js/app.js is missing from the generated site")
 

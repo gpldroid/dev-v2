@@ -100,8 +100,7 @@ node --check static/admin/supabase-config.js
 
 - القائمة العلوية في `layouts/partials/header.html` تعرض قائمة أدوات ديناميكية من `site.AllPages` مع تصنيفات `seo` و`developer` و`blogger`. لا تضف روابط الأدوات يدوياً في القالب.
 - قائمة «الخدمات» تجمع `/services.html` و`/platforms.html` و`/process.html` و`/pricing.html`؛ الأسعار وطريقة العمل ليستا روابط مستقلة في المستوى الأعلى.
-- TOC في `layouts/_default/single.html` يظهر في المقالات، ويُملأ من عناوين H2/H3 الموجودة في `.article-page .content` بواسطة `assets/js/app.js`. هذا ضروري لأن المقالات التاريخية تستخدم HTML خاماً لا يلتقطه Goldmark TOC دائماً.
-- معرّفات العناوين تُنشأ من النص Unicode (العربية والإنجليزية) وتُجعل فريدة دون تغيير permalinks المقالات.
+- فهرس «محتويات المقال» أزيل بطلب المستخدم بتاريخ 2026-12-13؛ لا تضف TOC إلى قوالب المقالات أو JavaScript/CSS ما لم يطلب المستخدم ذلك صراحة.
 - خط Tajawal في `layouts/partials/head.html` stylesheet متزامن مع `display=optional`؛ لا تعِد وضعه في media=print أو تفعيله لاحقاً من JavaScript حتى لا يحدث font swap/layout shift.
-- فاحص `.github/scripts/validate_hugo_output.py` يتحقق من وجود حاوية TOC ومولدها وروابط الأدوات في القائمة.
+- فاحص `.github/scripts/validate_hugo_output.py` يتحقق من غياب TOC من صفحات المقالات ومن ملف JavaScript، إضافة إلى روابط الأدوات في القائمة.
 - فاحص `.github/scripts/validate_site.py` يتسامح مع alias اسم الشعار التاريخي في legacy فقط، ويشير إلى `assets/brand/larache-logo-source.png` الحالي دون تغيير ملف العلامة.

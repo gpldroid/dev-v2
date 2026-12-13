@@ -233,3 +233,15 @@
 
 
 **بيانات التسليم:** PR #87 — https://github.com/gpldroid/dev-v2/pull/87 — commit `d70c01b21412aa9715f3ee71838c7e0b77bb5973` — workflow https://github.com/gpldroid/dev-v2/actions/runs/49038762441 — النشر ناجح بتاريخ 2026-12-12.
+
+
+## إزالة فهرس محتويات المقالات — 2026-12-13
+
+- [x] إزالة صندوق «محتويات المقال» من قالب المقالات بناءً على طلب المستخدم.
+- [x] حذف كود إنشاء الفهرس من JavaScript وأنماطه من CSS وإعداد Hugo الخاص بـTable of Contents.
+- [x] تحديث فاحص المخرجات ليتأكد من عدم ظهور TOC في HTML أو JavaScript.
+- [x] إزالة فحوص النشر الحي التي كانت تشترط ظهور TOC.
+- [x] تحديث README وCHANGELOG وPROJECT_CONTEXT وNEXT_SESSION وWORKLOG.
+- [ ] تشغيل CI، دمج التغيير، ونشر GitHub Pages والتحقق من صفحات المقالات.
+
+**الحفاظ على النطاق:** لا تغيير على نص المقالات أو عناوينها أو permalinks أو الخط أو القوائم أو الشعار أو AdSense أو Search Console أو Analytics أو Supabase/RLS.
