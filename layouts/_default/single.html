@@ -10,12 +10,6 @@
         {{ with .Params.authors }}<p class="meta">بقلم: {{ index . 0 }}{{ with $.Params.categories }} · {{ delimit . "، " }}{{ end }}</p>{{ end }}
       </header>
       {{ partial "article-cover.html" (dict "page" . "class" "article-hero-cover") }}
-      {{ if eq .Section "blog" }}
-        <details class="article-toc" data-article-toc open aria-label="فهرس محتويات المقال">
-          <summary><span>محتويات المقال</span><span class="toc-hint">انتقل مباشرة إلى القسم الذي تريده</span></summary>
-          <nav class="article-toc-nav" aria-label="روابط أقسام المقال">{{ .TableOfContents }}</nav>
-        </details>
-      {{ end }}
       <div class="content">{{ .Content }}</div>
     </article>
   {{ end }}
