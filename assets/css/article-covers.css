@@ -5,3 +5,38 @@
 .article-card-cover-link,.discovery-card-cover-link{display:block;margin-bottom:1rem}
 .article-page .article-hero-cover{max-width:100%;margin:1.25rem 0 1.75rem;aspect-ratio:16/9}
 @media(prefers-reduced-motion:reduce){.article-card-cover img,.discovery-card-cover img{transition:none}}
+
+/* Homepage editorial cards share the same validated cover pipeline as article listings. */
+.homepage-article-grid .article-card { min-width: 0; overflow: hidden; }
+.homepage-article-grid .article-card-cover { aspect-ratio: 16 / 9; }
+.article-cover-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212,175,55,.22), transparent 42%),
+    linear-gradient(135deg, #101820, #242016);
+}
+.article-cover-placeholder__mark {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 2px solid #d4af37;
+  border-radius: 18px;
+  color: #ffe69a;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.article-cover-placeholder__title {
+  max-width: 30ch;
+  color: #fff;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.5;
+}
