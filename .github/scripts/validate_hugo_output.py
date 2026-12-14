@@ -377,6 +377,8 @@ if portal_path.is_file():
             fail("admin/portal.js: GitHub OAuth provider is not configured")
         if 'redirectTo: window.location.origin + "/admin"' not in portal_script:
             fail("admin/portal.js: GitHub OAuth must return to the canonical /admin route")
+        if 'flowType: "pkce"' not in portal_script:
+            fail("admin/portal.js: Supabase OAuth must use the PKCE authorization-code flow")
         if "signInWithPassword" not in portal_script:
             fail("admin/portal.js: Supabase email/password authentication is not configured")
         if "diagnoseAuthTransport" not in portal_script or "AuthRetryableFetchError" not in portal_script:
