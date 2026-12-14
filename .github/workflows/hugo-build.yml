@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     name: Build and validate Hugo site
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -75,7 +75,7 @@ jobs:
   audit:
     name: Lighthouse mobile and desktop audit
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Download generated Hugo site
         uses: actions/download-artifact@v4
@@ -144,7 +144,7 @@ jobs:
     name: Deploy to GitHub Pages
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
