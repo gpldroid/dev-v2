@@ -28,7 +28,7 @@ const mountTabBar=()=>{
     <a href="/platforms.html" data-page="platforms.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>المنصات</span></a>
     <a href="/guides.html" data-page="guides.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>الأدلة</span></a>
     <a href="/blog/" data-page="blog/index.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>المقالات</span></a>
-    <a href="/contact.html" data-page="contact.html"><i class="fa-solid fa-message" aria-hidden="true"></i><span>تواصل</span></a>
+    <a href="/tools/" data-page="tools"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span>الأدوات</span></a>
   </nav>`;
   document.body.append(template.content.cloneNode(true));
   return $('.tab-bar');
