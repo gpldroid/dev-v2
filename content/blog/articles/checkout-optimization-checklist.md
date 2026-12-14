@@ -1,4 +1,5 @@
 ---
+date: "2026-11-20T09:00:00+00:00"
 title: "تقليل خطوات إتمام الطلب ومعالجة أسباب ترك السلة"
 description: "اختبر رحلة الدفع واكتشف العوائق التي تمنع إكمال الطلب."
 url: "/blog/articles/checkout-optimization-checklist.html"

@@ -1,4 +1,5 @@
 ---
+date: "2026-11-09T18:00:00+00:00"
 title: "إضافة ترويسات الأمان إلى GitHub Pages عبر Cloudflare Worker"
 description: "طبّق ترويسات HTTP على موقع ثابت مستضاف في GitHub Pages عبر Worker، مع اختبار CSP وحدود النشر وخطة تراجع."
 url: "/blog/articles/2026-12-14-cloudflare-worker-security-headers-github-pages.html"

@@ -1,4 +1,5 @@
 ---
+date: "2026-12-09T09:00:00+00:00"
 title: "نقل موقع إلى استضافة جديدة مع تقليل الانقطاع"
 description: "خطط للنسخ والاختبار وتحويل DNS وخطة الرجوع."
 url: "/blog/articles/website-hosting-migration-checklist.html"

@@ -1,4 +1,5 @@
 ---
+date: "2026-12-01T09:00:00+00:00"
 title: "معالجة تحذير المحتوى المختلط بعد تفعيل HTTPS"
 description: "حدد موارد HTTP التي تمنع الصفحة من العمل بأمان كامل."
 url: "/blog/articles/mixed-content-https-cleanup.html"

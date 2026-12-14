@@ -1,4 +1,5 @@
 ---
+date: "2026-11-30T09:00:00+00:00"
 title: "بناء روابط داخلية تساعد القارئ على اكتشاف الموضوعات"
 description: "اربط الأدلة والخدمات والصفحات المحورية ضمن مسار مفهوم."
 url: "/blog/articles/internal-linking-strategy-for-content.html"

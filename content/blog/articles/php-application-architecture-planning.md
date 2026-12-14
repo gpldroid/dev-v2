@@ -1,4 +1,5 @@
 ---
+date: "2026-12-02T18:00:00+00:00"
 title: "تخطيط تطبيق PHP قبل تصميم قاعدة البيانات"
 description: "حوّل المتطلبات إلى طبقات واضحة وحدود مسؤولية قابلة للاختبار."
 url: "/blog/articles/php-application-architecture-planning.html"

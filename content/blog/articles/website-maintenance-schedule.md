@@ -1,4 +1,5 @@
 ---
+date: "2026-12-10T09:00:00+00:00"
 title: "جدولة صيانة الموقع دون تعطيل الزوار"
 description: "نظم التحديثات والفحوص والنسخ الاحتياطي ومراقبة التوافر."
 url: "/blog/articles/website-maintenance-schedule.html"

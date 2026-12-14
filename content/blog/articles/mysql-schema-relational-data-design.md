@@ -1,4 +1,5 @@
 ---
+date: "2026-12-02T09:00:00+00:00"
 title: "تصميم جداول MySQL وعلاقات تحافظ على سلامة البيانات"
 description: "اختر المفاتيح والعلاقات والفهارس والقيود وفق البيانات."
 url: "/blog/articles/mysql-schema-relational-data-design.html"

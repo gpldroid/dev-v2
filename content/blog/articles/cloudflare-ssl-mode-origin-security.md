@@ -1,4 +1,5 @@
 ---
+date: "2026-11-22T18:00:00+00:00"
 title: "اختيار إعدادات SSL في Cloudflare وفهم وضع الاتصال"
 description: "افهم اتصال الزائر وCloudflare والخادم الأصلي."
 url: "/blog/articles/cloudflare-ssl-mode-origin-security.html"

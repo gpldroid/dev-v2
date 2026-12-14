@@ -1,4 +1,5 @@
 ---
+date: "2026-11-29T18:00:00+00:00"
 title: "تركيب شهادة HTTPS والتحقق من سلسلة الثقة"
 description: "طابق اسم النطاق وسلسلة الشهادة وآلية التجديد."
 url: "/blog/articles/https-certificate-installation-checklist.html"

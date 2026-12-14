@@ -1,4 +1,5 @@
 ---
+date: "2026-11-27T09:00:00+00:00"
 title: "ربط نطاق مخصص بموقع GitHub Pages"
 description: "اربط سجلات DNS وCNAME وتحقق من HTTPS."
 url: "/blog/articles/github-pages-custom-domain-dns.html"

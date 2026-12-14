@@ -1,4 +1,5 @@
 ---
+date: "2026-11-28T09:00:00+00:00"
 title: "نشر موقع HTML ثابت على GitHub Pages خطوة بخطوة"
 description: "اضبط مصدر النشر والفرع ومجلد الموقع وتحقق من الملفات."
 url: "/blog/articles/github-pages-static-site-deployment.html"

@@ -1,4 +1,5 @@
 ---
+date: "2026-12-08T18:00:00+00:00"
 title: "ترحيل محتوى موقع مع الحفاظ على الروابط والبيانات"
 description: "انقل الصفحات والوسائط والبيانات الوصفية مع خريطة تحويل دقيقة."
 url: "/blog/articles/website-content-migration-without-url-loss.html"

@@ -1,4 +1,5 @@
 ---
+date: "2026-12-08T09:00:00+00:00"
 title: "تصميم سياسة نسخ احتياطي يمكن استعادتها فعلاً"
 description: "حدد ما ينسخ ومتى وأين، واختبر الاستعادة دورياً."
 url: "/blog/articles/website-backup-and-restore-plan.html"

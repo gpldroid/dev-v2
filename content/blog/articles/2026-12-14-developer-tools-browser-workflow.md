@@ -1,4 +1,5 @@
 ---
+date: "2026-11-11T09:00:00+00:00"
 title: "أدوات المطورين في المتصفح: سير عمل أسرع لفحص الأكواد والبيانات"
 description: "كيف تختار أدوات تنسيق JSON وHTML وCSS وفحص SEO دون تعريض بيانات المشروع للخطر."
 url: "/blog/articles/2026-12-14-developer-tools-browser-workflow.html"

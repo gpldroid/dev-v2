@@ -1,4 +1,5 @@
 ---
+date: "2026-11-27T18:00:00+00:00"
 title: "حل مشكلة ظهور GitHub Pages دون CSS أو JavaScript"
 description: "شخّص مسارات الأصول والـ base path في مواقع المستودعات."
 url: "/blog/articles/github-pages-missing-assets-paths.html"

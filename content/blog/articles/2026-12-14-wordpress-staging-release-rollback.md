@@ -1,4 +1,5 @@
 ---
+date: "2026-11-18T09:00:00+00:00"
 title: "تحديث WordPress عبر بيئة Staging: الاختبار والنشر والتراجع"
 description: "خطط لتحديث WordPress والإضافات والقالب عبر بيئة تجريبية، واختبر الوظائف والبيانات ثم انشر مع نسخة قابلة للاستعادة."
 url: "/blog/articles/2026-12-14-wordpress-staging-release-rollback.html"

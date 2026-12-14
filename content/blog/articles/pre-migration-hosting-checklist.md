@@ -1,4 +1,5 @@
 ---
+date: "2026-12-03T18:00:00+00:00"
 title: "قائمة تجهيز موقع قبل تغيير مزود الاستضافة"
 description: "اجمع بيانات التشغيل والاختبارات وخطة الرجوع قبل النقل."
 url: "/blog/articles/pre-migration-hosting-checklist.html"

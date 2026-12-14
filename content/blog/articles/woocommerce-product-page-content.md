@@ -1,4 +1,5 @@
 ---
+date: "2026-12-12T18:00:00+00:00"
 title: "كتابة صفحة منتج تساعد العميل على الاختيار في WooCommerce"
 description: "دليل عملي لبناء صفحة منتج واضحة تشمل الصور والوصف والمواصفات والأسئلة الشائعة وتجربة الشراء."
 url: "/blog/articles/woocommerce-product-page-content.html"

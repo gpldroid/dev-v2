@@ -1,4 +1,5 @@
 ---
+date: "2026-12-13T18:00:00+00:00"
 title: "تشخيص بطء WordPress من القياس إلى السبب"
 description: "اعزل أسباب البطء في القالب والإضافات والصور والخادم."
 url: "/blog/articles/wordpress-performance-diagnostics.html"

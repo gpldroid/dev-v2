@@ -1,4 +1,5 @@
 ---
+date: "2026-11-19T18:00:00+00:00"
 title: "إنشاء مدونة Blogger بهوية تحريرية واضحة"
 description: "جهز الموضوع والجمهور والقالب والتنقل قبل أول مقال."
 url: "/blog/articles/blogger-editorial-blog-setup.html"

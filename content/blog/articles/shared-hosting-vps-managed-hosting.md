@@ -1,4 +1,5 @@
 ---
+date: "2026-12-06T18:00:00+00:00"
 title: "مقارنة استضافة مشتركة وVPS وخدمات الاستضافة المُدارة"
 description: "قارن التحكم والموارد والتكلفة والعبء التشغيلي."
 url: "/blog/articles/shared-hosting-vps-managed-hosting.html"

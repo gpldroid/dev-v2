@@ -1,4 +1,5 @@
 ---
+date: "2026-11-07T09:00:00+00:00"
 title: "إعداد علامات Robots في Blogger دون منع فهرسة المقالات"
 description: "افهم إعدادات robots.txt والعلامات الوصفية المخصصة في Blogger، واختبر أثرها قبل تطبيق قواعد قد تحجب صفحات مهمة."
 url: "/blog/articles/2026-12-14-blogger-custom-robots-meta-tags.html"

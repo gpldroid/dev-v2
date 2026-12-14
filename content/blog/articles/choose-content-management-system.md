@@ -1,4 +1,5 @@
 ---
+date: "2026-11-20T18:00:00+00:00"
 title: "اختيار نظام إدارة محتوى يناسب فريقك وميزانيتك"
 description: "قارن متطلبات التحرير والصيانة والملكية قبل اعتماد CMS."
 url: "/blog/articles/choose-content-management-system.html"

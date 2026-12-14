@@ -1,4 +1,5 @@
 ---
+date: "2026-12-10T18:00:00+00:00"
 title: "تأمين موقع ويب بخطوات دفاعية قابلة للتحقق"
 description: "قلل سطح الهجوم واحم الحسابات والبيانات والتبعيات."
 url: "/blog/articles/website-security-baseline.html"

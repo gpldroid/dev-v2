@@ -1,4 +1,5 @@
 ---
+date: "2026-11-23T09:00:00+00:00"
 title: "بناء تصنيفات ومجموعات محتوى تمنع الفوضى"
 description: "صمم تصنيفات ووسوماً تساعد القارئ وتحد من صفحات الأرشيف المتشابهة."
 url: "/blog/articles/content-taxonomy-editorial-structure.html"

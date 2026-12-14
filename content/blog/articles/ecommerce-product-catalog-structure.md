@@ -1,4 +1,5 @@
 ---
+date: "2026-11-25T09:00:00+00:00"
 title: "تنظيم كتالوج المنتجات لتسهيل البحث والمقارنة"
 description: "نظّم بيانات المنتجات والسمات والتصنيفات لمنع التكرار."
 url: "/blog/articles/ecommerce-product-catalog-structure.html"

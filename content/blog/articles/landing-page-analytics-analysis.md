@@ -1,4 +1,5 @@
 ---
+date: "2026-11-30T18:00:00+00:00"
 title: "تحليل صفحات الهبوط من مصدر الزيارة إلى الإجراء"
 description: "اربط مصدر الزيارة بتفاعل المستخدم والإجراء المطلوب."
 url: "/blog/articles/landing-page-analytics-analysis.html"
