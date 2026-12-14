@@ -1,0 +1,216 @@
+backend:
+  name: turbo-github
+  turbo_site_id: 5fba1a34-4fef-4a7b-9dc7-ea08c5adb632
+  branch: main
+
+site_url: https://larache.xyz
+display_url: https://larache.xyz
+publish_mode: editorial_workflow
+show_preview_links: false
+
+media_folder: static/uploads
+public_folder: /uploads/
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: blog_articles
+    label: مقالات المدونة
+    label_singular: مقال
+    folder: content/blog/articles
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: العنوان, name: title, widget: string }
+      - { label: تاريخ النشر, name: date, widget: datetime, default: "{{now}}" }
+      - { label: الوصف, name: description, widget: text }
+      - { label: الرابط الدائم, name: url, widget: string, required: false, hint: "لا تغيّر رابط مقال منشور دون إعداد تحويل مناسب." }
+      - { label: الكاتب, name: authors, widget: list, required: false }
+      - { label: التصنيفات, name: categories, widget: list, required: false }
+      - { label: الوسوم, name: tags, widget: list, required: false }
+      - { label: الصورة, name: image, widget: image, required: false }
+      - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: نوع المحتوى, name: type, widget: hidden, default: blog }
+      - { label: المحتوى, name: body, widget: markdown }
+
+  - name: guides
+    label: الأدلة التقنية
+    label_singular: دليل
+    folder: content/guides
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: العنوان, name: title, widget: string }
+      - { label: الوصف, name: description, widget: text }
+      - { label: الرابط الدائم, name: url, widget: string, required: false }
+      - { label: تاريخ النشر, name: date, widget: datetime, required: false }
+      - { label: الكاتب, name: authors, widget: list, required: false }
+      - { label: التصنيفات, name: categories, widget: list, required: false }
+      - { label: الوسوم, name: tags, widget: list, required: false }
+      - { label: الكلمات المفتاحية, name: keywords, widget: list, required: false }
+      - { label: الصورة, name: image, widget: image, required: false }
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: SEO Description, name: seoDescription, widget: text, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
+      - { label: بيانات Schema, name: structuredData, widget: text, required: false }
+      - { label: المحتوى, name: body, widget: markdown }
+
+  - name: services
+    label: صفحات الخدمات
+    label_singular: خدمة
+    folder: content/services
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: العنوان, name: title, widget: string }
+      - { label: الوصف, name: description, widget: text }
+      - { label: الرابط الدائم, name: url, widget: string, required: false }
+      - { label: الصورة, name: image, widget: image, required: false }
+      - { label: الكاتب, name: authors, widget: list, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
+      - { label: بيانات Schema, name: structuredData, widget: text, required: false }
+      - { label: المحتوى, name: body, widget: markdown }
+
+  - name: platforms
+    label: صفحات المنصات
+    label_singular: منصة
+    folder: content/platforms
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: العنوان, name: title, widget: string }
+      - { label: الوصف, name: description, widget: text }
+      - { label: الرابط الدائم, name: url, widget: string, required: false }
+      - { label: الصورة, name: image, widget: image, required: false }
+      - { label: الكاتب, name: authors, widget: list, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
+      - { label: بيانات Schema, name: structuredData, widget: text, required: false }
+      - { label: المحتوى, name: body, widget: markdown }
+
+  - name: site_pages
+    label: الصفحات
+    label_singular: صفحة
+    folder: content/pages
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: العنوان, name: title, widget: string }
+      - { label: الوصف, name: description, widget: text }
+      - { label: الرابط الدائم, name: url, widget: string, required: false }
+      - { label: الصورة, name: image, widget: image, required: false }
+      - { label: الكاتب, name: authors, widget: list, required: false }
+      - { label: الكلمات المفتاحية, name: keywords, widget: list, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
+      - { label: بيانات Schema, name: structuredData, widget: text, required: false }
+      - { label: المحتوى, name: body, widget: markdown }
+
+  - name: tools
+    label: أدوات الويب
+    label_singular: أداة
+    folder: content/tools
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: العنوان, name: title, widget: string }
+      - { label: الوصف, name: description, widget: text }
+      - { label: الرابط الدائم, name: url, widget: string, required: false }
+      - { label: Tool ID, name: tool, widget: string, required: false }
+      - { label: التصنيف, name: category, widget: string, required: false }
+      - { label: اسم التصنيف, name: category_label, widget: string, required: false }
+      - { label: الأيقونة, name: icon, widget: string, required: false }
+      - { label: الترتيب, name: weight, widget: number, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - label: إعدادات البناء
+        name: build
+        widget: object
+        required: false
+        fields:
+          - { label: إظهار في القوائم, name: list, widget: string, required: false }
+          - { label: إنشاء الصفحة, name: render, widget: string, required: false }
+      - { label: المحتوى, name: body, widget: markdown }
+
+  - name: site_indexes
+    label: الصفحات الرئيسية للأقسام
+    files:
+      - name: home
+        label: الصفحة الرئيسية
+        file: content/_index.md
+        fields:
+          - { label: العنوان, name: title, widget: string }
+          - { label: الوصف, name: description, widget: text }
+          - { label: SEO Title, name: seoTitle, widget: string, required: false }
+          - { label: SEO Description, name: seoDescription, widget: text, required: false }
+          - { label: الرابط, name: url, widget: string, required: false }
+          - { label: الصورة, name: image, widget: image, required: false }
+          - { label: Layout, name: layout, widget: string, required: false }
+          - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
+          - { label: بيانات Schema, name: structuredData, widget: text, required: false }
+          - { label: مسودة, name: draft, widget: boolean, required: false }
+          - { label: المحتوى, name: body, widget: markdown }
+      - name: blog_index
+        label: مقدمة المدونة
+        file: content/blog/_index.md
+        fields:
+          - { label: العنوان, name: title, widget: string }
+          - { label: الوصف, name: description, widget: text }
+          - { label: الرابط, name: url, widget: string, required: false }
+          - { label: المحتوى, name: body, widget: markdown, required: false }
+      - name: guides_index
+        label: مقدمة الأدلة
+        file: content/guides/_index.md
+        fields:
+          - { label: العنوان, name: title, widget: string }
+          - { label: الوصف, name: description, widget: text }
+          - label: إعدادات البناء
+            name: build
+            widget: object
+            required: false
+            fields:
+              - { label: إظهار في القوائم, name: list, widget: string, required: false }
+              - { label: إنشاء الصفحة, name: render, widget: string, required: false }
+          - { label: المحتوى, name: body, widget: markdown, required: false }
+      - name: pages_index
+        label: مقدمة الصفحات
+        file: content/pages/_index.md
+        fields:
+          - { label: العنوان, name: title, widget: string }
+          - { label: الوصف, name: description, widget: text }
+          - { label: المحتوى, name: body, widget: markdown, required: false }
+      - name: platforms_index
+        label: مقدمة المنصات
+        file: content/platforms/_index.md
+        fields:
+          - { label: العنوان, name: title, widget: string }
+          - { label: الوصف, name: description, widget: text }
+          - { label: المحتوى, name: body, widget: markdown, required: false }
+      - name: services_index
+        label: مقدمة الخدمات
+        file: content/services/_index.md
+        fields:
+          - { label: العنوان, name: title, widget: string }
+          - { label: الوصف, name: description, widget: text }
+          - { label: المحتوى, name: body, widget: markdown, required: false }
+      - name: tools_index
+        label: مقدمة الأدوات
+        file: content/tools/_index.md
+        fields:
+          - { label: العنوان, name: title, widget: string }
+          - { label: الوصف, name: description, widget: text }
+          - { label: الرابط, name: url, widget: string, required: false }
+          - { label: الكلمات المفتاحية, name: keywords, widget: list, required: false }
+          - { label: المحتوى, name: body, widget: markdown }

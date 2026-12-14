@@ -5,7 +5,7 @@
 ```text
 .
 ├── .github/
-│   ├── scripts/             # فحوص Hugo وجودة الموقع وتوليد إحصاءات الإدارة
+│   ├── scripts/             # فحوص Hugo وجودة الموقع
 │   └── workflows/           # بناء الموقع وفحوص الجودة ونشر GitHub Pages
 ├── archetypes/              # قوالب إنشاء محتوى Hugo
 ├── assets/
@@ -29,11 +29,9 @@
 │   ├── root-public/         # نسخ تاريخية من ملفات الجذر العامة
 │   └── *.html               # نسخ صفحات الموقع قبل الترحيل
 ├── static/
-│   ├── admin/               # بوابة الإدارة الموحدة وملفاتها
-│   ├── uploads/             # ملفات الوسائط العامة
+│   ├── admin/               # Decap CMS وconfig.yml
+│   ├── uploads/             # وسائط المحتوى الجديدة
 │   └── ...                  # CNAME وrobots وads وfavicon وmanifest وllms
-├── supabase/
-│   └── migrations/          # SQL migrations لقاعدة بيانات الإدارة
 ├── hugo.toml                # إعداد Hugo
 ├── README.md                # دليل المشروع
 ├── CHANGELOG.md             # سجل التغييرات
@@ -48,8 +46,8 @@
 | قوالب الصفحات | `layouts/` | تُستخدم أثناء بناء Hugo. |
 | CSS وJavaScript والصور | `assets/` | حافظ على المسارات العامة الحالية. |
 | الملفات العامة | `static/` | تنسخ إلى جذر مخرجات النشر. |
-| لوحة الإدارة | `static/admin/` | بوابة Supabase؛ لا يوجد CMS token-based نشط. |
-| مخطط قاعدة البيانات | `supabase/migrations/` | لا تضع أسراراً داخل migrations. |
+| لوحة الإدارة | `static/admin/` | Decap CMS مع GitHub Turbo وEditorial Workflow. |
+| تحرير المحتوى | `content/` + Decap CMS | تعديلات GitHub تمر عبر Pull Request. |
 | اختبارات المسارات | `legacy/` + `.github/scripts/` | HTML القديم مرجع regression وليس موقعاً ثانياً. |
 | توثيق التشغيل | `docs/` | الحالة الحالية في `PROJECT_STATUS.md`. |
 
@@ -59,7 +57,7 @@
 - لا تضع ملفات النشر في جذر المستودع؛ ضعها في `static/` كي تظهر في Pages artifact.
 - `sitemap.xml` يُولّد بواسطة Hugo؛ ملف sitemap التاريخي محفوظ للمقارنة فقط.
 - ملف `llms.txt` النشط موجود في `static/llms.txt`.
-- ملف Sveltia CMS القديم محفوظ في `docs/archive/` ولا يُنسخ إلى الموقع المنشور.
+- لا توجد ملفات CMS قديمة أو إعدادات مصادقة Supabase ضمن ملفات الإنتاج؛ واجهة الإدارة النشطة هي Decap CMS في `static/admin/`.
 - لا تغيّر المسارات القديمة أو إعدادات النطاق أو إعدادات Supabase ضمن عملية تنظيم الملفات دون سبب واختبارات منفصلة.
 
 ## مركز الأدوات

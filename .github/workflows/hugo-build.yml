@@ -47,11 +47,12 @@ jobs:
       - name: Remove embedded image markup from generated HTML
         run: python3 .github/scripts/strip_image_tags.py
 
-      - name: Ensure admin portal files are included in Pages output
+      - name: Verify Decap CMS files are included in Hugo output
         run: |
-          mkdir -p public/admin
-          cp -a static/admin/. public/admin/
-          python3 .github/scripts/generate_admin_stats.py
+          test -f public/admin/index.html
+          test -f public/admin/config.yml
+          grep -Fq "decap-cms@3.19.0/dist/decap-cms.js" public/admin/index.html
+          grep -Fq "name: turbo-github" public/admin/config.yml
 
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
@@ -161,17 +162,10 @@ jobs:
             fi
             rm -f "${output}"
           }
-          check_url "/admin" "GITHUB OAUTH"
-          check_url "/admin/" "githubLogin"
-          check_url "/admin/index.html" "emailLoginForm"
-          check_url "/admin/portal.html" "window.location.replace(\"/admin\")"
-          check_url "/admin/portal.js" "redirectTo: window.location.origin + \"/admin\""
-          check_url "/admin/portal.js" "provider: \"github\""
-          check_url "/admin/portal.js" "signInWithPassword"
-          check_url "/admin/portal.css" ".shell"
-          check_url "/admin/portal.js" "LARACHE_SUPABASE_CONFIG"
-          check_url "/admin/supabase-config.js" "LARACHE_SUPABASE_CONFIG"
-          check_url "/admin/site-stats.json" "articleCount"
+          check_url "/admin/" "decap-cms@3.19.0/dist/decap-cms.js"
+          check_url "/admin/index.html" "decap-cms@3.19.0/dist/decap-cms.js"
+          check_url "/admin/config.yml" "name: turbo-github"
+          check_url "/admin/config.yml" "publish_mode: editorial_workflow"
           # Public tools hub and every standalone tool route must be reachable after deployment.
           check_url "/" "ca-pub-6996931662051674"
           check_url "/" "adsbygoogle.js"
