@@ -338,7 +338,7 @@ else:
     try:
         admin_parser.feed(admin_html)
         admin_parser.close()
-        if "decap-cms@3.17.0/dist/decap-cms.js" not in admin_html:
+        if "decap-cms@3.19.0/dist/decap-cms.js" not in admin_html:
             fail("admin/index.html: Decap CMS 3.17.0 script is missing")
         if not admin_parser.title_text.strip():
             fail("admin/index.html: missing title element")
