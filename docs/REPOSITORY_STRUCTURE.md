@@ -5,7 +5,7 @@
 ```text
 .
 ├── .github/
-│   ├── scripts/             # فحوص Hugo وجودة الموقع وتوليد إحصاءات الإدارة
+│   ├── scripts/             # فحوص Hugo وجودة الموقع
 │   └── workflows/           # بناء الموقع وفحوص الجودة ونشر GitHub Pages
 ├── archetypes/              # قوالب إنشاء محتوى Hugo
 ├── assets/
@@ -29,11 +29,11 @@
 │   ├── root-public/         # نسخ تاريخية من ملفات الجذر العامة
 │   └── *.html               # نسخ صفحات الموقع قبل الترحيل
 ├── static/
-│   ├── admin/               # بوابة الإدارة الموحدة وملفاتها
+│   ├── admin/               # Decap CMS وconfig.yml
+│   ├── uploads/             # وسائط المحتوى الجديدة
 │   ├── uploads/             # ملفات الوسائط العامة
 │   └── ...                  # CNAME وrobots وads وfavicon وmanifest وllms
 ├── supabase/
-│   └── migrations/          # SQL migrations لقاعدة بيانات الإدارة
 ├── hugo.toml                # إعداد Hugo
 ├── README.md                # دليل المشروع
 ├── CHANGELOG.md             # سجل التغييرات
@@ -48,8 +48,8 @@
 | قوالب الصفحات | `layouts/` | تُستخدم أثناء بناء Hugo. |
 | CSS وJavaScript والصور | `assets/` | حافظ على المسارات العامة الحالية. |
 | الملفات العامة | `static/` | تنسخ إلى جذر مخرجات النشر. |
-| لوحة الإدارة | `static/admin/` | بوابة Supabase؛ لا يوجد CMS token-based نشط. |
-| مخطط قاعدة البيانات | `supabase/migrations/` | لا تضع أسراراً داخل migrations. |
+| لوحة الإدارة | `static/admin/` | Decap CMS مع GitHub Turbo وEditorial Workflow. |
+| تحرير المحتوى | `content/` + Decap CMS | تعديلات GitHub تمر عبر Pull Request. |
 | اختبارات المسارات | `legacy/` + `.github/scripts/` | HTML القديم مرجع regression وليس موقعاً ثانياً. |
 | توثيق التشغيل | `docs/` | الحالة الحالية في `PROJECT_STATUS.md`. |
 
