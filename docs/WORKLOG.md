@@ -1,3 +1,14 @@
+## 2026-12-14 — تأكيد تشغيل Decap CMS وتحديث توثيق المشروع
+
+- أكد مالك الموقع اختفاء خطأ قراءة config.yml بعد ضبط Config path في Decap Turbo إلى `static/admin/config.yml`.
+- أكد نجاح تسجيل الدخول إلى Decap Turbo وظهور واجهة CMS.
+- أكد نجاح تجربة تعديل مقال وحفظه.
+- الإعداد التشغيلي الموثق: Decap CMS 3.19.0، backend `turbo-github`، Site ID `5fba1a34-4fef-4a7b-9dc7-ea08c5adb632`، المستودع `gpldroid/dev-v2`، الفرع `main`.
+- تحديث README وCHANGELOG وADMIN_SETUP وPROJECT_CONTEXT وPROJECT_STATUS وCONTRIBUTING لتطابق التشغيل الحالي.
+- إزالة تعليمات الإدارة السابقة التي تصف Sveltia أو Supabase Auth أو GitHub PAT بوصفها متطلبات للوحة الحالية.
+- لم تُجرَ أي تغييرات على موارد Supabase الحية.
+- GitHub Pages هو مسار النشر المعتمد؛ حذف ملفات Cloudflare من Git لا يحذف موارد منشورة أو يغيّر DNS.
+
 # سجل العمل — Worklog
 
 **المشروع:** Larache Web Dev  
