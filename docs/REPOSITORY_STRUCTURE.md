@@ -31,9 +31,7 @@
 ├── static/
 │   ├── admin/               # Decap CMS وconfig.yml
 │   ├── uploads/             # وسائط المحتوى الجديدة
-│   ├── uploads/             # ملفات الوسائط العامة
 │   └── ...                  # CNAME وrobots وads وfavicon وmanifest وllms
-├── supabase/
 ├── hugo.toml                # إعداد Hugo
 ├── README.md                # دليل المشروع
 ├── CHANGELOG.md             # سجل التغييرات
@@ -59,7 +57,7 @@
 - لا تضع ملفات النشر في جذر المستودع؛ ضعها في `static/` كي تظهر في Pages artifact.
 - `sitemap.xml` يُولّد بواسطة Hugo؛ ملف sitemap التاريخي محفوظ للمقارنة فقط.
 - ملف `llms.txt` النشط موجود في `static/llms.txt`.
-- ملف Sveltia CMS القديم محفوظ في `docs/archive/` ولا يُنسخ إلى الموقع المنشور.
+- لا توجد ملفات CMS قديمة أو إعدادات مصادقة Supabase ضمن ملفات الإنتاج؛ واجهة الإدارة النشطة هي Decap CMS في `static/admin/`.
 - لا تغيّر المسارات القديمة أو إعدادات النطاق أو إعدادات Supabase ضمن عملية تنظيم الملفات دون سبب واختبارات منفصلة.
 
 ## مركز الأدوات
