@@ -1,93 +1,77 @@
-# إعداد لوحة إدارة Larache Web Dev
+# إعداد Decap CMS — Larache Web Dev
 
-## نقطة الدخول الوحيدة
+## البنية
 
-- افتح `https://larache.xyz/admin/`.
-- يعرض `/admin` و`/admin/` و`/admin/index.html` صفحة الدخول مباشرة من `static/admin/index.html`.
-- `/admin/portal.html` مسار قديم يحوّل تلقائياً إلى `/admin`؛ المسار الرسمي الوحيد هو `/admin` ويعتمد Supabase Auth.
-- لا ينبغي أن تظهر شاشة تطلب لصق GitHub Access Token عند فتح أي من مسارات الإدارة السابقة؛ أزيل Sveltia CMS من نقطة الدخول العامة لأنه كان ينشئ مسار مصادقة ثانياً مستقلاً.
+- عنوان لوحة الإدارة: https://larache.xyz/admin/
+- إصدار Decap CMS: 3.17.0.
+- مستودع المحتوى: gpldroid/dev-v2.
+- فرع النشر: main.
+- مصدر المحتوى: ملفات Hugo Markdown في content/.
+- سير العمل: Editorial Workflow عبر Pull Requests.
+- الوسائط الجديدة: static/uploads/، والرابط العام /uploads/.
 
-## طرق تسجيل الدخول
+لا يحتاج Decap CMS إلى Supabase Auth أو قاعدة بيانات مستقلة، ولا يحتوي المتصفح على GitHub PAT أو OAuth Client Secret.
 
-تدعم البوابة طريقتين مستقلتين للمصادقة عبر Supabase Auth: GitHub OAuth والبريد الإلكتروني مع كلمة المرور. في الحالتين، لا تُمنح صلاحية الإدارة إلا بعد مطابقة UUID المستخدم مع `public.admin_members`.
+## إعداد Decap Turbo (مطلوب قبل أول تسجيل دخول)
 
-1. في Supabase Dashboard > Authentication > Sign In / Providers > GitHub: فعّل المزود واحفظ GitHub Client ID وClient Secret.
-2. في إعدادات GitHub OAuth App اجعل Homepage URL هو https://larache.xyz، واجعل Authorization callback URL هو https://snkvsoevpqwmoflplhzh.supabase.co/auth/v1/callback (عنوان callback الخاص بـ Supabase، وليس مسار لوحة الإدارة).
-3. في Supabase Dashboard > Authentication > URL Configuration أضف العنوانين `https://larache.xyz/admin` و`https://larache.xyz/admin/` إلى Redirect URLs لضمان التوافق مع إعادة توجيه المسار.
-4. بعد الموافقة لدى GitHub، تعود الجلسة إلى `/admin`، ثم تتحقق البوابة من UUID المستخدم في public.admin_members. نجاح OAuth وحده لا يمنح صلاحية الإدارة.
-5. إذا ظهر تنبيه بأن المستخدم غير مضاف إلى admin_members، فتحقق من UUID حساب GitHub الذي أنشأه Supabase وأضفه يدوياً بالدور المناسب. لا تستبدل فحص UUID بفحص البريد الإلكتروني وحده.
+GitHub Pages يستضيف ملفات ثابتة ولا يوفر خادم OAuth. يستخدم المشروع backend الرسمي المستضاف من Decap Turbo.
 
-### تسجيل الدخول بالبريد الإلكتروني وكلمة المرور
+1. افتح https://decapcms.org/turbo/ وأنشئ حساباً.
+2. ثبّت Decap Turbo GitHub App على حساب GitHub الذي يملك المستودع، وامنحه الوصول إلى gpldroid/dev-v2 فقط.
+3. أنشئ Site جديداً في Turbo واختر GitHub.
+4. عيّن Repository إلى gpldroid/dev-v2 وBranch إلى main.
+5. اجعل Config path هو static/admin/config.yml.
+6. أضف Admin URL: https://larache.xyz/admin/
+7. انسخ Site ID (UUID) من Overview.
+8. افتح static/admin/config.yml واستبدل REPLACE_WITH_DECAP_TURBO_SITE_ID بالـUUID الحقيقي.
+9. ادعُ المحررين من Turbo، وتأكد من صلاحيات GitHub المناسبة.
+10. اختبر تسجيل الدخول والتحرير في /admin/ قبل إعلان اكتمال التفعيل.
 
-1. في Supabase Dashboard > Authentication > Sign In / Providers، تأكد من تفعيل مزود Email.
-2. أنشئ مستخدم البريد الإلكتروني من Authentication > Users، أو استخدم حساباً موجوداً سبق تعيين كلمة مرور له. شاشة البوابة لا تنشئ حسابات جديدة ولا تغيّر كلمات المرور.
-3. إذا كان تأكيد البريد الإلكتروني مفعلاً، أكمل التحقق من عنوان البريد قبل تسجيل الدخول.
-4. أضف UUID الخاص بهذا المستخدم إلى `public.admin_members` بالدور المناسب. لا تستخدم عنوان البريد وحده لمنح الصلاحيات.
-5. سجّل الدخول من نموذج البريد الإلكتروني في `/admin/`. تستخدم البوابة `signInWithPassword`، ثم تنفذ فحص العضوية نفسه المستخدم بعد GitHub OAuth.
+لا تضع Site ID في محادثة عامة إذا كنت لا ترغب بمشاركته؛ يمكن إدخاله مباشرة في الملف. لا تشارك GitHub tokens أو OAuth secrets.
 
-> ملاحظة: حساب البريد الإلكتروني الذي له UUID مختلف عن حساب GitHub لا يرث صلاحية الإدارة تلقائياً، حتى لو كان عنوان البريد متشابهاً. أضف UUID الصحيح إلى قائمة الإدارة بعد التحقق من هوية الحساب.
+## مجموعات المحتوى
 
-## إعداد Supabase
+| المجموعة | المسار |
+|---|---|
+| مقالات المدونة | content/blog/articles/ |
+| الأدلة التقنية | content/guides/ |
+| الخدمات | content/services/ |
+| المنصات | content/platforms/ |
+| الصفحات | content/pages/ |
+| أدوات الويب | content/tools/ |
+| الصفحة الرئيسية وفهارس الأقسام | ملفات _index.md المحددة في config.yml |
 
-المشروع الحالي معرف في `static/admin/supabase-config.js`. ملفات migrations التالية موجودة في المستودع؛ يجب مطابقة حالتها مع قائمة migrations المطبقة في Supabase Dashboard قبل اعتبار قاعدة البيانات متزامنة:
+حافظ على حقول Front Matter مثل url وlegacyHTML وstructuredData. عند تعديل محتوى منشور، لا تغيّر قيمة url الحالية دون إعداد تحويل مناسب؛ خصوصاً المقالات ذات الامتداد .html.
 
-- `supabase/migrations/20261211023013_admin_dashboard_setup.sql`
-- `supabase/migrations/20261211032739_lock_down_admin_table_grants.sql`
-- `supabase/migrations/20261211032755_restrict_rls_event_trigger_function.sql`
-- `supabase/migrations/20261211141751_register_larache_admin_accounts.sql` (تسجيل UUID حسابي الإدارة المعتمدين).
+## الصور والوسائط
 
-الجداول:
-- `public.admin_members`: قائمة أعضاء الإدارة والأدوار.
-- `public.admin_activity`: سجل نشاط البوابة.
+- ترفع الملفات الجديدة إلى static/uploads/.
+- تظهر الملفات المنشورة تحت /uploads/.
+- لا تنقل الصور الحالية من assets/ أو static/؛ روابطها الحالية مستخدمة في الموقع.
+- استخدم أسماء ملفات واضحة واضغط الصور قبل رفعها.
 
-يوثق سجل المشروع السابق أن حالة المشروع كانت `ACTIVE_HEALTHY` وأن RLS والسياسات والصلاحيات المقيدة كانت مفعلة وقت آخر تحقق. هذه ليست قراءة مباشرة للحالة الحالية؛ يجب إعادة فحص حالة المشروع وRLS والسياسات وAuth Redirect URLs من لوحة Supabase. لا تضع مفتاح `service_role` أو `sb_secret_...` في JavaScript أو HTML.
+## سير عمل التحرير والنشر
 
-لإضافة مسؤول:
-1. أنشئ المستخدم من Supabase Dashboard > Authentication > Users.
-2. انسخ UUID للمستخدم.
-3. أضف العضوية من SQL Editor مع أقل دور مناسب:
+1. افتح https://larache.xyz/admin/ وسجّل الدخول عبر Decap Turbo.
+2. اختر مجموعة المحتوى ثم أنشئ صفحة أو عدّل محتوى موجوداً.
+3. احفظ التغيير كمسودة أو أرسله للمراجعة.
+4. راجع Pull Request الذي ينشئه Decap في GitHub.
+5. انتظر نجاح Hugo build وفحوص جودة الموقع.
+6. ادمج Pull Request بعد المراجعة؛ GitHub Actions ينشر النسخة الجديدة من main.
 
-```sql
-insert into public.admin_members (user_id, role)
-values ('USER-UUID-HERE', 'admin')
-on conflict (user_id) do update set role = excluded.role;
-```
+## التشغيل المحلي
 
-الأدوار المدعومة: `owner` و`admin` و`editor` و`viewer`. لا تمنح `owner` إلا عند الضرورة.
+~~~bash
+hugo server
+~~~
 
-### حسابات الإدارة المسجلة حالياً
+يمكن اختبار واجهة الإدارة محلياً بعد إضافة عنوان التطوير إلى Admin URLs في Turbo. تذكّر أن Turbo سيقرأ ويكتب في المستودع البعيد والفرع المحدد في config.yml، حتى عند تشغيل الواجهة محلياً.
 
-تُدار الصلاحيات بواسطة UUID فقط، ولا يعتمد النظام على عنوان البريد لمنح دور إداري:
+## الأمان والحدود
 
-| الحساب | UUID | الدور |
-|---|---|---|
-| حساب البريد الإلكتروني وكلمة المرور | `51f1ab05-b090-43ff-ae47-24bc8fc58abc` | `admin` |
-| حساب GitHub OAuth | `87c30d53-828f-4495-a87f-a42400714a6c` | `admin` |
-
-تم حفظ هذين الحسابين في migration مستقلة قابلة لإعادة التنفيذ بأمان عبر `ON CONFLICT`. يجب إنشاء حساب Auth أولاً؛ الـ migration لا تنشئ كلمات مرور ولا تغيّر بيانات تسجيل الدخول. حساب البريد الإلكتروني مؤكد وله بيانات اعتماد كلمة مرور في Auth، بينما حساب GitHub OAuth يعتمد على مزود GitHub ولا يملك كلمة مرور بريدية محلية وفق حالة Auth الحالية.
-
-## إدارة محتوى الموقع
-
-المحتوى محفوظ في ملفات Markdown داخل GitHub، وليس في Supabase. بعد تسجيل الدخول إلى GitHub، افتح:
-<https://github.com/gpldroid/dev-v2/tree/main/content>
-
-يمكن تعديل الملفات عبر واجهة GitHub المعتادة مع الالتزام بمراجعة Pull Request وفحوص البناء قبل الدمج. لا تستخدم محرر Sveltia القديم ولا تلصق GitHub Personal Access Token في لوحة الموقع. إذا أُعيد اعتماد CMS مستقبلاً، فيجب ربطه بتدفق OAuth آمن وموحد قبل نشره، لا إعادة شاشة token كمسار دخول ثانٍ.
-
-## حدود النسخة الحالية
-
-- بوابة Supabase مسؤولة عن مصادقة مسؤول الموقع وعرض سجل النشاط.
-- تحرير المحتوى يتم من GitHub مباشرة بعد تسجيل الدخول إلى GitHub.
-- إحصاءات المقالات وأقسام المحتوى تُولّد آلياً من ملفات Markdown في كل عملية بناء، ولا تُعرض كأرقام ثابتة في JavaScript.
-- عند فشل قراءة عضوية المستخدم بسبب مشكلة شبكة/قاعدة بيانات، تعرض البوابة خطأ تحقق ولا تسجّل خروجه على أنه غير معتمد.
-- لا تُشارك كلمات المرور أو رموز الاستعادة أو GitHub tokens أو مفاتيح Supabase السرية في المحادثة أو المستودع.
-- Leaked Password Protection غير متاحة ضمن خطة Supabase المجانية الحالية وفق إعداد الحساب؛ لا تمنع تشغيل بقية مسارات المصادقة، ولا يلزم إجراء ترقية لإكمال هذه المراحل.
-
-
-## تشخيص تعذر إرسال تسجيل الدخول بالبريد
-
-تتعامل البوابة مع `AuthRetryableFetchError` و`Failed to fetch` كأخطاء اتصال، لا كبيانات دخول خاطئة. وتنفذ فحصاً فعلياً إلى `/auth/v1/health` حتى عندما يعيد `signInWithPassword` كائن `error` بدلاً من رمي استثناء.
-
-- إذا نجح فحص health وفشل تسجيل الدخول، افحص طلب `/auth/v1/token?grant_type=password` في Network؛ الاحتمالات تشمل حظر POST أو CORS preflight أو VPN/مانع الإعلانات/الشبكة.
-- إذا فشل health أيضاً، تحقق من DNS والاتصال بالنطاق `*.supabase.co` ومفتاح Publishable.
-- إذا أعادت Auth حالة 5xx، راجع سجلات Auth وإعداد Authentication → Sessions؛ لا تغيّر كلمة المرور أو عضوية `admin_members` لمعالجة خطأ شبكة.
-- لا تُرسل البريد أو كلمة المرور إلى سجلات التطبيق أو تقارير الأعطال.
+- لا توجد حاجة إلى جداول أو migrations في Supabase لتشغيل CMS.
+- إزالة ملفات Supabase الخاصة باللوحة من فرع Git لا تحذف بيانات المشروع الحي ولا تنفذ SQL عليه.
+- صلاحيات المحررين تُدار من Decap Turbo وGitHub.
+- Editorial Workflow يمر عبر Pull Requests ولا يعني النشر الفوري.
+- لا تحفظ GitHub PAT أو OAuth secrets داخل HTML أو JavaScript أو config.yml.
+- حافظ على روابط الموقع الحالية وحقول Front Matter عند التحرير.
