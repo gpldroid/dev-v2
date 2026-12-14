@@ -22,11 +22,22 @@ libraries explicit so CI and production do not silently move to newer releases.
 
 | Library | Pinned release | Current delivery |
 | --- | --- | --- |
+| Font Awesome Free | 6.5.2 | Self-hosted in `static/vendor/fontawesome.css` with embedded WOFF2; MIT/OFL/CC BY notices in `static/vendor/Font-Awesome-LICENSE.txt` |
+| Tajawal | Google Fonts upstream | Self-hosted in `static/vendor/tajawal.css` with embedded TTF weights; SIL OFL 1.1 notice in `static/vendor/Tajawal-OFL.txt` |
 | Decap CMS | 3.19.0 | jsDelivr in `static/admin/index.html` |
-| Font Awesome | 6.5.2 | cdnjs stylesheet in `layouts/partials/head.html` |
 | Prettier | 3.6.2 | jsDelivr, loaded on demand by `assets/js/tools.js` |
 | Terser | 5.43.1 | jsDelivr, loaded on demand by `assets/js/tools.js` |
-| Tajawal | Google Fonts CSS API | Google Fonts stylesheet in `layouts/partials/head.html` |
+
+Font Awesome and Tajawal no longer require Google Fonts or cdnjs requests. Their
+font payloads are embedded in local stylesheets, avoiding separate font requests
+and keeping their exact upstream licenses beside the vendored files.
+
+Decap CMS remains an explicitly version-pinned CDN application bundle. Prettier
+and Terser remain explicitly version-pinned and are fetched only when a visitor
+uses the formatting/minification tool. These packages are not copied from source
+repositories because their published browser bundles are generated release
+artifacts; copying source modules in their place would not be a compatible
+substitute for the currently used browser bundles.
 
 The JavaScript utilities in this repository intentionally use Node's built-in test
 runner and have no npm runtime or development dependencies. This keeps the test
@@ -45,7 +56,5 @@ suite install-free and avoids an unnecessary dependency tree.
    copy minified third-party code without recording its upstream version and
    license.
 
-> Note: the current browser libraries remain version-pinned external assets; this
-> inventory does not claim that those third-party distributions have been vendored
-> into the repository. The build-time Python dependencies are installed from the
-> pinned requirements file during CI.
+> Note: Decap CMS, Prettier, and Terser remain version-pinned external assets.
+> The font libraries are fully self-hosted in this repository.
