@@ -9,7 +9,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from datetime import datetime, timezone
-from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -339,13 +338,14 @@ else:
         admin_parser.feed(admin_html)
         admin_parser.close()
         if "decap-cms@3.19.0/dist/decap-cms.js" not in admin_html:
-            fail("admin/index.html: Decap CMS 3.17.0 script is missing")
+            fail("admin/index.html: Decap CMS 3.19.0 script is missing")
         if not admin_parser.title_text.strip():
             fail("admin/index.html: missing title element")
         if "name: turbo-github" not in admin_config:
             fail("admin/config.yml: GitHub Turbo backend is required")
-        if "turbo_site_id:" not in admin_config:
-            fail("admin/config.yml: turbo_site_id is required")
+        site_id_match = re.search(r"(?m)^\s*turbo_site_id:\s*([0-9a-fA-F-]{36})\s*$", admin_config)
+        if not site_id_match or not re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}", site_id_match.group(1)):
+            fail("admin/config.yml: turbo_site_id must be a valid Decap Turbo UUID")
         if "branch: main" not in admin_config:
             fail("admin/config.yml: backend must target main")
         if "publish_mode: editorial_workflow" not in admin_config:
