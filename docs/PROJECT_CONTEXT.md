@@ -35,7 +35,14 @@
 
 راجع `docs/REPOSITORY_STRUCTURE.md` للخريطة التفصيلية.
 
-## قالب صفحة 404\n\n- `layouts/404.html` هو مصدر صفحة الخطأ.\n- يرث القالب `layouts/_default/baseof.html` وبالتالي يستخدم Header وFooter والتنقل والموارد المشتركة.\n- `layouts/partials/seo.html` يضبط `noindex,nofollow` ويمنع canonical لهذه الصفحة.\n- يمنع فاحص البناء وجود `static/404.html` ويتحقق من علامات الهيكل المشترك في المخرجات.\n\n## إدارة المحتوى عبر Decap CMS
+## قالب صفحة 404
+
+- `layouts/404.html` هو مصدر صفحة الخطأ.
+- يرث القالب `layouts/_default/baseof.html` وبالتالي يستخدم Header وFooter والتنقل والموارد المشتركة.
+- `layouts/partials/seo.html` يضبط `noindex,nofollow` ويمنع canonical لهذه الصفحة.
+- يمنع فاحص البناء وجود `static/404.html` ويتحقق من علامات الهيكل المشترك في المخرجات.
+
+## إدارة المحتوى عبر Decap CMS
 
 - المسار الرسمي: /admin/ ويقدّم Decap CMS 3.19.0.
 - الإعداد: static/admin/config.yml، والbackend هو turbo-github.
