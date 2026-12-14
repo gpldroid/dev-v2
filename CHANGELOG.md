@@ -1,6 +1,6 @@
 ## [2026-12-14] — ترحيل لوحة الإدارة إلى Decap CMS
 
-- استبدال لوحة Supabase القديمة بـDecap CMS 3.17.0 في /admin/.
+- استبدال لوحة Supabase القديمة بـDecap CMS 3.19.0 في /admin/.
 - إعداد GitHub Turbo backend وEditorial Workflow للمراجعة عبر Pull Requests.
 - إضافة مجموعات المقالات والأدلة والخدمات والمنصات والصفحات والأدوات وفهارس الأقسام.
 - توجيه الوسائط الجديدة إلى static/uploads/ مع public path /uploads/.
