@@ -265,10 +265,24 @@ for article_path in generated_articles:
     if "global-category-cloud" not in article_html:
         fail(f"{article_path.name}: global category cloud is missing")
     if "recommended-title" in article_html and "related-title" in article_html:
-        if article_html.count("discovery-card") < 8:
+        sections = re.findall(
+            r'<section\b[^>]*class="[^"]*article-discovery[^"]*"[^>]*>(.*?)</section>',
+            article_html,
+            re.DOTALL,
+        )
+        if len(sections) != 2:
+            fail(f"{article_path.name}: expected separate recommendation and related-content sections")
+        for section in sections:
+            card_count = section.count("discovery-card")
+            load_more_count = section.count("discovery-load-more")
+            expected_controls = 1 if card_count > 4 else 0
+            if load_more_count != expected_controls:
+                fail(
+                    f"{article_path.name}: discovery section with {card_count} cards "
+                    f"must render {expected_controls} load-more control(s), found {load_more_count}"
+                )
+        if any(section.count("discovery-card") < 4 for section in sections):
             fail(f"{article_path.name}: both discovery sections must render at least four cards each")
-        if article_html.count("discovery-load-more") != 2:
-            fail(f"{article_path.name}: each discovery section must have its own load-more control")
         discovery_pages += 1
 if not discovery_pages:
     fail("blog articles: no page renders both recommendation and related-content sections")
