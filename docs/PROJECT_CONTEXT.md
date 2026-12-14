@@ -37,7 +37,7 @@
 
 ## إدارة المحتوى عبر Decap CMS
 
-- المسار الرسمي: /admin/ ويقدّم Decap CMS 3.17.0.
+- المسار الرسمي: /admin/ ويقدّم Decap CMS 3.19.0.
 - الإعداد: static/admin/config.yml، والbackend هو turbo-github.
 - يحتاج التشغيل إلى Site ID من Decap Turbo وإضافة https://larache.xyz/admin/ إلى Admin URLs.
 - Editorial Workflow يمرر التعديلات عبر Pull Requests للمراجعة.
