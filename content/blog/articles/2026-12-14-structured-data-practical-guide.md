@@ -1,7 +1,7 @@
 ---
 title: "البيانات المنظمة Schema: متى تستخدمها وكيف تختبرها"
 description: "شرح عملي لاختيار نوع Schema المناسب وتجنب البيانات المنظمة المضللة أو غير المطابقة للمحتوى."
-url: "/blog/articles/structured-data-practical-guide.html"
+url: "/blog/articles/2026-12-14-structured-data-practical-guide.html"
 authors: ["عماد لمراني"]
 categories: ["SEO"]
 type: blog
