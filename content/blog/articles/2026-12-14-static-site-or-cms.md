@@ -1,7 +1,7 @@
 ---
 title: "موقع ثابت أم نظام إدارة محتوى؟ كيف تختار التقنية المناسبة لمشروعك"
 description: "قارن بين المواقع الثابتة وأنظمة إدارة المحتوى من حيث التحديث والأمان والتكلفة والأداء قبل اتخاذ القرار."
-url: "/blog/articles/static-site-or-cms.html"
+url: "/blog/articles/2026-12-14-static-site-or-cms.html"
 authors: ["عماد لمراني"]
 categories: ["تطوير المواقع"]
 type: blog
