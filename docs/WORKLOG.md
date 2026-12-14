@@ -1,3 +1,10 @@
+## 2026-12-14 — إصلاح فشل Hugo Build بعد دمج 404
+
+- فشل workflow `Hugo build and GitHub Pages deployment` في خطوة `hugo --minify` بسبب YAML غير صالح في Front Matter لمقال `cloudflare-cache-rules-practical.md`.
+- السبب الجذري: `generate_article_images.py` كان يستبدل سطر `images:` فقط ويترك عناصر القائمة القديمة تحته، منتجاً مفتاحاً inline تتبعه عناصر YAML غير مسموح بها.
+- إصلاح السكربت لاستبدال كتلة `images` كاملة بما فيها عناصر القائمة المتداخلة.
+- لا تعديل على نص المقال أو المسار أو إعداد CMS.
+
 ## 2026-12-14 — إصلاح صفحة 404 ومراجعة بنية الواجهة
 
 - اكتُشف أن `static/404.html` كان يحتوي نسخة مستقلة قديمة من Header/Footer، بينما بقية صفحات Hugo تستخدم `layouts/partials/header.html` و`baseof.html`.

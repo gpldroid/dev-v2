@@ -142,7 +142,16 @@ def main():
         slug=article.stem; rel=f"/images/posts/{slug}.webp"
         make_cover(data,slug,OUTPUT/(slug+".webp")); made+=1
         front=m.group(1)
-        for key,line in (("images","images: ["+json.dumps(rel,ensure_ascii=False)+"]"),("image_alt","image_alt: "+json.dumps("غلاف توضيحي لمقال: "+str(data.get("title") or slug),ensure_ascii=False)),("image_width","image_width: 1200"),("image_height","image_height: 675")):
+        # Replace the entire YAML images value, including any indented list
+        # items. Replacing only the key line leaves stale list entries behind
+        # and makes the article front matter invalid YAML.
+        images_line="images: ["+json.dumps(rel,ensure_ascii=False)+"]"
+        images_pattern=r"(?ms)^images\s*:\s*(?:\[[^\n]*\]|[^\n]*)(?:\n[ \t]+-[^\n]*)*"
+        if re.search(images_pattern,front):
+            front=re.sub(images_pattern,lambda _:images_line,front,count=1)
+        else:
+            front=front+"\n"+images_line
+        for key,line in (("image_alt","image_alt: "+json.dumps("غلاف توضيحي لمقال: "+str(data.get("title") or slug),ensure_ascii=False)),("image_width","image_width: 1200"),("image_height","image_height: 675")):
             pattern=rf"(?m)^{key}\s*:.*$"
             front=re.sub(pattern,lambda _:line,front,count=1) if re.search(pattern,front) else front+"\n"+line
         updated="---\n"+front.strip()+"\n---\n"+raw[m.end():]
