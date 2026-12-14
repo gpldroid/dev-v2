@@ -1,7 +1,7 @@
 ---
 title: "أدوات المطورين في المتصفح: سير عمل أسرع لفحص الأكواد والبيانات"
 description: "كيف تختار أدوات تنسيق JSON وHTML وCSS وفحص SEO دون تعريض بيانات المشروع للخطر."
-url: "/blog/articles/developer-tools-browser-workflow.html"
+url: "/blog/articles/2026-12-14-developer-tools-browser-workflow.html"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
 type: blog
