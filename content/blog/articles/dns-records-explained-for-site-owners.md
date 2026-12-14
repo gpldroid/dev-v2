@@ -1,4 +1,5 @@
 ---
+date: "2026-11-24T09:00:00+00:00"
 title: "فهم سجلات DNS قبل تعديل النطاق"
 description: "افهم سجلات A وAAAA وCNAME وMX وTXT قبل تغيير المنطقة."
 url: "/blog/articles/dns-records-explained-for-site-owners.html"

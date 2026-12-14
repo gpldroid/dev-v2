@@ -1,4 +1,5 @@
 ---
+date: "2026-12-04T18:00:00+00:00"
 title: "تحليل أداء المقالات في Google Search Console وتحويل البيانات إلى قرارات"
 description: "خطوات عملية لفهم مرات الظهور والنقرات ونسبة CTR ومتوسط الموضع واكتشاف فرص تحسين المحتوى."
 url: "/blog/articles/search-console-content-performance-review.html"

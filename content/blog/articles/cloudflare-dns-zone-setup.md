@@ -1,4 +1,5 @@
 ---
+date: "2026-11-22T09:00:00+00:00"
 title: "إعداد DNS في Cloudflare دون تعطيل خدمات النطاق"
 description: "راجع سجلات الموقع والبريد والتحقق قبل تغيير Nameservers."
 url: "/blog/articles/cloudflare-dns-zone-setup.html"

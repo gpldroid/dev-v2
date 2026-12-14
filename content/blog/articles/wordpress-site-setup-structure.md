@@ -1,4 +1,5 @@
 ---
+date: "2026-12-14T18:00:00+00:00"
 title: "إعداد موقع WordPress بهيكل يسهل إدارته لاحقاً"
 description: "خطط للقالب والصفحات والإضافات والصلاحيات قبل نشر المحتوى."
 url: "/blog/articles/wordpress-site-setup-structure.html"

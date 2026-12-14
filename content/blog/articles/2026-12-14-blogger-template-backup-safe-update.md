@@ -1,4 +1,5 @@
 ---
+date: "2026-11-08T18:00:00+00:00"
 title: "تحديث قالب Blogger بأمان: النسخ الاحتياطي واختبار التغييرات"
 description: "احمِ قالب بلوجر قبل التعديل، واختبر HTML وCSS والودجات والروابط ثم انشر التغيير بخطة تراجع واضحة."
 url: "/blog/articles/2026-12-14-blogger-template-backup-safe-update.html"

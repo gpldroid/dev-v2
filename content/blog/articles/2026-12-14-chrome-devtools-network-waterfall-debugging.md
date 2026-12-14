@@ -1,4 +1,5 @@
 ---
+date: "2026-11-09T09:00:00+00:00"
 title: "تحليل Network Waterfall في Chrome DevTools لتشخيص بطء الموقع"
 description: "استخدم لوحة Network لتحديد الطلبات البطيئة والموارد المتكررة وأخطاء التحميل قبل تعديل الكود أو إعدادات التخزين المؤقت."
 url: "/blog/articles/2026-12-14-chrome-devtools-network-waterfall-debugging.html"

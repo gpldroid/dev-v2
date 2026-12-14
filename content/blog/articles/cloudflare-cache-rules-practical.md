@@ -1,4 +1,5 @@
 ---
+date: "2026-11-21T18:00:00+00:00"
 title: "ضبط Cloudflare Cache للمحتوى الثابت والديناميكي"
 description: "وازن بين سرعة الملفات الثابتة وصحة المحتوى المتغير."
 url: "/blog/articles/cloudflare-cache-rules-practical.html"

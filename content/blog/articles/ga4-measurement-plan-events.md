@@ -1,4 +1,5 @@
 ---
+date: "2026-11-26T09:00:00+00:00"
 title: "إعداد GA4 لقياس أحداث مفيدة بدل جمع زيارات فقط"
 description: "صمم أحداث قياس مرتبطة بأهداف الموقع واحترام الخصوصية."
 url: "/blog/articles/ga4-measurement-plan-events.html"

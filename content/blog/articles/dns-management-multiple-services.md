@@ -1,4 +1,5 @@
 ---
+date: "2026-11-23T18:00:00+00:00"
 title: "إدارة منطقة DNS عند استخدام أكثر من خدمة"
 description: "وثّق سجلات الموقع والبريد والتحقق وخدمات الطرف الثالث."
 url: "/blog/articles/dns-management-multiple-services.html"

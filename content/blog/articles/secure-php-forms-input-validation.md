@@ -1,4 +1,5 @@
 ---
+date: "2026-12-05T18:00:00+00:00"
 title: "حماية نماذج PHP من SQL Injection وCSRF"
 description: "تحقق من المدخلات واستخدم الاستعلامات المهيأة ورموز CSRF."
 url: "/blog/articles/secure-php-forms-input-validation.html"

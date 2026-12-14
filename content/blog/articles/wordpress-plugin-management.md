@@ -1,4 +1,5 @@
 ---
+date: "2026-12-14T09:00:00+00:00"
 title: "إدارة إضافات WordPress بأقل تعارض ومخاطر"
 description: "منهج اختيار إضافات WordPress وتحديثها ومراقبة أثرها الأمني والأدائي."
 url: "/blog/articles/wordpress-plugin-management.html"

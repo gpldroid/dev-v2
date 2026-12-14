@@ -1,4 +1,5 @@
 ---
+date: "2026-11-18T18:00:00+00:00"
 title: "تحسين أرشيف Blogger والروابط الداخلية"
 description: "نظم الأرشيف والتسميات واربط المقالات ذات الصلة."
 url: "/blog/articles/blogger-archive-internal-links.html"

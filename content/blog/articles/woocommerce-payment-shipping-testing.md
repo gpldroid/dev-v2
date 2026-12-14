@@ -1,4 +1,5 @@
 ---
+date: "2026-12-12T09:00:00+00:00"
 title: "فحص بوابة الدفع والشحن قبل نشر متجر WooCommerce"
 description: "اختبر الرسوم والبوابات والطلبات والاسترداد قبل الإطلاق."
 url: "/blog/articles/woocommerce-payment-shipping-testing.html"

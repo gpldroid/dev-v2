@@ -1,4 +1,5 @@
 ---
+date: "2026-12-13T09:00:00+00:00"
 title: "إعداد WooCommerce من المنتجات إلى إعدادات المتجر"
 description: "هيئ المنتجات والعملة والدفع والشحن ورسائل الطلبات."
 url: "/blog/articles/woocommerce-store-configuration.html"

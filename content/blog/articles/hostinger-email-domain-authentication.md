@@ -1,4 +1,5 @@
 ---
+date: "2026-11-29T09:00:00+00:00"
 title: "إعداد مصادقة البريد للنطاق مع Hostinger Mail: SPF وDKIM وDMARC"
 description: "شرح عملي لفهم سجلات SPF وDKIM وDMARC والتحقق منها عند استخدام بريد Hostinger دون إفساد سجلات DNS الأخرى."
 url: "/blog/articles/hostinger-email-domain-authentication.html"

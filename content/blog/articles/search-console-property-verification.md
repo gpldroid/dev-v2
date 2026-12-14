@@ -1,4 +1,5 @@
 ---
+date: "2026-12-05T09:00:00+00:00"
 title: "إضافة موقع إلى Google Search Console والتحقق من الملكية"
 description: "اختر نوع الخاصية وأثبت الملكية وراجع البيانات الأساسية."
 url: "/blog/articles/search-console-property-verification.html"

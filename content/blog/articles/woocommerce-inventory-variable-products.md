@@ -1,4 +1,5 @@
 ---
+date: "2026-12-11T18:00:00+00:00"
 title: "إدارة مخزون WooCommerce والمنتجات المتغيرة"
 description: "نظم المخزون والسمات والمتغيرات لتقليل أخطاء الطلب."
 url: "/blog/articles/woocommerce-inventory-variable-products.html"

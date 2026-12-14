@@ -1,4 +1,5 @@
 ---
+date: "2026-11-16T18:00:00+00:00"
 title: "تحسين سرعة الموقع: قائمة عملية قبل وبعد النشر"
 description: "خطوات قابلة للتنفيذ لتحسين تحميل الصفحات والصور والخطوط وJavaScript وقياس تجربة المستخدم."
 url: "/blog/articles/2026-12-14-website-performance-checklist.html"

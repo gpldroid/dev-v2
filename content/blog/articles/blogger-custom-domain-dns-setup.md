@@ -1,4 +1,5 @@
 ---
+date: "2026-11-19T09:00:00+00:00"
 title: "ربط نطاق خاص بمدونة Blogger والتحقق من DNS"
 description: "افهم متطلبات CNAME وA وتحقق من النطاق دون تعطيل البريد."
 url: "/blog/articles/blogger-custom-domain-dns-setup.html"

@@ -1,4 +1,5 @@
 ---
+date: "2026-11-28T18:00:00+00:00"
 title: "قراءة Search Console لتحويل تقارير البحث إلى قرارات"
 description: "حلل الظهور والنقرات والاستعلامات دون استنتاجات مضللة."
 url: "/blog/articles/google-search-console-performance-analysis.html"

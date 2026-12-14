@@ -1,4 +1,5 @@
 ---
+date: "2026-12-09T18:00:00+00:00"
 title: "اختيار بنية صفحات الموقع بما يخدم الزائر ومحركات البحث"
 description: "ابنِ هيكل تنقل واضحاً يربط الصفحات وفق احتياجات الجمهور."
 url: "/blog/articles/website-information-architecture.html"

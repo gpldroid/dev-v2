@@ -8,6 +8,8 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from datetime import datetime, timezone
+from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -123,10 +125,29 @@ LEGACY = ROOT / "legacy"
 source_html = sorted(LEGACY.rglob("*.html"))
 expected_urls: set[str] = set()
 article_sources = [p for p in source_html if p.relative_to(LEGACY).as_posix().startswith("blog/articles/")]
+markdown_articles = sorted((ROOT / "content" / "blog" / "articles").glob("*.md"))
+now_utc = datetime.now(timezone.utc)
+future_article_urls: set[str] = set()
+for article in markdown_articles:
+    raw = article.read_text(encoding="utf-8")
+    date_match = re.search(r'^date:\s*["\']?([^"\'\n]+)', raw, re.MULTILINE)
+    url_match = re.search(r'^url:\s*["\']([^"\']+)["\']', raw, re.MULTILINE)
+    if date_match and url_match:
+        try:
+            publication_date = datetime.fromisoformat(date_match.group(1).strip().replace("Z", "+00:00"))
+            if publication_date.tzinfo is None:
+                publication_date = publication_date.replace(tzinfo=timezone.utc)
+            if publication_date > now_utc:
+                future_article_urls.add(url_match.group(1))
+        except ValueError:
+            fail(f"{article.name}: invalid publication date")
 
 for source in source_html:
     relative = source.relative_to(LEGACY)
     output = PUBLIC / relative
+    legacy_url = f"/{relative.as_posix()}"
+    if legacy_url in future_article_urls:
+        continue
     if not output.is_file():
         fail(f"missing generated legacy route: /{relative.as_posix()}")
         continue
@@ -172,6 +193,8 @@ for source in source_html:
         target = PUBLIC / unquote(parts.path).lstrip("/")
         if parts.path.endswith("/") or not target.suffix:
             target = target / "index.html"
+        if parts.path in future_article_urls:
+            continue
         if not target.exists():
             fail(f"{relative.as_posix()}: broken generated local reference {raw}")
 
@@ -191,12 +214,16 @@ if tools_hub_path.is_file():
     expected_urls.add(expected_tools_canonical)
 
 generated_articles = list((PUBLIC / "blog" / "articles").glob("*.html")) if (PUBLIC / "blog" / "articles").is_dir() else []
-markdown_articles = sorted((ROOT / "content" / "blog" / "articles").glob("*.md"))
-if len(generated_articles) != len(markdown_articles):
-    fail(f"article count mismatch: {len(markdown_articles)} Markdown sources, {len(generated_articles)} Hugo outputs")
+published_markdown_articles = [article for article in markdown_articles if f"/blog/articles/{article.stem}.html" not in future_article_urls]
+if len(generated_articles) != len(published_markdown_articles):
+    fail(
+        f"article count mismatch: {len(published_markdown_articles)} currently published Markdown sources, "
+        f"{len(generated_articles)} Hugo outputs"
+    )
 
-# Include current Hugo Markdown articles as canonical pages, even when no legacy HTML snapshot exists.
-for article in markdown_articles:
+# Include published Hugo Markdown articles in the canonical URL inventory; future-dated
+# articles remain intentionally absent from public output and the sitemap until publication.
+for article in published_markdown_articles:
     expected_urls.add(f"{BASE}/blog/articles/{article.stem}.html")
  
 

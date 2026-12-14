@@ -1,4 +1,5 @@
 ---
+date: "2026-12-07T18:00:00+00:00"
 title: "فهم تجديد شهادات TLS ومراقبة تاريخ الانتهاء"
 description: "راقب التجديد والتنبيهات وسلامة الشهادة المثبتة."
 url: "/blog/articles/tls-certificate-renewal-monitoring.html"

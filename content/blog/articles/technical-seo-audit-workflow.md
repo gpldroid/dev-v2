@@ -1,4 +1,5 @@
 ---
+date: "2026-12-07T09:00:00+00:00"
 title: "مراجعة SEO تقنية تبدأ بالزحف والفهرسة لا بالتخمين"
 description: "اربط أخطاء الزحف والفهرسة بمشكلات حقيقية في الصفحات."
 url: "/blog/articles/technical-seo-audit-workflow.html"

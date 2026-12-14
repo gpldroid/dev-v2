@@ -1,4 +1,5 @@
 ---
+date: "2026-12-03T09:00:00+00:00"
 title: "تخطيط موقع شركة قبل كتابة أول سطر برمجي"
 description: "حوّل أهداف النشاط إلى خريطة صفحات ومتطلبات قابلة للاختبار."
 url: "/blog/articles/planning-business-website.html"
