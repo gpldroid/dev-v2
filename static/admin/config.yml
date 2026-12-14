@@ -1,7 +1,7 @@
 backend:
   name: turbo-github
   # Replace with the Site ID from Decap Turbo before enabling the CMS.
-  turbo_site_id: REPLACE_WITH_DECAP_TURBO_SITE_ID
+  turbo_site_id: f75ce1fa-c409-42b6-ad4a-9e494ee82c32
   branch: main
 
 site_url: https://larache.xyz
