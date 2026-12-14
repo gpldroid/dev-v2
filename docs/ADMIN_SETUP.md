@@ -3,8 +3,8 @@
 ## نقطة الدخول الوحيدة
 
 - افتح `https://larache.xyz/admin/`.
-- يحوّل `/admin/` و`/admin/index.html` تلقائياً إلى `/admin/portal.html`.
-- `/admin/portal.html` هي شاشة تسجيل الدخول الوحيدة وتعتمد Supabase Auth.
+- يعرض `/admin` و`/admin/` و`/admin/index.html` صفحة الدخول مباشرة من `static/admin/index.html`.
+- `/admin/portal.html` مسار قديم يحوّل تلقائياً إلى `/admin`؛ المسار الرسمي الوحيد هو `/admin` ويعتمد Supabase Auth.
 - لا ينبغي أن تظهر شاشة تطلب لصق GitHub Access Token عند فتح أي من مسارات الإدارة السابقة؛ أزيل Sveltia CMS من نقطة الدخول العامة لأنه كان ينشئ مسار مصادقة ثانياً مستقلاً.
 
 ## طرق تسجيل الدخول
@@ -12,9 +12,9 @@
 تدعم البوابة طريقتين مستقلتين للمصادقة عبر Supabase Auth: GitHub OAuth والبريد الإلكتروني مع كلمة المرور. في الحالتين، لا تُمنح صلاحية الإدارة إلا بعد مطابقة UUID المستخدم مع `public.admin_members`.
 
 1. في Supabase Dashboard > Authentication > Sign In / Providers > GitHub: فعّل المزود واحفظ GitHub Client ID وClient Secret.
-2. في إعدادات GitHub OAuth App اجعل Homepage URL هو https://larache.xyz، واجعل Authorization callback URL هو https://snkvsoevpqwmoflplhzh.supabase.co/auth/v1/callback (عنوان callback الخاص بـ Supabase، وليس صفحة /admin/portal.html).
-3. في Supabase Dashboard > Authentication > URL Configuration أضف https://larache.xyz/admin/portal.html إلى Redirect URLs.
-4. بعد الموافقة لدى GitHub، تعود الجلسة إلى /admin/portal.html، ثم تتحقق البوابة من UUID المستخدم في public.admin_members. نجاح OAuth وحده لا يمنح صلاحية الإدارة.
+2. في إعدادات GitHub OAuth App اجعل Homepage URL هو https://larache.xyz، واجعل Authorization callback URL هو https://snkvsoevpqwmoflplhzh.supabase.co/auth/v1/callback (عنوان callback الخاص بـ Supabase، وليس مسار لوحة الإدارة).
+3. في Supabase Dashboard > Authentication > URL Configuration أضف العنوانين `https://larache.xyz/admin` و`https://larache.xyz/admin/` إلى Redirect URLs لضمان التوافق مع إعادة توجيه المسار.
+4. بعد الموافقة لدى GitHub، تعود الجلسة إلى `/admin`، ثم تتحقق البوابة من UUID المستخدم في public.admin_members. نجاح OAuth وحده لا يمنح صلاحية الإدارة.
 5. إذا ظهر تنبيه بأن المستخدم غير مضاف إلى admin_members، فتحقق من UUID حساب GitHub الذي أنشأه Supabase وأضفه يدوياً بالدور المناسب. لا تستبدل فحص UUID بفحص البريد الإلكتروني وحده.
 
 ### تسجيل الدخول بالبريد الإلكتروني وكلمة المرور
@@ -23,13 +23,13 @@
 2. أنشئ مستخدم البريد الإلكتروني من Authentication > Users، أو استخدم حساباً موجوداً سبق تعيين كلمة مرور له. شاشة البوابة لا تنشئ حسابات جديدة ولا تغيّر كلمات المرور.
 3. إذا كان تأكيد البريد الإلكتروني مفعلاً، أكمل التحقق من عنوان البريد قبل تسجيل الدخول.
 4. أضف UUID الخاص بهذا المستخدم إلى `public.admin_members` بالدور المناسب. لا تستخدم عنوان البريد وحده لمنح الصلاحيات.
-5. سجّل الدخول من نموذج البريد الإلكتروني في `/admin/portal.html`. تستخدم البوابة `signInWithPassword`، ثم تنفذ فحص العضوية نفسه المستخدم بعد GitHub OAuth.
+5. سجّل الدخول من نموذج البريد الإلكتروني في `/admin/`. تستخدم البوابة `signInWithPassword`، ثم تنفذ فحص العضوية نفسه المستخدم بعد GitHub OAuth.
 
 > ملاحظة: حساب البريد الإلكتروني الذي له UUID مختلف عن حساب GitHub لا يرث صلاحية الإدارة تلقائياً، حتى لو كان عنوان البريد متشابهاً. أضف UUID الصحيح إلى قائمة الإدارة بعد التحقق من هوية الحساب.
 
 ## إعداد Supabase
 
-المشروع الحالي معرف في `static/admin/supabase-config.js`. تم تطبيق migrations التالية:
+المشروع الحالي معرف في `static/admin/supabase-config.js`. ملفات migrations التالية موجودة في المستودع؛ يجب مطابقة حالتها مع قائمة migrations المطبقة في Supabase Dashboard قبل اعتبار قاعدة البيانات متزامنة:
 
 - `supabase/migrations/20261211023013_admin_dashboard_setup.sql`
 - `supabase/migrations/20261211032739_lock_down_admin_table_grants.sql`
@@ -40,7 +40,7 @@
 - `public.admin_members`: قائمة أعضاء الإدارة والأدوار.
 - `public.admin_activity`: سجل نشاط البوابة.
 
-تم التحقق من مشروع Supabase `snkvsoevpqwmoflplhzh` بحالة `ACTIVE_HEALTHY`، ومن تفعيل RLS وسياسات الجداول وصلاحياتها المقيدة. مفتاح Publishable فقط موجود في الواجهة. لا تضع مفتاح `service_role` أو `sb_secret_...` في JavaScript أو HTML.
+يوثق سجل المشروع السابق أن حالة المشروع كانت `ACTIVE_HEALTHY` وأن RLS والسياسات والصلاحيات المقيدة كانت مفعلة وقت آخر تحقق. هذه ليست قراءة مباشرة للحالة الحالية؛ يجب إعادة فحص حالة المشروع وRLS والسياسات وAuth Redirect URLs من لوحة Supabase. لا تضع مفتاح `service_role` أو `sb_secret_...` في JavaScript أو HTML.
 
 لإضافة مسؤول:
 1. أنشئ المستخدم من Supabase Dashboard > Authentication > Users.

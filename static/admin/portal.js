@@ -123,7 +123,7 @@
       const { error } = await client.auth.signInWithOAuth({
         provider: "github",
         options: {
-          redirectTo: window.location.origin + "/admin/portal.html",
+          redirectTo: window.location.origin + "/admin",
           scopes: "read:user user:email"
         }
       });
