@@ -22,9 +22,9 @@
   - `services/`: صفحات الخدمات.
   - `platforms/`: صفحات المنصات.
   - `pages/`: الصفحات العامة والقانونية.
-- `layouts/`: قوالب Hugo والأجزاء المشتركة.
+- `layouts/`: قوالب Hugo والأجزاء المشتركة، بما فيها `layouts/404.html` الذي يرث `baseof.html`.
 - `assets/`: CSS وJavaScript والصور والخطوط وأصول العلامة التجارية.
-- `static/`: الملفات العامة التي تُنسخ كما هي إلى جذر النشر، وتشمل CNAME وrobots.txt وads.txt وfavicon وmanifest وllms.txt وملفات لوحة الإدارة.
+- `static/`: الملفات العامة التي تُنسخ كما هي إلى جذر النشر، وتشمل CNAME وrobots.txt وads.txt وfavicon وmanifest وllms.txt وملفات لوحة الإدارة. لا تضع صفحة 404 هنا؛ تُولّد من قالب Hugo.
 - `legacy/`: لقطات HTML القديمة وملفات الجذر العامة. هذه الملفات ليست مصدر النشر؛ يحتفظ بها المشروع كمرجع تاريخي ومجموعة regression للتحقق من المسارات والمحتوى المحلي.
 - `static/admin/`: واجهة Decap CMS وملف config.yml.
 - `static/uploads/`: وسائط المحتوى الجديدة.
@@ -35,7 +35,7 @@
 
 راجع `docs/REPOSITORY_STRUCTURE.md` للخريطة التفصيلية.
 
-## إدارة المحتوى عبر Decap CMS
+## قالب صفحة 404\n\n- `layouts/404.html` هو مصدر صفحة الخطأ.\n- يرث القالب `layouts/_default/baseof.html` وبالتالي يستخدم Header وFooter والتنقل والموارد المشتركة.\n- `layouts/partials/seo.html` يضبط `noindex,nofollow` ويمنع canonical لهذه الصفحة.\n- يمنع فاحص البناء وجود `static/404.html` ويتحقق من علامات الهيكل المشترك في المخرجات.\n\n## إدارة المحتوى عبر Decap CMS
 
 - المسار الرسمي: /admin/ ويقدّم Decap CMS 3.19.0.
 - الإعداد: static/admin/config.yml، والbackend هو turbo-github.
