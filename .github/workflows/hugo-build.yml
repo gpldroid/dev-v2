@@ -51,7 +51,7 @@ jobs:
         run: |
           test -f public/admin/index.html
           test -f public/admin/config.yml
-          grep -Fq "decap-cms@3.17.0/dist/decap-cms.js" public/admin/index.html
+          grep -Fq "decap-cms@3.19.0/dist/decap-cms.js" public/admin/index.html
           grep -Fq "name: turbo-github" public/admin/config.yml
 
       - name: Validate generated routes and SEO
@@ -162,8 +162,8 @@ jobs:
             fi
             rm -f "${output}"
           }
-          check_url "/admin/" "decap-cms@3.17.0/dist/decap-cms.js"
-          check_url "/admin/index.html" "decap-cms@3.17.0/dist/decap-cms.js"
+          check_url "/admin/" "decap-cms@3.19.0/dist/decap-cms.js"
+          check_url "/admin/index.html" "decap-cms@3.19.0/dist/decap-cms.js"
           check_url "/admin/config.yml" "name: turbo-github"
           check_url "/admin/config.yml" "publish_mode: editorial_workflow"
           # Public tools hub and every standalone tool route must be reachable after deployment.
