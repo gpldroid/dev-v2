@@ -11,7 +11,7 @@
 |---|---|---|
 | Hugo والموقع العام | قائم | لا تغييرات مقصودة على القوالب أو المسارات العامة ضمن ترحيل لوحة الإدارة. |
 | لوحة إدارة المحتوى | قيد الإعداد | Decap CMS 3.19.0 في /admin/ مع GitHub Turbo backend. |
-| المصادقة | تتطلب إعداداً خارج المستودع | إنشاء Site في Decap Turbo وإضافة Admin URL وSite ID. |
+| المصادقة | Site ID مضبوط؛ التحقق الخارجي متبقٍ | يلزم التأكد من وجود Site وربط GitHub App وإضافة Admin URL في Decap Turbo. |
 | سير عمل المحتوى | مهيأ في الكود | Editorial Workflow وPull Requests قبل النشر. |
 | الوسائط | مهيأة | static/uploads/ مع public path /uploads/. |
 | Supabase | خارج مسار CMS | لا يستخدم Decap CMS قاعدة بيانات الإدارة القديمة. |
@@ -29,7 +29,7 @@
 
 ## شرط التفعيل المتبقي
 
-إنشاء Site في Decap Turbo وربطه بمستودع gpldroid/dev-v2، وإضافة https://larache.xyz/admin/ إلى Admin URLs، ثم إدخال Site ID الحقيقي في static/admin/config.yml. لا يمكن اختبار تسجيل الدخول فعلياً قبل إتمام ذلك.
+تم إدخال Site ID الذي زوّد به مالك الموقع (`f75ce1fa-c409-42b6-ad4a-9e494ee82c32`) في `static/admin/config.yml`. المتبقي هو التحقق من أن هذا المعرف يعود إلى Site الصحيح في Decap Turbo، وأن GitHub App مرتبط بالمستودع `gpldroid/dev-v2` وأن `https://larache.xyz/admin/` مسجل ضمن Admin URLs. لا يمكن تأكيد المصادقة الفعلية قبل اختبار تسجيل الدخول من المتصفح.
 
 إزالة ملفات migrations من فرع Git لا تنفذ SQL ولا تحذف جداول أو مستخدمين من مشروع Supabase الحي. لم يتم إجراء أي تغيير على قاعدة البيانات أو RLS.
 
