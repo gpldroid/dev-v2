@@ -22,12 +22,13 @@ GitHub Pages يستضيف ملفات ثابتة ولا يوفر خادم OAuth. 
 4. عيّن Repository إلى gpldroid/dev-v2 وBranch إلى main.
 5. اجعل Config path هو static/admin/config.yml.
 6. أضف Admin URL: https://larache.xyz/admin/
-7. انسخ Site ID (UUID) من Overview.
-8. افتح static/admin/config.yml واستبدل REPLACE_WITH_DECAP_TURBO_SITE_ID بالـUUID الحقيقي.
-9. ادعُ المحررين من Turbo، وتأكد من صلاحيات GitHub المناسبة.
-10. اختبر تسجيل الدخول والتحرير في /admin/ قبل إعلان اكتمال التفعيل.
+7. انسخ Site ID (UUID) من Overview وتأكد أنه يطابق القيمة الموجودة في `static/admin/config.yml`:
+   `f75ce1fa-c409-42b6-ad4a-9e494ee82c32`.
+8. تأكد من أن Admin URL هو `https://larache.xyz/admin/` وأن GitHub App لديه وصول إلى المستودع.
+9. ادعُ المحررين من Turbo، وتأكد من صلاحياتهم.
+10. اختبر تسجيل الدخول وفتح المجموعات وحفظ مسودة تجريبية من `/admin/` قبل إعلان اكتمال التفعيل.
 
-لا تضع Site ID في محادثة عامة إذا كنت لا ترغب بمشاركته؛ يمكن إدخاله مباشرة في الملف. لا تشارك GitHub tokens أو OAuth secrets.
+Site ID معرف للموقع وليس رمز وصول؛ لا تشارك GitHub tokens أو OAuth secrets.
 
 ## مجموعات المحتوى
 
