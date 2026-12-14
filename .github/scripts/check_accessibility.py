@@ -44,7 +44,7 @@ class AccessibilityParser(HTMLParser):
             self.direction = data.get("dir", "").strip()
         elif tag == "meta" and data.get("http-equiv", "").lower() == "refresh":
             self.is_redirect = True
-            match = re.search(r"(?:^|;)\\s*url\\s*=\\s*['\\\"]?([^'\\\"]+)", data.get("content", ""), re.IGNORECASE)
+            match = re.search(r'(?:^|;)\s*url\s*=\s*["\']?([^;"\']+)', data.get("content", ""), re.IGNORECASE)
             if match:
                 self.redirect_target = match.group(1).strip()
         elif tag == "main":
