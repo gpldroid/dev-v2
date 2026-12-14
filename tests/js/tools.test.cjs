@@ -46,3 +46,11 @@ test("parseCSV rejects unclosed quoted fields", () => {
   const tools = loadTools();
   assert.throws(() => tools.parseCSV('name,note\nAli,"unfinished'), /اقتباس غير مغلقة/);
 });
+
+test("safeJSON prevents closing script tags while preserving valid JSON", () => {
+  const tools = loadTools();
+  const payload = { name: "</script><script>alert(1)</script>" };
+  const serialized = tools.safeJSON(payload);
+  assert.match(serialized, /\\\\u003c\\/script>/);
+  assert.deepEqual(JSON.parse(serialized), payload);
+});
