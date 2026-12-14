@@ -1,7 +1,7 @@
 ---
 title: "إعداد SEO لمدونة Blogger: العناوين والوصف والروابط والفهرسة"
 description: "اضبط أساسيات ظهور مدونة بلوجر في البحث مع الحفاظ على الروابط الصحيحة وتجنب التكرار."
-url: "/blog/articles/blogger-seo-setup.html"
+url: "/blog/articles/2026-12-14-blogger-seo-setup.html"
 authors: ["عماد لمراني"]
 categories: ["Blogger"]
 type: blog
