@@ -16,8 +16,8 @@
 - `assets/`: الأصول التي يعالجها Hugo.
 - `static/`: ملفات ثابتة تُنسخ إلى جذر الموقع المنشور، بما فيها `llms.txt` وملفات الإدارة.
 - `legacy/`: نسخ HTML القديمة وملفات الجذر العامة؛ لا تُنشر مباشرة، وتُستخدم كمرجع لاختبار الحفاظ على المسارات.
-- `static/admin/`: واجهة الإدارة وإعداد Supabase؛ إحصاءات المحتوى تُولّد داخل Pages artifact من ملفات Markdown الحالية.
-- `supabase/migrations/`: مخطط قاعدة بيانات بوابة الإدارة وسياسات RLS.
+- `static/admin/`: واجهة Decap CMS وإعداد GitHub Turbo.
+- `static/uploads/`: ملفات الوسائط الجديدة.
 - `.github/workflows/hugo-build.yml`: بناء Hugo والتحقق ورفع artifact ونشر Pages.
 - `.github/workflows/site-quality.yml`: فحوص جودة الموقع وملفات الإدارة.
 - `.github/scripts/validate_hugo_output.py`: التحقق من المسارات القديمة وHTML وcanonical والروابط وsitemap.
@@ -44,15 +44,17 @@
 
 لإضافة أداة: أنشئ صفحة ضمن `content/tools/`، أضف إعدادها إلى `assets/js/tools.js` وبطاقة إلى مركز الأدوات، وحدّث فحوص المسارات وSEO والتوثيق.
 
-## لوحة الإدارة
+## لوحة إدارة المحتوى
 
-توجد نقطة دخول واحدة معتمدة للإدارة:
+تعتمد لوحة الإدارة على **Decap CMS 3.17.0** وتعمل على https://larache.xyz/admin/. تُحرّر ملفات Hugo Markdown مباشرة في مستودع GitHub، مع Editorial Workflow لفتح Pull Requests ومراجعتها قبل النشر.
 
-- `/admin/` و`/admin/index.html` يحوّلان تلقائياً إلى `/admin/portal.html`.
-- `/admin/portal.html` هي شاشة الدخول الوحيدة، وتعتمد Supabase Auth وتتحقق من عضوية المستخدم في `admin_members` وتعرض سجل `admin_activity`.
-- أُزيلت نقطة دخول Sveltia التي كانت تطلب لصق GitHub Access Token من مسار الإدارة؛ لا ينبغي أن تظهر شاشة token عند فتح `/admin/`.
+- الواجهة والإعداد: `static/admin/index.html` و`static/admin/config.yml`.
+- المحتوى: ملفات Markdown داخل `content/`؛ لا تنقل المقالات إلى قاعدة بيانات.
+- الوسائط الجديدة: `static/uploads/` وتُعرض عبر `/uploads/`.
+- backend: Decap Turbo `turbo-github`؛ إعداد المستودع يتم من لوحة Turbo.
+- لا يعتمد المحرر على Supabase Auth ولا يطلب GitHub PAT في المتصفح.
 
-إدارة ملفات المحتوى تتم من مستودع GitHub بعد تسجيل الدخول إلى GitHub بالطريقة المعتادة. لا يُطلب من المستخدم لصق GitHub token في واجهة الموقع.
+**التفعيل:** أنشئ Site في Decap Turbo، اربطه بمستودع `gpldroid/dev-v2` والفرع `main`، وأضف `https://larache.xyz/admin/` إلى Admin URLs. انسخ Site ID إلى `turbo_site_id` في `static/admin/config.yml`. راجع [دليل الإعداد](docs/ADMIN_SETUP.md).
 
 ## تشغيل محلي
 
@@ -70,7 +72,6 @@ hugo server
 hugo --minify --destination public
 mkdir -p public/admin
 cp -a static/admin/. public/admin/
-python3 .github/scripts/generate_admin_stats.py
 python .github/scripts/validate_hugo_output.py
 python .github/scripts/validate_site.py
 ```
@@ -87,8 +88,6 @@ python3 -m http.server 8000 --directory public
 
 ```bash
 python .github/scripts/validate_hugo_output.py
-node --check static/admin/portal.js
-node --check static/admin/supabase-config.js
 ``
 
 راجع أيضاً نتائج GitHub Actions، ولا تعتبر نجاح بناء Hugo وحده إثباتاً لعمل تسجيل الدخول أو توفر المسارات على النطاق الحي.
@@ -120,14 +119,14 @@ node --check static/admin/supabase-config.js
 - GitHub Pages هو نظام نشر الملفات الثابتة الحالي.
 - **لا يوجد تكامل تشغيلي مع Cloudflare في مسار البناء أو النشر الحالي.** أي ذكر لـCloudflare في المقالات أو الأدلة هو محتوى تحريري فقط.
 - محتوى الموقع مصدره ملفات Markdown في GitHub؛ لا تُنقل المقالات إلى Supabase.
-- Supabase مخصص لهوية بوابة الإدارة وسجل نشاطها.
+- Decap Turbo يتولى المصادقة والوصول إلى GitHub؛ لا يحتاج CMS إلى Supabase.
 - لا يوجد مفتاح `service_role` أو secret في الواجهة؛ المفتاح Publishable يستخدم مع RLS.
 - حافظ على عناوين URL القديمة، خصوصاً مسارات المقالات المنتهية بـ `.html`.
 
 ## ملفات مرجعية
 
 - [سجل التغييرات](CHANGELOG.md)
-- [إعداد لوحة الإدارة](docs/ADMIN_SETUP.md)
+- [إعداد Decap CMS](docs/ADMIN_SETUP.md)
 - [حالة المشروع والخطوات المتبقية](docs/PROJECT_STATUS.md)
 - [سجل العمل](docs/WORKLOG.md)
 - [السياق التقني](docs/PROJECT_CONTEXT.md)
