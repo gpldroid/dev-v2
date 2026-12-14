@@ -2,7 +2,7 @@ name: Hugo build and GitHub Pages deployment
 
 on:
   push:
-    branches: ["main", "refactor/**", "feature/**", "fix/**", "perf/**"]
+    branches: ["main", "refactor/**", "feature/**", "fix/**", "perf/**", "quality/**", "quality-improvements"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -252,6 +252,11 @@ jobs:
             exit 1
           fi
           rm -f "${homepage}"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.8"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
