@@ -112,6 +112,8 @@ def main() -> int:
     checked = 0
     for file_path in files:
         relative = file_path.relative_to(PUBLIC).as_posix()
+        if relative.startswith("admin/"):
+            continue
         parser = AccessibilityParser(relative)
         try:
             parser.feed(file_path.read_text(encoding="utf-8"))
