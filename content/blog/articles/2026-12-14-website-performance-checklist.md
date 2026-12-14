@@ -1,7 +1,7 @@
 ---
 title: "تحسين سرعة الموقع: قائمة عملية قبل وبعد النشر"
 description: "خطوات قابلة للتنفيذ لتحسين تحميل الصفحات والصور والخطوط وJavaScript وقياس تجربة المستخدم."
-url: "/blog/articles/website-performance-checklist.html"
+url: "/blog/articles/2026-12-14-website-performance-checklist.html"
 authors: ["عماد لمراني"]
 categories: ["تطوير المواقع"]
 type: blog
