@@ -62,7 +62,7 @@ on conflict (user_id) do update set role = excluded.role;
 | الحساب | UUID | الدور |
 |---|---|---|
 | حساب البريد الإلكتروني وكلمة المرور | `51f1ab05-b090-43ff-ae47-24bc8fc58abc` | `admin` |
-| حساب GitHub OAuth | `87c30d53-828f-4495-a87f-a42400714a6c` | `admin` |
+| حساب GitHub OAuth | `f75ce1fa-c409-42b6-ad4a-9e494ee82c32` | `admin` |
 
 تم حفظ هذين الحسابين في migration مستقلة قابلة لإعادة التنفيذ بأمان عبر `ON CONFLICT`. يجب إنشاء حساب Auth أولاً؛ الـ migration لا تنشئ كلمات مرور ولا تغيّر بيانات تسجيل الدخول. حساب البريد الإلكتروني مؤكد وله بيانات اعتماد كلمة مرور في Auth، بينما حساب GitHub OAuth يعتمد على مزود GitHub ولا يملك كلمة مرور بريدية محلية وفق حالة Auth الحالية.
 
