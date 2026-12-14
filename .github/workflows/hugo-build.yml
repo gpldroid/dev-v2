@@ -161,13 +161,13 @@ jobs:
             fi
             rm -f "${output}"
           }
-          check_url "/admin/portal.html" "GITHUB OAUTH"
-          check_url "/admin/portal.html" "githubLogin"
-          check_url "/admin/portal.html" "emailLoginForm"
+          check_url "/admin" "GITHUB OAUTH"
+          check_url "/admin/" "githubLogin"
+          check_url "/admin/index.html" "emailLoginForm"
+          check_url "/admin/portal.html" "window.location.replace(\"/admin\")"
+          check_url "/admin/portal.js" "redirectTo: window.location.origin + \"/admin\""
           check_url "/admin/portal.js" "provider: \"github\""
           check_url "/admin/portal.js" "signInWithPassword"
-          check_url "/admin/index.html" "window.location.replace(\"/admin/portal.html\")"
-          check_url "/admin/" "window.location.replace(\"/admin/portal.html\")"
           check_url "/admin/portal.css" ".shell"
           check_url "/admin/portal.js" "LARACHE_SUPABASE_CONFIG"
           check_url "/admin/supabase-config.js" "LARACHE_SUPABASE_CONFIG"

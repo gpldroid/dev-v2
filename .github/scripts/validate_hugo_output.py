@@ -336,17 +336,28 @@ if stats_path.is_file():
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         fail(f"admin/site-stats.json: invalid or unreadable ({exc})")
 
-# /admin/ is the single canonical entry point and must forward to Supabase login.
+# /admin is the single canonical entry point and contains the Supabase login UI.
 admin_index_path = PUBLIC / "admin" / "index.html"
 if admin_index_path.is_file():
     admin_index = admin_index_path.read_text(encoding="utf-8")
-    if 'window.location.replace("/admin/portal.html")' not in admin_index:
-        fail("admin/index.html: must redirect to the unified Supabase portal")
+    if 'id="githubLogin"' not in admin_index or 'id="emailLoginForm"' not in admin_index:
+        fail("admin/index.html: canonical /admin entry point must contain the Supabase login UI")
+    if 'rel="canonical" href="https://larache.xyz/admin"' not in admin_index:
+        fail("admin/index.html: canonical URL must be https://larache.xyz/admin")
     if "sveltia-cms.js" in admin_index.lower():
         fail("admin/index.html: legacy token-based CMS entry point must not be published")
 
-# Validate the admin portal HTML entry point and same-origin dependencies.
-portal_path = PUBLIC / "admin" / "portal.html"
+# The former /admin/portal.html URL remains only as a compatibility redirect.
+legacy_portal_path = PUBLIC / "admin" / "portal.html"
+if legacy_portal_path.is_file():
+    legacy_portal = legacy_portal_path.read_text(encoding="utf-8")
+    if 'window.location.replace("/admin")' not in legacy_portal:
+        fail("admin/portal.html: legacy route must redirect to /admin")
+    if 'href="https://larache.xyz/admin"' not in legacy_portal:
+        fail("admin/portal.html: canonical URL must point to /admin")
+
+# Validate the canonical admin HTML entry point and same-origin dependencies.
+portal_path = admin_index_path
 if portal_path.is_file():
     portal = OutputParser()
     try:
@@ -354,23 +365,24 @@ if portal_path.is_file():
         portal.feed(portal_html)
         portal.close()
         if not portal.title_text.strip():
-            fail("admin/portal.html: missing title element")
+            fail("admin/index.html: missing title element")
         if 'id="githubLogin"' not in portal_html:
-            fail("admin/portal.html: GitHub OAuth sign-in button is missing")
+            fail("admin/index.html: GitHub OAuth sign-in button is missing")
         if 'id="emailLoginForm"' not in portal_html or 'id="email"' not in portal_html or 'id="password"' not in portal_html:
-            fail("admin/portal.html: email/password sign-in form is missing")
+            fail("admin/index.html: email/password sign-in form is missing")
         if 'type="email"' not in portal_html or 'autocomplete="current-password"' not in portal_html:
-            fail("admin/portal.html: email/password fields must use appropriate input types and autocomplete")
+            fail("admin/index.html: email/password fields must use appropriate input types and autocomplete")
         portal_script = (PUBLIC / "admin" / "portal.js").read_text(encoding="utf-8")
         if 'provider: "github"' not in portal_script:
             fail("admin/portal.js: GitHub OAuth provider is not configured")
+        if 'redirectTo: window.location.origin + "/admin"' not in portal_script:
+            fail("admin/portal.js: GitHub OAuth must return to the canonical /admin route")
         if "signInWithPassword" not in portal_script:
             fail("admin/portal.js: Supabase email/password authentication is not configured")
         if "diagnoseAuthTransport" not in portal_script or "AuthRetryableFetchError" not in portal_script:
             fail("admin/portal.js: Supabase transport failures must trigger an actionable health diagnostic")
         if "await diagnoseAuthTransport(error)" not in portal_script:
             fail("admin/portal.js: resolved and thrown auth transport errors must use the health diagnostic")
-
         if "تعذر التحقق من صلاحيات الحساب" not in portal_script:
             fail("admin/portal.js: database membership errors must not be treated as unknown users")
         if "loadSiteStats" not in portal_script or 'id="articleCount"' not in portal_html:
@@ -383,9 +395,9 @@ if portal_path.is_file():
             if parts.path.endswith("/") or not target.suffix:
                 target = target / "index.html"
             if not target.is_file():
-                fail(f"admin/portal.html: missing local dependency {raw}")
+                fail(f"admin/index.html: missing local dependency {raw}")
     except (OSError, UnicodeError) as exc:
-        fail(f"admin/portal.html: cannot parse portal HTML ({exc})")
+        fail(f"admin/index.html: cannot parse admin HTML ({exc})")
 
 # Validate the generated developer tools hub and all tool detail routes.
 tools_index = PUBLIC / "tools" / "index.html"
