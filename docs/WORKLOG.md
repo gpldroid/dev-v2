@@ -1,3 +1,14 @@
+## 2026-12-14 — إصلاح صفحة 404 ومراجعة بنية الواجهة
+
+- اكتُشف أن `static/404.html` كان يحتوي نسخة مستقلة قديمة من Header/Footer، بينما بقية صفحات Hugo تستخدم `layouts/partials/header.html` و`baseof.html`.
+- الحل المعتمد: صفحة 404 من `layouts/404.html` ترث `layouts/_default/baseof.html` لتستخدم التنقل المشترك للكمبيوتر والهاتف وFooter والموارد نفسها.
+- حذف مصدر التعارض `static/404.html` حتى لا يطغى على قالب Hugo.
+- ضبط SEO لصفحة 404 على `noindex,nofollow` ومنع canonical.
+- إضافة تحقق في `.github/scripts/validate_hugo_output.py` لفحص وجود Header والتنقل والقائمة السفلية وFooter والموارد المشتركة في 404 ومنع عودة الملف الثابت.
+- إضافة smoke test في نشر GitHub Pages للتحقق من محتوى صفحة 404 المنشورة.
+- تحديث README وCHANGELOG وPROJECT_STATUS وPROJECT_CONTEXT وREPOSITORY_STRUCTURE وQUALITY_AUDIT.
+- نطاق المراجعة: قوالب Hugo، ملف 404، فحوص الجودة والنشر، الوثائق، وإعدادات CMS. لم تُجر تغييرات على Decap Turbo أو Supabase أو DNS.
+
 ## 2026-12-14 — تأكيد تشغيل Decap CMS وتحديث توثيق المشروع
 
 - أكد مالك الموقع اختفاء خطأ قراءة config.yml بعد ضبط Config path في Decap Turbo إلى `static/admin/config.yml`.
