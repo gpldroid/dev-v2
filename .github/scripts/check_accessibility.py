@@ -2,6 +2,7 @@
 """Run practical, dependency-free accessibility checks against Hugo output."""
 from __future__ import annotations
 
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -20,6 +21,8 @@ class AccessibilityParser(HTMLParser):
         self.html_seen = False
         self.language = ""
         self.direction = ""
+        self.is_redirect = False
+        self.redirect_target = ""
         self.main_count = 0
         self.h1_count = 0
         self.labels: set[str] = set()
@@ -39,6 +42,11 @@ class AccessibilityParser(HTMLParser):
             self.html_seen = True
             self.language = data.get("lang", "").strip()
             self.direction = data.get("dir", "").strip()
+        elif tag == "meta" and data.get("http-equiv", "").lower() == "refresh":
+            self.is_redirect = True
+            match = re.search(r"(?:^|;)\\s*url\\s*=\\s*['\\\"]?([^'\\\"]+)", data.get("content", ""), re.IGNORECASE)
+            if match:
+                self.redirect_target = match.group(1).strip()
         elif tag == "main":
             self.main_count += 1
         elif tag == "h1":
@@ -82,6 +90,12 @@ class AccessibilityParser(HTMLParser):
     def finish(self) -> list[str]:
         if not self.html_seen or not self.language:
             self.errors.append(f"{self.relative}: document language is missing")
+        if self.is_redirect:
+            if not self.redirect_target:
+                self.errors.append(f"{self.relative}: refresh redirect has no target")
+            elif not (self.redirect_target.startswith("/") or self.redirect_target.startswith("https://larache.xyz/")):
+                self.errors.append(f"{self.relative}: refresh redirect target is outside the site")
+            return self.errors
         if self.direction != "rtl":
             self.errors.append(f"{self.relative}: expected RTL document direction")
         if self.main_count != 1:
