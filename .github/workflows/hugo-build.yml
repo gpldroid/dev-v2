@@ -38,10 +38,8 @@ jobs:
           hugo-version: "0.170.1"
           extended: true
 
-      - name: Install cover-generation dependencies
+      - name: Install pinned cover-generation dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-core
           python -m pip install --upgrade pip==25.0.1
           python -m pip install --requirement requirements-build.txt
 
