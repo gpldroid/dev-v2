@@ -19,7 +19,7 @@
 ## 2026-12-14 — استبدال لوحة الإدارة بـDecap CMS
 
 - بدء الترحيل على الفرع feature/decap-cms-admin دون تعديل main.
-- اعتماد Decap CMS 3.17.0 على /admin/ مع backend الرسمي turbo-github.
+- اعتماد Decap CMS 3.19.0 على /admin/ مع backend الرسمي turbo-github.
 - إعداد Editorial Workflow ومجموعات محتوى Hugo ووسائط static/uploads/.
 - إزالة ملفات واجهة Supabase القديمة ومولد إحصاءات لوحة الإدارة وملفات migrations المرتبطة بها من فرع التنفيذ.
 - تحديث فحوص البناء والنشر لتتحقق من ملفات Decap.
