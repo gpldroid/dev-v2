@@ -1,7 +1,7 @@
 ---
 title: "فحص SEO التقني للموقع: خطوات مرتبة لاكتشاف المشاكل"
 description: "راجع قابلية الزحف والفهرسة وCanonical وSitemap والروابط والأداء قبل الاستثمار في نشر محتوى جديد."
-url: "/blog/articles/technical-seo-audit.html"
+url: "/blog/articles/2026-12-14-technical-seo-audit.html"
 authors: ["عماد لمراني"]
 categories: ["SEO"]
 type: blog
