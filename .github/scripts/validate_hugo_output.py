@@ -110,7 +110,7 @@ def fail(message: str) -> None:
 
 def count_discovery_cards(section: str) -> int:
     """Count article cards by the exact discovery-card class token."""
-    pattern = r'<article\b[^>]*\bclass="[^"]*(?<![\\w-])discovery-card(?![\\w-])[^"]*"[^>]*>'
+    pattern = r'<article\b[^>]*\bclass="[^"]*(?<![\w-])discovery-card(?![\w-])[^"]*"[^>]*>'
     return len(re.findall(pattern, section))
 
 
