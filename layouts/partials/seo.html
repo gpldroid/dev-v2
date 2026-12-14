@@ -26,8 +26,10 @@
 <title>{{ $seoTitle | htmlEscape }}</title>
 <meta name="description" content="{{ $description | htmlEscape }}">
 <meta name="author" content="{{ .Params.author | default $author | htmlEscape }}">
-<meta name="robots" content="{{ if .Draft }}noindex,nofollow{{ else }}index,follow,max-image-preview:large{{ end }}">
+<meta name="robots" content="{{ if or .Draft (eq .Kind "404") }}noindex,nofollow{{ else }}index,follow,max-image-preview:large{{ end }}">
+{{- if ne .Kind "404" }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
 <meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
 <meta property="og:locale" content="ar_MA"><meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $seoTitle | htmlEscape }}"><meta property="og:description" content="{{ $description | htmlEscape }}">
