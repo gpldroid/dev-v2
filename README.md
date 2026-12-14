@@ -54,7 +54,7 @@
 - backend: Decap Turbo `turbo-github`؛ إعداد المستودع يتم من لوحة Turbo.
 - لا يعتمد المحرر على Supabase Auth ولا يطلب GitHub PAT في المتصفح.
 
-**التفعيل:** أنشئ Site في Decap Turbo، اربطه بمستودع `gpldroid/dev-v2` والفرع `main`، وأضف `https://larache.xyz/admin/` إلى Admin URLs. انسخ Site ID إلى `turbo_site_id` في `static/admin/config.yml`. راجع [دليل الإعداد](docs/ADMIN_SETUP.md).
+**التفعيل:** تم إدخال Site ID المقدم في `turbo_site_id`. تأكد من أن Site في Decap Turbo مربوط بمستودع `gpldroid/dev-v2` والفرع `main`، وأن `https://larache.xyz/admin/` مضاف إلى Admin URLs. يلزم اختبار تسجيل الدخول الفعلي بعد التحقق من إعداد Turbo. راجع [دليل الإعداد](docs/ADMIN_SETUP.md).
 
 ## تشغيل محلي
 
