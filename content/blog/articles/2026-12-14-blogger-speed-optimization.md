@@ -1,7 +1,7 @@
 ---
 title: "تسريع مدونة Blogger: تحسين الصور والقالب والموارد الخارجية"
 description: "خطوات عملية لتقليل بطء مدونة بلوجر دون كسر القالب أو حذف وظائف يحتاج إليها الزوار."
-url: "/blog/articles/blogger-speed-optimization.html"
+url: "/blog/articles/2026-12-14-blogger-speed-optimization.html"
 authors: ["عماد لمراني"]
 categories: ["Blogger"]
 type: blog
