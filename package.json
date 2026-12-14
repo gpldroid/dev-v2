@@ -1,0 +1,12 @@
+{
+  "name": "larache-web-dev-quality",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Repository quality checks for the Larache Web Dev static site",
+  "scripts": {
+    "test:js": "node --test tests/js/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}
