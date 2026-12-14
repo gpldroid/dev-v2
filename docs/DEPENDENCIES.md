@@ -8,7 +8,7 @@ libraries explicit so CI and production do not silently move to newer releases.
 | Component | Pinned version | Source of truth |
 | --- | --- | --- |
 | Runner image | Ubuntu 24.04 | `.github/workflows/*.yml` |
-| Hugo Extended | 0.145.0 | `.github/workflows/hugo-build.yml` |
+| Hugo Extended | 0.170.1 | `.github/workflows/hugo-build.yml` |
 | Python | 3.12.8 | `.github/workflows/*.yml` |
 | pip | 25.0.1 | `.github/workflows/hugo-build.yml` |
 | Pillow | 11.1.0 | `requirements-build.txt` |
