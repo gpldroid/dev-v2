@@ -26,48 +26,35 @@
 - `assets/`: CSS وJavaScript والصور والخطوط وأصول العلامة التجارية.
 - `static/`: الملفات العامة التي تُنسخ كما هي إلى جذر النشر، وتشمل CNAME وrobots.txt وads.txt وfavicon وmanifest وllms.txt وملفات لوحة الإدارة.
 - `legacy/`: لقطات HTML القديمة وملفات الجذر العامة. هذه الملفات ليست مصدر النشر؛ يحتفظ بها المشروع كمرجع تاريخي ومجموعة regression للتحقق من المسارات والمحتوى المحلي.
-- `static/admin/`: بوابة الإدارة الموحدة وملفاتها فقط. لا يوجد محرر Sveltia نشط في نقطة الدخول.
-- `supabase/migrations/`: migrations الخاصة بهوية أعضاء لوحة الإدارة وسجل نشاطها.
-- `.github/scripts/`: فاحص مخرجات Hugo وفاحص جودة مصادر الموقع وتوليد إحصاءات لوحة الإدارة.
+- `static/admin/`: واجهة Decap CMS وملف config.yml.
+- `static/uploads/`: وسائط المحتوى الجديدة.
+- `.github/scripts/`: فاحص مخرجات Hugo وفاحص جودة مصادر الموقع.
 - `.github/workflows/`: بناء Hugo والنشر وفحوص الجودة.
 - `docs/`: أدلة التشغيل والحالة وسجل العمل وخطط الصيانة.
 - `docs/archive/`: إعدادات قديمة محفوظة وغير مستخدمة في الإنتاج.
 
 راجع `docs/REPOSITORY_STRUCTURE.md` للخريطة التفصيلية.
 
-## لوحة الإدارة
+## إدارة المحتوى عبر Decap CMS
 
-- المسار الوحيد لتسجيل الدخول: `/admin/portal.html`.
-- `/admin/` و`/admin/index.html` يحوّلان إلى البوابة الموحدة.
-- تسجيل الدخول عبر Supabase Auth باستخدام GitHub OAuth أو البريد وكلمة المرور.
-- العضوية والصلاحيات في `public.admin_members` وسجل النشاط في `public.admin_activity`.
-- إحصاءات المحتوى تُولّد من ملفات Markdown أثناء البناء.
-- تحرير المحتوى يتم مباشرة عبر GitHub بعد تسجيل الدخول إلى GitHub؛ لا يُطلب لصق GitHub PAT في واجهة الموقع.
-- لا يوجد محرر CMS مدمج نشط حالياً. ملف إعداد Sveltia القديم محفوظ في `docs/archive/` ولا يدخل في Pages artifact.
-
-## قاعدة البيانات والأمان
-
-- migrations في `supabase/migrations/`.
-- مفتاح Supabase Publishable فقط موجود في إعداد الواجهة العامة مع سياسات RLS.
-- لا تضع GitHub PAT أو كلمة مرور أو Supabase service_role/secret في HTML أو JavaScript أو commits.
-- Leaked Password Protection غير متاحة ضمن خطة Supabase المجانية الحالية؛ لا تتطلب ترقية لإكمال بقية العمل.
+- المسار الرسمي: /admin/ ويقدّم Decap CMS 3.17.0.
+- الإعداد: static/admin/config.yml، والbackend هو turbo-github.
+- يحتاج التشغيل إلى Site ID من Decap Turbo وإضافة https://larache.xyz/admin/ إلى Admin URLs.
+- Editorial Workflow يمرر التعديلات عبر Pull Requests للمراجعة.
+- المجموعات تغطي المقالات والأدلة والخدمات والمنصات والصفحات والأدوات وفهارس الأقسام.
+- الوسائط الجديدة في static/uploads/ وتُعرض عبر /uploads/.
+- CMS لا يعتمد على Supabase Auth أو جداول الإدارة القديمة.
 
 ## البناء والتحقق
 
-```bash
+~~~bash
 hugo --minify --destination public
-mkdir -p public/admin
-cp -a static/admin/. public/admin/
-python3 .github/scripts/generate_admin_stats.py
 python3 .github/scripts/validate_hugo_output.py
 python3 .github/scripts/validate_site.py
 node --check assets/js/app.js
 node --check assets/js/consent.js
-node --check static/admin/portal.js
-node --check static/admin/supabase-config.js
-```
-
-ملفات HTML المرجعية في `legacy/` تُستخدم لمقارنة المسارات القديمة مع مخرجات Hugo. لا تنقلها أو تحذفها دون تحديث الفاحصين وخريطة المسارات معاً.
+node --check assets/js/tools.js
+~~~
 
 ## الحفاظ على المسارات وSEO
 
