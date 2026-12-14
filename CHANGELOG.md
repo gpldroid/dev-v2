@@ -2,7 +2,7 @@
 
 - اعتماد `https://larache.xyz/admin` مساراً رسمياً وحيداً للوحة الإدارة.
 - نقل واجهة الدخول إلى `static/admin/index.html` وتحويل `static/admin/portal.html` القديم إلى المسار الرسمي.
-- تعديل GitHub OAuth callback داخل التطبيق ليعود إلى `/admin/`.
+- تعديل GitHub OAuth callback داخل التطبيق ليعود إلى `/admin`.
 - تحديث دليل إعداد لوحة الإدارة لمسار الدخول وإعادة التوجيه الجديد.
 - مراجعة إعداد Supabase المنشور وملفات migrations وRLS؛ يلزم فحص حالة المشروع وإعدادات Authentication/Redirect URLs من لوحة Supabase للتأكيد النهائي.
 
