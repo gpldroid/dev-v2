@@ -3,7 +3,7 @@
 ## البنية
 
 - عنوان لوحة الإدارة: https://larache.xyz/admin/
-- إصدار Decap CMS: 3.17.0.
+- إصدار Decap CMS: 3.19.0.
 - مستودع المحتوى: gpldroid/dev-v2.
 - فرع النشر: main.
 - مصدر المحتوى: ملفات Hugo Markdown في content/.
