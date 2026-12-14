@@ -37,8 +37,9 @@ hugo --minify --destination public
 mkdir -p public/admin
 cp -a static/admin/. public/admin/
 python .github/scripts/validate_hugo_output.py
-node --check static/admin/portal.js
-node --check static/admin/supabase-config.js
+node --check assets/js/app.js
+node --check assets/js/consent.js
+node --check assets/js/tools.js
 ```
 
 افحص الملفات الأساسية الناتجة في `public/admin/` عند تعديل لوحة الإدارة. شغّل أي فحوص إضافية يفرضها workflow الحالي.
@@ -72,12 +73,14 @@ node --check static/admin/supabase-config.js
 
 ## 7. لوحة الإدارة
 
-- `/admin/portal.html`: بوابة Supabase Auth.
-- `/admin/`: Sveltia CMS مع GitHub backend.
-- اعتماد Supabase واعتماد GitHub منفصلان.
-- لا تضع GitHub PAT أو Supabase secret/service_role في المستودع.
+- `/admin/`: Decap CMS 3.19.0 مع Decap Turbo backend (`turbo-github`).
+- إعداد CMS في `static/admin/config.yml`، وConfig path في Turbo هو `static/admin/config.yml`.
+- المستودع `gpldroid/dev-v2` والفرع `main`؛ راجع Site ID في ملف الإعداد ولا تغيّره دون تنسيق مع إعداد Turbo.
+- المحتوى محفوظ في `content/`، والوسائط الجديدة في `static/uploads/`.
+- المصادقة والوصول إلى GitHub عبر Decap Turbo وGitHub App؛ لا تضف PAT أو أسرار OAuth أو مفاتيح خاصة إلى المستودع.
+- CMS لا يعتمد على Supabase Auth أو لوحة الإدارة القديمة.
 - راجع `docs/ADMIN_SETUP.md` و`docs/PROJECT_STATUS.md` قبل تعديل الإدارة.
-- وجود الملف في artifact لا يثبت وحده أن المسار متاح على النطاق الحي؛ اختبره بعد النشر.
+- اختبر تسجيل الدخول وفتح المجموعات والحفظ من المتصفح بعد أي تغيير في إعدادات CMS.
 
 ## 8. Pull Request
 
