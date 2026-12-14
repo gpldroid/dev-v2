@@ -39,7 +39,8 @@
 
 - المسار الرسمي: /admin/ ويقدّم Decap CMS 3.19.0.
 - الإعداد: static/admin/config.yml، والbackend هو turbo-github.
-- تم إدخال Site ID المقدم في `turbo_site_id`؛ يجب التحقق من ربطه بالمستودع وإضافة https://larache.xyz/admin/ إلى Admin URLs في لوحة Turbo.
+- Site ID مضبوط: `5fba1a34-4fef-4a7b-9dc7-ea08c5adb632`؛ Config path في Turbo هو `static/admin/config.yml`، والمستودع `gpldroid/dev-v2` والفرع `main`.
+- أكد مالك الموقع نجاح تسجيل الدخول وتعديل مقال وحفظه؛ راجع `docs/ADMIN_SETUP.md`.
 - Editorial Workflow يمرر التعديلات عبر Pull Requests للمراجعة.
 - المجموعات تغطي المقالات والأدلة والخدمات والمنصات والصفحات والأدوات وفهارس الأقسام.
 - الوسائط الجديدة في static/uploads/ وتُعرض عبر /uploads/.
