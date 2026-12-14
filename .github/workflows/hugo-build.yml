@@ -127,9 +127,8 @@ jobs:
               metrics = {key: audits.get(key, {}).get("displayValue", "n/a") for key in ("first-contentful-paint", "largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift", "speed-index")}
               print(f"\\n{device.upper()} Lighthouse scores: {scores}")
               print(f"{device.upper()} performance diagnostics: {metrics}")
-          from subprocess import run
-          run(["python3", ".github/scripts/check_lighthouse_thresholds.py", "--reports", "lighthouse-reports"], check=True)
           PY
+          python3 .github/scripts/check_lighthouse_thresholds.py --reports lighthouse-reports
 
       - name: Upload Lighthouse reports
         if: always()
