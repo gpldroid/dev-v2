@@ -1,7 +1,7 @@
 ---
 title: "كيف تختار استضافة موقعك؟ معايير الأداء والأمان والتكلفة"
 description: "قارن الاستضافة المشتركة والسحابية والثابتة وفق موارد الموقع والنسخ الاحتياطي والدعم وقابلية النقل."
-url: "/blog/articles/web-hosting-selection.html"
+url: "/blog/articles/2026-12-14-web-hosting-selection.html"
 authors: ["عماد لمراني"]
 categories: ["الخدمات والمنصات"]
 type: blog
