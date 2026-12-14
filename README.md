@@ -46,7 +46,7 @@
 
 ## لوحة إدارة المحتوى
 
-تعتمد لوحة الإدارة على **Decap CMS 3.17.0** وتعمل على https://larache.xyz/admin/. تُحرّر ملفات Hugo Markdown مباشرة في مستودع GitHub، مع Editorial Workflow لفتح Pull Requests ومراجعتها قبل النشر.
+تعتمد لوحة الإدارة على **Decap CMS 3.19.0** وتعمل على https://larache.xyz/admin/. تُحرّر ملفات Hugo Markdown مباشرة في مستودع GitHub، مع Editorial Workflow لفتح Pull Requests ومراجعتها قبل النشر.
 
 - الواجهة والإعداد: `static/admin/index.html` و`static/admin/config.yml`.
 - المحتوى: ملفات Markdown داخل `content/`؛ لا تنقل المقالات إلى قاعدة بيانات.
