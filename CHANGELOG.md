@@ -1,3 +1,13 @@
+## [2026-12-14] — ترحيل لوحة الإدارة إلى Decap CMS
+
+- استبدال لوحة Supabase القديمة بـDecap CMS 3.17.0 في /admin/.
+- إعداد GitHub Turbo backend وEditorial Workflow للمراجعة عبر Pull Requests.
+- إضافة مجموعات المقالات والأدلة والخدمات والمنصات والصفحات والأدوات وفهارس الأقسام.
+- توجيه الوسائط الجديدة إلى static/uploads/ مع public path /uploads/.
+- تحديث README والتوثيق وفحوص Hugo وGitHub Actions.
+- إزالة ملفات واجهة الإدارة القديمة ومولد الإحصاءات وملفات migrations الخاصة باللوحة من فرع التنفيذ.
+- لم تُحذف أو تُعدّل بيانات مشروع Supabase الحي.
+
 ## [2026-12-14] — تأمين عودة GitHub OAuth عبر PKCE
 
 - تحويل Supabase Auth من التدفق الضمني الذي يعيد رموز الجلسة داخل URL fragment إلى Authorization Code مع PKCE.
