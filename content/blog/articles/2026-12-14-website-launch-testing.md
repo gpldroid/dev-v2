@@ -1,7 +1,7 @@
 ---
 title: "اختبار الموقع قبل الإطلاق: قائمة تحقق للمطور وصاحب المشروع"
 description: "قائمة اختبار تغطي الروابط والنماذج والهاتف وSEO والأمان والنسخ الاحتياطي قبل نشر الموقع."
-url: "/blog/articles/website-launch-testing.html"
+url: "/blog/articles/2026-12-14-website-launch-testing.html"
 authors: ["عماد لمراني"]
 categories: ["تطوير المواقع"]
 type: blog
