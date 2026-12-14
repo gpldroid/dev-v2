@@ -227,7 +227,7 @@ for article in published_markdown_articles:
     expected_urls.add(f"{BASE}/blog/articles/{article.stem}.html")
  
 
-for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/portal.html", "admin/index.html", "admin/portal.css", "admin/portal.js", "admin/supabase-config.js", "admin/site-stats.json", "llms.txt", "assets/css/tools.css", "assets/js/tools.js", "tools/index.html"):
+for required in ("assets/css/style.css", "robots.txt", "ads.txt", "CNAME", "favicon.svg", "manifest.webmanifest", "404.html", "sitemap.xml", "admin/index.html", "admin/config.yml", "llms.txt", "assets/css/tools.css", "assets/js/tools.js", "tools/index.html"):
     if not (PUBLIC / required).is_file():
         fail(f"missing required public file: {required}")
 
@@ -325,71 +325,37 @@ tools_source = (ROOT / "assets" / "js" / "tools.js").read_text(encoding="utf-8")
 if "'keyword-density-checker':" not in tools_source:
     fail("tools.js: keyword-density-checker route has no matching tool configuration")
 
-# Validate generated dashboard statistics.
-stats_path = PUBLIC / "admin" / "site-stats.json"
-if stats_path.is_file():
+# Validate Decap CMS and its Git-backed editorial workflow.
+admin_dir = PUBLIC / "admin"
+admin_index_path = admin_dir / "index.html"
+admin_config_path = admin_dir / "config.yml"
+if not admin_index_path.is_file() or not admin_config_path.is_file():
+    fail("Decap CMS: admin/index.html and admin/config.yml must be published")
+else:
+    admin_html = admin_index_path.read_text(encoding="utf-8")
+    admin_config = admin_config_path.read_text(encoding="utf-8")
+    admin_parser = OutputParser()
     try:
-        stats = json.loads(stats_path.read_text(encoding="utf-8"))
-        for key in ("articleCount", "sectionCount", "contentCount"):
-            if not isinstance(stats.get(key), int) or stats[key] < 0:
-                fail(f"admin/site-stats.json: {key} must be a non-negative integer")
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        fail(f"admin/site-stats.json: invalid or unreadable ({exc})")
-
-# /admin is the single canonical entry point and contains the Supabase login UI.
-admin_index_path = PUBLIC / "admin" / "index.html"
-if admin_index_path.is_file():
-    admin_index = admin_index_path.read_text(encoding="utf-8")
-    if 'id="githubLogin"' not in admin_index or 'id="emailLoginForm"' not in admin_index:
-        fail("admin/index.html: canonical /admin entry point must contain the Supabase login UI")
-    if 'rel="canonical" href="https://larache.xyz/admin"' not in admin_index:
-        fail("admin/index.html: canonical URL must be https://larache.xyz/admin")
-    if "sveltia-cms.js" in admin_index.lower():
-        fail("admin/index.html: legacy token-based CMS entry point must not be published")
-
-# The former /admin/portal.html URL remains only as a compatibility redirect.
-legacy_portal_path = PUBLIC / "admin" / "portal.html"
-if legacy_portal_path.is_file():
-    legacy_portal = legacy_portal_path.read_text(encoding="utf-8")
-    if 'window.location.replace("/admin")' not in legacy_portal:
-        fail("admin/portal.html: legacy route must redirect to /admin")
-    if 'href="https://larache.xyz/admin"' not in legacy_portal:
-        fail("admin/portal.html: canonical URL must point to /admin")
-
-# Validate the canonical admin HTML entry point and same-origin dependencies.
-portal_path = admin_index_path
-if portal_path.is_file():
-    portal = OutputParser()
-    try:
-        portal_html = portal_path.read_text(encoding="utf-8")
-        portal.feed(portal_html)
-        portal.close()
-        if not portal.title_text.strip():
+        admin_parser.feed(admin_html)
+        admin_parser.close()
+        if "decap-cms@3.17.0/dist/decap-cms.js" not in admin_html:
+            fail("admin/index.html: Decap CMS 3.17.0 script is missing")
+        if not admin_parser.title_text.strip():
             fail("admin/index.html: missing title element")
-        if 'id="githubLogin"' not in portal_html:
-            fail("admin/index.html: GitHub OAuth sign-in button is missing")
-        if 'id="emailLoginForm"' not in portal_html or 'id="email"' not in portal_html or 'id="password"' not in portal_html:
-            fail("admin/index.html: email/password sign-in form is missing")
-        if 'type="email"' not in portal_html or 'autocomplete="current-password"' not in portal_html:
-            fail("admin/index.html: email/password fields must use appropriate input types and autocomplete")
-        portal_script = (PUBLIC / "admin" / "portal.js").read_text(encoding="utf-8")
-        if 'provider: "github"' not in portal_script:
-            fail("admin/portal.js: GitHub OAuth provider is not configured")
-        if 'redirectTo: window.location.origin + "/admin"' not in portal_script:
-            fail("admin/portal.js: GitHub OAuth must return to the canonical /admin route")
-        if 'flowType: "pkce"' not in portal_script:
-            fail("admin/portal.js: Supabase OAuth must use the PKCE authorization-code flow")
-        if "signInWithPassword" not in portal_script:
-            fail("admin/portal.js: Supabase email/password authentication is not configured")
-        if "diagnoseAuthTransport" not in portal_script or "AuthRetryableFetchError" not in portal_script:
-            fail("admin/portal.js: Supabase transport failures must trigger an actionable health diagnostic")
-        if "await diagnoseAuthTransport(error)" not in portal_script:
-            fail("admin/portal.js: resolved and thrown auth transport errors must use the health diagnostic")
-        if "تعذر التحقق من صلاحيات الحساب" not in portal_script:
-            fail("admin/portal.js: database membership errors must not be treated as unknown users")
-        if "loadSiteStats" not in portal_script or 'id="articleCount"' not in portal_html:
-            fail("admin portal: generated content statistics are missing")
-        for raw in portal.refs:
+        if "name: turbo-github" not in admin_config:
+            fail("admin/config.yml: GitHub Turbo backend is required")
+        if "turbo_site_id:" not in admin_config:
+            fail("admin/config.yml: turbo_site_id is required")
+        if "branch: main" not in admin_config:
+            fail("admin/config.yml: backend must target main")
+        if "publish_mode: editorial_workflow" not in admin_config:
+            fail("admin/config.yml: editorial workflow must be enabled")
+        if "media_folder: static/uploads" not in admin_config or "public_folder: /uploads/" not in admin_config:
+            fail("admin/config.yml: media paths must use static/uploads and /uploads/")
+        for collection in ("blog_articles", "guides", "services", "platforms", "site_pages", "tools", "site_indexes"):
+            if f"name: {collection}" not in admin_config:
+                fail(f"admin/config.yml: missing collection {collection}")
+        for raw in admin_parser.refs:
             parts = urlsplit(raw)
             if parts.scheme or raw.startswith("//") or not parts.path:
                 continue
@@ -399,7 +365,7 @@ if portal_path.is_file():
             if not target.is_file():
                 fail(f"admin/index.html: missing local dependency {raw}")
     except (OSError, UnicodeError) as exc:
-        fail(f"admin/index.html: cannot parse admin HTML ({exc})")
+        fail(f"admin/index.html: cannot parse Decap CMS HTML ({exc})")
 
 # Validate the generated developer tools hub and all tool detail routes.
 tools_index = PUBLIC / "tools" / "index.html"
