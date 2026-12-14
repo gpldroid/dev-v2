@@ -7,7 +7,7 @@
         {{ with .Params.categories }}<p class="post-categories">{{ range . }}<span class="category-tag">{{ . }}</span>{{ end }}</p>{{ end }}
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
-        {{ with .Params.authors }}<p class="meta">بقلم: {{ index . 0 }}{{ with $.Params.categories }} · {{ delimit . "، " }}{{ end }}</p>{{ end }}
+        {{ $authors := .Params.authors | default (slice "عماد الدين لمراني") }}<p class="meta">بقلم: <a href="{{ "/" | relURL }}" aria-label="الانتقال إلى الصفحة الرئيسية">{{ index $authors 0 }}</a>{{ with .Params.categories }} · {{ delimit . "، " }}{{ end }}</p>
       </header>
       {{ partial "article-cover.html" (dict "page" . "class" "article-hero-cover") }}
       {{ $article := partial "article-content.html" . }}
