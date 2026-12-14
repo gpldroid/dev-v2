@@ -10,7 +10,7 @@
 | المجال | الحالة | التفاصيل |
 |---|---|---|
 | Hugo والموقع العام | قائم | لا تغييرات مقصودة على القوالب أو المسارات العامة ضمن ترحيل لوحة الإدارة. |
-| لوحة إدارة المحتوى | قيد الإعداد | Decap CMS 3.17.0 في /admin/ مع GitHub Turbo backend. |
+| لوحة إدارة المحتوى | قيد الإعداد | Decap CMS 3.19.0 في /admin/ مع GitHub Turbo backend. |
 | المصادقة | تتطلب إعداداً خارج المستودع | إنشاء Site في Decap Turbo وإضافة Admin URL وSite ID. |
 | سير عمل المحتوى | مهيأ في الكود | Editorial Workflow وPull Requests قبل النشر. |
 | الوسائط | مهيأة | static/uploads/ مع public path /uploads/. |
@@ -19,7 +19,7 @@
 
 ## تنفيذ Decap CMS
 
-- استبدال واجهة الإدارة السابقة بـDecap CMS 3.17.0 على /admin/.
+- استبدال واجهة الإدارة السابقة بـDecap CMS 3.19.0 على /admin/.
 - إعداد GitHub Turbo backend للمستودع gpldroid/dev-v2 والفرع main.
 - إعداد مجموعات المقالات والأدلة والخدمات والمنصات والصفحات والأدوات وفهارس الأقسام.
 - تفعيل Editorial Workflow لمراجعة التعديلات عبر Pull Requests.
