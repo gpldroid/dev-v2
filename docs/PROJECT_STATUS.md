@@ -10,6 +10,7 @@
 | المجال | الحالة | التفاصيل |
 |---|---|---|
 | الموقع العام | قائم | Hugo مع صفحات ثابتة منشورة عبر GitHub Pages. |
+| صفحة 404 | موحدة بالقالب المشترك | `layouts/404.html` يرث `baseof.html` ويستخدم Header وFooter المشتركين؛ فحص CI يمنع تكرار صفحة ثابتة في `static/`. |
 | مصدر المحتوى | مستقر | ملفات Markdown وFront Matter داخل `content/`. |
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة | تم التحقق | أكد مالك الموقع نجاح تسجيل الدخول عبر Decap Turbo. |
@@ -19,6 +20,15 @@
 | النشر | قائم | GitHub Actions يبني Hugo وينشر GitHub Pages من `main`. |
 | Supabase | خارج مسار CMS | Decap لا يعتمد على Supabase Auth أو جداول لوحة الإدارة القديمة. |
 | Cloudflare | خارج مسار البناء والنشر | لا يعتمد المشروع عليه في بناء Hugo أو نشر Pages. |
+
+## صفحة 404 والهيكل المشترك
+
+- المصدر: `layouts/404.html`.
+- الهيكل العام: `layouts/_default/baseof.html`.
+- Header: `layouts/partials/header.html`.
+- Footer والتنقل السفلي: `layouts/partials/footer.html`.
+- لا تنشئ `static/404.html`؛ الملفات الثابتة تتقدم على القوالب وتعيد المشكلة السابقة.
+- الصفحة تحمل `noindex,nofollow` ولا تُصدر canonical.
 
 ## إعداد Decap CMS
 

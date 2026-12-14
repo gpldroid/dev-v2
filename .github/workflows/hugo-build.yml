@@ -166,6 +166,16 @@ jobs:
           check_url "/admin/index.html" "decap-cms@3.19.0/dist/decap-cms.js"
           check_url "/admin/config.yml" "name: turbo-github"
           check_url "/admin/config.yml" "publish_mode: editorial_workflow"
+          # GitHub Pages serves the custom 404 document with an HTTP 404 status.
+          error_page="$(mktemp)"
+          curl --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 \
+            "${base_url}/404.html?deploy=${GITHUB_SHA}" -o "${error_page}"
+          grep -Fq '<header class="header">' "${error_page}"
+          grep -Fq 'class="navlinks"' "${error_page}"
+          grep -Fq 'class="tab-bar"' "${error_page}"
+          grep -Fq '<footer class="footer">' "${error_page}"
+          grep -Fq 'الصفحة غير موجودة' "${error_page}"
+          rm -f "${error_page}"
           # Public tools hub and every standalone tool route must be reachable after deployment.
           check_url "/" "ca-pub-6996931662051674"
           check_url "/" "adsbygoogle.js"

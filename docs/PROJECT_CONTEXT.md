@@ -22,9 +22,9 @@
   - `services/`: صفحات الخدمات.
   - `platforms/`: صفحات المنصات.
   - `pages/`: الصفحات العامة والقانونية.
-- `layouts/`: قوالب Hugo والأجزاء المشتركة.
+- `layouts/`: قوالب Hugo والأجزاء المشتركة، بما فيها `layouts/404.html` الذي يرث `baseof.html`.
 - `assets/`: CSS وJavaScript والصور والخطوط وأصول العلامة التجارية.
-- `static/`: الملفات العامة التي تُنسخ كما هي إلى جذر النشر، وتشمل CNAME وrobots.txt وads.txt وfavicon وmanifest وllms.txt وملفات لوحة الإدارة.
+- `static/`: الملفات العامة التي تُنسخ كما هي إلى جذر النشر، وتشمل CNAME وrobots.txt وads.txt وfavicon وmanifest وllms.txt وملفات لوحة الإدارة. لا تضع صفحة 404 هنا؛ تُولّد من قالب Hugo.
 - `legacy/`: لقطات HTML القديمة وملفات الجذر العامة. هذه الملفات ليست مصدر النشر؛ يحتفظ بها المشروع كمرجع تاريخي ومجموعة regression للتحقق من المسارات والمحتوى المحلي.
 - `static/admin/`: واجهة Decap CMS وملف config.yml.
 - `static/uploads/`: وسائط المحتوى الجديدة.
@@ -34,6 +34,13 @@
 - `docs/archive/`: إعدادات قديمة محفوظة وغير مستخدمة في الإنتاج.
 
 راجع `docs/REPOSITORY_STRUCTURE.md` للخريطة التفصيلية.
+
+## قالب صفحة 404
+
+- `layouts/404.html` هو مصدر صفحة الخطأ.
+- يرث القالب `layouts/_default/baseof.html` وبالتالي يستخدم Header وFooter والتنقل والموارد المشتركة.
+- `layouts/partials/seo.html` يضبط `noindex,nofollow` ويمنع canonical لهذه الصفحة.
+- يمنع فاحص البناء وجود `static/404.html` ويتحقق من علامات الهيكل المشترك في المخرجات.
 
 ## إدارة المحتوى عبر Decap CMS
 

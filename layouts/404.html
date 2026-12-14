@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="section error-page">
+  <div class="container" style="max-width: 760px; text-align: center;">
+    <div class="card" style="padding: 48px 28px;">
+      <span class="kicker">404</span>
+      <h1>الصفحة غير موجودة</h1>
+      <p>عذراً، لم نتمكن من العثور على الصفحة التي طلبتها. ربما تغير عنوانها أو لم تعد متاحة.</p>
+      <div class="cta" style="justify-content: center;">
+        <a class="btn btn-primary" href="{{ "/" | relURL }}">العودة إلى الرئيسية</a>
+        <a class="btn btn-ghost" href="{{ "/blog/" | relURL }}">تصفح المقالات</a>
+        <a class="btn btn-ghost" href="{{ "/tools/" | relURL }}">مركز الأدوات</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
