@@ -266,7 +266,7 @@ for article_path in generated_articles:
         fail(f"{article_path.name}: global category cloud is missing")
     if "recommended-title" in article_html and "related-title" in article_html:
         sections = re.findall(
-            r'<section\\b[^>]*class="[^"]*article-discovery[^"]*"[^>]*>(.*?)</section>',
+            r'<section\b[^>]*class="[^"]*article-discovery[^"]*"[^>]*>(.*?)</section>',
             article_html,
             re.DOTALL,
         )
