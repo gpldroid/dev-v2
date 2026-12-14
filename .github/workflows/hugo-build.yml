@@ -62,17 +62,6 @@ jobs:
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
 
-      - name: Inspect generated pagination page semantics
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          target = Path("public/blog/page/1/index.html")
-          if target.is_file():
-              print(target.read_text(encoding="utf-8")[:2500])
-          else:
-              print("Pagination page public/blog/page/1/index.html was not generated.")
-          PY
-
       - name: Audit generated HTML accessibility
         run: python .github/scripts/check_accessibility.py
 
