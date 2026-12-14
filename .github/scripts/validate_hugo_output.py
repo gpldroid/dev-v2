@@ -108,6 +108,12 @@ def fail(message: str) -> None:
     print("ERROR:", message)
 
 
+def count_discovery_cards(section: str) -> int:
+    """Count article cards by the exact discovery-card class token."""
+    pattern = r'<article\b[^>]*\bclass="[^"]*(?<![\\w-])discovery-card(?![\\w-])[^"]*"[^>]*>'
+    return len(re.findall(pattern, section))
+
+
 errors: list[str] = []
 if not PUBLIC.is_dir():
     print("ERROR: Hugo public/ output directory is missing.")
@@ -273,7 +279,7 @@ for article_path in generated_articles:
         if len(sections) != 2:
             fail(f"{article_path.name}: expected separate recommendation and related-content sections")
         for section in sections:
-            card_count = section.count("discovery-card")
+            card_count = count_discovery_cards(section)
             load_more_count = section.count("discovery-load-more")
             expected_controls = 1 if card_count > 4 else 0
             if load_more_count != expected_controls:
@@ -281,7 +287,7 @@ for article_path in generated_articles:
                     f"{article_path.name}: discovery section with {card_count} cards "
                     f"must render {expected_controls} load-more control(s), found {load_more_count}"
                 )
-        if any(section.count("discovery-card") < 4 for section in sections):
+        if any(count_discovery_cards(section) < 4 for section in sections):
             fail(f"{article_path.name}: both discovery sections must render at least four cards each")
         discovery_pages += 1
 if not discovery_pages:
