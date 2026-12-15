@@ -179,5 +179,19 @@ def main():
     doc=BookDoc(str(OUT),pagesize=A4,title="أساسيات SEO وGEO — إصدار 2027",author="Larache Web Dev",
                 leftMargin=19*mm,rightMargin=19*mm,topMargin=19*mm,bottomMargin=20*mm)
     doc.multiBuild(story)
+    metadata = BOOK.read_text(encoding="utf-8")
+    replacements = {
+        "pdf_pending": "false",
+        "pdf_file": '"/books/pdf/book-01-seo-geo-2027.pdf"',
+        "allow_download": "true",
+        "allow_embed": "true",
+    }
+    for key, value in replacements.items():
+        pattern = rf"(?m)^{re.escape(key)}:.*$"
+        if re.search(pattern, metadata):
+            metadata = re.sub(pattern, f"{key}: {value}", metadata, count=1)
+        else:
+            metadata = metadata.replace("---\\n", f"---\\n{key}: {value}\\n", 1)
+    BOOK.write_text(metadata, encoding="utf-8")
     print(f"Generated {OUT} ({OUT.stat().st_size} bytes)")
 if __name__=="__main__": main()
