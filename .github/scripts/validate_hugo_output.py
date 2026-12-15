@@ -489,8 +489,8 @@ for book_page in book_pages:
         fail(f"{relative_route}: local PDF metadata is missing")
     else:
         raw_pdf = html.unescape(pdf_match.group(1)).strip()
-        if not raw_pdf and pdf_pending:
-            pass  # Online-first editorial edition; PDF is intentionally pending review.
+        if (not raw_pdf or raw_pdf == "pending") and pdf_pending:
+            pass  # Online-first editorial edition; PDF generation is not yet published.
         else:
             parts = urlsplit(raw_pdf)
             if not raw_pdf or parts.scheme or parts.netloc or not parts.path.startswith("/books/pdf/") or ".." in parts.path.split("/"):
