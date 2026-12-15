@@ -24,4 +24,30 @@
       </section>
     {{ end }}
   {{ end }}
+
+  {{ with site.GetPage "/books" }}
+    {{ $books := where .RegularPages "Draft" false }}
+    {{ if gt (len $books) 0 }}
+      <section class="section editorial-section homepage-books-section" aria-labelledby="homepage-books-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">مكتبة رقمية</span>
+            <h2 id="homepage-books-title">كتب مجانية بإتاحة قانونية واضحة</h2>
+            <p>مراجع رقمية مع توضيح الترخيص وإمكانية القراءة من ملفات مستضافة محليًا.</p>
+          </div>
+          <div class="books-grid homepage-books-grid">
+            {{ range first 4 ($books.ByDate.Reverse) }}
+              <article class="book-card">
+                <a class="book-cover-link" href="{{ .RelPermalink }}" aria-label="تفاصيل كتاب {{ .Title }}">
+                  {{ with .Params.cover }}<img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $.Params.cover_alt | default (printf "غلاف كتاب %s" $.Title) }}" loading="lazy" decoding="async">{{ else }}<span class="book-cover book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>{{ end }}
+                </a>
+                <div class="book-card-body"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Params.author }}<p class="book-author">{{ . }}</p>{{ end }}<a class="btn btn-ghost book-details-link" href="{{ .RelPermalink }}">عرض الكتاب</a></div>
+              </article>
+            {{ end }}
+          </div>
+          <div class="cta homepage-articles-cta"><a class="btn btn-ghost" href="{{ .RelPermalink }}">استعراض مكتبة الكتب</a></div>
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
 {{ end }}
