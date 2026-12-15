@@ -506,7 +506,7 @@ for book_page in book_pages:
 # PDF links anywhere in generated HTML must never point to an external host.
 for html_path in PUBLIC.rglob("*.html"):
     html_text = html_path.read_text(encoding="utf-8")
-    for raw_pdf in re.findall(r'(?:href|src|data)="([^"]+\\.pdf(?:[?#][^"]*)?)"', html_text, re.IGNORECASE):
+    for raw_pdf in re.findall(r'(?:href|src|data)="([^"]+\.pdf(?:[?#][^"]*)?)"', html_text, re.IGNORECASE):
         parts = urlsplit(html.unescape(raw_pdf))
         if parts.scheme or parts.netloc or not parts.path.startswith("/books/pdf/"):
             fail(f"{html_path.relative_to(PUBLIC).as_posix()}: external or non-library PDF reference is forbidden: {raw_pdf}")
