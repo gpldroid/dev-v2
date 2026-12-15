@@ -185,7 +185,25 @@ weight: 2
 - تعديل تاريخ المقال دون تحديث حقيقي.
 - تجاهل التحويلات وجودة الزيارات.
 
-## 2.10 تمرين: بطاقة تحسين صفحة
+![طبقات SEO وGEO وعلاقتهما بالأساس المشترك](/books/diagrams/seo-geo-stack.svg)
+
+<small>الشكل 2.1 — SEO وGEO ليسا مسارين متعارضين؛ كلاهما يستفيد من الأساس التقني والمحتوى المفيد.</small>
+
+## 2.10 تحديثات عملية لإصدار 2027
+
+### أهلية الظهور في ميزات Google التوليدية
+
+وفق دليل Google المنشور حتى تاريخ إعداد هذا الإصدار، تعتمد ميزات البحث التوليدي على أنظمة البحث والجودة الأساسية. ولكي تكون الصفحة مؤهلة للظهور كرابط داعم في ميزات مثل AI Overviews وAI Mode، يجب أن تكون مفهرسة ومؤهلة للظهور في Google Search بمقتطف. لا توجد متطلبات تقنية خاصة إضافية أو Schema مخصص باسم GEO يضمن الظهور. الأهلية لا تعني ضمان العرض.
+
+### لا تجعل FAQ Schema أو llms.txt مشروع SEO مستقلاً
+
+- لا تضف FAQ Schema لمجرد توقع الحصول على نتيجة FAQ موسعة؛ أوقفت Google عرض FAQ rich results في البحث في مايو 2026 وفق سجل تحديثاتها.
+- لا تعتبر `llms.txt` شرطاً لظهور الموقع في Google Search أو ميزاته التوليدية. أوضحت Google في تحديث توثيقها أن هذا الملف ليس مطلوباً للبحث ولا يمنح بحد ذاته أفضلية في الظهور أو الترتيب.
+- استخدم البيانات المنظمة فقط عندما تصف محتوى ظاهراً وحقيقياً وتطابق مواصفات النوع المستخدم.
+
+**المراجع:** [دليل Google لميزات البحث التوليدي](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)، [سجل تحديثات Search Central](https://developers.google.com/search/updates).
+
+## 2.11 تمرين: بطاقة تحسين صفحة
 
 اختر صفحة موجودة واكتب:
 - الجمهور المقصود:
@@ -220,4 +238,6 @@ SEO الجيد ليس تكرار الكلمات المفتاحية؛ إنه مو
 
 - [SEO Starter Guide – Google Search Central](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 - [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Google Search documentation updates](https://developers.google.com/search/updates)
 - [Page Experience in Google Search](https://developers.google.com/search/docs/appearance/page-experience)
