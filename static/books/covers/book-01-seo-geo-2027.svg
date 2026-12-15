@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 2400" role="img" aria-labelledby="t d">
+<title id="t">غلاف كتاب أساسيات SEO وGEO — إصدار 2027</title><desc id="d">غلاف تقني عربي بتدرجات زرقاء وشبكة معرفية وحاسوب ومسارات بحث وذكاء اصطناعي، مع شعار Larache Web Dev أسفل اليسار.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06132e"/><stop offset=".55" stop-color="#09295a"/><stop offset="1" stop-color="#030b1c"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#1ca9ff" stop-opacity=".42"/><stop offset="1" stop-color="#1ca9ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#65e5ff"/><stop offset="1" stop-color="#0878e8"/></linearGradient>
+ <linearGradient id="gold" x2="1"><stop stop-color="#ffd28b"/><stop offset="1" stop-color="#ff8a24"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter>
+ <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="#56baff" stroke-opacity=".11"/></pattern>
+</defs>
+<rect width="1600" height="2400" fill="url(#bg)"/><rect width="1600" height="2400" fill="url(#grid)"/>
+<circle cx="1050" cy="1060" r="760" fill="url(#glow)"/>
+<g fill="none" stroke="#31b9ff" stroke-opacity=".35" stroke-width="3">
+ <path d="M180 1020L410 820 650 930 890 700 1130 830 1380 600M250 1280L510 1120 760 1210 1010 1010 1330 1120"/>
+ <path d="M410 820L510 1120M650 930L760 1210M890 700L1010 1010M1130 830L1330 1120"/>
+</g>
+<g fill="#071a38" stroke="url(#cyan)" stroke-width="5">
+ <rect x="180" y="730" width="410" height="270" rx="28"/><rect x="1030" y="590" width="390" height="300" rx="28"/>
+ <rect x="980" y="1180" width="440" height="250" rx="28"/>
+</g>
+<g stroke="#69dfff" stroke-width="9" fill="none" stroke-linecap="round">
+ <circle cx="800" cy="960" r="185" stroke="#ffb54e" stroke-width="7"/>
+ <path d="M730 900c-58 20-78 95-25 130 30 18 54 8 75-15 21 23 45 33 75 15 53-35 33-110-25-130-10-50-90-50-100 0z"/>
+ <path d="M800 870v210M750 930l-25 20m125-20 25 20M760 1010l-25 18m105-18 25 18"/>
+</g>
+<g fill="#7ce8ff"><circle cx="410" cy="820" r="13"/><circle cx="650" cy="930" r="13"/><circle cx="890" cy="700" r="13"/><circle cx="1130" cy="830" r="13"/><circle cx="510" cy="1120" r="13"/><circle cx="1010" cy="1010" r="13"/><circle cx="1330" cy="1120" r="13"/></g>
+<g fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"><path d="M800 1150C800 1370 1080 1390 1180 1530S1350 1700 1200 1810"/><path d="M770 1150C740 1330 950 1430 1020 1570"/></g>
+<g transform="translate(230 1500)">
+ <path d="M0 80Q0 45 40 45H960Q1000 45 1000 80V570H0Z" fill="#07162f" stroke="#55d9ff" stroke-width="8"/>
+ <rect x="38" y="92" width="924" height="410" rx="18" fill="#0b2c59" stroke="#208fda" stroke-width="4"/>
+ <rect x="100" y="150" width="610" height="54" rx="27" fill="#0c1e3e" stroke="#58cfff" stroke-width="4"/>
+ <circle cx="142" cy="177" r="13" fill="#ffb64e"/>
+ <rect x="100" y="250" width="380" height="28" rx="14" fill="#39baf3" opacity=".9"/>
+ <rect x="100" y="310" width="700" height="20" rx="10" fill="#8bc9ef" opacity=".45"/>
+ <rect x="100" y="356" width="620" height="20" rx="10" fill="#8bc9ef" opacity=".35"/>
+ <rect x="100" y="402" width="500" height="20" rx="10" fill="#8bc9ef" opacity=".25"/>
+ <path d="M-55 570H1055L1160 635Q1170 650 1135 650H-130Q-160 650-145 635Z" fill="#163d70" stroke="#55d9ff" stroke-width="7"/>
+</g>
+<g fill="#f4f8ff" font-family="Noto Sans Arabic,Arial,sans-serif" text-anchor="end">
+ <text x="1410" y="245" font-size="42" fill="#80ddff" letter-spacing="4">LARACHE WEB DEV  •  MICRO-BOOKS</text>
+ <text x="1410" y="430" font-size="56" fill="#ffbd67">الدليل العملي</text>
+ <text x="1410" y="555" font-size="116" font-weight="800">أساسيات</text>
+ <text x="1410" y="700" font-size="128" font-weight="900" fill="#67dfff">SEO و GEO</text>
+ <text x="1410" y="790" font-size="48" fill="#d7eaff">من نتائج البحث إلى إجابات الذكاء الاصطناعي</text>
+ <text x="1410" y="880" font-size="34" fill="#9ebfe3">الفهم • المحتوى • الظهور • القياس</text>
+ <text x="1410" y="2220" font-size="48" font-weight="700" fill="#ffbd67">إصدار 2027</text>
+</g>
+<g transform="translate(75 2140)"><rect width="250" height="190" rx="26" fill="#ffffff" fill-opacity=".08" stroke="#7bdcff" stroke-opacity=".35" stroke-width="2"/><image x="22" y="10" width="206" height="170" xlink:href="/assets/brand/larache-logo.svg"/></g>
+<text x="1410" y="2315" text-anchor="end" font-family="Arial,sans-serif" font-size="25" fill="#8aa9ce">مراجعة معرفية: 15 ديسمبر 2026 • تُراجع الروابط دورياً</text>
+</svg>
