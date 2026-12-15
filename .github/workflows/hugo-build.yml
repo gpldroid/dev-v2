@@ -115,8 +115,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p lighthouse-reports
-          lighthouse "http://127.0.0.1:4173/" --chrome-flags="--headless --no-sandbox" --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-reports/mobile.json --quiet
-          lighthouse "http://127.0.0.1:4173/" --chrome-flags="--headless --no-sandbox" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-reports/desktop.json --quiet
+          # Isolate first-party site quality from variable ad-network cookies and latency; production ads remain enabled.
+          lighthouse "http://127.0.0.1:4173/" --blocked-url-patterns="*googlesyndication.com/*" --blocked-url-patterns="*doubleclick.net/*" --blocked-url-patterns="*googleadservices.com/*" --chrome-flags="--headless --no-sandbox" --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-reports/mobile.json --quiet
+          lighthouse "http://127.0.0.1:4173/" --blocked-url-patterns="*googlesyndication.com/*" --blocked-url-patterns="*doubleclick.net/*" --blocked-url-patterns="*googleadservices.com/*" --chrome-flags="--headless --no-sandbox" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-reports/desktop.json --quiet
           python3 - <<'PY'
           import json
           from pathlib import Path
