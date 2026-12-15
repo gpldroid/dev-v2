@@ -6,15 +6,25 @@ const path = require("node:path");
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 const exists = relative => fs.existsSync(path.join(__dirname, "../..", relative));
 
-test("font dependencies are served locally with their licenses", () => {
+test("font dependencies are self-hosted with local font files and licenses", () => {
   const head = read("layouts/partials/head.html");
-  assert.match(head, /vendor\/fontawesome\.css/);
-  assert.match(head, /vendor\/tajawal\.css/);
+  assert.match(head, /vendor\/fontawesome\/css\/all\.min\.css/);
+  assert.match(head, /vendor\/fonts\/tajawal\.css/);
   assert.doesNotMatch(head, /fonts\.googleapis\.com|cdnjs\.cloudflare\.com/);
-  assert.ok(exists("static/vendor/fontawesome.css"));
-  assert.ok(exists("static/vendor/tajawal.css"));
-  assert.ok(exists("static/vendor/Font-Awesome-LICENSE.txt"));
-  assert.ok(exists("static/vendor/Tajawal-OFL.txt"));
+  for (const file of [
+    "static/vendor/fontawesome/css/all.min.css",
+    "static/vendor/fontawesome/webfonts/fa-brands-400.woff2",
+    "static/vendor/fontawesome/webfonts/fa-regular-400.woff2",
+    "static/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+    "static/vendor/fontawesome/webfonts/fa-v4compatibility.woff2",
+    "static/vendor/fonts/tajawal.css",
+    "static/vendor/fonts/tajawal/Tajawal-Regular.ttf",
+    "static/vendor/fonts/tajawal/Tajawal-Medium.ttf",
+    "static/vendor/fonts/tajawal/Tajawal-Bold.ttf",
+    "static/vendor/fonts/tajawal/Tajawal-ExtraBold.ttf",
+    "static/vendor/Font-Awesome-LICENSE.txt",
+    "static/vendor/Tajawal-OFL.txt"
+  ]) assert.ok(exists(file), `Missing vendored dependency: ${file}`);
 });
 
 test("remaining external browser packages stay on explicit releases", () => {
