@@ -22,15 +22,16 @@ libraries explicit so CI and production do not silently move to newer releases.
 
 | Library | Pinned release | Current delivery |
 | --- | --- | --- |
-| Font Awesome Free | 6.5.2 | Self-hosted in `static/vendor/fontawesome.css` with embedded WOFF2; MIT/OFL/CC BY notices in `static/vendor/Font-Awesome-LICENSE.txt` |
-| Tajawal | Google Fonts upstream | Self-hosted in `static/vendor/tajawal.css` with embedded TTF weights; SIL OFL 1.1 notice in `static/vendor/Tajawal-OFL.txt` |
+| Font Awesome Free | 6.5.2 | Self-hosted CSS and WOFF2 files under `static/vendor/fontawesome/`; MIT/OFL/CC BY notices in `static/vendor/Font-Awesome-LICENSE.txt` |
+| Tajawal | Google Fonts upstream | Self-hosted TTF weights and CSS under `static/vendor/fonts/`; SIL OFL 1.1 notice in `static/vendor/Tajawal-OFL.txt` |
 | Decap CMS | 3.19.0 | jsDelivr in `static/admin/index.html` |
 | Prettier | 3.6.2 | jsDelivr, loaded on demand by `assets/js/tools.js` |
 | Terser | 5.43.1 | jsDelivr, loaded on demand by `assets/js/tools.js` |
 
-Font Awesome and Tajawal no longer require Google Fonts or cdnjs requests. Their
-font payloads are embedded in local stylesheets, avoiding separate font requests
-and keeping their exact upstream licenses beside the vendored files.
+Font Awesome and Tajawal no longer require Google Fonts or cdnjs requests.
+Font files are separate static assets, allowing the browser and GitHub Pages to
+cache them independently from their stylesheets. Upstream license notices are
+included alongside the vendored distributions.
 
 Decap CMS remains an explicitly version-pinned CDN application bundle. Prettier
 and Terser remain explicitly version-pinned and are fetched only when a visitor
@@ -57,4 +58,4 @@ suite install-free and avoids an unnecessary dependency tree.
    license.
 
 > Note: Decap CMS, Prettier, and Terser remain version-pinned external assets.
-> The font libraries are fully self-hosted in this repository.
+> The font libraries are fully self-hosted in independently cacheable files.
