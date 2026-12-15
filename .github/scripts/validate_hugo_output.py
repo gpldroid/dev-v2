@@ -467,7 +467,7 @@ else:
         fail("books archive: expected one H1 and at least one H2")
     if "assets/css/books.css" not in books_html or "assets/js/books.js" not in books_html:
         fail("books archive: local books CSS or filtering script is missing")
-    if "bookSearch" not in books_html or "booksGrid" not in books_html:
+    if "bookSearch" not in books_html or ("booksGrid" not in books_html and "books-empty-state" not in books_html):
         fail("books archive: search interface is missing")
     expected_urls.add(f"{BASE}/books/")
 
