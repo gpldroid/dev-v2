@@ -76,7 +76,7 @@ class BookDoc(BaseDocTemplate):
             key=f"toc-{self.page}-{len(self.multiBuild)-1 if isinstance(self.multiBuild,list) else id(flowable)}"
             self.canv.bookmarkPage(key)
             self.canv.addOutlineEntry(text,key,level,False)
-            self.notify("TOCEntry",(level,text,self.page,key))
+            self.notify("TOCEntry",(level,text,self.page))
 
 class Heading(Paragraph):
     def __init__(self,text,style,level):
