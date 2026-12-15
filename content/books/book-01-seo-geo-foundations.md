@@ -11,7 +11,7 @@ cover: "/books/covers/book-01-seo-geo-2027.svg"
 cover_alt: "غلاف أساسيات SEO وGEO إصدار 2027 مع شعار Larache Web Dev"
 categories: ["SEO", "GEO", "الذكاء الاصطناعي", "التسويق الرقمي"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
-pdf_pending: true
+pdf_pending: false
 ---
 
 **سلسلة:** Micro-Books في SEO وGEO  
