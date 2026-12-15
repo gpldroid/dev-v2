@@ -144,6 +144,47 @@ collections:
           - { label: إنشاء الصفحة, name: render, widget: string, required: false }
       - { label: المحتوى, name: body, widget: markdown }
 
+  - name: books
+    label: مكتبة الكتب المجانية
+    label_singular: كتاب
+    folder: content/books
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{author}}"
+    sortable_fields: [title, author]
+    fields:
+      - { label: عنوان الكتاب, name: title, widget: string }
+      - { label: وصف الكتاب, name: description, widget: text }
+      - { label: المؤلف, name: author, widget: string }
+      - label: غلاف الكتاب
+        name: cover
+        widget: image
+        required: false
+        media_folder: /static/books/covers
+        public_folder: /books/covers
+        choose_url: false
+      - { label: النص البديل للغلاف, name: cover_alt, widget: string, required: false }
+      - label: ملف PDF المحلي
+        name: pdf_file
+        widget: file
+        media_folder: /static/books/pdf
+        public_folder: /books/pdf
+        choose_url: false
+      - { label: السماح بالمعاينة داخل الصفحة, name: allow_embed, widget: boolean, default: true }
+      - { label: السماح بالتنزيل, name: allow_download, widget: boolean, default: true }
+      - { label: اللغة, name: language, widget: string, default: العربية }
+      - { label: عدد الصفحات, name: pages, widget: number, required: false, value_type: int, min: 1 }
+      - label: الترخيص
+        name: license
+        widget: select
+        options: ["Public Domain", "CC0", "CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA", "Other"]
+      - { label: إثبات الملكية العامة أو إذن إعادة التوزيع, name: public_domain_note, widget: text, hint: "وثّق سبب قانونية الإتاحة ومصدر إثبات الحقوق. لا يكفي أن يكون الكتاب مجانيًا على موقع آخر." }
+      - { label: مصدر إثبات الترخيص, name: license_source, widget: string, required: false, hint: "رابط صفحة الترخيص أو المصدر القانوني، وليس رابط ملف PDF." }
+      - { label: التصنيفات, name: categories, widget: list, required: false }
+      - { label: الوسوم, name: tags, widget: list, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
+      - { label: المحتوى الإضافي, name: body, widget: markdown, required: false }
+
   - name: site_indexes
     label: الصفحات الرئيسية للأقسام
     files:
