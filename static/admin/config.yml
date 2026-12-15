@@ -181,6 +181,8 @@ collections:
         options: ["Public Domain", "CC0", "CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA", "Other"]
       - { label: إثبات الملكية العامة أو إذن إعادة التوزيع, name: public_domain_note, widget: text, hint: "وثّق سبب قانونية الإتاحة ومصدر إثبات الحقوق. لا يكفي أن يكون الكتاب مجانيًا على موقع آخر." }
       - { label: مصدر إثبات الترخيص, name: license_source, widget: string, required: false, hint: "رابط صفحة الترخيص أو المصدر القانوني، وليس رابط ملف PDF." }
+      - { label: رابط المصدر الأصلي, name: source_url, widget: string, required: false, hint: "رابط المستودع أو الموقع الأصلي للمحتوى. عرض المصدر لا يعني أن إعادة نشر الملفات مسموحة." }
+      - { label: اسم المصدر, name: source_name, widget: string, required: false, hint: "مثال: GitHub أو الموقع الرسمي للمؤلف." }
       - { label: التصنيفات, name: categories, widget: list, required: false }
       - { label: الوسوم, name: tags, widget: list, required: false }
       - { label: مسودة, name: draft, widget: boolean, default: true }
