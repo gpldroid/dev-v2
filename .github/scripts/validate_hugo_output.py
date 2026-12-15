@@ -484,24 +484,35 @@ for book_page in book_pages:
     if book_parser.h1 != 1 or book_parser.h2 < 1:
         fail(f"{relative_route}: expected one H1 and at least one H2")
     pdf_match = re.search(r'data-pdf-file="([^"]*)"', book_html)
+    pdf_pending = 'data-pdf-pending="true"' in book_html
     if not pdf_match:
         fail(f"{relative_route}: local PDF metadata is missing")
     else:
         raw_pdf = html.unescape(pdf_match.group(1)).strip()
-        parts = urlsplit(raw_pdf)
-        if not raw_pdf or parts.scheme or parts.netloc or not parts.path.startswith("/books/pdf/") or ".." in parts.path.split("/"):
-            fail(f"{relative_route}: PDF must be a local path under /books/pdf/")
+        if not raw_pdf and pdf_pending:
+            pass  # Online-first editorial edition; PDF is intentionally pending review.
         else:
-            pdf_target = PUBLIC / unquote(parts.path).lstrip("/")
-            if not pdf_target.is_file():
-                fail(f"{relative_route}: referenced local PDF does not exist: {raw_pdf}")
-            elif not pdf_target.read_bytes().startswith(b"%PDF-"):
-                fail(f"{relative_route}: referenced file is not a valid PDF header: {raw_pdf}")
+            parts = urlsplit(raw_pdf)
+            if not raw_pdf or parts.scheme or parts.netloc or not parts.path.startswith("/books/pdf/") or ".." in parts.path.split("/"):
+                fail(f"{relative_route}: PDF must be a local path under /books/pdf/")
+            else:
+                pdf_target = PUBLIC / unquote(parts.path).lstrip("/")
+                if not pdf_target.is_file():
+                    fail(f"{relative_route}: referenced local PDF does not exist: {raw_pdf}")
+                elif not pdf_target.read_bytes().startswith(b"%PDF-"):
+                    fail(f"{relative_route}: referenced file is not a valid PDF header: {raw_pdf}")
     for cover in re.findall(r'<img[^>]+src="([^"]+)"', book_html, re.IGNORECASE):
         cover_path = urlsplit(html.unescape(cover)).path
         if "/books/covers/" in cover_path and not (PUBLIC / unquote(cover_path).lstrip("/")).is_file():
             fail(f"{relative_route}: local book cover is missing: {cover}")
     expected_urls.add(expected_canonical)
+
+# Include the published online-first book chapter section in the canonical sitemap inventory.
+chapter_root = PUBLIC / "book-chapters"
+if chapter_root.is_dir():
+    for chapter_index in chapter_root.rglob("index.html"):
+        relative_chapter = chapter_index.parent.relative_to(PUBLIC).as_posix()
+        expected_urls.add(f"{BASE}/{relative_chapter}/")
 
 # PDF links anywhere in generated HTML must never point to an external host.
 for html_path in PUBLIC.rglob("*.html"):
