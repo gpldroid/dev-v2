@@ -15,6 +15,7 @@
       <div class="book-detail-meta">
         <span class="kicker">من المكتبة الرقمية</span>
         <h1 id="book-title">{{ .Title }}</h1>
+        <h2>بيانات الكتاب</h2>
         {{ with .Params.author }}<p><strong>المؤلف:</strong> {{ . }}</p>{{ end }}
         {{ with .Params.language }}<p><strong>اللغة:</strong> {{ . }}</p>{{ end }}
         {{ with .Params.pages }}<p><strong>عدد الصفحات:</strong> {{ . }}</p>{{ end }}
