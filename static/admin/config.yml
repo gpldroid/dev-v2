@@ -170,8 +170,9 @@ collections:
         media_folder: /static/books/pdf
         public_folder: /books/pdf
         choose_url: false
+        hint: "ملفات static عامة ويمكن الوصول إليها مباشرة عبر مسارها؛ إخفاء الأزرار لا يوفر حماية أو صلاحيات وصول."
       - { label: السماح بالمعاينة داخل الصفحة, name: allow_embed, widget: boolean, default: true }
-      - { label: السماح بالتنزيل, name: allow_download, widget: boolean, default: true }
+      - { label: إظهار زر التنزيل, name: allow_download, widget: boolean, default: true, hint: "هذا يتحكم في ظهور الزر فقط؛ لا يمنع الوصول المباشر إلى ملف PDF العام." }
       - { label: اللغة, name: language, widget: string, default: العربية }
       - { label: عدد الصفحات, name: pages, widget: number, required: false, value_type: int, min: 1 }
       - label: الترخيص
