@@ -1,0 +1,5 @@
+/* Tajawal font family. Copyright 2018 Boutros International. Licensed under SIL Open Font License 1.1; see Tajawal-OFL.txt. */
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:400;font-display:swap;src:url(tajawal/Tajawal-Regular.ttf) format("truetype");}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:500;font-display:swap;src:url(tajawal/Tajawal-Medium.ttf) format("truetype");}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:700;font-display:swap;src:url(tajawal/Tajawal-Bold.ttf) format("truetype");}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:800;font-display:swap;src:url(tajawal/Tajawal-ExtraBold.ttf) format("truetype");}

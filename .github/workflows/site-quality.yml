@@ -2,7 +2,7 @@ name: Site quality checks
 
 on:
   push:
-    branches: ["main", "maintenance/**", "fix/**", "feat/**", "security/**", "refactor/**", "perf/**"]
+    branches: ["main", "maintenance/**", "fix/**", "feat/**", "security/**", "refactor/**", "perf/**", "quality/**", "quality-improvements"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -17,19 +17,34 @@ concurrency:
 jobs:
   validate:
     name: Validate static site
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.8"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
 
       - name: Validate HTML, local references, SEO and PWA metadata
         run: python3 .github/scripts/validate_site.py
 
       - name: Compile Python validation scripts
-        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py
+        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py
 
       - name: Check JavaScript syntax
         run: |
           node --check assets/js/app.js
           node --check assets/js/consent.js
           node --check assets/js/tools.js
+          node --check tests/js/tools.test.cjs
+          node --check tests/js/consent.test.cjs
+
+      - name: Run JavaScript unit tests
+        run: npm run test:js

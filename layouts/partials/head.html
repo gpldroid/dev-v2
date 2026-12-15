@@ -5,10 +5,8 @@
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ "assets/brand/larache-logo-source.png" | relURL }}">
 <link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=optional" as="style">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=optional">
+<link rel="preload" href="{{ "vendor/fonts/tajawal.css" | relURL }}" as="style">
+<link rel="stylesheet" href="{{ "vendor/fonts/tajawal.css" | relURL }}">
 <link rel="stylesheet" href="{{ "assets/css/style.css" | relURL }}">
 <link rel="stylesheet" href="{{ "assets/css/custom-theme.css" | relURL }}">
 {{- if eq .Section "tools" }}
@@ -17,8 +15,7 @@
 {{- if or .IsHome (eq .Section "blog") }}
 <link rel="stylesheet" href="{{ "assets/css/article-covers.css" | relURL }}">
 {{- end }}
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-late-stylesheet>
-<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
+<link rel="preload" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}" as="style">
+<link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}" media="print" data-late-stylesheet>
+<noscript><link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}"></noscript>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6996931662051674" crossorigin="anonymous"></script>

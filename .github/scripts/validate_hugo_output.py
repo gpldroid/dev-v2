@@ -285,22 +285,45 @@ if homepage_path.is_file():
             fail(f"homepage: generated article cover is missing: {source}")
     if len(homepage_cover_sources) != expected_homepage_cards:
         fail(f"homepage: expected {expected_homepage_cards} article cover images, found {len(homepage_cover_sources)}")
-    if not any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.preloaded_stylesheets):
-        fail("homepage: Tajawal stylesheet should be preloaded")
-    if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.preloaded_stylesheets):
-        fail("homepage: Font Awesome stylesheet should be preloaded")
-    if "fonts.googleapis.com/css2?family=Tajawal" not in homepage_html or "display=optional" not in homepage_html:
-        fail("homepage: Tajawal must use a stable font-display=optional stylesheet")
-    if any("fonts.googleapis.com/css2?family=Tajawal" in href for href in homepage_parser.deferred_stylesheets):
-        fail("homepage: Tajawal must not be activated after the initial render")
-    if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.deferred_stylesheets):
+    tajawal_stylesheet = lambda href: urlsplit(href).path.endswith("/vendor/fonts/tajawal.css")
+    fontawesome_stylesheet = lambda href: urlsplit(href).path.endswith("/vendor/fontawesome/css/all.min.css")
+    if not any(tajawal_stylesheet(href) for href in homepage_parser.preloaded_stylesheets):
+        fail("homepage: self-hosted Tajawal stylesheet should be preloaded")
+    if not any(fontawesome_stylesheet(href) for href in homepage_parser.preloaded_stylesheets):
+        fail("homepage: self-hosted Font Awesome stylesheet should be preloaded")
+    if any(tajawal_stylesheet(href) for href in homepage_parser.deferred_stylesheets):
+        fail("homepage: Tajawal must be available during the initial render")
+    if not any(fontawesome_stylesheet(href) for href in homepage_parser.deferred_stylesheets):
         fail("homepage: Font Awesome stylesheet must remain media-gated and activated by external JavaScript")
     if homepage_parser.inline_link_handlers:
         fail("homepage: stylesheet links must not use inline event handlers blocked by CSP")
-    if "https://cdnjs.cloudflare.com" not in homepage_parser.preconnects:
-        fail("homepage: Font Awesome CDN preconnect is missing")
-    if not any("cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" in href for href in homepage_parser.noscript_stylesheets):
+    if not any(fontawesome_stylesheet(href) for href in homepage_parser.noscript_stylesheets):
         fail("homepage: Font Awesome fallback for no-JavaScript browsers is missing")
+    tajawal_css_path = PUBLIC / "vendor" / "fonts" / "tajawal.css"
+    fontawesome_css_path = PUBLIC / "vendor" / "fontawesome" / "css" / "all.min.css"
+    if not tajawal_css_path.is_file() or "font-display:swap" not in tajawal_css_path.read_text(encoding="utf-8"):
+        fail("homepage: self-hosted Tajawal font stylesheet or swap display declaration is missing")
+    if not fontawesome_css_path.is_file():
+        fail("homepage: self-hosted Font Awesome stylesheet is missing")
+    else:
+        fontawesome_css = fontawesome_css_path.read_text(encoding="utf-8")
+        required_fontawesome_fonts = (
+            "fa-brands-400.woff2", "fa-regular-400.woff2",
+            "fa-solid-900.woff2", "fa-v4compatibility.woff2",
+        )
+        if any(name not in fontawesome_css for name in required_fontawesome_fonts):
+            fail("homepage: Font Awesome stylesheet is missing a required local font reference")
+        for name in required_fontawesome_fonts:
+            if not (PUBLIC / "vendor" / "fontawesome" / "webfonts" / name).is_file():
+                fail(f"homepage: local Font Awesome font file is missing: {name}")
+    for name in ("Tajawal-Regular.ttf", "Tajawal-Medium.ttf", "Tajawal-Bold.ttf", "Tajawal-ExtraBold.ttf"):
+        if not (PUBLIC / "vendor" / "fonts" / "tajawal" / name).is_file():
+            fail(f"homepage: local Tajawal font file is missing: {name}")
+    tajawal_css = tajawal_css_path.read_text(encoding="utf-8") if tajawal_css_path.is_file() else ""
+    if any(name not in tajawal_css for name in ("Tajawal-Regular.ttf", "Tajawal-Medium.ttf", "Tajawal-Bold.ttf", "Tajawal-ExtraBold.ttf")):
+        fail("homepage: Tajawal stylesheet is missing a required local font reference")
+    if "fonts.googleapis.com" in homepage_html or "cdnjs.cloudflare.com/ajax/libs/font-awesome" in homepage_html:
+        fail("homepage: font stylesheets must not rely on Google Fonts or cdnjs")
 
 discovery_pages = 0
 for article_path in generated_articles:

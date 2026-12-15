@@ -2,7 +2,7 @@ name: Hugo build and GitHub Pages deployment
 
 on:
   push:
-    branches: ["main", "refactor/**", "feature/**", "fix/**", "perf/**"]
+    branches: ["main", "refactor/**", "feature/**", "fix/**", "perf/**", "quality/**", "quality-improvements"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -20,23 +20,28 @@ concurrency:
 jobs:
   build:
     name: Build and validate Hugo site
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.8"
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "latest"
+          hugo-version: "0.170.1"
           extended: true
 
-      - name: Install cover-generation dependencies
+      - name: Install pinned cover-generation dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-core
-          python -m pip install --upgrade pip
-          python -m pip install Pillow PyYAML arabic-reshaper python-bidi
+          python -m pip install --upgrade pip==25.0.1
+          python -m pip install --requirement requirements-build.txt
 
       - name: Generate article covers before Hugo build
         run: python generate_article_images.py
@@ -57,6 +62,9 @@ jobs:
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
 
+      - name: Audit generated HTML accessibility
+        run: python .github/scripts/check_accessibility.py
+
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -65,8 +73,11 @@ jobs:
   audit:
     name: Lighthouse mobile and desktop audit
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Download generated Hugo site
         uses: actions/download-artifact@v4
         with:
@@ -80,8 +91,13 @@ jobs:
           rm public/artifact.tar
           test -f public/index.html
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+
       - name: Install Lighthouse
-        run: npm install --global lighthouse@12
+        run: npm install --global lighthouse@12.6.1
 
       - name: Start local preview server
         run: |
@@ -99,8 +115,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p lighthouse-reports
-          lighthouse "http://127.0.0.1:4173/" --chrome-flags="--headless --no-sandbox" --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-reports/mobile.json --quiet
-          lighthouse "http://127.0.0.1:4173/" --chrome-flags="--headless --no-sandbox" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-reports/desktop.json --quiet
+          # Isolate first-party site quality from variable ad-network cookies and latency; production ads remain enabled.
+          lighthouse "http://127.0.0.1:4173/" --blocked-url-patterns="*googlesyndication.com/*" --blocked-url-patterns="*doubleclick.net/*" --blocked-url-patterns="*googleadservices.com/*" --chrome-flags="--headless --no-sandbox" --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-reports/mobile.json --quiet
+          lighthouse "http://127.0.0.1:4173/" --blocked-url-patterns="*googlesyndication.com/*" --blocked-url-patterns="*doubleclick.net/*" --blocked-url-patterns="*googleadservices.com/*" --chrome-flags="--headless --no-sandbox" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-reports/desktop.json --quiet
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -113,6 +130,7 @@ jobs:
               print(f"\\n{device.upper()} Lighthouse scores: {scores}")
               print(f"{device.upper()} performance diagnostics: {metrics}")
           PY
+          python3 .github/scripts/check_lighthouse_thresholds.py --reports lighthouse-reports
 
       - name: Upload Lighthouse reports
         if: always()
@@ -127,7 +145,7 @@ jobs:
     name: Deploy to GitHub Pages
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
@@ -236,8 +254,18 @@ jobs:
           fi
           rm -f "${homepage}"
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.8"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+
       - name: Install Lighthouse CLI
-        run: npm install --global lighthouse@12
+        run: npm install --global lighthouse@12.6.1
 
       - name: Run mobile and desktop Lighthouse audits
         env:
