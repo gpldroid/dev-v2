@@ -102,6 +102,7 @@ def parse_table(lines):
         rows.append([Paragraph(inline(c),styles["SmallAR"]) for c in cells])
     if not rows: return None
     cols=max(map(len,rows)); rows=[r+[Paragraph("",styles["SmallAR"])]*(cols-len(r)) for r in rows]
+    rows=[list(reversed(row)) for row in rows]
     widths=[(A4[0]-38*mm)/cols]*cols
     t=Table(rows,colWidths=widths,repeatRows=1,hAlign="RIGHT")
     t.setStyle(TableStyle([
