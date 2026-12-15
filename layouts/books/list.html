@@ -31,6 +31,7 @@
               {{ with $book.Params.author }}<p class="book-author">{{ . }}</p>{{ end }}
               {{ with $book.Description }}<p class="book-description">{{ . }}</p>{{ end }}
               {{ with $book.Params.categories }}<div class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+              {{ with $book.Params.source_url }}<p class="book-source"><strong>المصدر:</strong> <a href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">{{ $book.Params.source_name | default "المصدر الأصلي" }}</a></p>{{ end }}
               <a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب والتفاصيل</a>
             </div>
           </article>
