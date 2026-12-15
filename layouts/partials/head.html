@@ -12,8 +12,14 @@
 {{- if eq .Section "tools" }}
 <link rel="stylesheet" href="{{ "assets/css/tools.css" | relURL }}">
 {{- end }}
-{{- if or .IsHome (eq .Section "books") }}
+{{- if eq .Section "books" }}
 <link rel="stylesheet" href="{{ "assets/css/books.css" | relURL }}">
+{{- else if .IsHome }}
+  {{- with site.GetPage "/books" }}
+    {{- if gt (len (where .RegularPages "Draft" false)) 0 }}
+<link rel="stylesheet" href="{{ "assets/css/books.css" | relURL }}">
+    {{- end }}
+  {{- end }}
 {{- end }}
 {{- if or .IsHome (eq .Section "blog") }}
 <link rel="stylesheet" href="{{ "assets/css/article-covers.css" | relURL }}">
