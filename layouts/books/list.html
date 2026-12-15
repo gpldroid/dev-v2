@@ -15,22 +15,23 @@
     {{ if gt (len $books) 0 }}
       <div class="books-grid" id="booksGrid">
         {{ range $books.ByTitle }}
-          {{ $cover := .Params.cover }}
+          {{ $book := . }}
+          {{ $cover := $book.Params.cover }}
           {{ $searchText := printf "%s %s %s %s" .Title .Params.author .Description (delimit (.Params.categories | default (slice)) " ") | plainify | lower }}
           <article class="book-card" data-book-card data-search="{{ $searchText }}">
-            <a class="book-cover-link" href="{{ .RelPermalink }}" aria-label="تفاصيل كتاب {{ .Title }}">
+            <a class="book-cover-link" href="{{ $book.RelPermalink }}" aria-label="تفاصيل كتاب {{ $book.Title }}">
               {{ with $cover }}
-                <img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $.Params.cover_alt | default (printf "غلاف كتاب %s" $.Title) }}" loading="lazy" decoding="async">
+                <img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $book.Params.cover_alt | default (printf "غلاف كتاب %s" $book.Title) }}" loading="lazy" decoding="async">
               {{ else }}
                 <span class="book-cover book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
               {{ end }}
             </a>
             <div class="book-card-body">
-              <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-              {{ with .Params.author }}<p class="book-author">{{ . }}</p>{{ end }}
-              {{ with .Description }}<p class="book-description">{{ . }}</p>{{ end }}
-              {{ with .Params.categories }}<div class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
-              <a class="btn btn-ghost book-details-link" href="{{ .RelPermalink }}">عرض الكتاب والتفاصيل</a>
+              <h2><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h2>
+              {{ with $book.Params.author }}<p class="book-author">{{ . }}</p>{{ end }}
+              {{ with $book.Description }}<p class="book-description">{{ . }}</p>{{ end }}
+              {{ with $book.Params.categories }}<div class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+              <a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب والتفاصيل</a>
             </div>
           </article>
         {{ end }}
