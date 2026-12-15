@@ -12,7 +12,7 @@
 {{- if eq .Section "tools" }}
 <link rel="stylesheet" href="{{ "assets/css/tools.css" | relURL }}">
 {{- end }}
-{{- if eq .Section "books" }}
+{{- if or .IsHome (eq .Section "books") }}
 <link rel="stylesheet" href="{{ "assets/css/books.css" | relURL }}">
 {{- end }}
 {{- if or .IsHome (eq .Section "blog") }}
