@@ -37,11 +37,12 @@
           </div>
           <div class="books-grid homepage-books-grid">
             {{ range first 4 ($books.ByDate.Reverse) }}
+              {{ $book := . }}
               <article class="book-card">
-                <a class="book-cover-link" href="{{ .RelPermalink }}" aria-label="تفاصيل كتاب {{ .Title }}">
-                  {{ with .Params.cover }}<img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $.Params.cover_alt | default (printf "غلاف كتاب %s" $.Title) }}" loading="lazy" decoding="async">{{ else }}<span class="book-cover book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>{{ end }}
+                <a class="book-cover-link" href="{{ $book.RelPermalink }}" aria-label="تفاصيل كتاب {{ $book.Title }}">
+                  {{ with .Params.cover }}<img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $book.Params.cover_alt | default (printf "غلاف كتاب %s" $book.Title) }}" loading="lazy" decoding="async">{{ else }}<span class="book-cover book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>{{ end }}
                 </a>
-                <div class="book-card-body"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Params.author }}<p class="book-author">{{ . }}</p>{{ end }}<a class="btn btn-ghost book-details-link" href="{{ .RelPermalink }}">عرض الكتاب</a></div>
+                <div class="book-card-body"><h3><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h3>{{ with $book.Params.author }}<p class="book-author">{{ . }}</p>{{ end }}<a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب</a></div>
               </article>
             {{ end }}
           </div>
