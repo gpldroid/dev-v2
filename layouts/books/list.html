@@ -1,0 +1,52 @@
+{{ define "main" }}
+  {{ $books := where .RegularPages "Draft" false }}
+  <section class="container section books-archive" aria-labelledby="books-title">
+    <header class="section-head">
+      <span class="kicker">المعرفة متاحة للجميع</span>
+      <h1 id="books-title">{{ .Title }}</h1>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+    </header>
+    <div class="books-toolbar" role="search" aria-label="البحث في الكتب">
+      <label for="bookSearch">ابحث في عنوان الكتاب أو المؤلف أو الوصف</label>
+      <input id="bookSearch" type="search" placeholder="مثال: البرمجة، HTML، اسم المؤلف..." autocomplete="off">
+      <p id="bookFilterStatus" role="status" aria-live="polite">{{ len $books }} كتاب</p>
+    </div>
+    {{ if gt (len $books) 0 }}
+      <div class="books-grid" id="booksGrid">
+        {{ range $books.ByTitle }}
+          {{ $book := . }}
+          {{ $cover := $book.Params.cover }}
+          {{ $searchText := printf "%s %s %s %s" .Title .Params.author .Description (delimit (.Params.categories | default (slice)) " ") | plainify | lower }}
+          <article class="book-card" data-book-card data-search="{{ $searchText }}">
+            <a class="book-cover-link" href="{{ $book.RelPermalink }}" aria-label="تفاصيل كتاب {{ $book.Title }}">
+              {{ with $cover }}
+                <img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $book.Params.cover_alt | default (printf "غلاف كتاب %s" $book.Title) }}" loading="lazy" decoding="async">
+              {{ else }}
+                <span class="book-cover book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+              {{ end }}
+            </a>
+            <div class="book-card-body">
+              <h2><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h2>
+              {{ with $book.Params.author }}<p class="book-author">{{ . }}</p>{{ end }}
+              {{ with $book.Description }}<p class="book-description">{{ . }}</p>{{ end }}
+              {{ with $book.Params.categories }}<div class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+              <a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب والتفاصيل</a>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+      <p class="books-empty" id="booksNoResults" hidden>لا توجد كتب تطابق عبارة البحث.</p>
+    {{ else }}
+      <div class="books-empty-state">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+        <h2>المكتبة قيد الإثراء</h2>
+        <p>ستظهر هنا الكتب التي تم التحقق من حقوق إتاحتها وإعادة توزيعها.</p>
+      </div>
+    {{ end }}
+    <aside class="books-rights-note">
+      <strong>ملاحظة حول الحقوق</strong>
+      <p>لا نضيف كتابًا لمجرد أن تنزيله متاح على الإنترنت. يجب أن يكون في الملكية العامة أو يحمل ترخيصًا يسمح صراحةً بإعادة التوزيع، مع توثيق مصدر إثبات الحقوق.</p>
+    </aside>
+  </section>
+{{ end }}

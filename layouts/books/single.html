@@ -1,0 +1,44 @@
+{{ define "main" }}
+  {{ $pdf := .Params.pdf_file | default "" }}
+  {{ $pdfPath := strings.TrimPrefix "/" $pdf }}
+  {{ $pdfURL := cond (ne $pdf "") ($pdfPath | relURL) "" }}
+  <article class="container section book-detail" aria-labelledby="book-title" data-pdf-file="{{ $pdfURL }}">
+    <nav class="book-breadcrumb" aria-label="مسار التنقل"><a href="{{ "/" | relURL }}">الرئيسية</a><span aria-hidden="true">/</span><a href="{{ "/books/" | relURL }}">مكتبة الكتب</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span></nav>
+    <header class="book-detail-header">
+      <div class="book-detail-cover">
+        {{ with .Params.cover }}
+          <img src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $.Params.cover_alt | default (printf "غلاف كتاب %s" $.Title) }}" decoding="async">
+        {{ else }}
+          <span class="book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+        {{ end }}
+      </div>
+      <div class="book-detail-meta">
+        <span class="kicker">من المكتبة الرقمية</span>
+        <h1 id="book-title">{{ .Title }}</h1>
+        <h2>بيانات الكتاب</h2>
+        {{ with .Params.author }}<p><strong>المؤلف:</strong> {{ . }}</p>{{ end }}
+        {{ with .Params.language }}<p><strong>اللغة:</strong> {{ . }}</p>{{ end }}
+        {{ with .Params.pages }}<p><strong>عدد الصفحات:</strong> {{ . }}</p>{{ end }}
+        {{ with .Params.categories }}<p class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
+        {{ with .Description }}<p class="book-description">{{ . }}</p>{{ end }}
+        <p><strong>الترخيص:</strong> {{ .Params.license | default "غير محدد" }}</p>
+        {{ with .Params.public_domain_note }}<p class="book-rights-proof"><strong>بيان الحقوق:</strong> {{ . }}</p>{{ end }}
+        {{ with .Params.license_source }}<p><strong>مصدر الترخيص:</strong> <a href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">الاطلاع على مصدر إثبات الحقوق</a></p>{{ end }}
+        <div class="book-actions">
+          {{ if and $pdfURL .Params.allow_download }}<a class="btn btn-primary" href="{{ $pdfURL }}" download><i class="fa-solid fa-download" aria-hidden="true"></i> تنزيل PDF</a>{{ end }}
+          {{ if and $pdfURL .Params.allow_embed }}<a class="btn btn-ghost" href="{{ $pdfURL }}" target="_blank" rel="noopener noreferrer">فتح PDF في تبويب جديد</a>{{ end }}
+        </div>
+      </div>
+    </header>
+    {{ with .Content }}<div class="content book-content">{{ . }}</div>{{ end }}
+    {{ if and $pdfURL .Params.allow_embed }}
+      <section class="book-reader" aria-labelledby="book-reader-title">
+        <h2 id="book-reader-title">قراءة الكتاب</h2>
+        <object data="{{ $pdfURL }}" type="application/pdf" aria-label="عارض PDF لكتاب {{ .Title }}">
+          <p>تعذرت معاينة ملف PDF في هذا المتصفح. {{ if .Params.allow_download }}<a href="{{ $pdfURL }}" download>نزّل الملف لقراءته</a>.{{ else }}يمكنك استخدام تطبيق PDF على جهازك إذا كان التنزيل متاحًا من مصدر آخر مرخّص.{{ end }}</p>
+        </object>
+      </section>
+    {{ end }}
+    <p class="book-back-link"><a href="{{ "/books/" | relURL }}">العودة إلى مكتبة الكتب</a></p>
+  </article>
+{{ end }}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import html
 import json
 import re
 from html.parser import HTMLParser
@@ -450,6 +451,65 @@ if tools_index.is_file():
             fail(f"homepage navigation: tool route {slug} must appear in desktop and mobile dropdowns")
     if "nav-dropdown-panel" not in homepage_html or "pricing.html" not in homepage_html or "process.html" not in homepage_html:
         fail("homepage navigation: grouped tools/services menus or their links are missing")
+
+# Validate the books archive, detail pages, and local-only PDF policy.
+books_index = PUBLIC / "books" / "index.html"
+if not books_index.is_file():
+    fail("books archive: missing generated /books/ route")
+else:
+    books_html = books_index.read_text(encoding="utf-8")
+    books_parser = OutputParser()
+    books_parser.feed(books_html)
+    books_parser.close()
+    if books_parser.canonicals != [f"{BASE}/books/"]:
+        fail("books archive: canonical URL must be /books/")
+    if books_parser.h1 != 1 or books_parser.h2 < 1:
+        fail("books archive: expected one H1 and at least one H2")
+    if "assets/css/books.css" not in books_html or "assets/js/books.js" not in books_html:
+        fail("books archive: local books CSS or filtering script is missing")
+    if "bookSearch" not in books_html or ("booksGrid" not in books_html and "books-empty-state" not in books_html):
+        fail("books archive: search interface is missing")
+    expected_urls.add(f"{BASE}/books/")
+
+book_pages = sorted(path for path in (PUBLIC / "books").glob("*/index.html") if path.parent.name != "pdf" and path.parent.name != "covers")
+for book_page in book_pages:
+    book_html = book_page.read_text(encoding="utf-8")
+    book_parser = OutputParser()
+    book_parser.feed(book_html)
+    book_parser.close()
+    relative_route = book_page.parent.relative_to(PUBLIC).as_posix()
+    expected_canonical = f"{BASE}/{relative_route}/"
+    if book_parser.canonicals != [expected_canonical]:
+        fail(f"{relative_route}: canonical URL mismatch")
+    if book_parser.h1 != 1 or book_parser.h2 < 1:
+        fail(f"{relative_route}: expected one H1 and at least one H2")
+    pdf_match = re.search(r'data-pdf-file="([^"]*)"', book_html)
+    if not pdf_match:
+        fail(f"{relative_route}: local PDF metadata is missing")
+    else:
+        raw_pdf = html.unescape(pdf_match.group(1)).strip()
+        parts = urlsplit(raw_pdf)
+        if not raw_pdf or parts.scheme or parts.netloc or not parts.path.startswith("/books/pdf/") or ".." in parts.path.split("/"):
+            fail(f"{relative_route}: PDF must be a local path under /books/pdf/")
+        else:
+            pdf_target = PUBLIC / unquote(parts.path).lstrip("/")
+            if not pdf_target.is_file():
+                fail(f"{relative_route}: referenced local PDF does not exist: {raw_pdf}")
+            elif not pdf_target.read_bytes().startswith(b"%PDF-"):
+                fail(f"{relative_route}: referenced file is not a valid PDF header: {raw_pdf}")
+    for cover in re.findall(r'<img[^>]+src="([^"]+)"', book_html, re.IGNORECASE):
+        cover_path = urlsplit(html.unescape(cover)).path
+        if "/books/covers/" in cover_path and not (PUBLIC / unquote(cover_path).lstrip("/")).is_file():
+            fail(f"{relative_route}: local book cover is missing: {cover}")
+    expected_urls.add(expected_canonical)
+
+# PDF links anywhere in generated HTML must never point to an external host.
+for html_path in PUBLIC.rglob("*.html"):
+    html_text = html_path.read_text(encoding="utf-8")
+    for raw_pdf in re.findall(r'(?:href|src|data)="([^"]+\.pdf(?:[?#][^"]*)?)"', html_text, re.IGNORECASE):
+        parts = urlsplit(html.unescape(raw_pdf))
+        if parts.scheme or parts.netloc or not parts.path.startswith("/books/pdf/"):
+            fail(f"{html_path.relative_to(PUBLIC).as_posix()}: external or non-library PDF reference is forbidden: {raw_pdf}")
 
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
