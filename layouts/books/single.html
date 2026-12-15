@@ -22,6 +22,7 @@
         {{ with .Description }}<p class="book-description">{{ . }}</p>{{ end }}
         <p><strong>الترخيص:</strong> {{ .Params.license | default "غير محدد" }}</p>
         {{ with .Params.public_domain_note }}<p class="book-rights-proof"><strong>بيان الحقوق:</strong> {{ . }}</p>{{ end }}
+        {{ with .Params.license_source }}<p><strong>مصدر الترخيص:</strong> <a href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">الاطلاع على مصدر إثبات الحقوق</a></p>{{ end }}
         <div class="book-actions">
           {{ if and $pdfURL .Params.allow_download }}<a class="btn btn-primary" href="{{ $pdfURL }}" download><i class="fa-solid fa-download" aria-hidden="true"></i> تنزيل PDF</a>{{ end }}
           {{ if and $pdfURL .Params.allow_embed }}<a class="btn btn-ghost" href="{{ $pdfURL }}" target="_blank" rel="noopener noreferrer">فتح PDF في تبويب جديد</a>{{ end }}
