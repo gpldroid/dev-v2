@@ -1,6 +1,6 @@
 ---
 title: "محول JSON إلى CSV والعكس"
-description: "حوّل مصفوفات JSON إلى CSV أو استورد CSV وحوّله إلى JSON مع دعم الحقول المقتبسة."
+description: "حوّل البيانات بين JSON وCSV مع مراعاة الفواصل والاقتباس، وراجع الأعمدة والقيم الناتجة قبل استيرادها إلى تطبيق آخر."
 tool: "json-csv-converter"
 category: "developer"
 category_label: "Developer"
