@@ -1,6 +1,7 @@
 {{ define "main" }}
-  {{ $articles := where site.RegularPages "Section" "blog" }}
-  {{ $latest := first 6 (sort $articles "Date" "desc") }}
+  {{ $blogSection := site.GetPage "/blog" }}
+  {{ $latest := slice }}
+  {{ with $blogSection }}{{ $latest = first 6 .RegularPagesRecursive.ByDate.Reverse }}{{ end }}
   {{ $groups := slice
     (dict "id" "development" "title" "تطوير المواقع" "description" "بنية المواقع والواجهات وتجربة الاستخدام وتطوير التطبيقات." "links" (slice "planning-business-website" "website-information-architecture" "php-application-architecture-planning"))
     (dict "id" "commerce" "title" "المتاجر الإلكترونية" "description" "تجهيز المتجر والمنتجات وتجربة الشراء والتشغيل." "links" (slice "2026-12-14-ecommerce-store-readiness" "ecommerce-launch-plan" "ecommerce-product-catalog-structure"))
@@ -38,8 +39,8 @@
         <h2 id="home-featured-title">أحدث المقالات التقنية</h2>
         <p>آخر ما نُشر من شروحات وأدلة عملية في الموقع.</p>
       </div>
-      <div class="grid homepage-article-grid">
-        {{ range first 6 $latest }}
+      <div class="grid blog-article-grid homepage-article-grid">
+        {{ range $latest }}
           {{ partial "article-card.html" . }}
         {{ end }}
       </div>
