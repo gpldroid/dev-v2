@@ -35,9 +35,17 @@
     {{ if and $pdfURL .Params.allow_embed }}
       <section class="book-reader" aria-labelledby="book-reader-title">
         <h2 id="book-reader-title">قراءة الكتاب</h2>
-        <object data="{{ $pdfURL }}" type="application/pdf" aria-label="عارض PDF لكتاب {{ .Title }}">
-          <p>تعذرت معاينة ملف PDF في هذا المتصفح. {{ if .Params.allow_download }}<a href="{{ $pdfURL }}" download>نزّل الملف لقراءته</a>.{{ else }}يمكنك استخدام تطبيق PDF على جهازك إذا كان التنزيل متاحًا من مصدر آخر مرخّص.{{ end }}</p>
-        </object>
+        <iframe
+          class="book-reader-frame"
+          src="{{ $pdfURL }}"
+          title="عارض PDF لكتاب {{ .Title }}"
+          loading="lazy"
+          width="100%"
+          height="900"
+          allow="fullscreen"
+        >
+          <p>متصفحك لا يدعم عرض ملفات PDF داخل الصفحة. {{ if .Params.allow_download }}<a href="{{ $pdfURL }}" download>نزّل الملف لقراءته</a>.{{ else }}جرّب فتح الصفحة في متصفح يدعم عرض PDF.{{ end }}</p>
+        </iframe>
       </section>
     {{ end }}
     <p class="book-back-link"><a href="{{ "/books/" | relURL }}">العودة إلى مكتبة الكتب</a></p>
