@@ -1,6 +1,6 @@
 ---
 title: "فاحص Sitemap XML"
-description: "تحقق من صحة XML وعدد روابط خريطة الموقع."
+description: "افحص ملف Sitemap XML للتحقق من سلامة البنية والروابط المعلنة، واكتشف الأخطاء الأساسية قبل إرسال الخريطة لمحركات البحث."
 tool: "sitemap-validator"
 category: "seo"
 category_label: "SEO"
