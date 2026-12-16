@@ -1,6 +1,6 @@
 ---
 title: "إعداد Cloudflare Cache دون كسر الموقع | Larache Web Dev"
-description: "مبادئ اختيار الملفات القابلة للتخزين المؤقت واختبار القواعد وتجنب تخزين بيانات المستخدم."
+description: "اضبط قواعد التخزين المؤقت في Cloudflare وفق نوع الملفات وحاجة الموقع إلى التحديث، واختبر أثر القواعد وتجنب تخزين الصفحات الحساسة."
 url: "/guide-cloudflare-cache.html"
 image: "/assets/images/blog/articles/cloudflare-cache-rules-practical.svg"
 legacyHTML: true
