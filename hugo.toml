@@ -13,7 +13,7 @@ disableKinds = ["taxonomy", "term"]
   blog = "/blog/:slug/"
 
 [params]
-  description = "تطوير المواقع والمتاجر وإدارة المحتوى والاستضافة وتهيئة SEO والحماية."
+  description = "مقالات تقنية وكتب PDF تعليمية وأدوات ويب وSEO مجانية، إلى جانب معلومات واضحة عن تطوير المواقع وإدارة المحتوى والاستضافة."
   author = "عماد الدين لمراني"
   defaultImage = "/assets/brand/larache-logo-source.png"
   brandName = "Larache Web Dev"
