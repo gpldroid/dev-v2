@@ -482,6 +482,8 @@ for book_page in book_pages:
         fail(f"{relative_route}: canonical URL mismatch")
     if book_parser.h1 != 1 or book_parser.h2 < 1:
         fail(f"{relative_route}: expected one H1 and at least one H2")
+    if "bookReaderStart" not in book_html or "bookReaderCanvas" not in book_html or "data-book-pdf=" not in book_html:
+        fail(f"{relative_route}: in-page PDF.js reader controls are missing")
     pdf_match = re.search(r'data-pdf-file="([^"]*)"', book_html)
     pdf_pending = 'data-pdf-pending="true"' in book_html
     if not pdf_match:
