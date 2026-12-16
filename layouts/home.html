@@ -1,6 +1,14 @@
 {{ define "main" }}
   {{ $articles := where site.RegularPages "Section" "blog" }}
-  {{ $latest := first 6 (sort $articles "Date" "desc") }}
+  {{ $allArticles := sort $articles "Date" "desc" }}
+  {{ $latest := first 6 $allArticles }}
+  {{ $moreArticles := after 6 $allArticles }}
+  {{ $tools := sort (where site.RegularPages "Section" "tools") "Weight" "asc" }}
+  {{ $featuredTools := first 6 $tools }}
+  {{ $moreTools := after 6 $tools }}
+  {{ $books := sort (where site.RegularPages "Section" "books") "Date" "desc" }}
+  {{ $featuredBooks := first 3 $books }}
+  {{ $moreBooks := after 3 $books }}
   {{ $groups := slice
     (dict "id" "development" "title" "تطوير المواقع" "description" "بنية المواقع والواجهات وتجربة الاستخدام وتطوير التطبيقات." "links" (slice "planning-business-website" "website-information-architecture" "php-application-architecture-planning"))
     (dict "id" "commerce" "title" "المتاجر الإلكترونية" "description" "تجهيز المتجر والمنتجات وتجربة الشراء والتشغيل." "links" (slice "2026-12-14-ecommerce-store-readiness" "ecommerce-launch-plan" "ecommerce-product-catalog-structure"))
@@ -32,84 +40,175 @@
     </section>
     {{ end }}
 
-    <section class="home-featured" aria-labelledby="home-featured-title">
+    <section class="home-featured" id="home-articles" aria-labelledby="home-featured-title">
       <div class="home-section-heading">
         <span class="home-eyebrow">مختارات حديثة</span>
         <h2 id="home-featured-title">أحدث المقالات التقنية</h2>
         <p>آخر ما نُشر من شروحات وأدلة عملية في الموقع.</p>
       </div>
       <div class="grid homepage-article-grid">
-        {{ range first 6 $latest }}
+        {{ range $latest }}
           {{ partial "article-card.html" . }}
         {{ end }}
       </div>
-      <div class="home-archive-cta"><a class="btn btn-ghost homepage-articles-link" href="{{ "/blog/" | relURL }}">عرض جميع المقالات</a></div>
+      {{ with $moreArticles }}
+        <details class="home-more">
+          <summary><span>عرض المزيد من المقالات</span><span class="home-more-count">{{ len $moreArticles }} مقالاً إضافياً</span></summary>
+          <div class="home-more-article-grid">
+            {{ range $moreArticles }}
+              <article class="card article-card home-extra-article-card" data-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary }}</p>{{ end }}
+                {{ with .Params.categories }}<p class="chips">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
+              </article>
+            {{ end }}
+          </div>
+        </details>
+      {{ end }}
+      <div class="home-archive-cta"><a class="btn btn-ghost homepage-articles-link" href="{{ "/blog/" | relURL }}">أرشيف جميع المقالات</a></div>
     </section>
 
     <div class="home-content-layout">
-      <div class="home-main">
-        <div class="home-section-heading">
-          <span class="home-eyebrow">مكتبة المعرفة</span>
-          <h2>تصفح المقالات حسب الموضوع</h2>
-          <p>شروحات تقنية مرتبة حسب مجال العمل، من بناء الموقع وإدارته إلى تحسين ظهوره وحمايته.</p>
-        </div>
-        {{ range $groups }}
-          <section class="home-topic" id="home-{{ .id }}">
-            <div class="home-topic-heading">
-              <div><h3>{{ .title }}</h3><p>{{ .description }}</p></div>
-              <a href="{{ "/blog/" | relURL }}">كل المقالات</a>
-            </div>
-            <div class="home-article-grid">
-              {{ range .links }}
-                {{ $article := site.GetPage (printf "/blog/articles/%s" .) }}
-                {{ with $article }}
-                  <article class="home-article-card">
-                    <span class="home-article-date">{{ .Date.Format "02/01/2006" }}</span>
-                    <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
-                    <p>{{ .Description | default .Summary | plainify | htmlUnescape | truncate 145 }}</p>
-                    <a class="home-read-link" href="{{ .RelPermalink }}">قراءة المقال <span aria-hidden="true">←</span></a>
-                  </article>
-                {{ end }}
-              {{ end }}
-            </div>
-          </section>
-        {{ end }}
-        <div class="home-archive-cta"><a href="{{ "/blog/" | relURL }}">الانتقال إلى أرشيف جميع المقالات</a></div>
-      </div>
-
       <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
-        <section class="home-side-card home-side-tools">
-          <span class="home-side-icon" aria-hidden="true">⌘</span>
-          <span class="home-eyebrow">أدوات مجانية</span>
-          <h2>أدوات الويب وSEO</h2>
-          <p>أدوات عملية لفحص ملفات XML، وإنشاء البيانات المنظمة، ومراجعة عناصر SEO وتنسيق HTML وCSS وJavaScript وJSON.</p>
-          <ul>
-            <li><a href="{{ "/tools/sitemap-validator/" | relURL }}">فاحص Sitemap XML</a></li>
-            <li><a href="{{ "/tools/schema-generator/" | relURL }}">مولّد Schema JSON-LD</a></li>
-            <li><a href="{{ "/tools/json-formatter/" | relURL }}">منسّق JSON</a></li>
-          </ul>
-          <a class="home-side-action" href="{{ "/tools/" | relURL }}">استعراض جميع الأدوات</a>
-        </section>
-
-        <section class="home-side-card home-side-books">
-          <span class="home-side-icon" aria-hidden="true">▤</span>
-          <span class="home-eyebrow">مكتبة تعليمية</span>
-          <h2>كتب PDF التعليمية</h2>
-          <p>كتب ومراجع في تحسين محركات البحث وتطوير الويب وإدارة المواقع، مع إمكانية قراءة الكتب أو تنزيل ملفات PDF المتاحة.</p>
-          <a class="home-side-action" href="{{ "/books/" | relURL }}">زيارة مكتبة الكتب</a>
-        </section>
-
-        <nav class="home-side-card home-side-categories" aria-label="التصنيفات">
+        <section class="home-side-card home-side-categories">
           <span class="home-eyebrow">استكشف المحتوى</span>
-          <h2>التصنيفات</h2>
+          <h2>موضوعات الموقع</h2>
           <ul>
             {{ range $groups }}
               <li><a href="#home-{{ .id }}">{{ .title }}</a></li>
             {{ end }}
           </ul>
-          <a class="home-side-action home-side-archive" href="{{ "/blog/" | relURL }}">جميع المقالات <span aria-hidden="true">←</span></a>
-        </nav>
+        </section>
+        <section class="home-side-card">
+          <span class="home-eyebrow">موارد الموقع</span>
+          <h2>الوصول السريع</h2>
+          <ul>
+            <li><a href="#home-tools">أدوات الويب وSEO</a></li>
+            <li><a href="#home-books">مكتبة الكتب التعليمية</a></li>
+            <li><a href="#home-articles">أحدث المقالات</a></li>
+          </ul>
+          <a class="home-side-action home-side-archive" href="{{ "/blog/" | relURL }}">أرشيف المقالات</a>
+        </section>
       </aside>
+
+      <div class="home-main">
+        <section class="home-topics" aria-labelledby="home-topics-title">
+          <div class="home-section-heading">
+            <span class="home-eyebrow">مكتبة المعرفة</span>
+            <h2 id="home-topics-title">تصفح المقالات حسب الموضوع</h2>
+            <p>شروحات تقنية مرتبة حسب مجال العمل، من بناء الموقع وإدارته إلى تحسين ظهوره وحمايته.</p>
+          </div>
+          {{ range $groups }}
+            <section class="home-topic" id="home-{{ .id }}">
+              <div class="home-topic-heading">
+                <div><h3>{{ .title }}</h3><p>{{ .description }}</p></div>
+              </div>
+              <ul class="home-topic-links">
+                {{ range .links }}
+                  {{ $article := site.GetPage (printf "/blog/articles/%s" .) }}
+                  {{ with $article }}
+                    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ .Date.Format "02/01/2006" }}</span></li>
+                  {{ end }}
+                {{ end }}
+              </ul>
+            </section>
+          {{ end }}
+        </section>
+
+        <section class="home-resource-section" id="home-tools" aria-labelledby="home-tools-title">
+          <div class="home-section-heading">
+            <span class="home-eyebrow">أدوات مجانية</span>
+            <h2 id="home-tools-title">أدوات الويب وSEO</h2>
+            <p>أدوات عملية تعمل مباشرة من المتصفح لمهام SEO وتطوير الويب.</p>
+          </div>
+          <div class="grid tools-grid home-tools-grid">
+            {{ range $featuredTools }}
+              <article class="tool-card" data-category="{{ .Params.category }}" data-search="{{ printf "%s %s %s" .Title .Description .Params.category_label | plainify | lower }}">
+                <div class="tool-card-icon"><i class="fa-solid {{ .Params.icon }}" aria-hidden="true"></i></div>
+                <span class="tool-category">{{ .Params.category_label }}</span>
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                <p>{{ .Description }}</p>
+                <a class="tool-open" href="{{ .RelPermalink }}">استخدام الأداة <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+              </article>
+            {{ end }}
+          </div>
+          {{ with $moreTools }}
+            <details class="home-more">
+              <summary><span>عرض المزيد من الأدوات</span><span class="home-more-count">{{ len $moreTools }} أدوات إضافية</span></summary>
+              <div class="grid tools-grid home-tools-grid">
+                {{ range $moreTools }}
+                  <article class="tool-card" data-category="{{ .Params.category }}" data-search="{{ printf "%s %s %s" .Title .Description .Params.category_label | plainify | lower }}">
+                    <div class="tool-card-icon"><i class="fa-solid {{ .Params.icon }}" aria-hidden="true"></i></div>
+                    <span class="tool-category">{{ .Params.category_label }}</span>
+                    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                    <p>{{ .Description }}</p>
+                    <a class="tool-open" href="{{ .RelPermalink }}">استخدام الأداة <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+                  </article>
+                {{ end }}
+              </div>
+            </details>
+          {{ end }}
+          <div class="home-resource-footer"><a class="home-side-action" href="{{ "/tools/" | relURL }}">مركز جميع الأدوات</a></div>
+        </section>
+
+        <section class="home-resource-section" id="home-books" aria-labelledby="home-books-title">
+          <div class="home-section-heading">
+            <span class="home-eyebrow">مكتبة تعليمية</span>
+            <h2 id="home-books-title">كتب PDF التعليمية</h2>
+            <p>كتب ومراجع في تحسين محركات البحث وتطوير الويب وإدارة المواقع.</p>
+          </div>
+          <div class="grid books-grid home-books-grid">
+            {{ range $featuredBooks }}
+              {{ $book := . }}
+              {{ $cover := $book.Params.cover }}
+              <article class="book-card">
+                <a class="book-cover-link" href="{{ $book.RelPermalink }}" aria-label="تفاصيل كتاب {{ $book.Title }}">
+                  {{ with $cover }}
+                    <img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $book.Params.cover_alt | default (printf "غلاف كتاب %s" $book.Title) }}" loading="lazy" decoding="async">
+                  {{ else }}
+                    <span class="book-cover book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+                  {{ end }}
+                </a>
+                <div class="book-card-body">
+                  <h2><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h2>
+                  {{ with $book.Params.author }}<p class="book-author">{{ . }}</p>{{ end }}
+                  {{ with $book.Description }}<p class="book-description">{{ . }}</p>{{ end }}
+                  {{ with $book.Params.categories }}<div class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+                  <a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب والتفاصيل</a>
+                </div>
+              </article>
+            {{ end }}
+          </div>
+          {{ with $moreBooks }}
+            <details class="home-more">
+              <summary><span>عرض المزيد من الكتب</span><span class="home-more-count">{{ len $moreBooks }} كتب إضافية</span></summary>
+              <div class="grid books-grid home-books-grid">
+                {{ range $moreBooks }}
+                  {{ $book := . }}
+                  {{ $cover := $book.Params.cover }}
+                  <article class="book-card">
+                    <a class="book-cover-link" href="{{ $book.RelPermalink }}" aria-label="تفاصيل كتاب {{ $book.Title }}">
+                      {{ with $cover }}
+                        <img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $book.Params.cover_alt | default (printf "غلاف كتاب %s" $book.Title) }}" loading="lazy" decoding="async">
+                      {{ else }}
+                        <span class="book-cover book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+                      {{ end }}
+                    </a>
+                    <div class="book-card-body">
+                      <h2><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h2>
+                      {{ with $book.Params.author }}<p class="book-author">{{ . }}</p>{{ end }}
+                      {{ with $book.Description }}<p class="book-description">{{ . }}</p>{{ end }}
+                      {{ with $book.Params.categories }}<div class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+                      <a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب والتفاصيل</a>
+                    </div>
+                  </article>
+                {{ end }}
+              </div>
+            </details>
+          {{ end }}
+          <div class="home-resource-footer"><a class="home-side-action" href="{{ "/books/" | relURL }}">مكتبة الكتب كاملة</a></div>
+        </section>
+      </div>
     </div>
   </div>
 {{ end }}
