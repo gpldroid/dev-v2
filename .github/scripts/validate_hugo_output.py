@@ -421,7 +421,7 @@ if tools_index.is_file():
     if not blog_index.is_file() or "articleSearch" not in blog_index.read_text(encoding="utf-8") or "articleSort" not in blog_index.read_text(encoding="utf-8"):
         fail("blog archive: search and sorting controls are missing")
     if (tools_html.count("<article class=tool-card") + tools_html.count('<article class="tool-card"')) != 17:
-        fail("tools/index.html: expected exactly 18 tool cards")
+        fail("tools/index.html: expected exactly 17 tool cards")
     for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker"):
         expected_urls.add(f"{BASE}/tools/{slug}/")
         route = PUBLIC / "tools" / slug / "index.html"
@@ -445,7 +445,7 @@ else:
 
 # The global navigation must expose every published tool and both grouped menus.
 if tools_index.is_file():
-    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker", "pdf-viewer"):
+    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker"):
         if homepage_html.count(f"/tools/{slug}/") < 2:
             fail(f"homepage navigation: tool route {slug} must appear in desktop and mobile dropdowns")
     if "nav-dropdown-panel" not in homepage_html or "pricing.html" not in homepage_html or "process.html" not in homepage_html:
