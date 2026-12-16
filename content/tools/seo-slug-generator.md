@@ -1,6 +1,6 @@
 ---
 title: "مولّد SEO Slug"
-description: "حوّل العناوين العربية والإنجليزية إلى روابط قصيرة."
+description: "حوّل عناوين الصفحات العربية والإنجليزية إلى روابط قصيرة وواضحة، وراجع شكل slug قبل اعتماده في رابط المقال أو الصفحة."
 tool: "seo-slug-generator"
 category: "seo"
 category_label: "SEO"
