@@ -1,6 +1,6 @@
 ---
 title: "منظّف HTML لمقالات Blogger"
-description: "نظّف HTML المنسوخ من Blogger من السكربتات والسمات غير المرغوبة."
+description: "نظّف HTML المنقول من محرر Blogger من السمات والوسوم غير اللازمة، ثم راجع البنية قبل إدراج المحتوى في التدوينة."
 tool: "blogger-cleaner"
 category: "blogger"
 category_label: "Blogger"
