@@ -65,6 +65,7 @@
                 {{ $article := site.GetPage (printf "/blog/articles/%s" .) }}
                 {{ with $article }}
                   <article class="home-article-card">
+                    <a class="home-topic-cover-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "article-cover.html" (dict "page" . "class" "home-topic-cover") }}</a>
                     <span class="home-article-date">{{ .Date.Format "02/01/2006" }}</span>
                     <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
                     <p>{{ .Description | default .Summary | plainify | htmlUnescape | truncate 145 }}</p>
