@@ -1,6 +1,6 @@
 ---
 title: "كيفية إعداد sitemap.xml وrobots.txt | Larache Web Dev"
-description: "شرح دور خريطة الموقع وملف robots.txt وكيفية الحفاظ على اتساقهما مع صفحات الموقع الأساسية."
+description: "جهّز ملف Sitemap وrobots.txt بطريقة تساعد محركات البحث على اكتشاف الصفحات، وتحقق من المسارات التي تسمح بالزحف أو تمنعه."
 url: "/guide-sitemap-robots.html"
 image: "/assets/images/blog/articles/search-console-property-verification.svg"
 legacyHTML: true
