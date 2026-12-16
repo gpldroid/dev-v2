@@ -16,6 +16,8 @@ try{pdfURL=new URL(rawPdfURL,document.baseURI).href}catch{}
 const say=(message,isError=false)=>{status.textContent=message;status.classList.toggle('is-error',isError)};
 const controls=()=>{pageLabel.textContent=pdf?page+' / '+pdf.numPages:'— / —';prev.disabled=!pdf||page<=1;next.disabled=!pdf||page>=pdf.numPages;zoomIn.disabled=zoomOut.disabled=!pdf};
 const showFallback=message=>{
+ pdf=null;
+ wrap.hidden=true;
  errorBox.textContent=message;
  errorBox.hidden=false;
  start.hidden=false;
