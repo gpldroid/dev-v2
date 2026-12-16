@@ -1,6 +1,6 @@
 ---
 title: "تطوير المواقع والواجهات | Larache Web Dev"
-description: "تصميم وتطوير مواقع الشركات وصفحات الهبوط والمواقع المخصصة بواجهات متجاوبة وبنية واضحة."
+description: "خدمة تصميم وتطوير مواقع الشركات وصفحات الهبوط والمواقع المخصصة، تشمل تحديد الصفحات والوظائف وبناء واجهات متجاوبة واختبارها قبل النشر."
 url: "/service-web-development.html"
 image: "/assets/images/blog/articles/planning-business-website.svg"
 legacyHTML: true
