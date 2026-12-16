@@ -1,6 +1,6 @@
 ---
 title: "معاينة نتيجة Google SERP"
-description: "عاين شكل عنوان الصفحة والوصف والرابط في نتائج البحث."
+description: "عاين عنوان الصفحة ووصفها والرابط كما قد تظهر في نتائج Google، واختبر صياغة البيانات الوصفية قبل نشر التعديلات."
 tool: "serp-preview"
 category: "seo"
 category_label: "SEO"
