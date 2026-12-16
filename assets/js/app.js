@@ -26,7 +26,7 @@ const mountTabBar=()=>{
     <a href="/" data-page="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span></a>
     <a href="/services.html" data-page="services.html"><i class="fa-solid fa-code" aria-hidden="true"></i><span>الخدمات</span></a>
     <a href="/platforms.html" data-page="platforms.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>المنصات</span></a>
-    <a href="/guides.html" data-page="guides.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>الأدلة</span></a>
+    <a href="/books/" data-page="books"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>الكتب</span></a>
     <a href="/blog/" data-page="blog/index.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>المقالات</span></a>
     <a href="/tools/" data-page="tools"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span>الأدوات</span></a>
   </nav>`;
@@ -111,7 +111,7 @@ if(year)year.textContent=String(new Date().getFullYear());
 const path=location.pathname.replace(new RegExp('[/]+$'),'')||'/';
 const current=path==='/'?'index.html':path==='/blog'?'blog/index.html':path.split('/').pop();
 $$('a',tabBar).forEach(link=>{
-  const active=link.dataset.page===current||(link.dataset.page==='blog/index.html'&&path.startsWith('/blog/'));
+  const active=link.dataset.page===current||(link.dataset.page==='blog/index.html'&&path.startsWith('/blog/'))||(link.dataset.page==='books'&&(path==='/books'||path.startsWith('/books/')));
   link.classList.toggle('active',active);
   if(active)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
