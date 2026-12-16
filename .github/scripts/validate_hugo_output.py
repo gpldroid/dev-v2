@@ -284,6 +284,14 @@ if homepage_path.is_file():
         cover_file = PUBLIC / unquote(urlsplit(source).path).lstrip("/")
         if not cover_file.is_file():
             fail(f"homepage: generated article cover is missing: {source}")
+            continue
+        if cover_file.suffix.lower() == ".webp" and cover_file.parent.name == "posts":
+            for width in (480, 768):
+                variant = cover_file.with_name(f"{cover_file.stem}-{width}.webp")
+                if not variant.is_file():
+                    fail(f"homepage: responsive {width}px article cover is missing: {variant.relative_to(PUBLIC)}")
+    if 'srcset="' not in homepage_html or "-480.webp 480w" not in homepage_html or "-768.webp 768w" not in homepage_html:
+        fail("homepage: article cards must expose 480px and 768px responsive cover sources")
     expected_topic_covers = homepage_html.count('class="home-topic-cover-link"')
     expected_total_covers = expected_homepage_cards + expected_topic_covers
     if len(homepage_cover_sources) != expected_total_covers:
