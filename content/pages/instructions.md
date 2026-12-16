@@ -1,6 +1,6 @@
 ---
 title: "دليل العميل | Larache Web Dev"
-description: "Larache Web Dev يقدم تطوير المواقع والمتاجر والاستضافة والدومينات وSSL وWordPress وBlogger وPHP/MySQL وSEO وتحليل الزيارات والحماية."
+description: "دليل مختصر يوضح كيفية استعراض الخدمات وتحديد احتياج الموقع وإرسال تفاصيل المشروع ومتابعة مراحله قبل الإطلاق."
 url: "/instructions.html"
 image: "/assets/images/pages/home.svg"
 legacyHTML: true
