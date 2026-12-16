@@ -111,7 +111,7 @@ if(year)year.textContent=String(new Date().getFullYear());
 const path=location.pathname.replace(new RegExp('[/]+$'),'')||'/';
 const current=path==='/'?'index.html':path==='/blog'?'blog/index.html':path.split('/').pop();
 $$('a',tabBar).forEach(link=>{
-  const active=link.dataset.page===current||(link.dataset.page==='blog/index.html'&&path.startsWith('/blog/'))||(link.dataset.page==='books'&&path.startsWith('/books/'));
+  const active=link.dataset.page===current||(link.dataset.page==='blog/index.html'&&path.startsWith('/blog/'))||(link.dataset.page==='books'&&(path==='/books'||path.startsWith('/books/')));
   link.classList.toggle('active',active);
   if(active)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
