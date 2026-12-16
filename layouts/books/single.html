@@ -1,7 +1,6 @@
 {{ define "main" }}
   {{ $pdf := .Params.pdf_file | default "" }}
-  {{ $pdfPath := strings.TrimPrefix "/" $pdf }}
-  {{ $pdfURL := cond (ne $pdf "") ($pdfPath | relURL) "" }}
+  {{ $pdfURL := cond (ne $pdf "") ($pdf | absURL) "" }}
   <article class="container section book-detail" aria-labelledby="book-title" data-pdf-file="{{ cond (ne $pdfURL "") $pdfURL "pending" }}" data-pdf-pending="{{ .Params.pdf_pending | default false }}">
     <nav class="book-breadcrumb" aria-label="مسار التنقل"><a href="{{ "/" | relURL }}">الرئيسية</a><span aria-hidden="true">/</span><a href="{{ "/books/" | relURL }}">مكتبة الكتب</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span></nav>
     <header class="book-detail-header">
@@ -39,14 +38,14 @@
           {{ if .Params.allow_download }}<a href="{{ $pdfURL }}" download>تنزيل نسخة PDF</a>{{ end }}
         </div>
         <div class="book-reader-toolbar" role="toolbar" aria-label="أدوات قراءة الكتاب">
-          <button class="btn btn-primary" id="bookReaderStart" type="button">ابدأ القراءة</button>
+          <button class="btn btn-primary" id="bookReaderStart" type="button">إعادة تحميل الكتاب</button>
           <button class="btn btn-ghost" id="bookReaderPrev" type="button" disabled>السابق</button>
           <span class="book-reader-page" id="bookReaderPage" aria-live="polite">— / —</span>
           <button class="btn btn-ghost" id="bookReaderNext" type="button" disabled>التالي</button>
           <button class="btn btn-ghost" id="bookReaderZoomOut" type="button" disabled aria-label="تصغير">−</button>
           <button class="btn btn-ghost" id="bookReaderZoomIn" type="button" disabled aria-label="تكبير">+</button>
         </div>
-        <p class="book-reader-status" id="bookReaderStatus" role="status" aria-live="polite">اضغط «ابدأ القراءة» لعرض الكتاب داخل هذه الصفحة.</p>
+        <p class="book-reader-status" id="bookReaderStatus" role="status" aria-live="polite">جارٍ تجهيز ملف الكتاب للعرض…</p>
         <div class="book-reader-canvas-wrap" id="bookReaderCanvasWrap" hidden>
           <canvas id="bookReaderCanvas" aria-label="صفحة من الكتاب"></canvas>
         </div>
