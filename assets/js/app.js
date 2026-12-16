@@ -1,4 +1,20 @@
 (()=>{'use strict';
+/* Keep AdSense enabled, but defer third-party execution until after the initial page load. */
+const adsenseConfig=document.querySelector('meta[name="adsense-loader"]');
+if(adsenseConfig){
+  const loadAdsense=()=>{
+    if(document.querySelector('script[data-adsense-loaded]'))return;
+    const script=document.createElement('script');
+    script.async=true;
+    script.crossOrigin='anonymous';
+    script.src=adsenseConfig.content;
+    script.dataset.adsenseLoaded='true';
+    document.head.append(script);
+  };
+  const scheduleAdsense=()=>window.setTimeout(loadAdsense,3000);
+  if(document.readyState==='complete')scheduleAdsense();
+  else window.addEventListener('load',scheduleAdsense,{once:true});
+}
 document.querySelectorAll('link[data-late-stylesheet]').forEach(link=>{link.media='all';link.removeAttribute('data-late-stylesheet')});
 const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
