@@ -29,7 +29,7 @@ function loadScript(src){
    script.addEventListener('error',()=>reject(Error('تعذر تحميل مكتبة PDF.js.')),{once:true});
    return;
   }
-  script=document.createElement('script');script.src=src;script.async=true;script.dataset.pdfjs='true';
+  script=document.createElement('script');script.src=src;script.async=true;script.crossOrigin='anonymous';script.dataset.pdfjs='true';
   script.onload=()=>{script.dataset.loaded='true';resolve()};
   script.onerror=()=>reject(Error('تعذر تحميل مكتبة PDF.js من شبكة التوزيع.'));
   document.head.append(script);
