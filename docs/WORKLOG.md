@@ -1,3 +1,37 @@
+## 2026-12-16 — قارئ PDF عند الطلب وتوثيق نتائج النشر (PR #136)
+
+**النطاق الصحيح:** صفحة الكتاب `/books/seo-geo-foundations/` فقط. لا تُعد صفحة `/tools/pdf-viewer/` هدفاً لهذا العمل.
+
+### التنفيذ
+
+- إبقاء زر «تنزيل PDF» واحداً في رأس صفحة الكتاب، مرتبطاً بإعداد `allow_download`.
+- تحويل «اقرأ الكتاب» إلى زر تحكم يفتح حاوية القارئ التي تكون مخفية افتراضياً.
+- إزالة التشغيل التلقائي؛ لا يتم استدعاء فتح الكتاب عند تحميل الصفحة.
+- تأجيل تحميل PDF.js وملف `/books/pdf/book-01-seo-geo-2027.pdf` حتى نقر المستخدم.
+- إزالة روابط التنزيل المكررة من رأس القارئ وfallback وnoscript.
+- الحفاظ على التنقل بين الصفحات والتكبير والتصغير، وإصلاح إعادة المحاولة بعد فشل التحميل أو العرض.
+- إضافة قاعدة CSS صريحة لاحترام خاصية `hidden` للقارئ.
+- الملفات: `layouts/books/single.html`، `assets/js/book-reader.js`، `assets/css/books.css`.
+
+### الدمج والتحقق
+
+- PR #136: https://github.com/gpldroid/dev-v2/pull/136 — دُمج إلى `main` باستخدام Squash Merge.
+- commit الدمج: `b5b02bbbcba008f0581f9a26c63dff413d1e6f5e`.
+- Site Quality بعد الدمج: نجاح.
+- Workflow run 966: https://github.com/gpldroid/dev-v2/actions/runs/49707359769.
+- نجحت وظائف Hugo build والتحقق من المخرجات ورفع Pages artifact، كما نجحت خطوة `Publish site`.
+- فشلت خطوة `Smoke-test published admin routes` بعد النشر؛ لذلك انتهى workflow بحالة failure. لا توجد في هذه النتيجة وحدها أدلة كافية لتأكيد نجاح اختبار صفحة الكتاب أو رابط PDF على النطاق الحي.
+
+### الإجراء المفتوح
+
+1. استخراج سجل خطوة `Smoke-test published admin routes` لتحديد سبب الفشل بدقة.
+2. إصلاح سبب الفشل إن كان خللاً في الفحص أو النشر، دون تغيير مسارات غير مرتبطة.
+3. إعادة تشغيل فحوص الجودة وGitHub Pages.
+4. التحقق من `/books/seo-geo-foundations/` ومن الملف `/books/pdf/book-01-seo-geo-2027.pdf`، والتأكد من أن القارئ لا يظهر ولا يبدأ التحميل قبل الضغط على «اقرأ الكتاب».
+5. تحديث هذا السجل و`PROJECT_STATUS.md` بنتيجة مؤكدة فقط.
+
+---
+
 ## 2026-12-14 — إصلاح فشل Hugo Build بعد دمج 404
 
 - فشل workflow `Hugo build and GitHub Pages deployment` في خطوة `hugo --minify` بسبب YAML غير صالح في Front Matter لمقال `cloudflare-cache-rules-practical.md`.
