@@ -12,8 +12,6 @@ PUBLIC = ROOT / "public"
 
 
 class AccessibilityParser(HTMLParser):
-    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
-
     def __init__(self, relative: str) -> None:
         super().__init__(convert_charrefs=True)
         self.relative = relative
@@ -27,14 +25,12 @@ class AccessibilityParser(HTMLParser):
         self.h1_count = 0
         self.labels: set[str] = set()
         self.label_depth = 0
-        self.label_text: list[str] = []
         self.controls: list[tuple[str, str, bool]] = []
         self.buttons: list[tuple[str, str, str]] = []
         self.links: list[tuple[str, str, str]] = []
         self.images: list[tuple[str, bool]] = []
-        self._active_label = False
         self._active_button: dict[str, str] | None = None
-        self._active_link: dict[str, str] | None = None
+        self._active_link: dict[str, str | bool] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = {key: value or "" for key, value in attrs}
@@ -53,13 +49,12 @@ class AccessibilityParser(HTMLParser):
             self.h1_count += 1
         elif tag == "label":
             self.label_depth += 1
-            self._active_label = True
             if data.get("for"):
                 self.labels.add(data["for"])
         elif tag in {"input", "select", "textarea"}:
-            if data.get("type", "").lower() == "hidden":
-                return
-            self.controls.append((tag, data.get("id", ""), bool(data.get("aria-label", "").strip() or data.get("aria-labelledby", "").strip()) or self.label_depth > 0))
+            if data.get("type", "").lower() != "hidden":
+                labelled = bool(data.get("aria-label", "").strip() or data.get("aria-labelledby", "").strip()) or self.label_depth > 0
+                self.controls.append((tag, data.get("id", ""), labelled))
         elif tag == "img":
             self.images.append((data.get("alt", ""), "alt" in data))
             if self._active_link is not None and not self._active_link["name"]:
@@ -69,7 +64,15 @@ class AccessibilityParser(HTMLParser):
         elif tag == "button":
             self._active_button = {"name": data.get("aria-label", "").strip() or data.get("title", "").strip(), "id": data.get("id", "")}
         elif tag == "a" and data.get("href"):
-            self._active_link = {"name": data.get("aria-label", "").strip() or data.get("title", "").strip(), "href": data["href"]}
+            # Decorative image links are intentionally removed from keyboard and
+            # accessibility navigation. They must not be reported as unnamed
+            # interactive links; the adjacent visible title link is the control.
+            decorative = data.get("aria-hidden", "").lower() == "true" or data.get("tabindex") == "-1"
+            self._active_link = {
+                "name": data.get("aria-label", "").strip() or data.get("title", "").strip(),
+                "href": data["href"],
+                "decorative": decorative,
+            }
 
     def handle_data(self, data: str) -> None:
         if self._active_button is not None and not self._active_button["name"]:
@@ -84,7 +87,8 @@ class AccessibilityParser(HTMLParser):
             self.buttons.append((self._active_button["name"], self._active_button["id"], self.relative))
             self._active_button = None
         elif tag == "a" and self._active_link is not None:
-            self.links.append((self._active_link["name"], self._active_link["href"], self.relative))
+            if not self._active_link["decorative"]:
+                self.links.append((str(self._active_link["name"]), str(self._active_link["href"]), self.relative))
             self._active_link = None
 
     def finish(self) -> list[str]:
@@ -105,8 +109,8 @@ class AccessibilityParser(HTMLParser):
         for alt, present in self.images:
             if not present:
                 self.errors.append(f"{self.relative}: image is missing its alt attribute")
-        for tag, element_id, has_programmatic_label in self.controls:
-            if not (has_programmatic_label or (element_id and element_id in self.labels)):
+        for tag, element_id, labelled in self.controls:
+            if not (labelled or (element_id and element_id in self.labels)):
                 self.errors.append(f"{self.relative}: {tag}#{element_id or '(no id)'} has no programmatic label")
         for name, element_id, relative in self.buttons:
             if not name:
