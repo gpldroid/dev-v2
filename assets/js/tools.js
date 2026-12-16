@@ -36,7 +36,7 @@ if(grid){let filter='all';const cards=$$('.tool-card'),search=$('#toolsSearch'),
 if(root&&root.dataset.tool==='pdf-viewer'){
   // غيّر هذا الرابط فقط لتحديد ملف PDF الذي تريد عرضه داخل القارئ.
   const PDF_URL='/books/pdf/book-01-seo-geo-2027.pdf';
-  const PDFJS_VERSION='4.10.38';
+  const PDFJS_VERSION='3.11.174';
   const PDFJS_CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+PDFJS_VERSION+'/';
   root.innerHTML='<section class="pdf-tool"><div class="pdf-tool-toolbar"><button class="btn btn-primary" id="readPdf" type="button">قراءة الكتاب</button><button class="btn btn-ghost" id="pdfPrev" type="button" disabled>السابق</button><span class="pdf-page-count" id="pdfPageCount" aria-live="polite">— / —</span><button class="btn btn-ghost" id="pdfNext" type="button" disabled>التالي</button><button class="btn btn-ghost" id="pdfZoomOut" type="button" disabled aria-label="تصغير">−</button><button class="btn btn-ghost" id="pdfZoomIn" type="button" disabled aria-label="تكبير">+</button></div><p class="tool-status" id="pdfStatus" role="status" aria-live="polite">اضغط «قراءة الكتاب» لعرض الملف المحدد داخل الصفحة.</p><div class="pdf-reader" id="pdfReader" hidden><canvas id="pdfCanvas" aria-label="صفحة الكتاب"></canvas></div><p class="pdf-tool-fallback" id="pdfFallback" hidden></p></section>';
   const status=$('#pdfStatus'),reader=$('#pdfReader'),canvas=$('#pdfCanvas'),ctx=canvas.getContext('2d'),readButton=$('#readPdf'),pageCount=$('#pdfPageCount'),prev=$('#pdfPrev'),next=$('#pdfNext'),zoomIn=$('#pdfZoomIn'),zoomOut=$('#pdfZoomOut'),fallback=$('#pdfFallback');
