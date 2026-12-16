@@ -2,7 +2,7 @@
   {{ $pdf := .Params.pdf_file | default "" }}
   {{ $pdfPath := strings.TrimPrefix "/" $pdf }}
   {{ $pdfURL := cond (ne $pdf "") ($pdfPath | relURL) "" }}
-  <article class="container section book-detail" aria-labelledby="book-title">
+  <article class="container section book-detail" aria-labelledby="book-title" data-pdf-file="{{ cond (ne $pdfURL "") $pdfURL "pending" }}" data-pdf-pending="{{ .Params.pdf_pending | default false }}">
     <nav class="book-breadcrumb" aria-label="مسار التنقل"><a href="{{ "/" | relURL }}">الرئيسية</a><span aria-hidden="true">/</span><a href="{{ "/books/" | relURL }}">مكتبة الكتب</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span></nav>
     <header class="book-detail-header">
       <div class="book-detail-cover">
