@@ -1,6 +1,6 @@
 ---
 title: "كيف تربط الدومين بالاستضافة عبر DNS؟ | Larache Web Dev"
-description: "شرح عملي لفهم سجلات DNS الأساسية وربط اسم النطاق بالموقع مع الحفاظ على البريد والخدمات الأخرى."
+description: "اربط الدومين بالاستضافة عبر سجلات DNS المناسبة، مع الحفاظ على سجلات البريد والتحقق من إعدادات النطاق بعد التغيير."
 url: "/guide-connect-domain-dns.html"
 image: "/assets/images/blog/articles/blogger-custom-domain-dns-setup.svg"
 legacyHTML: true
