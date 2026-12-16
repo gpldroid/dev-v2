@@ -1,6 +1,6 @@
 ---
 title: "منسّق ومصغّر CSS"
-description: "نسّق قواعد CSS أو صغّرها."
+description: "نسّق قواعد CSS أو صغّرها لتسهيل قراءة الأنماط ومراجعتها، مع فحص الناتج قبل استبدال ملفات التنسيق في المشروع."
 tool: "css-formatter"
 category: "developer"
 category_label: "Developer"
