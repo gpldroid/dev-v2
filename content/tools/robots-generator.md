@@ -1,6 +1,6 @@
 ---
 title: "مولّد ملف Robots.txt"
-description: "أنشئ ملف robots.txt مع قواعد الزحف ورابط خريطة الموقع."
+description: "أنشئ قواعد ملف robots.txt لتحديد مسارات الزحف وتضمين رابط Sitemap، ثم راجع التعليمات قبل رفع الملف إلى موقعك."
 tool: "robots-generator"
 category: "seo"
 category_label: "SEO"
