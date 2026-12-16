@@ -1,3 +1,102 @@
 {{ define "main" }}
-  {{ .Content }}
+  {{ $articles := where site.RegularPages "Section" "blog" }}
+  {{ $latest := first 5 (sort $articles "Date" "desc") }}
+  {{ $groups := slice
+    (dict "id" "development" "title" "تطوير المواقع" "description" "بنية المواقع والواجهات وتجربة الاستخدام وتطوير التطبيقات." "links" (slice "planning-business-website" "website-information-architecture" "php-application-architecture-planning"))
+    (dict "id" "commerce" "title" "المتاجر الإلكترونية" "description" "تجهيز المتجر والمنتجات وتجربة الشراء والتشغيل." "links" (slice "2026-12-14-ecommerce-store-readiness" "ecommerce-launch-plan" "ecommerce-product-catalog-structure"))
+    (dict "id" "content" "title" "إدارة المحتوى" "description" "أنظمة إدارة المحتوى وتنظيم النشر وإدارة مواقع WordPress وBlogger." "links" (slice "2026-12-14-static-site-or-cms" "wordpress-site-setup-structure" "blogger-editorial-blog-setup"))
+    (dict "id" "hosting" "title" "الاستضافة والدومينات" "description" "اختيار الاستضافة وإعداد DNS وربط النطاقات وتشغيل HTTPS." "links" (slice "2026-12-14-web-hosting-selection" "dns-records-explained-for-site-owners" "github-pages-custom-domain-dns"))
+    (dict "id" "seo" "title" "SEO والتحليلات" "description" "الفهرسة والبيانات المنظمة وقياس أداء الظهور والزيارات." "links" (slice "2026-12-14-technical-seo-audit" "2026-12-14-structured-data-practical-guide" "google-search-console-performance-analysis"))
+    (dict "id" "security" "title" "الأمان والصيانة" "description" "حماية المواقع والتحديثات والنسخ الاحتياطي ومراقبة التوفر." "links" (slice "2026-12-14-website-security-basics" "website-backup-and-restore-plan" "2026-12-14-website-uptime-monitoring-incident-runbook"))
+  }}
+  <link rel="stylesheet" href="{{ "assets/css/home.css" | relURL }}">
+  <div class="home-shell">
+    <div class="home-intro">{{ .Content }}</div>
+
+    {{ with $latest }}
+    <section class="home-news" aria-label="أحدث المقالات">
+      <div class="home-news-label"><span class="home-live-dot"></span><span>آخر المقالات</span></div>
+      <div class="home-news-window">
+        <div class="home-news-track">
+          <div class="home-news-group">
+            {{ range $latest }}
+              <a class="home-news-item" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time><span>{{ .Title }}</span></a>
+            {{ end }}
+          </div>
+          <div class="home-news-group" aria-hidden="true">
+            {{ range $latest }}
+              <span class="home-news-item"><time>{{ .Date.Format "02/01/2006" }}</time><span>{{ .Title }}</span></span>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </section>
+    {{ end }}
+
+    <div class="home-content-layout">
+      <main class="home-main">
+        <div class="home-section-heading">
+          <span class="home-eyebrow">مكتبة المعرفة</span>
+          <h2>تصفح المقالات حسب الموضوع</h2>
+          <p>شروحات تقنية مرتبة حسب مجال العمل، من بناء الموقع وإدارته إلى تحسين ظهوره وحمايته.</p>
+        </div>
+        {{ range $groups }}
+          <section class="home-topic" id="home-{{ .id }}">
+            <div class="home-topic-heading">
+              <div><h3>{{ .title }}</h3><p>{{ .description }}</p></div>
+              <a href="{{ "/blog/" | relURL }}">كل المقالات</a>
+            </div>
+            <div class="home-article-grid">
+              {{ range .links }}
+                {{ $article := site.GetPage (printf "/blog/articles/%s" .) }}
+                {{ with $article }}
+                  <article class="home-article-card">
+                    <span class="home-article-date">{{ .Date.Format "02/01/2006" }}</span>
+                    <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+                    <p>{{ .Description | default .Summary | plainify | htmlUnescape | truncate 145 }}</p>
+                    <a class="home-read-link" href="{{ .RelPermalink }}">قراءة المقال <span aria-hidden="true">←</span></a>
+                  </article>
+                {{ end }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
+        <div class="home-archive-cta"><a href="{{ "/blog/" | relURL }}">الانتقال إلى أرشيف جميع المقالات</a></div>
+      </main>
+
+      <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
+        <section class="home-side-card home-side-tools">
+          <span class="home-side-icon" aria-hidden="true">⌘</span>
+          <span class="home-eyebrow">أدوات مجانية</span>
+          <h2>أدوات الويب وSEO</h2>
+          <p>أدوات عملية لفحص ملفات XML، وإنشاء البيانات المنظمة، ومراجعة عناصر SEO وتنسيق HTML وCSS وJavaScript وJSON.</p>
+          <ul>
+            <li><a href="{{ "/tools/sitemap-validator/" | relURL }}">فاحص Sitemap XML</a></li>
+            <li><a href="{{ "/tools/schema-generator/" | relURL }}">مولّد Schema JSON-LD</a></li>
+            <li><a href="{{ "/tools/json-formatter/" | relURL }}">منسّق JSON</a></li>
+          </ul>
+          <a class="home-side-action" href="{{ "/tools/" | relURL }}">استعراض جميع الأدوات</a>
+        </section>
+
+        <section class="home-side-card home-side-books">
+          <span class="home-side-icon" aria-hidden="true">▤</span>
+          <span class="home-eyebrow">مكتبة تعليمية</span>
+          <h2>كتب PDF التعليمية</h2>
+          <p>كتب ومراجع في تحسين محركات البحث وتطوير الويب وإدارة المواقع، مع إمكانية قراءة الكتب أو تنزيل ملفات PDF المتاحة.</p>
+          <a class="home-side-action" href="{{ "/books/" | relURL }}">زيارة مكتبة الكتب</a>
+        </section>
+
+        <nav class="home-side-card home-side-categories" aria-label="التصنيفات">
+          <span class="home-eyebrow">استكشف المحتوى</span>
+          <h2>التصنيفات</h2>
+          <ul>
+            {{ range $groups }}
+              <li><a href="#home-{{ .id }}">{{ .title }}</a></li>
+            {{ end }}
+          </ul>
+          <a class="home-side-action home-side-archive" href="{{ "/blog/" | relURL }}">جميع المقالات <span aria-hidden="true">←</span></a>
+        </nav>
+      </aside>
+    </div>
+  </div>
 {{ end }}
