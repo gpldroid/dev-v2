@@ -17,3 +17,10 @@
 .tool-filter:focus-visible,.tool-card a:focus-visible,.tool-actions button:focus-visible,.tool-output button:focus-visible{outline:2px solid var(--brand-primary);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.tool-card{transition:none}.tool-card:hover{transform:none}}
 @media(max-width:560px){.tool-output-head{align-items:flex-start;gap:.6rem;flex-wrap:wrap}.tool-output-actions{width:100%}.tool-output-actions button{flex:1}}
+
+/* Direct PDF viewer tool */
+.pdf-tool { display:grid; gap:1rem; width:100%; }
+.pdf-tool-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; }
+.pdf-tool-frame { display:block; width:100%; min-height:620px; height:min(82vh,1000px); border:1px solid var(--border-color); border-radius:var(--radius-md); background:#fff; }
+.pdf-tool-fallback { padding:1rem; border:1px solid var(--border-color); border-radius:var(--radius-md); }
+@media(max-width:640px){.pdf-tool-frame{min-height:460px;height:72vh}}
