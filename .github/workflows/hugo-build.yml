@@ -212,7 +212,7 @@ jobs:
           check_url "/tools/keyword-density-checker/" "global-category-cloud"
           check_url "/" "nav-link-icon"
           check_url "/assets/js/app.js" "data-page=\\"books\\""
-          check_url "/assets/js/app.js" "path.startsWith('/books/')"
+          check_url "/assets/js/app.js" "(path==='/books'||path.startsWith('/books/'))"
           check_url "/assets/js/app.js" "الكتب"
           check_url "/books/seo-geo-foundations/" "bookReaderStart"
           check_url "/books/seo-geo-foundations/" "bookReaderCanvas"
