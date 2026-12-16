@@ -420,9 +420,9 @@ if tools_index.is_file():
     blog_index = PUBLIC / "blog" / "index.html"
     if not blog_index.is_file() or "articleSearch" not in blog_index.read_text(encoding="utf-8") or "articleSort" not in blog_index.read_text(encoding="utf-8"):
         fail("blog archive: search and sorting controls are missing")
-    if (tools_html.count("<article class=tool-card") + tools_html.count('<article class="tool-card"')) != 17:
-        fail("tools/index.html: expected exactly 17 tool cards")
-    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker"):
+    if (tools_html.count("<article class=tool-card") + tools_html.count('<article class="tool-card"')) != 18:
+        fail("tools/index.html: expected exactly 18 tool cards")
+    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker", "pdf-viewer"):
         expected_urls.add(f"{BASE}/tools/{slug}/")
         route = PUBLIC / "tools" / slug / "index.html"
         if not route.is_file():
@@ -434,6 +434,30 @@ if tools_index.is_file():
             if not ('id="toolApp"' in page or "id=toolApp" in page) or not (f'data-tool="{slug}"' in page or f"data-tool={slug}" in page):
                 fail(f"tools/{slug}/: tool application mount point is missing")
 
+# The PDF reader must be rendered as a real Hugo page and point to a published local PDF.
+pdf_viewer_path = PUBLIC / "tools" / "pdf-viewer" / "index.html"
+if not pdf_viewer_path.is_file():
+    fail("missing generated tool route: /tools/pdf-viewer/")
+else:
+    pdf_viewer_html = pdf_viewer_path.read_text(encoding="utf-8")
+    if 'data-tool="pdf-viewer"' not in pdf_viewer_html or "قراءة الكتاب" not in pdf_viewer_html:
+        fail("tools/pdf-viewer/: direct-reading interface is missing")
+    if "global-category-cloud" not in pdf_viewer_html:
+        fail("tools/pdf-viewer/: global category cloud is missing")
+pdf_url_line = next((line for line in tools_source.splitlines() if "PDF_URL" in line and "=" in line), "")
+if not pdf_url_line:
+    fail("tools.js: PDF_URL must define the fixed PDF source")
+else:
+    pdf_url = pdf_url_line.split("=", 1)[1].strip().rstrip(";").strip().strip("\'\"")
+    pdf_parts = urlsplit(pdf_url)
+    if pdf_parts.scheme or pdf_parts.netloc or not pdf_parts.path.startswith("/books/pdf/"):
+        fail(f"tools.js: PDF_URL must use a local /books/pdf/ path: {pdf_url}")
+    else:
+        pdf_target = PUBLIC / unquote(pdf_parts.path).lstrip("/")
+        if not pdf_target.is_file() or not pdf_target.read_bytes().startswith(b"%PDF-"):
+            fail(f"tools.js: configured PDF is missing or invalid: {pdf_url}")
+if 'type="file"' in tools_source or "FileReader" in tools_source:
+    fail("tools.js: PDF reader must not accept local file uploads")
 
 # Ensure the retired article TOC builder is not shipped; keep the shared app bundle.
 app_script_path = PUBLIC / "assets" / "js" / "app.js"
@@ -446,7 +470,7 @@ else:
 
 # The global navigation must expose every published tool and both grouped menus.
 if tools_index.is_file():
-    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker"):
+    for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker", "pdf-viewer"):
         if homepage_html.count(f"/tools/{slug}/") < 2:
             fail(f"homepage navigation: tool route {slug} must appear in desktop and mobile dropdowns")
     if "nav-dropdown-panel" not in homepage_html or "pricing.html" not in homepage_html or "process.html" not in homepage_html:
