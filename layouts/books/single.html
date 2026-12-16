@@ -32,6 +32,8 @@
       </div>
     </header>
     {{ if and $pdfURL .Params.allow_embed }}
+      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+      <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" as="script" crossorigin>
       <section class="book-reader" id="book-reader" aria-labelledby="book-reader-title" data-book-pdf="{{ $pdfURL }}">
         <div class="book-reader-heading">
           <div><span class="kicker">النسخة الرقمية</span><h2 id="book-reader-title">قارئ الكتاب</h2></div>
