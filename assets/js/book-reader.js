@@ -2,7 +2,7 @@
 const section=document.getElementById('book-reader');
 if(!section)return;
 const $=id=>document.getElementById(id);
-const pdfURL=section.dataset.bookPdf;
+const rawPdfURL=section.dataset.bookPdf||'';
 const start=$('bookReaderStart'),prev=$('bookReaderPrev'),next=$('bookReaderNext');
 const zoomOut=$('bookReaderZoomOut'),zoomIn=$('bookReaderZoomIn');
 const pageLabel=$('bookReaderPage'),status=$('bookReaderStatus');
@@ -10,6 +10,8 @@ const wrap=$('bookReaderCanvasWrap'),canvas=$('bookReaderCanvas'),errorBox=$('bo
 const ctx=canvas.getContext('2d',{alpha:false});
 const VERSION='3.11.174',CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+VERSION+'/';
 let pdf=null,page=1,scale=1,loading=false,rendering=null,renderToken=0,resizeObserver=null;
+let pdfURL='';
+try{pdfURL=new URL(rawPdfURL,document.baseURI).href}catch{}
 const say=(message,isError=false)=>{status.textContent=message;status.classList.toggle('is-error',isError)};
 const controls=()=>{pageLabel.textContent=pdf?page+' / '+pdf.numPages:'— / —';prev.disabled=!pdf||page<=1;next.disabled=!pdf||page>=pdf.numPages;zoomIn.disabled=zoomOut.disabled=!pdf};
 const fail=message=>{errorBox.hidden=false;errorBox.textContent=message;say(message,true);start.disabled=false;start.textContent='إعادة المحاولة'};
@@ -27,13 +29,13 @@ async function renderPage(){
  canvas.width=Math.ceil(viewport.width*dpr);canvas.height=Math.ceil(viewport.height*dpr);
  canvas.style.width=Math.floor(viewport.width)+'px';canvas.style.height=Math.floor(viewport.height)+'px';
  rendering=current.render({canvasContext:ctx,viewport,transform:[dpr,0,0,dpr,0,0]});
- try{await rendering.promise;if(token!==renderToken)return;rendering=null;controls();say('الكتاب جاهز للقراءة.');}
+ try{await rendering.promise;if(token!==renderToken)return;rendering=null;controls();say('تم تحميل ملف PDF وعرض الصفحة الأولى بنجاح.');}
  catch(e){if(e?.name!=='RenderingCancelledException')throw e;}
 }
 async function openBook(){
  if(loading)return;
- if(!pdfURL||!pdfURL.toLowerCase().endsWith('.pdf')){fail('مسار ملف PDF غير مضبوط في بيانات الكتاب.');return}
- loading=true;start.disabled=true;start.textContent='جارٍ تحميل الكتاب…';errorBox.hidden=true;wrap.hidden=false;say('جارٍ تحميل ملف الكتاب…');
+ if(!pdfURL||!new URL(pdfURL).pathname.toLowerCase().endsWith('.pdf')){fail('رابط ملف PDF غير صالح. راجع قيمة pdf_file في بيانات الكتاب.');return}
+ loading=true;start.disabled=true;start.textContent='جارٍ تحميل الكتاب…';errorBox.hidden=true;wrap.hidden=false;say('جارٍ جلب ملف PDF المحدد للكتاب…');
  try{
   await loadScript(CDN+'pdf.min.js');
   if(!window.pdfjsLib)throw Error('لم يتم تهيئة PDF.js.');
@@ -44,7 +46,7 @@ async function openBook(){
   start.textContent='إعادة تحميل الكتاب';
   if('ResizeObserver'in window){resizeObserver?.disconnect();resizeObserver=new ResizeObserver(()=>{if(pdf&&!rendering)renderPage().catch(e=>fail(e.message))});resizeObserver.observe(wrap)}
  }catch(e){
-  const message=e?.name==='MissingPDFException'?'ملف PDF غير موجود في المسار المحدد.':e?.name==='InvalidPDFException'?'الملف الموجود في المسار ليس PDF صالحاً.':/fetch|network|CORS/i.test(e?.message||'')?'تعذر جلب ملف PDF. تحقق من أن رابط الكتاب يعيد الملف مباشرة وأن الخادم يسمح بالوصول إليه.':e?.message||'حدث خطأ أثناء فتح الكتاب.';
+  const message=e?.name==='MissingPDFException'?'ملف PDF غير موجود في المسار المحدد: '+pdfURL:e?.name==='InvalidPDFException'?'الملف الموجود في المسار ليس PDF صالحاً.':/fetch|network|CORS/i.test(e?.message||'')?'تعذر جلب ملف PDF من '+pdfURL+'. تحقق من استجابة الخادم وإتاحة الملف.':e?.message||'حدث خطأ أثناء فتح الكتاب.';
   fail(message);
  }finally{loading=false;start.disabled=false}
 }
@@ -54,4 +56,5 @@ next.addEventListener('click',()=>{if(pdf&&page<pdf.numPages){page++;renderPage(
 zoomIn.addEventListener('click',()=>{scale=Math.min(2.5,scale+.15);renderPage().catch(e=>fail(e.message))});
 zoomOut.addEventListener('click',()=>{scale=Math.max(.65,scale-.15);renderPage().catch(e=>fail(e.message))});
 controls();
+openBook().catch(e=>fail(e.message));
 })();
