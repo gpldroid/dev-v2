@@ -13,41 +13,37 @@
         {{ end }}
       </div>
       <div class="book-detail-meta">
-        <span class="kicker">من المكتبة الرقمية</span>
+        <span class="kicker">المكتبة الرقمية · الإصدار {{ .Params.edition | default "الأول" }}</span>
         <h1 id="book-title">{{ .Title }}</h1>
-        <h2>بيانات الكتاب</h2>
-        {{ with .Params.author }}<p><strong>المؤلف:</strong> {{ . }}</p>{{ end }}
-        {{ with .Params.language }}<p><strong>اللغة:</strong> {{ . }}</p>{{ end }}
-        {{ with .Params.pages }}<p><strong>عدد الصفحات:</strong> {{ . }}</p>{{ end }}
-        {{ with .Params.categories }}<p class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
         {{ with .Description }}<p class="book-description">{{ . }}</p>{{ end }}
-        <p><strong>الترخيص:</strong> {{ .Params.license | default "غير محدد" }}</p>
+        <dl class="book-facts">
+          {{ with .Params.author }}<div><dt>إعداد</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .Params.language }}<div><dt>اللغة</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .Params.pages }}<div><dt>الصفحات</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .Params.license }}<div><dt>الحقوق</dt><dd>{{ . }}</dd></div>{{ end }}
+        </dl>
+        {{ with .Params.categories }}<div class="book-tags" aria-label="تصنيفات الكتاب">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
         {{ with .Params.public_domain_note }}<p class="book-rights-proof"><strong>بيان الحقوق:</strong> {{ . }}</p>{{ end }}
         {{ with .Params.license_source }}<p><strong>مصدر الترخيص:</strong> <a href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">الاطلاع على مصدر إثبات الحقوق</a></p>{{ end }}
-        {{ if and (not $pdfURL) .Params.pdf_pending }}<p class="book-pdf-pending" role="status">نسخة PDF المصممة قيد الإعداد؛ يمكنك مراجعة الفصول من الروابط أدناه حالياً.</p>{{ end }}
+        {{ if and (not $pdfURL) .Params.pdf_pending }}<p class="book-pdf-pending" role="status">نسخة PDF قيد الإعداد. يمكنك قراءة الفصول المنشورة أدناه.</p>{{ end }}
         <div class="book-actions">
-          {{ if and $pdfURL .Params.allow_download }}<a class="btn btn-primary" href="{{ $pdfURL }}" download><i class="fa-solid fa-download" aria-hidden="true"></i> تنزيل PDF</a>{{ end }}
-          {{ if and $pdfURL .Params.allow_embed }}<a class="btn btn-ghost" href="{{ $pdfURL }}" target="_blank" rel="noopener noreferrer">فتح PDF في تبويب جديد</a>{{ end }}
+          {{ if and $pdfURL .Params.allow_download }}<a class="btn btn-primary" href="{{ $pdfURL }}" download><i class="fa-solid fa-download" aria-hidden="true"></i> تنزيل الكتاب PDF</a>{{ end }}
+          {{ if and $pdfURL .Params.allow_embed }}<a class="btn btn-ghost" href="{{ $pdfURL }}" target="_blank" rel="noopener noreferrer">فتح في تبويب مستقل</a>{{ end }}
         </div>
       </div>
     </header>
-    {{ with .Content }}<div class="content book-content">{{ . }}</div>{{ end }}
     {{ if and $pdfURL .Params.allow_embed }}
       <section class="book-reader" aria-labelledby="book-reader-title">
-        <h2 id="book-reader-title">قراءة الكتاب</h2>
-        <iframe
-          class="book-reader-frame"
-          src="{{ $pdfURL }}"
-          title="عارض PDF لكتاب {{ .Title }}"
-          loading="lazy"
-          width="100%"
-          height="900"
-          allow="fullscreen"
-        >
-          <p>متصفحك لا يدعم عرض ملفات PDF داخل الصفحة. {{ if .Params.allow_download }}<a href="{{ $pdfURL }}" download>نزّل الملف لقراءته</a>.{{ else }}جرّب فتح الصفحة في متصفح يدعم عرض PDF.{{ end }}</p>
+        <div class="book-reader-heading">
+          <div><span class="kicker">النسخة الرقمية</span><h2 id="book-reader-title">اقرأ الكتاب مباشرة</h2></div>
+          {{ if .Params.allow_download }}<a href="{{ $pdfURL }}" download>تنزيل نسخة PDF</a>{{ end }}
+        </div>
+        <iframe class="book-reader-frame" src="{{ $pdfURL }}" title="عارض PDF لكتاب {{ .Title }}" loading="lazy" width="100%" height="900">
+          <p>متصفحك لا يدعم عرض PDF داخل الصفحة. <a href="{{ $pdfURL }}">افتح ملف الكتاب مباشرة</a>.</p>
         </iframe>
       </section>
     {{ end }}
+    {{ with .Content }}<div class="content book-content">{{ . }}</div>{{ end }}
     <p class="book-back-link"><a href="{{ "/books/" | relURL }}">العودة إلى مكتبة الكتب</a></p>
   </article>
 {{ end }}
