@@ -1,6 +1,6 @@
 ---
 title: "مولّد ملف .htaccess"
-description: "أنشئ قواعد Apache لإجبار HTTPS وتوحيد النطاق وإعداد التخزين المؤقت للملفات الثابتة."
+description: "جهّز قواعد Apache في ملف .htaccess للتحويل إلى HTTPS وتوحيد النطاق وضبط التخزين المؤقت، ثم اختبر توافقها مع الاستضافة."
 tool: "htaccess-generator"
 category: "developer"
 category_label: "Developer"
