@@ -1,6 +1,6 @@
 ---
 title: "طريقة العمل | Larache Web Dev"
-description: "مراحل تنفيذ مشاريع الويب من فهم الاحتياج والتخطيط إلى التطوير والاختبار والإطلاق."
+description: "مراحل تنفيذ مشروع الويب من فهم الاحتياج وتحديد الصفحات والوظائف إلى التطوير والاختبار والإطلاق وتسليم طريقة الإدارة."
 url: "/process.html"
 image: "/assets/images/pages/process.svg"
 legacyHTML: true
