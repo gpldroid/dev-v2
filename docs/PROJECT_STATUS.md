@@ -115,3 +115,17 @@ node --check assets/js/tools.js
 - [خريطة المستودع](REPOSITORY_STRUCTURE.md)
 - [سجل العمل](WORKLOG.md)
 - [سجل التغييرات](../CHANGELOG.md)
+
+
+## إجراء إنشاء الكتب الرقمية
+
+- **الحالة:** موثق ومعتمد كإجراء قابل لإعادة الاستخدام.
+- الدليل الرئيسي: `docs/BOOK_AUTHORING_GUIDE.md`.
+- قالب بيانات الكتاب: `archetypes/books.md`.
+- قالب الفصل: `archetypes/book-chapters.md`.
+- صفحة كل كتاب: `content/books/<book-id>.md`.
+- فصول الكتاب: `content/book-chapters/<book-id>/`.
+- الغلاف وملف PDF: `static/books/covers/` و`static/books/pdf/`.
+- إضافة كتاب جديد لا تتطلب تعديل قارئ PDF أو قوالب المكتبة؛ تتم إضافته من خلال ملفات المحتوى وبيانات Front Matter.
+- يجب مراجعة حقوق النشر ومصدر الترخيص، والتحقق من PDF وروابط الفصول، واجتياز Hugo وSite Quality، ثم اختبار الصفحة والملف على النطاق الحي.
+- يظل القارئ مخفياً افتراضياً ولا يبدأ تحميل PDF.js أو PDF قبل ضغط «اقرأ الكتاب». يظهر زر تنزيل واحد وفق `allow_download` ويظهر زر القراءة وفق `allow_embed`.

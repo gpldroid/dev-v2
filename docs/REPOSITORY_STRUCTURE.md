@@ -105,3 +105,17 @@
 - `assets/css/style.css`: تنسيق القوائم المنبثقة واستجابة الهاتف وفهرس المقالات.
 - `layouts/partials/head.html`: تحميل Tajawal باستخدام display=optional لمنع تبديل الخط المتأخر.
 - `.github/scripts/validate_hugo_output.py`: فحوص TOC والخط وروابط الأدوات في القوائم.
+
+
+## نظام إنشاء الكتب الرقمية
+
+- الدليل التشغيلي: `docs/BOOK_AUTHORING_GUIDE.md`.
+- Archetype صفحة الكتاب: `archetypes/books.md`.
+- Archetype فصل الكتاب: `archetypes/book-chapters.md`.
+- بيانات الكتب: `content/books/<book-id>.md`.
+- الفصول: `content/book-chapters/<book-id>/`.
+- الأغلفة: `static/books/covers/`.
+- ملفات PDF النهائية: `static/books/pdf/`.
+- المخططات والرسوم: `static/books/diagrams/`.
+- لا تنشئ ملفات HTML يدوية لبطاقات المكتبة؛ `layouts/books/list.html` يولّدها من صفحات الكتب المنشورة غير المسودة.
+- لا تنشئ قارئ PDF منفصلاً لكل كتاب؛ القالب `layouts/books/single.html` يستخدم قارئاً مشتركاً.
