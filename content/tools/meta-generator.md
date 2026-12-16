@@ -1,6 +1,6 @@
 ---
 title: "مولّد Meta Title وDescription"
-description: "إنشاء عنوان SEO ووصف Meta مع عدّاد للأحرف."
+description: "أنشئ عنوان صفحة SEO ووصف Meta، وراجع طول كل حقل ووضوحه قبل إضافته إلى بيانات الصفحة لتحسين عرضها في نتائج البحث."
 tool: "meta-generator"
 category: "seo"
 category_label: "SEO"
