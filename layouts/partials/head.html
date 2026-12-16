@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- if .IsHome }}
+<link rel="stylesheet" href="{{ "assets/css/home.css" | relURL }}">
 <link rel="preload" href="{{ "vendor/fonts/tajawal/Tajawal-Regular.ttf" | relURL }}" as="font" type="font/ttf" crossorigin fetchpriority="high">
 <link rel="preload" href="{{ "vendor/fonts/tajawal/Tajawal-ExtraBold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin fetchpriority="high">
 {{- end }}
