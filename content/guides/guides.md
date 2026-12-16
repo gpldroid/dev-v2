@@ -1,6 +1,6 @@
 ---
 title: "الأدلة والمواضيع التقنية | Larache Web Dev"
-description: "مركز أدلة تقنية عن تطوير المواقع وWordPress وBlogger والمتاجر والنطاقات وSEO والنشر."
+description: "أدلة عملية لإعداد المواقع وإدارة WordPress وBlogger والمتاجر والنطاقات، مع خطوات لفحص الأداء والأمان وتحسين محركات البحث."
 url: "/guides.html"
 image: "/assets/images/pages/guides.svg"
 legacyHTML: true
