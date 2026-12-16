@@ -1,0 +1,38 @@
+{{ define "main" }}
+  {{ $tools := .RegularPagesRecursive.ByWeight }}
+  <section class="container section tools-hub" aria-labelledby="tools-title">
+    <header class="tools-heading">
+      <span class="tools-eyebrow">مركز الأدوات</span>
+      <h1 id="tools-title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="tools-lead">{{ . }}</p>{{ end }}
+      {{ with .Content }}<div class="tools-intro">{{ . }}</div>{{ end }}
+    </header>
+
+    <div class="tools-toolbar">
+      <label class="tools-search" for="toolsSearch">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="toolsSearch" type="search" placeholder="ابحث باسم الأداة أو وظيفتها..." autocomplete="off">
+      </label>
+      <div class="tools-filters" role="group" aria-label="تصفية الأدوات">
+        <button type="button" class="tool-filter is-active" data-filter="all" aria-pressed="true">كل الأدوات</button>
+        <button type="button" class="tool-filter" data-filter="seo" aria-pressed="false">تحسين SEO</button>
+        <button type="button" class="tool-filter" data-filter="developer" aria-pressed="false">أدوات المطور</button>
+        <button type="button" class="tool-filter" data-filter="blogger" aria-pressed="false">Blogger</button>
+      </div>
+    </div>
+
+    <div class="tools-list-heading">
+      <h2>الأدوات المتاحة</h2>
+      <p id="toolsResults" class="tools-results" role="status" aria-live="polite"></p>
+    </div>
+    <div class="grid tools-grid" id="toolsGrid">
+      {{ range $tools }}{{ partial "tool-card.html" . }}{{ end }}
+    </div>
+    <p class="tools-empty" id="toolsEmpty" hidden>لم نعثر على أدوات تطابق بحثك. جرّب عبارة أخرى أو غيّر التصنيف.</p>
+
+    <aside class="tools-privacy">
+      <span class="tools-privacy-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+      <div><h2>خصوصيتك أولاً</h2><p>تعمل الأدوات التي تدعم المعالجة المحلية داخل متصفحك. راجع وصف كل أداة لمعرفة طريقة معالجة البيانات.</p></div>
+    </aside>
+  </section>
+{{ end }}
