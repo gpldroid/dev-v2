@@ -53,6 +53,16 @@
 - الوسائط الجديدة في static/uploads/ وتُعرض عبر /uploads/.
 - CMS لا يعتمد على Supabase Auth أو جداول الإدارة القديمة.
 
+## صفحة الكتب وقارئ PDF
+
+- صفحة الكتاب المستهدفة: `/books/seo-geo-foundations/`.
+- مصدر بيانات الكتاب: `content/books/book-01-seo-geo-foundations.md`.
+- ملف PDF المحلي: `/books/pdf/book-01-seo-geo-2027.pdf`.
+- قالب العرض: `layouts/books/single.html`، ومنطق القارئ: `assets/js/book-reader.js`، والتنسيقات: `assets/css/books.css`.
+- القارئ مخفي افتراضياً؛ يجب ألا يبدأ تحميل PDF.js أو PDF قبل ضغط «اقرأ الكتاب». زر تنزيل PDF واحد في رأس صفحة الكتاب، ولا روابط تنزيل مكررة داخل القارئ أو رسائل fallback.
+- PR #136 مدمج بالالتزام `b5b02bbbcba008f0581f9a26c63dff413d1e6f5e`.
+- ملاحظة مهمة: Workflow run 966 نجح في البناء ورفع artifact وخطوة Publish site، لكنه فشل في `Smoke-test published admin routes`. لا تعتبر النشر متحققاً بالكامل حتى ينجح فحص ما بعد النشر وصفحة الكتاب وملف PDF.
+
 ## البناء والتحقق
 
 ~~~bash

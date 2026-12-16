@@ -38,6 +38,15 @@
 └── CONTRIBUTING.md          # إرشادات التطوير والمساهمة
 ```
 
+## صفحة الكتب وقارئ PDF
+
+- بيانات صفحة الكتاب: `content/books/book-01-seo-geo-foundations.md`.
+- قالب تفاصيل الكتاب: `layouts/books/single.html`.
+- سلوك القارئ: `assets/js/book-reader.js`.
+- تنسيقات القارئ: `assets/css/books.css`.
+- ملف PDF المنشور: `static/books/pdf/book-01-seo-geo-2027.pdf` ويظهر للمستخدم عبر `/books/pdf/book-01-seo-2027.pdf`.
+- القارئ مكوّن داخل صفحة الكتاب وليس أداة مستقلة في `content/tools/`.
+
 ## مصادر الحقيقة
 
 | النوع | المصدر المعتمد | ملاحظة |

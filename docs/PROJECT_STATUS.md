@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-14  
+**آخر تحديث:** 2026-12-16  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -20,6 +20,32 @@
 | النشر | قائم | GitHub Actions يبني Hugo وينشر GitHub Pages من `main`. |
 | Supabase | خارج مسار CMS | Decap لا يعتمد على Supabase Auth أو جداول لوحة الإدارة القديمة. |
 | Cloudflare | خارج مسار البناء والنشر | لا يعتمد المشروع عليه في بناء Hugo أو نشر Pages. |
+
+## صفحة الكتب وقارئ PDF — الحالة الحالية
+
+- الصفحة المعتمدة: `/books/seo-geo-foundations/`؛ لا تستخدم أو تعدّل `/tools/pdf-viewer/` لهذا الغرض.
+- قالب الصفحة: `layouts/books/single.html`.
+- مصدر ملف الكتاب: `content/books/book-01-seo-geo-foundations.md`، وملف PDF: `/books/pdf/book-01-seo-geo-2027.pdf`.
+- السلوك: القارئ مخفي افتراضياً، ولا يُحمّل PDF.js أو ملف PDF حتى يضغط المستخدم «اقرأ الكتاب».
+- أزرار الصفحة: زر «تنزيل PDF» واحد في رأس الكتاب وفق `allow_download`، وزر «اقرأ الكتاب» لفتح القارئ. لا توجد روابط تنزيل مكررة داخل القارئ أو fallback.
+- الملفات المنفذة: `layouts/books/single.html`، `assets/js/book-reader.js`، `assets/css/books.css`.
+- الدمج: PR #136، commit `b5b02bbbcba008f0581f9a26c63dff413d1e6f5e`.
+
+### نتيجة التحقق بعد الدمج
+
+| الفحص | النتيجة |
+|---|---|
+| PR checks | ناجحة |
+| Site Quality بعد الدمج | ناجح |
+| Hugo build والتحقق من المخرجات | ناجح |
+| رفع GitHub Pages artifact | ناجح |
+| خطوة Publish site | ناجحة |
+| Smoke-test published admin routes | **فشل** |
+| اكتمال workflow 966 | **failure** |
+
+- Workflow: [run 966](https://github.com/gpldroid/dev-v2/actions/runs/49707359769).
+- فشل التشغيل في خطوة `Smoke-test published admin routes` بعد نجاح خطوة `Publish site`. لم يُثبت هذا السجل سلامة جميع المسارات الحية، ولا سيما صفحة الكتاب. يلزم استخراج سبب فشل الاختبار وإعادة تشغيل/إصلاح الفحص ثم التحقق من صفحة الكتاب والملف PDF مباشرة.
+- لا تُسجل الحالة «نشر مكتمل ومتحقق» حتى ينجح اختبار ما بعد النشر.
 
 ## صفحة 404 والهيكل المشترك
 
