@@ -1,6 +1,6 @@
 ---
 title: "تنظيم SEO للمدونات على Blogger | Larache Web Dev"
-description: "كيفية تنظيم عناوين المقالات والتصنيفات والروابط الداخلية وتجربة القراءة في مدونة Blogger."
+description: "نظّم SEO في Blogger من خلال عناوين التدوينات والوصف والتسميات والروابط الداخلية وإعدادات الفهرسة، مع اختبار الصفحات المهمة."
 url: "/guide-blogger-seo.html"
 image: "/assets/images/blog/articles/blogger-archive-internal-links.svg"
 legacyHTML: true
