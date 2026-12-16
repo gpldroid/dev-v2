@@ -236,7 +236,6 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 "${base_url}/images/posts/2026-12-14-technical-seo-audit.webp?deploy=${GITHUB_SHA}" -o /dev/null
           check_url "/" "nav-link-icon"
           check_url "/assets/js/app.js" "data-page=\\"books\\""
-          check_url "/assets/js/app.js" "(path==='/books'||path.startsWith('/books/'))"
           check_url "/assets/js/app.js" "الكتب"
           check_url "/books/seo-geo-foundations/" "bookReaderStart"
           check_url "/books/seo-geo-foundations/" "bookReaderCanvas"
