@@ -1,0 +1,11 @@
+{{- $page := . -}}
+{{- $category := $page.Params.category | default "other" -}}
+<article class="tool-card" data-category="{{ $category }}" data-search="{{ printf "%s %s %s" $page.Title $page.Description $page.Params.category_label | htmlEscape }}">
+  <div class="tool-card-top">
+    <span class="tool-card-icon" aria-hidden="true"><i class="fa-solid {{ $page.Params.icon | default "fa-wrench" }}"></i></span>
+    {{ with $page.Params.category_label }}<span class="tool-category">{{ . }}</span>{{ end }}
+  </div>
+  <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+  <p>{{ $page.Description | default $page.Summary | plainify }}</p>
+  <a class="tool-open" href="{{ $page.RelPermalink }}">فتح الأداة <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+</article>
