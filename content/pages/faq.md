@@ -1,6 +1,6 @@
 ---
 title: "الأسئلة الشائعة | Larache Web Dev"
-description: "إجابات عن خدمات تطوير المواقع والاستضافة والمنصات وطرق طلب الخدمة."
+description: "إجابات عن تطوير المواقع والمتاجر والاستضافة والمنصات المدعومة، وما يلزم لتحديد نطاق المشروع وطلب الخدمة والتواصل."
 url: "/faq.html"
 image: "/assets/images/pages/blog.svg"
 legacyHTML: true
