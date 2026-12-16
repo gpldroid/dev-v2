@@ -1,6 +1,6 @@
 ---
 title: "ربط نطاق مخصص بموقع GitHub Pages | Larache Web Dev"
-description: "خطوات مراجعة إعدادات GitHub Pages وDNS وCNAME وHTTPS عند استخدام نطاق مخصص."
+description: "اربط نطاقاً مخصصاً بموقع GitHub Pages، واضبط سجلات DNS وملف CNAME ثم تحقق من HTTPS وعناوين الموقع بعد النشر."
 url: "/guide-github-pages-domain.html"
 image: "/assets/images/blog/articles/github-pages-custom-domain-dns.svg"
 legacyHTML: true
