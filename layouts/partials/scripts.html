@@ -6,3 +6,6 @@
 {{- if eq .Section "books" }}
 <script src="{{ "assets/js/books.js" | relURL }}" defer></script>
 {{- end }}
+{{- if and (eq .Section "books") .Params.pdf_file .Params.allow_embed }}
+<script src="{{ "assets/js/book-reader.js" | relURL }}" defer></script>
+{{- end }}
