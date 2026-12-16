@@ -178,3 +178,7 @@
   gap: .42rem;
 }
 .book-reader-canvas-wrap canvas { flex: 0 0 auto; }
+
+
+/* Keep the PDF reader completely absent until the explicit Read button is used. */
+.book-reader[hidden] { display: none !important; }

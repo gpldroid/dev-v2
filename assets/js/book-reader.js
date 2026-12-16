@@ -3,7 +3,8 @@ const section=document.getElementById('book-reader');
 if(!section)return;
 const $=id=>document.getElementById(id);
 const rawPdfURL=section.dataset.bookPdf||'';
-const start=$('bookReaderStart'),prev=$('bookReaderPrev'),next=$('bookReaderNext');
+const readButton=$('bookReadButton'),start=$('bookReaderStart');
+const prev=$('bookReaderPrev'),next=$('bookReaderNext');
 const zoomOut=$('bookReaderZoomOut'),zoomIn=$('bookReaderZoomIn');
 const pageLabel=$('bookReaderPage'),status=$('bookReaderStatus');
 const wrap=$('bookReaderCanvasWrap'),canvas=$('bookReaderCanvas'),errorBox=$('bookReaderError');
@@ -15,9 +16,13 @@ try{pdfURL=new URL(rawPdfURL,document.baseURI).href}catch{}
 const say=(message,isError=false)=>{status.textContent=message;status.classList.toggle('is-error',isError)};
 const controls=()=>{pageLabel.textContent=pdf?page+' / '+pdf.numPages:'— / —';prev.disabled=!pdf||page<=1;next.disabled=!pdf||page>=pdf.numPages;zoomIn.disabled=zoomOut.disabled=!pdf};
 const showFallback=message=>{
- errorBox.replaceChildren(document.createTextNode(message+' '));
- if(pdfURL){const link=document.createElement('a');link.href=pdfURL;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح ملف PDF مباشرة';errorBox.append(link)}
- errorBox.hidden=false;say(message,true);start.disabled=false;start.textContent='إعادة المحاولة';
+ pdf=null;
+ wrap.hidden=true;
+ errorBox.textContent=message;
+ errorBox.hidden=false;
+ start.hidden=false;
+ start.disabled=false;
+ say(message,true);
 };
 function loadScript(src){
  if(window.pdfjsLib)return Promise.resolve();
@@ -60,11 +65,11 @@ async function renderPage(){
  }
 }
 async function openBook(){
- if(loading)return;
+ if(loading||pdf)return;
  if(!pdfURL||!new URL(pdfURL).pathname.toLowerCase().endsWith('.pdf')){
   showFallback('رابط ملف PDF غير صالح. راجع قيمة pdf_file في بيانات الكتاب.');return;
  }
- loading=true;start.disabled=true;start.textContent='جارٍ تجهيز الكتاب…';errorBox.hidden=true;wrap.hidden=false;
+ loading=true;start.disabled=true;start.hidden=true;errorBox.hidden=true;wrap.hidden=false;
  say('جارٍ تحميل عارض PDF والصفحة الأولى…');
  try{
   await loadScript(CDN+'pdf.min.js');
@@ -86,7 +91,7 @@ async function openBook(){
   pdf=await loadingTask.promise;
   page=1;scale=1;controls();
   await renderPage();
-  start.textContent='إعادة تحميل الكتاب';
+  start.hidden=true;
   if('ResizeObserver'in window){
    resizeObserver?.disconnect();
    resizeObserver=new ResizeObserver(()=>{
@@ -95,18 +100,24 @@ async function openBook(){
    resizeObserver.observe(wrap);
   }
  }catch(error){
-  const message=error?.name==='MissingPDFException'?'ملف PDF غير موجود في المسار المحدد: '+pdfURL:
+  const message=error?.name==='MissingPDFException'?'ملف PDF غير موجود في المسار المحدد.':
    error?.name==='InvalidPDFException'?'الملف الموجود في المسار ليس PDF صالحاً.':
    /fetch|network|CORS|Unexpected server response/i.test(error?.message||'')?'تعذر جلب ملف PDF. تحقق من إتاحة المسار واستجابة الخادم لطلبات النطاقات الجزئية (HTTP Range).':
    error?.message||'حدث خطأ أثناء فتح الكتاب.';
   showFallback(message);
  }finally{loading=false;start.disabled=false}
 }
+readButton?.addEventListener('click',()=>{
+ section.hidden=false;
+ readButton.setAttribute('aria-expanded','true');
+ readButton.disabled=true;
+ section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ openBook();
+});
 start.addEventListener('click',openBook);
 prev.addEventListener('click',()=>{if(page>1){page--;renderPage().catch(error=>showFallback(error.message))}});
 next.addEventListener('click',()=>{if(pdf&&page<pdf.numPages){page++;renderPage().catch(error=>showFallback(error.message))}});
 zoomIn.addEventListener('click',()=>{scale=Math.min(2.5,scale+.15);renderPage().catch(error=>showFallback(error.message))});
 zoomOut.addEventListener('click',()=>{scale=Math.max(.65,scale-.15);renderPage().catch(error=>showFallback(error.message))});
 controls();
-openBook().catch(error=>showFallback(error.message));
 })();
