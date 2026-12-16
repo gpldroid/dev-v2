@@ -153,3 +153,8 @@ python .github/scripts/validate_hugo_output.py
 - لا تغيير على مسارات المقالات أو إعدادات Supabase/RLS أو AdSense أو Search Console أو Analytics.
 
 © 2026 Larache Web Dev.
+
+
+## إنشاء الكتب الرقمية
+
+أصبح إنشاء الكتب الجديدة موثقاً بقالب Hugo وإجراء نشر ثابت. ابدأ من [دليل إنشاء الكتب ونشرها](docs/BOOK_AUTHORING_GUIDE.md)، واستخدم archetypes الموجودة في `archetypes/books.md` و`archetypes/book-chapters.md`. يشرح الدليل بنية ملفات الكتاب والفصول والغلاف وPDF، وحقول التحكم بالتنزيل والقراءة، والفحوص المطلوبة قبل النشر.
