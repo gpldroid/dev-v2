@@ -157,7 +157,7 @@
 .book-reader-status.is-error { color:#ef7777; }
 .book-reader-canvas-wrap { display:flex; justify-content:center; align-items:flex-start; width:100%; max-height:82vh; overflow:auto; padding:clamp(.35rem,1.5vw,1rem); border:1px solid var(--border-color); border-radius:var(--radius-md); background:#171717; }
 .book-reader-canvas-wrap[hidden],.book-reader-error[hidden] { display:none; }
-.book-reader-canvas-wrap canvas { display:block; max-width:100%; height:auto!important; background:#fff; box-shadow:0 8px 28px rgb(0 0 0 / .32); }
+.book-reader-canvas-wrap canvas { display:block; max-width:100%; background:#fff; box-shadow:0 8px 28px rgb(0 0 0 / .32); }
 .book-reader-error { padding:1rem; border:1px solid #b45309; border-radius:var(--radius-md); color:var(--text-primary); background:color-mix(in srgb,#b45309 9%,transparent); overflow-wrap:anywhere; }
 @media(max-width:600px) {
   .book-reader-toolbar { gap:.4rem; }
@@ -165,3 +165,16 @@
   .book-reader-page { min-width:4rem; font-size:.9rem; }
   .book-reader-canvas-wrap { max-height:72vh; padding:.25rem; }
 }
+
+/* Match the site's gold navigation icon treatment for the Books link. */
+.header .navlinks a .nav-link-icon,
+.header .mobile-nav a .nav-link-icon {
+  color: var(--brand-gold, #D4AF37);
+  font-size: .95em;
+  text-shadow: 0 0 10px rgba(212,175,55,.28);
+}
+.header .navlinks a:has(.nav-link-icon),
+.header .mobile-nav a:has(.nav-link-icon) {
+  gap: .42rem;
+}
+.book-reader-canvas-wrap canvas { flex: 0 0 auto; }
