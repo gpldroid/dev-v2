@@ -296,8 +296,8 @@ if homepage_path.is_file():
     fontawesome_stylesheet = lambda href: urlsplit(href).path.endswith("/vendor/fontawesome/css/all.min.css")
     if not any(tajawal_stylesheet(href) for href in homepage_parser.preloaded_stylesheets):
         fail("homepage: self-hosted Tajawal stylesheet should be preloaded")
-    if not any(fontawesome_stylesheet(href) for href in homepage_parser.preloaded_stylesheets):
-        fail("homepage: self-hosted Font Awesome stylesheet should be preloaded")
+    if any(fontawesome_stylesheet(href) for href in homepage_parser.preloaded_stylesheets):
+        fail("homepage: Font Awesome should not be preloaded because its stylesheet is intentionally non-critical")
     if any(tajawal_stylesheet(href) for href in homepage_parser.deferred_stylesheets):
         fail("homepage: Tajawal must be available during the initial render")
     if not any(fontawesome_stylesheet(href) for href in homepage_parser.deferred_stylesheets):
