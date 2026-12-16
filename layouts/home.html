@@ -1,6 +1,6 @@
 {{ define "main" }}
   {{ $articles := where site.RegularPages "Section" "blog" }}
-  {{ $latest := first 5 (sort $articles "Date" "desc") }}
+  {{ $latest := first 6 (sort $articles "Date" "desc") }}
   {{ $groups := slice
     (dict "id" "development" "title" "تطوير المواقع" "description" "بنية المواقع والواجهات وتجربة الاستخدام وتطوير التطبيقات." "links" (slice "planning-business-website" "website-information-architecture" "php-application-architecture-planning"))
     (dict "id" "commerce" "title" "المتاجر الإلكترونية" "description" "تجهيز المتجر والمنتجات وتجربة الشراء والتشغيل." "links" (slice "2026-12-14-ecommerce-store-readiness" "ecommerce-launch-plan" "ecommerce-product-catalog-structure"))
