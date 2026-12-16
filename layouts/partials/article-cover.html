@@ -9,6 +9,12 @@
   {{- end -}}
 {{- end -}}
 {{- if not $image -}}{{ with $page.Params.image }}{{ $image = . | strings.TrimSpace }}{{ end }}{{ end -}}
+{{- /* Generated article covers are keyed by the source content filename. This
+      fallback keeps Hugo cards working even before generated front matter is
+      persisted to the repository. */ -}}
+{{- if and (not $image) $page.File -}}
+  {{- $image = printf "/images/posts/%s.webp" $page.File.BaseFileName -}}
+{{- end -}}
 {{- if $image -}}
   {{- $loading := "lazy" -}}
   {{- if eq $class "article-hero-cover" }}{{ $loading = "eager" }}{{ end -}}
