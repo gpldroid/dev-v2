@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate topic-aware 1200x675 WebP covers for Hugo articles."""
+"""Generate responsive 480px, 768px and 1200px WebP covers for Hugo articles."""
 from __future__ import annotations
 import hashlib, json, re
 import arabic_reshaper
@@ -125,10 +125,21 @@ def make_cover(data,slug,dest):
         logo=Image.open(LOGO).convert("RGBA"); logo.thumbnail((86,86),Image.Resampling.LANCZOS)
         im.alpha_composite(logo,(W-44-logo.width,H-44-logo.height))
     dest.parent.mkdir(parents=True,exist_ok=True)
-    im.convert("RGB").save(dest,"WEBP",quality=90,method=6)
+    final_image=im.convert("RGB")
+    final_image.save(dest,"WEBP",quality=90,method=6)
+    # Serve appropriately sized variants to high-density mobile screens instead
+    # of transferring the full 1200px cover into 350-400px card slots.
+    for width,quality in ((480,80),(768,85)):
+        variant=dest.with_name(f"{dest.stem}-{width}.webp")
+        final_image.resize((width,round(H*width/W)),Image.Resampling.LANCZOS).save(variant,"WEBP",quality=quality,method=6)
     with Image.open(dest) as check:
         if check.size!=(W,H) or check.format!="WEBP":
             raise RuntimeError(f"Invalid cover output: {dest} ({check.size}, {check.format})")
+    for width in (480,768):
+        variant=dest.with_name(f"{dest.stem}-{width}.webp")
+        with Image.open(variant) as check:
+            if check.size!=(width,round(H*width/W)) or check.format!="WEBP":
+                raise RuntimeError(f"Invalid responsive cover output: {variant} ({check.size}, {check.format})")
 
 def main():
     if not ARTICLES.is_dir(): raise SystemExit(f"Missing article directory: {ARTICLES}")
