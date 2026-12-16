@@ -35,10 +35,9 @@
 .book-content { margin-top:2rem; }
 .book-reader { margin-top:2rem; }
 .book-reader h2 { margin-bottom:1rem; }
-.book-reader object { display:block; width:100%; height:min(82vh,1000px); min-height:480px; border:1px solid var(--border-color); border-radius:var(--radius-md); background:#fff; }
-.book-reader object p { padding:1rem; color:#111; }
+.book-reader-frame { display:block; width:100%; height:min(82vh,1000px); min-height:480px; border:1px solid var(--border-color); border-radius:var(--radius-md); background:#fff; }
 .book-back-link { margin-top:2rem; }
-@media(max-width:680px) { .book-detail-header { grid-template-columns:1fr; } .book-detail-cover { max-width:300px; width:100%; margin-inline:auto; } .book-reader object { min-height:360px; height:68vh; } }
+@media(max-width:680px) { .book-detail-header { grid-template-columns:1fr; } .book-detail-cover { max-width:300px; width:100%; margin-inline:auto; } .book-reader-frame { min-height:360px; height:68vh; } }
 @media(prefers-reduced-motion:reduce) { .book-card { transition:none; } .book-card:hover { transform:none; } }
 
 /* Editorial library landing page */
