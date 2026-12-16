@@ -213,7 +213,7 @@ jobs:
           check_url "/" "nav-link-icon"
           check_url "/assets/js/app.js" "data-page=\\"books\\""
           check_url "/assets/js/app.js" "path.startsWith('/books/')"
-          check_url "/assets/js/app.js" "الأدلة"
+          check_url "/assets/js/app.js" "الكتب"
           check_url "/books/seo-geo-foundations/" "bookReaderStart"
           check_url "/books/seo-geo-foundations/" "bookReaderCanvas"
           check_url "/books/seo-geo-foundations/" "data-book-pdf"
