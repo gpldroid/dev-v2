@@ -1,6 +1,6 @@
 ---
 title: "مولّد FAQ Schema"
-description: "أنشئ بيانات FAQPage بصيغة JSON-LD من الأسئلة والأجوبة لتضمينها في صفحات موقعك."
+description: "أنشئ بيانات FAQPage بصيغة JSON-LD من الأسئلة والأجوبة المنشورة فعلياً، وراجع تطابق البيانات المنظمة مع المحتوى الظاهر في الصفحة."
 tool: "faq-schema-generator"
 category: "seo"
 category_label: "SEO"
