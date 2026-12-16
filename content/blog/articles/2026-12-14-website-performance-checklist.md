@@ -1,7 +1,7 @@
 ---
 date: "2026-11-16T18:00:00+00:00"
 title: "تحسين سرعة الموقع: قائمة عملية قبل وبعد النشر"
-description: "خطوات قابلة للتنفيذ لتحسين تحميل الصفحات والصور والخطوط وJavaScript وقياس تجربة المستخدم."
+description: "راجع سرعة الموقع عملياً عبر فحص الصور والخطوط وملفات CSS وJavaScript ومؤشرات Core Web Vitals، ثم قارن النتائج قبل التحسين وبعده."
 url: "/blog/articles/2026-12-14-website-performance-checklist.html"
 authors: ["عماد لمراني"]
 categories: ["تطوير المواقع"]
