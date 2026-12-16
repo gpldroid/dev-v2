@@ -1,6 +1,6 @@
 ---
 title: "اتصل بنا | Larache Web Dev"
-description: "تواصل مع Larache Web Dev لطلب تطوير موقع أو متجر أو خدمات الاستضافة وSEO."
+description: "تواصل مع Larache Web Dev لمناقشة تطوير موقع أو متجر، أو طلب مساعدة في إدارة المحتوى والاستضافة وSEO والأمان."
 url: "/contact.html"
 image: "/assets/images/pages/contact.svg"
 legacyHTML: true

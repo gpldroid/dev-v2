@@ -1,6 +1,6 @@
 ---
 title: "كيف تخطط لموقع شركة احترافي؟ | Larache Web Dev"
-description: "خطوات تحديد هدف موقع الشركة وصفحاته ومحتواه وتجربة المستخدم قبل بدء التطوير."
+description: "خطط لموقع شركة بتحديد الهدف والجمهور والصفحات والمحتوى ووسائل التواصل، ثم راجع تجربة الهاتف والروابط قبل إطلاق الموقع."
 url: "/guide-business-website.html"
 image: "/assets/images/blog/articles/planning-business-website.svg"
 legacyHTML: true

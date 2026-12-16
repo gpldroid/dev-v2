@@ -1,6 +1,6 @@
 ---
 title: "قائمة إعداد متجر WooCommerce قبل الإطلاق | Larache Web Dev"
-description: "مراجعة المنتجات والشحن والدفع والضرائب والسياسات والاختبارات الأساسية لمتجر WooCommerce."
+description: "جهّز متجر WooCommerce بتنظيم المنتجات والفئات وطرق الدفع والشحن والسياسات، ثم اختبر الطلبات والمخزون قبل الإطلاق."
 url: "/guide-woocommerce-store.html"
 image: "/assets/images/blog/articles/woocommerce-store-configuration.svg"
 legacyHTML: true

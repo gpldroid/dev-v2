@@ -1,6 +1,6 @@
 ---
 title: "مولّد Open Graph وTwitter Cards"
-description: "أنشئ وسوم Open Graph وTwitter Cards لمشاركة صفحات موقعك بصورة وعنوان ووصف صحيح."
+description: "أنشئ وسوم Open Graph وTwitter Cards للعنوان والوصف والصورة، وراجع بيانات المشاركة الاجتماعية قبل نشر رابط الصفحة."
 tool: "open-graph-generator"
 category: "seo"
 category_label: "SEO"

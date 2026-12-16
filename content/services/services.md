@@ -1,6 +1,6 @@
 ---
 title: "الخدمات الرقمية وتطوير المواقع | Larache Web Dev"
-description: "خدمات تطوير المواقع والمتاجر وإدارة المحتوى والاستضافة والدومينات وSEO والأمان والصيانة."
+description: "استعرض خدمات تطوير المواقع والمتاجر وإدارة المحتوى والاستضافة وSEO والأمان، وتعرّف على نطاق العمل والمتطلبات قبل طلب التنفيذ."
 url: "/services.html"
 image: "/assets/images/pages/services.svg"
 legacyHTML: true

@@ -1,6 +1,6 @@
 ---
 title: "منسّق ومصغّر HTML"
-description: "رتّب كود HTML أو قلّل حجمه."
+description: "رتّب كود HTML أو قلّل حجمه لتسهيل مراجعة العناصر والبنية، ثم انسخ النتيجة بعد التأكد من سلامة الوسوم."
 tool: "html-formatter"
 category: "developer"
 category_label: "Developer"

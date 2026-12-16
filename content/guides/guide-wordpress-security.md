@@ -1,6 +1,6 @@
 ---
 title: "قائمة حماية WordPress والنسخ الاحتياطي | Larache Web Dev"
-description: "إرشادات لتقليل مخاطر مواقع WordPress عبر التحديثات والصلاحيات والمصادقة والنسخ الاحتياطية."
+description: "احمِ موقع WordPress بمراجعة التحديثات والصلاحيات والإضافات وHTTPS والنسخ الاحتياطية، واختبر استعادة البيانات وخطة التعامل مع الأعطال."
 url: "/guide-wordpress-security.html"
 image: "/assets/images/blog/articles/website-security-baseline.svg"
 legacyHTML: true

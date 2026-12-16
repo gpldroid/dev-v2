@@ -1,6 +1,6 @@
 ---
 title: "المنصات والتقنيات | Larache Web Dev"
-description: "منصات وتقنيات WordPress وBlogger وPHP وMySQL وCloudflare وGitHub Pages والاستضافة وSEO."
+description: "تعرف إلى WordPress وBlogger وPHP وMySQL وCloudflare وGitHub Pages وتقنيات الاستضافة وDNS وSSL المستخدمة في مشاريع الويب."
 url: "/platforms.html"
 image: "/assets/images/pages/platforms.svg"
 legacyHTML: true

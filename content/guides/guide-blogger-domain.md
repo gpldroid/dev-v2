@@ -1,6 +1,6 @@
 ---
 title: "ربط دومين مخصص بمدونة Blogger | Larache Web Dev"
-description: "ما الذي يجب مراجعته عند ربط نطاق مخصص بمدونة Blogger وإعداد DNS والتحقق من عمل الصفحات."
+description: "اربط نطاقاً مخصصاً بمدونة Blogger عبر إعداد سجلات DNS والتحقق من الملكية، ثم اختبر الاتصال وHTTPS بعد انتشار التغييرات."
 url: "/guide-blogger-domain.html"
 image: "/assets/images/blog/articles/blogger-custom-domain-dns-setup.svg"
 legacyHTML: true

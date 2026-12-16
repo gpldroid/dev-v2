@@ -1,6 +1,6 @@
 ---
 title: "مولّد Schema JSON-LD"
-description: "أنشئ بيانات منظمة JSON-LD لموقعك أو نشاطك."
+description: "أنشئ بيانات منظمة بصيغة Schema JSON-LD لنوع الصفحة المناسب، وراجع الحقول والقيم حتى تطابق المعلومات الظاهرة للزائر."
 tool: "schema-generator"
 category: "seo"
 category_label: "SEO"

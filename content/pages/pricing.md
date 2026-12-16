@@ -1,6 +1,6 @@
 ---
 title: "الأسعار والباقات | Larache Web Dev"
-description: "باقات تطوير المواقع والأسعار المبدئية وخيارات طلب عرض سعر مخصص."
+description: "تعرف إلى الأسعار المبدئية لباقات تطوير المواقع والمتاجر، وما تتضمنه كل باقة، ومتى يلزم طلب عرض سعر حسب نطاق المشروع."
 url: "/pricing.html"
 image: "/assets/images/pages/pricing.svg"
 legacyHTML: true

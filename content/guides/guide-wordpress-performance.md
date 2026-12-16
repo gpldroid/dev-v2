@@ -1,6 +1,6 @@
 ---
 title: "تحسين أداء WordPress دون الإضرار بالموقع | Larache Web Dev"
-description: "خطوات عملية لمراجعة الصور والقالب والإضافات والتخزين المؤقت في مواقع WordPress."
+description: "حسّن أداء WordPress بمراجعة الصور والإضافات والتخزين المؤقت والخطوط والموارد، ثم قِس سرعة الصفحات قبل التعديلات وبعدها."
 url: "/guide-wordpress-performance.html"
 image: "/assets/images/blog/articles/wordpress-performance-diagnostics.svg"
 legacyHTML: true
