@@ -34,16 +34,48 @@ window.LaracheTools=Object.freeze({parseCSV,validURL,safeJSON});
 function setOutput(value){const output=$('#toolOutput'),stats=$('#outputStats');output.value=String(value??'');stats.textContent=output.value.length.toLocaleString('ar')+' حرف · '+new Blob([output.value]).size.toLocaleString('ar')+' بايت'}
 if(grid){let filter='all';const cards=$$('.tool-card'),search=$('#toolsSearch'),buttons=$$('.tool-filter');const apply=()=>{let count=0,term=(search?.value||'').trim().toLocaleLowerCase();cards.forEach(card=>{const haystack=(card.dataset.search||card.textContent).toLocaleLowerCase(),visible=(filter==='all'||card.dataset.category===filter)&&(!term||haystack.includes(term));card.hidden=!visible;if(visible)count++});$('#toolsResults').textContent='عرض '+count+' من '+cards.length+' أدوات';$('#toolsEmpty').hidden=count>0};buttons.forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;buttons.forEach(item=>{item.classList.toggle('is-active',item===button);item.setAttribute('aria-pressed',String(item===button))});apply()}));search?.addEventListener('input',apply);apply()}
 if(root&&root.dataset.tool==='pdf-viewer'){
-  // غيّر هذا المسار فقط لتحديد ملف PDF الذي تريد فتحه تلقائياً.
+  // غيّر هذا الرابط فقط لتحديد ملف PDF الذي تريد عرضه داخل القارئ.
   const PDF_URL='/books/pdf/book-01-seo-geo-2027.pdf';
-  const isAllowedPdfUrl=value=>{try{const url=new URL(value,window.location.href);return ['http:','https:'].includes(url.protocol)}catch{return false}};
-  root.innerHTML='<section class="pdf-tool"><div class="pdf-tool-toolbar"><button class="btn btn-primary" id="openPdf" type="button">فتح ملف PDF</button><a class="btn btn-ghost" id="pdfNewTab" href="#" target="_blank" rel="noopener noreferrer">فتح في تبويب جديد</a></div><p class="tool-status" id="pdfStatus" role="status" aria-live="polite">جارٍ تحميل ملف PDF المحدد…</p><iframe class="pdf-tool-frame" id="pdfFrame" title="عارض ملف PDF" loading="eager" width="100%" height="850"></iframe><p class="pdf-tool-fallback" id="pdfFallback" hidden>تعذر عرض الملف داخل الصفحة. تحقق من رابط PDF أو إعدادات الخادم، ثم <a id="pdfFallbackLink" href="#" target="_blank" rel="noopener noreferrer">افتح الملف مباشرة</a>.</p></section>';
-  const frame=$('#pdfFrame'),status=$('#pdfStatus'),fallback=$('#pdfFallback'),newTab=$('#pdfNewTab'),fallbackLink=$('#pdfFallbackLink');
-  const showError=()=>{status.textContent='تعذر تحميل ملف PDF داخل العارض.';status.classList.add('is-error');fallback.hidden=false};
-  const openPdf=()=>{if(!isAllowedPdfUrl(PDF_URL)){showError();return}fallback.hidden=true;status.textContent='جارٍ فتح ملف PDF…';status.classList.remove('is-error');newTab.href=PDF_URL;fallbackLink.href=PDF_URL;frame.src=PDF_URL};
-  frame.addEventListener('error',showError);
-  $('#openPdf').addEventListener('click',openPdf);
-  openPdf();
+  const PDFJS_VERSION='4.10.38';
+  const PDFJS_CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+PDFJS_VERSION+'/';
+  root.innerHTML='<section class="pdf-tool"><div class="pdf-tool-toolbar"><button class="btn btn-primary" id="readPdf" type="button">قراءة الكتاب</button><button class="btn btn-ghost" id="pdfPrev" type="button" disabled>السابق</button><span class="pdf-page-count" id="pdfPageCount" aria-live="polite">— / —</span><button class="btn btn-ghost" id="pdfNext" type="button" disabled>التالي</button><button class="btn btn-ghost" id="pdfZoomOut" type="button" disabled aria-label="تصغير">−</button><button class="btn btn-ghost" id="pdfZoomIn" type="button" disabled aria-label="تكبير">+</button></div><p class="tool-status" id="pdfStatus" role="status" aria-live="polite">اضغط «قراءة الكتاب» لعرض الملف المحدد داخل الصفحة.</p><div class="pdf-reader" id="pdfReader" hidden><canvas id="pdfCanvas" aria-label="صفحة الكتاب"></canvas></div><p class="pdf-tool-fallback" id="pdfFallback" hidden></p></section>';
+  const status=$('#pdfStatus'),reader=$('#pdfReader'),canvas=$('#pdfCanvas'),ctx=canvas.getContext('2d'),readButton=$('#readPdf'),pageCount=$('#pdfPageCount'),prev=$('#pdfPrev'),next=$('#pdfNext'),zoomIn=$('#pdfZoomIn'),zoomOut=$('#pdfZoomOut'),fallback=$('#pdfFallback');
+  let pdfDocument=null,pageNumber=1,scale=1.15,renderTask=null,loadingTask=null;
+  const setStatus=(message,isError=false)=>{status.textContent=message;status.classList.toggle('is-error',isError);status.classList.toggle('is-success',!isError)};
+  const updateControls=()=>{pageCount.textContent=pdfDocument?pageNumber+' / '+pdfDocument.numPages:'— / —';prev.disabled=!pdfDocument||pageNumber<=1;next.disabled=!pdfDocument||pageNumber>=pdfDocument.numPages;zoomIn.disabled=zoomOut.disabled=!pdfDocument};
+  const showError=message=>{reader.hidden=true;fallback.hidden=false;fallback.textContent=message;setStatus(message,true);readButton.disabled=false;readButton.textContent='إعادة المحاولة'};
+  async function renderPage(){
+    if(!pdfDocument)return;
+    if(renderTask){try{renderTask.cancel()}catch{}}
+    const page=await pdfDocument.getPage(pageNumber),viewport=page.getViewport({scale});
+    const ratio=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.floor(viewport.width*ratio);canvas.height=Math.floor(viewport.height*ratio);
+    canvas.style.width=Math.floor(viewport.width)+'px';canvas.style.height=Math.floor(viewport.height)+'px';
+    renderTask=page.render({canvasContext:ctx,viewport,transform:ratio===1?null:[ratio,0,0,ratio,0,0]});
+    await renderTask.promise;renderTask=null;updateControls();
+    setStatus('تم تحميل الكتاب بنجاح. يمكنك التنقل بين الصفحات وتغيير حجم العرض.');
+  }
+  async function openPdf(){
+    if(!validURL(PDF_URL)&&!PDF_URL.startsWith('/')){showError('رابط ملف PDF غير صالح. راجع قيمة PDF_URL في assets/js/tools.js.');return}
+    readButton.disabled=true;readButton.textContent='جارٍ تحميل الكتاب…';fallback.hidden=true;reader.hidden=false;setStatus('جارٍ تحميل ملف PDF…');
+    try{
+      await loadScript(PDFJS_CDN+'pdf.min.js');
+      if(!window.pdfjsLib)throw Error('تعذر تهيئة مكتبة PDF.js.');
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_CDN+'pdf.worker.min.js';
+      if(loadingTask){try{loadingTask.destroy()}catch{}}
+      loadingTask=window.pdfjsLib.getDocument({url:PDF_URL});
+      pdfDocument=await loadingTask.promise;pageNumber=1;scale=1.15;updateControls();
+      await renderPage();readButton.textContent='إعادة تحميل الكتاب';
+    }catch(error){
+      const reason=error?.name==='MissingPDFException'?'الملف غير موجود في المسار المحدد.':error?.name==='InvalidPDFException'?'الرابط لا يعيد ملف PDF صالحاً.':/fetch|network|CORS/i.test(error?.message||'')?'فشل الوصول إلى الملف. تحقق من الرابط ومن إعدادات CORS إذا كان مستضافاً على نطاق خارجي.':error?.message||'حدث خطأ أثناء تحميل ملف PDF.';
+      showError(reason+' تأكد من أن PDF_URL يشير إلى ملف PDF مباشر.');
+    }
+  }
+  readButton.addEventListener('click',openPdf);
+  prev.addEventListener('click',async()=>{if(pageNumber>1){pageNumber--;try{await renderPage()}catch(e){showError(e.message)}}});
+  next.addEventListener('click',async()=>{if(pdfDocument&&pageNumber<pdfDocument.numPages){pageNumber++;try{await renderPage()}catch(e){showError(e.message)}}});
+  zoomIn.addEventListener('click',async()=>{scale=Math.min(2.5,scale+.15);try{await renderPage()}catch(e){showError(e.message)}});
+  zoomOut.addEventListener('click',async()=>{scale=Math.max(.6,scale-.15);try{await renderPage()}catch(e){showError(e.message)}});
   return;
 }
 if(root){const config=cfg[root.dataset.tool];if(!config){root.textContent='الأداة غير متاحة.';return}root.innerHTML='<div class="tool-form-grid">'+config[0]()+'</div><div class="tool-actions"><button class="btn btn-primary" id="run" type="button">تنفيذ</button><button class="btn btn-ghost" id="clear" type="button">مسح</button></div>'+out;const output=$('#toolOutput'),status=$('#toolStatus'),run=$('#run');run.addEventListener('click',async()=>{run.disabled=true;run.textContent='جارٍ التنفيذ…';status.textContent='';status.className='tool-status';try{setOutput(await config[1]());status.textContent='اكتملت العملية بنجاح.';status.classList.add('is-success')}catch(error){setOutput('');status.textContent=error?.message||'تعذر تنفيذ العملية.';status.classList.add('is-error')}finally{run.disabled=false;run.textContent='تنفيذ'}});$('#clear').addEventListener('click',()=>{root.querySelectorAll('input,textarea').forEach(el=>{if(el.id!=='toolOutput')el.value=''});setOutput('');status.textContent='';status.className='tool-status'});$('#copyOutput').addEventListener('click',async()=>{if(!output.value){status.textContent='لا توجد نتيجة لنسخها.';return}try{await navigator.clipboard.writeText(output.value);status.textContent='تم نسخ النتيجة.'}catch{output.focus();output.select();status.textContent='تعذر النسخ التلقائي؛ تم تحديد النص لنسخه يدوياً.'}});$('#downloadOutput').addEventListener('click',()=>{if(!output.value){status.textContent='لا توجد نتيجة لتنزيلها.';return}const ext={'json-formatter':'json','schema-generator':'jsonld','robots-generator':'txt','sitemap-validator':'txt','javascript-minifier':'js','html-formatter':'html','css-formatter':'css','blogger-cleaner':'html','seo-slug-generator':'txt','meta-generator':'txt','word-counter':'txt','serp-preview':'txt'}[root.dataset.tool]||'txt',blob=new Blob([output.value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='larache-tool-result.'+ext;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);status.textContent='بدأ تنزيل الملف.'});if(root.dataset.tool==='serp-preview'){const preview=document.createElement('div');preview.className='serp-preview';preview.innerHTML='<span class="serp-url">https://example.com</span><strong class="serp-title">عنوان الصفحة سيظهر هنا</strong><p class="serp-desc">الوصف يظهر هنا</p>';root.insertBefore(preview,$('.tool-form-grid'));[['t','.serp-title'],['u','.serp-url'],['d','.serp-desc']].forEach(([id,selector])=>$('#'+id).addEventListener('input',()=>$(selector).textContent=$('#'+id).value||' '))}}
