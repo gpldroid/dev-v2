@@ -1,6 +1,6 @@
 ---
 title: "منسّق JSON ومدقق الصيغة"
-description: "نسّق JSON أو صغّره وتحقق من صحته."
+description: "نسّق بيانات JSON أو صغّرها وتحقق من صحة الصياغة لتسهيل قراءة البيانات وإصلاح الأخطاء قبل استخدامها في التطبيقات والمواقع."
 tool: "json-formatter"
 category: "developer"
 category_label: "Developer"
