@@ -271,8 +271,13 @@ if homepage_path.is_file():
         fail("homepage: replaced generic article-library button is still present")
     if 'class="ad-container"' in homepage_html or 'class="adsbygoogle"' in homepage_html:
         fail("homepage: AdSense ad unit container must be removed")
-    if "adsbygoogle.js?client=ca-pub-6996931662051674" not in homepage_html:
-        fail("homepage: AdSense loader was removed; preserve site-wide AdSense integration")
+    if 'name="adsense-loader" content="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6996931662051674"' not in homepage_html:
+        fail("homepage: deferred AdSense configuration was removed; preserve site-wide AdSense integration")
+    if '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' in homepage_html:
+        fail("homepage: AdSense must not execute from the critical head path")
+    app_js = (PUBLIC / "assets" / "js" / "app.js").read_text(encoding="utf-8")
+    if "scheduleAdsense" not in app_js or "setTimeout(loadAdsense,3000)" not in app_js:
+        fail("homepage: AdSense must be scheduled after the initial page load")
     homepage_parser = OutputParser()
     homepage_parser.feed(homepage_html)
     homepage_parser.close()
