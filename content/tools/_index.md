@@ -2,11 +2,11 @@
 type: "tools"
 layout: "list"
 title: "مركز أدوات الويب وSEO المجانية"
-description: "أدوات مجانية لأصحاب المواقع والمطورين ومدوني Blogger: تحسين SEO، تنسيق الأكواد، فحص XML، وإنشاء البيانات المنظمة."
+description: "أدوات ويب وSEO مجانية لأصحاب المواقع والمطورين ومدوني Blogger، تشمل تحسين البيانات الوصفية وتنسيق الأكواد وفحص XML وإنشاء Schema."
 url: "/tools/"
 keywords: ["أدوات SEO", "أدوات مطورين", "أدوات Blogger", "تنسيق JSON", "robots.txt"]
 ---
-<p>أنجز مهامك اليومية بسرعة باستخدام 17 أداة ويب مجانية تعمل مباشرة في متصفحك. لا نرفع النصوص أو الأكواد التي تدخلها إلى خوادم المعالجة.</p>
+<p>استخدم أدوات مجانية مباشرة من المتصفح لمراجعة بيانات SEO، وفحص ملفات XML، وإنشاء البيانات المنظمة، وتنسيق الأكواد، وتنفيذ مهام شائعة لأصحاب المواقع والمطورين ومدوني Blogger. تُعالج المدخلات محلياً في الأدوات التي تدعم المعالجة داخل المتصفح.</p>
 <div class="tools-toolbar"><label class="tools-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="toolsSearch" type="search" placeholder="ابحث عن أداة..." aria-label="ابحث عن أداة"></label><div class="tools-filters" role="group" aria-label="تصفية الأدوات"><button type="button" class="tool-filter is-active" data-filter="all" aria-pressed="true">الكل</button><button type="button" class="tool-filter" data-filter="seo" aria-pressed="false">SEO</button><button type="button" class="tool-filter" data-filter="developer" aria-pressed="false">المطورون</button><button type="button" class="tool-filter" data-filter="blogger" aria-pressed="false">Blogger</button></div></div>
 <p class="tools-results" id="toolsResults" aria-live="polite"></p><div class="grid tools-grid" id="toolsGrid">
 <article class="tool-card" data-category="seo" data-search="مولّد meta title وdescription إنشاء عنوان seo ووصف meta مع عدّاد للأحرف. seo"><div class="tool-card-icon"><i class="fa-solid fa-heading" aria-hidden="true"></i></div><span class="tool-category">SEO</span><h2><a href="/tools/meta-generator/">مولّد Meta Title وDescription</a></h2><p>إنشاء عنوان SEO ووصف Meta مع عدّاد للأحرف.</p><a class="tool-open" href="/tools/meta-generator/">استخدام الأداة <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a></article>
