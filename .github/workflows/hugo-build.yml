@@ -209,6 +209,8 @@ jobs:
           check_url "/" "ca-pub-6996931662051674"
           check_url "/" "adsbygoogle.js"
           check_url "/" "category-cloud"
+          check_url "/" "article-card-cover"
+          check_url "/" "home-topic-cover"
           check_url "/tools/" "toolsSearch"
           check_url "/tools/" "tool-card"
           check_url "/blog/" "articleSearch"
