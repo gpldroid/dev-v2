@@ -1,123 +1,237 @@
-(()=>{'use strict';
-const section=document.getElementById('book-reader');
-if(!section)return;
-const $=id=>document.getElementById(id);
-const rawPdfURL=section.dataset.bookPdf||'';
-const readButton=$('bookReadButton'),start=$('bookReaderStart');
-const prev=$('bookReaderPrev'),next=$('bookReaderNext');
-const zoomOut=$('bookReaderZoomOut'),zoomIn=$('bookReaderZoomIn');
-const pageLabel=$('bookReaderPage'),status=$('bookReaderStatus');
-const wrap=$('bookReaderCanvasWrap'),canvas=$('bookReaderCanvas'),errorBox=$('bookReaderError');
-const ctx=canvas?.getContext('2d',{alpha:false});
-const VERSION='3.11.174',CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+VERSION+'/';
-let pdf=null,page=1,scale=1,loading=false,renderTask=null,renderToken=0,resizeObserver=null,loadingTask=null;
-let pdfURL='';
-try{pdfURL=new URL(rawPdfURL,document.baseURI).href}catch{}
-const say=(message,isError=false)=>{status.textContent=message;status.classList.toggle('is-error',isError)};
-const controls=()=>{pageLabel.textContent=pdf?page+' / '+pdf.numPages:'— / —';prev.disabled=!pdf||page<=1;next.disabled=!pdf||page>=pdf.numPages;zoomIn.disabled=zoomOut.disabled=!pdf};
-const showFallback=message=>{
- pdf=null;
- wrap.hidden=true;
- errorBox.textContent=message;
- errorBox.hidden=false;
- start.hidden=false;
- start.disabled=false;
- say(message,true);
-};
-function loadScript(src){
- if(window.pdfjsLib)return Promise.resolve();
- return new Promise((resolve,reject)=>{
-  let script=document.querySelector('script[data-pdfjs]');
-  if(script){
-   if(script.dataset.loaded==='true')return resolve();
-   script.addEventListener('load',resolve,{once:true});
-   script.addEventListener('error',()=>reject(Error('تعذر تحميل مكتبة PDF.js.')),{once:true});
-   return;
+(() => {
+  'use strict';
+
+  // Delegate the click so the reader still opens if other page scripts initialize late.
+  const byId = (id) => document.getElementById(id);
+  const section = byId('book-reader');
+  if (!section) return;
+
+  const readButton = byId('bookReadButton');
+  const retryButton = byId('bookReaderStart');
+  const prevButton = byId('bookReaderPrev');
+  const nextButton = byId('bookReaderNext');
+  const zoomOutButton = byId('bookReaderZoomOut');
+  const zoomInButton = byId('bookReaderZoomIn');
+  const pageLabel = byId('bookReaderPage');
+  const status = byId('bookReaderStatus');
+  const canvasWrap = byId('bookReaderCanvasWrap');
+  const canvas = byId('bookReaderCanvas');
+  const errorBox = byId('bookReaderError');
+
+  if (!readButton || !retryButton || !canvasWrap || !canvas || !status || !errorBox) {
+    console.error('[book-reader] Required reader elements are missing.');
+    return;
   }
-  script=document.createElement('script');script.src=src;script.async=true;script.crossOrigin='anonymous';script.dataset.pdfjs='true';
-  script.onload=()=>{script.dataset.loaded='true';resolve()};
-  script.onerror=()=>reject(Error('تعذر تحميل مكتبة PDF.js من شبكة التوزيع.'));
-  document.head.append(script);
- });
-}
-async function renderPage(){
- if(!pdf||!ctx)return;
- const token=++renderToken;
- if(renderTask){try{renderTask.cancel()}catch{}renderTask=null}
- const current=await pdf.getPage(page);
- if(token!==renderToken)return;
- const available=Math.max(260,wrap.clientWidth-32);
- const base=current.getViewport({scale:1});
- const fit=Math.min(1.65,available/base.width);
- const viewport=current.getViewport({scale:fit*scale});
- const dpr=Math.min(window.devicePixelRatio||1,1.75);
- canvas.width=Math.ceil(viewport.width*dpr);canvas.height=Math.ceil(viewport.height*dpr);
- canvas.style.width=Math.floor(viewport.width)+'px';canvas.style.height=Math.floor(viewport.height)+'px';
- const task=current.render({canvasContext:ctx,viewport,transform:[dpr,0,0,dpr,0,0]});
- renderTask=task;
- try{
-  await task.promise;
-  if(token!==renderToken)return;
-  renderTask=null;controls();
-  say('تم عرض الصفحة '+page+' من الكتاب.');
- }catch(error){
-  if(error?.name!=='RenderingCancelledException')throw error;
- }
-}
-async function openBook(){
- if(loading||pdf)return;
- if(!pdfURL||!new URL(pdfURL).pathname.toLowerCase().endsWith('.pdf')){
-  showFallback('رابط ملف PDF غير صالح. راجع قيمة pdf_file في بيانات الكتاب.');return;
- }
- loading=true;start.disabled=true;start.hidden=true;errorBox.hidden=true;wrap.hidden=false;
- say('جارٍ تحميل عارض PDF والصفحة الأولى…');
- try{
-  await loadScript(CDN+'pdf.min.js');
-  if(!window.pdfjsLib)throw Error('لم يتم تهيئة PDF.js.');
-  window.pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.worker.min.js';
-  loadingTask=window.pdfjsLib.getDocument({
-   url:pdfURL,
-   rangeChunkSize:65536,
-   disableStream:true,
-   disableAutoFetch:true,
-   isEvalSupported:false
-  });
-  loadingTask.onProgress=progress=>{
-   if(progress.total){
-    const percent=Math.min(100,Math.round(progress.loaded/progress.total*100));
-    say('جارٍ جلب بيانات الكتاب… '+percent+'%');
-   }else say('جارٍ جلب بيانات الكتاب…');
+
+  const context = canvas.getContext('2d', { alpha: false });
+  const pdfPath = section.getAttribute('data-book-pdf') || '';
+  const pdfUrl = (() => {
+    try { return new URL(pdfPath, document.baseURI); }
+    catch { return null; }
+  })();
+  const pdfVersion = '3.11.174';
+  const pdfCdn = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/' + pdfVersion + '/';
+
+  let pdfDocument = null;
+  let currentPage = 1;
+  let zoom = 1;
+  let loading = false;
+  let renderTask = null;
+  let renderSequence = 0;
+  let resizeObserver = null;
+
+  const setStatus = (message, failed = false) => {
+    status.textContent = message;
+    status.classList.toggle('is-error', failed);
   };
-  pdf=await loadingTask.promise;
-  page=1;scale=1;controls();
-  await renderPage();
-  start.hidden=true;
-  if('ResizeObserver'in window){
-   resizeObserver?.disconnect();
-   resizeObserver=new ResizeObserver(()=>{
-    if(pdf&&!renderTask)renderPage().catch(error=>showFallback(error.message));
-   });
-   resizeObserver.observe(wrap);
-  }
- }catch(error){
-  const message=error?.name==='MissingPDFException'?'ملف PDF غير موجود في المسار المحدد.':
-   error?.name==='InvalidPDFException'?'الملف الموجود في المسار ليس PDF صالحاً.':
-   /fetch|network|CORS|Unexpected server response/i.test(error?.message||'')?'تعذر جلب ملف PDF. تحقق من إتاحة المسار واستجابة الخادم لطلبات النطاقات الجزئية (HTTP Range).':
-   error?.message||'حدث خطأ أثناء فتح الكتاب.';
-  showFallback(message);
- }finally{loading=false;start.disabled=false}
-}
-readButton?.addEventListener('click',()=>{
- section.hidden=false;
- readButton.setAttribute('aria-expanded','true');
- readButton.disabled=true;
- section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
- openBook();
-});
-start.addEventListener('click',openBook);
-prev.addEventListener('click',()=>{if(page>1){page--;renderPage().catch(error=>showFallback(error.message))}});
-next.addEventListener('click',()=>{if(pdf&&page<pdf.numPages){page++;renderPage().catch(error=>showFallback(error.message))}});
-zoomIn.addEventListener('click',()=>{scale=Math.min(2.5,scale+.15);renderPage().catch(error=>showFallback(error.message))});
-zoomOut.addEventListener('click',()=>{scale=Math.max(.65,scale-.15);renderPage().catch(error=>showFallback(error.message))});
-controls();
+
+  const updateControls = () => {
+    if (pageLabel) pageLabel.textContent = pdfDocument
+      ? currentPage + ' / ' + pdfDocument.numPages : '— / —';
+    if (prevButton) prevButton.disabled = !pdfDocument || currentPage <= 1;
+    if (nextButton) nextButton.disabled = !pdfDocument || currentPage >= pdfDocument.numPages;
+    if (zoomOutButton) zoomOutButton.disabled = !pdfDocument;
+    if (zoomInButton) zoomInButton.disabled = !pdfDocument;
+  };
+
+  const showError = (message) => {
+    pdfDocument = null;
+    canvasWrap.hidden = true;
+    errorBox.textContent = message;
+    errorBox.hidden = false;
+    retryButton.hidden = false;
+    retryButton.disabled = false;
+    updateControls();
+    setStatus(message, true);
+  };
+
+  const loadPdfJs = () => {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-book-pdfjs]');
+      if (existing) {
+        existing.addEventListener('load', () => window.pdfjsLib
+          ? resolve(window.pdfjsLib) : reject(new Error('لم يتم تهيئة مكتبة PDF.js.')), { once: true });
+        existing.addEventListener('error', () => reject(new Error('تعذر تحميل مكتبة PDF.js.')), { once: true });
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = pdfCdn + 'pdf.min.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.dataset.bookPdfjs = 'true';
+      script.onload = () => window.pdfjsLib
+        ? resolve(window.pdfjsLib) : reject(new Error('لم يتم تهيئة مكتبة PDF.js.'));
+      script.onerror = () => reject(new Error('تعذر تحميل مكتبة PDF.js من شبكة التوزيع.'));
+      document.head.appendChild(script);
+    });
+  };
+
+  const renderCurrentPage = async () => {
+    if (!pdfDocument || !context) throw new Error('تعذر تجهيز مساحة عرض صفحات الكتاب.');
+
+    const sequence = ++renderSequence;
+    if (renderTask) {
+      try { renderTask.cancel(); } catch (_) {}
+      renderTask = null;
+    }
+
+    const page = await pdfDocument.getPage(currentPage);
+    if (sequence !== renderSequence) return;
+
+    const availableWidth = Math.max(260, canvasWrap.clientWidth - 32);
+    const baseViewport = page.getViewport({ scale: 1 });
+    const fitScale = Math.min(1.65, availableWidth / baseViewport.width);
+    const viewport = page.getViewport({ scale: fitScale * zoom });
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
+
+    canvas.width = Math.ceil(viewport.width * pixelRatio);
+    canvas.height = Math.ceil(viewport.height * pixelRatio);
+    canvas.style.width = Math.floor(viewport.width) + 'px';
+    canvas.style.height = Math.floor(viewport.height) + 'px';
+
+    const task = page.render({
+      canvasContext: context,
+      viewport,
+      transform: [pixelRatio, 0, 0, pixelRatio, 0, 0]
+    });
+    renderTask = task;
+
+    try {
+      await task.promise;
+      if (sequence !== renderSequence) return;
+      renderTask = null;
+      updateControls();
+      setStatus('تم عرض الصفحة ' + currentPage + ' من الكتاب.');
+    } catch (error) {
+      if (error && error.name !== 'RenderingCancelledException') throw error;
+    }
+  };
+
+  const openBook = async () => {
+    if (loading || pdfDocument) return;
+
+    if (!pdfUrl || !/\.pdf$/i.test(pdfUrl.pathname)) {
+      showError('رابط ملف PDF غير صالح. تحقق من قيمة pdf_file في بيانات الكتاب.');
+      return;
+    }
+
+    loading = true;
+    retryButton.disabled = true;
+    retryButton.hidden = true;
+    errorBox.hidden = true;
+    canvasWrap.hidden = false;
+    setStatus('جارٍ تحميل عارض PDF وتجهيز الصفحة الأولى…');
+
+    try {
+      const pdfjs = await loadPdfJs();
+      pdfjs.GlobalWorkerOptions.workerSrc = pdfCdn + 'pdf.worker.min.js';
+
+      const loadingTask = pdfjs.getDocument({
+        url: pdfUrl.href,
+        rangeChunkSize: 65536,
+        disableStream: true,
+        disableAutoFetch: true,
+        isEvalSupported: false
+      });
+
+      loadingTask.onProgress = (progress) => {
+        if (progress.total) {
+          const percent = Math.min(100, Math.round(progress.loaded / progress.total * 100));
+          setStatus('جارٍ تحميل ملف الكتاب… ' + percent + '%');
+        } else {
+          setStatus('جارٍ تحميل ملف الكتاب…');
+        }
+      };
+
+      pdfDocument = await loadingTask.promise;
+      currentPage = 1;
+      zoom = 1;
+      updateControls();
+      await renderCurrentPage();
+      retryButton.hidden = true;
+
+      if ('ResizeObserver' in window) {
+        if (resizeObserver) resizeObserver.disconnect();
+        resizeObserver = new ResizeObserver(() => {
+          if (pdfDocument && !renderTask) {
+            renderCurrentPage().catch((error) => showError(error.message || 'تعذر إعادة رسم الصفحة.'));
+          }
+        });
+        resizeObserver.observe(canvasWrap);
+      }
+    } catch (error) {
+      const message = error && error.name === 'MissingPDFException'
+        ? 'ملف PDF غير موجود في المسار المحدد.'
+        : error && error.name === 'InvalidPDFException'
+          ? 'الملف الموجود في المسار ليس ملف PDF صالحاً.'
+          : (error && /fetch|network|CORS|Unexpected server response/i.test(error.message || ''))
+            ? 'تعذر جلب ملف PDF. تحقق من مسار الملف وإتاحته من الخادم.'
+            : (error && error.message) || 'حدث خطأ أثناء فتح الكتاب.';
+      showError(message);
+    } finally {
+      loading = false;
+      retryButton.disabled = false;
+    }
+  };
+
+  const revealReader = () => {
+    section.hidden = false;
+    readButton.setAttribute('aria-expanded', 'true');
+    section.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start'
+    });
+    if (!pdfDocument) openBook();
+  };
+
+  // Capture phase prevents unrelated page handlers from swallowing the Read action.
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    if (target.closest('#bookReadButton')) {
+      event.preventDefault();
+      revealReader();
+    } else if (target.closest('#bookReaderStart')) {
+      event.preventDefault();
+      openBook();
+    } else if (target.closest('#bookReaderPrev') && pdfDocument && currentPage > 1) {
+      currentPage -= 1;
+      renderCurrentPage().catch((error) => showError(error.message));
+    } else if (target.closest('#bookReaderNext') && pdfDocument && currentPage < pdfDocument.numPages) {
+      currentPage += 1;
+      renderCurrentPage().catch((error) => showError(error.message));
+    } else if (target.closest('#bookReaderZoomIn') && pdfDocument) {
+      zoom = Math.min(2.5, zoom + 0.15);
+      renderCurrentPage().catch((error) => showError(error.message));
+    } else if (target.closest('#bookReaderZoomOut') && pdfDocument) {
+      zoom = Math.max(0.65, zoom - 0.15);
+      renderCurrentPage().catch((error) => showError(error.message));
+    }
+  }, true);
+
+  updateControls();
+  console.info('[book-reader] Ready; PDF:', pdfUrl ? pdfUrl.href : 'invalid URL');
 })();
