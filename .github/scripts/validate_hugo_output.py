@@ -284,8 +284,14 @@ if homepage_path.is_file():
         cover_file = PUBLIC / unquote(urlsplit(source).path).lstrip("/")
         if not cover_file.is_file():
             fail(f"homepage: generated article cover is missing: {source}")
-    if len(homepage_cover_sources) != expected_homepage_cards:
-        fail(f"homepage: expected {expected_homepage_cards} article cover images, found {len(homepage_cover_sources)}")
+    expected_topic_covers = homepage_html.count('class="home-topic-cover-link"')
+    expected_total_covers = expected_homepage_cards + expected_topic_covers
+    if len(homepage_cover_sources) != expected_total_covers:
+        fail(
+            f"homepage: expected {expected_homepage_cards} latest-article covers plus "
+            f"{expected_topic_covers} topic-card covers ({expected_total_covers} total), "
+            f"found {len(homepage_cover_sources)}"
+        )
     tajawal_stylesheet = lambda href: urlsplit(href).path.endswith("/vendor/fonts/tajawal.css")
     fontawesome_stylesheet = lambda href: urlsplit(href).path.endswith("/vendor/fontawesome/css/all.min.css")
     if not any(tajawal_stylesheet(href) for href in homepage_parser.preloaded_stylesheets):
