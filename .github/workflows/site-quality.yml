@@ -36,7 +36,7 @@ jobs:
         run: python3 .github/scripts/validate_site.py
 
       - name: Compile Python validation scripts
-        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py
+        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py .github/scripts/minify_css.py
 
       - name: Check JavaScript syntax
         run: |
