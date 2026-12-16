@@ -1,6 +1,6 @@
 ---
 title: "قائمة مراجعة SEO التقنية للمواقع | Larache Web Dev"
-description: "قائمة عملية لمراجعة الزحف والفهرسة والعناوين وcanonical والروابط الداخلية وبيانات الصفحات."
+description: "راجع أساسيات SEO التقني عبر فحص الفهرسة وحالات HTTP وcanonical وملفات sitemap والروابط الداخلية وتجربة الهاتف."
 url: "/guide-technical-seo.html"
 image: "/assets/images/blog/articles/technical-seo-audit-workflow.svg"
 legacyHTML: true
