@@ -52,6 +52,9 @@ jobs:
       - name: Build site
         run: hugo --minify --destination public
 
+      - name: Remove unused Font Awesome icon rules
+        run: python3 .github/scripts/subset_fontawesome_css.py
+
       - name: Minify first-party CSS assets
         run: python3 .github/scripts/minify_css.py
 
