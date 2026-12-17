@@ -3,6 +3,7 @@ node_modules/
 bower_components/
 
 # Build / production
+static/vendor/js/
 dist/
 build/
 out/
