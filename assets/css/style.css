@@ -3212,3 +3212,12 @@ table {
 @media (prefers-reduced-motion: reduce) {
   .article-toc__links a { transition: none; }
 }
+
+
+/* PageSpeed contrast fix: use the requested accessible blue for footer text only. */
+.footer strong,
+.footer p,
+.footer p a {
+  color: #039dfc !important;
+  -webkit-text-fill-color: #039dfc;
+}
