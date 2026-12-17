@@ -347,7 +347,8 @@ if homepage_path.is_file():
     )
     for asset in required_browser_assets:
         asset_path = PUBLIC / "vendor" / "js" / asset
-        if not asset_path.is_file() or asset_path.stat().st_size < 1000:
+        minimum_size = 10 if asset.endswith(".txt") else 1000
+        if not asset_path.is_file() or asset_path.stat().st_size < minimum_size:
             fail(f"browser dependency is missing or incomplete: {asset}")
 
     for name in ("Tajawal-Regular.ttf", "Tajawal-Medium.ttf", "Tajawal-Bold.ttf", "Tajawal-ExtraBold.ttf"):
@@ -416,8 +417,8 @@ else:
     try:
         admin_parser.feed(admin_html)
         admin_parser.close()
-        if "decap-cms@3.19.0/dist/decap-cms.js" not in admin_html:
-            fail("admin/index.html: Decap CMS 3.19.0 script is missing")
+        if "/vendor/js/decap-cms.js" not in admin_html:
+            fail("admin/index.html: locally hosted Decap CMS 3.19.0 script is missing")
         if not admin_parser.title_text.strip():
             fail("admin/index.html: missing title element")
         if "name: turbo-github" not in admin_config:
