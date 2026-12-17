@@ -5,3 +5,8 @@ python-bidi==0.6.6
 reportlab==4.3.1
 svglib==1.5.1
 rcssmin==1.1.2
+chardet==7.7.0
+cssselect2==0.10.1
+lxml==6.2.1
+tinycss2==1.5.1
+webencodings==0.6.1
