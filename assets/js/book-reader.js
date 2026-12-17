@@ -29,8 +29,7 @@
     try { return new URL(pdfPath, document.baseURI); }
     catch { return null; }
   })();
-  const pdfVersion = '3.11.174';
-  const pdfCdn = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/' + pdfVersion + '/';
+  const pdfCdn = '/vendor/js/pdfjs/';
 
   let pdfDocument = null;
   let currentPage = 1;

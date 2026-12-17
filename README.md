@@ -49,7 +49,7 @@
 
 المسار: <https://larache.xyz/tools/>. يحتوي حالياً على 17 أداة SEO وتطوير وBlogger: Meta Generator، SERP Preview، Robots.txt، Sitemap XML Validator، Schema JSON-LD، JSON Formatter، HTML Formatter، CSS Formatter، JavaScript Minifier، Word/Character Counter، SEO Slug، وBlogger HTML Cleaner، Open Graph/Twitter Cards، .htaccess Generator، JSON ↔ CSV Converter، FAQ Schema Generator، وKeyword Density Checker.
 
-تنسيق HTML/CSS/JavaScript يستخدم Prettier 3، وتصغير JavaScript يستخدم Terser. تُحمّل المكتبات عند الحاجة من jsDelivr؛ المدخلات والأكواد لا تُرسل إلى API أو خادم معالجة. يتطلب أول تحميل للمكتبة اتصالاً بالإنترنت. يمكن نسخ النتائج أو تنزيلها كملفات.
+تنسيق HTML/CSS/JavaScript يستخدم Prettier 3، وتصغير JavaScript يستخدم Terser. تُثبّت ملفات المكتبتين أثناء بناء الموقع وتُخدّم محلياً من `/vendor/js/`، ولا يعتمد تشغيل الأدوات على CDN خارجي. كما تُزال قواعد Font Awesome غير المستخدمة من CSS المنشور تلقائياً لتقليل حجم CSS الحاجب للرسم. تُحمّل ملفات Prettier وTerser عند طلب الأداة فقط؛ المدخلات والأكواد لا تُرسل إلى API أو خادم معالجة. يمكن نسخ النتائج أو تنزيلها كملفات.
 
 لإضافة أداة: أنشئ صفحة ضمن `content/tools/`، أضف إعدادها إلى `assets/js/tools.js` وبطاقة إلى مركز الأدوات، وحدّث فحوص المسارات وSEO والتوثيق.
 
@@ -67,13 +67,18 @@
 
 ## تشغيل محلي
 
-المتطلبات: Git وHugo Extended (النسخة الحديثة) وPython 3، وNode.js لفحص JavaScript.
+المتطلبات: Git، وHugo Extended 0.170.1، وPython 3.12.8، وNode.js 22.14.0. تعتمد مكتبات Python على `requirements-build.txt`، وتُثبت مكتبات المتصفح ذات الإصدارات المقفلة بواسطة `.github/scripts/install_browser_dependencies.sh`.
 
 ```bash
 git clone https://github.com/gpldroid/dev-v2.git
 cd dev-v2
+python -m pip install --upgrade pip==25.0.1
+python -m pip install --requirement requirements-build.txt
+bash .github/scripts/install_browser_dependencies.sh
 hugo server
 ```
+
+يجب تنفيذ خطوات تثبيت المكتبات أعلاه مرة واحدة بعد استنساخ المستودع، ثم إعادة تشغيل سكربت مكتبات المتصفح عند تغيير إصداراتها في ملف التثبيت. لا يحتاج الموقع إلى `npm install` لتشغيل اختبارات JavaScript؛ فهي تستخدم مشغل الاختبارات المدمج في Node.js. أما Lighthouse فيُثبت بإصدار محدد داخل GitHub Actions.
 
 لإنشاء نسخة إنتاج محلية:
 

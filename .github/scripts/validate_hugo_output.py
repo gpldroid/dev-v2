@@ -36,6 +36,7 @@ class OutputParser(HTMLParser):
         self.robots = ""
         self.missing_image_alt = 0
         self.preloaded_stylesheets: set[str] = set()
+        self.stylesheets: set[str] = set()
         self.deferred_stylesheets: set[str] = set()
         self.inline_link_handlers = 0
         self.preconnects: set[str] = set()
@@ -63,6 +64,8 @@ class OutputParser(HTMLParser):
             href = data.get("href") or ""
             if rel == "preload" and (data.get("as") or "").lower() == "style":
                 self.preloaded_stylesheets.add(href)
+            if "stylesheet" in rel.split():
+                self.stylesheets.add(href)
             if "data-late-stylesheet" in data and data.get("media") == "print":
                 self.deferred_stylesheets.add(href)
             if "onload" in data:
@@ -313,12 +316,12 @@ if homepage_path.is_file():
         fail("homepage: Font Awesome should not be preloaded because its stylesheet is intentionally non-critical")
     if any(tajawal_stylesheet(href) for href in homepage_parser.deferred_stylesheets):
         fail("homepage: Tajawal must be available during the initial render")
-    if not any(fontawesome_stylesheet(href) for href in homepage_parser.deferred_stylesheets):
-        fail("homepage: Font Awesome stylesheet must remain media-gated and activated by external JavaScript")
+    if not any(fontawesome_stylesheet(href) for href in homepage_parser.stylesheets):
+        fail("homepage: Font Awesome must be loaded as a normal self-hosted stylesheet")
+    if any(fontawesome_stylesheet(href) for href in homepage_parser.deferred_stylesheets):
+        fail("homepage: Font Awesome must not depend on JavaScript to become visible")
     if homepage_parser.inline_link_handlers:
         fail("homepage: stylesheet links must not use inline event handlers blocked by CSP")
-    if not any(fontawesome_stylesheet(href) for href in homepage_parser.noscript_stylesheets):
-        fail("homepage: Font Awesome fallback for no-JavaScript browsers is missing")
     tajawal_css_path = PUBLIC / "vendor" / "fonts" / "tajawal.css"
     fontawesome_css_path = PUBLIC / "vendor" / "fontawesome" / "css" / "all.min.css"
     if not tajawal_css_path.is_file() or "font-display:swap" not in tajawal_css_path.read_text(encoding="utf-8"):
@@ -326,6 +329,8 @@ if homepage_path.is_file():
     if not fontawesome_css_path.is_file():
         fail("homepage: self-hosted Font Awesome stylesheet is missing")
     else:
+        if fontawesome_css_path.stat().st_size > 60000:
+            fail("homepage: Font Awesome CSS was not subset to the icon classes used by the site")
         fontawesome_css = fontawesome_css_path.read_text(encoding="utf-8")
         required_fontawesome_fonts = (
             "fa-brands-400.woff2", "fa-regular-400.woff2",
@@ -336,6 +341,18 @@ if homepage_path.is_file():
         for name in required_fontawesome_fonts:
             if not (PUBLIC / "vendor" / "fontawesome" / "webfonts" / name).is_file():
                 fail(f"homepage: local Font Awesome font file is missing: {name}")
+    required_browser_assets = (
+        "pdfjs/pdf.min.js", "pdfjs/pdf.worker.min.js",
+        "prettier/standalone.js", "prettier/plugins/html.js",
+        "prettier/plugins/postcss.js", "prettier/plugins/babel.js",
+        "terser/bundle.min.js", "decap-cms.js", "DEPENDENCIES.txt",
+    )
+    for asset in required_browser_assets:
+        asset_path = PUBLIC / "vendor" / "js" / asset
+        minimum_size = 10 if asset.endswith(".txt") else 1000
+        if not asset_path.is_file() or asset_path.stat().st_size < minimum_size:
+            fail(f"browser dependency is missing or incomplete: {asset}")
+
     for name in ("Tajawal-Regular.ttf", "Tajawal-Medium.ttf", "Tajawal-Bold.ttf", "Tajawal-ExtraBold.ttf"):
         if not (PUBLIC / "vendor" / "fonts" / "tajawal" / name).is_file():
             fail(f"homepage: local Tajawal font file is missing: {name}")
@@ -402,8 +419,8 @@ else:
     try:
         admin_parser.feed(admin_html)
         admin_parser.close()
-        if "decap-cms@3.19.0/dist/decap-cms.js" not in admin_html:
-            fail("admin/index.html: Decap CMS 3.19.0 script is missing")
+        if "/vendor/js/decap-cms.js" not in admin_html:
+            fail("admin/index.html: locally hosted Decap CMS 3.19.0 script is missing")
         if not admin_parser.title_text.strip():
             fail("admin/index.html: missing title element")
         if "name: turbo-github" not in admin_config:

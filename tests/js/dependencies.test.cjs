@@ -6,7 +6,7 @@ const path = require("node:path");
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 const exists = relative => fs.existsSync(path.join(__dirname, "../..", relative));
 
-test("font dependencies are self-hosted with local font files and licenses", () => {
+test("core font dependencies are self-hosted with local files and licenses", () => {
   const head = read("layouts/partials/head.html");
   assert.match(head, /vendor\/fontawesome\/css\/all\.min\.css/);
   assert.match(head, /vendor\/fonts\/tajawal\.css/);
@@ -27,21 +27,31 @@ test("font dependencies are self-hosted with local font files and licenses", () 
   ]) assert.ok(exists(file), `Missing vendored dependency: ${file}`);
 });
 
-test("remaining external browser packages stay on explicit releases", () => {
+test("browser libraries use pinned local assets installed by the build", () => {
   const tools = read("assets/js/tools.js");
+  const reader = read("assets/js/book-reader.js");
   const cms = read("static/admin/index.html");
-  assert.match(tools, /prettier@3\.6\.2/);
-  assert.match(tools, /terser@5\.43\.1/);
-  assert.match(cms, /decap-cms@3\.19\.0/);
+  const installer = read(".github/scripts/install_browser_dependencies.sh");
+  const iconOptimizer = read(".github/scripts/subset_fontawesome_css.py");
+  assert.match(tools, /\/vendor\/js\/prettier\/standalone\.js/);
+  assert.match(tools, /\/vendor\/js\/terser\/bundle\.min\.js/);
+  assert.match(reader, /\/vendor\/js\/pdfjs\//);
+  assert.match(cms, /\/vendor\/js\/decap-cms\.js/);
+  assert.match(iconOptimizer, /tinycss2\.parse_stylesheet/);
+  assert.match(iconOptimizer, /used_icons/);
+  for (const version of ["3.11.174", "3.6.2", "5.43.1", "3.19.0"]) {
+    assert.ok(installer.includes(version), `Missing pinned browser dependency version: ${version}`);
+  }
 });
 
-test("third-party dependency URLs do not use floating latest tags", () => {
+test("runtime browser code does not load dependencies from public CDNs", () => {
   const sources = [
-    read("layouts/partials/head.html"),
     read("assets/js/tools.js"),
+    read("assets/js/book-reader.js"),
     read("static/admin/index.html")
   ];
   for (const source of sources) {
+    assert.doesNotMatch(source, /(?:cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)/i);
     assert.doesNotMatch(source, /(?:@latest|\/latest\/|@next)/i);
   }
 });
