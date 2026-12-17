@@ -32,10 +32,13 @@ test("browser libraries use pinned local assets installed by the build", () => {
   const reader = read("assets/js/book-reader.js");
   const cms = read("static/admin/index.html");
   const installer = read(".github/scripts/install_browser_dependencies.sh");
+  const iconOptimizer = read(".github/scripts/subset_fontawesome_css.py");
   assert.match(tools, /\/vendor\/js\/prettier\/standalone\.js/);
   assert.match(tools, /\/vendor\/js\/terser\/bundle\.min\.js/);
   assert.match(reader, /\/vendor\/js\/pdfjs\//);
   assert.match(cms, /\/vendor\/js\/decap-cms\.js/);
+  assert.match(iconOptimizer, /tinycss2\.parse_stylesheet/);
+  assert.match(iconOptimizer, /used_icons/);
   for (const version of ["3.11.174", "3.6.2", "5.43.1", "3.19.0"]) {
     assert.ok(installer.includes(version), `Missing pinned browser dependency version: ${version}`);
   }
