@@ -329,6 +329,8 @@ if homepage_path.is_file():
     if not fontawesome_css_path.is_file():
         fail("homepage: self-hosted Font Awesome stylesheet is missing")
     else:
+        if fontawesome_css_path.stat().st_size > 60000:
+            fail("homepage: Font Awesome CSS was not subset to the icon classes used by the site")
         fontawesome_css = fontawesome_css_path.read_text(encoding="utf-8")
         required_fontawesome_fonts = (
             "fa-brands-400.woff2", "fa-regular-400.woff2",
