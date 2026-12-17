@@ -3213,11 +3213,20 @@ table {
   .article-toc__links a { transition: none; }
 }
 
-
-/* PageSpeed contrast fix: use the requested accessible blue for footer text only. */
-.footer strong,
-.footer p,
-.footer p a {
-  color: #039dfc !important;
-  -webkit-text-fill-color: #039dfc;
+/* Footer color roles requested: rainbow brand, white tagline, gold copyright and navigation links. */
+.footer .footer-brand {
+  color: transparent;
+  background: linear-gradient(90deg, #ff3b30 0%, #ff9500 17%, #ffcc00 34%, #34c759 51%, #039dfc 68%, #5856d6 84%, #ff2d8d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.footer .footer-tagline {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+.footer .footer-copyright,
+.footer .footer-copyright a,
+.footer .footer-links a {
+  color: var(--brand-gold-light);
+  -webkit-text-fill-color: var(--brand-gold-light);
 }
