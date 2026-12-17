@@ -49,7 +49,7 @@
 
 المسار: <https://larache.xyz/tools/>. يحتوي حالياً على 17 أداة SEO وتطوير وBlogger: Meta Generator، SERP Preview، Robots.txt، Sitemap XML Validator، Schema JSON-LD، JSON Formatter، HTML Formatter، CSS Formatter، JavaScript Minifier، Word/Character Counter، SEO Slug، وBlogger HTML Cleaner، Open Graph/Twitter Cards، .htaccess Generator، JSON ↔ CSV Converter، FAQ Schema Generator، وKeyword Density Checker.
 
-تنسيق HTML/CSS/JavaScript يستخدم Prettier 3، وتصغير JavaScript يستخدم Terser. تُثبّت ملفات المكتبتين أثناء بناء الموقع وتُخدّم محلياً من `/vendor/js/`، ولا يعتمد تشغيل الأدوات على CDN خارجي. تُحمّل ملفات Prettier وTerser عند طلب الأداة فقط؛ المدخلات والأكواد لا تُرسل إلى API أو خادم معالجة. يمكن نسخ النتائج أو تنزيلها كملفات.
+تنسيق HTML/CSS/JavaScript يستخدم Prettier 3، وتصغير JavaScript يستخدم Terser. تُثبّت ملفات المكتبتين أثناء بناء الموقع وتُخدّم محلياً من `/vendor/js/`، ولا يعتمد تشغيل الأدوات على CDN خارجي. كما تُزال قواعد Font Awesome غير المستخدمة من CSS المنشور تلقائياً لتقليل حجم CSS الحاجب للرسم. تُحمّل ملفات Prettier وTerser عند طلب الأداة فقط؛ المدخلات والأكواد لا تُرسل إلى API أو خادم معالجة. يمكن نسخ النتائج أو تنزيلها كملفات.
 
 لإضافة أداة: أنشئ صفحة ضمن `content/tools/`، أضف إعدادها إلى `assets/js/tools.js` وبطاقة إلى مركز الأدوات، وحدّث فحوص المسارات وSEO والتوثيق.
 
