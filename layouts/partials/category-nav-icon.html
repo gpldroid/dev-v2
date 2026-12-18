@@ -1,12 +1,13 @@
 {{- $title := lower (printf "%v" .) -}}
 {{- $icon := "fa-folder-open" -}}
 {{- $color := "#38BDF8" -}}
+{{- $family := "fa-solid" -}}
 {{- if or (strings.Contains $title "seo") (strings.Contains $title "تحسين محركات") (strings.Contains $title "السيو") -}}
   {{- $icon = "fa-chart-line" -}}{{- $color = "#22D3EE" -}}
 {{- else if or (strings.Contains $title "wordpress") (strings.Contains $title "ووردبريس") -}}
-  {{- $icon = "fa-wordpress" -}}{{- $color = "#60A5FA" -}}
+  {{- $icon = "fa-wordpress" -}}{{- $family = "fa-brands" -}}{{- $color = "#60A5FA" -}}
 {{- else if or (strings.Contains $title "blogger") (strings.Contains $title "بلوجر") -}}
-  {{- $icon = "fa-blogger-b" -}}{{- $color = "#FB923C" -}}
+  {{- $icon = "fa-blogger-b" -}}{{- $family = "fa-brands" -}}{{- $color = "#FB923C" -}}
 {{- else if or (strings.Contains $title "استضافة") (strings.Contains $title "hosting") (strings.Contains $title "سيرفر") -}}
   {{- $icon = "fa-server" -}}{{- $color = "#34D399" -}}
 {{- else if or (strings.Contains $title "أمان") (strings.Contains $title "حماية") (strings.Contains $title "security") -}}
@@ -28,4 +29,4 @@
 {{- else if or (strings.Contains $title "تعليم") (strings.Contains $title "شرح") (strings.Contains $title "دليل") -}}
   {{- $icon = "fa-graduation-cap" -}}{{- $color = "#4ADE80" -}}
 {{- end -}}
-<i class="fa-solid {{ $icon }} nav-link-icon category-nav-icon" style="--category-accent: {{ $color }}" aria-hidden="true"></i>
+<i class="{{ $family }} {{ $icon }} nav-link-icon category-nav-icon" style="--category-accent: {{ $color }}" aria-hidden="true"></i>
