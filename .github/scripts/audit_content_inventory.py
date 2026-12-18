@@ -22,7 +22,7 @@ def get_scalar(block, key):
         parsed = ast.literal_eval(value)
         return parsed if isinstance(parsed, str) else value
     except (ValueError, SyntaxError):
-        return value.strip('"\')
+        return value.strip("\"'")
 
 
 def get_list(block, key):
@@ -38,16 +38,16 @@ def get_list(block, key):
                 if isinstance(parsed, (list, tuple)):
                     return [str(item).strip() for item in parsed if str(item).strip()]
             except (ValueError, SyntaxError):
-                return [part.strip().strip('"\'') for part in value.strip("[]").split(",") if part.strip()]
+                return [part.strip().strip("\"'") for part in value.strip("[]").split(",") if part.strip()]
         if value:
-            return [value.strip('"\'')]
+            return [value.strip("\"'")]
         result = []
         for following in lines[index + 1:]:
             if re.match(r"^[A-Za-z0-9_-]+:", following):
                 break
             item = re.match(r"^\s+-\s+(.+?)\s*$", following)
             if item:
-                result.append(item.group(1).strip('"\''))
+                result.append(item.group(1).strip("\"'"))
         return result
     return []
 
