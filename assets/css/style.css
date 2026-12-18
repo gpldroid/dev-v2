@@ -3472,6 +3472,9 @@ table {
 }
 
 .card,
+.home-article-card,
+.home-side-card,
+.book-card,
 .hero-card,
 .metric,
 .guide-card,
@@ -3488,6 +3491,9 @@ table {
 }
 
 .card::after,
+.home-article-card::after,
+.home-side-card::after,
+.book-card::after,
 .hero-card::after,
 .metric::after,
 .guide-card::after,
@@ -3547,6 +3553,9 @@ table {
 }
 
 .card:hover,
+.home-article-card:hover,
+.home-side-card:hover,
+.book-card:hover,
 .hero-card:hover,
 .metric:hover,
 .guide-card:hover,
@@ -3567,6 +3576,9 @@ table {
 
 @media (prefers-reduced-motion: reduce) {
   .card::after,
+  .home-article-card::after,
+  .home-side-card::after,
+  .book-card::after,
   .hero-card::after,
   .metric::after,
   .guide-card::after,
