@@ -294,6 +294,11 @@ jobs:
             echo "Homepage editorial category cloud is missing" >&2
             exit 1
           fi
+          if grep -Fq "مختارات حديثة" "${homepage}" || grep -Fq "أحدث المقالات التقنية" "${homepage}"; then
+            echo "Removed homepage featured-articles section is still present" >&2
+            exit 1
+          fi
+          check_url "/categories/" "taxonomy-card"
           if grep -Fq "استكشف مكتبة المقالات وابحث حسب التصنيف" "${homepage}"; then
             echo "Replaced article-library CTA is still present" >&2
             exit 1
