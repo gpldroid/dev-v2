@@ -253,8 +253,10 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 "${base_url}/books/covers/book-01-seo-geo-2027.svg?deploy=${GITHUB_SHA}" -o /dev/null
           curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 "${base_url}/images/posts/2026-12-14-technical-seo-audit.webp?deploy=${GITHUB_SHA}" -o /dev/null
           curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}/assets/css/style.css?deploy=${GITHUB_SHA}" -o /dev/null
-          check_url "/assets/js/app.js" 'data-page="books"'
-          check_url "/assets/js/app.js" "الكتب"
+          # The page identifier is interpreted by app.js; the actual books UI is verified in its rendered HTML route.
+          check_url "/assets/js/app.js" "link.dataset.page==='books'"
+          check_url "/books/" "books-title"
+          check_url "/books/" "bookSearch"
           check_url "/books/seo-geo-foundations/" "bookReaderStart"
           check_url "/books/seo-geo-foundations/" "bookReaderCanvas"
           check_url "/books/seo-geo-foundations/" "data-book-pdf"
