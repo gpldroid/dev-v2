@@ -1,5 +1,6 @@
 ---
 title: "مولّد Schema JSON-LD"
+date: "2026-12-11T22:44:55Z"
 description: "أنشئ بيانات منظمة بصيغة Schema JSON-LD لنوع الصفحة المناسب، وراجع الحقول والقيم حتى تطابق المعلومات الظاهرة للزائر."
 tool: "schema-generator"
 category: "seo"
