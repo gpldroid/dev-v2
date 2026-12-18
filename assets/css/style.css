@@ -3747,7 +3747,7 @@ table {
 }
 .blog-article-grid > .article-card:nth-child(3n)::after { animation-delay: -2.25s; }
 .blog-article-grid > .article-card:nth-child(3n + 2)::after { animation-delay: -4.5s; }
-@supports not (mask-composite: exclude) {
+@supports not (mask-composite: exclude) and not (-webkit-mask-composite: xor) {
   .blog-article-grid > .article-card::after {
     padding: 0;
     border: 2px solid #a855f7;
@@ -3815,7 +3815,7 @@ table {
 .tab-bar::after {
   animation-delay: -2.25s !important;
 }
-@supports not (mask-composite: exclude) {
+@supports not (mask-composite: exclude) and not (-webkit-mask-composite: xor) {
   .blog-article-grid > .article-card::after,
   .tab-bar::after {
     padding: 0 !important;
@@ -3892,4 +3892,40 @@ table {
   width: 1.1em;
   text-align: center;
   line-height: 1;
+}
+
+
+/* Navigation correction: preserve the menu button's original border in every state. */
+.header .menu-btn,
+.header .menu-btn:hover,
+.header .menu-btn:focus,
+.header .menu-btn:focus-visible,
+.header .menu-btn:active {
+  border: 1px solid var(--brand-line) !important;
+}
+.header .menu-btn:focus-visible {
+  outline: 2px solid var(--brand-gold-light);
+  outline-offset: 3px;
+}
+
+/* Every dropdown destination uses the same icon-and-label alignment. */
+.header .nav-dropdown-panel a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.header .nav-dropdown-panel a .nav-link-icon {
+  display: inline-block;
+  flex: 0 0 1.1em;
+  width: 1.1em;
+  text-align: center;
+  line-height: 1;
+}
+.header .nav-dropdown-panel .category-count {
+  margin-inline-start: auto;
+}
+.header .nav-dropdown-panel .nav-dropdown-all {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
 }
