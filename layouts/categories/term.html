@@ -8,7 +8,6 @@
   </header>
   {{ $taxonomy := index site.Taxonomies .Data.Plural }}
   {{ $pages := $taxonomy.Get .Data.Term }}
-  {{ $pages = $pages.ByDate.Reverse }}
   <div class="grid blog-article-grid">
     {{ range $pages }}
       {{ partial "article-card.html" . }}
