@@ -2,28 +2,27 @@
   <div class="container nav">
     <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}"><img src="{{ "assets/brand/larache-logo-source.png" | relURL }}" width="92" height="46" alt="شعار Larache Web Dev"></a>
     <nav class="navlinks" aria-label="التنقل الرئيسي">
-      <a href="{{ "/" | relURL }}">الرئيسية</a>
+      <a href="{{ "/" | relURL }}"><i class="fa-solid fa-house nav-link-icon" aria-hidden="true"></i><span>الرئيسية</span></a>
       {{ $toolPages := where site.RegularPages "Section" "tools" }}
       {{ $categoryTerms := site.Taxonomies.categories.Alphabetical }}
       <details class="nav-dropdown nav-categories">
         <summary><i class="fa-solid fa-folder-open nav-link-icon" aria-hidden="true"></i><span>أقسام المدونة</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <div class="nav-dropdown-panel service-dropdown-panel categories-dropdown-panel">
-          <a class="nav-dropdown-all" href="{{ "/categories/" | relURL }}">عرض جميع التصنيفات</a>
           {{ range $categoryTerms }}
-            <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="category-count">{{ .Count }}</span></a>
+            <a href="{{ .Page.RelPermalink }}"><i class="fa-solid fa-tag nav-link-icon" aria-hidden="true"></i><span>{{ .Page.Title }}</span> <span class="category-count">{{ .Count }}</span></a>
           {{ end }}
         </div>
       </details>
       <details class="nav-dropdown nav-tools">
-        <summary>أدوات SEO <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <summary><i class="fa-solid fa-screwdriver-wrench nav-link-icon" aria-hidden="true"></i><span>أدوات SEO</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <div class="nav-dropdown-panel tools-dropdown-panel">
           {{ range slice (dict "key" "seo" "label" "أدوات SEO") (dict "key" "developer" "label" "أدوات المطورين") (dict "key" "blogger" "label" "أدوات Blogger") }}
             {{ $group := . }}
             {{ $items := where $toolPages "Params.category" $group.key }}
             {{ with $items }}
               <section class="nav-dropdown-group">
-                <h3>{{ $group.label }}</h3>
-                {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+                <h3>{{ if eq $group.key "seo" }}<i class="fa-solid fa-chart-line" aria-hidden="true"></i>{{ else if eq $group.key "developer" }}<i class="fa-solid fa-code" aria-hidden="true"></i>{{ else }}<i class="fa-brands fa-blogger-b" aria-hidden="true"></i>{{ end }} {{ $group.label }}</h3>
+                {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}"><i class="fa-solid {{ if eq $group.key "seo" }}fa-magnifying-glass-chart{{ else if eq $group.key "developer" }}fa-code{{ else }}fa-blog{{ end }} nav-link-icon" aria-hidden="true"></i><span>{{ .Title }}</span></a>{{ end }}
               </section>
             {{ end }}
           {{ end }}
@@ -31,33 +30,32 @@
         </div>
       </details>
       <details class="nav-dropdown">
-        <summary>الخدمات <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <summary><i class="fa-solid fa-briefcase nav-link-icon" aria-hidden="true"></i><span>الخدمات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <div class="nav-dropdown-panel service-dropdown-panel">
-          <a href="{{ "/services.html" | relURL }}">الخدمات المتاحة</a>
-          <a href="{{ "/platforms.html" | relURL }}">المنصات</a>
-          <a href="{{ "/process.html" | relURL }}">طريقة العمل</a>
-          <a href="{{ "/pricing.html" | relURL }}">الأسعار</a>
+          <a href="{{ "/services.html" | relURL }}"><i class="fa-solid fa-list-check nav-link-icon" aria-hidden="true"></i><span>الخدمات المتاحة</span></a>
+          <a href="{{ "/platforms.html" | relURL }}"><i class="fa-solid fa-layer-group nav-link-icon" aria-hidden="true"></i><span>المنصات</span></a>
+          <a href="{{ "/process.html" | relURL }}"><i class="fa-solid fa-diagram-project nav-link-icon" aria-hidden="true"></i><span>طريقة العمل</span></a>
+          <a href="{{ "/pricing.html" | relURL }}"><i class="fa-solid fa-tags nav-link-icon" aria-hidden="true"></i><span>الأسعار</span></a>
         </div>
       </details>
-      <a href="{{ "/blog/" | relURL }}">المقالات</a>
+      <a href="{{ "/blog/" | relURL }}"><i class="fa-solid fa-newspaper nav-link-icon" aria-hidden="true"></i><span>المقالات</span></a>
       <a href="{{ "/books/" | relURL }}"><i class="fa-solid fa-book-open nav-link-icon" aria-hidden="true"></i><span>الكتب</span></a>
-      <a href="{{ "/contact.html" | relURL }}">اتصل بنا</a>
+      <a href="{{ "/contact.html" | relURL }}"><i class="fa-solid fa-envelope nav-link-icon" aria-hidden="true"></i><span>اتصل بنا</span></a>
     </nav>
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars"></i></button>
   </div>
   <nav class="mobile-nav container" id="mobileNav" aria-label="التنقل على الهاتف">
-    <a href="{{ "/" | relURL }}">الرئيسية</a>
+    <a href="{{ "/" | relURL }}"><i class="fa-solid fa-house nav-link-icon" aria-hidden="true"></i><span>الرئيسية</span></a>
     <details class="nav-dropdown nav-mobile-dropdown nav-categories">
       <summary><span><i class="fa-solid fa-folder-open nav-link-icon" aria-hidden="true"></i> أقسام المدونة</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       <div class="nav-dropdown-panel">
-        <a class="nav-dropdown-all" href="{{ "/categories/" | relURL }}">عرض جميع التصنيفات</a>
         {{ range $categoryTerms }}
-          <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="category-count">{{ .Count }}</span></a>
+          <a href="{{ .Page.RelPermalink }}"><i class="fa-solid fa-tag nav-link-icon" aria-hidden="true"></i><span>{{ .Page.Title }}</span> <span class="category-count">{{ .Count }}</span></a>
         {{ end }}
       </div>
     </details>
     <details class="nav-dropdown nav-mobile-dropdown">
-      <summary>أدوات SEO <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <summary><span><i class="fa-solid fa-screwdriver-wrench nav-link-icon" aria-hidden="true"></i> أدوات SEO</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       <div class="nav-dropdown-panel">
         {{ range slice (dict "key" "seo" "label" "أدوات SEO") (dict "key" "developer" "label" "أدوات المطورين") (dict "key" "blogger" "label" "أدوات Blogger") }}
           {{ $group := . }}
@@ -73,7 +71,7 @@
       </div>
     </details>
     <details class="nav-dropdown nav-mobile-dropdown">
-      <summary>الخدمات <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <summary><span><i class="fa-solid fa-briefcase nav-link-icon" aria-hidden="true"></i> الخدمات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       <div class="nav-dropdown-panel">
         <a href="{{ "/services.html" | relURL }}">الخدمات المتاحة</a>
         <a href="{{ "/platforms.html" | relURL }}">المنصات</a>
@@ -81,8 +79,8 @@
         <a href="{{ "/pricing.html" | relURL }}">الأسعار</a>
       </div>
     </details>
-    <a href="{{ "/blog/" | relURL }}">المقالات</a>
+    <a href="{{ "/blog/" | relURL }}"><i class="fa-solid fa-newspaper nav-link-icon" aria-hidden="true"></i><span>المقالات</span></a>
     <a href="{{ "/books/" | relURL }}"><i class="fa-solid fa-book-open nav-link-icon" aria-hidden="true"></i><span>الكتب</span></a>
-    <a href="{{ "/contact.html" | relURL }}">اتصل بنا</a>
+    <a href="{{ "/contact.html" | relURL }}"><i class="fa-solid fa-envelope nav-link-icon" aria-hidden="true"></i><span>اتصل بنا</span></a>
   </nav>
 </header>
