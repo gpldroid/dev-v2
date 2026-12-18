@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- if .IsHome }}
-<link rel="stylesheet" href="{{ "assets/css/home.css" | relURL }}">
+<link rel="stylesheet" href="{{ "assets/css/home.css?v=20261218-2" | relURL }}">
 <link rel="preload" href="{{ "vendor/fonts/tajawal/Tajawal-Regular.ttf" | relURL }}" as="font" type="font/ttf" crossorigin fetchpriority="high">
 <link rel="preload" href="{{ "vendor/fonts/tajawal/Tajawal-ExtraBold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin fetchpriority="high">
 {{- end }}
@@ -12,8 +12,8 @@
 <link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}">
 <link rel="preload" href="{{ "vendor/fonts/tajawal.css" | relURL }}" as="style">
 <link rel="stylesheet" href="{{ "vendor/fonts/tajawal.css" | relURL }}">
-<link rel="stylesheet" href="{{ "assets/css/style.css" | relURL }}">
-<link rel="stylesheet" href="{{ "assets/css/custom-theme.css" | relURL }}">
+<link rel="stylesheet" href="{{ "assets/css/style.css?v=20261218-2" | relURL }}">
+<link rel="stylesheet" href="{{ "assets/css/custom-theme.css?v=20261218-2" | relURL }}">
 {{- if eq .Section "tools" }}
 <link rel="stylesheet" href="{{ "assets/css/tools.css" | relURL }}">
 {{- end }}
