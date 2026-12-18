@@ -1,5 +1,6 @@
 ---
 title: "مصغّر JavaScript"
+date: "2026-12-11T22:44:55Z"
 description: "قلّل حجم كود JavaScript بإزالة المسافات والتعليقات غير الضرورية، وراجع الناتج واختبره قبل استخدامه في موقعك."
 tool: "javascript-minifier"
 category: "developer"
