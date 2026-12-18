@@ -3653,3 +3653,47 @@ table {
   filter: brightness(1.18);
 }
 
+/* Reliable rainbow frame for article archive cards (including minified production CSS). */
+.blog-article-grid > .article-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent !important;
+}
+.blog-article-grid > .article-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--larache-rainbow-angle, 0deg),
+    #ffd400 0deg,
+    #168bff 72deg,
+    #12e76a 144deg,
+    #ff5a45 216deg,
+    #a855f7 288deg,
+    #ffd400 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: laracheRainbowOrbit 6.8s linear infinite;
+}
+.blog-article-grid > .article-card:nth-child(3n)::after { animation-delay: -2.25s; }
+.blog-article-grid > .article-card:nth-child(3n + 2)::after { animation-delay: -4.5s; }
+@supports not (mask-composite: exclude) {
+  .blog-article-grid > .article-card::after {
+    padding: 0;
+    border: 2px solid #a855f7;
+    background: transparent;
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-article-grid > .article-card::after { animation: none !important; }
+}
