@@ -292,6 +292,8 @@ if homepage_path.is_file():
         fail(f"homepage: featured article cards must remain removed; found {actual_homepage_cards}")
     if "home-featured" in homepage_html or "home-featured-title" in homepage_html or "مختارات حديثة" in homepage_html:
         fail("homepage: removed featured latest-articles section is still present")
+    if "assets/css/article-covers.css" not in homepage_html:
+        fail("homepage: topic-card cover stylesheet is missing")
     if "global-category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
         fail("homepage: global category cloud is missing")
     if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
