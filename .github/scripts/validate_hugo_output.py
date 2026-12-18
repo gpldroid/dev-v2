@@ -260,14 +260,12 @@ if error_page_path.is_file():
 homepage_path = PUBLIC / "index.html"
 if homepage_path.is_file():
     homepage_html = homepage_path.read_text(encoding="utf-8")
-    expected_homepage_cards = min(6, len(markdown_articles))
+    expected_homepage_cards = 0
     actual_homepage_cards = homepage_html.count('class="card article-card"')
     if actual_homepage_cards != expected_homepage_cards:
-        fail(f"homepage: expected {expected_homepage_cards} rendered article cards, found {actual_homepage_cards}")
-    if "assets/css/article-covers.css" not in homepage_html:
-        fail("homepage: article cover stylesheet is missing")
-    if 'class="btn btn-ghost homepage-articles-link" href="/blog/"' not in homepage_html:
-        fail("homepage: article archive link to /blog/ is missing")
+        fail(f"homepage: featured article cards must remain removed; found {actual_homepage_cards}")
+    if "home-featured" in homepage_html or "home-featured-title" in homepage_html or "مختارات حديثة" in homepage_html:
+        fail("homepage: removed featured latest-articles section is still present")
     if "global-category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
         fail("homepage: global category cloud is missing")
     if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
@@ -301,11 +299,11 @@ if homepage_path.is_file():
     if 'srcset="' not in homepage_html or "-480.webp 480w" not in homepage_html or "-768.webp 768w" not in homepage_html:
         fail("homepage: article cards must expose 480px and 768px responsive cover sources")
     expected_topic_covers = homepage_html.count('class="home-topic-cover-link"')
-    expected_total_covers = expected_homepage_cards + expected_topic_covers
+    expected_total_covers = expected_topic_covers
     if len(homepage_cover_sources) != expected_total_covers:
         fail(
-            f"homepage: expected {expected_homepage_cards} latest-article covers plus "
-            f"{expected_topic_covers} topic-card covers ({expected_total_covers} total), "
+            f"homepage: expected {expected_topic_covers} topic-card covers "
+            f"({expected_total_covers} total), "
             f"found {len(homepage_cover_sources)}"
         )
     tajawal_stylesheet = lambda href: urlsplit(href).path.endswith("/vendor/fonts/tajawal.css")
