@@ -1,0 +1,31 @@
+{{- $title := lower (printf "%v" .) -}}
+{{- $icon := "fa-folder-open" -}}
+{{- $color := "#38BDF8" -}}
+{{- if or (strings.Contains $title "seo") (strings.Contains $title "تحسين محركات") (strings.Contains $title "السيو") -}}
+  {{- $icon = "fa-chart-line" -}}{{- $color = "#22D3EE" -}}
+{{- else if or (strings.Contains $title "wordpress") (strings.Contains $title "ووردبريس") -}}
+  {{- $icon = "fa-wordpress" -}}{{- $color = "#60A5FA" -}}
+{{- else if or (strings.Contains $title "blogger") (strings.Contains $title "بلوجر") -}}
+  {{- $icon = "fa-blogger-b" -}}{{- $color = "#FB923C" -}}
+{{- else if or (strings.Contains $title "استضافة") (strings.Contains $title "hosting") (strings.Contains $title "سيرفر") -}}
+  {{- $icon = "fa-server" -}}{{- $color = "#34D399" -}}
+{{- else if or (strings.Contains $title "أمان") (strings.Contains $title "حماية") (strings.Contains $title "security") -}}
+  {{- $icon = "fa-shield-halved" -}}{{- $color = "#A78BFA" -}}
+{{- else if or (strings.Contains $title "تجارة") (strings.Contains $title "متجر") (strings.Contains $title "woocommerce") -}}
+  {{- $icon = "fa-cart-shopping" -}}{{- $color = "#F472B6" -}}
+{{- else if or (strings.Contains $title "برمج") (strings.Contains $title "تطوير") (strings.Contains $title "developer") (strings.Contains $title "code") -}}
+  {{- $icon = "fa-code" -}}{{- $color = "#FBBF24" -}}
+{{- else if or (strings.Contains $title "تصميم") (strings.Contains $title "واجهة") (strings.Contains $title "design") -}}
+  {{- $icon = "fa-palette" -}}{{- $color = "#E879F9" -}}
+{{- else if or (strings.Contains $title "شبك") (strings.Contains $title "dns") (strings.Contains $title "cloudflare") -}}
+  {{- $icon = "fa-network-wired" -}}{{- $color = "#F97316" -}}
+{{- else if or (strings.Contains $title "محتوى") (strings.Contains $title "كتابة") (strings.Contains $title "content") -}}
+  {{- $icon = "fa-pen-nib" -}}{{- $color = "#2DD4BF" -}}
+{{- else if or (strings.Contains $title "أداء") (strings.Contains $title "سرعة") (strings.Contains $title "performance") -}}
+  {{- $icon = "fa-gauge-high" -}}{{- $color = "#FACC15" -}}
+{{- else if or (strings.Contains $title "تحليل") (strings.Contains $title "analytics") -}}
+  {{- $icon = "fa-chart-pie" -}}{{- $color = "#818CF8" -}}
+{{- else if or (strings.Contains $title "تعليم") (strings.Contains $title "شرح") (strings.Contains $title "دليل") -}}
+  {{- $icon = "fa-graduation-cap" -}}{{- $color = "#4ADE80" -}}
+{{- end -}}
+<i class="fa-solid {{ $icon }} nav-link-icon category-nav-icon" style="--category-accent: {{ $color }}" aria-hidden="true"></i>
