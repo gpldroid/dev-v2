@@ -101,7 +101,7 @@ def main() -> int:
         if broken:
             fail(name, "internal article route(s) not found: " + ", ".join(broken))
         internal_exception = re.search(
-            r"<!--\\s*article-quality:\\s*internal-links-exception\\s*[—-]\\s*[^>]{8,}-->",
+            r"<!--\s*article-quality:\s*internal-links-exception\s*[—-]\s*[^>]{8,}-->",
             body,
         )
         if len(internal) < 3 and not internal_exception:
