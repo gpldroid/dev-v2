@@ -6,19 +6,12 @@
     <h1>{{ .Title }}</h1>
     <p class="taxonomy-description">مقالات وشروحات منشورة ضمن تصنيف {{ .Title }}.</p>
   </header>
-  {{ $termSlug := urlize .Data.Term }}
-  {{ $pages := slice }}
-  {{ range $term, $weightedPages := site.Taxonomies.categories }}
-    {{ if eq (urlize $term) $termSlug }}
-      {{ $pages = $weightedPages.Pages.ByDate.Reverse }}
-    {{ end }}
-  {{ end }}
   <div class="grid blog-article-grid">
-    {{ range $pages }}
+    {{ range .Pages.ByDate.Reverse }}
       {{ partial "article-card.html" . }}
     {{ end }}
   </div>
-  {{ if eq (len $pages) 0 }}
+  {{ if eq (len .Pages) 0 }}
     <p class="category-empty">لا توجد مقالات منشورة في هذا التصنيف حالياً.</p>
   {{ end }}
 </section>
