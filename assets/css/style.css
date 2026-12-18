@@ -1627,6 +1627,9 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
 
 /* Cards, article reading surfaces, and common content panels. */
 .card,
+.home-article-card,
+.home-side-card,
+.book-card,
 .hero-card,
 .metric,
 .guide-card,
@@ -1659,6 +1662,9 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
 }
 
 .card::after,
+.home-article-card::after,
+.home-side-card::after,
+.book-card::after,
 .hero-card::after,
 .metric::after,
 .guide-card::after,
@@ -1687,6 +1693,9 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
 }
 
 .card:hover,
+.home-article-card:hover,
+.home-side-card:hover,
+.book-card:hover,
 .hero-card:hover,
 .metric:hover,
 .guide-card:hover,
@@ -1756,6 +1765,9 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease}
   }
 
   .card::after,
+  .home-article-card::after,
+  .home-side-card::after,
+  .book-card::after,
   .hero-card::after,
   .metric::after,
   .guide-card::after,
@@ -3513,6 +3525,9 @@ table {
 }
 
 .card:nth-child(3n)::after,
+.home-article-card:nth-child(3n)::after,
+.home-side-card:nth-child(3n)::after,
+.book-card:nth-child(3n)::after,
 .hero-card:nth-child(3n)::after,
 .metric:nth-child(3n)::after,
 .guide-card:nth-child(3n)::after,
@@ -3521,6 +3536,9 @@ table {
 }
 
 .card:nth-child(3n + 2)::after,
+.home-article-card:nth-child(3n + 2)::after,
+.home-side-card:nth-child(3n + 2)::after,
+.book-card:nth-child(3n + 2)::after,
 .hero-card:nth-child(3n + 2)::after,
 .metric:nth-child(3n + 2)::after,
 .guide-card:nth-child(3n + 2)::after,
