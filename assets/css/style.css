@@ -3436,3 +3436,128 @@ table {
   .blog-article-grid .article-card h2 { font-size: 1.08rem !important; }
   .blog-article-grid .article-card-excerpt { font-size: .88rem !important; }
 }
+
+
+/* LARACHE RAINBOW ORBIT BORDERS — vivid rotating accents around cards. */
+@property --larache-rainbow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes laracheRainbowOrbit {
+  to {
+    --larache-rainbow-angle: 360deg;
+  }
+}
+
+:root {
+  --larache-rainbow-gold: #ffd400;
+  --larache-rainbow-blue: #168bff;
+  --larache-rainbow-green: #12e76a;
+  --larache-rainbow-coral: #ff5a45;
+  --larache-rainbow-purple: #a855f7;
+}
+
+.card,
+.hero-card,
+.metric,
+.guide-card,
+.contact-item,
+.price,
+.faq-item,
+.platform,
+.discovery-card,
+.tool-card,
+.tools-hub .tools-grid .tool-card {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent !important;
+}
+
+.card::after,
+.hero-card::after,
+.metric::after,
+.guide-card::after,
+.contact-item::after,
+.price::after,
+.faq-item::after,
+.platform::after,
+.discovery-card::after,
+.tool-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 2px;
+  border: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--larache-rainbow-angle),
+    var(--larache-rainbow-gold) 0deg,
+    var(--larache-rainbow-blue) 72deg,
+    var(--larache-rainbow-green) 144deg,
+    var(--larache-rainbow-coral) 216deg,
+    var(--larache-rainbow-purple) 288deg,
+    var(--larache-rainbow-gold) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 1;
+  pointer-events: none;
+  box-shadow: none;
+  animation: laracheRainbowOrbit 6.8s linear infinite;
+}
+
+.card:nth-child(3n)::after,
+.hero-card:nth-child(3n)::after,
+.metric:nth-child(3n)::after,
+.guide-card:nth-child(3n)::after,
+.tool-card:nth-child(3n)::after {
+  animation-delay: -2.25s;
+}
+
+.card:nth-child(3n + 2)::after,
+.hero-card:nth-child(3n + 2)::after,
+.metric:nth-child(3n + 2)::after,
+.guide-card:nth-child(3n + 2)::after,
+.tool-card:nth-child(3n + 2)::after {
+  animation-delay: -4.5s;
+}
+
+.card:hover,
+.hero-card:hover,
+.metric:hover,
+.guide-card:hover,
+.contact-item:hover,
+.price:hover,
+.faq-item:hover,
+.platform:hover,
+.discovery-card:hover,
+.tool-card:hover,
+.tools-hub .tools-grid .tool-card:hover {
+  border-color: transparent !important;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, .42),
+    0 0 18px rgba(22, 139, 255, .16),
+    0 0 24px rgba(18, 231, 106, .10),
+    0 0 28px rgba(168, 85, 247, .12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::after,
+  .hero-card::after,
+  .metric::after,
+  .guide-card::after,
+  .contact-item::after,
+  .price::after,
+  .faq-item::after,
+  .platform::after,
+  .discovery-card::after,
+  .tool-card::after {
+    animation: none !important;
+  }
+}
