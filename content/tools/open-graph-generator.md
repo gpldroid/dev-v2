@@ -1,5 +1,6 @@
 ---
 title: "مولّد Open Graph وTwitter Cards"
+date: "2026-12-11T22:59:28Z"
 description: "أنشئ وسوم Open Graph وTwitter Cards للعنوان والوصف والصورة، وراجع بيانات المشاركة الاجتماعية قبل نشر رابط الصفحة."
 tool: "open-graph-generator"
 category: "seo"
