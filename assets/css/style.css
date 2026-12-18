@@ -3126,7 +3126,7 @@ table {
   }
 }
 
-@media (min-width: 981px) {
+@media (min-width: 1081px) {
   body { padding-bottom: 0; }
   .tab-bar { display: none !important; }
 }
@@ -3770,9 +3770,17 @@ table {
 }
 
 /* Rainbow border is deliberately applied to the real archive grid and mobile tab bar. */
-.blog-article-grid > .article-card,
-.tab-bar {
+.blog-article-grid > .article-card {
   position: relative !important;
+  isolation: isolate !important;
+  border: 1px solid transparent !important;
+}
+.tab-bar {
+  position: fixed !important;
+  z-index: 1002 !important;
+  inset: auto 12px max(10px, env(safe-area-inset-bottom)) 12px !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
   isolation: isolate !important;
   border: 1px solid transparent !important;
 }
@@ -3850,4 +3858,38 @@ table {
   .tab-bar::after {
     animation: none !important;
   }
+}
+
+
+/* Keep the fixed quick-navigation bar visible throughout the compact-navigation breakpoint. */
+@media (max-width: 1080px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+  .tab-bar {
+    position: fixed !important;
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 1002 !important;
+    inset: auto 12px max(10px, env(safe-area-inset-bottom)) 12px !important;
+  }
+  .float-wa { bottom: calc(112px + env(safe-area-inset-bottom)) !important; }
+}
+@media (min-width: 1081px) {
+  .tab-bar { display: none !important; }
+}
+
+/* Header icons are rendered once in the HTML; do not synthesize duplicate pseudo-icons. */
+.header .navlinks > a,
+.header .mobile-nav > a,
+.header .nav-dropdown > summary {
+  gap: .5rem;
+}
+.header .navlinks .nav-link-icon,
+.header .mobile-nav .nav-link-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1.1em;
+  text-align: center;
+  line-height: 1;
 }
