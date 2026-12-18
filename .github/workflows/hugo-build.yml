@@ -81,6 +81,9 @@ jobs:
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
 
+      - name: Validate generated JSON-LD structured data
+        run: python3 .github/scripts/validate_jsonld.py
+
       - name: Audit generated HTML accessibility
         run: python .github/scripts/check_accessibility.py
 
