@@ -1,3 +1,13 @@
+## [2026-12-18] — إضافة الدفعة الأولى من مقالات تطوير المحتوى
+
+- إضافة مقال تنظيم CSS باستخدام Cascade وSpecificity وCSS Variables: `content/blog/articles/2026-12-18-css-architecture-cascade-specificity-variables.md`.
+- إضافة مقال تشخيص أخطاء JavaScript باستخدام Chrome DevTools: `content/blog/articles/2026-12-18-javascript-debugging-chrome-devtools-console-breakpoints.md`.
+- إضافة مقال إدارة جلسات PHP والمصادقة والصلاحيات: `content/blog/articles/2026-12-18-php-sessions-authentication-authorization.md`.
+- إضافة مقال تأمين WordPress وإدارة الحسابات والصلاحيات: `content/blog/articles/2026-12-18-wordpress-login-roles-hardening.md`.
+- إضافة مقال إعداد Cloudflare WAF وRate Limiting: `content/blog/articles/2026-12-18-cloudflare-waf-rate-limiting-practical.md`.
+- جميع المقالات أضيفت كمسودات منشورة غير مؤجلة (`draft: false)) مع بيانات الكاتب والتصنيف والوصف والرابط الدائم والوسوم، وروابط داخلية للمقالات ذات الصلة.
+- أضيفت الملفات على فرع مستقل للمراجعة؛ لم تُدمج التغييرات في `main`.
+
 ## [2026-12-17] — إصلاح حركة شريط «آخر المقالات»
 
 - تبسيط حركة الشريط لتعمل مباشرة عبر CSS دون الاعتماد على JavaScript لحساب عرض العناصر أو إنشاء نسخ إضافية وقت التشغيل.
