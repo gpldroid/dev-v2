@@ -3929,3 +3929,31 @@ table {
   align-items: center;
   gap: .55rem;
 }
+
+
+/* Header navigation icons follow the same Font Awesome family, gold tone and glow as the mobile tab bar. */
+.header .navlinks .nav-link-icon,
+.header .mobile-nav .nav-link-icon,
+.header .nav-dropdown-panel .nav-link-icon {
+  color: var(--brand-gold);
+  font-size: 1rem;
+  text-shadow:
+    0 0 7px rgba(212, 175, 55, 0.38),
+    0 0 13px rgba(212, 175, 55, 0.18);
+  transition: transform .28s var(--motion-ease), filter .28s ease, color .25s ease;
+}
+.header .navlinks a:hover .nav-link-icon,
+.header .navlinks a:focus-visible .nav-link-icon,
+.header .navlinks .nav-dropdown[open] > summary .nav-link-icon,
+.header .mobile-nav a:hover .nav-link-icon,
+.header .mobile-nav a:focus-visible .nav-link-icon,
+.header .mobile-nav .nav-dropdown[open] > summary .nav-link-icon,
+.header .nav-dropdown-panel a:hover .nav-link-icon,
+.header .nav-dropdown-panel a:focus-visible .nav-link-icon {
+  color: var(--brand-gold-light);
+  transform: translateY(-2px) scale(1.08);
+  filter: drop-shadow(0 0 5px rgba(212, 175, 55, .42));
+}
+@media (prefers-reduced-motion: reduce) {
+  .header .nav-link-icon { transition: none; }
+}
