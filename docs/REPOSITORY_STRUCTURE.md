@@ -75,7 +75,7 @@
 - صفحات الأدوات ومركزها: `content/tools/`.
 - واجهة التنسيق والتفاعل: `assets/css/tools.css` و`assets/js/tools.js`.
 - فحوص المسارات والأصول المنشورة: `.github/scripts/validate_hugo_output.py` وworkflow `site-quality.yml`.
-- مكتبات التنسيق: Prettier وTerser تُحمّلان عند الحاجة من CDN؛ لا تُرفع مدخلات المستخدم.
+- مكتبات التنسيق: Prettier وTerser تُخدّمان محلياً من `/vendor/js/` بعد تنزيلهما أثناء بناء Hugo، وتُحمّلان عند الحاجة فقط؛ لا تُرسل مدخلات المستخدم إلى خادم معالجة.
 
 
 ## تحسينات المقالات والأدوات
