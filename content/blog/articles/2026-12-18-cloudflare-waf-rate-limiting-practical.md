@@ -102,7 +102,7 @@ draft: false
 ## روابط داخلية لمواضيع مرتبطة
 
 - لحماية لوحة الإدارة وحسابات الموقع، راجع [تأمين WordPress وحماية تسجيل الدخول والصلاحيات](/blog/articles/2026-12-18-wordpress-login-roles-hardening.html).
-- لتأمين استيثاق التطبيق نفسه، اقرأ [إدارة جلسات PHP والمصادقة والصلاحيات](/blog/articles/2026-12-18-php-sessions-authentication-authorization.html).
+- لتأمين مصادقة التطبيق نفسها، اقرأ [إدارة جلسات PHP والمصادقة والصلاحيات](/blog/articles/2026-12-18-php-sessions-authentication-authorization.html).
 - لاستكمال طبقة الحماية على المواقع الثابتة، راجع [إضافة ترويسات الأمان عبر Cloudflare Worker](/blog/articles/github-pages-cloudflare-security-headers.html).
 
 ## مراجع رسمية موثوقة
