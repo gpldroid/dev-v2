@@ -6,10 +6,19 @@
     <h1>{{ .Title }}</h1>
     <p class="taxonomy-description">مقالات وشروحات منشورة ضمن تصنيف {{ .Title }}.</p>
   </header>
-  {{ $term := .Data.Term }}
-  {{ $articles := where site.RegularPages "Params.type" "blog" }}
-  {{ $pages := where $articles "Params.categories" "intersect" (slice $term) }}
-  {{ $pages = $pages.ByDate.Reverse }}
+  {{ $term := lower .Data.Term }}
+  {{ $pages := slice }}
+  {{ range site.RegularPages.ByDate.Reverse }}
+    {{ $matches := false }}
+    {{ range .Params.categories }}
+      {{ if eq (lower .) $term }}
+        {{ $matches = true }}
+      {{ end }}
+    {{ end }}
+    {{ if and $matches (eq .Type "blog") }}
+      {{ $pages = $pages | append . }}
+    {{ end }}
+  {{ end }}
   <div class="grid blog-article-grid">
     {{ range $pages }}
       {{ partial "article-card.html" . }}
