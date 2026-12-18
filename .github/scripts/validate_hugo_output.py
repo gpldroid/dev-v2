@@ -261,10 +261,24 @@ categories_root = PUBLIC / "categories" / "index.html"
 category_term_pages = sorted((PUBLIC / "categories").glob("*/index.html")) if (PUBLIC / "categories").is_dir() else []
 if not categories_root.is_file():
     fail("categories/index.html: native Hugo category index page is missing")
+else:
+    expected_urls.add(f"{BASE}/categories/")
+    category_index_html = categories_root.read_text(encoding="utf-8")
+    if 'class="taxonomy-card"' not in category_index_html:
+        fail("categories/index.html: category index contains no category links")
 if not category_term_pages:
     fail("categories/: no generated category term pages were found")
 for term_page in category_term_pages:
     term_html = term_page.read_text(encoding="utf-8")
+    route = "/" + term_page.parent.relative_to(PUBLIC).as_posix() + "/"
+    expected_urls.add(f"{BASE}{route}")
+    term_parser = OutputParser()
+    term_parser.feed(term_html)
+    term_parser.close()
+    if term_parser.canonicals != [f"{BASE}{route}"]:
+        fail(f"{term_page.relative_to(PUBLIC)}: category canonical URL is incorrect")
+    if term_parser.h1 != 1 or term_parser.h2 < 1:
+        fail(f"{term_page.relative_to(PUBLIC)}: category page must contain one H1 and article headings")
     if 'class="blog-article-grid"' not in term_html or 'class="article-card"' not in term_html:
         fail(f"{term_page.relative_to(PUBLIC)}: category page is missing Hugo article cards")
 
