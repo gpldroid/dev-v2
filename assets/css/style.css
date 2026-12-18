@@ -3758,3 +3758,96 @@ table {
 @media (prefers-reduced-motion: reduce) {
   .blog-article-grid > .article-card::after { animation: none !important; }
 }
+
+
+/* FINAL CONSOLIDATED OVERRIDES: publication dates, rainbow frames and social brands. */
+.article-page .post .post-published-date,
+.article-card-date,
+.home-article-date,
+.home-news-item time {
+  color: #ffb86b !important;
+  font-weight: 800 !important;
+}
+
+/* Rainbow border is deliberately applied to the real archive grid and mobile tab bar. */
+.blog-article-grid > .article-card,
+.tab-bar {
+  position: relative !important;
+  isolation: isolate !important;
+  border: 1px solid transparent !important;
+}
+.blog-article-grid > .article-card::after,
+.tab-bar::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 6 !important;
+  box-sizing: border-box !important;
+  padding: 1.8px !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  background: conic-gradient(
+    from var(--larache-rainbow-angle, 0deg),
+    #ffd400 0deg,
+    #168bff 72deg,
+    #12e76a 144deg,
+    #ff5a45 216deg,
+    #a855f7 288deg,
+    #ffd400 360deg
+  ) !important;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  mask-composite: exclude !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  animation: laracheRainbowOrbit 6.8s linear infinite !important;
+}
+.blog-article-grid > .article-card:nth-child(3n)::after,
+.tab-bar::after {
+  animation-delay: -2.25s !important;
+}
+@supports not (mask-composite: exclude) {
+  .blog-article-grid > .article-card::after,
+  .tab-bar::after {
+    padding: 0 !important;
+    border: 2px solid #a855f7 !important;
+    background: transparent !important;
+    animation: none !important;
+  }
+}
+
+/* Keep platform marks in their official recognizable colors, including hover states. */
+.footer .social > a.social-facebook,
+.footer .social > a.social-facebook > i {
+  color: #0866ff !important;
+  -webkit-text-fill-color: #0866ff !important;
+}
+.footer .social > a.social-facebook {
+  background: rgba(8, 102, 255, .12) !important;
+  border-color: #0866ff !important;
+}
+.footer .social > a.social-github,
+.footer .social > a.social-github > i {
+  color: #f0f6fc !important;
+  -webkit-text-fill-color: #f0f6fc !important;
+}
+.footer .social > a.social-github {
+  background: rgba(240, 246, 252, .10) !important;
+  border-color: #f0f6fc !important;
+}
+.footer .social > a.social-email,
+.footer .social > a.social-email > i {
+  color: #ea4335 !important;
+  -webkit-text-fill-color: #ea4335 !important;
+}
+.footer .social > a.social-email {
+  background: rgba(234, 67, 53, .12) !important;
+  border-color: #ea4335 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-article-grid > .article-card::after,
+  .tab-bar::after {
+    animation: none !important;
+  }
+}
