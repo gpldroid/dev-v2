@@ -1,4 +1,7 @@
 {{ define "main" }}
+{{ $taxonomy := index site.Taxonomies "categories" }}
+{{ $termPages := $taxonomy.Get .Data.Term }}
+{{ warnf "CATEGORY DEBUG: kind=%s type=%s term=%q pages=%d taxonomy_terms=%d term_matches=%d regular_pages=%d" .Kind .Type .Data.Term (len .Pages) (len $taxonomy) (len $termPages) (len site.RegularPages) }}
 <section class="container section taxonomy-page">
   <header class="section-head">
     <a class="taxonomy-back-link" href="{{ "/categories/" | relURL }}">جميع التصنيفات</a>
