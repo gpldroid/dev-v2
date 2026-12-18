@@ -1,5 +1,6 @@
 ---
 title: "معاينة نتيجة Google SERP"
+date: "2026-12-11T22:44:55Z"
 description: "عاين عنوان الصفحة ووصفها والرابط كما قد تظهر في نتائج Google، واختبر صياغة البيانات الوصفية قبل نشر التعديلات."
 tool: "serp-preview"
 category: "seo"
