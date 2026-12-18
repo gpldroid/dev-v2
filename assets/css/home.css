@@ -74,9 +74,3 @@ a.home-news-item:hover{color:#f0d477}
 .home-article-card:hover .home-topic-cover img{transform:scale(1.025)}
 .home-topic-cover.article-cover-placeholder{min-height:120px}
 @media(prefers-reduced-motion:reduce){.home-topic-cover img{transition:none}.home-article-card:hover .home-topic-cover img{transform:none}}
-
-/* Match article publication dates to the approved PageSpeed blue. */
-.home-article-date,
-.home-news-item time {
-  color: #039dfc !important;
-}
