@@ -6,8 +6,13 @@
     <h1>{{ .Title }}</h1>
     <p class="taxonomy-description">مقالات وشروحات منشورة ضمن تصنيف {{ .Title }}.</p>
   </header>
-  {{ $taxonomy := site.Taxonomies.categories }}
-  {{ $pages := $taxonomy.Get .Data.Term }}
+  {{ $termSlug := urlize .Data.Term }}
+  {{ $pages := slice }}
+  {{ range $term, $weightedPages := site.Taxonomies.categories }}
+    {{ if eq (urlize $term) $termSlug }}
+      {{ $pages = $weightedPages.Pages.ByDate.Reverse }}
+    {{ end }}
+  {{ end }}
   <div class="grid blog-article-grid">
     {{ range $pages }}
       {{ partial "article-card.html" . }}
