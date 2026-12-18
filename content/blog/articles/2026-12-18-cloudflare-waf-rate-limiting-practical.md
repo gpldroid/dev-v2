@@ -88,6 +88,32 @@ draft: false
 
 ولأن قواعد WAF لا تغني عن حماية التطبيق نفسه، استمر في التحقق من المدخلات، والمصادقة، والصلاحيات، وحماية CSRF. يمكنك مراجعة [إضافة ترويسات الأمان إلى GitHub Pages عبر Cloudflare Worker](/blog/articles/github-pages-cloudflare-security-headers.html) لفهم جانب آخر من طبقة الحماية.
 
+## مقارنة أدوات Cloudflare لحماية حركة المرور
+
+| الأداة | ما الذي تفعله؟ | الاستخدام الأنسب | ما الذي لا تستبدله؟ |
+|---|---|---|---|
+| WAF Custom Rules | تطابق خصائص الطلب مع تعبير ثم تنفذ إجراءً | فلترة مسارات أو طرق HTTP أو خصائص محددة | لا تحدد وحدها معدل الطلبات |
+| Rate Limiting Rules | تحسب معدل الطلبات المطابقة ضمن نافذة زمنية | حماية تسجيل الدخول وواجهات API من الإساءة المتكررة | لا تثبت هوية المستخدم ولا تعالج ثغرات التطبيق |
+| Managed Rules | تطبق قواعد أمنية مُدارة لاكتشاف أنماط هجوم معروفة | طبقة حماية عامة ضد أنماط شائعة | لا تعرف منطق العمل الخاص بتطبيقك بالكامل |
+| ضوابط التطبيق | تحقق الهوية والمدخلات والصلاحيات داخل التطبيق | حماية الحساب والموارد والعمليات | لا تمنع وحدها كل حركة المرور المسيئة قبل وصولها |
+
+**اختيار الإجراء:** استخدم Custom Rule عندما يكون القرار مبنياً على خصائص الطلب، وRate Limiting عندما يكون الخطر مرتبطاً بتكرار الطلبات. ابدأ بالمراقبة أو Managed Challenge حيث يتاح ذلك، وراجع Security Events قبل الانتقال إلى Block. تذكّر أن أسماء الخيارات وتوفرها قد يختلفان حسب خطة الحساب والواجهة الحالية.
+
+## روابط داخلية لمواضيع مرتبطة
+
+- لحماية لوحة الإدارة وحسابات الموقع، راجع [تأمين WordPress وحماية تسجيل الدخول والصلاحيات](/blog/articles/2026-12-18-wordpress-login-roles-hardening.html).
+- لتأمين استيثاق التطبيق نفسه، اقرأ [إدارة جلسات PHP والمصادقة والصلاحيات](/blog/articles/2026-12-18-php-sessions-authentication-authorization.html).
+- لاستكمال طبقة الحماية على المواقع الثابتة، راجع [إضافة ترويسات الأمان عبر Cloudflare Worker](/blog/articles/github-pages-cloudflare-security-headers.html).
+
+## مراجع رسمية موثوقة
+
+- [Cloudflare Docs: WAF Custom Rules](https://developers.cloudflare.com/waf/custom-rules/) — شروط المطابقة والإجراءات المتاحة لقواعد WAF المخصصة.
+- [Cloudflare Docs: Rate Limiting Rules](https://developers.cloudflare.com/waf/rate-limiting-rules/) — إعداد حدود الطلبات واستخداماتها.
+- [Cloudflare Docs: Security Features Interoperability](https://developers.cloudflare.com/waf/feature-interoperability/) — ترتيب عمل ميزات الحماية وتفاعلها.
+
+ترتبط مفاهيم **Cloudflare WAF** و**Custom Rules** و**Rate Limiting** و**Managed Rules** و**API Protection** و**Bot Mitigation**؛ لكن لكل آلية وظيفة مختلفة، واختيارها يجب أن يستند إلى نمط المرور والمخاطر الفعلية.
+
+
 ## قائمة مراجعة قبل النشر
 
 - تم تحديد المسارات الحساسة بناءً على سلوك الموقع.
