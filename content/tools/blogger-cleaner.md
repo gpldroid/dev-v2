@@ -1,5 +1,6 @@
 ---
 title: "منظّف HTML لمقالات Blogger"
+date: "2026-12-11T22:44:55Z"
 description: "نظّف HTML المنقول من محرر Blogger من السمات والوسوم غير اللازمة، ثم راجع البنية قبل إدراج المحتوى في التدوينة."
 tool: "blogger-cleaner"
 category: "blogger"
