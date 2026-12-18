@@ -50,9 +50,18 @@ draft: false
 
 ```js
 import express from "express";
+import { randomUUID } from "node:crypto";
 import { z } from "zod";
 
 const app = express();
+const products = [];
+const productService = {
+  async create(input) {
+    const product = { id: randomUUID(), ...input };
+    products.push(product);
+    return product;
+  }
+};
 app.use(express.json({ limit: "100kb" }));
 
 const createProductSchema = z.object({
@@ -64,7 +73,6 @@ const createProductSchema = z.object({
 app.post("/api/v1/products", async (req, res, next) => {
   try {
     const input = createProductSchema.parse(req.body);
-    // استدعِ خدمة إنشاء المنتج بعد التحقق من المدخلات.
     const product = await productService.create(input);
     return res.status(201).json({ data: product });
   } catch (error) {
