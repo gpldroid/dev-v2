@@ -3957,3 +3957,28 @@ table {
 @media (prefers-reduced-motion: reduce) {
   .header .nav-link-icon { transition: none; }
 }
+
+
+/* Category dropdown: vivid, distinct icon colors with accessible contrast. */
+.header .nav-dropdown-panel .category-nav-icon {
+  display: inline-block;
+  width: 1.35rem;
+  margin-inline-end: .35rem;
+  color: var(--category-accent, #38BDF8);
+  font-size: 1rem;
+  text-align: center;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--category-accent, #38BDF8) 42%, transparent));
+}
+.header .nav-dropdown-panel a:hover .category-nav-icon,
+.header .nav-dropdown-panel a:focus-visible .category-nav-icon {
+  filter: drop-shadow(0 0 9px var(--category-accent, #38BDF8));
+  transform: translateY(-1px);
+}
+.header .nav-dropdown.nav-categories > summary > .fa-folder-open {
+  color: #FBBF24;
+  filter: drop-shadow(0 0 7px rgba(251,191,36,.5));
+}
+.header .mobile-nav .nav-categories .category-nav-icon {
+  width: 1.35rem;
+  margin-inline-end: .45rem;
+}
