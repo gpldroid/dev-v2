@@ -1,5 +1,6 @@
 ---
 title: "مولّد Meta Title وDescription"
+date: "2026-12-11T22:44:55Z"
 description: "أنشئ عنوان صفحة SEO ووصف Meta، وراجع طول كل حقل ووضوحه قبل إضافته إلى بيانات الصفحة لتحسين عرضها في نتائج البحث."
 tool: "meta-generator"
 category: "seo"
