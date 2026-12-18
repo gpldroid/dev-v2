@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ARTICLE_ROOT = ROOT / "content" / "blog" / "articles"
 FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 URL = re.compile(r"^url:\s*[\"']?([^\"'\s]+)", re.M)
-LINK = re.compile(r"(?<!!) \[[^\]]+\]\(([^)]+)\)")
+LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 ERRORS: list[str] = []
 
 def fail(path: str, message: str) -> None:
