@@ -33,20 +33,6 @@
     </section>
     {{ end }}
 
-    <section class="home-featured" aria-labelledby="home-featured-title">
-      <div class="home-section-heading">
-        <span class="home-eyebrow">مختارات حديثة</span>
-        <h2 id="home-featured-title">أحدث المقالات التقنية</h2>
-        <p>آخر ما نُشر من شروحات وأدلة عملية في الموقع.</p>
-      </div>
-      <div class="grid blog-article-grid homepage-article-grid">
-        {{ range $latest }}
-          {{ partial "article-card.html" . }}
-        {{ end }}
-      </div>
-      <div class="home-archive-cta"><a class="btn btn-ghost homepage-articles-link" href="{{ "/blog/" | relURL }}">عرض جميع المقالات</a></div>
-    </section>
-
     <div class="home-content-layout">
       <div class="home-main">
         <div class="home-section-heading">
