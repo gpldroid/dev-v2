@@ -264,7 +264,7 @@ if not categories_root.is_file():
 else:
     expected_urls.add(f"{BASE}/categories/")
     category_index_html = categories_root.read_text(encoding="utf-8")
-    if not re.search(r'<a\\b[^>]*class="[^"]*\\btaxonomy-card\\b', category_index_html):
+    if not re.search(r'<a\b[^>]*class="[^"]*\btaxonomy-card\b', category_index_html):
         fail("categories/index.html: category index contains no category links")
 if not category_term_pages:
     fail("categories/: no generated category term pages were found")
@@ -279,7 +279,7 @@ for term_page in category_term_pages:
         expected_urls.add(term_parser.canonicals[0])
     if term_parser.h1 != 1 or term_parser.h2 < 1:
         fail(f"{term_page.relative_to(PUBLIC)}: category page must contain one H1 and article headings")
-    if 'class="blog-article-grid"' not in term_html or not re.search(r'<article\\b[^>]*class="[^"]*\\barticle-card\\b', term_html):
+    if 'class="blog-article-grid"' not in term_html or not re.search(r'<article\b[^>]*class="[^"]*\barticle-card\b', term_html):
         fail(f"{term_page.relative_to(PUBLIC)}: category page is missing Hugo article cards")
 
 # Validate the editorial homepage category cloud and article discovery sections.
