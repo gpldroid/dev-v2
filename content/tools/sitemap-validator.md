@@ -1,5 +1,6 @@
 ---
 title: "فاحص Sitemap XML"
+date: "2026-12-11T22:44:55Z"
 description: "افحص ملف Sitemap XML للتحقق من سلامة البنية والروابط المعلنة، واكتشف الأخطاء الأساسية قبل إرسال الخريطة لمحركات البحث."
 tool: "sitemap-validator"
 category: "seo"
