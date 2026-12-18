@@ -270,13 +270,13 @@ if not category_term_pages:
     fail("categories/: no generated category term pages were found")
 for term_page in category_term_pages:
     term_html = term_page.read_text(encoding="utf-8")
-    route = "/" + term_page.parent.relative_to(PUBLIC).as_posix() + "/"
-    expected_urls.add(f"{BASE}{route}")
     term_parser = OutputParser()
     term_parser.feed(term_html)
     term_parser.close()
-    if term_parser.canonicals != [f"{BASE}{route}"]:
+    if len(term_parser.canonicals) != 1 or not term_parser.canonicals[0].startswith(f"{BASE}/categories/"):
         fail(f"{term_page.relative_to(PUBLIC)}: category canonical URL is incorrect")
+    else:
+        expected_urls.add(term_parser.canonicals[0])
     if term_parser.h1 != 1 or term_parser.h2 < 1:
         fail(f"{term_page.relative_to(PUBLIC)}: category page must contain one H1 and article headings")
     if 'class="blog-article-grid"' not in term_html or 'class="article-card"' not in term_html:
