@@ -6,10 +6,10 @@
       {{ $toolPages := where site.RegularPages "Section" "tools" }}
       {{ $categoryTerms := site.Taxonomies.categories.Alphabetical }}
       <details class="nav-dropdown nav-categories">
-        <summary><i class="fa-solid fa-folder-open nav-link-icon" aria-hidden="true"></i><span>أقسام المدونة</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <summary><i class="fa-solid fa-folder-open nav-link-icon" aria-hidden="true"></i><span>أقسام</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <div class="nav-dropdown-panel service-dropdown-panel categories-dropdown-panel">
           {{ range $categoryTerms }}
-            <a href="{{ .Page.RelPermalink }}"><i class="fa-solid fa-tag nav-link-icon" aria-hidden="true"></i><span>{{ .Page.Title }}</span> <span class="category-count">{{ .Count }}</span></a>
+            <a href="{{ .Page.RelPermalink }}">{{ partial "category-nav-icon.html" .Page.Title }}<span>{{ .Page.Title }}</span> <span class="category-count">{{ .Count }}</span></a>
           {{ end }}
         </div>
       </details>
@@ -47,10 +47,10 @@
   <nav class="mobile-nav container" id="mobileNav" aria-label="التنقل على الهاتف">
     <a href="{{ "/" | relURL }}"><i class="fa-solid fa-house nav-link-icon" aria-hidden="true"></i><span>الرئيسية</span></a>
     <details class="nav-dropdown nav-mobile-dropdown nav-categories">
-      <summary><span><i class="fa-solid fa-folder-open nav-link-icon" aria-hidden="true"></i> أقسام المدونة</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <summary><span><i class="fa-solid fa-folder-open nav-link-icon" aria-hidden="true"></i> أقسام</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       <div class="nav-dropdown-panel">
         {{ range $categoryTerms }}
-          <a href="{{ .Page.RelPermalink }}"><i class="fa-solid fa-tag nav-link-icon" aria-hidden="true"></i><span>{{ .Page.Title }}</span> <span class="category-count">{{ .Count }}</span></a>
+          <a href="{{ .Page.RelPermalink }}">{{ partial "category-nav-icon.html" .Page.Title }}<span>{{ .Page.Title }}</span> <span class="category-count">{{ .Count }}</span></a>
         {{ end }}
       </div>
     </details>
