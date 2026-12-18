@@ -6,13 +6,16 @@
     <h1>{{ .Title }}</h1>
     <p class="taxonomy-description">مقالات وشروحات منشورة ضمن تصنيف {{ .Title }}.</p>
   </header>
-  {{ $pages := .Pages.ByDate.Reverse }}
+  {{ $term := .Data.Term }}
+  {{ $articles := where site.RegularPages "Params.type" "blog" }}
+  {{ $pages := where $articles "Params.categories" "intersect" (slice $term) }}
+  {{ $pages = $pages.ByDate.Reverse }}
   <div class="grid blog-article-grid">
     {{ range $pages }}
       {{ partial "article-card.html" . }}
     {{ end }}
   </div>
-  {{ if not $pages }}
+  {{ if eq (len $pages) 0 }}
     <p class="category-empty">لا توجد مقالات منشورة في هذا التصنيف حالياً.</p>
   {{ end }}
 </section>
