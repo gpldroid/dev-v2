@@ -55,7 +55,7 @@
   {{- if not (or (reflect.IsMap $structuredData) (reflect.IsSlice $structuredData)) -}}
     {{- $structuredData = transform.Unmarshal $structuredData -}}
   {{- end -}}
-<script type="application/ld+json">{{ $structuredData | jsonify }}</script>
+<script type="application/ld+json">{{ $structuredData | jsonify | safeHTML }}</script>
 {{- else }}
 {{- if and .IsPage (eq .Section "blog") }}
 {{- $imageObject := dict "@type" "ImageObject" "url" $imageURL "width" $imageWidth "height" $imageHeight "caption" $imageAlt "representativeOfPage" true -}}
