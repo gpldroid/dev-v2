@@ -1,7 +1,8 @@
 {{ define "main" }}
 {{ $taxonomy := index site.Taxonomies "categories" }}
 {{ $termPages := $taxonomy.Get .Data.Term }}
-{{ warnf "CATEGORY DEBUG: kind=%s type=%s term=%q pages=%d taxonomy_terms=%d term_matches=%d regular_pages=%d" .Kind .Type .Data.Term (len .Pages) (len $taxonomy) (len $termPages) (len site.RegularPages) }}
+{{ $sortedPages := .Pages.ByDate.Reverse }}
+{{ warnf "CATEGORY DEBUG: kind=%s type=%s term=%q pages=%d sorted_pages=%d taxonomy_terms=%d term_matches=%d regular_pages=%d" .Kind .Type .Data.Term (len .Pages) (len $sortedPages) (len $taxonomy) (len $termPages) (len site.RegularPages) }}
 <section class="container section taxonomy-page">
   <header class="section-head">
     <a class="taxonomy-back-link" href="{{ "/categories/" | relURL }}">جميع التصنيفات</a>
@@ -10,7 +11,8 @@
     <p class="taxonomy-description">مقالات وشروحات منشورة ضمن تصنيف {{ .Title }}.</p>
   </header>
   <div class="grid blog-article-grid">
-    {{ range .Pages.ByDate.Reverse }}
+    {{ range $sortedPages }}
+      {{ warnf "CATEGORY CARD DEBUG: term=%q page=%q kind=%s type=%s permalink=%s" $.Data.Term .Title .Kind .Type .RelPermalink }}
       {{ partial "article-card.html" . }}
     {{ end }}
   </div>
