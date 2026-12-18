@@ -9,12 +9,12 @@ from pathlib import Path
 
 
 def get_front_matter(text):
-    match = re.match(r"^---\\s*\\n(.*?)\\n---\\s*(?:\\n|$)", text, re.S)
+    match = re.match(r"^---\s*\n(.*?)\n---\s*(?:\n|$)", text, re.S)
     return match.group(1) if match else ""
 
 
 def get_scalar(block, key):
-    match = re.search(r"^" + re.escape(key) + r":\\s*(.*?)\\s*$", block, re.M)
+    match = re.search(r"^" + re.escape(key) + r":\s*(.*?)\s*$", block, re.M)
     if not match:
         return ""
     value = match.group(1).strip()
@@ -22,13 +22,13 @@ def get_scalar(block, key):
         parsed = ast.literal_eval(value)
         return parsed if isinstance(parsed, str) else value
     except (ValueError, SyntaxError):
-        return value.strip('"\\'')
+        return value.strip('"\')
 
 
 def get_list(block, key):
     lines = block.splitlines()
     for index, line in enumerate(lines):
-        match = re.match(r"^" + re.escape(key) + r":\\s*(.*?)\\s*$", line)
+        match = re.match(r"^" + re.escape(key) + r":\s*(.*?)\s*$", line)
         if not match:
             continue
         value = match.group(1).strip()
@@ -38,16 +38,16 @@ def get_list(block, key):
                 if isinstance(parsed, (list, tuple)):
                     return [str(item).strip() for item in parsed if str(item).strip()]
             except (ValueError, SyntaxError):
-                return [part.strip().strip('"\\'') for part in value.strip("[]").split(",") if part.strip()]
+                return [part.strip().strip('"\'') for part in value.strip("[]").split(",") if part.strip()]
         if value:
-            return [value.strip('"\\'')]
+            return [value.strip('"\'')]
         result = []
         for following in lines[index + 1:]:
             if re.match(r"^[A-Za-z0-9_-]+:", following):
                 break
-            item = re.match(r"^\\s+-\\s+(.+?)\\s*$", following)
+            item = re.match(r"^\s+-\s+(.+?)\s*$", following)
             if item:
-                result.append(item.group(1).strip('"\\''))
+                result.append(item.group(1).strip('"\''))
         return result
     return []
 
@@ -66,8 +66,8 @@ def main():
         front = get_front_matter(content)
         title = get_scalar(front, "title") or path.stem
         assigned = get_list(front, "categories") or ["غير مصنف"]
-        body = re.sub(r"^---\\s*\\n.*?\\n---\\s*", "", content, count=1, flags=re.S)
-        words = len(re.findall(r"\\S+", body))
+        body = re.sub(r"^---\s*\n.*?\n---\s*", "", content, count=1, flags=re.S)
+        words = len(re.findall(r"\S+", body))
         titles.append((path.name, title))
         if not front or not get_scalar(front, "title"):
             missing.append(path.relative_to(args.root).as_posix())
@@ -93,7 +93,7 @@ def main():
 
     normalized = defaultdict(list)
     for filename, title in titles:
-        normalized[re.sub(r"\\s+", " ", title.casefold()).strip()].append((filename, title))
+        normalized[re.sub(r"\s+", " ", title.casefold()).strip()].append((filename, title))
     lines += ["## تنبيهات التشابه العنواني", ""]
     exact = [items for items in normalized.values() if len(items) > 1]
     if exact:
@@ -115,7 +115,7 @@ def main():
     lines += ["", "> هذا فحص للعنوان والبيانات الوصفية فقط؛ لا يثبت أصالة النص ولا يكشف التداخل الدلالي في المتن.", ""]
     if missing:
         lines += ["## ملفات تحتاج مراجعة", ""] + ["- " + item for item in missing] + [""]
-    report = "\\n".join(lines)
+    report = "\n".join(lines)
     if args.output:
         target = args.output if args.output.is_absolute() else args.root / args.output
         target.parent.mkdir(parents=True, exist_ok=True)
