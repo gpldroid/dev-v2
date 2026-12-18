@@ -7,6 +7,7 @@
         {{ with .Params.categories }}<nav class="post-categories" aria-label="تصنيفات المقال">{{ range . }}{{ $category := . }}{{ with site.GetPage (printf "/categories/%s" (urlize $category)) }}<a class="category-tag" href="{{ .RelPermalink }}">{{ $category }}</a>{{ end }}{{ end }}</nav>{{ end }}
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
+        <p class="meta post-published-date"><time datetime="{{ .Date.Format "2006-01-02" }}">تاريخ النشر: {{ .Date.Format "02/01/2006" }}</time></p>
         {{ $authors := .Params.authors | default (slice "عماد الدين لمراني") }}<p class="meta">بقلم: <a href="{{ "/" | relURL }}" aria-label="الانتقال إلى الصفحة الرئيسية">{{ index $authors 0 }}</a>{{ with .Params.categories }} · {{ delimit . "، " }}{{ end }}</p>
       </header>
       {{ partial "article-cover.html" (dict "page" . "class" "article-hero-cover") }}
