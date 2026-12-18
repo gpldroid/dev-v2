@@ -3288,7 +3288,7 @@ table {
   padding: clamp(14px, 1.8vw, 20px);
 }
 .article-card-date {
-  color: #039dfc;
+  color: #ff8a00;
   font-size: .78rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -3604,3 +3604,52 @@ table {
     animation: none !important;
   }
 }
+
+/* Publication dates and article-card titles: warm editorial contrast. */
+.article-page .post .post-published-date,
+.article-card-date {
+  color: #ff8a00 !important;
+  font-weight: 800;
+}
+.blog-article-grid .article-card h2 a,
+.article-card h2 a {
+  color: #ffe58a !important;
+}
+.blog-article-grid .article-card h2 a:hover,
+.article-card h2 a:hover {
+  color: #fff1b8 !important;
+}
+
+/* Official social identity colors with restrained brand-tinted surfaces. */
+.footer .social > a.social-facebook {
+  color: #0866ff !important;
+  background: rgba(8, 102, 255, .10) !important;
+  border-color: rgba(8, 102, 255, .42) !important;
+}
+.footer .social > a.social-facebook > i {
+  color: #0866ff !important;
+  -webkit-text-fill-color: #0866ff !important;
+}
+.footer .social > a.social-github {
+  color: #f0f6fc !important;
+  background: rgba(240, 246, 252, .09) !important;
+  border-color: rgba(240, 246, 252, .32) !important;
+}
+.footer .social > a.social-github > i {
+  color: #f0f6fc !important;
+  -webkit-text-fill-color: #f0f6fc !important;
+}
+.footer .social > a.social-email {
+  color: #ea4335 !important;
+  background: rgba(234, 67, 53, .10) !important;
+  border-color: rgba(234, 67, 53, .42) !important;
+}
+.footer .social > a.social-email > i {
+  color: #ea4335 !important;
+  -webkit-text-fill-color: #ea4335 !important;
+}
+.footer .social > a:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.18);
+}
+
