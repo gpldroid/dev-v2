@@ -1,5 +1,6 @@
 ---
 title: "منسّق ومصغّر HTML"
+date: "2026-12-11T22:44:55Z"
 description: "رتّب كود HTML أو قلّل حجمه لتسهيل مراجعة العناصر والبنية، ثم انسخ النتيجة بعد التأكد من سلامة الوسوم."
 tool: "html-formatter"
 category: "developer"
