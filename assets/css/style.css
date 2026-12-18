@@ -3401,3 +3401,38 @@ table {
 @media (prefers-reduced-motion: reduce) {
   .article-card-cover { transition: none; }
 }
+
+
+/* Typography safeguards for the Hugo archive and category pages. */
+.blog-page .section-head h1 {
+  margin-bottom: .7rem;
+  font-size: clamp(1.65rem, 3.8vw, 2.55rem) !important;
+  line-height: 1.4 !important;
+}
+.blog-page .section-head p {
+  font-size: clamp(.9rem, 1.35vw, 1.05rem);
+  line-height: 1.9;
+}
+.blog-article-grid .article-card h2 {
+  font-size: clamp(1.02rem, 1.35vw, 1.22rem) !important;
+  line-height: 1.6 !important;
+}
+.blog-article-grid .article-card-excerpt {
+  font-size: .9rem !important;
+  line-height: 1.85 !important;
+}
+.taxonomy-page .taxonomy-card h2 {
+  font-size: 1.08rem !important;
+  line-height: 1.6 !important;
+}
+.home-side-categories ul {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+  scrollbar-width: thin;
+}
+@media (max-width: 560px) {
+  .blog-page .section-head h1 { font-size: 1.7rem !important; }
+  .blog-article-grid .article-card h2 { font-size: 1.08rem !important; }
+  .blog-article-grid .article-card-excerpt { font-size: .88rem !important; }
+}
