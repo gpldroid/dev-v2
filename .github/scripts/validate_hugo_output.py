@@ -256,6 +256,18 @@ if error_page_path.is_file():
     if 'dir="rtl"' not in error_html or 'lang="ar-MA"' not in error_html:
         fail("404.html: expected Arabic RTL document language")
 
+# Validate native Hugo category routes and their navigation links.
+categories_root = PUBLIC / "categories" / "index.html"
+category_term_pages = sorted((PUBLIC / "categories").glob("*/index.html")) if (PUBLIC / "categories").is_dir() else []
+if not categories_root.is_file():
+    fail("categories/index.html: native Hugo category index page is missing")
+if not category_term_pages:
+    fail("categories/: no generated category term pages were found")
+for term_page in category_term_pages:
+    term_html = term_page.read_text(encoding="utf-8")
+    if 'class="blog-article-grid"' not in term_html or 'class="article-card"' not in term_html:
+        fail(f"{term_page.relative_to(PUBLIC)}: category page is missing Hugo article cards")
+
 # Validate the editorial homepage category cloud and article discovery sections.
 homepage_path = PUBLIC / "index.html"
 if homepage_path.is_file():
