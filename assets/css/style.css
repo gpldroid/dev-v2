@@ -3230,3 +3230,209 @@ table {
   color: var(--brand-gold-light);
   -webkit-text-fill-color: var(--brand-gold-light);
 }
+
+
+/* Hugo article archive cards: consistent image, hierarchy, readable excerpts and taxonomy links. */
+.blog-article-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 22px);
+}
+.blog-article-grid > .article-card {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 16px;
+  text-align: right;
+}
+.article-card-cover-link {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+.article-card-cover {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+.article-card:hover .article-card-cover { transform: scale(1.035); }
+.article-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: clamp(14px, 1.8vw, 20px);
+}
+.article-card-date {
+  color: #039dfc;
+  font-size: .78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.blog-article-grid .article-card h2 {
+  width: 100%;
+  margin: 0;
+  font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.blog-article-grid .article-card h2 a {
+  color: var(--brand-gold-light, #f5d76e);
+}
+.blog-article-grid .article-card-excerpt {
+  display: -webkit-box;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-secondary, #eee);
+  font-size: .9rem;
+  line-height: 1.85;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.article-card-categories,
+.post-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: 100%;
+  margin: 3px 0 0;
+}
+.article-card-categories .category-tag,
+.post-categories .category-tag,
+.archive-category-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(212,175,55,.32);
+  border-radius: 999px;
+  color: #f4d987;
+  background: rgba(212,175,55,.08);
+  font-size: .76rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-card-categories .category-tag:hover,
+.post-categories .category-tag:hover,
+.archive-category-link:hover {
+  color: #fff;
+  border-color: var(--brand-gold-light, #f5d76e);
+  background: rgba(212,175,55,.16);
+}
+.article-card-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 5px;
+  color: var(--brand-gold-light, #f5d76e);
+  font-size: .84rem;
+  font-weight: 800;
+}
+.archive-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 1.35rem;
+}
+.archive-category-link.is-current {
+  color: #111;
+  background: var(--brand-gold-light, #f5d76e);
+}
+.archive-category-link span,
+.category-count,
+.home-category-count {
+  opacity: .75;
+  font-size: .72em;
+  font-variant-numeric: tabular-nums;
+}
+.taxonomy-page .taxonomy-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  text-decoration: none;
+}
+.taxonomy-page .taxonomy-card h2 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+.taxonomy-page .taxonomy-card .taxonomy-count {
+  color: var(--brand-gold-light, #f5d76e);
+  font-size: .82rem;
+  white-space: nowrap;
+}
+.taxonomy-page .taxonomy-description {
+  color: var(--text-muted, #bbb);
+  text-align: center;
+  margin: 0 auto 1.5rem;
+}
+.taxonomy-back-link {
+  display: inline-flex;
+  margin-bottom: 12px;
+  color: var(--brand-gold-light, #f5d76e);
+  font-weight: 700;
+}
+.home-side-categories li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .blog-article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .blog-article-grid { grid-template-columns: 1fr; }
+  .blog-article-grid > .article-card { max-width: 100%; }
+  .blog-article-grid .article-card h2 { font-size: 1.08rem; }
+  .blog-article-grid .article-card-excerpt { font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-card-cover { transition: none; }
+}
+
+
+/* Typography safeguards for the Hugo archive and category pages. */
+.blog-page .section-head h1 {
+  margin-bottom: .7rem;
+  font-size: clamp(1.65rem, 3.8vw, 2.55rem) !important;
+  line-height: 1.4 !important;
+}
+.blog-page .section-head p {
+  font-size: clamp(.9rem, 1.35vw, 1.05rem);
+  line-height: 1.9;
+}
+.blog-article-grid .article-card h2 {
+  font-size: clamp(1.02rem, 1.35vw, 1.22rem) !important;
+  line-height: 1.6 !important;
+}
+.blog-article-grid .article-card-excerpt {
+  font-size: .9rem !important;
+  line-height: 1.85 !important;
+}
+.taxonomy-page .taxonomy-card h2 {
+  font-size: 1.08rem !important;
+  line-height: 1.6 !important;
+}
+.home-side-categories ul {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+  scrollbar-width: thin;
+}
+@media (max-width: 560px) {
+  .blog-page .section-head h1 { font-size: 1.7rem !important; }
+  .blog-article-grid .article-card h2 { font-size: 1.08rem !important; }
+  .blog-article-grid .article-card-excerpt { font-size: .88rem !important; }
+}

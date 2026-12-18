@@ -6,6 +6,12 @@
       {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
     </header>
     {{ if eq .Section "blog" }}
+      <nav class="archive-categories" aria-label="تصفية المقالات حسب التصنيف">
+        <a class="archive-category-link is-current" href="{{ "/blog/" | relURL }}">كل المقالات</a>
+        {{ range site.Taxonomies.categories.Alphabetical }}
+          <a class="archive-category-link" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+        {{ end }}
+      </nav>
       <div class="archive-toolbar" role="search" aria-label="البحث في المقالات">
         <label class="archive-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="articleSearch" type="search" placeholder="ابحث في عناوين المقالات ووصفها..." autocomplete="off" aria-label="ابحث في المقالات"></label>
         <label class="archive-sort-label" for="articleSort">ترتيب المقالات</label>

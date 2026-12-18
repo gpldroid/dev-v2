@@ -256,18 +256,44 @@ if error_page_path.is_file():
     if 'dir="rtl"' not in error_html or 'lang="ar-MA"' not in error_html:
         fail("404.html: expected Arabic RTL document language")
 
+# Validate native Hugo category routes and their navigation links.
+categories_root = PUBLIC / "categories" / "index.html"
+category_term_pages = sorted((PUBLIC / "categories").glob("*/index.html")) if (PUBLIC / "categories").is_dir() else []
+if not categories_root.is_file():
+    fail("categories/index.html: native Hugo category index page is missing")
+else:
+    expected_urls.add(f"{BASE}/categories/")
+    category_index_html = categories_root.read_text(encoding="utf-8")
+    if not re.search(r'<a\b[^>]*class="[^"]*\btaxonomy-card\b', category_index_html):
+        fail("categories/index.html: category index contains no category links")
+if not category_term_pages:
+    fail("categories/: no generated category term pages were found")
+for term_page in category_term_pages:
+    term_html = term_page.read_text(encoding="utf-8")
+    term_parser = OutputParser()
+    term_parser.feed(term_html)
+    term_parser.close()
+    if len(term_parser.canonicals) != 1 or not term_parser.canonicals[0].startswith(f"{BASE}/categories/"):
+        fail(f"{term_page.relative_to(PUBLIC)}: category canonical URL is incorrect")
+    else:
+        expected_urls.add(term_parser.canonicals[0])
+    if term_parser.h1 != 1 or term_parser.h2 < 1:
+        fail(f"{term_page.relative_to(PUBLIC)}: category page must contain one H1 and article headings")
+    if 'class="blog-article-grid"' not in term_html or not re.search(r'<article\b[^>]*class="[^"]*\barticle-card\b', term_html):
+        fail(f"{term_page.relative_to(PUBLIC)}: category page is missing Hugo article cards")
+
 # Validate the editorial homepage category cloud and article discovery sections.
 homepage_path = PUBLIC / "index.html"
 if homepage_path.is_file():
     homepage_html = homepage_path.read_text(encoding="utf-8")
-    expected_homepage_cards = min(6, len(markdown_articles))
+    expected_homepage_cards = 0
     actual_homepage_cards = homepage_html.count('class="card article-card"')
     if actual_homepage_cards != expected_homepage_cards:
-        fail(f"homepage: expected {expected_homepage_cards} rendered article cards, found {actual_homepage_cards}")
+        fail(f"homepage: featured article cards must remain removed; found {actual_homepage_cards}")
+    if "home-featured" in homepage_html or "home-featured-title" in homepage_html or "مختارات حديثة" in homepage_html:
+        fail("homepage: removed featured latest-articles section is still present")
     if "assets/css/article-covers.css" not in homepage_html:
-        fail("homepage: article cover stylesheet is missing")
-    if 'class="btn btn-ghost homepage-articles-link" href="/blog/"' not in homepage_html:
-        fail("homepage: article archive link to /blog/ is missing")
+        fail("homepage: topic-card cover stylesheet is missing")
     if "global-category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
         fail("homepage: global category cloud is missing")
     if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
@@ -301,11 +327,11 @@ if homepage_path.is_file():
     if 'srcset="' not in homepage_html or "-480.webp 480w" not in homepage_html or "-768.webp 768w" not in homepage_html:
         fail("homepage: article cards must expose 480px and 768px responsive cover sources")
     expected_topic_covers = homepage_html.count('class="home-topic-cover-link"')
-    expected_total_covers = expected_homepage_cards + expected_topic_covers
+    expected_total_covers = expected_topic_covers
     if len(homepage_cover_sources) != expected_total_covers:
         fail(
-            f"homepage: expected {expected_homepage_cards} latest-article covers plus "
-            f"{expected_topic_covers} topic-card covers ({expected_total_covers} total), "
+            f"homepage: expected {expected_topic_covers} topic-card covers "
+            f"({expected_total_covers} total), "
             f"found {len(homepage_cover_sources)}"
         )
     tajawal_stylesheet = lambda href: urlsplit(href).path.endswith("/vendor/fonts/tajawal.css")
