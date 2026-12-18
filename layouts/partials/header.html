@@ -22,7 +22,7 @@
             {{ with $items }}
               <section class="nav-dropdown-group">
                 <h3>{{ if eq $group.key "seo" }}<i class="fa-solid fa-chart-line" aria-hidden="true"></i>{{ else if eq $group.key "developer" }}<i class="fa-solid fa-code" aria-hidden="true"></i>{{ else }}<i class="fa-brands fa-blogger-b" aria-hidden="true"></i>{{ end }} {{ $group.label }}</h3>
-                {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}"><i class="fa-solid {{ if eq $group.key "seo" }}fa-magnifying-glass-chart{{ else if eq $group.key "developer" }}fa-code{{ else }}fa-blog{{ end }} nav-link-icon" aria-hidden="true"></i><span>{{ .Title }}</span></a>{{ end }}
+                {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}">{{ if eq $group.key "blogger" }}<i class="fa-brands fa-blogger-b nav-link-icon" aria-hidden="true"></i>{{ else }}<i class="fa-solid {{ .Params.icon | default "fa-puzzle-piece" }} nav-link-icon" aria-hidden="true"></i>{{ end }}<span>{{ .Title }}</span></a>{{ end }}
               </section>
             {{ end }}
           {{ end }}
@@ -63,7 +63,7 @@
           {{ with $items }}
             <section class="nav-dropdown-group">
               <h3>{{ if eq $group.key "seo" }}<i class="fa-solid fa-chart-line" aria-hidden="true"></i>{{ else if eq $group.key "developer" }}<i class="fa-solid fa-code" aria-hidden="true"></i>{{ else }}<i class="fa-brands fa-blogger-b" aria-hidden="true"></i>{{ end }} {{ $group.label }}</h3>
-              {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}"><i class="fa-solid {{ if eq $group.key "seo" }}fa-magnifying-glass-chart{{ else if eq $group.key "developer" }}fa-code{{ else }}fa-blog{{ end }} nav-link-icon" aria-hidden="true"></i><span>{{ .Title }}</span></a>{{ end }}
+              {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}">{{ if eq $group.key "blogger" }}<i class="fa-brands fa-blogger-b nav-link-icon" aria-hidden="true"></i>{{ else }}<i class="fa-solid {{ .Params.icon | default "fa-puzzle-piece" }} nav-link-icon" aria-hidden="true"></i>{{ end }}<span>{{ .Title }}</span></a>{{ end }}
             </section>
           {{ end }}
         {{ end }}
