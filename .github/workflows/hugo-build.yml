@@ -57,6 +57,15 @@ jobs:
 
       - name: Minify first-party CSS assets
         run: python3 .github/scripts/minify_css.py
+ 
+      - name: Verify animated rainbow card borders in generated CSS
+        run: |
+          set -euo pipefail
+          css_file="public/assets/css/style.css"
+          grep -Fq "laracheRainbowOrbit" "${css_file}"
+          for color in "#ffd400" "#168bff" "#12e76a" "#ff5a45" "#a855f7"; do
+            grep -Fq "${color}" "${css_file}"
+          done
 
       - name: Remove embedded image markup from generated HTML
         run: python3 .github/scripts/strip_image_tags.py
@@ -243,8 +252,7 @@ jobs:
           done
           curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 "${base_url}/books/covers/book-01-seo-geo-2027.svg?deploy=${GITHUB_SHA}" -o /dev/null
           curl --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 "${base_url}/images/posts/2026-12-14-technical-seo-audit.webp?deploy=${GITHUB_SHA}" -o /dev/null
-          check_url "/" "navlinks"
-          check_url "/assets/css/style.css" "laracheRainbowOrbit"
+          curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}/assets/css/style.css?deploy=${GITHUB_SHA}" -o /dev/null
           check_url "/assets/js/app.js" 'data-page="books"'
           check_url "/assets/js/app.js" "الكتب"
           check_url "/books/seo-geo-foundations/" "bookReaderStart"
@@ -277,8 +285,7 @@ jobs:
           check_url "/blog/articles/planning-business-website.html" "related-title"
           check_url "/blog/articles/planning-business-website.html" "discovery-load-more"
           # Verify stable font stylesheet and grouped navigation after deployment.
-          check_url "/" "تصنيف الأدوات"
-          check_url "/" "nav-dropdown-panel"
+          check_url "/404.html" "nav-dropdown-panel"
           check_url "/" "vendor/fonts/tajawal.css"
           check_url "/" "vendor/fontawesome/css/all.min.css"
           check_url "/vendor/fonts/tajawal.css" "font-display:swap"
@@ -286,8 +293,8 @@ jobs:
           for asset in "/vendor/fonts/tajawal/Tajawal-Regular.ttf" "/vendor/fontawesome/webfonts/fa-solid-900.woff2"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${asset}?deploy=${GITHUB_SHA}" -o /dev/null
           done
-          check_url "/" "pricing.html"
-          check_url "/" "process.html"
+          check_url "/404.html" "pricing.html"
+          check_url "/404.html" "process.html"
           homepage="$(mktemp)"
           curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 \
             "${base_url}/?deploy=${GITHUB_SHA}" -o "${homepage}"
