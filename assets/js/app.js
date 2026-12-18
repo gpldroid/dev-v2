@@ -35,21 +35,8 @@ document.querySelectorAll('.header .brand img').forEach(image=>{
 });
 
 
-const mountTabBar=()=>{
-  $$('.tab-bar').forEach(element=>element.remove());
-  const template=document.createElement('template');
-  template.innerHTML=`<nav class="tab-bar" aria-label="التنقل السريع">
-    <a href="/" data-page="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span></a>
-    <a href="/services.html" data-page="services.html"><i class="fa-solid fa-code" aria-hidden="true"></i><span>الخدمات</span></a>
-    <a href="/platforms.html" data-page="platforms.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>المنصات</span></a>
-    <a href="/books/" data-page="books"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>الكتب</span></a>
-    <a href="/blog/" data-page="blog/index.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>المقالات</span></a>
-    <a href="/tools/" data-page="tools"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span>الأدوات</span></a>
-  </nav>`;
-  document.body.append(template.content.cloneNode(true));
-  return $('.tab-bar');
-};
-const tabBar=mountTabBar();
+/* Use the single tab bar rendered by Hugo; never remove and recreate it in JavaScript. */
+const tabBar=$('.tab-bar');
 
 const menu=$('#menuBtn');
 const mobile=$('#mobileNav');
