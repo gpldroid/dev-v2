@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Structural editorial checks for blog articles added or modified in a PR."""
+from __future__ import annotations
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[2]
+ARTICLE_ROOT = ROOT / "content" / "blog" / "articles"
+FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
+URL = re.compile(r"^url:\s*[\"']?([^\"'\s]+)", re.M)
+LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+ERRORS: list[str] = []
+
+def fail(path: str, message: str) -> None:
+    ERRORS.append(f"{path}: {message}")
+
+def items(front: str, field: str) -> list[str]:
+    match = re.search(rf"^{field}:\s*\[(.*?)\]", front, re.M)
+    return [x.strip().strip("'\"") for x in match.group(1).split(",") if x.strip()] if match else []
+
+def main() -> int:
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--base", default="origin/main")
+    args = cli.parse_args()
+    try:
+        changed = subprocess.run(
+            ["git", "diff", "--name-only", "--diff-filter=ACMR", f"{args.base}...HEAD"],
+            cwd=ROOT, check=True, capture_output=True, text=True
+        ).stdout.splitlines()
+    except subprocess.CalledProcessError as exc:
+        print(f"Cannot determine changed files: {exc.stderr}", file=sys.stderr)
+        return 2
+    paths = [ROOT / p for p in changed if p.startswith("content/blog/articles/") and p.endswith(".md")]
+    if not paths:
+        print("Article quality check: no changed blog articles.")
+        return 0
+
+    known: set[str] = set()
+    for article in ARTICLE_ROOT.rglob("*.md"):
+        try:
+            match = FRONT.match(article.read_text(encoding="utf-8"))
+            url = URL.search(match.group(1)) if match else None
+            if url:
+                known.add(url.group(1).rstrip("/"))
+        except (OSError, UnicodeError):
+            continue
+
+    for path in paths:
+        if not path.is_file():
+            continue
+        name = path.relative_to(ROOT).as_posix()
+        try:
+            content = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            fail(name, f"cannot read article: {exc}")
+            continue
+        match = FRONT.match(content)
+        if not match:
+            fail(name, "missing valid YAML front matter")
+            continue
+        fm, body = match.group(1), content[match.end():]
+        for field, pattern in (
+            ("title", r"^title:\s*[\"']?.+\S"),
+            ("description", r"^description:\s*[\"']?.+\S"),
+            ("url", r"^url:\s*[\"']?/blog/articles/[^\"'\s]+"),
+            ("draft", r"^draft:\s*(true|false)\s*$"),
+        ):
+            if not re.search(pattern, fm, re.M):
+                fail(name, f"missing or invalid front matter field: {field}")
+        for field in ("authors", "categories"):
+            if not items(fm, field):
+                fail(name, f"{field} must be a non-empty inline list")
+        if len(items(fm, "tags")) < 3:
+            fail(name, "at least three relevant tags are required")
+
+        lines = body.splitlines()
+        tables = sum(
+            1 for i in range(len(lines)-1)
+            if "|" in lines[i] and re.search(r"\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?", lines[i+1])
+        )
+        exception = re.search(r"<!--\s*article-quality:\s*no-table-needed\s*[—-]\s*[^>]{8,}-->", body)
+        if tables < 1 and not exception:
+            fail(name, "add one useful Markdown table or a reasoned no-table-needed exception")
+
+        links = [x.strip().split()[0].strip("<>") for x in LINK.findall(body)]
+        internal: set[str] = set()
+        external: set[str] = set()
+        for link in links:
+            parts = urlsplit(link)
+            if parts.scheme in {"http", "https"}:
+                external.add(link)
+            elif not parts.scheme and not link.startswith("//") and parts.path.startswith("/blog/articles/"):
+                internal.add(parts.path.rstrip("/"))
+        if len(external) < 2:
+            fail(name, f"found {len(external)} external sources; at least two required")
+        broken = sorted(x for x in internal if x not in known)
+        if broken:
+            fail(name, "internal article route(s) not found: " + ", ".join(broken))
+        internal_exception = re.search(
+            r"<!--\s*article-quality:\s*internal-links-exception\s*[—-]\s*[^>]{8,}-->",
+            body,
+        )
+        if len(internal) < 3 and not internal_exception:
+            fail(name, f"found {len(internal)} unique internal article links; three required unless a reasoned availability exception is documented")
+        if not re.search(r"(?i)(الكلمات المفتاحية|المفاهيم الدلالية|مصطلحات|SEO|CSS|JavaScript|PHP|WordPress|Cloudflare)", body):
+            fail(name, "topic terminology/semantic coverage is not evident")
+
+    if ERRORS:
+        print("Article quality validation failed:")
+        for error in ERRORS:
+            print(" - " + error)
+        return 1
+    print(f"Article quality validation passed for {len(paths)} changed article(s).")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

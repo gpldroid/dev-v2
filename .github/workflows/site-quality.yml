@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,8 +37,13 @@ jobs:
       - name: Validate HTML, local references, SEO and PWA metadata
         run: python3 .github/scripts/validate_site.py
 
+      - name: Validate editorial quality of changed articles
+        run: |
+          git fetch origin main
+          python3 .github/scripts/validate_article_quality.py --base origin/main
+
       - name: Compile Python validation scripts
-        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py .github/scripts/minify_css.py .github/scripts/subset_fontawesome_css.py
+        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py .github/scripts/minify_css.py .github/scripts/subset_fontawesome_css.py .github/scripts/validate_article_quality.py
 
       - name: Check JavaScript syntax
         run: |
