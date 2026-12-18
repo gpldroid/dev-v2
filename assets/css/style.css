@@ -3479,6 +3479,7 @@ table {
 }
 
 .card,
+.article-card,
 .home-article-card,
 .home-side-card,
 .book-card,
@@ -3498,6 +3499,7 @@ table {
 }
 
 .card::after,
+.article-card::after,
 .home-article-card::after,
 .home-side-card::after,
 .book-card::after,
@@ -3562,6 +3564,7 @@ table {
 }
 
 .card:hover,
+.article-card:hover,
 .home-article-card:hover,
 .home-side-card:hover,
 .book-card:hover,
@@ -3585,6 +3588,7 @@ table {
 
 @media (prefers-reduced-motion: reduce) {
   .card::after,
+  .article-card::after,
   .home-article-card::after,
   .home-side-card::after,
   .book-card::after,
