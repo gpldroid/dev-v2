@@ -51,7 +51,11 @@
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs | jsonify | safeHTML }}</script>
 {{- end }}
 {{- if .Params.structureddata }}
-<script type="application/ld+json">{{ .Params.structureddata | safeHTML }}</script>
+  {{- $structuredData := .Params.structureddata -}}
+  {{- if not (or (reflect.IsMap $structuredData) (reflect.IsSlice $structuredData)) -}}
+    {{- $structuredData = transform.Unmarshal $structuredData -}}
+  {{- end -}}
+<script type="application/ld+json">{{ $structuredData | jsonify }}</script>
 {{- else }}
 {{- if and .IsPage (eq .Section "blog") }}
 {{- $imageObject := dict "@type" "ImageObject" "url" $imageURL "width" $imageWidth "height" $imageHeight "caption" $imageAlt "representativeOfPage" true -}}
