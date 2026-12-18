@@ -94,61 +94,6 @@
   background: linear-gradient(120deg, rgba(138, 101, 8, .42), rgba(212, 175, 55, .16)) !important;
 }
 
-/* Desktop and mobile top navigation: distinct, nature-inspired icon accents. */
-.header .navlinks > a,
-.header .mobile-nav > a,
-.header .nav-dropdown > summary {
-  gap: .5rem;
-}
-.header .navlinks > a::before,
-.header .mobile-nav > a::before,
-.header .nav-dropdown > summary::before {
-  display: inline-block;
-  flex: 0 0 auto;
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
-  font-size: .92em;
-  line-height: 1;
-}
-.header :is(.navlinks, .mobile-nav) a[href="/"]::before {
-  content: "\f015";
-  color: var(--custom-leaf);
-}
-.header :is(.navlinks, .mobile-nav) a[href$="/blog/"]::before {
-  content: "\f15c";
-  color: var(--custom-sky);
-}
-.header :is(.navlinks, .mobile-nav) a[href$="/contact.html"]::before {
-  content: "\f0e0";
-  color: var(--custom-clay);
-}
-.header .nav-dropdown.nav-tools > summary::before {
-  content: "\f121";
-  color: var(--custom-leaf);
-}
-.header .nav-dropdown:not(.nav-tools) > summary::before {
-  content: "\f0b1";
-  color: var(--custom-clay);
-}
-.header .nav-dropdown > summary > i {
-  color: var(--custom-gold);
-}
-.header .navlinks > a:hover::before,
-.header .mobile-nav > a:hover::before,
-.header .nav-dropdown > summary:hover::before {
-  filter: brightness(1.2) drop-shadow(0 0 5px currentColor);
-}
-.header .menu-btn {
-  color: var(--custom-sky);
-  border-color: rgba(98, 201, 245, .42);
-  box-shadow: 0 0 0 3px rgba(98, 201, 245, .06);
-}
-.header .menu-btn:hover,
-.header .menu-btn:focus-visible {
-  color: #d4f2ff;
-  border-color: var(--custom-sky);
-}
-
 /* Keep keyboard focus visible on every newly styled interactive element. */
 .header :is(a, button, summary):focus-visible,
 :where(.tag, .chips span, .category, .category-tag, .post-category, .article-category, .cloud-tag):focus-visible {
