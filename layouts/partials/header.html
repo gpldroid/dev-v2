@@ -62,8 +62,8 @@
           {{ $items := where $toolPages "Params.category" $group.key }}
           {{ with $items }}
             <section class="nav-dropdown-group">
-              <h3>{{ $group.label }}</h3>
-              {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+              <h3>{{ if eq $group.key "seo" }}<i class="fa-solid fa-chart-line" aria-hidden="true"></i>{{ else if eq $group.key "developer" }}<i class="fa-solid fa-code" aria-hidden="true"></i>{{ else }}<i class="fa-brands fa-blogger-b" aria-hidden="true"></i>{{ end }} {{ $group.label }}</h3>
+              {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}"><i class="fa-solid {{ if eq $group.key "seo" }}fa-magnifying-glass-chart{{ else if eq $group.key "developer" }}fa-code{{ else }}fa-blog{{ end }} nav-link-icon" aria-hidden="true"></i><span>{{ .Title }}</span></a>{{ end }}
             </section>
           {{ end }}
         {{ end }}
@@ -73,10 +73,10 @@
     <details class="nav-dropdown nav-mobile-dropdown">
       <summary><span><i class="fa-solid fa-briefcase nav-link-icon" aria-hidden="true"></i> الخدمات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       <div class="nav-dropdown-panel">
-        <a href="{{ "/services.html" | relURL }}">الخدمات المتاحة</a>
-        <a href="{{ "/platforms.html" | relURL }}">المنصات</a>
-        <a href="{{ "/process.html" | relURL }}">طريقة العمل</a>
-        <a href="{{ "/pricing.html" | relURL }}">الأسعار</a>
+        <a href="{{ "/services.html" | relURL }}"><i class="fa-solid fa-list-check nav-link-icon" aria-hidden="true"></i><span>الخدمات المتاحة</span></a>
+        <a href="{{ "/platforms.html" | relURL }}"><i class="fa-solid fa-layer-group nav-link-icon" aria-hidden="true"></i><span>المنصات</span></a>
+        <a href="{{ "/process.html" | relURL }}"><i class="fa-solid fa-diagram-project nav-link-icon" aria-hidden="true"></i><span>طريقة العمل</span></a>
+        <a href="{{ "/pricing.html" | relURL }}"><i class="fa-solid fa-tags nav-link-icon" aria-hidden="true"></i><span>الأسعار</span></a>
       </div>
     </details>
     <a href="{{ "/blog/" | relURL }}"><i class="fa-solid fa-newspaper nav-link-icon" aria-hidden="true"></i><span>المقالات</span></a>
