@@ -1,5 +1,6 @@
 ---
 title: "مولّد FAQ Schema"
+date: "2026-12-11T22:59:28Z"
 description: "أنشئ بيانات FAQPage بصيغة JSON-LD من الأسئلة والأجوبة المنشورة فعلياً، وراجع تطابق البيانات المنظمة مع المحتوى الظاهر في الصفحة."
 tool: "faq-schema-generator"
 category: "seo"
