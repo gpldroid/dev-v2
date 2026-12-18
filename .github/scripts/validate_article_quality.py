@@ -100,10 +100,12 @@ def main() -> int:
         broken = sorted(x for x in internal if x not in known)
         if broken:
             fail(name, "internal article route(s) not found: " + ", ".join(broken))
-        available = max(0, len(known)-1)
-        required = min(3, max(2, available))
-        if len(internal) < required:
-            fail(name, f"found {len(internal)} unique internal article links; {required} required based on available routes")
+        internal_exception = re.search(
+            r"<!--\\s*article-quality:\\s*internal-links-exception\\s*[—-]\\s*[^>]{8,}-->",
+            body,
+        )
+        if len(internal) < 3 and not internal_exception:
+            fail(name, f"found {len(internal)} unique internal article links; three required unless a reasoned availability exception is documented")
         if not re.search(r"(?i)(الكلمات المفتاحية|المفاهيم الدلالية|مصطلحات|SEO|CSS|JavaScript|PHP|WordPress|Cloudflare)", body):
             fail(name, "topic terminology/semantic coverage is not evident")
 
