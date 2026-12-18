@@ -1,3 +1,12 @@
+## [2026-12-18] — إضافة الدفعة الثانية من الأدلة العملية لتطوير الويب
+
+- إضافة دليل تصميم REST API باستخدام Node.js وExpress مع HTTP Status Codes والتحقق من المدخلات ومعالجة الأخطاء.
+- إضافة دليل تأمين REST API عبر المصادقة والتفويض وCORS وRate Limiting.
+- إضافة دليل تحسين استعلامات MySQL باستخدام Indexes وEXPLAIN وقياس خطط التنفيذ.
+- إضافة دليل التعامل الآمن مع قواعد البيانات في PHP باستخدام PDO وPrepared Statements وTransactions.
+- إضافة دليل تطبيق Content Security Policy تدريجياً باستخدام Report-Only وNonces وHashes.
+- الملفات: `content/blog/articles/2026-12-18-nodejs-rest-api-design-validation-errors.md`، `content/blog/articles/2026-12-18-rest-api-security-auth-cors-rate-limiting.md`، `content/blog/articles/2026-12-18-mysql-query-optimization-indexes-explain.md`، `content/blog/articles/2026-12-18-php-pdo-prepared-statements-transactions.md`، `content/blog/articles/2026-12-18-content-security-policy-csp-report-only-nonce.md`.
+
 ## [2026-12-18] — تعميم معايير المقالات وإضافة فحص تحريري آلي
 
 - جعل متطلبات الجداول والروابط الداخلية والمصادر الخارجية والتغطية الدلالية إلزامية لكل المقالات الحالية والمستقبلية وجميع الدفعات.
