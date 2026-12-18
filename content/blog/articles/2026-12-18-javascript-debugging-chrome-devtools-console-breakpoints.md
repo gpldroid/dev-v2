@@ -156,6 +156,33 @@ console.table(
 - عالجت السبب بدلاً من إسكات الخطأ.
 - أزلت سجلات التشخيص غير المطلوبة ولم أكشف بيانات حساسة.
 
+## مقارنة أدوات تشخيص JavaScript
+
+| الأداة | أفضل استخدام | ما الذي تكشفه؟ | البديل أو الأداة المكملة |
+|---|---|---|---|
+| Console وconsole.table | فحص قيمة أو تسجيل خطأ سريع | الرسائل والقيم وبنية البيانات | Breakpoints عندما تحتاج معرفة كيف وصلت القيمة إلى الحالة الحالية |
+| Line Breakpoint | التوقف عند سطر معروف | القيم المحلية وتسلسل التنفيذ | Conditional Breakpoint إذا كانت المشكلة تظهر مع بيانات محددة |
+| Watch وScope | متابعة متغيرات أثناء التوقف | تغير الحالة والنطاقات | Console لتجربة تعبير سريع |
+| Network | فحص طلبات API والملفات | حالة HTTP والمدة والاستجابة | Console لقراءة الاستثناءات الناتجة عن الطلب |
+| Event Listener Breakpoints | تتبع حدث مثل click أو submit | موضع تنفيذ معالج الحدث | البحث عن المستمع في مصدر JavaScript |
+
+لا توجد أداة أفضل في كل الحالات: ابدأ بـConsole لتحديد الإشارة، واستخدم Breakpoint لفهم السبب داخل الكود، وافتح Network إذا كانت البيانات تأتي من الخادم. تجنب ترك سجلات تحتوي على رموز وصول أو بيانات شخصية.
+
+## روابط داخلية لمواضيع مرتبطة
+
+- إذا كان الخلل يظهر في التخطيط أو تفاعل الواجهة بعد تعديل التنسيق، راجع [تنظيم CSS باستخدام Cascade وSpecificity وCSS Variables](/blog/articles/2026-12-18-css-architecture-cascade-specificity-variables.html).
+- عند تتبع طلبات API، أكمل مع [تحليل Network Waterfall في Chrome DevTools](/blog/articles/2026-12-14-chrome-devtools-network-waterfall-debugging.html).
+- إذا كان الاختبار يشمل نماذج خلفية، راجع [حماية نماذج PHP والتحقق من المدخلات](/blog/articles/secure-php-forms-input-validation.html).
+
+## مراجع رسمية موثوقة
+
+- [Chrome for Developers: Debug JavaScript](https://developer.chrome.com/docs/devtools/javascript/) — سير عمل تصحيح الأخطاء في DevTools.
+- [Chrome for Developers: Pause your code with breakpoints](https://developer.chrome.com/docs/devtools/javascript/breakpoints/) — أنواع نقاط التوقف ومتى تستخدم.
+- [Chrome for Developers: Sources panel](https://developer.chrome.com/docs/devtools/sources/) — أدوات المصدر والتنفيذ خطوة بخطوة.
+
+تساعدك مصطلحات **JavaScript Debugging** و**Chrome DevTools** و**Console** و**Call Stack** و**Breakpoints** و**Network Requests** على تحديد نوع المشكلة واختيار أداة الفحص المناسبة بدلاً من إضافة console.log عشوائياً.
+
+
 ## الخلاصة
 
 التصحيح الجيد لا يعني إضافة مزيد من رسائل الطباعة، بل جمع دليل صغير في كل خطوة: رسالة الخطأ، موضع التنفيذ، القيم الفعلية، ثم نتيجة الطلب إن وجد. استخدم Console لاكتشاف الإشارة الأولى، وBreakpoints لفهم مسار التنفيذ، وNetwork لفصل مشاكل المتصفح عن مشاكل الخادم. بهذه الطريقة يصبح إصلاح الخطأ قابلاً للتفسير والاختبار بدلاً من الاعتماد على التخمين.
