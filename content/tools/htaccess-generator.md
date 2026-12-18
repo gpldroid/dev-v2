@@ -1,5 +1,6 @@
 ---
 title: "مولّد ملف .htaccess"
+date: "2026-12-11T22:59:28Z"
 description: "جهّز قواعد Apache في ملف .htaccess للتحويل إلى HTTPS وتوحيد النطاق وضبط التخزين المؤقت، ثم اختبر توافقها مع الاستضافة."
 tool: "htaccess-generator"
 category: "developer"
