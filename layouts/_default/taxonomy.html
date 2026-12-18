@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="container section taxonomy-page">
+  <header class="section-head">
+    <span class="kicker">مكتبة المعرفة</span>
+    <h1>{{ .Title }}</h1>
+    <p>تصفح التصنيفات المتاحة وانتقل إلى المقالات المرتبطة بكل موضوع.</p>
+  </header>
+  <div class="grid taxonomy-grid">
+    {{ range .Data.Terms.Alphabetical }}
+      <a class="card taxonomy-card" href="{{ .Page.RelPermalink }}">
+        <h2>{{ .Page.Title }}</h2>
+        <span class="taxonomy-count">{{ .Count }} مقال</span>
+      </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
