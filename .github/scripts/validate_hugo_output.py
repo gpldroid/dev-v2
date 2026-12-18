@@ -42,9 +42,16 @@ class OutputParser(HTMLParser):
         self.preconnects: set[str] = set()
         self.noscript_stylesheets: set[str] = set()
         self.in_noscript = False
+        self.has_blog_article_grid = False
+        self.article_card_count = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = dict(attrs)
+        class_tokens = (data.get("class") or "").split()
+        if "blog-article-grid" in class_tokens:
+            self.has_blog_article_grid = True
+        if tag == "article" and "article-card" in class_tokens:
+            self.article_card_count += 1
         if tag == "h1":
             self.h1 += 1
             self.in_h1 = True
@@ -279,8 +286,11 @@ for term_page in category_term_pages:
         expected_urls.add(term_parser.canonicals[0])
     if term_parser.h1 != 1 or term_parser.h2 < 1:
         fail(f"{term_page.relative_to(PUBLIC)}: category page must contain one H1 and article headings")
-    if 'class="blog-article-grid"' not in term_html or not re.search(r'<article\b[^>]*class="[^"]*\barticle-card\b', term_html):
-        fail(f"{term_page.relative_to(PUBLIC)}: category page is missing Hugo article cards")
+    if not term_parser.has_blog_article_grid or term_parser.article_card_count < 1:
+        fail(
+            f"{term_page.relative_to(PUBLIC)}: category page is missing Hugo article cards "
+            f"(grid={term_parser.has_blog_article_grid}, cards={term_parser.article_card_count})"
+        )
 
 # Validate the editorial homepage category cloud and article discovery sections.
 homepage_path = PUBLIC / "index.html"
