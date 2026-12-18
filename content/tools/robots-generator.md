@@ -1,5 +1,6 @@
 ---
 title: "مولّد ملف Robots.txt"
+date: "2026-12-11T22:44:55Z"
 description: "أنشئ قواعد ملف robots.txt لتحديد مسارات الزحف وتضمين رابط Sitemap، ثم راجع التعليمات قبل رفع الملف إلى موقعك."
 tool: "robots-generator"
 category: "seo"
