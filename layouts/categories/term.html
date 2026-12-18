@@ -6,8 +6,7 @@
     <h1>{{ .Title }}</h1>
     <p class="taxonomy-description">مقالات وشروحات منشورة ضمن تصنيف {{ .Title }}.</p>
   </header>
-  {{ $pages := where .Pages "Type" "blog" }}
-  {{ $pages = $pages.ByDate.Reverse }}
+  {{ $pages := .Pages.ByDate.Reverse }}
   <div class="grid blog-article-grid">
     {{ range $pages }}
       {{ partial "article-card.html" . }}
