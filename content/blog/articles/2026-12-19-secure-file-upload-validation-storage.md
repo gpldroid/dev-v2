@@ -62,7 +62,7 @@ url: "/blog/articles/2026-12-19-secure-file-upload-validation-storage/"
 
 راجع [تأمين نماذج PHP والتحقق من المدخلات](/blog/articles/secure-php-forms-input-validation/) و[خط أساس أمن الموقع](/blog/articles/website-security-baseline/) و[إدارة مفاتيح وأسرار الموقع](/blog/articles/website-secrets-api-key-rotation/).
 
-## التشغيل والاستجابة
+### التشغيل والاستجابة
 
 راقب حجم الرفع ومعدل الرفض ونتائج الفحص ومساحة التخزين وأخطاء المعالجة. ضع سياسة احتفاظ للملفات المؤقتة والمرفوضة، وسجل من رفع الملف ومن نزّله دون حفظ محتواه الخام. جهز آلية لعزل ملف اكتشف أنه خبيث بعد نشره وإبطال روابطه.
 
