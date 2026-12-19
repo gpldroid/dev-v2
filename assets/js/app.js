@@ -84,6 +84,7 @@ const progress=$('#progress');
 if(progress){
   let maxScroll=0;
   let framePending=false;
+  let measureFramePending=false;
   const update=()=>{
     framePending=false;
     const current=window.scrollY||document.documentElement.scrollTop;
@@ -91,6 +92,7 @@ if(progress){
     progress.style.transform='scaleX('+ratio+')';
   };
   const measure=()=>{
+    measureFramePending=false;
     maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
     update();
   };
@@ -99,14 +101,19 @@ if(progress){
     framePending=true;
     requestAnimationFrame(update);
   };
+  const scheduleMeasure=()=>{
+    if(measureFramePending)return;
+    measureFramePending=true;
+    requestAnimationFrame(measure);
+  };
   addEventListener('scroll',scheduleUpdate,{passive:true});
-  addEventListener('resize',measure,{passive:true});
-  addEventListener('load',measure,{once:true});
+  addEventListener('resize',scheduleMeasure,{passive:true});
+  addEventListener('load',scheduleMeasure,{once:true});
   document.addEventListener('load',event=>{
-    if(event.target instanceof HTMLImageElement)measure();
+    if(event.target instanceof HTMLImageElement)scheduleMeasure();
   },true);
-  if(document.fonts?.ready)document.fonts.ready.then(measure);
-  measure();
+  if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
+  scheduleMeasure();
 }
 
 $$('.faq-q').forEach(question=>question.addEventListener('click',()=>{
