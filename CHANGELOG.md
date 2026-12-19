@@ -1,3 +1,11 @@
+## [2026-12-19] — نشر دفعة Source Maps وGA4 UTM وWooCommerce Webhooks
+
+- دمج PR #190 إلى `main` بالـ commit `63e4d83f4c4e03f03edc86eeceffc6643ca91e5e`.
+- نشر ثلاثة مقالات جديدة والتحقق من وجودها في Sitemap ونجاح استجاباتها عبر اختبارات ما بعد النشر.
+- Site Quality وHugo build وAccessibility وSEO وJSON-LD وSmoke Tests وإنشاء الإصدار: جميعها ناجحة.
+- Lighthouse على النطاق الحي: الهاتف 86 والحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100 على الجهازين.
+- Search Console لم يتعرف بعد على عناوين المقالات الثلاثة، وما زالت sitemap.php القديمة مسجلة. إرسال sitemap.xml وطلب الفهرسة غير متاحين عبر الموصل ويحتاجان إجراءً يدوياً من مالك الموقع.
+
 ## [2026-12-19] — إضافة دفعة مقالات Source Maps وUTM وWooCommerce Webhooks
 
 - إضافة `content/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.md` حول خرائط المصدر وتصحيح أخطاء JavaScript في الإنتاج وضوابط نشر الخرائط.

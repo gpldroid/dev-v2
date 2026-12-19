@@ -1,3 +1,15 @@
+## 2026-12-19 — دمج ونشر دفعة Source Maps وGA4 UTM وWooCommerce Webhooks
+
+- تم دمج PR #190 إلى `main` باستخدام Squash Merge.
+- Commit الإنتاج: `63e4d83f4c4e03f03edc86eeceffc6643ca91e5e`.
+- العدد الإجمالي للمقالات: 117؛ سجل التصنيف يطابق جميع ملفات المقالات.
+- Site Quality run 50554967677: نجاح.
+- Hugo build وAccessibility وSEO وJSON-LD وGitHub Pages deployment وSmoke Tests run 50554967709: نجاح.
+- Smoke tests تحققت من وجود المقالات الثلاثة في Sitemap، ومن استجابة صفحاتها وعلامة recommended-title.
+- Create release run 50554967713: نجاح.
+- Lighthouse على النطاق الحي: الهاتف أداء 86، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100 على الجهازين. الهاتف LCP 4.0s وTBT 30ms وCLS 0؛ الحاسوب LCP 1.1s وTBT 0ms وCLS 0.
+- Search Console بعد النشر لا يزال يعرض sitemap.php القديمة. فحص المقالات الثلاثة أعاد أن Google لم يتعرف على عناوين URL؛ يلزم إرسال sitemap.xml يدوياً من مالك الموقع.
+
 ## 2026-12-19 — دفعة مقالات أدوات المطورين والتحليلات والتجارة الإلكترونية
 
 - إنشاء ثلاثة مقالات جديدة على فرع `content/december-2026-developer-analytics-woocommerce-guides`:
