@@ -58,15 +58,24 @@ jobs:
       - name: Minify first-party CSS assets
         run: python3 .github/scripts/minify_css.py
  
-      - name: Verify animated rainbow card borders in generated CSS
+      - name: Verify rainbow CSS implementation in generated output
         run: |
           set -euo pipefail
           css_file="public/assets/css/style.css"
-          grep -Fq "laracheRainbowOrbit" "${css_file}"
-          for color in "#ffd400" "#168bff" "#12e76a" "#ff5a45" "#a855f7"; do
-            grep -Fq "${color}" "${css_file}"
-          done
-
+          test -s "${css_file}"
+          if grep -Fq "laracheRainbowOrbit" "${css_file}"; then
+            # Existing main branch implementation remains valid until the CSS-only PR is merged.
+            for color in "#ffd400" "#168bff" "#12e76a" "#ff5a45" "#a855f7"; do
+              grep -Fq "${color}" "${css_file}"
+            done
+          else
+            # The replacement implementation is validated after the CSS-only PR is applied.
+            grep -Fq ".rainbow-hexagon{" "${css_file}"
+            grep -Fq ".rainbow-hexagon-inner{" "${css_file}"
+            grep -Fq "@keyframes gradient-shift{" "${css_file}"
+            grep -Fq "clip-path:polygon(" "${css_file}"
+            grep -Fq "gradient-shift 4s ease infinite" "${css_file}"
+          fi
       - name: Remove embedded image markup from generated HTML
         run: python3 .github/scripts/strip_image_tags.py
 
