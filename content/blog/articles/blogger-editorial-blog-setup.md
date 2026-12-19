@@ -4,7 +4,7 @@ title: "إنشاء مدونة Blogger بهوية تحريرية واضحة"
 description: "جهز الموضوع والجمهور والقالب والتنقل قبل أول مقال."
 url: "/blog/articles/blogger-editorial-blog-setup.html"
 authors: ["عماد لمراني"]
-categories: ["Blogger"]
+categories: ["إدارة المحتوى والمنصات"]
 images: ["/images/posts/blogger-editorial-blog-setup.webp"]
 type: blog
 draft: false

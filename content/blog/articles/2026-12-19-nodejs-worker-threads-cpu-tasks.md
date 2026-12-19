@@ -4,7 +4,7 @@ title: "استخدام Worker Threads للمهام الثقيلة في Node.js"
 description: "متى تنقل الحسابات المكثفة إلى Worker Threads في Node.js، وكيف تدير الرسائل والأخطاء والمهلات دون تعقيد غير ضروري."
 url: "/blog/articles/2026-12-19-nodejs-worker-threads-cpu-tasks.html"
 authors: ["عماد لمراني"]
-categories: ["JavaScript وNode.js"]
+categories: ["تطوير الويب والبرمجة"]
 tags: ["Node.js", "Worker Threads", "Concurrency", "CPU Bound", "JavaScript", "Performance"]
 type: blog
 draft: false

@@ -5,7 +5,7 @@ date: 2026-12-19
 draft: false
 type: "post"
 authors: ["عماد الدين لمراني"]
-categories: ["أمن تطبيقات الويب"]
+categories: ["أمن المواقع والتطبيقات"]
 tags: ["File Upload Security", "MIME", "Malware Scanning", "Web Security", "OWASP"]
 url: "/blog/articles/2026-12-19-secure-file-upload-validation-storage/"
 ---
