@@ -225,7 +225,7 @@ if tools_hub_path.is_file():
 
 def markdown_article_route(article: Path) -> str:
     raw = article.read_text(encoding="utf-8")
-    match = re.search(r"^url:\\s*[\\\"']?([^\\\"'\\s]+)", raw, re.MULTILINE)
+    match = re.search(r"^url:\s*[\"']?([^\"'\s]+)", raw, re.MULTILINE)
     if not match:
         fail(f"{article.name}: missing explicit article URL")
         return f"/blog/articles/{article.stem}.html"
