@@ -3,7 +3,7 @@ title: "حماية تطبيقات الويب من CSRF"
 description: "منع تزوير الطلبات عبر المواقع باستخدام CSRF Tokens وSameSite والتحقق من Origin، مع أمثلة واختبارات عملية."
 date: 2026-12-19
 draft: false
-type: "post"
+type: blog
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
 tags: ["CSRF", "SameSite Cookies", "Web Security", "OWASP", "HTTP"]

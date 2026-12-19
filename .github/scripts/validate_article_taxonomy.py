@@ -92,6 +92,9 @@ def validate_source() -> tuple[Counter[str], list[Path]]:
     counts: Counter[str] = Counter()
     for path in files:
         front_matter = read_front_matter(path)
+        article_type = parse_scalar(front_matter, "type")
+        if article_type != "blog":
+            errors.append(f"{path.name}: expected type 'blog' for a blog article, found {article_type!r}.")
         categories = parse_list(front_matter, "categories")
         if len(categories) != 1:
             errors.append(f"{path.name}: expected exactly one category, found {categories}.")
@@ -161,6 +164,32 @@ def validate_public_output(public_dir: Path) -> None:
             continue
         if target.encode("utf-8") not in output.read_bytes():
             errors.append(f"Legacy redirect {alias} does not point to {target}.")
+
+    archive_paths = [public_dir / "blog" / "index.html"]
+    archive_paths.extend(sorted((public_dir / "blog" / "page").glob("*/index.html")))
+    archive_text = ""
+    for archive_path in archive_paths:
+        if archive_path.is_file():
+            archive_text += archive_path.read_text(encoding="utf-8") + "\\n"
+    if not archive_text:
+        errors.append("Missing generated blog archive pages.")
+    else:
+        published_articles = 0
+        for article_path in sorted(ARTICLE_DIR.glob("*.md")):
+            front_matter = read_front_matter(article_path)
+            if parse_scalar(front_matter, "draft").lower() == "true":
+                continue
+            article_url = parse_scalar(front_matter, "url")
+            if not article_url:
+                errors.append(f"{article_path.name}: missing explicit URL.")
+                continue
+            published_articles += 1
+            if article_url not in archive_text:
+                errors.append(
+                    f"{article_path.name}: published article is not discoverable from the blog archive ({article_url})."
+                )
+        if published_articles:
+            print(f"Verified {published_articles} published article URLs are linked from the blog archive.")
 
     if errors:
         raise ValueError("\n".join(errors))
