@@ -82,18 +82,18 @@ document.addEventListener('click',event=>{
 
 const progress=$('#progress');
 if(progress){
+  let contentHeight=0;
   let maxScroll=0;
   let framePending=false;
-  let measureFramePending=false;
   const update=()=>{
     framePending=false;
     const current=window.scrollY||document.documentElement.scrollTop;
     const ratio=maxScroll>0?Math.min(1,Math.max(0,current/maxScroll)):0;
     progress.style.transform='scaleX('+ratio+')';
   };
-  const measure=()=>{
-    measureFramePending=false;
-    maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  const setContentHeight=height=>{
+    contentHeight=height;
+    maxScroll=Math.max(0,contentHeight-window.innerHeight);
     update();
   };
   const scheduleUpdate=()=>{
@@ -101,19 +101,23 @@ if(progress){
     framePending=true;
     requestAnimationFrame(update);
   };
-  const scheduleMeasure=()=>{
-    if(measureFramePending)return;
-    measureFramePending=true;
-    requestAnimationFrame(measure);
-  };
   addEventListener('scroll',scheduleUpdate,{passive:true});
-  addEventListener('resize',scheduleMeasure,{passive:true});
-  addEventListener('load',scheduleMeasure,{once:true});
-  document.addEventListener('load',event=>{
-    if(event.target instanceof HTMLImageElement)scheduleMeasure();
-  },true);
-  if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
-  scheduleMeasure();
+  addEventListener('resize',()=>{
+    maxScroll=Math.max(0,contentHeight-window.innerHeight);
+    scheduleUpdate();
+  },{passive:true});
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(entries=>{
+      const entry=entries[entries.length-1];
+      if(entry)setContentHeight(entry.contentRect.height);
+    });
+    observer.observe(document.body);
+  }else{
+    const measure=()=>setContentHeight(document.documentElement.scrollHeight);
+    addEventListener('load',measure,{once:true});
+    addEventListener('resize',measure,{passive:true});
+    requestAnimationFrame(measure);
+  }
 }
 
 $$('.faq-q').forEach(question=>question.addEventListener('click',()=>{
@@ -212,9 +216,9 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
   const downButton=controls.querySelector('#scrollDownBtn');
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const behavior=reduceMotion?'auto':'smooth';
+  let contentHeight=0;
   let maxScroll=0;
   let updateFramePending=false;
-  let measureFramePending=false;
   const update=()=>{
     updateFramePending=false;
     const current=window.scrollY||document.documentElement.scrollTop;
@@ -222,9 +226,9 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
     topButton.hidden=current<80;
     downButton.hidden=maxScroll-current<80;
   };
-  const measure=()=>{
-    measureFramePending=false;
-    maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  const setContentHeight=height=>{
+    contentHeight=height;
+    maxScroll=Math.max(0,contentHeight-window.innerHeight);
     update();
   };
   const scheduleUpdate=()=>{
@@ -232,21 +236,25 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
     updateFramePending=true;
     requestAnimationFrame(update);
   };
-  const scheduleMeasure=()=>{
-    if(measureFramePending)return;
-    measureFramePending=true;
-    requestAnimationFrame(measure);
-  };
   topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior}));
   downButton.addEventListener('click',()=>window.scrollTo({top:maxScroll,behavior}));
   window.addEventListener('scroll',scheduleUpdate,{passive:true});
-  window.addEventListener('resize',scheduleMeasure,{passive:true});
-  window.addEventListener('load',scheduleMeasure,{once:true});
-  document.addEventListener('load',event=>{
-    if(event.target instanceof HTMLImageElement)scheduleMeasure();
-  },true);
-  if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
-  scheduleMeasure();
+  window.addEventListener('resize',()=>{
+    maxScroll=Math.max(0,contentHeight-window.innerHeight);
+    scheduleUpdate();
+  },{passive:true});
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(entries=>{
+      const entry=entries[entries.length-1];
+      if(entry)setContentHeight(entry.contentRect.height);
+    });
+    observer.observe(document.body);
+  }else{
+    const measure=()=>setContentHeight(document.documentElement.scrollHeight);
+    window.addEventListener('load',measure,{once:true});
+    window.addEventListener('resize',measure,{passive:true});
+    requestAnimationFrame(measure);
+  }
 })();
 
 /* Progressive "Load more" for the Hugo-paginated article archive. */
