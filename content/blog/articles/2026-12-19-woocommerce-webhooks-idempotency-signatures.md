@@ -1,5 +1,5 @@
 ---
-date: "2026-12-19T23:55:00+00:00"
+date: "2026-12-19T09:10:00+00:00"
 title: "تأمين Webhooks في WooCommerce ومنع معالجة الطلب مرتين"
 description: "تحقق من توقيع Webhooks في WooCommerce، وصمم استقبالاً آمناً قابلاً لإعادة المحاولة مع Idempotency وسجل تسليم واضح."
 url: "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html"
