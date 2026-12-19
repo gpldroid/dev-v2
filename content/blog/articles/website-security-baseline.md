@@ -34,11 +34,10 @@ tags: ["Website Security", "OWASP", "Access Control", "HTTPS", "Backup", "File U
 <h2>أدلة عملية مرتبطة</h2>
 <p>يمكن تحويل خط الأساس إلى ضوابط أكثر تحديداً عبر [تأمين اعتماديات المشروع البرمجية](/blog/articles/2026-12-19-dependency-supply-chain-security/)، و[تأمين رفع الملفات في تطبيقات الويب](/blog/articles/2026-12-19-secure-file-upload-validation-storage/)، و[حماية تطبيقات الويب من CSRF](/blog/articles/2026-12-19-csrf-protection-web-applications/)، و[منع ثغرات IDOR في التطبيقات](/blog/articles/2026-12-19-preventing-id-or-id-authorization-flaws/)، و[الوقاية من هجمات SSRF](/blog/articles/2026-12-19-ssrf-prevention-server-side-requests/).</p>
 
-<h2>مراجع رسمية</h2>
-<ul>
-<li><a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a> — فئات المخاطر الشائعة في تطبيقات الويب.</li>
-<li><a href="https://cheatsheetseries.owasp.org/">OWASP Cheat Sheet Series</a> — إرشادات تطبيقية لضوابط المصادقة والمدخلات والجلسات والملفات.</li>
-<li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a> — إطار لإدارة مخاطر الأمن السيبراني.</li>
-</ul>
+## مراجع رسمية
+
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/) — فئات المخاطر الشائعة في تطبيقات الويب.
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) — إرشادات تطبيقية لضوابط المصادقة والمدخلات والجلسات والملفات.
+- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) — إطار لإدارة مخاطر الأمن السيبراني.
 
 <h2>الخلاصة</h2><p>خط أساس الأمان يجمع بين الوقاية والكشف والتعافي. نفذ الضوابط المناسبة لطبيعة التطبيق، واختبرها دورياً ولا تعتبر وجود إضافة أمنية وحده دليلاً على حماية الموقع.</p>
