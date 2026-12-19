@@ -1,3 +1,14 @@
+## 2026-12-19 — دفعة hreflang وHTTP Cache وWordPress Responsive Images
+
+- إضافة ثلاثة مقالات جديدة:
+  - hreflang للمواقع متعددة اللغات وتنسيق الإشارات المتبادلة مع canonical وSitemap.
+  - Cache-Control وETag وLast-Modified و304 Not Modified للمتصفح وShared Cache.
+  - صور WordPress المتجاوبة باستخدام srcset وsizes وWebP وAVIF وإعداد أحجام الصور.
+- فُحصت الموضوعات مقابل جرد المقالات الحالية لتجنب تكرار تدقيق SEO العام، وقواعد Cloudflare Cache، وتشخيص أداء WordPress.
+- أضيفت أمثلة HTML وHTTP وPHP، وجداول تحقق، وثلاثة روابط داخلية على الأقل ومراجع رسمية لكل موضوع.
+- تحديث جرد المقالات والتصنيف وخارطة الطريق من 117 إلى 120 مقالاً.
+- الفحوص والدمج والنشر تسجل بعد نتائج GitHub Actions؛ لا تعتبر الدفعة منشورة قبل نجاحها.
+
 ## 2026-12-19 — دمج ونشر دفعة Source Maps وGA4 UTM وWooCommerce Webhooks
 
 - تم دمج PR #190 إلى `main` باستخدام Squash Merge.
