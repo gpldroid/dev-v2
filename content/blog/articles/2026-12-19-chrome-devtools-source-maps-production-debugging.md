@@ -1,5 +1,5 @@
 ---
-date: "2026-12-19T23:45:00+00:00"
+date: "2026-12-19T09:00:00+00:00"
 title: "تصحيح أخطاء JavaScript في الإنتاج باستخدام Source Maps"
 description: "تعلم إعداد Source Maps بأمان وربط ملفات JavaScript المصغرة بالمصدر الأصلي، وتشخيص أخطاء الإنتاج عبر Chrome DevTools دون كشف الشيفرة الحساسة."
 url: "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html"
