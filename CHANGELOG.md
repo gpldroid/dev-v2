@@ -1,3 +1,13 @@
+## [2026-12-19] — نشر دفعة hreflang وHTTP Cache وWordPress Images
+
+- دمج PR #192 إلى `main` بالـ commit `6fbf3ba4b408d0605a5001abecd0461005630ad1`.
+- نشر ثلاثة مقالات عن hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
+- إجمالي المقالات: 120، وسجل التصنيف متطابق مع ملفات Markdown.
+- Site Quality وHugo build وAccessibility وSEO وJSON-LD وGitHub Pages deployment وLighthouse: نجاح.
+- Lighthouse الحي: الهاتف 80، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100 على الجهازين.
+- Search Console لم يتعرف على عناوين المقالات الستة الأخيرة حتى الآن؛ sitemap.php القديمة ما زالت الوحيدة المسجلة.
+- PR #193 يضيف التحقق من المقالات الثلاثة الجديدة في اختبارات ما بعد النشر.
+
 ## [2026-12-19] — دفعة hreflang وHTTP Caching وصور WordPress
 
 - إضافة دليل تنفيذ hreflang للمواقع متعددة اللغات مع قواعد Google للنسخ المتبادلة وcanonical وSitemap.
