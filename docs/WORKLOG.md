@@ -1,3 +1,13 @@
+## 2026-12-19 — إعداد دفعة Core Web Vitals (INP وLCP وCLS)
+
+- إنشاء ثلاثة أدلة عربية مستقلة ضمن أدوات المطورين: تشخيص INP واستجابة التفاعلات، أولوية تحميل صورة LCP والصور المتجاوبة، وتشخيص CLS واستقرار التخطيط.
+- مراجعة التداخل مع مقال Chrome DevTools Performance وNetwork Waterfall وقائمة أداء الموقع وتشخيص WordPress؛ ركزت المقالات الجديدة على المراحل التشخيصية لكل مقياس.
+- إضافة أمثلة عملية وجداول وثلاثة روابط داخلية وثلاثة مراجع رسمية لكل مقال.
+- توسيع مدقق جودة المقالات للتعرف على Core Web Vitals وINP وLCP وCLS وfetchpriority وsrcset وaspect-ratio.
+- إضافة فحوص ما بعد النشر للتحقق من المقالات الثلاثة في Sitemap واستجابة صفحاتها ووجود recommended-title.
+- تحديث جرد المقالات وسجل التصنيف من 117 إلى 120، ورفع محور أدوات المطورين من 9 إلى 12.
+- الدفعة على الفرع `content/core-web-vitals-diagnostic-guides-2026-12`؛ لا تعد منشورة حتى نجاح CI وHugo وAccessibility وSmoke Tests.
+
 ## 2026-12-19 — دمج ونشر دفعة Source Maps وGA4 UTM وWooCommerce Webhooks
 
 - تم دمج PR #190 إلى `main` باستخدام Squash Merge.
