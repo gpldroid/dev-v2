@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-19 — commit `63e4d83f4c4e03f03edc86eeceffc6643ca91e5e` منشور ومتحقق  
+**آخر تحديث:** 2026-12-19 — commit `6fbf3ba4b408d0605a5001abecd0461005630ad1` منشور ومتحقق  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -23,7 +23,7 @@
 
 ## تصنيفات المقالات
 
-- تضم المكتبة 117 مقالاً منشوراً في ثمانية محاور تحريرية، لكل مقال تصنيف رئيسي واحد. آخر دفعة أضافت أدلة Source Maps وGA4 UTM وWooCommerce Webhooks ضمن PR #190.
+- تضم المكتبة 120 مقالاً منشوراً في ثمانية محاور تحريرية، لكل مقال تصنيف رئيسي واحد. آخر دفعتين أضافتا أدلة Source Maps وGA4 UTM وWooCommerce Webhooks، ثم hreflang وHTTP Cache وWordPress Responsive Images عبر PR #190 وPR #192.
 - صفحات المحاور تستخدم مسارات إنجليزية ثابتة، وأرشيفات التصنيفات القديمة تحول إلى المحاور الجديدة أو إلى صفحة التصنيفات العامة.
 - لم تتغير روابط المقالات الدائمة أو أسماء ملفاتها.
 - مدقق .github/scripts/validate_article_taxonomy.py يتحقق من مطابقة Front Matter لسجل mapping ومن صفحات الأرشيف والتحويلات بعد بناء Hugo.
@@ -55,40 +55,50 @@
 
 ## آخر فحص بناء ونشر — 2026-12-19
 
-**النسخة المنشورة:** commit `63e4d83f4c4e03f03edc86eeceffc6643ca91e5e` على `main`، بعد دمج PR #190.
+**النسخة المنشورة:** commit `6fbf3ba4b408d0605a5001abecd0461005630ad1` على `main`، بعد دمج PR #192.
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + post-deploy smoke tests + Lighthouse على النطاق الحي | [50554967709](https://github.com/gpldroid/dev-v2/actions/runs/50554967709) | نجاح |
-| Site Quality (HTML/SEO/PWA/JavaScript/Python) | [50554967677](https://github.com/gpldroid/dev-v2/actions/runs/50554967677) | نجاح |
-| إنشاء الإصدار | [50554967713](https://github.com/gpldroid/dev-v2/actions/runs/50554967713) | نجاح |
+| Hugo build + GitHub Pages deployment + post-deploy smoke tests + Lighthouse على النطاق الحي | [50556107435](https://github.com/gpldroid/dev-v2/actions/runs/50556107435) | نجاح |
+| Site Quality (HTML/SEO/PWA/JavaScript/Python) | [50556107387](https://github.com/gpldroid/dev-v2/actions/runs/50556107387) | نجاح |
+| إنشاء الإصدار | [50556107384](https://github.com/gpldroid/dev-v2/actions/runs/50556107384) | نجاح |
 
-### دفعة المحتوى — PR #190
+### دفعتا المحتوى PR #190 وPR #192
 
-- أضيفت ثلاثة مقالات جديدة: Source Maps وتصحيح JavaScript في الإنتاج، حوكمة UTM في GA4، وموثوقية WooCommerce Webhooks.
-- أصبح إجمالي المقالات 117، وسجل التصنيف يحتوي 117 مدخلاً مطابقاً لملفات Markdown.
-- تم توسيع اختبارات النشر لتتحقق من وجود المقالات الثلاثة في `sitemap.xml` واستجابة صفحاتها وظهور علامة المقال الموصى به.
-- تم دمج PR #190 ونشره بنجاح؛ جميع فحوص Site Quality وHugo وSEO وJSON-LD وAccessibility وSmoke Tests ناجحة.
+- PR #190 أضاف Source Maps وGA4 UTM وWooCommerce Webhooks.
+- PR #192 أضاف hreflang للمواقع متعددة اللغات، وHTTP Cache-Control وETag، وتحسين صور WordPress عبر srcset وsizes وWebP/AVIF.
+- إجمالي المقالات: 120؛ سجل التصنيف يحتوي 120 مدخلاً مطابقاً لملفات Markdown.
+- Hugo تحقق من صفحات الأرشيف والتصنيفات والروابط وSEO وJSON-LD وAccessibility.
+- اختبارات النشر السابقة كانت تتحقق من روابط مقالات PR #190؛ أضيف في PR #193 فحص حي للمقالات الثلاثة الجديدة من PR #192 داخل Sitemap واستجابة الصفحات وعلامة recommended-title.
 
 ### نتائج Lighthouse على النطاق الحي
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
-| الأداء | 86 | 98 |
+| الأداء | 80 | 98 |
 | سهولة الوصول | 100 | 100 |
 | أفضل الممارسات | 100 | 100 |
 | SEO | 100 | 100 |
 
-- الهاتف: FCP ‏1.7s، LCP ‏4.0s، TBT ‏30ms، CLS ‏0، Speed Index ‏2.3s.
+- الهاتف: FCP ‏2.0s، LCP ‏4.1s، TBT ‏240ms، CLS ‏0، Speed Index ‏2.7s.
 - الحاسوب: FCP ‏0.5s، LCP ‏1.1s، TBT ‏0ms، CLS ‏0، Speed Index ‏0.7s.
-- جميع حدود Lighthouse اجتازت الاختبار على النطاق الحي. نتائج PR #190 قبل الدمج كانت: الهاتف 76، الحاسوب 98، والوصول وSEO وأفضل الممارسات 100 على الجهازين.
+- اجتازت جميع الحدود المطلوبة في Lighthouse على النطاق الحي.
+
+### حالة Google Search Console والإجراء المتبقي
+
+- الخاصية: `sc-domain:larache.xyz`.
+- لا تزال Search Console تعرض `https://larache.xyz/sitemap.php` فقط؛ آخر إرسال 2025-07-07 وآخر تنزيل 2025-04-01.
+- الخريطة القديمة تعرض 233 رابط web مرسلاً و0 مفهرس، ورابطَي صور و0 مفهرس، و6 تحذيرات و0 أخطاء.
+- فُحصت المقالات الست الجديدة من PR #190 وPR #192؛ نتيجة URL Inspection لكل منها: Google لم يتعرف على عنوان URL حتى وقت الفحص.
+- `robots.txt` يعلن `https://larache.xyz/sitemap.xml`، وبناء Hugo والنشر يثبتان وجود الروابط في Sitemap.
+- **الإجراء المطلوب من مالك الموقع:** إرسال `https://larache.xyz/sitemap.xml` يدوياً من Search Console. موصل القراءة لا يدعم إرسال Sitemap أو طلب الفهرسة.
+- نجاح HTTP أو ظهور الرابط في Sitemap لا يعني أن Google اكتشفه أو فهرسه.
 
 ### إصلاحات الوصول وتحسين الأداء السابقة
 
 - PR #183 أصلح 29 checkbox غير معنونة في أربع مقالات، وPR #184 أصلح 15 أخرى في مقالتين؛ الإجمالي 44 في ست مقالات دون تعطيل فحوص الوصول.
-- PR #186 حسّن شريط تقدم التمرير باستخدام `requestAnimationFrame` و`transform: scaleX()` مع تجنب قراءات التخطيط المتكررة.
+- PR #186 حسّن شريط تقدم التمرير باستخدام `requestAnimationFrame` و`transform: scaleX()`.
 - PR #188 ثبّت فحص Lighthouse للهاتف باستخدام وسيط ثلاث قياسات دون خفض الحدود.
-- ظلت اختبارات الوصول وSEO وJSON-LD والنشر ناجحة بعد هذه التغييرات.
 
 ## صفحة 404 والهيكل المشترك
 
