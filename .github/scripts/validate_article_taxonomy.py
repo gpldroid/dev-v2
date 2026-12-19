@@ -78,7 +78,7 @@ def read_mapping() -> dict[str, str]:
     }
 
 
-def validate_source() -> tuple[Counter[str], list[tuple[str, str]]]:
+def validate_source() -> tuple[Counter[str], list[Path]]:
     files = sorted(ARTICLE_DIR.glob("*.md"))
     mapping = read_mapping()
     names = {path.name for path in files}
