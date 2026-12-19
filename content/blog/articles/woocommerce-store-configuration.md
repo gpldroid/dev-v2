@@ -4,7 +4,7 @@ title: "إعداد WooCommerce من المنتجات إلى إعدادات ال�
 description: "هيئ المنتجات والعملة والدفع والشحن ورسائل الطلبات."
 url: "/blog/articles/woocommerce-store-configuration.html"
 authors: ["عماد لمراني"]
-categories: ["WooCommerce"]
+categories: ["التجارة الإلكترونية"]
 images: ["/images/posts/woocommerce-store-configuration.webp"]
 type: blog
 draft: false

@@ -4,7 +4,7 @@ title: "تأمين موقع ويب بخطوات دفاعية قابلة للتح
 description: "قلل سطح الهجوم واحم الحسابات والبيانات والتبعيات."
 url: "/blog/articles/website-security-baseline.html"
 authors: ["عماد لمراني"]
-categories: ["الأمان والصيانة"]
+categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/website-security-baseline.webp"]
 type: blog
 draft: false

@@ -4,7 +4,7 @@ title: "جدولة صيانة الموقع دون تعطيل الزوار"
 description: "نظم التحديثات والفحوص والنسخ الاحتياطي ومراقبة التوافر."
 url: "/blog/articles/website-maintenance-schedule.html"
 authors: ["عماد لمراني"]
-categories: ["الأمان والصيانة"]
+categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/website-maintenance-schedule.webp"]
 type: blog
 draft: false
