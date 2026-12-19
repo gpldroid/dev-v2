@@ -87,14 +87,14 @@ if(progress){
   let framePending=false;
   const update=()=>{
     framePending=false;
-    const current=window.scrollY||document.documentElement.scrollTop;
+    const current=window.scrollY;
     const ratio=maxScroll>0?Math.min(1,Math.max(0,current/maxScroll)):0;
     progress.style.transform='scaleX('+ratio+')';
   };
   const setContentHeight=height=>{
     contentHeight=height;
     maxScroll=Math.max(0,contentHeight-window.innerHeight);
-    update();
+    scheduleUpdate();
   };
   const scheduleUpdate=()=>{
     if(framePending)return;
@@ -221,7 +221,7 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
   let updateFramePending=false;
   const update=()=>{
     updateFramePending=false;
-    const current=window.scrollY||document.documentElement.scrollTop;
+    const current=window.scrollY;
     controls.classList.toggle('visible',maxScroll>120);
     topButton.hidden=current<80;
     downButton.hidden=maxScroll-current<80;
@@ -229,7 +229,7 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
   const setContentHeight=height=>{
     contentHeight=height;
     maxScroll=Math.max(0,contentHeight-window.innerHeight);
-    update();
+    scheduleUpdate();
   };
   const scheduleUpdate=()=>{
     if(updateFramePending)return;
