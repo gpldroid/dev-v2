@@ -4,7 +4,7 @@ title: "اختيار استضافة ويب بناءً على احتياجات ا
 description: "قارن الموارد والدعم والنسخ الاحتياطي والتكلفة الكلية."
 url: "/blog/articles/choose-web-hosting-plan.html"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والدومينات"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/choose-web-hosting-plan.webp"]
 type: blog
 draft: false

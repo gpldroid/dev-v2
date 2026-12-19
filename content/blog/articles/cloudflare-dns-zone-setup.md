@@ -4,7 +4,7 @@ title: "إعداد DNS في Cloudflare دون تعطيل خدمات النطاق
 description: "راجع سجلات الموقع والبريد والتحقق قبل تغيير Nameservers."
 url: "/blog/articles/cloudflare-dns-zone-setup.html"
 authors: ["عماد لمراني"]
-categories: ["Cloudflare"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/cloudflare-dns-zone-setup.webp"]
 type: blog
 draft: false

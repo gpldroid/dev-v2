@@ -4,7 +4,7 @@ title: "إدارة منطقة DNS عند استخدام أكثر من خدمة"
 description: "وثّق سجلات الموقع والبريد والتحقق وخدمات الطرف الثالث."
 url: "/blog/articles/dns-management-multiple-services.html"
 authors: ["عماد لمراني"]
-categories: ["Hosting وDNS"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/dns-management-multiple-services.webp"]
 type: blog
 draft: false

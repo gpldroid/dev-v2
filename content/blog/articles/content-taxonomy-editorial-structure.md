@@ -4,7 +4,7 @@ title: "بناء تصنيفات ومجموعات محتوى تمنع الفوض�
 description: "صمم تصنيفات ووسوماً تساعد القارئ وتحد من صفحات الأرشيف المتشابهة."
 url: "/blog/articles/content-taxonomy-editorial-structure.html"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى"]
+categories: ["إدارة المحتوى والمنصات"]
 images: ["/images/posts/content-taxonomy-editorial-structure.webp"]
 type: blog
 draft: false

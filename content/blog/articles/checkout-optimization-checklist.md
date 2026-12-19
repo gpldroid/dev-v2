@@ -4,7 +4,7 @@ title: "تقليل خطوات إتمام الطلب ومعالجة أسباب ت
 description: "اختبر رحلة الدفع واكتشف العوائق التي تمنع إكمال الطلب."
 url: "/blog/articles/checkout-optimization-checklist.html"
 authors: ["عماد لمراني"]
-categories: ["المتاجر الإلكترونية"]
+categories: ["التجارة الإلكترونية"]
 images: ["/images/posts/checkout-optimization-checklist.webp"]
 type: blog
 draft: false
