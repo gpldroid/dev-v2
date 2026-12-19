@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a reproducible inventory of Hugo blog articles using Python stdlib only."""
+"""Generate a reproducible Hugo article inventory using Python's standard library."""
 import argparse
 import ast
 import difflib
@@ -8,8 +8,8 @@ from collections import defaultdict
 from pathlib import Path
 
 
-def get_front_matter(text):
-    match = re.match(r"^---\s*\n(.*?)\n---\s*(?:\n|$)", text, re.S)
+def get_front_matter(content):
+    match = re.match(r"^---\s*\n(.*?)\n---\s*(?:\n|$)", content, re.S)
     return match.group(1) if match else ""
 
 
@@ -20,7 +20,7 @@ def get_scalar(block, key):
     value = match.group(1).strip()
     try:
         parsed = ast.literal_eval(value)
-        return parsed if isinstance(parsed, str) else value
+        return parsed if isinstance(parsed, (str, bool, int, float)) else value
     except (ValueError, SyntaxError):
         return value.strip("\"'")
 
@@ -47,48 +47,97 @@ def get_list(block, key):
                 break
             item = re.match(r"^\s+-\s+(.+?)\s*$", following)
             if item:
-                result.append(item.group(1).strip("\"'"))
+                result.append(item.group(1).strip().strip("\"'"))
         return result
     return []
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--target-per-category", type=int, default=20)
     args = parser.parse_args()
-    files = sorted((args.root / "content/blog/articles").glob("*.md"))
+    if args.target_per_category < 1:
+        parser.error("--target-per-category must be at least 1")
+
+    article_dir = args.root / "content/blog/articles"
+    files = sorted(article_dir.glob("*.md"))
     categories = defaultdict(list)
     titles = []
     missing = []
+    status_counts = defaultdict(int)
+    multi_category = []
+    no_front_matter = []
+
     for path in files:
         content = path.read_text(encoding="utf-8")
         front = get_front_matter(content)
         title = get_scalar(front, "title") or path.stem
-        assigned = get_list(front, "categories") or ["غير مصنف"]
+        assigned = get_list(front, "categories")
+        if not assigned:
+            assigned = ["غير مصنف"]
+        if len(assigned) > 1:
+            multi_category.append(path.relative_to(args.root).as_posix())
+        draft = get_scalar(front, "draft")
+        if draft is False or str(draft).lower() == "false":
+            status = "منشور (draft: false)"
+        elif draft is True or str(draft).lower() == "true":
+            status = "مسودة (draft: true)"
+        else:
+            status = "حالة غير محددة"
+        status_counts[status] += 1
+
         body = re.sub(r"^---\s*\n.*?\n---\s*", "", content, count=1, flags=re.S)
         words = len(re.findall(r"\S+", body))
+        relative = path.relative_to(args.root).as_posix()
         titles.append((path.name, title))
-        if not front or not get_scalar(front, "title"):
-            missing.append(path.relative_to(args.root).as_posix())
+        if not front:
+            no_front_matter.append(relative)
+        if not front or not get_scalar(front, "title") or not get_scalar(front, "url"):
+            missing.append(relative)
         for category in assigned:
-            categories[category].append((path.name, title, words))
+            categories[category].append((path.name, title, words, status))
 
     lines = [
-        "# جرد المقالات المنشور آلياً", "",
-        "- عدد ملفات المقالات: **" + str(len(files)) + "**",
-        "- عدد التصنيفات: **" + str(len(categories)) + "**",
-        "- ملفات تحتاج مراجعة Front Matter: **" + str(len(missing)) + "**", "",
-        "## التوزيع حسب التصنيف", "",
-        "| التصنيف | عدد المقالات |", "|---|---:|"
+        "# جرد المقالات — خط الأساس",
+        "",
+        "> تقرير آلي قابل لإعادة التوليد من ملفات Markdown في `content/blog/articles/`. لا يغيّر هذا التقرير التصنيفات أو روابط الموقع.",
+        "",
+        "## الملخص",
+        "",
+        f"- ملفات Markdown: **{len(files)}**",
+        f"- التصنيفات الحالية: **{len(categories)}**",
+        f"- المقالات المنشورة وفق `draft: false`: **{status_counts['منشور (draft: false)']}**",
+        f"- المسودات وفق `draft: true`: **{status_counts['مسودة (draft: true)']}**",
+        f"- ملفات بحالة نشر غير محددة: **{status_counts['حالة غير محددة']}**",
+        f"- ملفات تحتاج مراجعة Front Matter أو URL: **{len(missing)}**",
+        f"- ملفات بلا Front Matter: **{len(no_front_matter)}**",
+        f"- ملفات تحمل أكثر من تصنيف: **{len(multi_category)}**",
+        f"- الهدف التحريري لكل تصنيف: **{args.target_per_category} مقالاً**",
+        "",
+        "## التوزيع والفجوة إلى 20 مقالاً",
+        "",
+        "| التصنيف الحالي | المقالات | المتبقي للوصول إلى 20 |",
+        "|---|---:|---:|",
     ]
+    total_gap = 0
     for category, entries in sorted(categories.items(), key=lambda item: (-len(item[1]), item[0])):
-        lines.append("| " + category + " | " + str(len(entries)) + " |")
-    lines += ["", "## فهرس المقالات", ""]
+        gap = max(0, args.target_per_category - len(entries))
+        total_gap += gap
+        lines.append(f"| {category} | {len(entries)} | {gap} |")
+    lines += [
+        "",
+        f"- مجموع الفجوات الحسابية عبر التصنيفات الحالية: **{total_gap}** مقالة.",
+        "- هذا المجموع يفترض الإبقاء على أسماء التصنيفات الحالية كما هي؛ لا يُعد توصية بتوسيع 21 تصنيفاً منفصلاً قبل مراجعة بنية التصنيف.",
+        "",
+        "## فهرس المقالات حسب التصنيف",
+        "",
+    ]
     for category, entries in sorted(categories.items()):
-        lines += ["### " + category, ""]
-        for filename, title, words in entries:
-            lines.append("- " + title + " — " + filename + " — " + str(words) + " كلمة تقريباً")
+        lines += [f"### {category}", ""]
+        for filename, title, words, status in entries:
+            lines.append(f"- {title} — `{filename}` — {words} كلمة تقريباً — {status}")
         lines.append("")
 
     normalized = defaultdict(list)
@@ -98,7 +147,7 @@ def main():
     exact = [items for items in normalized.values() if len(items) > 1]
     if exact:
         for items in exact:
-            lines.append("- عناوين متطابقة: " + "؛ ".join(name + " (" + title + ")" for name, title in items))
+            lines.append("- عناوين متطابقة: " + "؛ ".join(f"{name} ({title})" for name, title in items))
     else:
         lines.append("- لا توجد عناوين متطابقة حرفياً بعد تطبيع المسافات.")
     similar = []
@@ -109,12 +158,18 @@ def main():
                 similar.append((score, file_a, title_a, file_b, title_b))
     lines.append("")
     for score, file_a, title_a, file_b, title_b in sorted(similar, reverse=True):
-        lines.append("- تشابه عنواني " + str(round(score * 100)) + "%: " + file_a + " (" + title_a + ") / " + file_b + " (" + title_b + ")")
+        lines.append(f"- تشابه عنواني {round(score * 100)}%: {file_a} ({title_a}) / {file_b} ({title_b})")
     if not similar:
         lines.append("- لم يرصد الفحص النصي البسيط أزواجاً فوق العتبة.")
-    lines += ["", "> هذا فحص للعنوان والبيانات الوصفية فقط؛ لا يثبت أصالة النص ولا يكشف التداخل الدلالي في المتن.", ""]
+    lines += [
+        "",
+        "> فحص التشابه يعتمد على العناوين فقط؛ لا يثبت أصالة المتن ولا يكشف التداخل الدلالي. يلزم تدقيق تحريري قبل اعتماد موضوع جديد.",
+        "",
+    ]
     if missing:
-        lines += ["## ملفات تحتاج مراجعة", ""] + ["- " + item for item in missing] + [""]
+        lines += ["## ملفات تحتاج مراجعة", ""] + [f"- `{item}`" for item in missing] + [""]
+    if multi_category:
+        lines += ["## ملفات متعددة التصنيفات", ""] + [f"- `{item}`" for item in multi_category] + [""]
     report = "\n".join(lines)
     if args.output:
         target = args.output if args.output.is_absolute() else args.root / args.output
