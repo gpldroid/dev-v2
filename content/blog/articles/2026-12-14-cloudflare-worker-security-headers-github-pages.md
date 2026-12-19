@@ -4,7 +4,7 @@ title: "إضافة ترويسات الأمان إلى GitHub Pages عبر Cloudf
 description: "طبّق ترويسات HTTP على موقع ثابت مستضاف في GitHub Pages عبر Worker، مع اختبار CSP وحدود النشر وخطة تراجع."
 url: "/blog/articles/2026-12-14-cloudflare-worker-security-headers-github-pages.html"
 authors: ["عماد لمراني"]
-categories: ["الخدمات والمنصات"]
+categories: ["أمن المواقع والتطبيقات"]
 tags: ["Cloudflare Workers", "GitHub Pages", "Security Headers", "CSP", "أمان المواقع"]
 type: blog
 draft: false
