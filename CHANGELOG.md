@@ -1,3 +1,12 @@
+## [2026-12-19] — دفعة hreflang وHTTP Caching وصور WordPress
+
+- إضافة دليل تنفيذ hreflang للمواقع متعددة اللغات مع قواعد Google للنسخ المتبادلة وcanonical وSitemap.
+- إضافة دليل HTTP Cache-Control وETag وLast-Modified و304 لتصميم سياسات تخزين آمنة للمتصفح وCDN.
+- إضافة دليل تحسين صور WordPress عبر srcset وsizes وWebP وAVIF وأحجام الصور والنص البديل.
+- الموضوعات موزعة على SEO والبنية التحتية وإدارة المحتوى، مع أمثلة وجداول وروابط داخلية ومراجع رسمية.
+- تحديث سجل التصنيفات والجرد وخارطة الطريق وسجل العمل من 117 إلى 120 مقالاً.
+- يجب اجتياز فحوص المقالات والتصنيف وبناء Hugo وSEO وJSON-LD وAccessibility وLighthouse قبل الدمج والنشر.
+
 ## [2026-12-19] — نشر دفعة Source Maps وGA4 UTM وWooCommerce Webhooks
 
 - دمج PR #190 إلى `main` بالـ commit `63e4d83f4c4e03f03edc86eeceffc6643ca91e5e`.
