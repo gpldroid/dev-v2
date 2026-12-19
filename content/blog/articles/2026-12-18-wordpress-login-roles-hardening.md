@@ -4,7 +4,7 @@ title: "تأمين WordPress: حماية تسجيل الدخول والصلاح�
 description: "خطوات عملية لتقوية WordPress عبر الحسابات والصلاحيات وتحديثات الدخول والنسخ الاحتياطي دون تعطيل إدارة الموقع."
 url: "/blog/articles/2026-12-18-wordpress-login-roles-hardening.html"
 authors: ["عماد لمراني"]
-categories: ["WordPress"]
+categories: ["أمن المواقع والتطبيقات"]
 tags: ["WordPress Security", "تسجيل الدخول", "الصلاحيات", "Hardening", "النسخ الاحتياطي"]
 type: blog
 draft: false

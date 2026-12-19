@@ -4,7 +4,7 @@ title: "تأمين REST API: المصادقة والصلاحيات وCORS وحد
 description: "دليل تطبيقي لتأمين واجهات REST API عبر التحقق من الهوية والصلاحيات وCORS وRate Limiting والتحقق من الطلبات."
 url: "/blog/articles/2026-12-18-rest-api-security-auth-cors-rate-limiting.html"
 authors: ["عماد لمراني"]
-categories: ["أمن تطبيقات الويب"]
+categories: ["أمن المواقع والتطبيقات"]
 tags: ["REST API", "API Security", "Authentication", "Authorization", "CORS", "Rate Limiting"]
 type: blog
 draft: false
