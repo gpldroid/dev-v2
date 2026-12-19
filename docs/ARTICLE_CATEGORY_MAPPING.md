@@ -1,0 +1,148 @@
+# سجل تصنيف المقالات — مراجعة على مستوى الملفات
+
+**الحالة:** خريطة تنفيذ مقترحة للمراجعة، وليست ترحيلاً مطبقاً على Front Matter.
+**المرجع:** `main` بعد دمج مقترح التصنيفات في PR #171.
+**النطاق:** جميع ملفات Markdown الـ99 في `content/blog/articles/`.
+
+## قواعد القرار
+
+- تصنيف رئيسي واحد لكل مقال، ويُختار وفق السؤال الأساسي الذي يجيب عنه المقال، لا وفق المنتج أو التقنية المذكورة عرضاً.
+- تبقى الوسوم التفصيلية مناسبة لأسماء المنصات والتقنيات الفرعية.
+- لا يتغير `url` أو اسم الملف أو `slug` نتيجة هذه الخريطة.
+- المقالات المتعلقة بالأمان تُسند إلى محور الأمن عندما تكون غايتها الأساسية حماية أو تقليل مخاطر؛ أما مقالات إعداد DNS أو الاستضافة أو النشر فتبقى ضمن البنية التحتية.
+- إعداد Search Console وقياس أداء نتائج البحث يبقى ضمن SEO وظهور المواقع؛ أما تصميم القياس السلوكي والتحويلات عبر GA4 فيبقى ضمن التحليلات.
+- هذه الخريطة تضع بعض المقالات التقنية العامة مثل REST API وPHP sessions ضمن التطوير عندما يكون التركيز بناء التطبيق، بينما مقالات الهجوم/الدفاع الصريحة ضمن الأمن.
+
+## التوزيع بعد التصنيف المقترح
+
+| المحور | عدد المقالات الحالية | الفجوة الحسابية إلى 20 |
+|---|---:|---:|
+| تطوير الويب والبرمجة | 23 | 0 |
+| أدوات المطورين | 3 | 17 |
+| SEO وظهور المواقع | 13 | 7 |
+| الاستضافة والنطاقات والبنية التحتية | 15 | 5 |
+| أمن المواقع والتطبيقات | 22 | 0 |
+| التجارة الإلكترونية | 8 | 12 |
+| إدارة المحتوى والمنصات | 13 | 7 |
+| التحليلات وقياس الأداء | 2 | 18 |
+| **الإجمالي** | **99** | **66** |
+
+> الفجوة حسابية وليست توصية بكتابة عدد ثابت من المقالات. يجب تقييم جودة التغطية والبحث عن التكرار قبل اعتماد أي موضوع جديد.
+
+## الخريطة الفردية
+
+| الملف | المحور المقترح |
+|---|---|
+| `2026-12-14-blogger-custom-robots-meta-tags.md` | SEO وظهور المواقع |
+| `2026-12-14-blogger-seo-setup.md` | SEO وظهور المواقع |
+| `2026-12-14-blogger-speed-optimization.md` | إدارة المحتوى والمنصات |
+| `2026-12-14-blogger-template-backup-safe-update.md` | إدارة المحتوى والمنصات |
+| `2026-12-14-chrome-devtools-network-waterfall-debugging.md` | أدوات المطورين |
+| `2026-12-14-cloudflare-worker-security-headers-github-pages.md` | أمن المواقع والتطبيقات |
+| `2026-12-14-content-calendar-for-small-business.md` | SEO وظهور المواقع |
+| `2026-12-14-content-refresh-prioritization-audit.md` | SEO وظهور المواقع |
+| `2026-12-14-developer-tools-browser-workflow.md` | أدوات المطورين |
+| `2026-12-14-ecommerce-store-readiness.md` | التجارة الإلكترونية |
+| `2026-12-14-github-actions-hugo-quality-gates.md` | أدوات المطورين |
+| `2026-12-14-internal-linking-strategy.md` | SEO وظهور المواقع |
+| `2026-12-14-local-seo-service-area-pages.md` | SEO وظهور المواقع |
+| `2026-12-14-static-site-or-cms.md` | تطوير الويب والبرمجة |
+| `2026-12-14-structured-data-practical-guide.md` | SEO وظهور المواقع |
+| `2026-12-14-technical-seo-audit.md` | SEO وظهور المواقع |
+| `2026-12-14-web-hosting-selection.md` | الاستضافة والنطاقات والبنية التحتية |
+| `2026-12-14-website-forms-accessibility-validation.md` | تطوير الويب والبرمجة |
+| `2026-12-14-website-launch-testing.md` | تطوير الويب والبرمجة |
+| `2026-12-14-website-performance-checklist.md` | تطوير الويب والبرمجة |
+| `2026-12-14-website-security-basics.md` | أمن المواقع والتطبيقات |
+| `2026-12-14-website-uptime-monitoring-incident-runbook.md` | الاستضافة والنطاقات والبنية التحتية |
+| `2026-12-14-wordpress-staging-release-rollback.md` | إدارة المحتوى والمنصات |
+| `2026-12-18-cloudflare-waf-rate-limiting-practical.md` | أمن المواقع والتطبيقات |
+| `2026-12-18-content-security-policy-csp-report-only-nonce.md` | أمن المواقع والتطبيقات |
+| `2026-12-18-css-architecture-cascade-specificity-variables.md` | تطوير الويب والبرمجة |
+| `2026-12-18-css-container-queries-responsive-components.md` | تطوير الويب والبرمجة |
+| `2026-12-18-javascript-debugging-chrome-devtools-console-breakpoints.md` | تطوير الويب والبرمجة |
+| `2026-12-18-mysql-query-optimization-indexes-explain.md` | تطوير الويب والبرمجة |
+| `2026-12-18-nodejs-rest-api-design-validation-errors.md` | تطوير الويب والبرمجة |
+| `2026-12-18-nodejs-rest-api-testing-node-test-supertest.md` | تطوير الويب والبرمجة |
+| `2026-12-18-php-pdo-prepared-statements-transactions.md` | تطوير الويب والبرمجة |
+| `2026-12-18-php-sessions-authentication-authorization.md` | تطوير الويب والبرمجة |
+| `2026-12-18-rest-api-security-auth-cors-rate-limiting.md` | أمن المواقع والتطبيقات |
+| `2026-12-18-wordpress-login-roles-hardening.md` | أمن المواقع والتطبيقات |
+| `2026-12-19-csrf-protection-web-applications.md` | أمن المواقع والتطبيقات |
+| `2026-12-19-dependency-supply-chain-security.md` | أمن المواقع والتطبيقات |
+| `2026-12-19-nodejs-async-error-handling.md` | تطوير الويب والبرمجة |
+| `2026-12-19-nodejs-graceful-shutdown.md` | تطوير الويب والبرمجة |
+| `2026-12-19-nodejs-performance-event-loop-memory.md` | تطوير الويب والبرمجة |
+| `2026-12-19-nodejs-streams-backpressure.md` | تطوير الويب والبرمجة |
+| `2026-12-19-nodejs-worker-threads-cpu-tasks.md` | تطوير الويب والبرمجة |
+| `2026-12-19-preventing-id-or-id-authorization-flaws.md` | أمن المواقع والتطبيقات |
+| `2026-12-19-secure-file-upload-validation-storage.md` | أمن المواقع والتطبيقات |
+| `2026-12-19-ssrf-prevention-server-side-requests.md` | أمن المواقع والتطبيقات |
+| `blogger-archive-internal-links.md` | إدارة المحتوى والمنصات |
+| `blogger-custom-domain-dns-setup.md` | الاستضافة والنطاقات والبنية التحتية |
+| `blogger-editorial-blog-setup.md` | إدارة المحتوى والمنصات |
+| `checkout-optimization-checklist.md` | التجارة الإلكترونية |
+| `choose-content-management-system.md` | إدارة المحتوى والمنصات |
+| `choose-web-hosting-plan.md` | الاستضافة والنطاقات والبنية التحتية |
+| `cloudflare-cache-rules-practical.md` | الاستضافة والنطاقات والبنية التحتية |
+| `cloudflare-dns-zone-setup.md` | الاستضافة والنطاقات والبنية التحتية |
+| `cloudflare-ssl-mode-origin-security.md` | أمن المواقع والتطبيقات |
+| `content-taxonomy-editorial-structure.md` | إدارة المحتوى والمنصات |
+| `dns-management-multiple-services.md` | الاستضافة والنطاقات والبنية التحتية |
+| `dns-records-explained-for-site-owners.md` | الاستضافة والنطاقات والبنية التحتية |
+| `ecommerce-launch-plan.md` | التجارة الإلكترونية |
+| `ecommerce-product-catalog-structure.md` | التجارة الإلكترونية |
+| `editorial-content-update-workflow.md` | إدارة المحتوى والمنصات |
+| `ga4-measurement-plan-events.md` | التحليلات وقياس الأداء |
+| `github-pages-cloudflare-security-headers.md` | أمن المواقع والتطبيقات |
+| `github-pages-custom-domain-dns.md` | الاستضافة والنطاقات والبنية التحتية |
+| `github-pages-missing-assets-paths.md` | الاستضافة والنطاقات والبنية التحتية |
+| `github-pages-static-site-deployment.md` | الاستضافة والنطاقات والبنية التحتية |
+| `google-search-console-performance-analysis.md` | SEO وظهور المواقع |
+| `hostinger-email-domain-authentication.md` | الاستضافة والنطاقات والبنية التحتية |
+| `https-certificate-installation-checklist.md` | أمن المواقع والتطبيقات |
+| `internal-linking-strategy-for-content.md` | SEO وظهور المواقع |
+| `landing-page-analytics-analysis.md` | التحليلات وقياس الأداء |
+| `mixed-content-https-cleanup.md` | أمن المواقع والتطبيقات |
+| `mobile-first-website-review.md` | تطوير الويب والبرمجة |
+| `mysql-schema-relational-data-design.md` | تطوير الويب والبرمجة |
+| `php-application-architecture-planning.md` | تطوير الويب والبرمجة |
+| `planning-business-website.md` | تطوير الويب والبرمجة |
+| `pre-migration-hosting-checklist.md` | الاستضافة والنطاقات والبنية التحتية |
+| `responsive-website-accessibility-checklist.md` | تطوير الويب والبرمجة |
+| `search-console-content-performance-review.md` | SEO وظهور المواقع |
+| `search-console-property-verification.md` | SEO وظهور المواقع |
+| `secure-php-forms-input-validation.md` | أمن المواقع والتطبيقات |
+| `shadow-animated.md` | تطوير الويب والبرمجة |
+| `shared-hosting-vps-managed-hosting.md` | الاستضافة والنطاقات والبنية التحتية |
+| `technical-seo-audit-workflow.md` | SEO وظهور المواقع |
+| `tls-certificate-renewal-monitoring.md` | أمن المواقع والتطبيقات |
+| `website-backup-and-restore-plan.md` | أمن المواقع والتطبيقات |
+| `website-content-migration-without-url-loss.md` | إدارة المحتوى والمنصات |
+| `website-hosting-migration-checklist.md` | الاستضافة والنطاقات والبنية التحتية |
+| `website-information-architecture.md` | إدارة المحتوى والمنصات |
+| `website-maintenance-schedule.md` | أمن المواقع والتطبيقات |
+| `website-secrets-api-key-rotation.md` | أمن المواقع والتطبيقات |
+| `website-security-baseline.md` | أمن المواقع والتطبيقات |
+| `website-security-update-backup-routine.md` | أمن المواقع والتطبيقات |
+| `woocommerce-inventory-variable-products.md` | التجارة الإلكترونية |
+| `woocommerce-payment-shipping-testing.md` | التجارة الإلكترونية |
+| `woocommerce-product-page-content.md` | التجارة الإلكترونية |
+| `woocommerce-store-configuration.md` | التجارة الإلكترونية |
+| `wordpress-performance-diagnostics.md` | إدارة المحتوى والمنصات |
+| `wordpress-plugin-management.md` | إدارة المحتوى والمنصات |
+| `wordpress-site-setup-structure.md` | إدارة المحتوى والمنصات |
+
+## حالات تتطلب انتباهاً عند تنفيذ الترحيل
+
+1. **أرشيفات التصنيفات:** سيؤدي توحيد أسماء التصنيفات إلى تغيير مسارات أرشيفات Hugo الافتراضية. قبل تعديل Front Matter يجب تحديد المسارات الحالية لكل تصنيف قديم، ثم إعداد تحويلات دائمة أو صفحات توافق مناسبة للمجموعات التي تنقسم إلى أكثر من محور.
+2. **روابط البطاقات:** `layouts/partials/article-card.html` ينشئ روابط التصنيف عبر `site.GetPage` و`urlize`. يجب اختبار كل بطاقة بعد الترحيل للتأكد من أن رابط التصنيف موجود.
+3. **التنقل والأيقونات:** يجب تحديث `layouts/partials/category-nav-icon.html` ليتعرف على أسماء المحاور الجديدة، والتحقق من عدم اعتماد أي قالب أو سكربت على أسماء التصنيفات القديمة.
+4. **SEO:** يجب فحص canonical وsitemap والروابط الداخلية والأرشيفات القديمة في مخرجات Hugo، وعدم حذف صفحات أرشيف قديمة قبل وجود تحويل صالح.
+5. **تقسيم التغيير:** يُنفذ تعديل Front Matter والصفحات/التحويلات في PR تصنيفات مستقل. أما كتابة مقالات جديدة فتكون في PRs منفصلة من 3–5 مقالات.
+
+## ملاحظات تحريرية
+
+- المحوران الأقل عدداً حالياً هما التحليلات وقياس الأداء (مقالان) وأدوات المطورين (3 مقالات). هذا لا يبرر نشر مقالات حشو؛ يجب البحث عن نوايا مستقلة.
+- المقالات ذات العلامة التجارية مثل Blogger وWordPress وCloudflare وWooCommerce لم تُجمع آلياً تحت محور واحد؛ القرار يعتمد على نية المقال.
+- يوصى بمراجعة هذا السجل مع أصحاب المحتوى قبل تغيير التصنيفات المنشورة، ثم إعادة توليد جرد المقالات بعد اكتمال الترحيل.
