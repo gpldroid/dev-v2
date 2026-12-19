@@ -3457,152 +3457,29 @@ table {
 }
 
 
-/* LARACHE RAINBOW ORBIT BORDERS — vivid rotating accents around cards. */
-@property --larache-rainbow-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes laracheRainbowOrbit {
-  to {
-    --larache-rainbow-angle: 360deg;
-  }
-}
-
-:root {
-  --larache-rainbow-gold: #ffd400;
-  --larache-rainbow-blue: #168bff;
-  --larache-rainbow-green: #12e76a;
-  --larache-rainbow-coral: #ff5a45;
-  --larache-rainbow-purple: #a855f7;
-}
-
-.card,
-.article-card,
-.home-article-card,
-.home-side-card,
-.book-card,
-.hero-card,
-.metric,
-.guide-card,
-.contact-item,
-.price,
-.faq-item,
-.platform,
-.discovery-card,
-.tool-card,
-.tools-hub .tools-grid .tool-card {
+.rainbow-hexagon {
   position: relative;
-  isolation: isolate;
-  border-color: transparent !important;
+  width: 120px;
+  height: 132px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8);
+  background-size: 300% 300%;
+  animation: gradient-shift 4s ease infinite;
+  padding: 4px;
 }
-
-.card::after,
-.article-card::after,
-.home-article-card::after,
-.home-side-card::after,
-.book-card::after,
-.hero-card::after,
-.metric::after,
-.guide-card::after,
-.contact-item::after,
-.price::after,
-.faq-item::after,
-.platform::after,
-.discovery-card::after,
-.tool-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  box-sizing: border-box;
-  padding: 1.25px;
-  border: 0;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--larache-rainbow-angle),
-    var(--larache-rainbow-gold) 0deg,
-    var(--larache-rainbow-blue) 72deg,
-    var(--larache-rainbow-green) 144deg,
-    var(--larache-rainbow-coral) 216deg,
-    var(--larache-rainbow-purple) 288deg,
-    var(--larache-rainbow-gold) 360deg
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  opacity: 1;
-  pointer-events: none;
-  box-shadow: none;
-  animation: laracheRainbowOrbit 6.8s linear infinite;
+.rainbow-hexagon-inner {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
-.card:nth-child(3n)::after,
-.article-card:nth-child(3n)::after,
-.home-article-card:nth-child(3n)::after,
-.home-side-card:nth-child(3n)::after,
-.book-card:nth-child(3n)::after,
-.hero-card:nth-child(3n)::after,
-.metric:nth-child(3n)::after,
-.guide-card:nth-child(3n)::after,
-.tool-card:nth-child(3n)::after {
-  animation-delay: -2.25s;
-}
-
-.card:nth-child(3n + 2)::after,
-.article-card:nth-child(3n + 2)::after,
-.home-article-card:nth-child(3n + 2)::after,
-.home-side-card:nth-child(3n + 2)::after,
-.book-card:nth-child(3n + 2)::after,
-.hero-card:nth-child(3n + 2)::after,
-.metric:nth-child(3n + 2)::after,
-.guide-card:nth-child(3n + 2)::after,
-.tool-card:nth-child(3n + 2)::after {
-  animation-delay: -4.5s;
-}
-
-.card:hover,
-.article-card:hover,
-.home-article-card:hover,
-.home-side-card:hover,
-.book-card:hover,
-.hero-card:hover,
-.metric:hover,
-.guide-card:hover,
-.contact-item:hover,
-.price:hover,
-.faq-item:hover,
-.platform:hover,
-.discovery-card:hover,
-.tool-card:hover,
-.tools-hub .tools-grid .tool-card:hover {
-  border-color: transparent !important;
-  box-shadow:
-    0 16px 38px rgba(0, 0, 0, .42),
-    0 0 18px rgba(22, 139, 255, .16),
-    0 0 24px rgba(18, 231, 106, .10),
-    0 0 28px rgba(168, 85, 247, .12);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card::after,
-  .article-card::after,
-  .home-article-card::after,
-  .home-side-card::after,
-  .book-card::after,
-  .hero-card::after,
-  .metric::after,
-  .guide-card::after,
-  .contact-item::after,
-  .price::after,
-  .faq-item::after,
-  .platform::after,
-  .discovery-card::after,
-  .tool-card::after {
-    animation: none !important;
-  }
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* Publication dates and article-card titles: warm editorial contrast. */
@@ -3714,52 +3591,6 @@ table {
   filter: brightness(1.18);
 }
 
-/* Reliable rainbow frame for article archive cards (including minified production CSS). */
-.blog-article-grid > .article-card {
-  position: relative;
-  isolation: isolate;
-  border: 1px solid transparent !important;
-}
-.blog-article-grid > .article-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  box-sizing: border-box;
-  border: 2px solid transparent;
-  border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(
-    from var(--larache-rainbow-angle, 0deg),
-    #ffd400 0deg,
-    #168bff 72deg,
-    #12e76a 144deg,
-    #ff5a45 216deg,
-    #a855f7 288deg,
-    #ffd400 360deg
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  animation: laracheRainbowOrbit 6.8s linear infinite;
-}
-.blog-article-grid > .article-card:nth-child(3n)::after { animation-delay: -2.25s; }
-.blog-article-grid > .article-card:nth-child(3n + 2)::after { animation-delay: -4.5s; }
-@supports not (mask-composite: exclude) and not (-webkit-mask-composite: xor) {
-  .blog-article-grid > .article-card::after {
-    padding: 0;
-    border: 2px solid #a855f7;
-    background: transparent;
-    animation: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .blog-article-grid > .article-card::after { animation: none !important; }
-}
-
-
 /* FINAL CONSOLIDATED OVERRIDES: publication dates, rainbow frames and social brands. */
 .article-page .post .post-published-date,
 .article-card-date,
@@ -3769,7 +3600,7 @@ table {
   font-weight: 800 !important;
 }
 
-/* Rainbow border is deliberately applied to the real archive grid and mobile tab bar. */
+/* Preserve archive card and mobile tab bar layout. */
 .blog-article-grid > .article-card {
   position: relative !important;
   isolation: isolate !important;
@@ -3784,47 +3615,6 @@ table {
   isolation: isolate !important;
   border: 1px solid transparent !important;
 }
-.blog-article-grid > .article-card::after,
-.tab-bar::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 6 !important;
-  box-sizing: border-box !important;
-  padding: 1.8px !important;
-  border: 0 !important;
-  border-radius: inherit !important;
-  background: conic-gradient(
-    from var(--larache-rainbow-angle, 0deg),
-    #ffd400 0deg,
-    #168bff 72deg,
-    #12e76a 144deg,
-    #ff5a45 216deg,
-    #a855f7 288deg,
-    #ffd400 360deg
-  ) !important;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
-  -webkit-mask-composite: xor !important;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
-  mask-composite: exclude !important;
-  opacity: 1 !important;
-  pointer-events: none !important;
-  animation: laracheRainbowOrbit 6.8s linear infinite !important;
-}
-.blog-article-grid > .article-card:nth-child(3n)::after,
-.tab-bar::after {
-  animation-delay: -2.25s !important;
-}
-@supports not (mask-composite: exclude) and not (-webkit-mask-composite: xor) {
-  .blog-article-grid > .article-card::after,
-  .tab-bar::after {
-    padding: 0 !important;
-    border: 2px solid #a855f7 !important;
-    background: transparent !important;
-    animation: none !important;
-  }
-}
-
 /* Keep platform marks in their official recognizable colors, including hover states. */
 .footer .social > a.social-facebook,
 .footer .social > a.social-facebook > i {
