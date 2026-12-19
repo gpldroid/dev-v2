@@ -141,3 +141,14 @@
 - `content/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.md`
 
 التصنيف: SEO وظهور المواقع، الاستضافة والنطاقات والبنية التحتية، إدارة المحتوى والمنصات. يجب اجتياز فحوص المقالات والتصنيف والأرشيف والروابط وHugo وAccessibility وLighthouse قبل الدمج.
+
+
+## دفعة Core Web Vitals — INP وLCP وCLS (2026-12-19)
+
+أضيفت ثلاثة أدلة متخصصة ضمن أدوات المطورين:
+
+1. **INP واستجابة التفاعلات:** تشخيص Input Delay وProcessing Duration وPresentation Delay، مع القياس الميداني وإعادة الإنتاج في DevTools.
+2. **LCP وأولوية صورة Hero:** اكتشاف المورد من HTML واستخدام fetchpriority وpreload وsrcset وsizes، وتجنب lazy loading لصورة LCP.
+3. **CLS واستقرار التخطيط:** حجز مساحة الصور والخطوط والإعلانات والمحتوى الديناميكي، وربط التحولات بمصادرها في PerformanceObserver وDevTools.
+
+الملفات: `2026-12-19-inp-interaction-responsiveness-diagnostics.md`، `2026-12-19-lcp-image-priority-responsive-loading.md`، `2026-12-19-cls-layout-shift-debugging.md`. تم فحص تداخلها مع أدلة الأداء وChrome DevTools الموجودة. لا تسجل الدفعة منشورة إلا بعد نجاح النشر وفحوص ما بعد النشر.
