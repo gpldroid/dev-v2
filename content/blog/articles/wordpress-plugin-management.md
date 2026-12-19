@@ -4,7 +4,7 @@ title: "إدارة إضافات WordPress بأقل تعارض ومخاطر"
 description: "منهج اختيار إضافات WordPress وتحديثها ومراقبة أثرها الأمني والأدائي."
 url: "/blog/articles/wordpress-plugin-management.html"
 authors: ["عماد لمراني"]
-categories: ["WordPress"]
+categories: ["إدارة المحتوى والمنصات"]
 images: ["/images/posts/wordpress-plugin-management.webp"]
 type: blog
 draft: false
