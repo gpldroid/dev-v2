@@ -12,7 +12,7 @@ url: "/blog/articles/2026-12-19-csrf-protection-web-applications/"
 
 تحدث هجمات **CSRF** عندما يستغل موقع خارجي متصفح مستخدم مسجّل الدخول لإرسال طلب إلى تطبيق يعتمد على Cookies لإثبات الجلسة. قد ينفذ الطلب تغيير بريد الحساب أو إجراءً حساساً إذا لم يميز الخادم الطلب المقصود عن الطلب الذي حفزه موقع آخر.
 
-هذا الدليل مكمل لمقال [تأمين REST API والمصادقة وCORS وتحديد المعدل](/blog/articles/2026-12-18-rest-api-security-auth-cors-rate-limiting.html.html)، لكنه يركز على حماية الطلبات التي تغيّر الحالة. CORS ليس بديلاً عن حماية CSRF؛ فهو لا يمنع كل الطلبات العابرة للمواقع.
+هذا الدليل مكمل لمقال [تأمين REST API والمصادقة وCORS وتحديد المعدل](/blog/articles/2026-12-18-rest-api-security-auth-cors-rate-limiting.html)، لكنه يركز على حماية الطلبات التي تغيّر الحالة. CORS ليس بديلاً عن حماية CSRF؛ فهو لا يمنع كل الطلبات العابرة للمواقع.
 
 ## متى يظهر الخطر؟
 
@@ -60,7 +60,7 @@ res.cookie("__Host-session", sessionId, {
 
 قارن Origin بقائمة أصول موثوقة ثابتة، لا بمجرد مطابقة جزئية أو نطاق ينتهي بنص معين. اختبر الطلب الصحيح، وغياب الرمز، ورمز جلسة أخرى، وOrigin غير موثوق، وتأكد أن الرفض لا يغير البيانات.
 
-اختبر النماذج متعددة الخطوات والطلبات الخلفية وتدفق OAuth. راجع [تأمين نماذج PHP والتحقق من المدخلات](/blog/articles/secure-php-forms-input-validation.html.html) و[إعداد ترويسات CSP وNonce](/blog/articles/2026-12-18-content-security-policy-csp-report-only-nonce.html.html).
+اختبر النماذج متعددة الخطوات والطلبات الخلفية وتدفق OAuth. راجع [تأمين نماذج PHP والتحقق من المدخلات](/blog/articles/secure-php-forms-input-validation.html) و[إعداد ترويسات CSP وNonce](/blog/articles/2026-12-18-content-security-policy-csp-report-only-nonce.html).
 
 ## أخطاء شائعة
 
