@@ -66,7 +66,7 @@ npm outdated
 
 اجعل الفحص جزءاً من Pull Request، واستخدم مستويات خطورة واستثناءات لها مالك وسبب وتاريخ انتهاء. قلل صلاحيات GITHUB_TOKEN، ولا تشغل شيفرة Fork بصلاحيات أسرار النشر. افصل بناء الشيفرة غير الموثوقة عن مرحلة النشر.
 
-راجع [خط أساس أمن الموقع](/blog/articles/website-security-baseline.html.html) و[إدارة تدوير مفاتيح API والأسرار](/blog/articles/website-secrets-api-key-rotation.html.html) و[فحوص جودة Hugo عبر GitHub Actions](/blog/articles/2026-12-14-github-actions-hugo-quality-gates.html.html).
+راجع [خط أساس أمن الموقع](/blog/articles/website-security-baseline.html) و[إدارة تدوير مفاتيح API والأسرار](/blog/articles/website-secrets-api-key-rotation.html) و[فحوص جودة Hugo عبر GitHub Actions](/blog/articles/2026-12-14-github-actions-hugo-quality-gates.html).
 
 ## الاستجابة لثغرة في حزمة
 
