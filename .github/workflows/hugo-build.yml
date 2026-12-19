@@ -260,6 +260,7 @@ jobs:
           for article in \
             "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" \
             "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" \
+            "/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.html" \
             "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html" \
             "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html" \
             "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html"; do
