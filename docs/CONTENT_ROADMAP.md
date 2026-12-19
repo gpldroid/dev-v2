@@ -125,3 +125,14 @@
 - تم تحديث اختبارات ما بعد النشر لتفحص المقالات الثلاثة داخل Sitemap وتطلب صفحاتها مباشرة.
 - Lighthouse على النطاق الحي: الهاتف 86، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100 على الجهازين.
 - تبقى متابعة Search Console: Google لا يتعرف على المقالات الثلاثة حتى الآن، وما زالت الخريطة القديمة sitemap.php هي المسجلة. على مالك الموقع إرسال sitemap.xml يدوياً؛ لا يدعم الموصل الإرسال أو طلب الفهرسة.
+
+
+## دفعة Core Web Vitals — تشخيص INP وLCP وCLS (2026-12-19)
+
+اعتمدت ثلاثة موضوعات متخصصة في أدوات المطورين بعد مراجعة المقالات الحالية، مع فصلها عن دليل WordPress العام ومقال Chrome Performance الذي يشرح Flame Chart:
+
+1. **INP واستجابة التفاعلات:** تفكيك Input Delay وProcessing Duration وPresentation Delay، مع القياس الميداني وإعادة الإنتاج في DevTools. لا يعيد شرح أداء Node.js أو تصحيح JavaScript العام.
+2. **LCP وأولوية صورة Hero:** اكتشاف المورد من HTML، واستخدام fetchpriority وpreload وsrcset وsizes، وتجنب lazy loading لصورة LCP. لا يكرر دليل Network Waterfall أو قائمة الأداء العامة.
+3. **CLS واستقرار التخطيط:** حجز مساحة الصور والخطوط والإعلانات والمحتوى الديناميكي، وربط التحولات بمصادرها في PerformanceObserver وDevTools.
+
+المقالات: `2026-12-19-inp-interaction-responsiveness-diagnostics.md`، `2026-12-19-lcp-image-priority-responsive-loading.md`، `2026-12-19-cls-layout-shift-debugging.md`. أضيفت ثلاثة روابط داخلية سياقية وثلاثة مراجع رسمية لكل مقال. التحقق من النشر والفهرسة يسجل بعد نتائج CI وSearch Console ولا يستنتج من وجود الملفات.
