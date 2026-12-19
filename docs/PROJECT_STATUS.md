@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-19 — commit `3eea5629f2e16fd8ff90cd3a58844cd36bd7f403` منشور ومتحقق  
+**آخر تحديث:** 2026-12-19 — commit `b3d680e7af20423899343ddc22cf73534182ef2d` منشور ومتحقق  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -55,41 +55,50 @@
 
 ## آخر فحص بناء ونشر — 2026-12-19
 
-**النسخة المنشورة:** commit `3eea5629f2e16fd8ff90cd3a58844cd36bd7f403` على `main`.
+**النسخة المنشورة:** commit `b3d680e7af20423899343ddc22cf73534182ef2d` على `main`.
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + post-deploy smoke tests + Lighthouse | [50544053566](https://github.com/gpldroid/dev-v2/actions/runs/50544053566) | نجاح |
-| Site Quality (HTML/SEO/PWA/JavaScript/Python) | [50544053416](https://github.com/gpldroid/dev-v2/actions/runs/50544053416) | نجاح |
-| إنشاء الإصدار | [50544053422](https://github.com/gpldroid/dev-v2/actions/runs/50544053422) | نجاح |
+| Hugo build + GitHub Pages deployment + post-deploy smoke tests + Lighthouse على النطاق الحي | [50546100179](https://github.com/gpldroid/dev-v2/actions/runs/50546100179) | نجاح |
+| Site Quality (HTML/SEO/PWA/JavaScript/Python) | [50546100250](https://github.com/gpldroid/dev-v2/actions/runs/50546100250) | نجاح |
+| إنشاء الإصدار | [50546100343](https://github.com/gpldroid/dev-v2/actions/runs/50546100343) | نجاح |
 
 ### إصلاح إمكانية الوصول
 
-- PR #183: إصلاح 29 checkbox غير معنونة في أربع مقالات.
-- كشف البناء التالي 15 checkbox إضافية في مقالتين؛ عالجها PR #184.
+- PR #183 أصلح 29 checkbox غير معنونة في أربع مقالات.
+- PR #184 أصلح 15 checkbox إضافية في مقالتين.
 - الإجمالي: 44 checkbox غير معنونة في ست مقالات، حُولت إلى قوائم نقطية عادية دون تعطيل أو تخفيف فحوص الوصول.
-- PR #184: https://github.com/gpldroid/dev-v2/pull/184 — مدمج.
+- PR #184 مدمج.
 
-### نتائج Lighthouse بعد النشر
+### تحسين مؤشرات التمرير — PR #186
 
-| الفئة | الهاتف | سطح المكتب |
-|---|---:|---:|
-| الأداء | 90 | 99 |
-| سهولة الوصول | 100 | 100 |
-| أفضل الممارسات | 100 | 100 |
-| SEO | 100 | 100 |
+- تم تحديث شريط التقدم وأزرار أعلى/أسفل الصفحة لتستخدم نطاق تمرير مخزناً مستمداً من `ResizeObserverEntry.contentRect.height` بدلاً من قراءة `scrollHeight` أثناء أحداث التمرير.
+- تم تجميع تحديثات الواجهة باستخدام `requestAnimationFrame`، وتحريك شريط التقدم عبر `transform: scaleX()`.
+- لم تتغير الروابط أو المحتويات أو سلوك أزرار التنقل.
 
-- مؤشرات الهاتف: FCP ‏1.8s، LCP ‏3.5s، TBT ‏0ms، CLS ‏0، Speed Index ‏1.8s.
-- مؤشرات سطح المكتب: FCP ‏0.5s، LCP ‏1.0s، TBT ‏0ms، CLS ‏0، Speed Index ‏0.6s.
-- اجتازت نتائج الهاتف وسطح المكتب الحدود الدنيا المحددة في workflow.
-- نجحت اختبارات ما بعد النشر للمسارات والأصول وملفات robots.txt وsitemap.xml، كما نجحت اختبارات المقالات الثلاث المضافة في دفعة تشخيص Chrome DevTools وDNS وTLS.
-- نشر GitHub Pages واختبار Lighthouse على النطاق الحي تم تأكيدهما من GitHub Actions.
+### نتائج Lighthouse
 
-### إجراء Search Console المتبقي
+| الفئة | الهاتف — CI | الحاسوب — CI | الهاتف — النطاق الحي | الحاسوب — النطاق الحي |
+|---|---:|---:|---:|---:|
+| الأداء | 76 | 98 | 81 | 98 |
+| سهولة الوصول | 100 | 100 | 100 | 100 |
+| أفضل الممارسات | 100 | 100 | 100 | 100 |
+| SEO | 100 | 100 | 100 | 100 |
 
-- يعلن `robots.txt` عن `https://larache.xyz/sitemap.xml`، كما اجتاز ملف Sitemap اختبار ما بعد النشر.
-- لم يتم إرسال Sitemap الجديدة من داخل Google Search Console؛ يجب على مالك الموقع إرسال `https://larache.xyz/sitemap.xml` يدوياً ومراجعة حالة المعالجة لاحقاً.
-- نجاح اختبار HTTP لملف Sitemap لا يعني أن Google عالجته أو فهرس جميع عناوينه.
+- النطاق الحي — الهاتف: FCP ‏2.0s، LCP ‏4.1s، TBT ‏230ms، CLS ‏0، Speed Index ‏2.6s.
+- النطاق الحي — الحاسوب: FCP ‏0.5s، LCP ‏1.1s، TBT ‏0ms، CLS ‏0، Speed Index ‏0.8s.
+- CI المحلي بعد تعديل PR #186: الهاتف TBT ‏90ms، الحاسوب TBT ‏0ms.
+- اجتازت جميع حدود Lighthouse في workflow، كما نجحت اختبارات المسارات والأصول وملفات robots.txt وsitemap.xml ومسارات الإدارة بعد النشر.
+
+### حالة Google Search Console والإجراء المتبقي
+
+- الخاصية المتاحة: `sc-domain:larache.xyz`.
+- لا تزال Search Console تعرض `https://larache.xyz/sitemap.php` فقط؛ آخر إرسال مسجل 2025-07-07، وآخر تنزيل 2025-04-01.
+- الخريطة القديمة: 233 رابطاً من نوع web مرسلاً و0 مفهرس، ورابطا صور مرسلان و0 مفهرس، و6 تحذيرات و0 أخطاء.
+- فحص URL Inspection للمقالات الجديدة الثلاث — Chrome DevTools Performance وDNS وTLS — أعاد أن Google لم يتعرف على عناوين URL.
+- `robots.txt` يعلن `https://larache.xyz/sitemap.xml`، واختبارات ما بعد النشر تؤكد توفر ملف Sitemap الجديد؛ لكن لم يتم إرساله إلى Search Console.
+- يجب على مالك الموقع إرسال `https://larache.xyz/sitemap.xml` يدوياً من واجهة Search Console. الموصل لا يدعم إرسال Sitemap أو طلب الفهرسة.
+- لا يعني نجاح النشر أو اختبار HTTP أن Google عالج الخريطة أو فهرس المقالات.
 
 ## صفحة 404 والهيكل المشترك
 
