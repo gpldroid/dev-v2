@@ -101,10 +101,11 @@ if(progress){
   };
   addEventListener('scroll',scheduleUpdate,{passive:true});
   addEventListener('resize',measure,{passive:true});
-  if('ResizeObserver' in window){
-    const observer=new ResizeObserver(measure);
-    observer.observe(document.documentElement);
-  }
+  addEventListener('load',measure,{once:true});
+  document.addEventListener('load',event=>{
+    if(event.target instanceof HTMLImageElement)measure();
+  },true);
+  if(document.fonts?.ready)document.fonts.ready.then(measure);
   measure();
 }
 
