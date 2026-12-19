@@ -46,7 +46,7 @@ url: "/blog/articles/2026-12-19-ssrf-prevention-server-side-requests/"
 
 أنشئ اختبارات في بيئة تملكها للتحقق من رفض loopback والشبكات الخاصة والمخططات غير المسموحة والتحويل إلى وجهة محظورة. اختبر DNS متعدد النتائج وعناوين IPv6 والمهلات والاستجابات الكبيرة. لا تختبر metadata أو أنظمة إنتاج داخلية؛ استخدم خوادم اختبار محلية معزولة.
 
-راجع [خط أساس أمن الموقع](/blog/articles/website-security-baseline/) و[تأمين REST API](/blog/articles/2026-12-18-rest-api-security-auth-cors-rate-limiting/) و[ترويسات الأمان عبر Cloudflare وGitHub Pages](/blog/articles/2026-12-14-cloudflare-worker-security-headers-github-pages/).
+راجع [خط أساس أمن الموقع](/blog/articles/website-security-baseline.html.html) و[تأمين REST API](/blog/articles/2026-12-18-rest-api-security-auth-cors-rate-limiting.html.html) و[ترويسات الأمان عبر Cloudflare وGitHub Pages](/blog/articles/2026-12-14-cloudflare-worker-security-headers-github-pages.html.html).
 
 ## عزل الشبكة والمراقبة
 
