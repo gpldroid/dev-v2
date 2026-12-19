@@ -22,6 +22,43 @@ def items(front: str, field: str) -> list[str]:
     match = re.search(rf"^{field}:\s*\[(.*?)\]", front, re.M)
     return [x.strip().strip("'\"") for x in match.group(1).split(",") if x.strip()] if match else []
 
+def without_front_matter_field(content: str, field: str) -> str:
+    """Remove one front-matter field for metadata-only change detection."""
+    match = FRONT.match(content)
+    if not match:
+        return content
+    lines = match.group(1).splitlines()
+    index = next(
+        (i for i, line in enumerate(lines) if re.match(rf"^{re.escape(field)}:\\s*", line)),
+        None,
+    )
+    if index is None:
+        return content
+    end = index + 1
+    if re.match(rf"^{re.escape(field)}:\\s*$", lines[index]):
+        while end < len(lines) and lines[end].startswith((" ", "\\t")):
+            end += 1
+    del lines[index:end]
+    return "\\n".join(lines) + "\\n" + content[match.end():]
+
+
+def category_only_change(path: Path, base: str, current: str) -> bool:
+    relative = path.relative_to(ROOT).as_posix()
+    try:
+        previous = subprocess.run(
+            ["git", "show", f"{base}:{relative}"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+    except subprocess.CalledProcessError:
+        return False
+    return without_front_matter_field(previous, "categories") == without_front_matter_field(
+        current, "categories"
+    )
+
+
 def main() -> int:
     cli = argparse.ArgumentParser()
     cli.add_argument("--base", default="origin/main")
@@ -49,6 +86,8 @@ def main() -> int:
         except (OSError, UnicodeError):
             continue
 
+    validated = 0
+    skipped_metadata_only = 0
     for path in paths:
         if not path.is_file():
             continue
@@ -58,6 +97,10 @@ def main() -> int:
         except (OSError, UnicodeError) as exc:
             fail(name, f"cannot read article: {exc}")
             continue
+        if category_only_change(path, args.base, content):
+            skipped_metadata_only += 1
+            continue
+        validated += 1
         match = FRONT.match(content)
         if not match:
             fail(name, "missing valid YAML front matter")
@@ -114,7 +157,7 @@ def main() -> int:
         for error in ERRORS:
             print(" - " + error)
         return 1
-    print(f"Article quality validation passed for {len(paths)} changed article(s).")
+    print(f"Article quality validation passed for {validated} content-changed article(s); skipped {skipped_metadata_only} category-only metadata change(s).")
     return 0
 
 if __name__ == "__main__":
