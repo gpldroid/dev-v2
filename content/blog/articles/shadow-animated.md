@@ -4,7 +4,7 @@ title: "مكتبة حركات الظل والتوهج: 9 تأثيرات CSS وJa
 description: "استكشف تسعة تأثيرات للظلال والتوهج مع معاينات حية وأكواد جاهزة للنسخ، من نبض النيون إلى الظل المغناطيسي وتوهج الحواف."
 url: "/blog/articles/shadow-animated.html"
 authors: ["عماد لمراني"]
-categories: ["CSS وJavaScript"]
+categories: ["تطوير الويب والبرمجة"]
 images: ["/images/posts/shadow-animated.webp"]
 type: blog
 draft: false

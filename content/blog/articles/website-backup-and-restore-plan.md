@@ -4,7 +4,7 @@ title: "تصميم سياسة نسخ احتياطي يمكن استعادتها 
 description: "حدد ما ينسخ ومتى وأين، واختبر الاستعادة دورياً."
 url: "/blog/articles/website-backup-and-restore-plan.html"
 authors: ["عماد لمراني"]
-categories: ["الأمان والصيانة"]
+categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/website-backup-and-restore-plan.webp"]
 type: blog
 draft: false

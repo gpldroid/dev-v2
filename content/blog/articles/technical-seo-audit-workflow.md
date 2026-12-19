@@ -4,7 +4,7 @@ title: "مراجعة SEO تقنية تبدأ بالزحف والفهرسة لا 
 description: "اربط أخطاء الزحف والفهرسة بمشكلات حقيقية في الصفحات."
 url: "/blog/articles/technical-seo-audit-workflow.html"
 authors: ["عماد لمراني"]
-categories: ["SEO والتحليلات"]
+categories: ["SEO وظهور المواقع"]
 images: ["/images/posts/technical-seo-audit-workflow.webp"]
 type: blog
 draft: false

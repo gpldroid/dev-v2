@@ -4,7 +4,7 @@ title: "ترحيل محتوى موقع مع الحفاظ على الروابط �
 description: "انقل الصفحات والوسائط والبيانات الوصفية مع خريطة تحويل دقيقة."
 url: "/blog/articles/website-content-migration-without-url-loss.html"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى"]
+categories: ["إدارة المحتوى والمنصات"]
 images: ["/images/posts/website-content-migration-without-url-loss.webp"]
 type: blog
 draft: false
