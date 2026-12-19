@@ -4,7 +4,7 @@ title: "معالجة تحذير المحتوى المختلط بعد تفعيل 
 description: "حدد موارد HTTP التي تمنع الصفحة من العمل بأمان كامل."
 url: "/blog/articles/mixed-content-https-cleanup.html"
 authors: ["عماد لمراني"]
-categories: ["SSL وTLS"]
+categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/mixed-content-https-cleanup.webp"]
 type: blog
 draft: false

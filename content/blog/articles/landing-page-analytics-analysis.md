@@ -4,7 +4,7 @@ title: "تحليل صفحات الهبوط من مصدر الزيارة إلى �
 description: "اربط مصدر الزيارة بتفاعل المستخدم والإجراء المطلوب."
 url: "/blog/articles/landing-page-analytics-analysis.html"
 authors: ["عماد لمراني"]
-categories: ["Search Console وAnalytics"]
+categories: ["التحليلات وقياس الأداء"]
 images: ["/images/posts/landing-page-analytics-analysis.webp"]
 type: blog
 draft: false

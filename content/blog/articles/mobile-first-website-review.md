@@ -4,7 +4,7 @@ title: "تحسين تجربة الموقع على الهاتف دون إضعاف
 description: "راجع التخطيط والقراءة والتفاعل والأداء على الشاشات الصغيرة."
 url: "/blog/articles/mobile-first-website-review.html"
 authors: ["عماد لمراني"]
-categories: ["تطوير المواقع"]
+categories: ["تطوير الويب والبرمجة"]
 images: ["/images/posts/mobile-first-website-review.webp"]
 type: blog
 draft: false

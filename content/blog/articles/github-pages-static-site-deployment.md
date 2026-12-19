@@ -4,7 +4,7 @@ title: "نشر موقع HTML ثابت على GitHub Pages خطوة بخطوة"
 description: "اضبط مصدر النشر والفرع ومجلد الموقع وتحقق من الملفات."
 url: "/blog/articles/github-pages-static-site-deployment.html"
 authors: ["عماد لمراني"]
-categories: ["GitHub Pages"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/github-pages-static-site-deployment.webp"]
 type: blog
 draft: false
