@@ -3,7 +3,7 @@ title: "تأمين اعتماديات المشروع البرمجية"
 description: "إدارة مخاطر الحزم والاعتماديات وسلسلة التوريد عبر ملفات القفل والتحديثات المقاسة وSBOM وفحوص CI."
 date: 2026-12-19
 draft: false
-type: "post"
+type: blog
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
 tags: ["Dependency Security", "Supply Chain Security", "npm", "SBOM", "CI/CD"]
