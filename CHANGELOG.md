@@ -1,3 +1,12 @@
+## [2026-12-19] — إضافة أدلة Core Web Vitals: INP وLCP وCLS
+
+- إضافة `content/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.md` لتشخيص تأخر التفاعل ومراحل Input Delay وProcessing وPresentation.
+- إضافة `content/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.md` لتحسين اكتشاف صورة LCP واستخدام fetchpriority وpreload وsrcset وsizes.
+- إضافة `content/blog/articles/2026-12-19-cls-layout-shift-debugging.md` لتشخيص تحولات التخطيط وحجز المساحة للصور والخطوط والإعلانات.
+- تحديث سجل التصنيف والجرد وخارطة المحتوى وسجل العمل؛ العدد المقترح بعد الدفعة 120 مقالاً، منها 12 ضمن أدوات المطورين.
+- توسيع مدقق المصطلحات الدلالية واختبارات ما بعد النشر للمقالات الثلاثة.
+- نتائج الفحوص والنشر تسجل بعد اكتمال GitHub Actions؛ لا تعد المقالات منشورة قبل ذلك.
+
 ## [2026-12-19] — نشر دفعة Source Maps وGA4 UTM وWooCommerce Webhooks
 
 - دمج PR #190 إلى `main` بالـ commit `63e4d83f4c4e03f03edc86eeceffc6643ca91e5e`.
