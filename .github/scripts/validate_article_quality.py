@@ -29,17 +29,17 @@ def without_front_matter_field(content: str, field: str) -> str:
         return content
     lines = match.group(1).splitlines()
     index = next(
-        (i for i, line in enumerate(lines) if re.match(rf"^{re.escape(field)}:\\s*", line)),
+        (i for i, line in enumerate(lines) if re.match(rf"^{re.escape(field)}:\s*", line)),
         None,
     )
     if index is None:
         return content
     end = index + 1
-    if re.match(rf"^{re.escape(field)}:\\s*$", lines[index]):
-        while end < len(lines) and lines[end].startswith((" ", "\\t")):
+    if re.match(rf"^{re.escape(field)}:\s*$", lines[index]):
+        while end < len(lines) and lines[end].startswith((" ", "\t")):
             end += 1
     del lines[index:end]
-    return "\\n".join(lines) + "\\n" + content[match.end():]
+    return "\n".join(lines) + "\n" + content[match.end():]
 
 
 def category_only_change(path: Path, base: str, current: str) -> bool:
