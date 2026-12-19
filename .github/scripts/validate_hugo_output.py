@@ -303,8 +303,8 @@ if not category_term_pages:
     fail("categories/: no generated category term pages were found")
 for term_page in category_term_pages:
     term_html = term_page.read_text(encoding="utf-8")
-    if re.search(r'<meta\\b[^>]*http-equiv=["\\']refresh["\\']', term_html, re.I):
-        redirect = re.search(r"url\\s*=\\s*([^;\\s\"'<>]+)", term_html, re.I)
+    if re.search(r'<meta\b[^>]*http-equiv=["\']refresh["\']', term_html, re.I):
+        redirect = re.search(r"url\s*=\s*([^;\s\"'<>]+)", term_html, re.I)
         if not redirect:
             fail(f"{term_page.relative_to(PUBLIC)}: legacy category redirect has no destination")
             continue
