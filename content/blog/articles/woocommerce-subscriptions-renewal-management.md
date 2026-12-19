@@ -42,7 +42,7 @@ WooCommerce Subscriptions إضافة مستقلة لإدارة الاشتراك�
 
 ## تعامل مع فشل التجديد كمسار مستقل
 
-عند فشل دفعة متكررة، راجع سجل بوابة الدفع وOrder notes ورسائل التنبيه. قد توجد آلية إعادة محاولة تلقائية، لكن عدد المحاولات والفواصل الزمنية يعتمد على إعدادات الإضافة والبوابة. لا تفترض أن كل بوابة تعيد المحاولة بالطريقة نفسها.
+عند فشل دفعة متكررة، راجع سجل بوابة الدفع وOrder notes ورسائل التنبيه. في السلوك الافتراضي يبقى الاشتراك On hold ويستطيع العميل دفع طلب التجديد الفاشل من حسابه. ويمكن تفعيل نظام إعادة المحاولة التلقائية للمدفوعات المتكررة المؤهلة؛ وتستخدم الإضافة خمس قواعد افتراضية خلال سبعة أيام، لكن الأهلية تعتمد على نوع الدفع ويمكن تخصيص القواعد. لا تفترض أن كل بوابة تدعم إعادة المحاولة أو أن إعداداتها متطابقة.
 
 أرسل للعميل رسالة واضحة تشرح سبب الحاجة إلى تحديث وسيلة الدفع والخطوة التالية. لا تمنح الوصول الدائم إلى خدمة مدفوعة لمجرد أن الطلب القديم كان ناجحاً، ولا توقف الخدمة قبل انتهاء المهلة والسياسة التي أعلنتها للعميل.
 
@@ -77,5 +77,5 @@ WooCommerce Subscriptions إضافة مستقلة لإدارة الاشتراك�
 ## مراجع رسمية
 
 - [WooCommerce — Subscriptions status guide](https://woocommerce.com/document/subscriptions/statuses/)
-- [WooCommerce — Auto-renewal, cancellation and refunds](https://woocommerce.com/document/managing-woocommerce-com-subscriptions/auto-renewal-cancellation-refunds/)
-- [WooCommerce — Complete renewal orders](https://woocommerce.com/document/complete-renewal-orders/)
+- [WooCommerce — Subscription renewal process](https://woocommerce.com/document/subscriptions/renewal-process/)
+- [WooCommerce — Failed recurring payment retry system](https://woocommerce.com/document/subscriptions/failed-payment-retry/)
