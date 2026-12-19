@@ -125,3 +125,19 @@
 - تم تحديث اختبارات ما بعد النشر لتفحص المقالات الثلاثة داخل Sitemap وتطلب صفحاتها مباشرة.
 - Lighthouse على النطاق الحي: الهاتف 86، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100 على الجهازين.
 - تبقى متابعة Search Console: Google لا يتعرف على المقالات الثلاثة حتى الآن، وما زالت الخريطة القديمة sitemap.php هي المسجلة. على مالك الموقع إرسال sitemap.xml يدوياً؛ لا يدعم الموصل الإرسال أو طلب الفهرسة.
+
+
+## دفعة 2026-12-19 — hreflang وHTTP Cache وWordPress Images
+
+اعتمدت ثلاثة موضوعات جديدة بعد فحص ملفات المقالات الحالية والتمييز عن أقرب المحتوى المنشور:
+
+1. **hreflang للمواقع متعددة اللغات:** تطبيق إشارات alternate المتبادلة في HTML أو Sitemap، وضبط رموز اللغة والمنطقة وcanonical وx-default. يختلف عن تدقيق SEO التقني وSearch Console لأنه يركز على ربط النسخ اللغوية المتكافئة.
+2. **HTTP Cache-Control وETag:** الفصل بين Browser Cache وShared Cache، وتوجيهات التخزين وإعادة التحقق الشرطية و304. يختلف عن مقال Cloudflare Cache Rules الذي يركز على إعداد قواعد CDN؛ هذا المقال يشرح رؤوس HTTP وسلوك البروتوكول.
+3. **صور WordPress المتجاوبة:** إعداد add_image_size واستخدام srcset وsizes وWebP/AVIF وAlt Text وأبعاد الصور. يختلف عن تشخيص أداء WordPress العام لأنه يركز على دورة الصور ومخرجات Media Library.
+
+الملفات:
+- `content/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.md`
+- `content/blog/articles/2026-12-19-http-cache-control-etag-validation.md`
+- `content/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.md`
+
+التصنيف: SEO وظهور المواقع، الاستضافة والنطاقات والبنية التحتية، إدارة المحتوى والمنصات. يجب اجتياز فحوص المقالات والتصنيف والأرشيف والروابط وHugo وAccessibility وLighthouse قبل الدمج.
