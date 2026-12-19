@@ -66,6 +66,10 @@ CORS آلية في المتصفح تحدد هل يسمح لصفحة من Origin 
 
 لأساسيات تصميم واجهة متسقة، راجع [تصميم REST API باستخدام Node.js وExpress من المسار إلى الاستجابة](/blog/articles/2026-12-18-nodejs-rest-api-design-validation-errors.html). وتكملها مقالات [إدارة جلسات PHP والمصادقة والصلاحيات](/blog/articles/2026-12-18-php-sessions-authentication-authorization.html) و[إعداد Cloudflare WAF وRate Limiting لحماية المواقع](/blog/articles/2026-12-18-cloudflare-waf-rate-limiting-practical.html).
 
+## أدلة أمنية مكملة
+
+تتوسع هذه الضوابط في ثلاثة سيناريوهات شائعة: [حماية تطبيقات الويب من CSRF](/blog/articles/2026-12-19-csrf-protection-web-applications/) عند الاعتماد على Cookies، و[منع ثغرات IDOR في التطبيقات](/blog/articles/2026-12-19-preventing-id-or-id-authorization-flaws/) عند الوصول إلى السجلات، و[الوقاية من هجمات SSRF](/blog/articles/2026-12-19-ssrf-prevention-server-side-requests/) عند تنفيذ الخادم طلبات خارجية.
+
 ## المصادر الرسمية
 
 - [OWASP API Security Project](https://owasp.org/www-project-api-security/) — مخاطر API الشائعة وإرشادات الحد منها.
