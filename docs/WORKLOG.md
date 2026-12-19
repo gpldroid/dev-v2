@@ -1,3 +1,12 @@
+## 2026-12-19 — تحسين مؤشرات التمرير والتحقق من Search Console
+
+- PR #186 مدمج: `assets/js/app.js` يستخدم ResizeObserver مع `contentRect.height` لمتابعة ارتفاع الصفحة، و`requestAnimationFrame` لتجميع تحديثات شريط التقدم وأزرار التنقل.
+- `assets/css/style.css` يحرك شريط التقدم عبر `transform: scaleX()` لتجنب تغييرات العرض التي تؤثر على التخطيط.
+- اجتازت Site Quality وHugo build وAccessibility Audit وLighthouse جميع الحدود. Lighthouse في CI: الهاتف 76، TBT 90ms؛ سطح المكتب 98؛ الوصول وSEO وأفضل الممارسات 100.
+- النشر الحي للـ commit `b3d680e7af20423899343ddc22cf73534182ef2d` ناجح. Lighthouse على النطاق الحي: الهاتف 81، LCP 4.1s، TBT 230ms؛ سطح المكتب 98، LCP 1.1s؛ CLS = 0.
+- تأكد أن Search Console ما زالت تعرض `https://larache.xyz/sitemap.php` فقط (233 رابطاً مرسلاً، 0 مفهرس، 6 تحذيرات، آخر تنزيل 2025-04-01). عناوين مقالات Chrome DevTools وDNS وTLS الثلاثة غير معروفة حالياً لدى Google وفق URL Inspection.
+- إجراء يدوي متبقٍ: إرسال `https://larache.xyz/sitemap.xml` من واجهة Search Console ثم متابعة المعالجة والفهرسة. لا تدعم أداة الموصل الإرسال أو طلب الفهرسة.
+
 ## 2026-12-19 — استكمال إصلاح الوصول والنشر النهائي
 
 - PR #183: إزالة 29 checkbox غير معنونة من أربع مقالات قديمة.
