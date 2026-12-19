@@ -75,7 +75,7 @@ draft: false
   <article class="article-card">
     <img src="/images/article.webp" alt="وصف موجز لصورة المقال">
     <div class="article-card__body">
-      <h2>عنوان المقال</h2>
+      <p class="article-card__title">عنوان المقال</p>
       <p>وصف مختصر يشرح محتوى المقال.</p>
       <a href="/blog/articles/example.html">اقرأ المقال</a>
     </div>
