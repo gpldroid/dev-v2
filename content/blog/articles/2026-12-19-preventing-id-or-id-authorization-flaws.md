@@ -3,7 +3,7 @@ title: "منع ثغرات IDOR في التطبيقات"
 description: "دليل دفاعي لتصميم تفويض على مستوى الكائن، ومنع الوصول إلى سجلات المستخدمين عبر تغيير المعرّفات، مع أمثلة واختبارات عملية."
 date: 2026-12-19
 draft: false
-type: "post"
+type: blog
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
 tags: ["IDOR", "Authorization", "Access Control", "API Security", "OWASP"]
