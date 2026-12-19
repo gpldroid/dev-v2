@@ -52,7 +52,14 @@ export function verifyWooSignature(rawBody, headerValue, secret) {
     .update(rawBody)
     .digest();
 
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(headerValue)) {
+    return false;
+  }
+
   const received = Buffer.from(headerValue, "base64");
+  if (received.toString("base64") !== headerValue) {
+    return false;
+  }
 
   return received.length === expected.length &&
     timingSafeEqual(received, expected);
