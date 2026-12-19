@@ -60,7 +60,7 @@ url: "/blog/articles/2026-12-19-secure-file-upload-validation-storage/"
 
 اختبر امتداداً غير مسموح وMIME مزوراً واسماً يحوي ../ وملفاً يتجاوز الحجم وملفاً تالفاً ومحتوى HTML/SVG ومحاولة تنزيل ملف مستخدم آخر. تحقق أن الملفات المرفوضة لا تبقى متاحة وأن الرفض لا يكشف محتوى الملف.
 
-راجع [تأمين نماذج PHP والتحقق من المدخلات](/blog/articles/secure-php-forms-input-validation/) و[خط أساس أمن الموقع](/blog/articles/website-security-baseline/) و[إدارة مفاتيح وأسرار الموقع](/blog/articles/website-secrets-api-key-rotation/).
+راجع [تأمين نماذج PHP والتحقق من المدخلات](/blog/articles/secure-php-forms-input-validation.html.html) و[خط أساس أمن الموقع](/blog/articles/website-security-baseline.html.html) و[إدارة مفاتيح وأسرار الموقع](/blog/articles/website-secrets-api-key-rotation.html.html).
 
 ### التشغيل والاستجابة
 
