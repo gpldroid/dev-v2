@@ -3,32 +3,28 @@
 آخر تحديث: 2026-12-19
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: 63e4d83f4c4e03f03edc86eeceffc6643ca91e5e
+آخر commit منشور: 6fbf3ba4b408d0605a5001abecd0461005630ad1
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- إجمالي المقالات المنشورة: 117 في ثمانية محاور تحريرية.
-- آخر دفعة منشورة عبر PR #190:
-  - Source Maps وتصحيح JavaScript في الإنتاج.
-  - حوكمة UTM وقياس الحملات في GA4.
-  - Webhooks في WooCommerce مع HMAC وIdempotency.
-- جرد المقالات وسجل التصنيف محدثان؛ 117 ملفاً و117 مدخلاً في سجل التصنيف.
-- Hugo build وSite Quality وAccessibility وSEO وJSON-LD وpost-deploy smoke tests: نجاح.
-- Lighthouse على النطاق الحي: الهاتف 86، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100.
-- اختبارات النشر تتحقق من وجود المقالات الثلاثة في Sitemap ومن استجابة صفحاتها.
+- 120 مقالاً منشوراً في ثمانية محاور.
+- آخر دفعة عبر PR #192: hreflang، HTTP Cache-Control/ETag، وصور WordPress المتجاوبة.
+- Site Quality وHugo وSEO وJSON-LD وAccessibility وGitHub Pages deployment وLighthouse: نجاح.
+- Lighthouse الحي: الهاتف أداء 80، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100.
+- تم تحديث اختبار ما بعد النشر في PR #193 للتحقق من صفحات المقالات الثلاثة الجديدة ووجودها في Sitemap.
 
-## الإجراء الخارجي المتبقي — Google Search Console
+## Google Search Console
 
-- الخاصية المتاحة: sc-domain:larache.xyz.
-- Search Console لا تزال تعرض sitemap.php القديمة فقط؛ آخر تنزيل مسجل 2025-04-01.
-- Google لم يتعرف بعد على عناوين المقالات الثلاثة الجديدة عند URL Inspection.
-- robots.txt يعلن https://larache.xyz/sitemap.xml، والملف الجديد يحتوي المقالات.
-- يجب على مالك الموقع إرسال https://larache.xyz/sitemap.xml يدوياً في Search Console. موصل القراءة لا يستطيع إرسال Sitemap أو طلب الفهرسة.
+- الخاصية: sc-domain:larache.xyz.
+- ما زالت sitemap.php القديمة هي الوحيدة المسجلة، بآخر تنزيل 2025-04-01.
+- فحص المقالات الست المنشورة في PR #190 وPR #192 يعيد أن Google لم يتعرف على عناوين URL.
+- robots.txt يعلن https://larache.xyz/sitemap.xml والملف يحتوي المقالات.
+- يجب على مالك الموقع إرسال sitemap.xml يدوياً من Search Console؛ موصل القراءة لا يدعم الإرسال أو طلب الفهرسة.
 
 ## الخطوة التحريرية التالية
 
-راجع جرد المقالات وخارطة المحتوى قبل اختيار الدفعة التالية. الأولوية للمحاور الأقل من الهدف دون تكرار نية البحث: أدوات المطورين والتحليلات وقياس الأداء، ثم التجارة الإلكترونية وإدارة المحتوى وSEO والبنية التحتية. اختر 3 موضوعات مستقلة لكل PR، وأضف مصادر رسمية وروابط داخلية حقيقية وجداول وأمثلة عملية.
+راجع جرد 120 مقالاً وخارطة المحتوى قبل اختيار الدفعة التالية. الأولوية للمحاور الأقل من الهدف دون تكرار نية البحث: أدوات المطورين والتحليلات وقياس الأداء، ثم التجارة الإلكترونية وإدارة المحتوى وSEO والبنية التحتية. اختر 3 موضوعات مستقلة لكل PR، وأضف مصادر رسمية وروابط داخلية حقيقية وجداول وأمثلة عملية.
 
 ## قواعد التنفيذ
 
@@ -43,8 +39,8 @@
 
 ## مراجع
 
-- [PR #190](https://github.com/gpldroid/dev-v2/pull/190)
-- [Hugo build & deployment](https://github.com/gpldroid/dev-v2/actions/runs/50554967709)
-- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50554967677)
+- [PR #192](https://github.com/gpldroid/dev-v2/pull/192)
+- [Hugo build & deployment](https://github.com/gpldroid/dev-v2/actions/runs/50556107435)
+- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50556107387)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)
