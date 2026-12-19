@@ -66,7 +66,7 @@ npm outdated
 
 اجعل الفحص جزءاً من Pull Request، واستخدم مستويات خطورة واستثناءات لها مالك وسبب وتاريخ انتهاء. قلل صلاحيات GITHUB_TOKEN، ولا تشغل شيفرة Fork بصلاحيات أسرار النشر. افصل بناء الشيفرة غير الموثوقة عن مرحلة النشر.
 
-راجع [خط أساس أمن الموقع](/blog/articles/website-security-baseline/) و[إدارة تدوير مفاتيح API والأسرار](/blog/articles/website-secrets-api-key-rotation/) و[فحوص جودة Hugo عبر GitHub Actions](/blog/articles/2026-12-14-github-actions-hugo-quality-gates/).
+راجع [خط أساس أمن الموقع](/blog/articles/website-security-baseline.html.html) و[إدارة تدوير مفاتيح API والأسرار](/blog/articles/website-secrets-api-key-rotation.html.html) و[فحوص جودة Hugo عبر GitHub Actions](/blog/articles/2026-12-14-github-actions-hugo-quality-gates.html.html).
 
 ## الاستجابة لثغرة في حزمة
 
@@ -74,7 +74,7 @@ npm outdated
 
 ## مراجع ومفاهيم دلالية
 
-الكلمة المفتاحية: تأمين اعتماديات المشروع. المفاهيم المرتبطة: Software Supply Chain وSBOM وLockfile وDependency Confusion وVulnerability Management.
+الكلمة المفتاحية: تأمين اعتماديات المشروع. مصطلحات التغطية التقنية: Software Composition Analysis (SCA)، Software Bill of Materials (SBOM)، Dependency Confusion، Lockfile Integrity، npm audit، GitHub Actions، CI/CD Pipeline، Provenance Attestation. المفاهيم المرتبطة: Software Supply Chain وSBOM وLockfile وDependency Confusion وVulnerability Management.
 
 - [GitHub — About Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts)
 - [npm audit documentation](https://docs.npmjs.com/cli/v11/commands/npm-audit)
