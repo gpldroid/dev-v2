@@ -82,12 +82,30 @@ document.addEventListener('click',event=>{
 
 const progress=$('#progress');
 if(progress){
+  let maxScroll=0;
+  let framePending=false;
   const update=()=>{
-    const max=document.documentElement.scrollHeight-innerHeight;
-    progress.style.width=(max>0?scrollY/max*100:0)+'%';
+    framePending=false;
+    const current=window.scrollY||document.documentElement.scrollTop;
+    const ratio=maxScroll>0?Math.min(1,Math.max(0,current/maxScroll)):0;
+    progress.style.transform='scaleX('+ratio+')';
   };
-  addEventListener('scroll',update,{passive:true});
-  update();
+  const measure=()=>{
+    maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+    update();
+  };
+  const scheduleUpdate=()=>{
+    if(framePending)return;
+    framePending=true;
+    requestAnimationFrame(update);
+  };
+  addEventListener('scroll',scheduleUpdate,{passive:true});
+  addEventListener('resize',measure,{passive:true});
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(measure);
+    observer.observe(document.documentElement);
+  }
+  measure();
 }
 
 $$('.faq-q').forEach(question=>question.addEventListener('click',()=>{
