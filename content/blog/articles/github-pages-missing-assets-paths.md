@@ -4,7 +4,7 @@ title: "حل مشكلة ظهور GitHub Pages دون CSS أو JavaScript"
 description: "شخّص مسارات الأصول والـ base path في مواقع المستودعات."
 url: "/blog/articles/github-pages-missing-assets-paths.html"
 authors: ["عماد لمراني"]
-categories: ["GitHub Pages"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/github-pages-missing-assets-paths.webp"]
 type: blog
 draft: false

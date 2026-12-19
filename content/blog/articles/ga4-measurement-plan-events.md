@@ -4,7 +4,7 @@ title: "إعداد GA4 لقياس أحداث مفيدة بدل جمع زيارا
 description: "صمم أحداث قياس مرتبطة بأهداف الموقع واحترام الخصوصية."
 url: "/blog/articles/ga4-measurement-plan-events.html"
 authors: ["عماد لمراني"]
-categories: ["Search Console وAnalytics"]
+categories: ["التحليلات وقياس الأداء"]
 images: ["/images/posts/ga4-measurement-plan-events.webp"]
 type: blog
 draft: false

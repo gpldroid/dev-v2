@@ -4,7 +4,7 @@ title: "خطة إطلاق متجر إلكتروني من الكتالوج إلى
 description: "خطط لإطلاق متجر إلكتروني بمراجعة الكتالوج والأسعار والمخزون والدفع والشحن والسياسات، واختبر رحلة الطلب والإلغاء والاسترداد قبل استقبال العملاء."
 url: "/blog/articles/ecommerce-launch-plan.html"
 authors: ["عماد لمراني"]
-categories: ["المتاجر الإلكترونية"]
+categories: ["التجارة الإلكترونية"]
 images: ["/images/posts/ecommerce-launch-plan.webp"]
 type: blog
 draft: false
