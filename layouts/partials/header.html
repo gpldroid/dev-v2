@@ -21,7 +21,7 @@
             {{ $items := where $toolPages "Params.category" $group.key }}
             {{ with $items }}
               <section class="nav-dropdown-group">
-                <h3>{{ if eq $group.key "seo" }}<i class="fa-solid fa-chart-line" aria-hidden="true"></i>{{ else if eq $group.key "developer" }}<i class="fa-solid fa-code" aria-hidden="true"></i>{{ else }}<i class="fa-brands fa-blogger-b" aria-hidden="true"></i>{{ end }} {{ $group.label }}</h3>
+                <div class="nav-dropdown-group-title">{{ if eq $group.key "seo" }}<i class="fa-solid fa-chart-line" aria-hidden="true"></i>{{ else if eq $group.key "developer" }}<i class="fa-solid fa-code" aria-hidden="true"></i>{{ else }}<i class="fa-brands fa-blogger-b" aria-hidden="true"></i>{{ end }} {{ $group.label }}</div>
                 {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}">{{ if eq $group.key "blogger" }}<i class="fa-brands fa-blogger-b nav-link-icon" aria-hidden="true"></i>{{ else }}<i class="fa-solid {{ .Params.icon | default "fa-puzzle-piece" }} nav-link-icon" aria-hidden="true"></i>{{ end }}<span>{{ .Title }}</span></a>{{ end }}
               </section>
             {{ end }}
@@ -62,7 +62,7 @@
           {{ $items := where $toolPages "Params.category" $group.key }}
           {{ with $items }}
             <section class="nav-dropdown-group">
-              <h3>{{ if eq $group.key "seo" }}<i class="fa-solid fa-chart-line" aria-hidden="true"></i>{{ else if eq $group.key "developer" }}<i class="fa-solid fa-code" aria-hidden="true"></i>{{ else }}<i class="fa-brands fa-blogger-b" aria-hidden="true"></i>{{ end }} {{ $group.label }}</h3>
+              <div class="nav-dropdown-group-title">{{ if eq $group.key "seo" }}<i class="fa-solid fa-chart-line" aria-hidden="true"></i>{{ else if eq $group.key "developer" }}<i class="fa-solid fa-code" aria-hidden="true"></i>{{ else }}<i class="fa-brands fa-blogger-b" aria-hidden="true"></i>{{ end }} {{ $group.label }}</div>
               {{ range sort . "Weight" "asc" }}<a href="{{ .RelPermalink }}">{{ if eq $group.key "blogger" }}<i class="fa-brands fa-blogger-b nav-link-icon" aria-hidden="true"></i>{{ else }}<i class="fa-solid {{ .Params.icon | default "fa-puzzle-piece" }} nav-link-icon" aria-hidden="true"></i>{{ end }}<span>{{ .Title }}</span></a>{{ end }}
             </section>
           {{ end }}
