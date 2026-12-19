@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-19  
+**آخر تحديث:** 2026-12-19 — commit `3eea5629f2e16fd8ff90cd3a58844cd36bd7f403` منشور ومتحقق  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -53,32 +53,43 @@
 - Workflow: [run 966](https://github.com/gpldroid/dev-v2/actions/runs/49707359769).
 - هذه نتيجة تاريخية لتشغيل سابق، ولا تمثل الحالة الحالية. جرى تجاوزها بتشغيل النشر الأحدث الموضح أدناه، والذي اكتمل بنجاح.
 
-## آخر فحص بناء ونشر — 2026-12-18
+## آخر فحص بناء ونشر — 2026-12-19
 
-**النسخة المنشورة:** commit `afa55f2dd3d1cca259c183f2cb888437bd1ae86a` على `main`.
+**النسخة المنشورة:** commit `3eea5629f2e16fd8ff90cd3a58844cd36bd7f403` على `main`.
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + post-deploy smoke tests + Lighthouse | [50230122307](https://github.com/gpldroid/dev-v2/actions/runs/50230122307) | نجاح |
-| Site Quality (HTML/SEO/PWA/JavaScript/Python) | [50230122280](https://github.com/gpldroid/dev-v2/actions/runs/50230122280) | نجاح |
-| إنشاء الإصدار | [50230122379](https://github.com/gpldroid/dev-v2/actions/runs/50230122379) | نجاح |
+| Hugo build + GitHub Pages deployment + post-deploy smoke tests + Lighthouse | [50544053566](https://github.com/gpldroid/dev-v2/actions/runs/50544053566) | نجاح |
+| Site Quality (HTML/SEO/PWA/JavaScript/Python) | [50544053416](https://github.com/gpldroid/dev-v2/actions/runs/50544053416) | نجاح |
+| إنشاء الإصدار | [50544053422](https://github.com/gpldroid/dev-v2/actions/runs/50544053422) | نجاح |
 
-### نتائج Lighthouse
+### إصلاح إمكانية الوصول
+
+- PR #183: إصلاح 29 checkbox غير معنونة في أربع مقالات.
+- كشف البناء التالي 15 checkbox إضافية في مقالتين؛ عالجها PR #184.
+- الإجمالي: 44 checkbox غير معنونة في ست مقالات، حُولت إلى قوائم نقطية عادية دون تعطيل أو تخفيف فحوص الوصول.
+- PR #184: https://github.com/gpldroid/dev-v2/pull/184 — مدمج.
+
+### نتائج Lighthouse بعد النشر
 
 | الفئة | الهاتف | سطح المكتب |
 |---|---:|---:|
-| الأداء | 76 | 108 |
+| الأداء | 90 | 99 |
 | سهولة الوصول | 100 | 100 |
-| أفضل الممارسات | 79 | 100 |
+| أفضل الممارسات | 100 | 100 |
 | SEO | 100 | 100 |
 
-- مؤشرات الهاتف: FCP ‏1.8s، LCP ‏3.5s، TBT ‏520ms، CLS ‏0، Speed Index ‏2.6s.
-- مؤشرات سطح المكتب: FCP ‏0.5s، LCP ‏1.0s، TBT ‏0ms، CLS ‏0، Speed Index ‏0.5s.
-- اجتازت نتائج Lighthouse الحدود الدنيا المعرفة في workflow.
-- شملت اختبارات ما بعد النشر الصفحة الرئيسية، `/admin/` وإعدادها وملفاتها، `/404.html`، `/categories/`، مركز الأدوات وصفحاته، المدونة، وأصول الخطوط والمكتبات وملف PDF.
-- فحص النطاق عبر أداة التصفح المستقلة لم يكن متاحاً في هذه الجلسة؛ تأكيد النشر هنا مستند إلى نتيجة GitHub Actions واختبارات HTTP التي نفذها workflow نفسه.
+- مؤشرات الهاتف: FCP ‏1.8s، LCP ‏3.5s، TBT ‏0ms، CLS ‏0، Speed Index ‏1.8s.
+- مؤشرات سطح المكتب: FCP ‏0.5s، LCP ‏1.0s، TBT ‏0ms، CLS ‏0، Speed Index ‏0.6s.
+- اجتازت نتائج الهاتف وسطح المكتب الحدود الدنيا المحددة في workflow.
+- نجحت اختبارات ما بعد النشر للمسارات والأصول وملفات robots.txt وsitemap.xml، كما نجحت اختبارات المقالات الثلاث المضافة في دفعة تشخيص Chrome DevTools وDNS وTLS.
+- نشر GitHub Pages واختبار Lighthouse على النطاق الحي تم تأكيدهما من GitHub Actions.
 
-**ملاحظة جودة:** الأداء على الهاتف (76) وأفضل الممارسات (79) أقل من سطح المكتب؛ كلاهما اجتاز حدود CI لكنه يمثل فرصة تحسين لاحقة، وليس فشل بناء أو نشر.
+### إجراء Search Console المتبقي
+
+- يعلن `robots.txt` عن `https://larache.xyz/sitemap.xml`، كما اجتاز ملف Sitemap اختبار ما بعد النشر.
+- لم يتم إرسال Sitemap الجديدة من داخل Google Search Console؛ يجب على مالك الموقع إرسال `https://larache.xyz/sitemap.xml` يدوياً ومراجعة حالة المعالجة لاحقاً.
+- نجاح اختبار HTTP لملف Sitemap لا يعني أن Google عالجته أو فهرس جميع عناوينه.
 
 ## صفحة 404 والهيكل المشترك
 

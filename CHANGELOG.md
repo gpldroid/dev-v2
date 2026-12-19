@@ -1,3 +1,13 @@
+## [2026-12-19] — إصلاح إمكانية الوصول والتحقق النهائي من النشر
+
+- معالجة 44 عنصر checkbox غير معنونة في ست مقالات؛ تحويل قوائم Markdown التفاعلية غير اللازمة إلى قوائم نقطية مع الحفاظ على نصوص الإرشادات.
+- PR #183 أصلح 29 عنصراً في أربع مقالات، وPR #184 أصلح 15 عنصراً في مقالتين؛ لم تُعطّل اختبارات Accessibility ولم تُخفّض حدودها.
+- اجتازت Site Quality وHugo build وفحوص HTML/SEO/JSON-LD وإمكانية الوصول.
+- نُشر commit `3eea5629f2e16fd8ff90cd3a58844cd36bd7f403` إلى GitHub Pages، واجتازت اختبارات ما بعد النشر جميع المسارات والأصول وملفات robots.txt وsitemap.xml.
+- Lighthouse بعد النشر: الهاتف Performance 90، Accessibility 100، Best Practices 100، SEO 100؛ سطح المكتب Performance 99 وبقية الفئات 100. CLS = 0 على الجهازين.
+- Workflow النشر: https://github.com/gpldroid/dev-v2/actions/runs/50544053566. Site Quality: https://github.com/gpldroid/dev-v2/actions/runs/50544053416.
+- بقي إرسال `https://larache.xyz/sitemap.xml` يدوياً إلى Google Search Console إجراءً خارجياً لم ينفذ عبر الموصل.
+
 ## [2026-12-19] — دفعة تشخيص المتصفح وDNS وTLS (3 مقالات)
 
 - إضافة دليل Chrome DevTools Performance لتحليل Main Thread وFlame Chart وLong Tasks، منفصلاً عن تشخيص Network Waterfall.
