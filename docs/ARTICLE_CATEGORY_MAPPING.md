@@ -17,15 +17,15 @@
 
 | المحور | عدد المقالات الحالية | الفجوة الحسابية إلى 20 |
 |---|---:|---:|
-| تطوير الويب والبرمجة | 23 | 0 |
-| أدوات المطورين | 3 | 17 |
-| SEO وظهور المواقع | 13 | 7 |
+| تطوير الويب والبرمجة | 20 | 0 |
+| أدوات المطورين | 4 | 16 |
+| SEO وظهور المواقع | 14 | 6 |
 | الاستضافة والنطاقات والبنية التحتية | 15 | 5 |
-| أمن المواقع والتطبيقات | 22 | 0 |
+| أمن المواقع والتطبيقات | 23 | 0 |
 | التجارة الإلكترونية | 8 | 12 |
 | إدارة المحتوى والمنصات | 13 | 7 |
 | التحليلات وقياس الأداء | 2 | 18 |
-| **الإجمالي** | **99** | **66** |
+| **الإجمالي** | **99** | **64** |
 
 > الفجوة حسابية وليست توصية بكتابة عدد ثابت من المقالات. يجب تقييم جودة التغطية والبحث عن التكرار قبل اعتماد أي موضوع جديد.
 
@@ -46,7 +46,7 @@
 | `2026-12-14-github-actions-hugo-quality-gates.md` | أدوات المطورين |
 | `2026-12-14-internal-linking-strategy.md` | SEO وظهور المواقع |
 | `2026-12-14-local-seo-service-area-pages.md` | SEO وظهور المواقع |
-| `2026-12-14-static-site-or-cms.md` | تطوير الويب والبرمجة |
+| `2026-12-14-static-site-or-cms.md` | إدارة المحتوى والمنصات |
 | `2026-12-14-structured-data-practical-guide.md` | SEO وظهور المواقع |
 | `2026-12-14-technical-seo-audit.md` | SEO وظهور المواقع |
 | `2026-12-14-web-hosting-selection.md` | الاستضافة والنطاقات والبنية التحتية |
@@ -60,12 +60,12 @@
 | `2026-12-18-content-security-policy-csp-report-only-nonce.md` | أمن المواقع والتطبيقات |
 | `2026-12-18-css-architecture-cascade-specificity-variables.md` | تطوير الويب والبرمجة |
 | `2026-12-18-css-container-queries-responsive-components.md` | تطوير الويب والبرمجة |
-| `2026-12-18-javascript-debugging-chrome-devtools-console-breakpoints.md` | تطوير الويب والبرمجة |
+| `2026-12-18-javascript-debugging-chrome-devtools-console-breakpoints.md` | أدوات المطورين |
 | `2026-12-18-mysql-query-optimization-indexes-explain.md` | تطوير الويب والبرمجة |
 | `2026-12-18-nodejs-rest-api-design-validation-errors.md` | تطوير الويب والبرمجة |
 | `2026-12-18-nodejs-rest-api-testing-node-test-supertest.md` | تطوير الويب والبرمجة |
 | `2026-12-18-php-pdo-prepared-statements-transactions.md` | تطوير الويب والبرمجة |
-| `2026-12-18-php-sessions-authentication-authorization.md` | تطوير الويب والبرمجة |
+| `2026-12-18-php-sessions-authentication-authorization.md` | أمن المواقع والتطبيقات |
 | `2026-12-18-rest-api-security-auth-cors-rate-limiting.md` | أمن المواقع والتطبيقات |
 | `2026-12-18-wordpress-login-roles-hardening.md` | أمن المواقع والتطبيقات |
 | `2026-12-19-csrf-protection-web-applications.md` | أمن المواقع والتطبيقات |
@@ -78,7 +78,7 @@
 | `2026-12-19-preventing-id-or-id-authorization-flaws.md` | أمن المواقع والتطبيقات |
 | `2026-12-19-secure-file-upload-validation-storage.md` | أمن المواقع والتطبيقات |
 | `2026-12-19-ssrf-prevention-server-side-requests.md` | أمن المواقع والتطبيقات |
-| `blogger-archive-internal-links.md` | إدارة المحتوى والمنصات |
+| `blogger-archive-internal-links.md` | SEO وظهور المواقع |
 | `blogger-custom-domain-dns-setup.md` | الاستضافة والنطاقات والبنية التحتية |
 | `blogger-editorial-blog-setup.md` | إدارة المحتوى والمنصات |
 | `checkout-optimization-checklist.md` | التجارة الإلكترونية |
