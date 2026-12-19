@@ -149,7 +149,7 @@ def main() -> int:
         )
         if len(internal) < 3 and not internal_exception:
             fail(name, f"found {len(internal)} unique internal article links; three required unless a reasoned availability exception is documented")
-        if not re.search(r"(?i)(الكلمات المفتاحية|المفاهيم الدلالية|مصطلحات|SEO|CSS|JavaScript|PHP|WordPress|Cloudflare|npm|Node\.js|SBOM|Dependency|Supply Chain|CI/CD|Software Composition Analysis)", body):
+        if not re.search(r"(?i)(الكلمات المفتاحية|المفاهيم الدلالية|مصطلحات|SEO|CSS|JavaScript|PHP|WordPress|Cloudflare|npm|Node\.js|SBOM|Dependency|Supply Chain|CI/CD|Software Composition Analysis|GA4|Google Analytics|Looker Studio|Data API|Internal Traffic|cross-domain|UTM|Referral Traffic)", body):
             fail(name, "topic terminology/semantic coverage is not evident")
 
     if ERRORS:

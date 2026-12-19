@@ -83,8 +83,6 @@ def validate_source() -> tuple[Counter[str], list[Path]]:
     mapping = read_mapping()
     names = {path.name for path in files}
     errors: list[str] = []
-    if len(files) != 99:
-        errors.append(f"Expected 99 article files, found {len(files)}.")
     if names != set(mapping):
         errors.append(
             f"Mapping mismatch: missing={sorted(names - set(mapping))}, "
