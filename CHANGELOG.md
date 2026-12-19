@@ -1,3 +1,15 @@
+## [2026-12-19] — إضافة دفعة من خمسة أدلة JavaScript وNode.js
+
+- إضافة دليل معالجة الأخطاء غير المتزامنة ووعود JavaScript.
+- إضافة دليل تشخيص أداء Node.js وEvent Loop واستهلاك الذاكرة.
+- إضافة دليل Streams وBackpressure لمعالجة البيانات تدريجياً.
+- إضافة دليل Graceful Shutdown وإدارة إيقاف الخدمة.
+- إضافة دليل Worker Threads للمهام المكثفة على CPU.
+- الملفات: `content/blog/articles/2026-12-19-nodejs-async-error-handling.md`، `content/blog/articles/2026-12-19-nodejs-performance-event-loop-memory.md`، `content/blog/articles/2026-12-19-nodejs-streams-backpressure.md`، `content/blog/articles/2026-12-19-nodejs-graceful-shutdown.md`، `content/blog/articles/2026-12-19-nodejs-worker-threads-cpu-tasks.md`.
+- استُبعد موضوع المصادقة والصلاحيات من الدفعة لتجنب تداخل واسع مع دليل تأمين REST API المنشور، واستُبدل بموضوع Worker Threads؛ كما فُصلت Streams عن تشخيص الأداء والإيقاف التشغيلي.
+- أضيفت مخططات لا تتجاوز سبعة عناوين H2، وجداول ومراجع رسمية وروابط داخلية سياقية وبيانات Front Matter لكل مقال.
+- التحقق الآلي وبناء Hugo ينتظران تشغيل GitHub Actions على Pull Request؛ لا تسجل هذه الإضافة نجاح CI قبل ظهور نتيجته.
+
 ## [2026-12-18] — توسيع تغطية JavaScript وNode.js وCSS
 
 - إضافة دليل لاختبار REST API في Node.js باستخدام مشغل الاختبارات المدمج `node:test` وSupertest، مع حالات النجاح والتحقق والمصادقة وعزل الخدمات.
