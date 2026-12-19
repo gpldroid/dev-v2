@@ -4,7 +4,7 @@ title: "تصميم جداول MySQL وعلاقات تحافظ على سلامة 
 description: "اختر المفاتيح والعلاقات والفهارس والقيود وفق البيانات."
 url: "/blog/articles/mysql-schema-relational-data-design.html"
 authors: ["عماد لمراني"]
-categories: ["PHP وMySQL"]
+categories: ["تطوير الويب والبرمجة"]
 images: ["/images/posts/mysql-schema-relational-data-design.webp"]
 type: blog
 draft: false

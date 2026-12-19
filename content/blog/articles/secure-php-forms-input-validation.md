@@ -4,7 +4,7 @@ title: "حماية نماذج PHP من SQL Injection وCSRF"
 description: "تحقق من المدخلات واستخدم الاستعلامات المهيأة ورموز CSRF."
 url: "/blog/articles/secure-php-forms-input-validation.html"
 authors: ["عماد لمراني"]
-categories: ["PHP وMySQL"]
+categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/secure-php-forms-input-validation.webp"]
 type: blog
 draft: false

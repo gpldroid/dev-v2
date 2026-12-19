@@ -4,7 +4,7 @@ title: "تحليل أداء المقالات في Google Search Console وتحو
 description: "خطوات عملية لفهم مرات الظهور والنقرات ونسبة CTR ومتوسط الموضع واكتشاف فرص تحسين المحتوى."
 url: "/blog/articles/search-console-content-performance-review.html"
 authors: ["عماد لمراني"]
-categories: ["SEO والتحليلات"]
+categories: ["SEO وظهور المواقع"]
 type: blog
 draft: false
 images: ["/images/posts/search-console-content-performance-review.webp"]

@@ -4,7 +4,7 @@ title: "إضافة موقع إلى Google Search Console والتحقق من ا�
 description: "اختر نوع الخاصية وأثبت الملكية وراجع البيانات الأساسية."
 url: "/blog/articles/search-console-property-verification.html"
 authors: ["عماد لمراني"]
-categories: ["Search Console وAnalytics"]
+categories: ["SEO وظهور المواقع"]
 images: ["/images/posts/search-console-property-verification.webp"]
 type: blog
 draft: false

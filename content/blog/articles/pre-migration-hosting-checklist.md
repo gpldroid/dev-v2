@@ -4,7 +4,7 @@ title: "قائمة تجهيز موقع قبل تغيير مزود الاستضا
 description: "اجمع بيانات التشغيل والاختبارات وخطة الرجوع قبل النقل."
 url: "/blog/articles/pre-migration-hosting-checklist.html"
 authors: ["عماد لمراني"]
-categories: ["Hosting وDNS"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/pre-migration-hosting-checklist.webp"]
 type: blog
 draft: false
