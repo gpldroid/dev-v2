@@ -116,7 +116,7 @@ dig example.com DS +dnssec
 - [ ] حُفظت نسخة من المنطقة قبل التعديل.
 - [ ] تم اختبار الموقع والبريد والخدمات الفرعية بعد التغيير.
 
-## مراجع رسمية
+### مراجع رسمية
 
 - [ISC BIND 9 — dig DNS lookup utility](https://bind9.readthedocs.io/en/stable/manpages.html) — خيارات dig وسلوك الاستعلام.
 - [RFC 1035 — Domain Names: Implementation and Specification](https://www.rfc-editor.org/rfc/rfc1035) — سجلات DNS ورسائل الاستعلام وTTL.

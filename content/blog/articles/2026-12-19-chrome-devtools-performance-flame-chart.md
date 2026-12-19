@@ -78,7 +78,7 @@ draft: false
 - [ ] تمت مقارنة تسجيل قبل وبعد في الظروف نفسها.
 - [ ] تم اختبار الوظائف على الهاتف والحاسوب.
 
-## مراجع رسمية
+### مراجع رسمية
 
 - [Chrome for Developers — Analyze runtime performance](https://developer.chrome.com/docs/devtools/performance) — تسجيل الأداء وتحديد الاختناقات.
 - [Chrome for Developers — Performance features reference](https://developer.chrome.com/docs/devtools/performance/reference) — قراءة المسارات وFlame Chart وMain Thread.

@@ -112,7 +112,7 @@ openssl s_client \
 - [ ] عولج السبب دون خفض مستوى التحقق كحل دائم.
 - [ ] أُعيد الاختبار بعد الإصلاح ووُثقت النتيجة.
 
-## مراجع رسمية
+### مراجع رسمية
 
 - [OpenSSL — s_client](https://docs.openssl.org/3.5/man1/openssl-s_client/) — خيارات عميل TLS وفحص الشهادات.
 - [RFC 5280 — Internet X.509 Public Key Infrastructure](https://www.rfc-editor.org/rfc/rfc5280) — مسارات الشهادات والتحقق من الثقة.
