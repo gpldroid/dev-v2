@@ -4,7 +4,7 @@ title: "تنظيم CSS في المشاريع الكبيرة: Cascade وSpecifici
 description: "منهج عملي لتنظيم ملفات CSS وتقليل تعارض القواعد باستخدام Cascade Layers وSpecificity والمتغيرات."
 url: "/blog/articles/2026-12-18-css-architecture-cascade-specificity-variables.html"
 authors: ["عماد لمراني"]
-categories: ["CSS وJavaScript"]
+categories: ["تطوير الويب والبرمجة"]
 tags: ["CSS", "Cascade Layers", "Specificity", "CSS Variables", "تنظيم الواجهات"]
 type: blog
 draft: false

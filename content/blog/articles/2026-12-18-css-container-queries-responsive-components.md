@@ -4,7 +4,7 @@ title: "CSS Container Queries: تصميم مكونات تتكيف مع مساح�
 description: "شرح عملي لـ CSS Container Queries لبناء بطاقات ومكونات مرنة تستجيب لعرض الحاوية بدلاً من حجم الشاشة."
 url: "/blog/articles/2026-12-18-css-container-queries-responsive-components.html"
 authors: ["عماد لمراني"]
-categories: ["CSS وJavaScript"]
+categories: ["تطوير الويب والبرمجة"]
 tags: ["CSS", "Container Queries", "Responsive Design", "CSS Layout", "Frontend"]
 type: blog
 draft: false
