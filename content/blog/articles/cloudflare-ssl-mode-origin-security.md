@@ -4,7 +4,7 @@ title: "اختيار إعدادات SSL في Cloudflare وفهم وضع الات
 description: "افهم اتصال الزائر وCloudflare والخادم الأصلي."
 url: "/blog/articles/cloudflare-ssl-mode-origin-security.html"
 authors: ["عماد لمراني"]
-categories: ["Cloudflare"]
+categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/cloudflare-ssl-mode-origin-security.webp"]
 type: blog
 draft: false

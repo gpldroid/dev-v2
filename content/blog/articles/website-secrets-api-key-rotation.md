@@ -4,7 +4,7 @@ title: "إدارة أسرار الموقع وتدوير مفاتيح API دون 
 description: "دليل عملي لجرد كلمات المرور ومفاتيح API وتخزينها وتحديد صلاحياتها وتدويرها وإبطالها بأمان دون كشفها في الشيفرة أو سجلات التشغيل."
 url: "/blog/articles/website-secrets-api-key-rotation.html"
 authors: ["عماد لمراني"]
-categories: ["الأمان والصيانة"]
+categories: ["أمن المواقع والتطبيقات"]
 tags: ["إدارة الأسرار", "API Keys", "Secret Management", "تدوير المفاتيح", "أمن المواقع", "GitHub Actions"]
 type: blog
 draft: false

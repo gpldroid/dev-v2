@@ -4,7 +4,7 @@ title: "مراقبة توفر الموقع: إعداد التنبيهات وخط
 description: "أنشئ مراقبة عملية لتوفر الموقع، وحدد فحوص HTTP والتنبيهات وخطوات الاستجابة دون الاعتماد على اختبار واحد."
 url: "/blog/articles/2026-12-14-website-uptime-monitoring-incident-runbook.html"
 authors: ["عماد لمراني"]
-categories: ["تطوير المواقع"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 tags: ["مراقبة المواقع", "Uptime Monitoring", "HTTP", "تنبيهات الأعطال", "صيانة المواقع"]
 type: blog
 draft: false

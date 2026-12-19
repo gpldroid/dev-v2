@@ -4,7 +4,7 @@ title: "تشخيص بطء WordPress من القياس إلى السبب"
 description: "اعزل أسباب البطء في القالب والإضافات والصور والخادم."
 url: "/blog/articles/wordpress-performance-diagnostics.html"
 authors: ["عماد لمراني"]
-categories: ["WordPress"]
+categories: ["إدارة المحتوى والمنصات"]
 images: ["/images/posts/wordpress-performance-diagnostics.webp"]
 type: blog
 draft: false

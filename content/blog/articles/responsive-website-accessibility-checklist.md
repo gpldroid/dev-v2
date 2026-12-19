@@ -4,7 +4,7 @@ title: "كيف تراجع سهولة استخدام موقعك على الهات
 description: "خطوات عملية لفحص القوائم والنماذج والأزرار والتباين والتنقل بلوحة المفاتيح قبل إطلاق موقع متجاوب."
 url: "/blog/articles/responsive-website-accessibility-checklist.html"
 authors: ["عماد لمراني"]
-categories: ["تطوير المواقع"]
+categories: ["تطوير الويب والبرمجة"]
 type: blog
 draft: false
 images: ["/images/posts/responsive-website-accessibility-checklist.webp"]

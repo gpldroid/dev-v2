@@ -4,7 +4,7 @@ title: "إضافة ترويسات الأمان إلى موقع GitHub Pages عب
 description: "تعرف على دور Cloudflare Worker في إضافة ترويسات HTTP الأمنية إلى موقع GitHub Pages والتحقق منها."
 url: "/blog/articles/github-pages-cloudflare-security-headers.html"
 authors: ["عماد لمراني"]
-categories: ["Cloudflare"]
+categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/github-pages-cloudflare-security-headers.webp"]
 type: blog
 draft: false

@@ -4,7 +4,7 @@ title: "فهم تجديد شهادات TLS ومراقبة تاريخ الانت�
 description: "راقب التجديد والتنبيهات وسلامة الشهادة المثبتة."
 url: "/blog/articles/tls-certificate-renewal-monitoring.html"
 authors: ["عماد لمراني"]
-categories: ["SSL وTLS"]
+categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/tls-certificate-renewal-monitoring.webp"]
 type: blog
 draft: false

@@ -4,7 +4,7 @@ title: "تحديث WordPress عبر بيئة Staging: الاختبار والن�
 description: "خطط لتحديث WordPress والإضافات والقالب عبر بيئة تجريبية، واختبر الوظائف والبيانات ثم انشر مع نسخة قابلة للاستعادة."
 url: "/blog/articles/2026-12-14-wordpress-staging-release-rollback.html"
 authors: ["عماد لمراني"]
-categories: ["الخدمات والمنصات"]
+categories: ["إدارة المحتوى والمنصات"]
 tags: ["WordPress", "Staging", "تحديث WordPress", "نسخ احتياطي", "Rollback"]
 type: blog
 draft: false

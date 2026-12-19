@@ -4,7 +4,7 @@ title: "إعداد مصادقة البريد للنطاق مع Hostinger Mail: S
 description: "شرح عملي لفهم سجلات SPF وDKIM وDMARC والتحقق منها عند استخدام بريد Hostinger دون إفساد سجلات DNS الأخرى."
 url: "/blog/articles/hostinger-email-domain-authentication.html"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والدومينات"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 type: blog
 draft: false
 images: ["/images/posts/hostinger-email-domain-authentication.webp"]

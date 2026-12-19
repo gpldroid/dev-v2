@@ -4,7 +4,7 @@ title: "فحص SEO التقني للموقع: خطوات مرتبة لاكتشا
 description: "نفّذ تدقيق SEO تقنياً يشمل الزحف والفهرسة وحالات HTTP والروابط الداخلية ووسوم canonical والبيانات الوصفية لتحديد أولويات الإصلاح."
 url: "/blog/articles/2026-12-14-technical-seo-audit.html"
 authors: ["عماد لمراني"]
-categories: ["SEO"]
+categories: ["SEO وظهور المواقع"]
 type: blog
 draft: false
 image_alt: "مقال: فحص SEO التقني للموقع: خطوات مرتبة لاكتشاف المشاكل"

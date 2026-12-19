@@ -4,7 +4,7 @@ title: "إعداد Cloudflare WAF وRate Limiting لحماية المواقع"
 description: "دليل عملي لفهم قواعد WAF وحدود الطلبات في Cloudflare واختبارها لتقليل الإساءة دون حظر الزوار الشرعيين."
 url: "/blog/articles/2026-12-18-cloudflare-waf-rate-limiting-practical.html"
 authors: ["عماد لمراني"]
-categories: ["Cloudflare"]
+categories: ["أمن المواقع والتطبيقات"]
 tags: ["Cloudflare", "WAF", "Rate Limiting", "حماية المواقع", "Firewall Rules"]
 type: blog
 draft: false

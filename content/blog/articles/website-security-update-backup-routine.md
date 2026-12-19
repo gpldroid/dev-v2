@@ -4,7 +4,7 @@ title: "روتين أمان وصيانة للمواقع: التحديثات وا
 description: "خطة دورية لتقليل مخاطر المواقع عبر تحديث المكونات واختبار النسخ الاحتياطية ومراجعة الحسابات والسجلات."
 url: "/blog/articles/website-security-update-backup-routine.html"
 authors: ["عماد لمراني"]
-categories: ["الأمان والصيانة"]
+categories: ["أمن المواقع والتطبيقات"]
 type: blog
 draft: false
 images: ["/images/posts/website-security-update-backup-routine.webp"]

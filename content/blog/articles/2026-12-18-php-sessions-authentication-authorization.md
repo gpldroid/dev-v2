@@ -4,7 +4,7 @@ title: "إدارة جلسات PHP والمصادقة والصلاحيات بطر
 description: "تعلم إعداد جلسات PHP وتسجيل الدخول والخروج وحماية الصفحات ومراجعة الصلاحيات مع أمثلة عملية."
 url: "/blog/articles/2026-12-18-php-sessions-authentication-authorization.html"
 authors: ["عماد لمراني"]
-categories: ["PHP وMySQL"]
+categories: ["أمن المواقع والتطبيقات"]
 tags: ["PHP", "Sessions", "Authentication", "Authorization", "Password Hashing"]
 type: blog
 draft: false

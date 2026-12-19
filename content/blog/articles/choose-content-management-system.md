@@ -4,7 +4,7 @@ title: "اختيار نظام إدارة محتوى يناسب فريقك ومي
 description: "قارن متطلبات التحرير والصيانة والملكية قبل اعتماد CMS."
 url: "/blog/articles/choose-content-management-system.html"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى"]
+categories: ["إدارة المحتوى والمنصات"]
 images: ["/images/posts/choose-content-management-system.webp"]
 type: blog
 draft: false

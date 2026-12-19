@@ -303,6 +303,19 @@ if not category_term_pages:
     fail("categories/: no generated category term pages were found")
 for term_page in category_term_pages:
     term_html = term_page.read_text(encoding="utf-8")
+    if re.search(r'<meta\b[^>]*http-equiv=["\']refresh["\']', term_html, re.I):
+        redirect = re.search(r"url\s*=\s*([^;\s\"'<>]+)", term_html, re.I)
+        if not redirect:
+            fail(f"{term_page.relative_to(PUBLIC)}: legacy category redirect has no destination")
+            continue
+        destination = html.unescape(redirect.group(1))
+        destination_path = unquote(urlsplit(destination).path).lstrip("/")
+        destination_file = PUBLIC / destination_path
+        if destination_path.endswith("/") or not destination_file.suffix:
+            destination_file = destination_file / "index.html"
+        if not destination_file.is_file():
+            fail(f"{term_page.relative_to(PUBLIC)}: legacy category redirect target is missing: {destination}")
+        continue
     term_parser = OutputParser()
     term_parser.feed(term_html)
     term_parser.close()

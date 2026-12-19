@@ -4,7 +4,7 @@ title: "تطبيق Content Security Policy في الموقع باستخدام Re
 description: "تعرف إلى CSP وReport-Only وNonce وHash، وخطة تدريجية لاكتشاف مصادر السكربتات ثم فرض سياسة تقلل مخاطر XSS."
 url: "/blog/articles/2026-12-18-content-security-policy-csp-report-only-nonce.html"
 authors: ["عماد لمراني"]
-categories: ["أمن تطبيقات الويب"]
+categories: ["أمن المواقع والتطبيقات"]
 tags: ["Content Security Policy", "CSP", "XSS", "Nonce", "Security Headers", "Web Security"]
 type: blog
 draft: false

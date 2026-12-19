@@ -5,8 +5,7 @@ description: وازن بين سرعة الملفات الثابتة وصحة ا�
 url: /blog/articles/cloudflare-cache-rules-practical.html
 authors:
   - عماد لمراني
-categories:
-  - Cloudflare
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 image_alt: "غلاف مقال: ضبط Cloudflare Cache للمحتوى الثابت والديناميكي"
 draft: false
 images:

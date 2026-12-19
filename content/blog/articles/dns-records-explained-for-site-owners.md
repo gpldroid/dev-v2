@@ -4,7 +4,7 @@ title: "فهم سجلات DNS قبل تعديل النطاق"
 description: "افهم سجلات A وAAAA وCNAME وMX وTXT قبل تغيير المنطقة."
 url: "/blog/articles/dns-records-explained-for-site-owners.html"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والدومينات"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/dns-records-explained-for-site-owners.webp"]
 type: blog
 draft: false

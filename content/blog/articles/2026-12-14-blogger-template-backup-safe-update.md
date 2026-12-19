@@ -4,7 +4,7 @@ title: "تحديث قالب Blogger بأمان: النسخ الاحتياطي و
 description: "احمِ قالب بلوجر قبل التعديل، واختبر HTML وCSS والودجات والروابط ثم انشر التغيير بخطة تراجع واضحة."
 url: "/blog/articles/2026-12-14-blogger-template-backup-safe-update.html"
 authors: ["عماد لمراني"]
-categories: ["Blogger"]
+categories: ["إدارة المحتوى والمنصات"]
 tags: ["قالب Blogger", "بلوجر", "نسخ احتياطي", "تحديث القالب", "HTML CSS"]
 type: blog
 draft: false

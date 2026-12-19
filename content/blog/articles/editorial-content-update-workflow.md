@@ -4,7 +4,7 @@ title: "سير عمل لتحديث المقالات القديمة دون إرب
 description: "طريقة منظمة لمراجعة المقالات وتحديث المعلومات والروابط والصور مع الحفاظ على العناوين والروابط الدائمة."
 url: "/blog/articles/editorial-content-update-workflow.html"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى"]
+categories: ["إدارة المحتوى والمنصات"]
 type: blog
 draft: false
 images: ["/images/posts/editorial-content-update-workflow.webp"]

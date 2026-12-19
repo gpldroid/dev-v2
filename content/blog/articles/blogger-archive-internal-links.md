@@ -4,7 +4,7 @@ title: "تحسين أرشيف Blogger والروابط الداخلية"
 description: "نظم الأرشيف والتسميات واربط المقالات ذات الصلة."
 url: "/blog/articles/blogger-archive-internal-links.html"
 authors: ["عماد لمراني"]
-categories: ["Blogger"]
+categories: ["SEO وظهور المواقع"]
 images: ["/images/posts/blogger-archive-internal-links.webp"]
 type: blog
 draft: false

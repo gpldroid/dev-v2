@@ -4,7 +4,7 @@ title: "فحص بوابة الدفع والشحن قبل نشر متجر WooComm
 description: "اختبر الرسوم والبوابات والطلبات والاسترداد قبل الإطلاق."
 url: "/blog/articles/woocommerce-payment-shipping-testing.html"
 authors: ["عماد لمراني"]
-categories: ["WooCommerce"]
+categories: ["التجارة الإلكترونية"]
 images: ["/images/posts/woocommerce-payment-shipping-testing.webp"]
 type: blog
 draft: false

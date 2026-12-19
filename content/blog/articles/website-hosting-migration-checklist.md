@@ -4,7 +4,7 @@ title: "نقل موقع إلى استضافة جديدة مع تقليل الا�
 description: "خطط للنسخ والاختبار وتحويل DNS وخطة الرجوع."
 url: "/blog/articles/website-hosting-migration-checklist.html"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والدومينات"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/website-hosting-migration-checklist.webp"]
 type: blog
 draft: false

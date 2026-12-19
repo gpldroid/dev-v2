@@ -4,7 +4,7 @@ title: "كتابة صفحة منتج تساعد العميل على الاختي
 description: "دليل عملي لبناء صفحة منتج واضحة تشمل الصور والوصف والمواصفات والأسئلة الشائعة وتجربة الشراء."
 url: "/blog/articles/woocommerce-product-page-content.html"
 authors: ["عماد لمراني"]
-categories: ["المتاجر الإلكترونية"]
+categories: ["التجارة الإلكترونية"]
 type: blog
 draft: false
 images: ["/images/posts/woocommerce-product-page-content.webp"]

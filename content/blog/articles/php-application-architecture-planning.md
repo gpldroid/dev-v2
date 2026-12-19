@@ -4,7 +4,7 @@ title: "تخطيط تطبيق PHP قبل تصميم قاعدة البيانات"
 description: "حوّل المتطلبات إلى طبقات واضحة وحدود مسؤولية قابلة للاختبار."
 url: "/blog/articles/php-application-architecture-planning.html"
 authors: ["عماد لمراني"]
-categories: ["PHP وMySQL"]
+categories: ["تطوير الويب والبرمجة"]
 images: ["/images/posts/php-application-architecture-planning.webp"]
 type: blog
 draft: false

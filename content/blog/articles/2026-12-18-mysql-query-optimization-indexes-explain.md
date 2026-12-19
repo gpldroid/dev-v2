@@ -4,7 +4,7 @@ title: "تحسين استعلامات MySQL باستخدام Indexes وEXPLAIN"
 description: "منهج عملي لتشخيص بطء MySQL وقراءة EXPLAIN واختيار الفهارس المركبة دون إبطاء عمليات الكتابة."
 url: "/blog/articles/2026-12-18-mysql-query-optimization-indexes-explain.html"
 authors: ["عماد لمراني"]
-categories: ["PHP وMySQL"]
+categories: ["تطوير الويب والبرمجة"]
 tags: ["MySQL", "SQL Optimization", "Indexes", "EXPLAIN", "Database Performance", "Query Tuning"]
 type: blog
 draft: false

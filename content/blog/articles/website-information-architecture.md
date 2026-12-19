@@ -4,7 +4,7 @@ title: "اختيار بنية صفحات الموقع بما يخدم الزائ
 description: "ابنِ هيكل تنقل واضحاً يربط الصفحات وفق احتياجات الجمهور."
 url: "/blog/articles/website-information-architecture.html"
 authors: ["عماد لمراني"]
-categories: ["تطوير المواقع"]
+categories: ["إدارة المحتوى والمنصات"]
 images: ["/images/posts/website-information-architecture.webp"]
 type: blog
 draft: false

@@ -4,7 +4,7 @@ title: "بناء روابط داخلية تساعد القارئ على اكتش
 description: "اربط الأدلة والخدمات والصفحات المحورية ضمن مسار مفهوم."
 url: "/blog/articles/internal-linking-strategy-for-content.html"
 authors: ["عماد لمراني"]
-categories: ["SEO والتحليلات"]
+categories: ["SEO وظهور المواقع"]
 images: ["/images/posts/internal-linking-strategy-for-content.webp"]
 type: blog
 draft: false

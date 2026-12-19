@@ -4,7 +4,7 @@ title: "إعداد موقع WordPress بهيكل يسهل إدارته لاحق�
 description: "خطط للقالب والصفحات والإضافات والصلاحيات قبل نشر المحتوى."
 url: "/blog/articles/wordpress-site-setup-structure.html"
 authors: ["عماد لمراني"]
-categories: ["WordPress"]
+categories: ["إدارة المحتوى والمنصات"]
 images: ["/images/posts/wordpress-site-setup-structure.webp"]
 type: blog
 draft: false

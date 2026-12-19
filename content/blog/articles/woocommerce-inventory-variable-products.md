@@ -4,7 +4,7 @@ title: "إدارة مخزون WooCommerce والمنتجات المتغيرة"
 description: "نظم المخزون والسمات والمتغيرات لتقليل أخطاء الطلب."
 url: "/blog/articles/woocommerce-inventory-variable-products.html"
 authors: ["عماد لمراني"]
-categories: ["WooCommerce"]
+categories: ["التجارة الإلكترونية"]
 images: ["/images/posts/woocommerce-inventory-variable-products.webp"]
 type: blog
 draft: false

@@ -4,7 +4,7 @@ title: "خطة محتوى لموقع شركة صغيرة: من أسئلة الع
 description: "حوّل أسئلة العملاء وخدمات الشركة إلى مجموعات مقالات مترابطة وخطة نشر قابلة للاستمرار."
 url: "/blog/articles/2026-12-14-content-calendar-for-small-business.html"
 authors: ["عماد لمراني"]
-categories: ["SEO"]
+categories: ["SEO وظهور المواقع"]
 type: blog
 draft: false
 image_alt: "مقال: خطة محتوى لموقع شركة صغيرة: من أسئلة العملاء إلى جدول نشر"

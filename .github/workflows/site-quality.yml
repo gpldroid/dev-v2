@@ -43,10 +43,13 @@ jobs:
           python3 .github/scripts/validate_article_quality.py --base origin/main
 
       - name: Compile Python validation scripts
-        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/validate_jsonld.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py .github/scripts/minify_css.py .github/scripts/subset_fontawesome_css.py .github/scripts/validate_article_quality.py .github/scripts/audit_content_inventory.py
+        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/validate_jsonld.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py .github/scripts/minify_css.py .github/scripts/subset_fontawesome_css.py .github/scripts/validate_article_quality.py .github/scripts/audit_content_inventory.py .github/scripts/validate_article_taxonomy.py
 
       - name: Generate article inventory smoke-test report
         run: python3 .github/scripts/audit_content_inventory.py --output /tmp/article-inventory.md --target-per-category 20
+
+      - name: Validate consolidated article taxonomy
+        run: python3 .github/scripts/validate_article_taxonomy.py
 
       - name: Check JavaScript syntax
         run: |

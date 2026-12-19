@@ -4,7 +4,7 @@ title: "تخطيط موقع شركة قبل كتابة أول سطر برمجي"
 description: "حوّل أهداف النشاط إلى خريطة صفحات ومتطلبات قابلة للاختبار."
 url: "/blog/articles/planning-business-website.html"
 authors: ["عماد لمراني"]
-categories: ["تطوير المواقع"]
+categories: ["تطوير الويب والبرمجة"]
 images: ["/images/posts/planning-business-website.webp"]
 type: blog
 draft: false

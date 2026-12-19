@@ -4,7 +4,7 @@ title: "بناء الروابط الداخلية: كيف تنظم المقالا
 description: "تعلم إنشاء روابط داخلية مفيدة تربط المقالات بالأدلة والخدمات وتساعد الزائر ومحركات البحث على فهم بنية الموقع."
 url: "/blog/articles/2026-12-14-internal-linking-strategy.html"
 authors: ["عماد لمراني"]
-categories: ["SEO"]
+categories: ["SEO وظهور المواقع"]
 type: blog
 draft: false
 image_alt: "مقال: بناء الروابط الداخلية: كيف تنظم المقالات وتوزع قيمة الصفحات"

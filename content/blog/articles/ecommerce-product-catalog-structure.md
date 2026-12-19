@@ -4,7 +4,7 @@ title: "تنظيم كتالوج المنتجات لتسهيل البحث وال�
 description: "نظّم بيانات المنتجات والسمات والتصنيفات لمنع التكرار."
 url: "/blog/articles/ecommerce-product-catalog-structure.html"
 authors: ["عماد لمراني"]
-categories: ["المتاجر الإلكترونية"]
+categories: ["التجارة الإلكترونية"]
 images: ["/images/posts/ecommerce-product-catalog-structure.webp"]
 type: blog
 draft: false

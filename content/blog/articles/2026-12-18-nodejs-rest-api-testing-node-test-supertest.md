@@ -4,7 +4,7 @@ title: "اختبار REST API في Node.js: بناء اختبارات موثوق
 description: "تطبيق اختبارات آلية لواجهات Node.js وExpress باستخدام Node Test Runner وSupertest، مع فحص الحالات الناجحة والأخطاء والمصادقة."
 url: "/blog/articles/2026-12-18-nodejs-rest-api-testing-node-test-supertest.html"
 authors: ["عماد لمراني"]
-categories: ["JavaScript وNode.js"]
+categories: ["تطوير الويب والبرمجة"]
 tags: ["Node.js", "Express", "REST API", "Automated Testing", "node:test", "Supertest"]
 type: blog
 draft: false

@@ -4,7 +4,7 @@ title: "ربط نطاق خاص بمدونة Blogger والتحقق من DNS"
 description: "افهم متطلبات CNAME وA وتحقق من النطاق دون تعطيل البريد."
 url: "/blog/articles/blogger-custom-domain-dns-setup.html"
 authors: ["عماد لمراني"]
-categories: ["Blogger"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/blogger-custom-domain-dns-setup.webp"]
 type: blog
 draft: false

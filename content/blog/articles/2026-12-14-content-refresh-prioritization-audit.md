@@ -4,7 +4,7 @@ title: "تحديث المحتوى القديم: كيف تحدد الصفحات �
 description: "رتب تحديث المقالات وفق الأداء والدقة والنية البحثية، وحدد متى تحدث الصفحة أو تدمجها أو تتركها كما هي."
 url: "/blog/articles/2026-12-14-content-refresh-prioritization-audit.html"
 authors: ["عماد لمراني"]
-categories: ["SEO"]
+categories: ["SEO وظهور المواقع"]
 tags: ["تحديث المحتوى", "Content Refresh", "تدقيق المحتوى", "Google Search Console", "SEO"]
 type: blog
 draft: false

@@ -4,7 +4,7 @@ title: "SEO المحلي: بناء صفحات الخدمات والمناطق د
 description: "خطط لصفحات الخدمات المحلية وفق نية الباحث ونطاق الخدمة، وتجنب إنشاء صفحات مدن متشابهة لا تقدم قيمة مستقلة."
 url: "/blog/articles/2026-12-14-local-seo-service-area-pages.html"
 authors: ["عماد لمراني"]
-categories: ["SEO"]
+categories: ["SEO وظهور المواقع"]
 tags: ["SEO المحلي", "Local SEO", "صفحات الخدمات", "نية البحث", "المحتوى المحلي"]
 type: blog
 draft: false

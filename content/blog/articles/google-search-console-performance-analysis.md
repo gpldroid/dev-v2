@@ -4,7 +4,7 @@ title: "قراءة Search Console لتحويل تقارير البحث إلى ق
 description: "حلل الظهور والنقرات والاستعلامات دون استنتاجات مضللة."
 url: "/blog/articles/google-search-console-performance-analysis.html"
 authors: ["عماد لمراني"]
-categories: ["SEO والتحليلات"]
+categories: ["SEO وظهور المواقع"]
 images: ["/images/posts/google-search-console-performance-analysis.webp"]
 type: blog
 draft: false

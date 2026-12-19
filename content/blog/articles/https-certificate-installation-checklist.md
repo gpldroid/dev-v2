@@ -4,7 +4,7 @@ title: "تركيب شهادة HTTPS والتحقق من سلسلة الثقة"
 description: "طابق اسم النطاق وسلسلة الشهادة وآلية التجديد."
 url: "/blog/articles/https-certificate-installation-checklist.html"
 authors: ["عماد لمراني"]
-categories: ["SSL وTLS"]
+categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/https-certificate-installation-checklist.webp"]
 type: blog
 draft: false

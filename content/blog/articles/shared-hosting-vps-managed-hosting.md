@@ -4,7 +4,7 @@ title: "مقارنة استضافة مشتركة وVPS وخدمات الاستض
 description: "قارن التحكم والموارد والتكلفة والعبء التشغيلي."
 url: "/blog/articles/shared-hosting-vps-managed-hosting.html"
 authors: ["عماد لمراني"]
-categories: ["Hosting وDNS"]
+categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/shared-hosting-vps-managed-hosting.webp"]
 type: blog
 draft: false
