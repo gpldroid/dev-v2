@@ -212,22 +212,41 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
   const downButton=controls.querySelector('#scrollDownBtn');
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const behavior=reduceMotion?'auto':'smooth';
+  let maxScroll=0;
+  let updateFramePending=false;
+  let measureFramePending=false;
   const update=()=>{
-    const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+    updateFramePending=false;
     const current=window.scrollY||document.documentElement.scrollTop;
     controls.classList.toggle('visible',maxScroll>120);
     topButton.hidden=current<80;
     downButton.hidden=maxScroll-current<80;
   };
+  const measure=()=>{
+    measureFramePending=false;
+    maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+    update();
+  };
+  const scheduleUpdate=()=>{
+    if(updateFramePending)return;
+    updateFramePending=true;
+    requestAnimationFrame(update);
+  };
+  const scheduleMeasure=()=>{
+    if(measureFramePending)return;
+    measureFramePending=true;
+    requestAnimationFrame(measure);
+  };
   topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior}));
-  downButton.addEventListener('click',()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior}));
-  window.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',update,{passive:true});
-  if('ResizeObserver' in window){
-    const observer=new ResizeObserver(update);
-    observer.observe(document.body);
-  }
-  update();
+  downButton.addEventListener('click',()=>window.scrollTo({top:maxScroll,behavior}));
+  window.addEventListener('scroll',scheduleUpdate,{passive:true});
+  window.addEventListener('resize',scheduleMeasure,{passive:true});
+  window.addEventListener('load',scheduleMeasure,{once:true});
+  document.addEventListener('load',event=>{
+    if(event.target instanceof HTMLImageElement)scheduleMeasure();
+  },true);
+  if(document.fonts?.ready)document.fonts.ready.then(scheduleMeasure);
+  scheduleMeasure();
 })();
 
 /* Progressive "Load more" for the Hugo-paginated article archive. */
