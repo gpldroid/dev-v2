@@ -4,7 +4,7 @@ title: "نماذج المواقع: تحسين سهولة الاستخدام وا
 description: "صمم نماذج تواصل واضحة ومتاحة، واجمع بين التحقق في المتصفح والخادم ورسائل الخطأ المفهومة."
 url: "/blog/articles/2026-12-14-website-forms-accessibility-validation.html"
 authors: ["عماد لمراني"]
-categories: ["تطوير المواقع"]
+categories: ["تطوير الويب والبرمجة"]
 tags: ["نماذج HTML", "إمكانية الوصول", "التحقق من المدخلات", "UX", "أمان النماذج"]
 type: blog
 draft: false
