@@ -3,7 +3,7 @@ title: "تأمين رفع الملفات في تطبيقات الويب"
 description: "التحقق من الملفات المرفوعة وتخزينها وعرضها بأمان، من حدود الحجم وفحص المحتوى إلى العزل والصلاحيات."
 date: 2026-12-19
 draft: false
-type: "post"
+type: blog
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
 tags: ["File Upload Security", "MIME", "Malware Scanning", "Web Security", "OWASP"]
