@@ -52,6 +52,9 @@ jobs:
       - name: Build site
         run: hugo --minify --destination public
 
+      - name: Validate article taxonomy archives and legacy aliases
+        run: python3 .github/scripts/validate_article_taxonomy.py --public-dir public
+
       - name: Remove unused Font Awesome icon rules
         run: python3 .github/scripts/subset_fontawesome_css.py
 
