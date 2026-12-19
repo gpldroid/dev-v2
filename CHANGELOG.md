@@ -1,3 +1,12 @@
+## [2026-12-19] — إصلاح ترتيب العناوين وإضافة دفعة أمن تطبيقات الويب
+
+- إصلاح ترتيب العناوين في قائمة التنقل: استبدال عناوين مجموعات القائمة بعناصر نصية ذات فئة تنسيقية، حتى لا تسبق عنوان الصفحة الرئيسي دلالياً.
+- إصلاح تسلسل عناوين الصفحة الرئيسية من H1 إلى H2 لأقسام الموضوعات ثم H3 لبطاقات المقالات، مع تحديث محددات CSS للحفاظ على المظهر.
+- إضافة خمسة أدلة أمنية: منع IDOR، حماية CSRF، الوقاية من SSRF، تأمين رفع الملفات، وتأمين اعتماديات المشروع وسلسلة التوريد.
+- الملفات الجديدة: `content/blog/articles/2026-12-19-preventing-id-or-id-authorization-flaws.md`، `content/blog/articles/2026-12-19-csrf-protection-web-applications.md`، `content/blog/articles/2026-12-19-ssrf-prevention-server-side-requests.md`، `content/blog/articles/2026-12-19-secure-file-upload-validation-storage.md`، `content/blog/articles/2026-12-19-dependency-supply-chain-security.md`.
+- تحديث `layouts/partials/header.html` و`layouts/home.html` و`assets/css/style.css` و`assets/css/home.css`.
+- الفحوص الآلية وبناء Hugo وقياس PageSpeed بعد النشر تسجل بعد تشغيلها؛ لا تعتبر تغييرات القوالب وحدها دليلاً على اختفاء التنبيه من الموقع الحي.
+
 ## [2026-12-19] — إضافة دفعة من خمسة أدلة JavaScript وNode.js
 
 - إضافة دليل معالجة الأخطاء غير المتزامنة ووعود JavaScript.
