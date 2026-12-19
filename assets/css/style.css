@@ -138,10 +138,10 @@ left: 0;
 height: 3px;
 background: var(--brand-gradient);
 z-index: 10001;
+transform: scaleX(0);
 transform-origin: right;
 pointer-events: none;
-width: 0%;
-transition: width 0.1s linear;
+transition: transform 0.1s linear;
 }
 
 .container {
