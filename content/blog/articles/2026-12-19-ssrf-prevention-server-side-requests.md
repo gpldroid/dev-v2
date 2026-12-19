@@ -3,7 +3,7 @@ title: "الوقاية من هجمات SSRF"
 description: "تصميم طلبات الخادم الخارجية بأمان ومنع SSRF عبر قوائم السماح وفحص DNS وعناوين IP والتحكم في الشبكة والتحويلات."
 date: 2026-12-19
 draft: false
-type: "post"
+type: blog
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
 tags: ["SSRF", "Server Side Request Forgery", "Network Security", "OWASP", "API Security"]
