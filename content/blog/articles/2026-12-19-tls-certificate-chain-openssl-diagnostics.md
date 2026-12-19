@@ -29,6 +29,7 @@ openssl s_client \
   -connect example.com:443 \
   -servername example.com \
   -showcerts \
+  -verify 5 \
   -verify_return_error \
   -verify_hostname example.com \
   </dev/null
@@ -86,6 +87,7 @@ openssl s_client \
   -connect 203.0.113.10:443 \
   -servername example.com \
   -showcerts \
+  -verify 5 \
   -verify_return_error \
   -verify_hostname example.com \
   </dev/null
