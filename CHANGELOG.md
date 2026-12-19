@@ -1,3 +1,11 @@
+## [2026-12-19] — دفعة تشخيص المتصفح وDNS وTLS (3 مقالات)
+
+- إضافة دليل Chrome DevTools Performance لتحليل Main Thread وFlame Chart وLong Tasks، منفصلاً عن تشخيص Network Waterfall.
+- إضافة دليل تشخيص DNS باستخدام dig وnslookup لفحص التفويض والخوادم الموثوقة وTTL وDNSSEC.
+- إضافة دليل تشخيص سلسلة شهادات TLS باستخدام OpenSSL لفحص SNI وSAN والتحقق من الشهادات والاتصال بالحافة والأصل.
+- الملفات: `content/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.md`، `content/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.md`، `content/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.md`.
+- تحديث سجل التصنيف والجرد إلى 114 مقالاً، وتوسيع مدقق جودة المقالات للمصطلحات الجديدة. نتائج CI والبناء تسجل بعد تشغيلها ولا تعتبر ناجحة مسبقاً.
+
 ## [2026-12-19] — دفعة تشغيل المتاجر الإلكترونية (3 مقالات)
 
 - إضافة أدلة إدارة حالات طلبات WooCommerce والاسترداد، وجودة Product Feed في Google Merchant Center، ودورة اشتراكات WooCommerce.
