@@ -1,3 +1,15 @@
+## 2026-12-19 — دمج ونشر دفعة hreflang وHTTP Cache وWordPress Images
+
+- دمج PR #192 إلى main بالـ commit `6fbf3ba4b408d0605a5001abecd0461005630ad1`.
+- العدد الإجمالي للمقالات: 120؛ سجل التصنيف يطابق جميع ملفات المقالات.
+- Site Quality run 50556107387: نجاح.
+- Hugo build وAccessibility وSEO وJSON-LD وGitHub Pages deployment وSmoke Tests وLighthouse run 50556107435: نجاح.
+- Create release run 50556107384: نجاح.
+- Lighthouse على النطاق الحي: الهاتف أداء 80، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 4.1s وTBT 240ms وCLS 0؛ الحاسوب LCP 1.1s وTBT 0ms وCLS 0.
+- تم فحص عناوين المقالات الستة من PR #190 وPR #192 عبر Search Console؛ Google لم يتعرف على أي منها بعد.
+- Search Console ما زالت تعرض sitemap.php القديمة فقط؛ يلزم إرسال sitemap.xml يدوياً من مالك الموقع.
+- PR #193 يضيف اختبارات نشر حي للمقالات الثلاثة من PR #192 التي لم تكن ضمن قائمة Smoke Tests السابقة.
+
 ## 2026-12-19 — دفعة hreflang وHTTP Cache وWordPress Responsive Images
 
 - إضافة ثلاثة مقالات جديدة:
