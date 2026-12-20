@@ -450,7 +450,7 @@
 - Hugo build run 50569517945: نجاح، بما يشمل التحقق من اكتشاف 159 مقالاً في أرشيف المدونة.
 - Lighthouse في PR: الهاتف median 76 (76/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 - Cloudflare Workers Builds: نجاح.
-- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج كانت في قائمة الانتظار عند إعداد هذه الدفعة.
+- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50569517945: نجاح.\n- Smoke Tests تحققت من 48 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.\n- Lighthouse الحي: الهاتف median 77 (77/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 
 ## دفعة 2026-12-20 — Reporting Identity وClicks vs Sessions وStock Reservations
 
