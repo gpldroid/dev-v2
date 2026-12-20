@@ -1,3 +1,12 @@
+## 2026-12-20 — فحص Search Console لمقالات PR #197
+
+- تم اكتشاف الخاصية sc-domain:larache.xyz عبر Search Console.
+- فُحصت المقالات الثلاثة من PR #197 (GA4 DebugView، WooCommerce Shipping Zones، WordPress Roles).
+- النتيجة لكل URL: verdict NEUTRAL، وcoverageState يفيد بأن Google لم يتعرف على عنوان URL؛ robotsTxtState وindexingState وpageFetchState غير محددة.
+- إجمالي العناوين المفحوصة من PR #190 وPR #192 وPR #197: تسعة؛ Google لم يتعرف عليها عند آخر فحص.
+- Search Console لا تزال تعرض https://larache.xyz/sitemap.php فقط؛ آخر إرسال 2025-07-07 وآخر تنزيل 2025-04-01، و233 web URLs submitted/0 indexed، و6 warnings/0 errors.
+- يلزم إرسال https://larache.xyz/sitemap.xml يدوياً من مالك الموقع؛ موصل Search Console للقراءة فقط ولا يرسل Sitemap أو يطلب الفهرسة.
+
 ## 2026-12-20 — تحقق نشر PR #197 على النطاق الحي
 
 - Hugo build وtaxonomy/archive validation وSEO وJSON-LD وAccessibility: نجاح.
