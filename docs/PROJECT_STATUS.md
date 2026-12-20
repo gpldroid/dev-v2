@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `79a31f78f22b53fd6ebb366ff823ad47dad68e6b` على `main`؛ نشر GitHub Pages وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — commit `db9b4e552c644c1518867a721662e606b5ab2600` على `main` بعد PR #199؛ النشر وفحوص ما بعد النشر ناجحة.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,16 +15,16 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #198. |
-| المحتوى | 129 مقالاً | ثمانية محاور تحريرية؛ PR #198 آخر دفعة مدمجة. |
+| المحتوى | 132 مقالاً | ثمانية محاور تحريرية؛ PR #199 آخر دفعة مدمجة. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 129 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 132 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
 - PR #198 أضاف Chrome DevTools Coverage وGA4 Custom Dimensions/Metrics وWooCommerce Coupon Restrictions.
-- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 13، SEO 15، البنية التحتية 17، الأمن 24، التجارة الإلكترونية 14، إدارة المحتوى 15، التحليلات 11.
+- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 13، SEO 16، البنية التحتية 18، الأمن 24، التجارة الإلكترونية 14، إدارة المحتوى 16، التحليلات 11.
 - لا تتغير روابط المقالات الدائمة عند تحديث التصنيفات أو الأرشيفات.
 
 ## آخر فحوص PR #198 والنشر
@@ -39,13 +39,13 @@
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
-| الأداء | 89 | 99 |
+| الأداء | 88 | 98 |
 | سهولة الوصول | 100 | 100 |
 | أفضل الممارسات | 100 | 100 |
 | SEO | 100 | 100 |
 
-- الهاتف: FCP 1.8s، LCP 3.7s، TBT 50ms، CLS 0، Speed Index 2.4s.
-- الحاسوب: FCP 0.5s، LCP 1.0s، TBT 0ms، CLS 0، Speed Index 0.7s.
+- الهاتف: FCP 1.7s، LCP 3.8s، TBT 0ms، CLS 0، Speed Index 1.8s.
+- الحاسوب: FCP 0.5s، LCP 1.1s، TBT 0ms، CLS 0، Speed Index 0.7s.
 - اجتازت اختبارات النشر الحي للمسارات الإدارية والمقالات التي تغطيها قائمة smoke tests.
 
 ## إصلاحات الوصول والنشر والأداء
@@ -61,14 +61,14 @@
 - الخاصية: `sc-domain:larache.xyz`.
 - Search Console تعرض `https://larache.xyz/sitemap.php` القديمة فقط؛ آخر إرسال 2025-07-07 وآخر تنزيل 2025-04-01.
 - الخريطة القديمة: 233 رابط web مرسلاً و0 مفهرس، ورابطا صور و0 مفهرس، و6 تحذيرات و0 أخطاء.
-- فُحصت 12 صفحة من PR #190 وPR #192 وPR #197 وPR #198؛ Google لم يتعرف على عناوين URL عند آخر URL Inspection، وكانت حالات robots/fetch/indexing غير محددة.
+- فُحصت 15 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199؛ Google لم يتعرف على عناوين URL عند آخر URL Inspection، وكانت حالات robots/fetch/indexing غير محددة.
 - `robots.txt` يعلن `https://larache.xyz/sitemap.xml`، لكن يجب على مالك الموقع إرسال هذه الخريطة يدوياً من Search Console. موصل القراءة لا يدعم إرسال Sitemap أو طلب الفهرسة.
 - لا تُعتبر استجابة HTTP أو إضافة الرابط إلى Sitemap دليلاً على فهرسة Google.
 
 ## دفعة جديدة قيد المراجعة
 
-- الفرع: `content/xml-sitemap-dnssec-wordpress-rest-api`.
-- XML Sitemap validation وSitemap Index.
-- DNSSEC وDS Record validation.
-- WordPress REST API Application Passwords.
-- العدد على `main`: 129؛ يصبح 132 بعد الدمج والنشر فقط.
+- الفرع: `content/seo-pagination-caa-wordpress-multisite`.
+- Pagination SEO وCanonical لأرشيفات المواقع.
+- سجلات CAA لتقييد جهات إصدار شهادات TLS.
+- WordPress Multisite Network architecture.
+- العدد على `main`: 132؛ يصبح 135 بعد الدمج والنشر فقط.
