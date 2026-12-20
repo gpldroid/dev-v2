@@ -397,8 +397,10 @@
 ## نتيجة PR #206 — Rendering وHTTP/3 وWP-Cron
 
 - دمج PR #206 بالـ commit `3dbe00d7f092afe2a22500568c76a2541de8e13a`; أصبح العدد 153 مقالاً على main.
-- Site Quality run 50567721062: قيد التنفيذ عند تحديث هذا السجل.
-- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50567721027: قيد التنفيذ بعد الدمج.
+- Site Quality run 50567721062: نجاح.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50567721027: نجاح.
+- Smoke Tests تحققت من 42 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 - فحوص PR: Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds نجحت.
 - Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 
