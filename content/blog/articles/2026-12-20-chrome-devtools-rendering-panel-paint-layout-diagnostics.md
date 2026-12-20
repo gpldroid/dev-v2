@@ -1,5 +1,5 @@
 ---
-date: "2026-12-20T01:50:00+00:00"
+date: "2026-12-20T00:00:00+00:00"
 title: "تشخيص Repaints وLayers وRendering باستخدام Chrome DevTools"
 description: "استخدم Rendering panel وPaint Flashing وLayout Shift Regions وLayer Borders وFrame Rendering Stats لتحديد مشاكل الرسم والتحريك."
 url: "/blog/articles/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics.html"
@@ -28,7 +28,7 @@ draft: false
 | Frame Rendering Stats | معلومات الإطارات وFPS | فحص سلاسة الحركة |
 | Emulate CSS media | محاكاة تفضيلات العرض | اختبار أنماط CSS البديلة |
 
-تشرح [وثائق Chrome Rendering tab](https://developer.chrome.com/docs/devtools/rendering/) خيارات اللوحة وكيفية فتحها واستخدامها، ويعرض [مرجع تشخيص Rendering Performance](https://developer.chrome.com/docs/devtools/rendering/performance) دلالات Paint Flashing وLayout Shift Regions وLayer Borders.
+تشرح [وثائق Chrome Rendering tab](https://developer.chrome.com/docs/devtools/rendering/) خيارات اللوحة وكيفية فتحها واستخدامها، ويعرض [مرجع تشخيص Rendering Performance](https://developer.chrome.com/docs/devtools/rendering/performance) دلالات Paint Flashing وLayout Shift Regions وLayer Borders. ولتحليل أثر خصائص CSS المتحركة على الإطارات والرسم، راجع أيضاً [دليل web.dev لتحسين Animation](https://web.dev/articles/animations-guide).
 
 ## استخدم Paint Flashing لتحديد Repaints
 
