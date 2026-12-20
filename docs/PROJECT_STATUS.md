@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `f15891a35e9cdcf0a349fd227e31a9cdb27f9107` على `main` بعد PR #205؛ النشر وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — commit `3dbe00d7f092afe2a22500568c76a2541de8e13a` على `main` بعد PR #206؛ النشر وفحوص ما بعد النشر ناجحة.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -14,12 +14,12 @@
 | مصدر المحتوى | مستقر | ملفات Markdown وFront Matter داخل `content/`. |
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
-| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #205. |
-| المحتوى | 150 مقالاً | ثمانية محاور تحريرية؛ PR #205 آخر دفعة مدمجة ومنشورة. |
+| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #206 ناجحة؛ تحقق النشر الحي بعد الدمج جارٍ. |
+| المحتوى | 153 مقالاً | ثمانية محاور تحريرية؛ PR #206 آخر دفعة مدمجة ومنشورة. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 150 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 153 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
@@ -31,17 +31,18 @@
 - PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.
 - PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
 - PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
-- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 17، SEO 18، البنية التحتية 19، الأمن 24، التجارة الإلكترونية 18، إدارة المحتوى 18، التحليلات 16.
+- PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.
+- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 18، SEO 18، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 19، إدارة المحتوى 19، التحليلات 17.
 
-## آخر فحوص PR #205 والنشر الحي
+## آخر فحوص PR #206 والنشر الحي
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + Smoke Tests | [50566671720](https://github.com/gpldroid/dev-v2/actions/runs/50566671720) | نجاح |
-| Site Quality | [50566426470](https://github.com/gpldroid/dev-v2/actions/runs/50566426470) | نجاح |
-| Create release | [50566671693](https://github.com/gpldroid/dev-v2/actions/runs/50566671693) | نجاح |
+| Hugo build + GitHub Pages deployment + Smoke Tests | [50567721027](https://github.com/gpldroid/dev-v2/actions/runs/50567721027) | نجاح |
+| Site Quality | [50567721062](https://github.com/gpldroid/dev-v2/actions/runs/50567721062) | نجاح |
+| Create release | [50567721026](https://github.com/gpldroid/dev-v2/actions/runs/50567721026) | نجاح |
 
-### نتائج Lighthouse بعد PR #205
+### نتائج Lighthouse في PR #206
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
@@ -50,9 +51,9 @@
 | أفضل الممارسات | 100 | 100 |
 | SEO | 100 | 100 |
 
-- الهاتف: وسيط الأداء من ثلاث قياسات (76، 77، 76)؛ CLS 0.
+- الهاتف: وسيط الأداء من ثلاث قياسات (77، 76، 76)؛ CLS 0.
 - الحاسوب: الأداء 98؛ CLS 0.
-- اجتازت فحوص النشر الحي 39 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
+- اجتازت فحوص النشر الحي 42 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
 - اجتازت جميع حدود Lighthouse المطلوبة؛ نتيجة الهاتف أقل من القياس السابق وتستحق المراقبة في الدفعات التالية.
 
 ## إصلاحات الوصول والنشر والأداء
@@ -74,8 +75,8 @@
 
 ## دفعة جديدة قيد المراجعة
 
-- الفرع: `content/devtools-rendering-http3-wp-cron`.
-- Chrome DevTools Rendering panel وتشخيص Paint وLayers وLayout.
-- HTTP/3 وQUIC وAlt-Svc والتحقق من البروتوكول.
-- WordPress WP-Cron وSystem Cron والمهام الموثوقة.
-- العدد على `main`: 150؛ يصبح 153 بعد الدمج والنشر فقط.
+- الفرع: `content/ga4-channel-groups-gsc-regex-woocommerce-cart-fragments`.
+- GA4 Custom Channel Groups وتصنيف مصادر الزيارات.
+- Search Console Regex Filters لتحليل Queries وPages.
+- WooCommerce Cart Fragments وMini Cart Performance.
+- العدد على `main`: 153؛ يصبح 156 بعد الدمج والنشر فقط.
