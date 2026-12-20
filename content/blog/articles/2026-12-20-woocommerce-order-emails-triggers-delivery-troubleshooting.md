@@ -12,7 +12,7 @@ draft: false
 
 رسالة تأكيد الطلب جزء من تجربة الشراء، وقد تؤثر في ثقة العميل بمتجرك بقدر صفحة الدفع نفسها. لكن ظهور الطلب في لوحة WooCommerce لا يعني بالضرورة أن البريد أُرسل أو وصل إلى صندوق العميل. تعتمد الرسائل المدمجة على نوع الإشعار وحالة الطلب وإعدادات المستلمين، ثم تمر عبر نظام البريد في WordPress ومزود الإرسال الخارجي.
 
-يركز هذا الدليل على رسائل WooCommerce الأصلية وكيفية اختبارها وتشخيص فشلها. راجع [إدارة طلبات WooCommerce والاستردادات](/blog/articles/woocommerce-order-management-refunds-workflow.html) لفهم انتقالات الحالة، و[إعداد المصادقة لبريد النطاق SPF وDKIM وDMARC](/blog/articles/email-domain-authentication-spf-dkim-dmarc.html) لتحسين موثوقية الإرسال، واستخدم [اختبار بوابة الدفع والشحن](/blog/articles/woocommerce-payment-shipping-testing.html) للتحقق من رحلة الطلب كاملة.
+يركز هذا الدليل على رسائل WooCommerce الأصلية وكيفية اختبارها وتشخيص فشلها. راجع [إدارة طلبات WooCommerce والاستردادات](/blog/articles/woocommerce-order-management-refunds-workflow.html) لفهم انتقالات الحالة، و[إعداد المصادقة لبريد النطاق SPF وDKIM وDMARC](/blog/articles/hostinger-email-domain-authentication.html) لتحسين موثوقية الإرسال، واستخدم [اختبار بوابة الدفع والشحن](/blog/articles/woocommerce-payment-shipping-testing.html) للتحقق من رحلة الطلب كاملة.
 
 ## افهم أنواع رسائل الطلب ومتى تعمل
 
