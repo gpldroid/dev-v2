@@ -12,7 +12,7 @@ draft: false
 
 قد ينجح اختبار الصفحة عند فتحها مباشرة، لكنه يفشل عندما ينفذ المستخدم رحلة كاملة تشمل تسجيل الدخول والبحث وإضافة منتج إلى السلة والانتقال إلى الدفع. تساعد لوحة **Chrome DevTools Recorder** على تسجيل تفاعلات المستخدم وإعادة تشغيلها، ثم قياس أداء الرحلة وتصديرها إلى صيغ يمكن استخدامها في أدوات أتمتة أخرى.
 
-تُستخدم Recorder لتوثيق خطوات إعادة إنتاج المشكلة أو بناء اختبار أولي قابل للتكرار، لكنها لا تستبدل إطار اختبار آلي كاملاً أو اختبارات الخادم. إذا أردت قياس أثر التفاعل على CPU وDOM، اربطها مع [Performance Monitor](/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html)، وإذا احتجت إلى تغيير استجابة الشبكة أثناء إعادة الاختبار فاستخدم [Local Overrides وRequest Blocking](/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html).
+تُستخدم Recorder لتوثيق خطوات إعادة إنتاج المشكلة أو بناء اختبار أولي قابل للتكرار، لكنها لا تستبدل إطار اختبار آلي كاملاً أو اختبارات الخادم. إذا أردت قياس أثر التفاعل على CPU وDOM، اربطها مع [Performance Monitor](/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html)، وإذا احتجت إلى تغيير استجابة الشبكة أثناء إعادة الاختبار فاستخدم [Local Overrides وRequest Blocking](/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html)، ويمكنك تحويل الرحلة المستقرة إلى [اختبار Playwright قابل للصيانة](/blog/articles/playwright-end-to-end-testing-stable-tests.html).
 
 ## متى تستخدم Recorder؟
 
