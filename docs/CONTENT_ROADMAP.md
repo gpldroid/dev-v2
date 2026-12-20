@@ -468,7 +468,7 @@
 بعد الدمج يرتفع العدد من 159 إلى 162.
 
 
-## دفعة 2026-12-21 — Playwright Trace Viewer وGA4 Measurement Protocol
+## دفعة 2026-12-20 — Playwright Trace Viewer وGA4 Measurement Protocol
 
 1. **Playwright Trace Viewer:** تسجيل Trace عند أول Retry، وقراءة Actions وTimeline وDOM snapshots وNetwork وConsole، وحفظ Artifacts من CI مع ضوابط الخصوصية. يختلف عن كتابة اختبارات E2E الأساسية وVisual Regression.
 2. **GA4 Measurement Protocol:** إرسال أحداث خادمية مرتبطة بجلسة الويب باستخدام client_id وsession_id، والتحقق عبر /debug/mp/collect، وحماية API Secret ومنع التكرار. يختلف عن GA4 Data API وBigQuery وDebugView.
