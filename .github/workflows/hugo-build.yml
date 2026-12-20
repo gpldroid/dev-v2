@@ -257,6 +257,9 @@ jobs:
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-http-cache-control-etag-validation.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-cls-layout-shift-debugging.html"
@@ -266,9 +269,12 @@ jobs:
             "/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.html" \
             "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html" \
             "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html" \
-            "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html" \\
-            "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html" \\
-            "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html" \\
+            "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html" \
+            "/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.html" \
+            "/blog/articles/2026-12-19-http-cache-control-etag-validation.html" \
+            "/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.html" \
+            "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html" \
+            "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html" \
             "/blog/articles/2026-12-19-cls-layout-shift-debugging.html"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${article}?deploy=${GITHUB_SHA}" -o /dev/null
           done
@@ -278,6 +284,9 @@ jobs:
           check_url "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html" "recommended-title"
           check_url "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html" "recommended-title"
           check_url "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html" "recommended-title"
+          check_url "/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.html" "recommended-title"
+          check_url "/blog/articles/2026-12-19-http-cache-control-etag-validation.html" "recommended-title"
+          check_url "/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.html" "recommended-title"
           check_url "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html" "recommended-title"
           check_url "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html" "recommended-title"
           check_url "/blog/articles/2026-12-19-cls-layout-shift-debugging.html" "recommended-title"
