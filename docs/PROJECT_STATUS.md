@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `3dbe00d7f092afe2a22500568c76a2541de8e13a` على `main` بعد PR #206؛ النشر وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — commit `9f35a9defa3ddcda6c895710d027822fbd70d855` على `main` بعد PR #207؛ النشر وفحوص ما بعد النشر ناجحة.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,7 +15,7 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #206 ناجحة؛ تحقق النشر الحي بعد الدمج جارٍ. |
-| المحتوى | 153 مقالاً | ثمانية محاور تحريرية؛ PR #206 آخر دفعة مدمجة ومنشورة. |
+| المحتوى | 156 مقالاً | ثمانية محاور تحريرية؛ PR #207 آخر دفعة مدمجة؛ تحقق النشر بعد الدمج جارٍ. |
 
 ## تصنيفات المقالات
 
@@ -31,18 +31,18 @@
 - PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.
 - PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
 - PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
-- PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.
+- PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.\n- PR #207 أضاف GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments.
 - التوزيع الحالي: تطوير الويب 20، أدوات المطورين 18، SEO 18، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 19، إدارة المحتوى 19، التحليلات 17.
 
-## آخر فحوص PR #206 والنشر الحي
+## آخر فحوص PR #207
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + Smoke Tests | [50567721027](https://github.com/gpldroid/dev-v2/actions/runs/50567721027) | نجاح |
-| Site Quality | [50567721062](https://github.com/gpldroid/dev-v2/actions/runs/50567721062) | نجاح |
-| Create release | [50567721026](https://github.com/gpldroid/dev-v2/actions/runs/50567721026) | نجاح |
+| Hugo build + GitHub Pages deployment + Smoke Tests | [50568426126](https://github.com/gpldroid/dev-v2/actions/runs/50568426126) | نجاح |
+| Site Quality | [50568426161](https://github.com/gpldroid/dev-v2/actions/runs/50568426161) | نجاح |
+| Create release | [50568426244](https://github.com/gpldroid/dev-v2/actions/runs/50568426244) | نجاح |
 
-### نتائج Lighthouse في PR #206
+### نتائج Lighthouse في PR #207
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
@@ -53,7 +53,7 @@
 
 - الهاتف: وسيط الأداء من ثلاث قياسات (77، 76، 76)؛ CLS 0.
 - الحاسوب: الأداء 98؛ CLS 0.
-- اجتازت فحوص النشر الحي 42 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
+- اجتازت فحوص النشر الحي 45 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
 - اجتازت جميع حدود Lighthouse المطلوبة؛ نتيجة الهاتف أقل من القياس السابق وتستحق المراقبة في الدفعات التالية.
 
 ## إصلاحات الوصول والنشر والأداء
@@ -79,4 +79,4 @@
 - GA4 Custom Channel Groups وتصنيف مصادر الزيارات.
 - Search Console Regex Filters لتحليل Queries وPages.
 - WooCommerce Cart Fragments وMini Cart Performance.
-- العدد على `main`: 153؛ يصبح 156 بعد الدمج والنشر فقط.
+- العدد على `main`: 156؛ يصبح 159 بعد الدمج والنشر فقط.
