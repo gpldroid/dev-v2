@@ -3,7 +3,7 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit: d8afdd30aabafc64cbaa4c2bc0cc7c5e8048a987
+آخر commit منشور: d8afdd30aabafc64cbaa4c2bc0cc7c5e8048a987
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
@@ -11,9 +11,9 @@
 - 135 مقالاً على main في ثمانية محاور بعد دمج PR #198.
 - Site Quality run 50559216389 نجح.
 - Hugo build وtaxonomy وSEO وJSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50559216424 نجحت.
-- Lighthouse الحي: الهاتف أداء 89، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 3.7s وTBT 50ms، الحاسوب LCP 1.0s وTBT 0ms.
+- Lighthouse الحي: الهاتف أداء 91، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 3.4s وTBT 40ms، الحاسوب LCP 1.0s وTBT 0ms.
 - PR #198 وPR #199 وسّع smoke tests لتشمل المقالات الحديثة من PR #197 وPR #198 وPR #199.
-- فُحصت 15 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199 في Search Console؛ Google لم يتعرف عليها بعد.
+- فُحصت 18 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199 وPR #200 في Search Console؛ Google لم يتعرف عليها بعد.
 
 ## Google Search Console
 
