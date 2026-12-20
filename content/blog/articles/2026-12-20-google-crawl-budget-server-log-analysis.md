@@ -106,7 +106,7 @@ if durations:
 | Pagination | روابط قابلة للاكتشاف وCanonical مناسب |
 | صفحات مكررة | دمج أو Canonical بحسب الحالة |
 
-لا تحظر كل صفحات الفلاتر أو المعلمات بشكل عشوائي في robots.txt؛ قد تمنع Google من اكتشاف محتوى مهم أو قراءة إشارات الصفحة. راجع قواعد Canonical وPagination في [دليل SEO لصفحات الأرشيف والترقيم](/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html).
+لا تحظر كل صفحات الفلاتر أو المعلمات بشكل عشوائي في robots.txt؛ قد تمنع Google من اكتشاف محتوى مهم أو قراءة إشارات الصفحة. راجع قواعد Canonical وPagination في [دليل SEO لصفحات الأرشيف والترقيم](/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html)، واضبط التخزين المؤقت والتحقق من الموارد عبر [HTTP Cache-Control وETag](/blog/articles/2026-12-19-http-cache-control-etag-validation.html) لتحسين كفاءة الاستجابات.
 
 ## اربط السجلات بتقارير Search Console
 
