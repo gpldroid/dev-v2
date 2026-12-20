@@ -1,3 +1,12 @@
+## 2026-12-20 — تحقق نشر PR #197 على النطاق الحي
+
+- Hugo build وtaxonomy/archive validation وSEO وJSON-LD وAccessibility: نجاح.
+- GitHub Pages deployment وSmoke Tests: نجاح.
+- Lighthouse على النطاق الحي: الهاتف أداء 87، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100.
+- الهاتف: FCP 1.7s، LCP 3.9s، TBT 0ms، CLS 0، Speed Index 2.0s.
+- الحاسوب: FCP 0.5s، LCP 1.0s، TBT 0ms، CLS 0، Speed Index 0.7s.
+- تم تأكيد نشر 126 مقالاً على main بعد PR #197.
+
 ## 2026-12-20 — دمج PR #197 وإعداد دفعة تحريرية جديدة
 
 - دمج PR #197 إلى main بالـ commit `271dd77f3bbfb121463b8d3a4eebe1d2e7a07925`.
