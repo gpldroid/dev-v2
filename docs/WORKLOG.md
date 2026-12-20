@@ -829,3 +829,14 @@ node --check static/admin/supabase-config.js
 - لم تُنشأ مقالات جديدة ولم تتغير قوالب الموقع أو التصميم أو الروابط المنشورة.
 - يلزم تشغيل السكربت على نسخة المستودع ومراجعة ناتجه قبل اعتماد الأعداد النهائية حسب التصنيف أو بدء الكتابة.
 
+
+
+## 2026-12-20 — نشر PR #204 والتحقق من المسارات الحية
+
+- دمج PR #204 إلى main بالـ commit `293ec13ac80ab2f3bda9277864d245acc866b5bc`.
+- Site Quality run 50565917751: نجاح.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50565917628: نجاح.
+- Create initial release run 50565917709: نجاح.
+- Smoke Tests تحققت من 36 مسار مقال حديث في Sitemap واستجابة صفحات المقالات وعلامة recommended-title.
+- Lighthouse: الهاتف median 76 (73/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- تم إعداد دفعة مراجعة تالية: GA4 Audiences، Google Crawl Budget/Server Logs، WooCommerce HPOS Migration.
