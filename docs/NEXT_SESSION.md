@@ -9,9 +9,13 @@
 ## الحالة الحالية
 
 - 153 مقالاً على main في ثمانية محاور بعد دمج PR #206.
-- فحوص PR #206: Site Quality وHugo build وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds: نجاح.
-- Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
-- Site Quality وGitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50567721027 كانت قيد التنفيذ عند آخر تحديث.
+- Site Quality run 50567721062: نجاح.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50567721027: نجاح.
+- Create initial release run 50567721026: نجاح.
+- Cloudflare Workers Builds: نجاح.
+- Smoke Tests تحققت من 42 مسار مقال حديث في Sitemap واستجابة صفحات المقالات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Lighthouse في PR #206: الهاتف median 76 (77/76/76)، الحاسوب 98؛ كل فئات Accessibility وBest Practices وSEO = 100.
 
 ## Google Search Console
 
@@ -35,9 +39,9 @@
 - أدوات المطورين: 18 من 20.
 - SEO: 18 من 20.
 - البنية التحتية: 20 من 20.
-- التجارة الإلكترونية: 18 من 20.
+- التجارة الإلكترونية: 19 من 20.
 - إدارة المحتوى: 19 من 20.
-- التحليلات وقياس الأداء: 16 من 20.
+- التحليلات وقياس الأداء: 17 من 20.
 
 ## قواعد التنفيذ
 
