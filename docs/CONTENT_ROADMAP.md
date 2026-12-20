@@ -474,7 +474,7 @@
 2. **GA4 Measurement Protocol:** إرسال أحداث خادمية مرتبطة بجلسة الويب باستخدام client_id وsession_id، والتحقق عبر /debug/mp/collect، وحماية API Secret ومنع التكرار. يختلف عن GA4 Data API وBigQuery وDebugView.
 
 الملفات:
-- `2026-12-21-playwright-trace-viewer-flaky-test-debugging.md`
-- `2026-12-21-ga4-measurement-protocol-server-side-event-validation.md`
+- `2026-12-20-playwright-trace-viewer-flaky-test-debugging.md`
+- `2026-12-20-ga4-measurement-protocol-server-side-event-validation.md`
 
 بعد الدمج يرتفع العدد من 162 إلى 164، ويكتمل الحد الأدنى المستهدف (20 مقالاً) في المحاور الثمانية. يظل هذا التحديث تخطيطاً على الفرع حتى اكتمال الفحوص والدمج والنشر.
