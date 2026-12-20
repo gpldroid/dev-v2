@@ -152,3 +152,16 @@
 3. **CLS واستقرار التخطيط:** حجز مساحة الصور والخطوط والإعلانات والمحتوى الديناميكي، وربط التحولات بمصادرها في PerformanceObserver وDevTools.
 
 الملفات: `2026-12-19-inp-interaction-responsiveness-diagnostics.md`، `2026-12-19-lcp-image-priority-responsive-loading.md`، `2026-12-19-cls-layout-shift-debugging.md`. تم فحص تداخلها مع أدلة الأداء وChrome DevTools الموجودة. لا تسجل الدفعة منشورة إلا بعد نجاح النشر وفحوص ما بعد النشر.
+
+
+## نتيجة دفعة Core Web Vitals — PR #194 (2026-12-20)
+
+أضيفت ثلاثة موضوعات متخصصة ضمن أدوات المطورين، مع فحصها مقابل محتوى الأداء وChrome DevTools السابق:
+
+1. **INP:** تحليل مراحل تأخر الإدخال والمعالجة والعرض، مع التشخيص الميداني والمختبري.
+2. **LCP:** تحديد عنصر LCP، جعل صورة Hero قابلة للاكتشاف من HTML، واستخدام fetchpriority وsrcset/sizes بصورة سليمة.
+3. **CLS:** حجز المساحة للصور والإعلانات والمحتوى الديناميكي، وتشخيص تحولات التخطيط والخطوط.
+
+الملفات: `2026-12-19-inp-interaction-responsiveness-diagnostics.md`، `2026-12-19-lcp-image-priority-responsive-loading.md`، `2026-12-19-cls-layout-shift-debugging.md`.
+
+دمج PR #194؛ العدد 123 مقالاً. اجتازت فحوص PR Site Quality وHugo وLighthouse. تحقق من نجاح نشر main قبل اعتمادها منشورة على الموقع.

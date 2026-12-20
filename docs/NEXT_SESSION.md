@@ -1,50 +1,58 @@
 # متابعة العمل — Larache Web Dev
 
-آخر تحديث: 2026-12-19
+آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: 63e4d83f4c4e03f03edc86eeceffc6643ca91e5e
+آخر commit: cb5771f0a9d1a3f748cefd0e641b68a166ac1484
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- إجمالي المقالات المنشورة: 117 في ثمانية محاور تحريرية.
-- آخر دفعة منشورة عبر PR #190:
-  - Source Maps وتصحيح JavaScript في الإنتاج.
-  - حوكمة UTM وقياس الحملات في GA4.
-  - Webhooks في WooCommerce مع HMAC وIdempotency.
-- جرد المقالات وسجل التصنيف محدثان؛ 117 ملفاً و117 مدخلاً في سجل التصنيف.
-- Hugo build وSite Quality وAccessibility وSEO وJSON-LD وpost-deploy smoke tests: نجاح.
-- Lighthouse على النطاق الحي: الهاتف 86، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100.
-- اختبارات النشر تتحقق من وجود المقالات الثلاثة في Sitemap ومن استجابة صفحاتها.
+- 123 مقالاً في ثمانية محاور.
+- PR #194 أضاف INP وLCP وCLS؛ Site Quality وHugo وLighthouse نجحت على PR.
+- بعد الدمج: Site Quality نجح؛ GitHub Pages build/deploy قيد التحقق في run 50557302907.
+- آخر Lighthouse حي مرجعي قبل PR #194: الهاتف 80، الحاسوب 98، والوصول وSEO وأفضل الممارسات 100.
+- يجري تجهيز PR جديد من main الحالي لإضافة اختبارات النشر الحي لمقالات PR #192 إلى اختبارات ما بعد النشر.
 
-## الإجراء الخارجي المتبقي — Google Search Console
+## Google Search Console
 
-- الخاصية المتاحة: sc-domain:larache.xyz.
-- Search Console لا تزال تعرض sitemap.php القديمة فقط؛ آخر تنزيل مسجل 2025-04-01.
-- Google لم يتعرف بعد على عناوين المقالات الثلاثة الجديدة عند URL Inspection.
-- robots.txt يعلن https://larache.xyz/sitemap.xml، والملف الجديد يحتوي المقالات.
-- يجب على مالك الموقع إرسال https://larache.xyz/sitemap.xml يدوياً في Search Console. موصل القراءة لا يستطيع إرسال Sitemap أو طلب الفهرسة.
+- الخاصية: sc-domain:larache.xyz.
+- آخر حالة معروفة: sitemap.php القديمة فقط؛ يلزم إرسال https://larache.xyz/sitemap.xml يدوياً.
+- Google لم يتعرف على المقالات الستة من PR #190 وPR #192 عند آخر URL Inspection.
+- لا تدّعِ الفهرسة قبل أن تؤكدها Search Console.
 
-## الخطوة التحريرية التالية
+## أولويات المحتوى
 
-راجع جرد المقالات وخارطة المحتوى قبل اختيار الدفعة التالية. الأولوية للمحاور الأقل من الهدف دون تكرار نية البحث: أدوات المطورين والتحليلات وقياس الأداء، ثم التجارة الإلكترونية وإدارة المحتوى وSEO والبنية التحتية. اختر 3 موضوعات مستقلة لكل PR، وأضف مصادر رسمية وروابط داخلية حقيقية وجداول وأمثلة عملية.
+الأعداد الحالية:
+- أدوات المطورين: 12 من 20.
+- SEO: 15 من 20.
+- البنية التحتية: 17 من 20.
+- التجارة الإلكترونية: 12 من 20.
+- إدارة المحتوى: 14 من 20.
+- التحليلات وقياس الأداء: 9 من 20.
+
+الدفعة التالية المقترحة تتناول نوايا بحث غير مغطاة في المحاور الأقل:
+1. GA4 DebugView والتحقق من الأحداث قبل النشر.
+2. WooCommerce Shipping Zones وأسعار الشحن والحد المجاني.
+3. WordPress Roles وCapabilities وتوزيع صلاحيات المحررين.
+
+افحص ملفات المقالات ومتنها قبل الكتابة لتجنب التكرار، وحدث الجرد بعد إضافة المقالات الثلاثة.
 
 ## قواعد التنفيذ
 
 1. فرع مستقل لكل دفعة من 3–5 مقالات.
-2. حافظ على Front Matter وpermalinks ولا تعدّل روابط المقالات المنشورة.
-3. حد أقصى 7 عناوين H2 للمقال، مع جدول مفيد وثلاثة روابط داخلية متى توفرت ومصدرين موثوقين على الأقل.
+2. لا تعدّل روابط المقالات المنشورة.
+3. لكل مقال Front Matter صحيح، مثال عملي، جدول مفيد، ثلاث روابط داخلية متى توفرت ومراجع رسمية.
 4. حدّث CHANGELOG وWORKLOG وARTICLE_INVENTORY وARTICLE_CATEGORY_MAPPING وCONTENT_ROADMAP.
 5. شغّل Site Quality وHugo build وtaxonomy/archive validator وSEO وJSON-LD وAccessibility وLighthouse.
-6. لا تدمج قبل نجاح جميع الفحوص.
-7. بعد الدمج، تحقق من GitHub Pages deployment وSitemap وروابط المقالات الحية.
-8. لا تدّعِ فهرسة Google بناءً على نجاح HTTP؛ تحقق عبر Search Console.
+6. لا تدمج قبل نجاح الفحوص.
+7. بعد الدمج، تحقق من النشر الحي وSitemap ومسارات المقالات.
+8. لا تخلط بين نجاح HTTP وفهرسة Google.
 
 ## مراجع
 
-- [PR #190](https://github.com/gpldroid/dev-v2/pull/190)
-- [Hugo build & deployment](https://github.com/gpldroid/dev-v2/actions/runs/50554967709)
-- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50554967677)
+- [PR #194](https://github.com/gpldroid/dev-v2/pull/194)
+- [Site Quality بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50557302854)
+- [Hugo build والنشر بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50557302907)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)
