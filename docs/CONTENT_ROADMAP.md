@@ -222,20 +222,6 @@
 - Lighthouse الحي: الهاتف 89، الحاسوب 99؛ Accessibility وBest Practices وSEO = 100.
 - فُحصت المقالات الثلاثة الجديدة عبر Search Console؛ Google لم يتعرف على عناوين URL عند آخر فحص.
 
-## دفعة 2026-12-20 — XML Sitemap وDNSSEC وWordPress REST API
-
-1. **XML Sitemap:** بناء الخريطة والتحقق من الروابط وlastmod وSitemap Index وإرسال Search Console؛ يختلف عن تدقيق SEO العام.
-2. **DNSSEC:** سلسلة الثقة بين DNSKEY وDS، وترتيب التفعيل والنقل والتحقق باستخدام dig؛ يختلف عن DNS troubleshooting العام.
-3. **WordPress REST API Application Passwords:** مصادقة التكاملات باعتمادات مستقلة قابلة للإلغاء وHTTPS وأقل امتياز؛ يختلف عن WordPress Roles لأنه يشرح API credentials.
-
-الملفات:
-- `2026-12-20-google-xml-sitemap-validation-indexing-workflow.md`
-- `2026-12-20-dnssec-deployment-ds-record-validation.md`
-- `2026-12-20-wordpress-rest-api-application-passwords-integration.md`
-
-بعد الدمج يصبح العدد 132، رهناً باجتياز CI والنشر.
-
-
 ## نتيجة دفعة PR #199 — XML Sitemap وDNSSEC وWordPress REST API
 
 - دمج PR #199؛ أصبح عدد المقالات 132.
@@ -284,20 +270,6 @@
 - Lighthouse الحي: الهاتف 91، الحاسوب 99؛ Accessibility وBest Practices وSEO = 100.
 - فُحصت المقالات الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL عند آخر فحص.
 
-## دفعة 2026-12-20 — Local Overrides وGA4 Data Retention وWooCommerce CSV
-
-1. **Chrome DevTools Local Overrides وRequest Blocking:** محاكاة استجابات API وترويسات HTTP وحظر الموارد وتقييدها محلياً؛ يختلف عن Coverage وNetwork Waterfall.
-2. **GA4 Data Retention وData Deletion:** تمييز الاحتفاظ التلقائي عن حذف مستخدم أو حذف معلمة، مع إدارة نسخ BigQuery؛ يختلف عن DebugView وCustom Definitions.
-3. **WooCommerce Product CSV Import/Export:** تصدير الكتالوج وتحديثه عبر ID/SKU ومطابقة المتغيرات وسجل الاستيراد؛ يختلف عن إدارة المخزون والمنتجات المتغيرة.
-
-الملفات:
-- `2026-12-20-chrome-devtools-local-overrides-request-blocking.md`
-- `2026-12-20-ga4-data-retention-user-data-deletion.md`
-- `2026-12-20-woocommerce-product-csv-import-export-workflow.md`
-
-بعد الدمج يرتفع العدد من 135 إلى 138، رهناً باجتياز CI والنشر.
-
-
 ## نتيجة دفعة PR #201 — Local Overrides وGA4 Data Retention وWooCommerce CSV
 
 - دمج PR #201؛ أصبح عدد المقالات 138.
@@ -326,10 +298,10 @@
 - Lighthouse على النطاق الحي: الهاتف 86، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 - فُحصت المقالات الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL عند آخر فحص.
 
-## دفعة 2026-12-20 — Performance Monitor وCross-Domain وProduct Reviews
+## دفعة 2026-12-20 — Performance Monitor وUser-ID وProduct Reviews
 
 1. **Chrome DevTools Performance Monitor:** مراقبة CPU وJS heap وDOM وListeners وLayout أثناء التفاعل؛ يختلف عن Flame Chart وHeap Snapshots.
-2. **GA4 Cross-Domain Measurement:** ربط نشاط المستخدم المسجل عبر User-ID ثابت وغير كاشف للهوية، وإرساله كإعداد tag ومسحه عند logout؛ يختلف عن Consent Mode وData Retention.
+2. **GA4 User-ID:** ربط نشاط المستخدم المسجل عبر معرف داخلي ثابت وغير كاشف للهوية، وإرساله كإعداد tag ومسحه عند logout؛ يختلف عن Consent Mode وData Retention.
 3. **WooCommerce Product Reviews:** تفعيل Verified Owner والنجوم ومراجعة التعليقات والردود وسياسة spam؛ يختلف عن إدارة الطلبات ورسائل البريد.
 
 الملفات:
