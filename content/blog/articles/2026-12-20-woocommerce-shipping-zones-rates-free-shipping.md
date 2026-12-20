@@ -1,5 +1,5 @@
 ---
-date: "2026-12-20T10:00:00+00:00"
+date: "2026-12-20T00:01:00+00:00"
 title: "إعداد مناطق الشحن في WooCommerce وحساب الأسعار المجانية والثابتة"
 description: "أنشئ Shipping Zones مرتبة حسب الموقع، واضبط Flat Rate وFree Shipping وفئات الشحن، ثم اختبر عناوين العملاء قبل إطلاق المتجر."
 url: "/blog/articles/2026-12-20-woocommerce-shipping-zones-rates-free-shipping.html"
