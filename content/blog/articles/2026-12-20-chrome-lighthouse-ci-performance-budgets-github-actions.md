@@ -57,7 +57,7 @@ draft: false
       ],
       "numberOfRuns": 3,
       "startServerCommand": "npm run preview -- --host 127.0.0.1",
-      "startServerReadyPattern": "ready"
+      "startServerReadyPattern": "127\\.0\\.0\\.1:4173"
     },
     "assert": {
       "assertions": {
