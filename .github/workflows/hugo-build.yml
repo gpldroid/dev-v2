@@ -257,13 +257,19 @@ jobs:
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-cls-layout-shift-debugging.html"
           for article in \
             "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" \
             "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" \
             "/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.html" \
             "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html" \
             "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html" \
-            "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html"; do
+            "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html" \\
+            "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html" \\
+            "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html" \\
+            "/blog/articles/2026-12-19-cls-layout-shift-debugging.html"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${article}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" "recommended-title"
@@ -272,6 +278,9 @@ jobs:
           check_url "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html" "recommended-title"
           check_url "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html" "recommended-title"
           check_url "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html" "recommended-title"
+          check_url "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html" "recommended-title"
+          check_url "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html" "recommended-title"
+          check_url "/blog/articles/2026-12-19-cls-layout-shift-debugging.html" "recommended-title"
           check_url "/blog/" "global-category-cloud"
           check_url "/tools/keyword-density-checker/" "toolApp"
           pdf_file="$(mktemp)"
