@@ -466,3 +466,15 @@
 - `2026-12-20-woocommerce-stock-reservations-backorders-management.md`
 
 بعد الدمج يرتفع العدد من 159 إلى 162.
+
+
+## دفعة 2026-12-21 — Playwright Trace Viewer وGA4 Measurement Protocol
+
+1. **Playwright Trace Viewer:** تسجيل Trace عند أول Retry، وقراءة Actions وTimeline وDOM snapshots وNetwork وConsole، وحفظ Artifacts من CI مع ضوابط الخصوصية. يختلف عن كتابة اختبارات E2E الأساسية وVisual Regression.
+2. **GA4 Measurement Protocol:** إرسال أحداث خادمية مرتبطة بجلسة الويب باستخدام client_id وsession_id، والتحقق عبر /debug/mp/collect، وحماية API Secret ومنع التكرار. يختلف عن GA4 Data API وBigQuery وDebugView.
+
+الملفات:
+- `2026-12-21-playwright-trace-viewer-flaky-test-debugging.md`
+- `2026-12-21-ga4-measurement-protocol-server-side-event-validation.md`
+
+بعد الدمج يرتفع العدد من 162 إلى 164، ويكتمل الحد الأدنى المستهدف (20 مقالاً) في المحاور الثمانية. يظل هذا التحديث تخطيطاً على الفرع حتى اكتمال الفحوص والدمج والنشر.
