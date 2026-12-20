@@ -287,6 +287,9 @@ jobs:
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-google-crawl-budget-server-log-analysis.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-hpos-migration-compatibility-verification.html"
           for article in \
             "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" \
             "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" \
@@ -323,7 +326,10 @@ jobs:
             "/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html" \
             "/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html" \
             "/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html" \
-            "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html"; do
+            "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html" \
+            "/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html" \
+            "/blog/articles/2026-12-20-google-crawl-budget-server-log-analysis.html" \
+            "/blog/articles/2026-12-20-woocommerce-hpos-migration-compatibility-verification.html"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${article}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" "recommended-title"
@@ -362,6 +368,9 @@ jobs:
           check_url "/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html" "recommended-title"
           check_url "/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html" "recommended-title"
           check_url "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-google-crawl-budget-server-log-analysis.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-woocommerce-hpos-migration-compatibility-verification.html" "recommended-title"
           check_url "/blog/" "global-category-cloud"
           check_url "/tools/keyword-density-checker/" "toolApp"
           pdf_file="$(mktemp)"

@@ -1,3 +1,10 @@
+## [2026-12-20] — نشر PR #204 والتحقق من المسارات
+
+- تأكد نشر 147 مقالاً بعد نجاح Hugo وGitHub Pages وSmoke Tests.
+- Lighthouse: الهاتف median 76 (73/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- اجتازت Smoke Tests فحص 36 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Site Quality وإنشاء الإصدار: نجاح.
+
 ## [2026-12-20] — نشر PR #203 وفحص Search Console
 
 - تأكد نشر 144 مقالاً بعد نجاح Hugo وGitHub Pages وSmoke Tests.

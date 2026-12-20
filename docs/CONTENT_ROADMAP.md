@@ -332,3 +332,26 @@
 - `2026-12-20-wordpress-custom-post-types-taxonomies-development.md`
 
 بعد الدمج يرتفع العدد من 144 إلى 147.
+
+
+## نتيجة دفعة PR #204 — Recorder وGA4 Attribution وWordPress CPT
+
+- دمج PR #204؛ أصبح عدد المقالات 147.
+- Site Quality run 50565917751: نجاح.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50565917628: نجاح.
+- Smoke Tests تحققت من 36 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title، بما فيها المقالات الثلاثة الجديدة.
+- Lighthouse: الهاتف median 76 (القياسات 73 و77 و76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- فُحص النشر الحي بعد نجاح خطوات GitHub Pages.
+
+## دفعة 2026-12-20 — GA4 Audiences وCrawl Budget وWooCommerce HPOS
+
+1. **GA4 Audiences وPredictive Metrics وAudience Triggers:** بناء جماهير سلوكية وشروط عضوية واستبعاد وتحويل أحداث الانضمام؛ يختلف عن Attribution وUser-ID وConsent Mode.
+2. **Google Crawl Budget وServer Log Analysis:** تحليل Crawl Capacity/Demand، التحقق من Googlebot، وتجميع سجلات الخادم وربطها بتقارير Crawl Stats؛ يختلف عن XML Sitemap وPagination SEO.
+3. **WooCommerce HPOS Migration:** ترحيل تخزين الطلبات عبر Compatibility Mode وAction Scheduler وWP-CLI، واختبار توافق الإضافات والتراجع؛ يختلف عن إدارة الطلبات وWebhooks.
+
+الملفات:
+- `2026-12-20-ga4-audiences-predictive-triggers-activation.md`
+- `2026-12-20-google-crawl-budget-server-log-analysis.md`
+- `2026-12-20-woocommerce-hpos-migration-compatibility-verification.md`
+
+بعد الدمج يرتفع العدد من 147 إلى 150.
