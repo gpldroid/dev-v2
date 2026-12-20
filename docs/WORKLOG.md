@@ -907,4 +907,12 @@ node --check static/admin/supabase-config.js
 - Hugo build run 50569517945: نجاح؛ تم توليد 159 غلافاً والتحقق من اكتشاف 159 مقالاً في الأرشيف.
 - Lighthouse في PR: الهاتف median 76 (76/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 - Cloudflare Workers Builds: نجاح.
-- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج كانت queued عند إعداد دفعة Reporting Identity/GSC/Stock.
+- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50569517945: نجاح.\n- Smoke Tests تحققت من 48 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.\n- Lighthouse الحي: الهاتف median 77 (77/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+
+
+## 2026-12-20 — اكتمال نشر PR #208
+
+- تأكد نشر 159 مقالاً على `https://larache.xyz/` بعد نجاح GitHub Pages deployment.
+- Hugo build وSite Quality وCreate initial release وCloudflare Workers Builds وLighthouse: نجاح.
+- Smoke Tests تحققت من 48 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 77 (77/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
