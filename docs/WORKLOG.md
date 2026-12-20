@@ -1,3 +1,16 @@
+## 2026-12-20 — نشر PR #203 والتحقق من Search Console
+
+- دمج PR #203 إلى main بالـ commit `9298c7297bf891c31dead2c61303e3a86d8d1b9b`.
+- Hugo build وGitHub Pages deployment وSmoke Tests run 50563204275: نجاح.
+- Site Quality run 50563204262: نجاح.
+- Create release run 50563204293: نجاح.
+- فحوص النشر الحي تحققت من 33 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف أداء 79، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 4.0s وTBT 300ms.
+- فُحصت مقالات PR #203 الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL، وحالات robots/fetch/indexing غير محددة.
+- إجمالي الصفحات المفحوصة من PR #190 وPR #192 وPR #197 إلى PR #203: 27؛ Google لم يتعرف عليها عند آخر فحص.
+- Search Console ما زالت تعرض sitemap.php القديمة فقط؛ يلزم إرسال sitemap.xml يدوياً من مالك الموقع.
+- إعداد دفعة تالية: Chrome DevTools Recorder، GA4 Attribution Models، WordPress Custom Post Types.
+
 ## 2026-12-20 — نشر PR #202 وفحص Search Console
 
 - دمج PR #202 إلى main بالـ commit `4e37bbbc7422729242af2adf417f262e8941a7f5`.
