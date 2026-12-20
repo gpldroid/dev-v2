@@ -1,3 +1,15 @@
+## 2026-12-20 — نشر PR #199 وفحص Search Console
+
+- دمج PR #199 إلى main بالـ commit `db9b4e552c644c1518867a721662e606b5ab2600`.
+- Site Quality وHugo build وtaxonomy/archive وSEO/JSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse: نجاح.
+- Lighthouse الحي: الهاتف أداء 88، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100.
+- الهاتف: FCP 1.7s، LCP 3.8s، TBT 0ms، CLS 0، Speed Index 1.8s.
+- الحاسوب: FCP 0.5s، LCP 1.1s، TBT 0ms، CLS 0، Speed Index 0.7s.
+- فُحصت مقالات PR #199 الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL، وحالات robots/fetch/indexing غير محددة.
+- إجمالي الصفحات المفحوصة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199: 15؛ Google لم يتعرف عليها عند آخر فحص.
+- Search Console ما زالت تعرض sitemap.php القديمة فقط؛ يلزم إرسال sitemap.xml يدوياً من مالك الموقع.
+- إعداد دفعة جديدة: Pagination SEO، CAA DNS Records، WordPress Multisite.
+
 ## 2026-12-20 — نشر PR #198 والتحقق من Search Console
 
 - دمج PR #198 إلى main بالـ commit `79a31f78f22b53fd6ebb366ff823ad47dad68e6b`.

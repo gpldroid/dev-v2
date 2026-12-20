@@ -1,3 +1,10 @@
+## [2026-12-20] — نشر PR #199 وفحص Search Console
+
+- تأكد نشر 132 مقالاً بعد نجاح Hugo وGitHub Pages وSmoke Tests.
+- Lighthouse الحي: الهاتف 88، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100.
+- فُحصت المقالات الثلاثة من PR #199 عبر Search Console؛ Google لم يتعرف عليها عند آخر URL Inspection.
+- Search Console ما زالت تعرض sitemap.php القديمة فقط؛ إرسال sitemap.xml يظل إجراءً يدوياً مطلوباً من مالك الموقع.
+
 ## [2026-12-20] — نشر PR #198 وفحص Search Console
 
 - تأكد نشر 129 مقالاً على الموقع بعد نجاح Hugo وGitHub Pages وSmoke Tests.
