@@ -41,7 +41,7 @@ draft: false
 66.249.66.1 - - [20/Dec/2026:01:20:10 +0000] "GET /blog/example/ HTTP/1.1" 200 18240 "-" "Googlebot"
 ```
 
-هذا المثال يوضح شكل سجل فقط، ولا يكفي User-Agent وحده لإثبات أن الطلب صادر من Googlebot؛ يمكن لأي عميل إرسال نص User-Agent مشابه. يجب التحقق من عنوان IP عبر آلية Google الموثقة، مثل Reverse DNS ثم Forward DNS أو قوائم IP المنشورة حيث تنطبق.
+هذا المثال يوضح شكل سجل فقط، ولا يكفي User-Agent وحده لإثبات أن الطلب صادر من Googlebot؛ يمكن لأي عميل إرسال نص User-Agent مشابه. يجب التحقق من عنوان IP عبر آلية Google الموثقة، مثل Reverse DNS ثم Forward DNS أو قوائم IP المنشورة حيث تنطبق. اتبع [دليل التحقق من طلبات Google Crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) بدلاً من الثقة في User-Agent وحده.
 
 ## حلل Googlebot requests باستخدام Python
 
