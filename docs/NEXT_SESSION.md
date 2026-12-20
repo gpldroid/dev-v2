@@ -3,18 +3,17 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: 293ec13ac80ab2f3bda9277864d245acc866b5bc
+آخر commit منشور: f15891a35e9cdcf0a349fd227e31a9cdb27f9107
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 147 مقالاً على main في ثمانية محاور بعد دمج PR #204.
-- Site Quality run 50565917751: نجاح.
-- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50565917628: نجاح.
-- Create initial release run 50565917709: نجاح.
-- Smoke Tests تحققت من 36 مسار مقال حديث في Sitemap واستجابة صفحات المقالات وعلامة recommended-title.
-- Lighthouse: الهاتف median 76 (73/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
-- فُحصت 27 صفحة من PR #190 وPR #192 وPR #197 إلى PR #203 في Search Console؛ Google لم يتعرف عليها عند آخر فحص.
+- 150 مقالاً على main في ثمانية محاور بعد دمج PR #205.
+- Site Quality run 50566426470: نجاح.
+- Hugo build run 50566426379: نجاح، بما يشمل taxonomy/archive وSEO/JSON-LD وAccessibility.
+- Lighthouse في PR: الهاتف median 76 (64/76/77)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Cloudflare Workers Builds: نجاح.
+- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50566671720 كانت قيد التنفيذ عند آخر تحديث.
 
 ## Google Search Console
 
@@ -25,22 +24,22 @@
 
 ## دفعة المحتوى الحالية
 
-فرع المراجعة: `content/ga4-audiences-seo-crawl-woocommerce-hpos`
+فرع المراجعة: `content/devtools-rendering-http3-wp-cron`
 
-1. GA4 Audiences وPredictive Metrics وAudience Triggers.
-2. Google Crawl Budget وServer Log Analysis والتحقق من Googlebot.
-3. WooCommerce HPOS Migration وCompatibility Mode وWP-CLI.
+1. Chrome DevTools Rendering panel: Paint Flashing وLayout Shift Regions وLayer Borders وFrame Rendering Stats.
+2. HTTP/3 وQUIC: Alt-Svc وUDP 443 وTLS 1.3 وتحقق curl/Chrome/Cloudflare.
+3. WordPress WP-Cron: Scheduling وIdempotency وWP-CLI وSystem Cron.
 
-بعد الدمج يرتفع العدد من 147 إلى 150. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
+بعد الدمج يرتفع العدد من 150 إلى 153. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
 
 ## أولويات المحاور على main
 
 - أدوات المطورين: 17 من 20.
-- SEO: 17 من 20.
+- SEO: 18 من 20.
 - البنية التحتية: 19 من 20.
-- التجارة الإلكترونية: 17 من 20.
+- التجارة الإلكترونية: 18 من 20.
 - إدارة المحتوى: 18 من 20.
-- التحليلات وقياس الأداء: 15 من 20.
+- التحليلات وقياس الأداء: 16 من 20.
 
 ## قواعد التنفيذ
 
@@ -55,8 +54,8 @@
 
 ## مراجع
 
-- [PR #204](https://github.com/gpldroid/dev-v2/pull/204)
-- [Hugo build والنشر](https://github.com/gpldroid/dev-v2/actions/runs/50565917628)
-- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50565917751)
+- [PR #205](https://github.com/gpldroid/dev-v2/pull/205)
+- [Hugo build والنشر](https://github.com/gpldroid/dev-v2/actions/runs/50566671720)
+- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50566426470)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)
