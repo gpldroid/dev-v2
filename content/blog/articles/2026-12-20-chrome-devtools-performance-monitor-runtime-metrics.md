@@ -12,7 +12,7 @@ draft: false
 
 قد تكون الصفحة سريعة عند التحميل الأول، ثم يبدأ التمرير أو فتح القوائم أو الانتقال بين مسارات التطبيق في استهلاك CPU أو إنشاء عقد DOM ومستمعات أحداث إضافية. توفر لوحة **Performance Monitor** في Chrome DevTools رسوماً زمنية لمؤشرات وقت التشغيل، وتبقى ظاهرة أثناء التنقل بين صفحات التطبيق، مما يجعلها مفيدة لمراقبة سلوك الواجهة خلال جلسة استخدام فعلية.
 
-لا تحل هذه اللوحة محل Performance recordings أو Heap Snapshots؛ بل تساعد على اكتشاف متى وأي مؤشر يتغير، ثم توجيهك إلى الأداة الأعمق المناسبة. عند ظهور بطء في دالة معينة، انتقل إلى [تحليل Performance Flame Chart](/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html)، وإذا كان عدد الكائنات يرتفع باستمرار فراجع [Heap Snapshots وتشخيص تسرب الذاكرة](/blog/articles/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.html).
+لا تحل هذه اللوحة محل Performance recordings أو Heap Snapshots؛ بل تساعد على اكتشاف متى وأي مؤشر يتغير، ثم توجيهك إلى الأداة الأعمق المناسبة. راجع [دليل Chrome لتسجيل وتحليل الأداء](https://developer.chrome.com/docs/devtools/performance/) لفهم تسجيل traces وتحليل Main thread. عند ظهور بطء في دالة معينة، انتقل إلى [تحليل Performance Flame Chart](/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html)، وإذا كان عدد الكائنات يرتفع باستمرار فراجع [Heap Snapshots وتشخيص تسرب الذاكرة](/blog/articles/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.html).
 
 ## ما الذي يقيسه Performance Monitor؟
 
