@@ -296,3 +296,24 @@
 - `2026-12-20-woocommerce-product-csv-import-export-workflow.md`
 
 بعد الدمج يرتفع العدد من 135 إلى 138، رهناً باجتياز CI والنشر.
+
+
+## نتيجة دفعة PR #201 — Local Overrides وGA4 Data Retention وWooCommerce CSV
+
+- دمج PR #201؛ أصبح عدد المقالات 138.
+- Site Quality run 50561241313 وHugo build وtaxonomy/archive وSEO/JSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50561241332: نجاح.
+- Lighthouse الحي: الهاتف 87، الحاسوب 99؛ Accessibility وBest Practices وSEO = 100.
+- فُحصت المقالات الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL عند آخر فحص.
+
+## دفعة 2026-12-20 — Memory Snapshots وConsent Mode v2 وWooCommerce Emails
+
+1. **Chrome DevTools Memory:** مقارنة Heap Snapshots وتتبع Detached DOM وAllocation Timeline؛ يختلف عن Coverage وLocal Overrides.
+2. **GA4 Consent Mode v2:** ترتيب default/update وإشارات ad_user_data وad_personalization وطرق Basic/Advanced والتحقق؛ يختلف عن DebugView وData Retention.
+3. **WooCommerce Order Emails:** ربط إشعارات البريد بحالات الطلب وضبط القوالب وFrom/Reply-to وتشخيص wp_mail وSMTP؛ يختلف عن مصادقة نطاق البريد العامة.
+
+الملفات:
+- `2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.md`
+- `2026-12-20-ga4-consent-mode-v2-implementation-verification.md`
+- `2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.md`
+
+بعد الدمج يرتفع العدد من 138 إلى 141.
