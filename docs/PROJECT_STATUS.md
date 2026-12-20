@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `cb5771f0a9d1a3f748cefd0e641b68a166ac1484` على `main`؛ نشر GitHub Pages الجاري التحقق منه.  
+**آخر تحديث:** 2026-12-20 — commit `7395186065114f7b5ed94e9d3868310006f25d62` على `main`؛ نشر GitHub Pages قيد التحقق.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -14,14 +14,14 @@
 | مصدر المحتوى | مستقر | ملفات Markdown وFront Matter داخل `content/`. |
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
-| النشر | تحقق CI | PR #194 اجتاز بناء Hugo وفحوص PR؛ نشر main بعد الدمج ما زال قيد التحقق في run 50557302907. |
+| النشر | تحقق CI | PR #196 أصلح حلقة Shell في smoke tests؛ Site Quality على main نجح في run 50557712921، ونشر main قيد التنفيذ في run 50557712847. |
 | المحتوى | 123 مقالاً | ثمانية محاور تحريرية؛ سجل التصنيف وجرد المقالات يشيران إلى 123 ملفاً. |
 
 ## تصنيفات المقالات
 
 - تضم المكتبة 123 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
-- PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS، ورفع العدد من 120 إلى 123.
+- PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS، ورفع العدد من 120 إلى 123. PR #196 أصلح فشل smoke test بعد النشر بإعادة كتابة حلقة مسارات المقالات.
 - التوزيع الحالي: تطوير الويب 20، أدوات المطورين 12، SEO 15، البنية التحتية 17، الأمن 24، التجارة الإلكترونية 12، إدارة المحتوى 14، التحليلات 9.
 - لا تتغير روابط المقالات الدائمة عند تحديث التصنيفات أو الأرشيفات.
 
@@ -32,7 +32,9 @@
 | Site Quality على PR #194 | [50556465915](https://github.com/gpldroid/dev-v2/actions/runs/50556465915) | نجاح |
 | Hugo build وLighthouse على PR #194 | [50556465962](https://github.com/gpldroid/dev-v2/actions/runs/50556465962) | نجاح |
 | Site Quality بعد دمج PR #194 | [50557302854](https://github.com/gpldroid/dev-v2/actions/runs/50557302854) | نجاح |
-| Hugo build وGitHub Pages بعد الدمج | [50557302907](https://github.com/gpldroid/dev-v2/actions/runs/50557302907) | قيد التحقق وقت التحديث |
+| Hugo build وGitHub Pages بعد PR #194 | [50557302907](https://github.com/gpldroid/dev-v2/actions/runs/50557302907) | فشل smoke test بسبب Shell syntax؛ أصلحه PR #196 |
+| Site Quality بعد PR #196 | [50557712921](https://github.com/gpldroid/dev-v2/actions/runs/50557712921) | نجاح |
+| Hugo build وGitHub Pages بعد PR #196 | [50557712847](https://github.com/gpldroid/dev-v2/actions/runs/50557712847) | قيد التنفيذ وقت التحديث |
 | إنشاء الإصدار | [50557302910](https://github.com/gpldroid/dev-v2/actions/runs/50557302910) | نجاح |
 
 ### دفعة Core Web Vitals — PR #194
@@ -47,6 +49,7 @@
 
 - hreflang للنسخ متعددة اللغات، HTTP Cache-Control/ETag، وتحسين صور WordPress المتجاوبة.
 - إجمالي المقالات بعد PR #192: 120؛ وبعد PR #194: 123.
+- PR #196 أضاف اختبارات نشر حي لهذه المقالات الثلاثة إلى قائمة smoke tests التي تشمل مقالات Core Web Vitals.
 
 ## نتائج Lighthouse المرجعية
 
@@ -77,3 +80,10 @@
 - PR #183 أصلح 29 checkbox غير معنونة في أربع مقالات، وPR #184 أصلح 15 أخرى في مقالتين؛ الإجمالي 44 في ست مقالات.
 - PR #186 حسّن شريط تقدم التمرير باستخدام `requestAnimationFrame` و`transform: scaleX()`.
 - PR #188 ثبّت فحص Lighthouse للهاتف باستخدام وسيط ثلاث قياسات دون خفض الحدود.
+
+
+## دفعة مقالات جديدة قيد المراجعة
+
+- فرع المحتوى: `content/ga4-debugview-woocommerce-shipping-wordpress-roles-v2`.
+- الموضوعات: GA4 DebugView، WooCommerce Shipping Zones، WordPress Roles and Capabilities.
+- العدد الحالي على main: 123؛ يصبح 126 فقط بعد دمج الدفعة الجديدة ونشرها بنجاح.
