@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `293ec13ac80ab2f3bda9277864d245acc866b5bc` على `main` بعد PR #204؛ النشر وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — commit `f15891a35e9cdcf0a349fd227e31a9cdb27f9107` على `main` بعد PR #205؛ النشر وفحوص ما بعد النشر ناجحة.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -14,12 +14,12 @@
 | مصدر المحتوى | مستقر | ملفات Markdown وFront Matter داخل `content/`. |
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
-| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #204. |
-| المحتوى | 147 مقالاً | ثمانية محاور تحريرية؛ PR #204 آخر دفعة مدمجة. |
+| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #205. |
+| المحتوى | 150 مقالاً | ثمانية محاور تحريرية؛ PR #205 آخر دفعة مدمجة ومنشورة. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 147 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 150 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
@@ -28,18 +28,20 @@
 - PR #200 أضاف Pagination SEO وCAA وWordPress Multisite.
 - PR #201 أضاف Chrome DevTools Local Overrides وGA4 Data Retention وWooCommerce Product CSV.
 - PR #202 أضاف Chrome DevTools Heap Snapshots وGA4 Consent Mode v2 وWooCommerce Order Emails.
-- PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.\n- PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
-- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 17، SEO 17، البنية التحتية 19، الأمن 24، التجارة الإلكترونية 17، إدارة المحتوى 18، التحليلات 15.
+- PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.
+- PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
+- PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
+- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 17، SEO 18، البنية التحتية 19، الأمن 24، التجارة الإلكترونية 18، إدارة المحتوى 18، التحليلات 16.
 
-## آخر فحوص PR #204 والنشر
+## آخر فحوص PR #205 والنشر الحي
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + Smoke Tests | [50565917628](https://github.com/gpldroid/dev-v2/actions/runs/50565917628) | نجاح |
-| Site Quality | [50565917751](https://github.com/gpldroid/dev-v2/actions/runs/50565917751) | نجاح |
-| Create release | [50565917709](https://github.com/gpldroid/dev-v2/actions/runs/50565917709) | نجاح |
+| Hugo build + GitHub Pages deployment + Smoke Tests | [50566671720](https://github.com/gpldroid/dev-v2/actions/runs/50566671720) | نجاح |
+| Site Quality | [50566426470](https://github.com/gpldroid/dev-v2/actions/runs/50566426470) | نجاح |
+| Create release | [50566671693](https://github.com/gpldroid/dev-v2/actions/runs/50566671693) | نجاح |
 
-### نتائج Lighthouse على النطاق الحي بعد PR #204
+### نتائج Lighthouse بعد PR #205
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
@@ -48,9 +50,9 @@
 | أفضل الممارسات | 100 | 100 |
 | SEO | 100 | 100 |
 
-- الهاتف: وسيط الأداء من ثلاث قياسات (73، 77، 76)؛ CLS 0.
+- الهاتف: وسيط الأداء من ثلاث قياسات (76، 77، 76)؛ CLS 0.
 - الحاسوب: الأداء 98؛ CLS 0.
-- اجتازت فحوص النشر الحي 36 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
+- اجتازت فحوص النشر الحي 39 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
 - اجتازت جميع حدود Lighthouse المطلوبة؛ نتيجة الهاتف أقل من القياس السابق وتستحق المراقبة في الدفعات التالية.
 
 ## إصلاحات الوصول والنشر والأداء
@@ -72,8 +74,8 @@
 
 ## دفعة جديدة قيد المراجعة
 
-- الفرع: `content/ga4-audiences-seo-crawl-woocommerce-hpos`.
-- GA4 Audiences وPredictive Metrics وAudience Triggers.
-- Google Crawl Budget وServer Log Analysis والتحقق من Googlebot.
-- WooCommerce HPOS Migration وCompatibility Mode وWP-CLI.
-- العدد على `main`: 147؛ يصبح 150 بعد الدمج والنشر فقط.
+- الفرع: `content/devtools-rendering-http3-wp-cron`.
+- Chrome DevTools Rendering panel وتشخيص Paint وLayers وLayout.
+- HTTP/3 وQUIC وAlt-Svc والتحقق من البروتوكول.
+- WordPress WP-Cron وSystem Cron والمهام الموثوقة.
+- العدد على `main`: 150؛ يصبح 153 بعد الدمج والنشر فقط.

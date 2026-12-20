@@ -72,7 +72,19 @@
 5. فتح Pull Request مع ملخص الموضوعات والنتائج والاستثناءات.
 6. مراجعة الفروق قبل الدمج؛ لا تدمج دفعة فاشلة أو غير مكتملة.
 
-## حالة الدفعة — أمن تطبيقات الويب (2026-12-19)\n\nاعتمدت الدفعة خمسة موضوعات لا تتكرر مع مقالات WAF وCSP وأمن REST API القائمة:\n\n1. منع ثغرات IDOR والتحقق من التفويض على مستوى الكائن.\n2. حماية تطبيقات الويب من CSRF باستخدام Token وSameSite والتحقق من المصدر.\n3. الوقاية من SSRF وضبط الوجهات وDNS والتحويلات والخروج الشبكي.\n4. تأمين رفع الملفات والتحقق من المحتوى والتخزين والعرض.\n5. تأمين الاعتماديات وSBOM وفحوص سلسلة التوريد في CI.\n\nأضيفت المقالات بتاريخ 2026-12-19، مع الالتزام بسبعة عناوين H2 كحد أقصى ومتطلبات الروابط والمصادر والجداول.\n\n## حالة الدفعة — JavaScript وNode.js (2026-12-19)
+## حالة الدفعة — أمن تطبيقات الويب (2026-12-19)
+
+اعتمدت الدفعة خمسة موضوعات لا تتكرر مع مقالات WAF وCSP وأمن REST API القائمة:
+
+1. منع ثغرات IDOR والتحقق من التفويض على مستوى الكائن.
+2. حماية تطبيقات الويب من CSRF باستخدام Token وSameSite والتحقق من المصدر.
+3. الوقاية من SSRF وضبط الوجهات وDNS والتحويلات والخروج الشبكي.
+4. تأمين رفع الملفات والتحقق من المحتوى والتخزين والعرض.
+5. تأمين الاعتماديات وSBOM وفحوص سلسلة التوريد في CI.
+
+أضيفت المقالات بتاريخ 2026-12-19، مع الالتزام بسبعة عناوين H2 كحد أقصى ومتطلبات الروابط والمصادر والجداول.
+
+## حالة الدفعة — JavaScript وNode.js (2026-12-19)
 
 أُعدت دفعة تنفيذية من خمسة موضوعات بعد مقارنة المقترحات الأولية بالمحتوى المنشور. استُبعد موضوع المصادقة والصلاحيات لتداخل نطاقه مع مقال تأمين REST API، واستُبدل بموضوع Worker Threads. الموضوعات المعتمدة للتنفيذ:
 
@@ -355,3 +367,28 @@
 - `2026-12-20-woocommerce-hpos-migration-compatibility-verification.md`
 
 بعد الدمج يرتفع العدد من 147 إلى 150.
+
+
+## نتيجة PR #205 — Audiences وCrawl Budget وHPOS
+
+- دمج PR #205 بالـ commit `f15891a35e9cdcf0a349fd227e31a9cdb27f9107`; أصبح العدد 150 مقالاً على main.
+- Site Quality run 50566426470: نجاح، وتحقق من 150 مقالاً عبر 8 محاور.
+- Hugo build run 50566426379: نجاح، بما يشمل توليد الأغلفة، taxonomy/archive aliases، SEO/JSON-LD، Accessibility ورفع Pages artifact.
+- Lighthouse في PR: الهاتف median 76 (64/76/77)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Cloudflare Workers Builds: نجاح.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50566671720: نجاح.
+- Smoke Tests تحققت من 39 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 76 (76/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+
+## دفعة 2026-12-20 — Rendering وHTTP/3 وWP-Cron
+
+1. **Chrome DevTools Rendering panel:** Paint Flashing وLayout Shift Regions وLayer Borders وFrame Rendering Stats ومحاكاة CSS media؛ يختلف عن Performance panel وPerformance Monitor.
+2. **HTTP/3 وQUIC:** فهم Alt-Svc وUDP 443 وTLS 1.3، وتفعيل Cloudflare HTTP/3 والتحقق من بروتوكول العميل؛ يختلف عن TLS certificate troubleshooting وHTTP caching.
+3. **WordPress WP-Cron:** منع جدولة الأحداث المكررة، وتصميم مهام Idempotent، واستخدام WP-CLI وSystem Cron؛ يختلف عن إعداد WordPress وAction Scheduler داخل WooCommerce.
+
+الملفات:
+- `2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics.md`
+- `2026-12-20-http3-quic-enable-verify-performance.md`
+- `2026-12-20-wordpress-cron-scheduling-reliable-jobs.md`
+
+بعد الدمج يرتفع العدد من 150 إلى 153.
