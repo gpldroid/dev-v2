@@ -19,7 +19,7 @@
 
 - الخاصية: sc-domain:larache.xyz.
 - آخر حالة معروفة: sitemap.php القديمة فقط؛ يلزم إرسال https://larache.xyz/sitemap.xml يدوياً.
-- Google لم يتعرف على المقالات الستة من PR #190 وPR #192 عند آخر URL Inspection.
+- فُحصت تسعة عناوين من PR #190 وPR #192 وPR #197؛ Google لم يتعرف عليها بعد عند URL Inspection.
 - لا تدّعِ الفهرسة قبل أن تؤكدها Search Console.
 
 ## دفعة المحتوى الحالية
