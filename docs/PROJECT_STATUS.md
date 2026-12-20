@@ -14,12 +14,12 @@
 | مصدر المحتوى | مستقر | ملفات Markdown وFront Matter داخل `content/`. |
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
-| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #203. |
+| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #204. |
 | المحتوى | 147 مقالاً | ثمانية محاور تحريرية؛ PR #203 آخر دفعة مدمجة. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 144 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 147 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
@@ -35,21 +35,21 @@
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + Smoke Tests | [50565917628](https://github.com/gpldroid/dev-v2/actions/runs/50563204275) | نجاح |
-| Site Quality | [50565917751](https://github.com/gpldroid/dev-v2/actions/runs/50563204262) | نجاح |
-| Create release | [50565917709](https://github.com/gpldroid/dev-v2/actions/runs/50563204293) | نجاح |
+| Hugo build + GitHub Pages deployment + Smoke Tests | [50565917628](https://github.com/gpldroid/dev-v2/actions/runs/50565917628) | نجاح |
+| Site Quality | [50565917751](https://github.com/gpldroid/dev-v2/actions/runs/50565917751) | نجاح |
+| Create release | [50565917709](https://github.com/gpldroid/dev-v2/actions/runs/50565917709) | نجاح |
 
-### نتائج Lighthouse على النطاق الحي بعد PR #203
+### نتائج Lighthouse على النطاق الحي بعد PR #204
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
-| الأداء | 79 | 98 |
+| الأداء | 76 | 98 |
 | سهولة الوصول | 100 | 100 |
 | أفضل الممارسات | 100 | 100 |
 | SEO | 100 | 100 |
 
-- الهاتف: LCP 4.0s، TBT 300ms؛ CLS 0.
-- الحاسوب: LCP 1.0s، TBT 0ms؛ CLS 0.
+- الهاتف: وسيط الأداء من ثلاث قياسات (73، 77، 76)؛ CLS 0.
+- الحاسوب: الأداء 98؛ CLS 0.
 - اجتازت فحوص النشر الحي 36 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
 - اجتازت جميع حدود Lighthouse المطلوبة؛ نتيجة الهاتف أقل من القياس السابق وتستحق المراقبة في الدفعات التالية.
 
@@ -72,8 +72,8 @@
 
 ## دفعة جديدة قيد المراجعة
 
-- الفرع: `content/devtools-recorder-ga4-attribution-wordpress-cpt`.
-- Chrome DevTools Recorder وتسجيل رحلات المستخدم.
-- GA4 Attribution Models وتوزيع رصيد Key Events.
-- WordPress Custom Post Types وTaxonomies.
-- العدد على `main`: 144؛ يصبح 147 بعد الدمج والنشر فقط.
+- الفرع: `content/ga4-audiences-seo-crawl-woocommerce-hpos`.
+- GA4 Audiences وPredictive Metrics وAudience Triggers.
+- Google Crawl Budget وServer Log Analysis والتحقق من Googlebot.
+- WooCommerce HPOS Migration وCompatibility Mode وWP-CLI.
+- العدد على `main`: 147؛ يصبح 150 بعد الدمج والنشر فقط.
