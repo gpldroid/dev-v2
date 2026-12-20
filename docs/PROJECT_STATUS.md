@@ -14,8 +14,8 @@
 | مصدر المحتوى | مستقر | ملفات Markdown وFront Matter داخل `content/`. |
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
-| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #205، والتحقق من نشر Pages بعد الدمج جارٍ. |
-| المحتوى | 150 مقالاً | ثمانية محاور تحريرية؛ PR #205 آخر دفعة مدمجة. |
+| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #205. |
+| المحتوى | 150 مقالاً | ثمانية محاور تحريرية؛ PR #205 آخر دفعة مدمجة ومنشورة. |
 
 ## تصنيفات المقالات
 
@@ -28,10 +28,11 @@
 - PR #200 أضاف Pagination SEO وCAA وWordPress Multisite.
 - PR #201 أضاف Chrome DevTools Local Overrides وGA4 Data Retention وWooCommerce Product CSV.
 - PR #202 أضاف Chrome DevTools Heap Snapshots وGA4 Consent Mode v2 وWooCommerce Order Emails.
-- PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.\n- PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.\n- PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
+- PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.\n- PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
+- PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
 - التوزيع الحالي: تطوير الويب 20، أدوات المطورين 17، SEO 18، البنية التحتية 19، الأمن 24، التجارة الإلكترونية 18، إدارة المحتوى 18، التحليلات 16.
 
-## آخر فحوص PR #205
+## آخر فحوص PR #205 والنشر الحي
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
@@ -39,7 +40,7 @@
 | Site Quality | [50566426470](https://github.com/gpldroid/dev-v2/actions/runs/50566426470) | نجاح |
 | Create release | [50566671693](https://github.com/gpldroid/dev-v2/actions/runs/50566671693) | نجاح |
 
-### نتائج Lighthouse على النطاق الحي بعد PR #204
+### نتائج Lighthouse بعد PR #205
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
@@ -48,7 +49,7 @@
 | أفضل الممارسات | 100 | 100 |
 | SEO | 100 | 100 |
 
-- الهاتف: وسيط الأداء من ثلاث قياسات (73، 77، 76)؛ CLS 0.
+- الهاتف: وسيط الأداء من ثلاث قياسات (76، 77، 76)؛ CLS 0.
 - الحاسوب: الأداء 98؛ CLS 0.
 - اجتازت فحوص النشر الحي 39 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
 - اجتازت جميع حدود Lighthouse المطلوبة؛ نتيجة الهاتف أقل من القياس السابق وتستحق المراقبة في الدفعات التالية.
