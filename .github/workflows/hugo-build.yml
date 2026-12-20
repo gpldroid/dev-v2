@@ -272,6 +272,9 @@ jobs:
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-google-xml-sitemap-validation-indexing-workflow.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-dnssec-deployment-ds-record-validation.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-caa-dns-record-certificate-issuance-controls.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-multisite-network-architecture-setup.html"
           for article in \
             "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" \
             "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" \
@@ -293,7 +296,10 @@ jobs:
             "/blog/articles/2026-12-20-woocommerce-coupon-restrictions-usage-limits.html" \
             "/blog/articles/2026-12-20-google-xml-sitemap-validation-indexing-workflow.html" \
             "/blog/articles/2026-12-20-dnssec-deployment-ds-record-validation.html" \
-            "/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html"; do
+            "/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html" \
+            "/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html" \
+            "/blog/articles/2026-12-20-caa-dns-record-certificate-issuance-controls.html" \
+            "/blog/articles/2026-12-20-wordpress-multisite-network-architecture-setup.html"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${article}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" "recommended-title"
@@ -317,6 +323,9 @@ jobs:
           check_url "/blog/articles/2026-12-20-google-xml-sitemap-validation-indexing-workflow.html" "recommended-title"
           check_url "/blog/articles/2026-12-20-dnssec-deployment-ds-record-validation.html" "recommended-title"
           check_url "/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-caa-dns-record-certificate-issuance-controls.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-wordpress-multisite-network-architecture-setup.html" "recommended-title"
           check_url "/blog/" "global-category-cloud"
           check_url "/tools/keyword-density-checker/" "toolApp"
           pdf_file="$(mktemp)"
