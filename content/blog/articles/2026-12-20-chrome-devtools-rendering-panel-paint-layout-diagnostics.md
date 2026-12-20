@@ -28,7 +28,7 @@ draft: false
 | Frame Rendering Stats | معلومات الإطارات وFPS | فحص سلاسة الحركة |
 | Emulate CSS media | محاكاة تفضيلات العرض | اختبار أنماط CSS البديلة |
 
-تشرح [وثائق Chrome Rendering tab](https://developer.chrome.com/docs/devtools/rendering/) خيارات اللوحة وكيفية فتحها واستخدامها.
+تشرح [وثائق Chrome Rendering tab](https://developer.chrome.com/docs/devtools/rendering/) خيارات اللوحة وكيفية فتحها واستخدامها، ويعرض [مرجع تشخيص Rendering Performance](https://developer.chrome.com/docs/devtools/rendering/performance) دلالات Paint Flashing وLayout Shift Regions وLayer Borders.
 
 ## استخدم Paint Flashing لتحديد Repaints
 
