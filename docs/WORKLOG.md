@@ -867,7 +867,9 @@ node --check static/admin/supabase-config.js
 - دمج PR #206 إلى main بالـ commit `3dbe00d7f092afe2a22500568c76a2541de8e13a`.
 - فحوص PR: Site Quality وHugo build وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds: نجاح.
 - Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
-- Site Quality وGitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50567721062 و50567721027: نجاح.\n- Smoke Tests تحققت من 42 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.\n- Lighthouse الحي: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Site Quality وGitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50567721062 و50567721027: نجاح.
+- Smoke Tests تحققت من 42 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 
 
 ## 2026-12-20 — اكتمال نشر PR #206
