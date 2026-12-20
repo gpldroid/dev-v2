@@ -887,7 +887,9 @@ node --check static/admin/supabase-config.js
 - Hugo build run 50568426126: نجاح.
 - فحوص PR: Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds: نجاح.
 - Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
-- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50568426126: نجاح.\n- Smoke Tests تحققت من 45 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.\n- Lighthouse الحي: الهاتف median 76 (68/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50568426126: نجاح.
+- Smoke Tests تحققت من 45 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 76 (68/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 
 
 ## 2026-12-20 — اكتمال نشر PR #207
