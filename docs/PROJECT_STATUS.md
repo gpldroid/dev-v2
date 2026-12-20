@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `271dd77f3bbfb121463b8d3a4eebe1d2e7a07925` على `main`؛ النشر وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — commit `79a31f78f22b53fd6ebb366ff823ad47dad68e6b` على `main` بعد دمج PR #198؛ بناء Hugo وSite Quality ناجحان، والنشر الحي قيد التحقق.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,15 +15,15 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #197. |
-| المحتوى | 126 مقالاً | ثمانية محاور تحريرية؛ PR #197 آخر دفعة مدمجة. |
+| المحتوى | 129 مقالاً | ثمانية محاور تحريرية؛ PR #198 آخر دفعة مدمجة. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 126 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 129 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
-- PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
-- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 12، SEO 15، البنية التحتية 17، الأمن 24، التجارة الإلكترونية 13، إدارة المحتوى 15، التحليلات 10.
+- PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities. PR #198 أضاف Chrome DevTools Coverage وGA4 Custom Definitions وWooCommerce Coupons.
+- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 13، SEO 15، البنية التحتية 17، الأمن 24، التجارة الإلكترونية 14، إدارة المحتوى 15، التحليلات 11.
 - لا تتغير روابط المقالات الدائمة عند تحديث التصنيفات أو الأرشيفات.
 
 ## آخر فحوص PR #197 والنشر
@@ -65,8 +65,8 @@
 
 ## دفعة جديدة قيد المراجعة
 
-- الفرع: `content/devtools-coverage-ga4-custom-definitions-woocommerce-coupons`.
-- Chrome DevTools Coverage لتحديد JavaScript وCSS غير المستخدم.
-- GA4 Custom Dimensions وCustom Metrics واختيار Scope.
-- WooCommerce Coupon Restrictions وUsage Limits.
-- العدد على `main`: 126؛ يصبح 129 بعد الدمج والنشر فقط.
+- الفرع: `content/xml-sitemap-dnssec-wordpress-rest-api`.
+- XML Sitemap validation وSitemap Index.
+- DNSSEC وDS Record validation.
+- WordPress REST API Application Passwords.
+- العدد على `main`: 129؛ يصبح 132 بعد الدمج والنشر فقط.
