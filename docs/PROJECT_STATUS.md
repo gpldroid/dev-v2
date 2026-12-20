@@ -14,12 +14,12 @@
 | مصدر المحتوى | مستقر | ملفات Markdown وFront Matter داخل `content/`. |
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
-| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #206 ناجحة؛ تحقق النشر الحي بعد الدمج جارٍ. |
+| النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #209. |
 | المحتوى | 162 مقالاً | ثمانية محاور تحريرية؛ PR #209 آخر دفعة مدمجة ومنشورة. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 153 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 162 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
@@ -33,8 +33,9 @@
 - PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
 - PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.
 - PR #207 أضاف GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments.
-- PR #208 أضاف Chrome DevTools Application وWordPress Child Themes وGA4 Data API.\n- PR #209 أضاف GA4 Reporting Identity وSearch Console Clicks vs Sessions وWooCommerce Stock Management.
-- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 18، SEO 18، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 19، إدارة المحتوى 19، التحليلات 17.
+- PR #208 أضاف Chrome DevTools Application وWordPress Child Themes وGA4 Data API.
+- PR #209 أضاف GA4 Reporting Identity وSearch Console Clicks vs Sessions وWooCommerce Stock Management.
+- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 19، SEO 19، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 20، إدارة المحتوى 20، التحليلات 19.
 
 ## آخر فحوص PR #209 والنشر الحي
 
@@ -42,18 +43,18 @@
 |---|---:|---|
 | Hugo build + GitHub Pages deployment + Smoke Tests | [50570248040](https://github.com/gpldroid/dev-v2/actions/runs/50570248040) | نجاح |
 | Site Quality | [50570248123](https://github.com/gpldroid/dev-v2/actions/runs/50570248123) | نجاح |
-| Create release | [50568426244](https://github.com/gpldroid/dev-v2/actions/runs/50568426244) | نجاح |
+| Create release | [50570248102](https://github.com/gpldroid/dev-v2/actions/runs/50570248102) | نجاح |
 
-### نتائج Lighthouse بعد PR #208
+### نتائج Lighthouse بعد PR #209
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
-| الأداء | 76 | 98 |
+| الأداء | 77 | 98 |
 | سهولة الوصول | 100 | 100 |
 | أفضل الممارسات | 100 | 100 |
 | SEO | 100 | 100 |
 
-- الهاتف: وسيط الأداء من ثلاث قياسات (68، 76، 76)؛ CLS 0.
+- الهاتف: وسيط الأداء من ثلاث قياسات (77، 77، 76).
 - الحاسوب: الأداء 98؛ CLS 0.
 - اجتازت فحوص النشر الحي 51 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
 - اجتازت جميع حدود Lighthouse المطلوبة؛ نتيجة الهاتف أقل من القياس السابق وتستحق المراقبة في الدفعات التالية.
@@ -77,8 +78,7 @@
 
 ## دفعة جديدة قيد المراجعة
 
-- الفرع: `content/ga4-channel-groups-gsc-regex-woocommerce-cart-fragments`.
-- GA4 Custom Channel Groups وتصنيف مصادر الزيارات.
-- Search Console Regex Filters لتحليل Queries وPages.
-- WooCommerce Cart Fragments وMini Cart Performance.
-- العدد على `main`: 159؛ يصبح 162 بعد الدمج والنشر فقط.
+- الفرع: `content/ga4-measurement-protocol-lighthouse-ci-budgets`.
+- Chrome Lighthouse CI وPerformance Budgets ضمن GitHub Actions.
+- GA4 Measurement Protocol لأحداث Server-side وOffline والتحقق من Payload.
+- العدد على `main`: 162؛ يصبح 164 بعد الدمج والنشر فقط.
