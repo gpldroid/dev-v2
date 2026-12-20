@@ -28,7 +28,8 @@
 - PR #200 أضاف Pagination SEO وCAA وWordPress Multisite.
 - PR #201 أضاف Chrome DevTools Local Overrides وGA4 Data Retention وWooCommerce Product CSV.
 - PR #202 أضاف Chrome DevTools Heap Snapshots وGA4 Consent Mode v2 وWooCommerce Order Emails.
-- PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.\n- PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
+- PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.
+- PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
 - PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
 - التوزيع الحالي: تطوير الويب 20، أدوات المطورين 17، SEO 18، البنية التحتية 19، الأمن 24، التجارة الإلكترونية 18، إدارة المحتوى 18، التحليلات 16.
 
