@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `db9b4e552c644c1518867a721662e606b5ab2600` على `main` بعد PR #199؛ النشر وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — commit `d8afdd30aabafc64cbaa4c2bc0cc7c5e8048a987` على `main` بعد PR #200؛ Site Quality وHugo build ناجحان، والنشر الحي قيد التحقق.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,16 +15,16 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #198. |
-| المحتوى | 132 مقالاً | ثمانية محاور تحريرية؛ PR #199 آخر دفعة مدمجة. |
+| المحتوى | 135 مقالاً | ثمانية محاور تحريرية؛ PR #200 آخر دفعة مدمجة. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 132 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 135 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
 - PR #198 أضاف Chrome DevTools Coverage وGA4 Custom Dimensions/Metrics وWooCommerce Coupon Restrictions.
-- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 13، SEO 16، البنية التحتية 18، الأمن 24، التجارة الإلكترونية 14، إدارة المحتوى 16، التحليلات 11.
+- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 14، SEO 17، البنية التحتية 19، الأمن 24، التجارة الإلكترونية 15، إدارة المحتوى 17، التحليلات 12.
 - لا تتغير روابط المقالات الدائمة عند تحديث التصنيفات أو الأرشيفات.
 
 ## آخر فحوص PR #198 والنشر
@@ -67,8 +67,8 @@
 
 ## دفعة جديدة قيد المراجعة
 
-- الفرع: `content/seo-pagination-caa-wordpress-multisite`.
-- Pagination SEO وCanonical لأرشيفات المواقع.
-- سجلات CAA لتقييد جهات إصدار شهادات TLS.
-- WordPress Multisite Network architecture.
-- العدد على `main`: 132؛ يصبح 135 بعد الدمج والنشر فقط.
+- الفرع: `content/devtools-local-overrides-ga4-retention-woocommerce-csv`.
+- Chrome DevTools Local Overrides وRequest Blocking.
+- GA4 Data Retention وData Deletion.
+- WooCommerce Product CSV Import/Export.
+- العدد على `main`: 135؛ يصبح 138 بعد الدمج والنشر فقط.
