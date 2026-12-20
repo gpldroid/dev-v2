@@ -317,3 +317,24 @@
 - `2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.md`
 
 بعد الدمج يرتفع العدد من 138 إلى 141.
+
+
+## نتيجة دفعة PR #202 — Memory Snapshots وConsent Mode v2 وWooCommerce Emails
+
+- دمج PR #202؛ أصبح عدد المقالات 141.
+- Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests: نجاح.
+- Lighthouse على النطاق الحي: الهاتف 86، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- فُحصت المقالات الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL عند آخر فحص.
+
+## دفعة 2026-12-20 — Performance Monitor وCross-Domain وProduct Reviews
+
+1. **Chrome DevTools Performance Monitor:** مراقبة CPU وJS heap وDOM وListeners وLayout أثناء التفاعل؛ يختلف عن Flame Chart وHeap Snapshots.
+2. **GA4 Cross-Domain Measurement:** ربط النطاقات عبر linker parameter _gl، وضبط unwanted referrals دون إخفاء أخطاء linker؛ يختلف عن Consent Mode وUTM.
+3. **WooCommerce Product Reviews:** تفعيل Verified Owner والنجوم ومراجعة التعليقات والردود وسياسة spam؛ يختلف عن إدارة الطلبات ورسائل البريد.
+
+الملفات:
+- `2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.md`
+- `2026-12-20-ga4-cross-domain-measurement-unwanted-referrals.md`
+- `2026-12-20-woocommerce-product-reviews-moderation-verified-owners.md`
+
+بعد الدمج يرتفع العدد من 141 إلى 144.
