@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `7395186065114f7b5ed94e9d3868310006f25d62` على `main`؛ نشر GitHub Pages قيد التحقق.  
+**آخر تحديث:** 2026-12-20 — commit `7395186065114f7b5ed94e9d3868310006f25d62` على `main`؛ نشر GitHub Pages ناجح ومتحقق بعد PR #196.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -14,7 +14,7 @@
 | مصدر المحتوى | مستقر | ملفات Markdown وFront Matter داخل `content/`. |
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
-| النشر | تحقق CI | PR #196 أصلح حلقة Shell في smoke tests؛ Site Quality على main نجح في run 50557712921، ونشر main قيد التنفيذ في run 50557712847. |
+| النشر | تحقق CI | PR #196 أصلح حلقة Shell في smoke tests؛ Site Quality وHugo وGitHub Pages وsmoke tests وLighthouse على main نجحت. |
 | المحتوى | 123 على main؛ 3 قيد المراجعة | الدفعة الجديدة ترفع العدد إلى 126 بعد الدمج والنشر. |
 
 ## تصنيفات المقالات
@@ -34,7 +34,7 @@
 | Site Quality بعد دمج PR #194 | [50557302854](https://github.com/gpldroid/dev-v2/actions/runs/50557302854) | نجاح |
 | Hugo build وGitHub Pages بعد PR #194 | [50557302907](https://github.com/gpldroid/dev-v2/actions/runs/50557302907) | فشل smoke test بسبب Shell syntax؛ أصلحه PR #196 |
 | Site Quality بعد PR #196 | [50557712921](https://github.com/gpldroid/dev-v2/actions/runs/50557712921) | نجاح |
-| Hugo build وGitHub Pages بعد PR #196 | [50557712847](https://github.com/gpldroid/dev-v2/actions/runs/50557712847) | قيد التنفيذ وقت التحديث |
+| Hugo build وGitHub Pages بعد PR #196 | [50557712847](https://github.com/gpldroid/dev-v2/actions/runs/50557712847) | نجاح |
 | إنشاء الإصدار | [50557302910](https://github.com/gpldroid/dev-v2/actions/runs/50557302910) | نجاح |
 
 ### دفعة Core Web Vitals — PR #194
@@ -57,14 +57,14 @@
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
-| الأداء | 80 | 98 |
+| الأداء | 86 | 99 |
 | سهولة الوصول | 100 | 100 |
 | أفضل الممارسات | 100 | 100 |
 | SEO | 100 | 100 |
 
-- الهاتف: FCP 2.0s، LCP 4.1s، TBT 240ms، CLS 0.
-- الحاسوب: FCP 0.5s، LCP 1.1s، TBT 0ms، CLS 0.
-- نتيجة PR #194 لديها فحص Lighthouse ناجح؛ يجب قراءة قياس النطاق الحي من run النشر بعد اكتماله قبل تحديث الأرقام المرجعية.
+- الهاتف: FCP 2.1s، LCP 3.4s، TBT 190ms، CLS 0، Speed Index 2.6s.
+- الحاسوب: FCP 0.5s، LCP 1.0s، TBT 0ms، CLS 0، Speed Index 0.6s.
+- بعد إصلاح PR #196، نجحت جميع اختبارات النشر الحي؛ ارتفع أداء الهاتف من 80 إلى 86 والحاسوب من 98 إلى 99، مع بقاء الوصول وأفضل الممارسات وSEO عند 100.
 
 ## Google Search Console
 
