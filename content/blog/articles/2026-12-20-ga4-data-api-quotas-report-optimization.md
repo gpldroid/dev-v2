@@ -12,7 +12,7 @@ draft: false
 
 عندما تنقل تقارير GA4 إلى لوحة تحكم داخلية أو خدمة تقارير دورية، قد تعمل الطلبات في البداية ثم تبدأ بإرجاع أخطاء `429 RESOURCE_EXHAUSTED` عند زيادة عدد المستخدمين أو أبعاد التقرير أو تكرار التحديث. لا يعتمد استهلاك **Google Analytics Data API** على عدد الطلبات وحده؛ بل يتأثر أيضاً بحجم البيانات المطلوبة وتعقيد الفلاتر وعدد الأعمدة والفترة الزمنية والتزامن.
 
-يساعد فهم Quotas على تصميم تقارير مستقرة، وتقليل إعادة الطلبات، ومعرفة متى يجب تقسيم البيانات أو تخزين النتائج مؤقتاً. إذا كنت تستخدم GA4 BigQuery لتقارير SQL واسعة النطاق، راجع [دليل تحليل أحداث GA4 عبر BigQuery](/blog/articles/ga4-bigquery-export-sql-event-analysis.md)، أما هذا الدليل فيركز على Data API وطرق `runReport`.
+يساعد فهم Quotas على تصميم تقارير مستقرة، وتقليل إعادة الطلبات، ومعرفة متى يجب تقسيم البيانات أو تخزين النتائج مؤقتاً. إذا كنت تستخدم GA4 BigQuery لتقارير SQL واسعة النطاق، راجع [دليل تحليل أحداث GA4 عبر BigQuery](/blog/articles/ga4-bigquery-export-sql-event-analysis.html)، أما هذا الدليل فيركز على Data API وطرق `runReport`.
 
 ## افهم فئات Quota في Data API
 
@@ -116,7 +116,7 @@ curl --fail-with-body --silent --show-error \
 
 استخدم Cache بمدة تناسب طبيعة البيانات: تقارير يومية قد لا تحتاج إلى تحديث كل دقيقة، بينما تقرير Realtime له متطلبات مختلفة. وثّق وقت آخر تحديث في لوحة التحكم حتى لا يظن المستخدم أن البيانات لحظية وهي مخزنة.
 
-إذا كنت تصنف مصادر الزيارات في تقاريرك، يمكن استخدام [Custom Channel Groups في GA4](/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html) كبعد تحليلي، مع تثبيت قواعد التصنيف والفترة الزمنية عند المقارنة.
+إذا كنت تصنف مصادر الزيارات في تقاريرك، يمكن استخدام [Custom Channel Groups في GA4](/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html) كبعد تحليلي، مع تثبيت قواعد التصنيف والفترة الزمنية عند المقارنة. ابدأ أيضاً بتحديد الأحداث والمؤشرات في [خطة قياس GA4](/blog/articles/ga4-measurement-plan-events.html)، ويمكنك استخدام [Audience Triggers والجماهير السلوكية](/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html) لتوسيع التقارير.
 
 ## صمم مراقبة للـ Quota والأخطاء
 
