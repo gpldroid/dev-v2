@@ -3,12 +3,12 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: 271dd77f3bbfb121463b8d3a4eebe1d2e7a07925
+آخر commit: 79a31f78f22b53fd6ebb366ff823ad47dad68e6b
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 126 مقالاً على main في ثمانية محاور بعد دمج PR #197.
+- 129 مقالاً على main في ثمانية محاور بعد دمج PR #197.
 - Site Quality run 50558354304 نجح.
 - Hugo build وtaxonomy وSEO وJSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50558354355 نجحت.
 - Lighthouse الحي: الهاتف أداء 87، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 3.9s وTBT 0ms، الحاسوب LCP 1.0s وTBT 0ms.
@@ -24,13 +24,13 @@
 
 ## دفعة المحتوى الحالية
 
-فرع المراجعة: `content/devtools-coverage-ga4-custom-definitions-woocommerce-coupons`
+فرع المراجعة: `content/xml-sitemap-dnssec-wordpress-rest-api`
 
-1. Chrome DevTools Coverage وتحليل JavaScript/CSS غير المستخدم.
-2. GA4 Custom Dimensions وCustom Metrics واختيار Event/User/Item Scope.
-3. WooCommerce Coupon Restrictions وUsage Limits.
+1. XML Sitemap validation وSitemap Index.
+2. DNSSEC وDS Record validation.
+3. WordPress REST API Application Passwords.
 
-بعد الدمج يرتفع العدد من 126 إلى 129. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
+بعد الدمج يرتفع العدد من 129 إلى 132. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
 
 ## أولويات المحاور على main
 
