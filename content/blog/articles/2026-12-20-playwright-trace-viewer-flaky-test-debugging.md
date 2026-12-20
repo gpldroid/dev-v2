@@ -14,7 +14,7 @@ draft: false
 
 بدلاً من إضافة انتظار ثابت أو مضاعفة المهلات مباشرة، استخدم **Playwright Trace Viewer** لفهم ما حدث أثناء التنفيذ. يسجل Trace تسلسل الأوامر وحالة الصفحة ولقطات DOM وطلبات الشبكة ورسائل Console، ثم يسمح لك بالتنقل بين الخطوات كما لو كنت تعيد فحص الاختبار بعد انتهائه.
 
-هذا الدليل يركز على تسجيل Trace عند الحاجة، قراءته، وربطه بسبب الفشل، ثم حفظه من CI بطريقة لا ترفع تكلفة كل تشغيل. إذا كنت تبدأ ببناء اختبارات المتصفح، راجع [دليل اختبارات Playwright End-to-End المستقرة](/blog/articles/playwright-end-to-end-testing-stable-tests.html)، ويمكنك استخدام [اختبارات Visual Regression](/blog/articles/playwright-visual-regression-testing.html) لمقارنة المظهر بعد إصلاح السلوك.
+هذا الدليل يركز على تسجيل Trace عند الحاجة، قراءته، وربطه بسبب الفشل، ثم حفظه من CI بطريقة لا ترفع تكلفة كل تشغيل. إذا كنت تبدأ ببناء اختبارات المتصفح، راجع [دليل اختبارات Playwright End-to-End المستقرة](/blog/articles/playwright-end-to-end-testing-stable-tests.html)، ويمكنك استخدام [اختبارات Visual Regression](/blog/articles/playwright-visual-regression-testing.html) لمقارنة المظهر بعد إصلاح السلوك. وعند تحليل أداء الصفحة نفسها، يفيدك [Chrome DevTools Performance Flame Chart](/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html) في تتبع مهام Main Thread التي قد تؤثر في التفاعل.
 
 ## ما الذي يسجله Trace Viewer؟
 
