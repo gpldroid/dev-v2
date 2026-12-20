@@ -329,12 +329,12 @@
 ## دفعة 2026-12-20 — Performance Monitor وCross-Domain وProduct Reviews
 
 1. **Chrome DevTools Performance Monitor:** مراقبة CPU وJS heap وDOM وListeners وLayout أثناء التفاعل؛ يختلف عن Flame Chart وHeap Snapshots.
-2. **GA4 Cross-Domain Measurement:** ربط النطاقات عبر linker parameter _gl، وضبط unwanted referrals دون إخفاء أخطاء linker؛ يختلف عن Consent Mode وUTM.
+2. **GA4 Cross-Domain Measurement:** ربط نشاط المستخدم المسجل عبر User-ID ثابت وغير كاشف للهوية، وإرساله كإعداد tag ومسحه عند logout؛ يختلف عن Consent Mode وData Retention.
 3. **WooCommerce Product Reviews:** تفعيل Verified Owner والنجوم ومراجعة التعليقات والردود وسياسة spam؛ يختلف عن إدارة الطلبات ورسائل البريد.
 
 الملفات:
 - `2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.md`
-- `2026-12-20-ga4-cross-domain-measurement-unwanted-referrals.md`
+- `2026-12-20-ga4-user-id-cross-device-measurement-implementation.md`
 - `2026-12-20-woocommerce-product-reviews-moderation-verified-owners.md`
 
 بعد الدمج يرتفع العدد من 141 إلى 144.
