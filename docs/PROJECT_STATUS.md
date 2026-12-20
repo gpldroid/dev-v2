@@ -19,7 +19,7 @@
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 147 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 150 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
@@ -35,9 +35,9 @@
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + Smoke Tests | [50566671720](https://github.com/gpldroid/dev-v2/actions/runs/50565917628) | نجاح |
-| Site Quality | [50566426470](https://github.com/gpldroid/dev-v2/actions/runs/50565917751) | نجاح |
-| Create release | [50566671693](https://github.com/gpldroid/dev-v2/actions/runs/50565917709) | نجاح |
+| Hugo build + GitHub Pages deployment + Smoke Tests | [50566671720](https://github.com/gpldroid/dev-v2/actions/runs/50566671720) | نجاح |
+| Site Quality | [50566426470](https://github.com/gpldroid/dev-v2/actions/runs/50566426470) | نجاح |
+| Create release | [50566671693](https://github.com/gpldroid/dev-v2/actions/runs/50566671693) | نجاح |
 
 ### نتائج Lighthouse على النطاق الحي بعد PR #204
 
