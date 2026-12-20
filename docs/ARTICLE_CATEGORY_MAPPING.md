@@ -281,5 +281,5 @@
 
 ## دفعة 2026-12-21 — Playwright Trace Viewer وGA4 Measurement Protocol
 
-| `2026-12-21-playwright-trace-viewer-flaky-test-debugging.md` | أدوات المطورين |
-| `2026-12-21-ga4-measurement-protocol-server-side-event-validation.md` | التحليلات وقياس الأداء |
+| `2026-12-20-playwright-trace-viewer-flaky-test-debugging.md` | أدوات المطورين |
+| `2026-12-20-ga4-measurement-protocol-server-side-event-validation.md` | التحليلات وقياس الأداء |
