@@ -24,7 +24,7 @@ draft: false
 | Custom Channel Group | نعم | تحليل تقسيمات تسويقية إضافية |
 | Primary Channel Group | نعم، عبر اختيار مجموعة مخصصة | تصنيف القناة الأساسي للبيانات المستقبلية |
 
-توضح [وثائق Google Custom Channel Groups](https://support.google.com/analytics/answer/13051316) الفرق بين المجموعات وكيفية إنشائها واستخدامها في التقارير.
+توضح [وثائق Google Custom Channel Groups](https://support.google.com/analytics/answer/13051316) الفرق بين المجموعات وكيفية إنشائها واستخدامها في التقارير، بينما يسرد [مرجع Default Channel Group](https://support.google.com/analytics/answer/9756891) قواعد التصنيف القياسية التي لا يمكن تعديلها.
 
 ## خطط القنوات قبل إنشاء القواعد
 
