@@ -277,3 +277,9 @@
 | `2026-12-20-ga4-reporting-identity-blended-observed-device.md` | التحليلات وقياس الأداء |
 | `2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation.md` | SEO وظهور المواقع |
 | `2026-12-20-woocommerce-stock-reservations-backorders-management.md` | التجارة الإلكترونية |
+
+
+## دفعة 2026-12-20 — Playwright Trace Viewer وGA4 Measurement Protocol
+
+| `2026-12-20-playwright-trace-viewer-flaky-test-debugging.md` | أدوات المطورين |
+| `2026-12-20-ga4-measurement-protocol-server-side-event-validation.md` | التحليلات وقياس الأداء |

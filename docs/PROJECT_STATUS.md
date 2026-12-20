@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `8aaf6d610d0fc978e9fde8409e4eec90d2435e9e` على `main` بعد PR #208؛ النشر وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — `main` عند 162 مقالاً؛ فرع دفعة المحتوى الجديدة يضيف مقالين ويصل إلى 164 بعد التحقق.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,11 +15,11 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #206 ناجحة؛ تحقق النشر الحي بعد الدمج جارٍ. |
-| المحتوى | 159 مقالاً | ثمانية محاور تحريرية؛ PR #208 آخر دفعة مدمجة ومنشورة. |
+| المحتوى | 162 مقالاً على main | ثمانية محاور تحريرية؛ فرع المحتوى الحالي يضيف Playwright Trace Viewer وGA4 Measurement Protocol ويصل إلى 164 بعد الدمج. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 153 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 162 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
@@ -34,7 +34,7 @@
 - PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.
 - PR #207 أضاف GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments.
 - PR #208 أضاف Chrome DevTools Application وWordPress Child Themes وGA4 Data API.
-- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 18، SEO 18، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 19، إدارة المحتوى 19، التحليلات 17.
+- التوزيع الحالي وفق جرد main: تطوير الويب 20، أدوات المطورين 19، SEO 20، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 20، إدارة المحتوى 20، التحليلات 19.
 
 ## آخر فحوص PR #208 والنشر الحي
 
@@ -74,6 +74,19 @@
 - فُحصت 27 صفحة من PR #190 وPR #192 وPR #197 إلى PR #203؛ Google لم يتعرف على عناوين URL عند آخر URL Inspection، وكانت حالات robots/fetch/indexing غير محددة.
 - `robots.txt` يعلن `https://larache.xyz/sitemap.xml`، لكن يجب على مالك الموقع إرسال هذه الخريطة يدوياً من Search Console. موصل القراءة لا يدعم إرسال Sitemap أو طلب الفهرسة.
 - لا تُعتبر استجابة HTTP أو إضافة الرابط إلى Sitemap دليلاً على فهرسة Google.
+
+## دفعة محتوى 2026-12-20 قيد المراجعة
+
+- الفرع: `content/playwright-trace-ga4-measurement-protocol`.
+- Playwright Trace Viewer: تشخيص Flaky Tests وحفظ traces في CI.
+- GA4 Measurement Protocol: إرسال أحداث خادمية والتحقق من الجلسات والخصوصية.
+- العدد على main: 162؛ يصبح 164 بعد الدمج.
+
+## متابعة تحسين أداء الهاتف
+
+- PR #211: فحوص Site Quality وHugo وLighthouse ناجحة، لكن وسيط Lighthouse للهاتف في هذه المحاولة 74 (73/74/75)، مقابل 77 في القياس الحي السابق؛ الحاسوب 98.
+- LCP في القياسات التجريبية 5.5–5.6 ثانية، وعنصر LCP هو عنوان H1 في الصفحة الرئيسية، مع Render Delay يقارب 92% من LCP.
+- لا يُعد PR #211 تحسيناً مثبتاً للأداء حتى الآن؛ يلزم علاج سبب تأخر الرسم والتحقق بقياسات قابلة للمقارنة قبل الدمج.
 
 ## دفعة جديدة قيد المراجعة
 
