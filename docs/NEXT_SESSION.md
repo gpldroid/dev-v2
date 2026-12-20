@@ -10,10 +10,12 @@
 
 - 150 مقالاً على main في ثمانية محاور بعد دمج PR #205.
 - Site Quality run 50566426470: نجاح.
-- Hugo build run 50566426379: نجاح، بما يشمل taxonomy/archive وSEO/JSON-LD وAccessibility.
-- Lighthouse في PR: الهاتف median 76 (64/76/77)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50566671720: نجاح.
+- Create initial release run 50566671693: نجاح.
 - Cloudflare Workers Builds: نجاح.
-- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50566671720 كانت قيد التنفيذ عند آخر تحديث.
+- Smoke Tests تحققت من 39 مسار مقال حديث في Sitemap واستجابة صفحات المقالات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 76 (76/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Lighthouse في PR #205: الهاتف median 76 (64/76/77)، الحاسوب 98؛ كل فئات Accessibility وBest Practices وSEO = 100.
 
 ## Google Search Console
 
