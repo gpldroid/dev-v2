@@ -466,3 +466,24 @@
 - `2026-12-20-woocommerce-stock-reservations-backorders-management.md`
 
 بعد الدمج يرتفع العدد من 159 إلى 162.
+
+
+## نتيجة PR #209 — Reporting Identity وSearch Console Reconciliation وStock Management
+
+- دمج PR #209 بالـ commit `b6424c332afd30f47658267a33e44d1492ee6ec6`; أصبح العدد 162 مقالاً على main.
+- Site Quality run 50570248123: نجاح.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50570248040: نجاح.
+- Create initial release run 50570248102: نجاح.
+- Smoke Tests تحققت من 51 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 77 (77/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+
+## دفعة 2026-12-20 — Lighthouse CI وMeasurement Protocol
+
+1. **Lighthouse CI:** إعداد collect/assert/upload وPerformance Budgets في GitHub Actions، واستخدام Median لمنع Flaky failures؛ يختلف عن فحص Lighthouse اليدوي.
+2. **GA4 Measurement Protocol:** إرسال أحداث Server-side وOffline، وربط Client ID وUser-ID وConsent، والتحقق عبر Debug Endpoint؛ يختلف عن Data API الذي يقرأ التقارير.
+
+الملفات:
+- `2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.md`
+- `2026-12-20-ga4-measurement-protocol-server-side-events-validation.md`
+
+بعد الدمج يرتفع العدد من 162 إلى 164، مع بلوغ 20 مقالاً في كل محور باستثناء محور الأمن الذي يضم 24.
