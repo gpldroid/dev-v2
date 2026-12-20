@@ -288,6 +288,4 @@
 
 ## دفعة 2026-12-20 — Lighthouse CI
 
-| `2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.md` | أدوات المطورين |
-
 ملاحظة: رابط GA4 Measurement Protocol المقترح في PR #210 يتداخل موضوعياً مع المقال المنشور مسبقاً `2026-12-20-ga4-measurement-protocol-server-side-event-validation.md`. جرى الحفاظ على رابط PR القديم كـ alias للمقال الأساسي بدلاً من نشر مقال مكرر.
