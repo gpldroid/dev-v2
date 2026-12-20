@@ -1,3 +1,10 @@
+## [2026-12-20] — دمج PR #207
+
+- دمج ثلاثة أدلة عن GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments؛ أصبح العدد 156.
+- Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds في PR: نجاح.
+- Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- تحقق نشر GitHub Pages بعد الدمج جارٍ.
+
 ## [2026-12-20] — دمج PR #206
 
 - دمج ثلاثة أدلة عن Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron؛ أصبح العدد 153.
