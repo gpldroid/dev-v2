@@ -1,3 +1,13 @@
+## 2026-12-20 — دمج PR #200 وإعداد دفعة جديدة
+
+- دمج PR #200 إلى main بالـ commit `d8afdd30aabafc64cbaa4c2bc0cc7c5e8048a987`.
+- أضيفت Pagination SEO وCAA DNS records وWordPress Multisite؛ أصبح العدد 135.
+- Site Quality run 50560569774: نجاح.
+- Create release run 50560569806: نجاح.
+- Hugo build نجح؛ GitHub Pages deployment وLighthouse الحي كانا قيد التنفيذ في run 50560569758.
+- إعداد دفعة تالية من ثلاثة أدلة: Chrome DevTools Local Overrides/Request Blocking، GA4 Data Retention/Data Deletion، WooCommerce Product CSV Import/Export.
+- فُحصت الروابط الداخلية والمراجع الرسمية؛ العدد المرشح بعد الدفعة 138، ولا يُعد منشوراً قبل الدمج والنشر.
+
 ## 2026-12-20 — نشر PR #199 وفحص Search Console
 
 - دمج PR #199 إلى main بالـ commit `db9b4e552c644c1518867a721662e606b5ab2600`.
