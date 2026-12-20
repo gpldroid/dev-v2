@@ -165,3 +165,19 @@
 الملفات: `2026-12-19-inp-interaction-responsiveness-diagnostics.md`، `2026-12-19-lcp-image-priority-responsive-loading.md`، `2026-12-19-cls-layout-shift-debugging.md`.
 
 دمج PR #194؛ العدد 123 مقالاً. اجتازت فحوص PR Site Quality وHugo وLighthouse. تحقق من نجاح نشر main قبل اعتمادها منشورة على الموقع.
+
+
+## دفعة 2026-12-20 — DebugView وShipping Zones وWordPress Roles
+
+تم اختيار ثلاثة موضوعات مختلفة النية بعد فحص جرد المحتوى الحالي:
+
+1. **GA4 DebugView والتحقق من الأحداث:** سير عمل لاختبار اسم الحدث ومعلماته وتوقيته وتكراره، ومراجعة وضع التصحيح والموافقة قبل النشر. يختلف عن خطة القياس وBigQuery لأن تركيزه هو QA المباشر لوسوم الموقع.
+2. **WooCommerce Shipping Zones:** ترتيب المناطق الجغرافية، طرق Flat Rate وFree Shipping وLocal Pickup، وفئات الشحن واختبار عناوين العملاء. يختلف عن مقال اختبار الدفع والشحن العام لأنه يشرح منطق مطابقة المناطق وحساب السعر.
+3. **WordPress Roles and Capabilities:** تصميم أدوار تحريرية محدودة وفحص الصلاحيات من جهة الخادم باستخدام current_user_can. يختلف عن إدارة الإضافات وإعداد الموقع لأنه يركز على تفويض المستخدمين وتقليل الامتياز.
+
+الملفات:
+- `2026-12-20-ga4-debugview-event-validation-workflow.md`
+- `2026-12-20-woocommerce-shipping-zones-rates-free-shipping.md`
+- `2026-12-20-wordpress-roles-capabilities-editorial-access.md`
+
+تحديث العدد والتصنيفات والجرد إلى 126 مشروط بدمج الدفعة واجتياز فحوص الجودة والبناء والنشر.
