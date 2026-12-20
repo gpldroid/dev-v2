@@ -1,3 +1,10 @@
+## [2026-12-20] — PR #197 وأدلة Coverage وGA4 Definitions وWooCommerce Coupons
+
+- دمج PR #197 وإضافة أدلة GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles؛ العدد على main 126.
+- Site Quality وHugo والتصنيف والأرشيف وSEO وJSON-LD وAccessibility وLighthouse اجتازت فحوص PR.
+- إعداد دفعة جديدة للمراجعة: Coverage في Chrome DevTools، Custom Dimensions/Metrics في GA4، وقيود وحدود استخدام كوبونات WooCommerce.
+- العدد المقترح في فرع المراجعة 129، وليس عدد main المنشور قبل الدمج.
+
 ## [2026-12-20] — إصلاح smoke tests ونشر ناجح
 
 - دمج PR #196 لإصلاح خطأ Shell في حلقة فحص مسارات المقالات.
