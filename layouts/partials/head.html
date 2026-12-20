@@ -24,8 +24,7 @@
 <link rel="stylesheet" href="{{ "assets/css/article-covers.css" | relURL }}">
 {{- end }}
 
-<!-- The navigation labels remain usable while the icon stylesheet loads without blocking first paint. -->
-<link rel="preload" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<!-- Icons are progressive enhancement; keep their stylesheet out of the initial render-blocking path. -->
+<link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}" media="print" data-lazy-stylesheet>
 <noscript><link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}"></noscript>
-<link rel="preload" href="{{ "vendor/fontawesome/webfonts/fa-solid-900.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <meta name="adsense-loader" content="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6996931662051674">
