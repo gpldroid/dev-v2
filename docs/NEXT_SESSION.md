@@ -3,17 +3,17 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: d8afdd30aabafc64cbaa4c2bc0cc7c5e8048a987
+آخر commit منشور: fe25cf9e998b2451fa1809661bf2e6071d636a5e
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 135 مقالاً على main في ثمانية محاور بعد دمج PR #198.
+- 138 مقالاً على main في ثمانية محاور بعد دمج PR #198.
 - Site Quality run 50559216389 نجح.
 - Hugo build وtaxonomy وSEO وJSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50559216424 نجحت.
 - Lighthouse الحي: الهاتف أداء 91، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 3.4s وTBT 40ms، الحاسوب LCP 1.0s وTBT 0ms.
 - PR #198 وPR #199 وسّع smoke tests لتشمل المقالات الحديثة من PR #197 وPR #198 وPR #199.
-- فُحصت 18 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199 وPR #200 في Search Console؛ Google لم يتعرف عليها بعد.
+- فُحصت 21 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199 وPR #200 وPR #201 في Search Console؛ Google لم يتعرف عليها بعد.
 
 ## Google Search Console
 
@@ -24,13 +24,13 @@
 
 ## دفعة المحتوى الحالية
 
-فرع المراجعة: `content/devtools-local-overrides-ga4-retention-woocommerce-csv`
+فرع المراجعة: `content/devtools-memory-ga4-consent-woocommerce-emails`
 
-1. Chrome DevTools Local Overrides وRequest Blocking.
-2. GA4 Data Retention وData Deletion.
-3. WooCommerce Product CSV Import/Export.
+1. Chrome DevTools Heap Snapshots وتشخيص Memory Leaks.
+2. GA4 Consent Mode v2 والتحقق من إشارات الموافقة.
+3. WooCommerce Order Emails وتشخيص التسليم.
 
-بعد الدمج يرتفع العدد من 135 إلى 138. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
+بعد الدمج يرتفع العدد من 138 إلى 141. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
 
 ## أولويات المحاور على main
 
