@@ -1,3 +1,27 @@
+## 2026-12-20 — نشر PR #200 وفحص Search Console
+
+- دمج PR #200 إلى main بالـ commit `d8afdd30aabafc64cbaa4c2bc0cc7c5e8048a987`.
+- Site Quality run 50560569774: نجاح.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50560569758: نجاح.
+- Create release run 50560569806: نجاح.
+- Lighthouse الحي: الهاتف أداء 91، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100.
+- الهاتف: FCP 1.8s، LCP 3.4s، TBT 40ms، CLS 0، Speed Index 2.1s.
+- الحاسوب: FCP 0.5s، LCP 1.0s، TBT 0ms، CLS 0، Speed Index 0.6s.
+- فُحصت مقالات PR #200 الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL، وحالات robots/fetch/indexing غير محددة.
+- إجمالي الصفحات المفحوصة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199 وPR #200: 18؛ Google لم يتعرف عليها عند آخر فحص.
+- Search Console ما زالت تعرض sitemap.php القديمة فقط؛ يلزم إرسال sitemap.xml يدوياً من مالك الموقع.
+- إعداد دفعة تالية: Chrome DevTools Local Overrides/Request Blocking، GA4 Data Retention/Data Deletion، WooCommerce Product CSV Import/Export.
+
+## 2026-12-20 — دمج PR #200 وإعداد دفعة جديدة
+
+- دمج PR #200 إلى main بالـ commit `d8afdd30aabafc64cbaa4c2bc0cc7c5e8048a987`.
+- أضيفت Pagination SEO وCAA DNS records وWordPress Multisite؛ أصبح العدد 135.
+- Site Quality run 50560569774: نجاح.
+- Create release run 50560569806: نجاح.
+- Hugo build نجح؛ GitHub Pages deployment وLighthouse الحي كانا قيد التنفيذ في run 50560569758.
+- إعداد دفعة تالية من ثلاثة أدلة: Chrome DevTools Local Overrides/Request Blocking، GA4 Data Retention/Data Deletion، WooCommerce Product CSV Import/Export.
+- فُحصت الروابط الداخلية والمراجع الرسمية؛ العدد المرشح بعد الدفعة 138، ولا يُعد منشوراً قبل الدمج والنشر.
+
 ## 2026-12-20 — نشر PR #199 وفحص Search Console
 
 - دمج PR #199 إلى main بالـ commit `db9b4e552c644c1518867a721662e606b5ab2600`.

@@ -255,3 +255,44 @@
 - `2026-12-20-wordpress-multisite-network-architecture-setup.md`
 
 بعد الدمج يرتفع العدد من 132 إلى 135، رهناً باجتياز CI والنشر.
+
+
+## نتيجة دفعة PR #200 — Pagination وCAA وWordPress Multisite
+
+- دمج PR #200؛ أصبح عدد المقالات 135.
+- Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse اجتازت فحوص PR.
+- فحوص نشر main في run 50560569758 كانت قيد التنفيذ عند تحديث السجل.
+
+## دفعة 2026-12-20 — Local Overrides وGA4 Data Retention وWooCommerce CSV
+
+1. **Chrome DevTools Local Overrides وRequest Blocking:** محاكاة استجابات API وترويسات HTTP وحظر الموارد وتقييدها محلياً؛ يختلف عن Coverage وNetwork Waterfall.
+2. **GA4 Data Retention وData Deletion:** تمييز الاحتفاظ التلقائي عن حذف مستخدم أو حذف معلمة، مع إدارة نسخ BigQuery؛ يختلف عن DebugView وCustom Definitions.
+3. **WooCommerce Product CSV Import/Export:** تصدير الكتالوج وتحديثه عبر ID/SKU ومطابقة المتغيرات وسجل الاستيراد؛ يختلف عن إدارة المخزون والمنتجات المتغيرة.
+
+الملفات:
+- `2026-12-20-chrome-devtools-local-overrides-request-blocking.md`
+- `2026-12-20-ga4-data-retention-user-data-deletion.md`
+- `2026-12-20-woocommerce-product-csv-import-export-workflow.md`
+
+بعد الدمج يرتفع العدد من 135 إلى 138، رهناً باجتياز CI والنشر.
+
+
+## نتيجة دفعة PR #200 — Pagination وCAA وWordPress Multisite
+
+- دمج PR #200؛ أصبح عدد المقالات 135.
+- Site Quality run 50560569774 وHugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50560569758: نجاح.
+- Lighthouse الحي: الهاتف 91، الحاسوب 99؛ Accessibility وBest Practices وSEO = 100.
+- فُحصت المقالات الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL عند آخر فحص.
+
+## دفعة 2026-12-20 — Local Overrides وGA4 Data Retention وWooCommerce CSV
+
+1. **Chrome DevTools Local Overrides وRequest Blocking:** محاكاة استجابات API وترويسات HTTP وحظر الموارد وتقييدها محلياً؛ يختلف عن Coverage وNetwork Waterfall.
+2. **GA4 Data Retention وData Deletion:** تمييز الاحتفاظ التلقائي عن حذف مستخدم أو حذف معلمة، مع إدارة نسخ BigQuery؛ يختلف عن DebugView وCustom Definitions.
+3. **WooCommerce Product CSV Import/Export:** تصدير الكتالوج وتحديثه عبر ID/SKU ومطابقة المتغيرات وسجل الاستيراد؛ يختلف عن إدارة المخزون والمنتجات المتغيرة.
+
+الملفات:
+- `2026-12-20-chrome-devtools-local-overrides-request-blocking.md`
+- `2026-12-20-ga4-data-retention-user-data-deletion.md`
+- `2026-12-20-woocommerce-product-csv-import-export-workflow.md`
+
+بعد الدمج يرتفع العدد من 135 إلى 138، رهناً باجتياز CI والنشر.
