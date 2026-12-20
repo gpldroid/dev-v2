@@ -1,3 +1,13 @@
+## 2026-12-20 — دمج PR #198 وإعداد دفعة جديدة
+
+- دمج PR #198 إلى main بالـ commit `79a31f78f22b53fd6ebb366ff823ad47dad68e6b`.
+- أضيفت ثلاثة مقالات: Chrome DevTools Coverage، GA4 Custom Dimensions/Metrics، وWooCommerce Coupon Restrictions/Usage Limits؛ أصبح العدد 129.
+- Site Quality بعد الدمج run 50559216389: نجاح.
+- Hugo build وtaxonomy/archive validation وSEO وJSON-LD وAccessibility: نجاح في run 50559216424.
+- GitHub Pages deployment وLighthouse الحي كانا قيد التنفيذ عند تحديث السجل؛ release run 50559216433 نجح.
+- إعداد دفعة تالية من ثلاثة مقالات: XML Sitemap validation، DNSSEC وDS records، WordPress REST API Application Passwords.
+- فُحصت الروابط الداخلية والمراجع الرسمية؛ العدد المرشح بعد الدفعة 132، ولا يُعد منشوراً قبل الدمج والنشر.
+
 ## 2026-12-20 — فحص Search Console لمقالات PR #197
 
 - تم اكتشاف الخاصية sc-domain:larache.xyz عبر Search Console.
