@@ -1,5 +1,5 @@
 ---
-date: "2026-12-20T02:12:00+00:00"
+date: "2026-12-20T00:00:00+00:00"
 title: "إدارة GA4 Data API Quotas وتحسين تقارير runReport"
 description: "افهم Quota Tokens و429 وPropertyQuota، واستخدم limit وoffset وbatchRunReports لتقليل الطلبات وبناء تقارير GA4 مستقرة."
 url: "/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html"
