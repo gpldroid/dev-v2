@@ -1,5 +1,5 @@
 ---
-date: "2026-12-20T01:51:00+00:00"
+date: "2026-12-20T00:00:00+00:00"
 title: "تفعيل HTTP/3 وQUIC والتحقق من بروتوكول الاتصال بالموقع"
 description: "افهم HTTP/3 فوق QUIC وTLS 1.3، واضبط Alt-Svc وUDP 443، واختبر دعم المتصفح وCloudflare دون الخلط بين اتصال الحافة والخادم الأصلي."
 url: "/blog/articles/2026-12-20-http3-quic-enable-verify-performance.html"
