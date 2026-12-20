@@ -24,7 +24,8 @@
 <link rel="stylesheet" href="{{ "assets/css/article-covers.css" | relURL }}">
 {{- end }}
 
-<!-- Load the solid icon font used by the primary navigation. Brand icons are fetched on demand when shown. -->
+<!-- The navigation labels remain usable while the icon stylesheet loads without blocking first paint. -->
+<link rel="preload" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}"></noscript>
 <link rel="preload" href="{{ "vendor/fontawesome/webfonts/fa-solid-900.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}">
 <meta name="adsense-loader" content="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6996931662051674">
