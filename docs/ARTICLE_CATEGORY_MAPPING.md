@@ -1,8 +1,8 @@
 # سجل تصنيف المقالات — مراجعة على مستوى الملفات
 
-**الحالة:** تمت مطابقة Front Matter لـ162 مقالاً مع سجل التصنيف داخل فرع المراجعة الحالي.
-**المرجع:** `main` بعد دمج PR #208 يحوي 159 مقالاً؛ فرع Reporting Identity/GSC Reconciliation/Stock Management يضيف ثلاثة ملفات مرشحة ليصبح العدد 162 بعد الدمج.
-**النطاق:** جميع ملفات Markdown الـ162 في `content/blog/articles/` على فرع المراجعة.
+**الحالة:** تمت مطابقة Front Matter لجميع المقالات الـ165 مع سجل التصنيف.nt Matter لـ162 مقالاً مع سجل التصنيف داخل فرع المراجعة الحالي.
+**المرجع:** فرع التحديث الموحد المبني على `main`؛ يتضمن مقال Lighthouse CI الجديد مع الإبقاء على مقال GA4 Measurement Protocol الموجود مسبقاً.n` بعد دمج PR #208 يحوي 159 مقالاً؛ فرع Reporting Identity/GSC Reconciliation/Stock Management يضيف ثلاثة ملفات مرشحة ليصبح العدد 162 بعد الدمج.
+**النطاق:** جميع ملفات Markdown الـ165 في `content/blog/articles/`.n الـ162 في `content/blog/articles/` على فرع المراجعة.
 
 ## قواعد القرار
 
@@ -13,7 +13,7 @@
 - إعداد Search Console وقياس أداء نتائج البحث يبقى ضمن SEO وظهور المواقع؛ أما تصميم القياس السلوكي والتحويلات عبر GA4 فيبقى ضمن التحليلات.
 - هذه الخريطة تضع تصميم واختبار REST API ضمن التطوير عندما يكون التركيز بناء الواجهة البرمجية، بينما إدارة جلسات PHP والمصادقة والصلاحيات تُسند إلى الأمن بسبب تركيز المقال المباشر على حماية الهوية والوصول.
 
-## التوزيع بعد إضافة دفعة المقالات الجديدة
+## التوزيع الفعلي بعد إضافة مقال Lighthouse CI (165 مقالاً)
 
 | المحور | عدد المقالات | الفجوة الحسابية إلى 20 |
 |---|---:|---:|
@@ -283,3 +283,11 @@
 
 | `2026-12-20-playwright-trace-viewer-flaky-test-debugging.md` | أدوات المطورين |
 | `2026-12-20-ga4-measurement-protocol-server-side-event-validation.md` | التحليلات وقياس الأداء |
+| `2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.md` | أدوات المطورين |
+
+
+## دفعة 2026-12-20 — Lighthouse CI
+
+| `2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.md` | أدوات المطورين |
+
+ملاحظة: رابط GA4 Measurement Protocol المقترح في PR #210 يتداخل موضوعياً مع المقال المنشور مسبقاً `2026-12-20-ga4-measurement-protocol-server-side-event-validation.md`. جرى الحفاظ على رابط PR القديم كـ alias للمقال الأساسي بدلاً من نشر مقال مكرر.
