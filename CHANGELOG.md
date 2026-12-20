@@ -3,7 +3,7 @@
 - دمج ثلاثة أدلة عن Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron؛ أصبح العدد 153.
 - Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds في PR: نجاح.
 - Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
-- التحقق من النشر الحي بعد الدمج جارٍ.
+- Site Quality وGitHub Pages deployment وSmoke Tests وCloudflare Workers Builds: نجاح.\n- Smoke Tests تحققت من 42 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.\n- Lighthouse الحي: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 
 ## [2026-12-20] — دمج PR #205 والتحقق من الجودة
 
