@@ -3,19 +3,17 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: 9f35a9defa3ddcda6c895710d027822fbd70d855
+آخر commit منشور: 8aaf6d610d0fc978e9fde8409e4eec90d2435e9e
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 156 مقالاً على main في ثمانية محاور بعد دمج PR #207.
-- Site Quality run 50568426161: نجاح.
-- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50568426126: نجاح.
-- Create initial release run 50568426244: نجاح.
+- 159 مقالاً على main في ثمانية محاور بعد دمج PR #208.
+- Site Quality run 50569517972: نجاح.
+- Hugo build run 50569517945: نجاح، بما يشمل التحقق من 159 مقالاً في أرشيف المدونة.
+- Lighthouse في PR: الهاتف median 76 (76/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 - Cloudflare Workers Builds: نجاح.
-- Smoke Tests تحققت من 45 مسار مقال حديث في Sitemap واستجابة صفحات المقالات وعلامة recommended-title.
-- Lighthouse الحي: الهاتف median 76 (68/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
-- Lighthouse في PR #207: الهاتف median 76 (77/76/76)، الحاسوب 98؛ كل فئات Accessibility وBest Practices وSEO = 100.
+- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج كانت queued عند آخر تحديث.
 
 ## Google Search Console
 
@@ -26,22 +24,22 @@
 
 ## دفعة المحتوى الحالية
 
-فرع المراجعة: `content/devtools-application-wp-child-themes-ga4-data-api`
+فرع المراجعة: `content/ga4-reporting-identity-gsc-clicks-vs-sessions-woocommerce-stock`
 
-1. Chrome DevTools Application panel: Manifest وService Workers وCookies وStorage.
-2. WordPress Child Themes وTemplate Hierarchy وtheme.json.
-3. GA4 Data API Quotas وrunReport وPropertyQuota وPagination.
+1. GA4 Reporting Identity: Blended وObserved وDevice-Based وData Thresholds.
+2. Search Console Clicks vs GA4 Sessions: التوقيت والنطاق وCanonical وConsent.
+3. WooCommerce Stock Management وHold Stock وBackorders وOverselling.
 
-بعد الدمج يرتفع العدد من 156 إلى 159. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
+بعد الدمج يرتفع العدد من 159 إلى 162. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
 
 ## أولويات المحاور على main
 
-- أدوات المطورين: 18 من 20.
+- أدوات المطورين: 19 من 20.
 - SEO: 19 من 20.
 - البنية التحتية: 20 من 20.
 - التجارة الإلكترونية: 19 من 20.
-- إدارة المحتوى: 19 من 20.
-- التحليلات وقياس الأداء: 17 من 20.
+- إدارة المحتوى: 20 من 20.
+- التحليلات وقياس الأداء: 18 من 20.
 
 ## قواعد التنفيذ
 
@@ -56,8 +54,8 @@
 
 ## مراجع
 
-- [PR #207](https://github.com/gpldroid/dev-v2/pull/207)
-- [Hugo build والنشر](https://github.com/gpldroid/dev-v2/actions/runs/50568426126)
-- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50568426161)
+- [PR #208](https://github.com/gpldroid/dev-v2/pull/208)
+- [Hugo build والنشر](https://github.com/gpldroid/dev-v2/actions/runs/50569517945)
+- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50569517972)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)
