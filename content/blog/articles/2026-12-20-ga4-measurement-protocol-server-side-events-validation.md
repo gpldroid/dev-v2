@@ -59,7 +59,7 @@ Measurement Protocol مكمل لوسم Google أو Firebase SDK، وليس بد�
         "transaction_id": "ORDER-10482",
         "currency": "USD",
         "value": 89.95,
-        "session_id": 1766188800,
+        "session_id": 1797724800,
         "engagement_time_msec": 1,
         "items": [
           {
