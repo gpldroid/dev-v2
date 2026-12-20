@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `d8afdd30aabafc64cbaa4c2bc0cc7c5e8048a987` على `main` بعد PR #200؛ Site Quality وHugo build ناجحان، والنشر الحي قيد التحقق.  
+**آخر تحديث:** 2026-12-20 — commit `d8afdd30aabafc64cbaa4c2bc0cc7c5e8048a987` على `main` بعد PR #200؛ النشر وفحوص ما بعد النشر ناجحة.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -61,7 +61,7 @@
 - الخاصية: `sc-domain:larache.xyz`.
 - Search Console تعرض `https://larache.xyz/sitemap.php` القديمة فقط؛ آخر إرسال 2025-07-07 وآخر تنزيل 2025-04-01.
 - الخريطة القديمة: 233 رابط web مرسلاً و0 مفهرس، ورابطا صور و0 مفهرس، و6 تحذيرات و0 أخطاء.
-- فُحصت 15 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199؛ Google لم يتعرف على عناوين URL عند آخر URL Inspection، وكانت حالات robots/fetch/indexing غير محددة.
+- فُحصت 18 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199 وPR #200؛ Google لم يتعرف على عناوين URL عند آخر URL Inspection، وكانت حالات robots/fetch/indexing غير محددة.
 - `robots.txt` يعلن `https://larache.xyz/sitemap.xml`، لكن يجب على مالك الموقع إرسال هذه الخريطة يدوياً من Search Console. موصل القراءة لا يدعم إرسال Sitemap أو طلب الفهرسة.
 - لا تُعتبر استجابة HTTP أو إضافة الرابط إلى Sitemap دليلاً على فهرسة Google.
 
