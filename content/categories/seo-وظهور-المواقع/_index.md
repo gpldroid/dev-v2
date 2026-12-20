@@ -4,6 +4,5 @@ description: "مقالات تحسين الظهور في محركات البحث 
 url: "/categories/seo-visibility/"
 aliases:
   - "/categories/seo-وظهور-المواقع/"
-  - "/categories/seo/"
   - "/categories/seo-والتحليلات/"
 ---
