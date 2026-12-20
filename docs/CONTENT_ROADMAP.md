@@ -423,7 +423,9 @@
 - دمج PR #207 بالـ commit `9f35a9defa3ddcda6c895710d027822fbd70d855`; أصبح العدد 156 مقالاً على main.
 - Site Quality run 50568426161: نجاح.
 - Hugo build run 50568426126: نجاح.
-- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50568426126: نجاح.\n- Smoke Tests تحققت من 45 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.\n- Lighthouse الحي: الهاتف median 76 (68/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50568426126: نجاح.
+- Smoke Tests تحققت من 45 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 76 (68/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 - فحوص PR: Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds نجحت.
 - Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 
