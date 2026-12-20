@@ -1,4 +1,11 @@
 (()=>{'use strict';
+/* Activate non-critical icon styles after the initial document load. */
+window.addEventListener('load',()=>{
+  document.querySelectorAll('link[data-lazy-stylesheet]').forEach((stylesheet)=>{
+    stylesheet.media='all';
+    stylesheet.removeAttribute('data-lazy-stylesheet');
+  });
+},{once:true});
 /* Keep AdSense enabled, but defer third-party execution until after the initial page load. */
 const adsenseConfig=document.querySelector('meta[name="adsense-loader"]');
 if(adsenseConfig){
