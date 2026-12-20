@@ -1,3 +1,10 @@
+## [2026-12-20] — PR #198 وأدلة XML Sitemap وDNSSEC وWordPress REST API
+
+- دمج PR #198 وإضافة ثلاثة أدلة: Chrome DevTools Coverage، GA4 Custom Dimensions/Metrics، وWooCommerce Coupon Restrictions/Usage Limits.
+- ارتفع العدد على main إلى 129؛ Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse نجحت على PR.
+- إعداد دفعة جديدة للمراجعة: XML Sitemap validation، DNSSEC/DS records، وWordPress REST API Application Passwords.
+- العدد المرشح بعد الدفعة الجديدة 132، رهناً باجتياز CI والدمج.
+
 ## [2026-12-20] — تحقق نشر PR #197 ونتائج Lighthouse
 
 - تأكد نشر 126 مقالاً على الموقع بعد نجاح Hugo وGitHub Pages وSmoke Tests.
