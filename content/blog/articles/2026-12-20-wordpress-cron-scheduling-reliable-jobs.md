@@ -12,7 +12,7 @@ draft: false
 
 تستخدم WordPress مهاماً مجدولة لنشر المقالات في وقت محدد، والتحقق من التحديثات، وتشغيل أعمال الإضافات. لكن **WP-Cron ليس خدمة تعمل باستمرار في الخلفية**؛ فهو يتحقق من المهام المستحقة عند وصول طلب إلى الموقع. لذلك قد تتأخر مهمة مجدولة إذا لم يستقبل الموقع زيارات، أو إذا كان الخادم مشغولاً، أو إذا تكررت جدولة الحدث دون فحص.
 
-يساعد فهم WP-Cron على اختيار آلية مناسبة للمهام الدورية، خصوصاً عند إرسال تقارير أو تنظيف بيانات أو تنفيذ عمليات تكامل. يختلف هذا عن [إدارة إضافات WordPress](/blog/articles/wordpress-plugin-management.html) وعن [أدوار وصلاحيات المحررين](/blog/articles/2026-12-20-wordpress-roles-capabilities-editorial-access.html)؛ فالتركيز هنا على توقيت تنفيذ المهام وضمان عدم تكرارها.
+يساعد فهم WP-Cron على اختيار آلية مناسبة للمهام الدورية، خصوصاً عند إرسال تقارير أو تنظيف بيانات أو تنفيذ عمليات تكامل. يختلف هذا عن [إدارة إضافات WordPress](/blog/articles/wordpress-plugin-management.html) وعن [أدوار وصلاحيات المحررين](/blog/articles/2026-12-20-wordpress-roles-capabilities-editorial-access.html). وإذا كانت المهمة تتصل بخدمة خارجية، راجع [Application Passwords في WordPress REST API](/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html) للمصادقة المستقلة.
 
 ## كيف يعمل WP-Cron؟
 
