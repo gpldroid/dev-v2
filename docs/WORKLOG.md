@@ -918,3 +918,11 @@ node --check static/admin/supabase-config.js
 - Hugo build وSite Quality وCreate initial release وCloudflare Workers Builds وLighthouse: نجاح.
 - Smoke Tests تحققت من 48 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
 - Lighthouse الحي: الهاتف median 77 (77/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+
+
+## 2026-12-20 — إعادة تسوية PR #210 فوق main
+
+- فحوص PR #210 الأصلية على commit `13cce01f7a8210dfba2bb18047c1a79232d9ed90`: Site Quality وHugo build وtaxonomy/archive validation وSEO/JSON-LD وAccessibility وLighthouse جميعها نجحت.
+- كشف فحص التفرع أن main يحتوي بالفعل مقال GA4 Measurement Protocol آخر بالموضوع نفسه؛ نشر المقال الثاني بعنوان ومسار مختلفين كان سيكرر النية والمحتوى.
+- أُعيد تنظيم التغيير على فرع `content/pr210-rebased-consolidated`: الاحتفاظ بمقال Lighthouse CI، وتوجيه مسار GA4 المقترح إلى المقال الأساسي عبر Hugo alias، وتحديث سجلات المشروع إلى 165 مقالاً.
+- يلزم انتظار CI للفرع الموحد والتحقق من مسارات المقالات بعد النشر قبل إتمام الدمج.
