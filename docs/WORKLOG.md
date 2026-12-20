@@ -1,3 +1,12 @@
+## 2026-12-20 — دمج PR #197 وإعداد دفعة تحريرية جديدة
+
+- دمج PR #197 إلى main بالـ commit `271dd77f3bbfb121463b8d3a4eebe1d2e7a07925`.
+- أضيفت ثلاثة مقالات: GA4 DebugView، WooCommerce Shipping Zones، وWordPress Roles/Capabilities؛ العدد على main أصبح 126.
+- Site Quality على PR #197 نجح، وHugo build والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse نجحت على PR.
+- Site Quality بعد الدمج run 50558354304 نجح؛ run 50558354355 نشر الموقع واجتاز Smoke-test published admin routes، وكان Lighthouse المحلي قيد الإكمال عند آخر تحديث.
+- إعداد دفعة لاحقة من ثلاثة أدلة: Chrome DevTools Coverage، GA4 Custom Dimensions/Metrics، WooCommerce Coupon Restrictions/Usage Limits.
+- فُحصت روابط المقالات الداخلية والمراجع الرسمية؛ الجرد المقترح بعد الدفعة 129 مقالاً، مع بقاء main عند 126 حتى الدمج.
+
 ## 2026-12-20 — نشر إصلاح اختبارات المسارات وقياس Lighthouse
 
 - دمج PR #196 إلى main بالـ commit `7395186065114f7b5ed94e9d3868310006f25d62`.
