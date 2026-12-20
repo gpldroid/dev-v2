@@ -1,5 +1,5 @@
 ---
-date: "2026-12-20T11:00:00+00:00"
+date: "2026-12-20T00:02:00+00:00"
 title: "إدارة أدوار WordPress وصلاحيات المستخدمين وفق مبدأ أقل امتياز"
 description: "وزع صلاحيات Administrator وEditor وAuthor، وصمم أدواراً مخصصة باستخدام Capabilities وcurrent_user_can دون منح وصول إداري زائد."
 url: "/blog/articles/2026-12-20-wordpress-roles-capabilities-editorial-access.html"
