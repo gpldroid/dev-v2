@@ -1,3 +1,10 @@
+## [2026-12-20] — دمج PR #205 والتحقق من الجودة
+
+- دمج ثلاثة أدلة جديدة عن GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS؛ أصبح العدد 150.
+- Site Quality وHugo build وtaxonomy/archive وSEO/JSON-LD وAccessibility: نجاح.
+- Lighthouse في PR: الهاتف median 76 (64/76/77)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Cloudflare Workers Builds: نجاح؛ تحقق نشر GitHub Pages بعد الدمج جارٍ.
+
 ## [2026-12-20] — نشر PR #204 والتحقق من المسارات
 
 - تأكد نشر 147 مقالاً بعد نجاح Hugo وGitHub Pages وSmoke Tests.
