@@ -296,6 +296,9 @@ jobs:
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-search-console-regex-filters-query-page-analysis.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-cart-fragments-mini-cart-performance.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-application-panel-storage-service-workers.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-child-themes-template-hierarchy-customization.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html"
           for article in \
             "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" \
             "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" \
@@ -341,7 +344,10 @@ jobs:
             "/blog/articles/2026-12-20-wordpress-cron-scheduling-reliable-jobs.html" \
             "/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html" \
             "/blog/articles/2026-12-20-search-console-regex-filters-query-page-analysis.html" \
-            "/blog/articles/2026-12-20-woocommerce-cart-fragments-mini-cart-performance.html"; do
+            "/blog/articles/2026-12-20-woocommerce-cart-fragments-mini-cart-performance.html" \
+            "/blog/articles/2026-12-20-chrome-devtools-application-panel-storage-service-workers.html" \
+            "/blog/articles/2026-12-20-wordpress-child-themes-template-hierarchy-customization.html" \
+            "/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${article}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" "recommended-title"
@@ -389,6 +395,9 @@ jobs:
           check_url "/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html" "recommended-title"
           check_url "/blog/articles/2026-12-20-search-console-regex-filters-query-page-analysis.html" "recommended-title"
           check_url "/blog/articles/2026-12-20-woocommerce-cart-fragments-mini-cart-performance.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-chrome-devtools-application-panel-storage-service-workers.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-wordpress-child-themes-template-hierarchy-customization.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html" "recommended-title"
           check_url "/blog/" "global-category-cloud"
           check_url "/tools/keyword-density-checker/" "toolApp"
           pdf_file="$(mktemp)"

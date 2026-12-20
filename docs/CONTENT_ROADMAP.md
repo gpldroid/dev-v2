@@ -416,3 +416,28 @@
 - `2026-12-20-woocommerce-cart-fragments-mini-cart-performance.md`
 
 بعد الدمج يرتفع العدد من 153 إلى 156.
+
+
+## نتيجة PR #207 — GA4 Channels وSearch Console Regex وCart Fragments
+
+- دمج PR #207 بالـ commit `9f35a9defa3ddcda6c895710d027822fbd70d855`; أصبح العدد 156 مقالاً على main.
+- Site Quality run 50568426161: نجاح.
+- Hugo build run 50568426126: نجاح.
+- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50568426126: نجاح.
+- Smoke Tests تحققت من 45 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 76 (68/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- فحوص PR: Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds نجحت.
+- Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+
+## دفعة 2026-12-20 — Application Panel وChild Themes وData API
+
+1. **Chrome DevTools Application panel:** فحص Manifest وService Workers وCookies وLocal Storage وIndexedDB وCache Storage؛ يختلف عن Network وRendering.
+2. **WordPress Child Themes:** بناء تخصيصات قابلة للتحديث وفهم functions.php وTemplate Hierarchy وtheme.json؛ يختلف عن Custom Post Types وMultisite.
+3. **GA4 Data API:** إدارة PropertyQuota وTokens و429 وrunReport وPagination وBatch Requests؛ يختلف عن BigQuery SQL وChannel Groups.
+
+الملفات:
+- `2026-12-20-chrome-devtools-application-panel-storage-service-workers.md`
+- `2026-12-20-wordpress-child-themes-template-hierarchy-customization.md`
+- `2026-12-20-ga4-data-api-quotas-report-optimization.md`
+
+بعد الدمج يرتفع العدد من 156 إلى 159.
