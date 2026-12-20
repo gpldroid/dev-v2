@@ -1,3 +1,9 @@
+## [2026-12-20] — إضافة دليل Lighthouse CI وتوحيد GA4 Measurement Protocol
+
+- إضافة دليل Lighthouse CI وPerformance Budgets ضمن أدوات المطورين.
+- الحفاظ على رابط GA4 Measurement Protocol المقترح في PR #210 كـ alias للمقال الموجود مسبقاً، بدلاً من نشر محتوى مكرر.
+- تحديث جرد المقالات وسجل التصنيفات إلى 165 مقالاً.
+
 ## [2026-12-20] — دمج PR #208
 
 - دمج ثلاثة أدلة عن Chrome DevTools Application وWordPress Child Themes وGA4 Data API؛ أصبح العدد 159.

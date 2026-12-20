@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — `main` عند 162 مقالاً؛ فرع دفعة المحتوى الجديدة يضيف مقالين ويصل إلى 164 بعد التحقق.  
+**آخر تحديث:** 2026-12-20 — `main` عند 164 مقالاً؛ فرع العمل الموحد يضيف مقال Lighthouse CI ويصل إلى 165، مع تحويل مسار GA4 المتكرر إلى المقال الأساسي.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,11 +15,11 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #206 ناجحة؛ تحقق النشر الحي بعد الدمج جارٍ. |
-| المحتوى | 162 مقالاً على main | ثمانية محاور تحريرية؛ فرع المحتوى الحالي يضيف Playwright Trace Viewer وGA4 Measurement Protocol ويصل إلى 164 بعد الدمج. |
+| المحتوى | 164 مقالاً على main | ثمانية محاور تحريرية؛ فرع Lighthouse CI الموحد يضيف مقالاً واحداً ويصل إلى 165 بعد الدمج، مع alias لمسار GA4 المكرر. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 162 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 164 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
@@ -80,7 +80,7 @@
 - الفرع: `content/playwright-trace-ga4-measurement-protocol`.
 - Playwright Trace Viewer: تشخيص Flaky Tests وحفظ traces في CI.
 - GA4 Measurement Protocol: إرسال أحداث خادمية والتحقق من الجلسات والخصوصية.
-- العدد على main: 162؛ يصبح 164 بعد الدمج.
+- العدد على main: 164 قبل تحديث Lighthouse CI؛ يصبح 165 بعد الدمج.
 
 ## متابعة تحسين أداء الهاتف
 
@@ -94,4 +94,12 @@
 - GA4 Custom Channel Groups وتصنيف مصادر الزيارات.
 - Search Console Regex Filters لتحليل Queries وPages.
 - WooCommerce Cart Fragments وMini Cart Performance.
-- العدد على `main`: 159؛ يصبح 162 بعد الدمج والنشر فقط.
+- الأرقام التاريخية لهذه الدفعة لا تمثل الحالة الحالية؛ main يحتوي الآن 164 مقالاً.
+
+
+## دفعة Lighthouse CI وGA4 Measurement Protocol
+
+- أضيف مقال Lighthouse CI وPerformance Budgets ضمن أدوات المطورين.
+- لم يُنشر مقال GA4 Measurement Protocol ثانٍ مكرر؛ أُضيف alias من مساره المقترح إلى المقال الموجود على main.
+- التوزيع المتوقع بعد الدمج: تطوير الويب 20، أدوات المطورين 21، SEO 20، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 20، إدارة المحتوى 20، التحليلات 20؛ الإجمالي 165.
+- فحوص PR #210 الأصلية نجحت، لكن يلزم إعادة تشغيلها على الفرع الموحد بعد إعادة تطبيق التغييرات فوق main.
