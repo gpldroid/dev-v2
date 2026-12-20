@@ -14,7 +14,7 @@ draft: false
 
 لكن Measurement Protocol ليس بديلاً عن وسم الموقع أو التطبيق؛ بل يكمله. ولربط الحدث بجلسة الويب الحالية تحتاج إلى معرفات صحيحة، وأهمها client_id وsession_id. كما يجب اختبار بنية الحدث قبل الإنتاج، لأن استجابة HTTP الناجحة وحدها لا تثبت أن الحدث صالح أو سيظهر في التقارير.
 
-إذا كنت لا تزال تحدد الأحداث التي ينبغي قياسها، ابدأ بـ[خطة قياس GA4 للأحداث والمؤشرات](/blog/articles/ga4-measurement-plan-events.html)، ثم راجع [تنفيذ User-ID عبر الأجهزة](/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html) إذا كان لديك حسابات مستخدمين وتحتاج إلى هوية داخلية متسقة.
+إذا كنت لا تزال تحدد الأحداث التي ينبغي قياسها، ابدأ بـ[خطة قياس GA4 للأحداث والمؤشرات](/blog/articles/ga4-measurement-plan-events.html)، ثم راجع [تنفيذ User-ID عبر الأجهزة](/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html) إذا كان لديك حسابات مستخدمين وتحتاج إلى هوية داخلية متسقة. وبعد إرسال الحدث، يمكنك استخدام [GA4 DebugView للتحقق من الأحداث](/blog/articles/2026-12-20-ga4-debugview-event-validation-workflow.html) وفحص توافق الإرسال مع [Consent Mode v2](/blog/articles/2026-12-20-ga4-consent-mode-v2-implementation-verification.html).
 
 ## ما هو Measurement Protocol؟
 
