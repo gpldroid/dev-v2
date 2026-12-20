@@ -187,7 +187,7 @@
 
 - دمج PR #197 إلى `main` بالـ commit `271dd77f3bbfb121463b8d3a4eebe1d2e7a07925`.
 - أصبح العدد 126 مقالاً: أضيف QA لأحداث GA4 عبر DebugView، ومناطق الشحن في WooCommerce، وأدوار WordPress وصلاحياتها.
-- نجحت فحوص Site Quality وHugo والتصنيف وLighthouse على PR؛ فحوص النشر على main يجري التحقق منها في run 50558354355.
+- نجحت فحوص Site Quality وHugo والتصنيف وLighthouse على PR؛ نجح نشر main في run 50558354355، وLighthouse الحي للهاتف 87 والحاسوب 99.
 - أضيفت دفعة مستقلة مرشحة من ثلاثة موضوعات: Chrome DevTools Coverage، وGA4 Custom Dimensions/Metrics، وقيود كوبونات WooCommerce. لا تُسجل كمنشورة حتى دمجها.
 
 
@@ -213,3 +213,24 @@
 - `2026-12-20-wordpress-rest-api-application-passwords-integration.md`
 
 بعد الدمج يرتفع العدد من 129 إلى 132؛ الجرد الحالي في فرع المراجعة يعكس هذا العدد المرشح.
+
+
+## نتيجة دفعة PR #198 — Coverage وGA4 Custom Definitions وWooCommerce Coupons
+
+- دمج PR #198؛ أصبح عدد المقالات 129.
+- Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وGitHub Pages وSmoke Tests وLighthouse: نجاح.
+- Lighthouse الحي: الهاتف 89، الحاسوب 99؛ Accessibility وBest Practices وSEO = 100.
+- فُحصت المقالات الثلاثة الجديدة عبر Search Console؛ Google لم يتعرف على عناوين URL عند آخر فحص.
+
+## دفعة 2026-12-20 — XML Sitemap وDNSSEC وWordPress REST API
+
+1. **XML Sitemap:** بناء الخريطة والتحقق من الروابط وlastmod وSitemap Index وإرسال Search Console؛ يختلف عن تدقيق SEO العام.
+2. **DNSSEC:** سلسلة الثقة بين DNSKEY وDS، وترتيب التفعيل والنقل والتحقق باستخدام dig؛ يختلف عن DNS troubleshooting العام.
+3. **WordPress REST API Application Passwords:** مصادقة التكاملات باعتمادات مستقلة قابلة للإلغاء وHTTPS وأقل امتياز؛ يختلف عن WordPress Roles لأنه يشرح API credentials.
+
+الملفات:
+- `2026-12-20-google-xml-sitemap-validation-indexing-workflow.md`
+- `2026-12-20-dnssec-deployment-ds-record-validation.md`
+- `2026-12-20-wordpress-rest-api-application-passwords-integration.md`
+
+بعد الدمج يصبح العدد 132، رهناً باجتياز CI والنشر.
