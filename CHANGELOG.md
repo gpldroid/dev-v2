@@ -1,3 +1,10 @@
+## [2026-12-20] — نشر PR #209
+
+- دمج ثلاثة أدلة عن GA4 Reporting Identity وSearch Console Clicks vs Sessions وWooCommerce Stock Management؛ أصبح العدد 162.
+- Site Quality وHugo وGitHub Pages deployment وSmoke Tests وCreate initial release: نجاح.
+- Smoke Tests تحققت من 51 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 77 (77/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+
 ## [2026-12-20] — دمج PR #208
 
 - دمج ثلاثة أدلة عن Chrome DevTools Application وWordPress Child Themes وGA4 Data API؛ أصبح العدد 159.
