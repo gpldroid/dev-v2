@@ -181,3 +181,12 @@
 - `2026-12-20-wordpress-roles-capabilities-editorial-access.md`
 
 تحديث العدد والتصنيفات والجرد إلى 126 مشروط بدمج الدفعة واجتياز فحوص الجودة والبناء والنشر.
+
+
+## نتيجة دفعة GA4 DebugView وWooCommerce Shipping وWordPress Roles — PR #197
+
+- دمج PR #197 إلى `main` بالـ commit `271dd77f3bbfb121463b8d3a4eebe1d2e7a07925`.
+- أصبح العدد 126 مقالاً: أضيف QA لأحداث GA4 عبر DebugView، ومناطق الشحن في WooCommerce، وأدوار WordPress وصلاحياتها.
+- نجحت فحوص Site Quality وHugo والتصنيف وLighthouse على PR؛ فحوص النشر على main يجري التحقق منها في run 50558354355.
+- أضيفت دفعة مستقلة مرشحة من ثلاثة موضوعات: Chrome DevTools Coverage، وGA4 Custom Dimensions/Metrics، وقيود كوبونات WooCommerce. لا تُسجل كمنشورة حتى دمجها.
+
