@@ -10,10 +10,10 @@
 
 - 123 مقالاً على main في ثمانية محاور.
 - دفعة جديدة من ثلاثة مقالات قيد المراجعة في فرع `content/ga4-debugview-woocommerce-shipping-wordpress-roles-v2`؛ لا تُعد منشورة قبل الدمج والنشر.
-- PR #196 دمج لإصلاح smoke-test shell syntax بعد نشر PR #194؛ Site Quality على main ناجح، وHugo deployment قيد التنفيذ.
+- PR #196 دمج لإصلاح smoke-test shell syntax بعد نشر PR #194؛ Site Quality على main ناجح، وHugo deployment وsmoke tests وLighthouse على main نجحت بعد PR #196.
 - PR #194 أضاف INP وLCP وCLS؛ Site Quality وHugo وLighthouse نجحت على PR.
 - بعد الدمج: Site Quality نجح؛ GitHub Pages build/deploy قيد التحقق في run 50557302907.
-- آخر Lighthouse حي مرجعي قبل PR #194: الهاتف 80، الحاسوب 98، والوصول وSEO وأفضل الممارسات 100.
+- آخر Lighthouse حي بعد PR #196: الهاتف 86، الحاسوب 99، والوصول وSEO وأفضل الممارسات 100؛ الهاتف LCP 3.4s وTBT 190ms، الحاسوب LCP 1.0s وTBT 0ms.
 - يجري تجهيز PR جديد من main الحالي لإضافة اختبارات النشر الحي لمقالات PR #192 إلى اختبارات ما بعد النشر.
 
 ## Google Search Console
