@@ -1,3 +1,30 @@
+## 2026-12-20 — فحص Search Console لمقالات PR #197
+
+- تم اكتشاف الخاصية sc-domain:larache.xyz عبر Search Console.
+- فُحصت المقالات الثلاثة من PR #197 (GA4 DebugView، WooCommerce Shipping Zones، WordPress Roles).
+- النتيجة لكل URL: verdict NEUTRAL، وcoverageState يفيد بأن Google لم يتعرف على عنوان URL؛ robotsTxtState وindexingState وpageFetchState غير محددة.
+- إجمالي العناوين المفحوصة من PR #190 وPR #192 وPR #197: تسعة؛ Google لم يتعرف عليها عند آخر فحص.
+- Search Console لا تزال تعرض https://larache.xyz/sitemap.php فقط؛ آخر إرسال 2025-07-07 وآخر تنزيل 2025-04-01، و233 web URLs submitted/0 indexed، و6 warnings/0 errors.
+- يلزم إرسال https://larache.xyz/sitemap.xml يدوياً من مالك الموقع؛ موصل Search Console للقراءة فقط ولا يرسل Sitemap أو يطلب الفهرسة.
+
+## 2026-12-20 — تحقق نشر PR #197 على النطاق الحي
+
+- Hugo build وtaxonomy/archive validation وSEO وJSON-LD وAccessibility: نجاح.
+- GitHub Pages deployment وSmoke Tests: نجاح.
+- Lighthouse على النطاق الحي: الهاتف أداء 87، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100.
+- الهاتف: FCP 1.7s، LCP 3.9s، TBT 0ms، CLS 0، Speed Index 2.0s.
+- الحاسوب: FCP 0.5s، LCP 1.0s، TBT 0ms، CLS 0، Speed Index 0.7s.
+- تم تأكيد نشر 126 مقالاً على main بعد PR #197.
+
+## 2026-12-20 — دمج PR #197 وإعداد دفعة تحريرية جديدة
+
+- دمج PR #197 إلى main بالـ commit `271dd77f3bbfb121463b8d3a4eebe1d2e7a07925`.
+- أضيفت ثلاثة مقالات: GA4 DebugView، WooCommerce Shipping Zones، وWordPress Roles/Capabilities؛ العدد على main أصبح 126.
+- Site Quality على PR #197 نجح، وHugo build والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse نجحت على PR.
+- Site Quality بعد الدمج run 50558354304 نجح؛ run 50558354355 نشر الموقع واجتاز Smoke-test published admin routes، وكان Lighthouse المحلي قيد الإكمال عند آخر تحديث.
+- إعداد دفعة لاحقة من ثلاثة أدلة: Chrome DevTools Coverage، GA4 Custom Dimensions/Metrics، WooCommerce Coupon Restrictions/Usage Limits.
+- فُحصت روابط المقالات الداخلية والمراجع الرسمية؛ الجرد المقترح بعد الدفعة 129 مقالاً، مع بقاء main عند 126 حتى الدمج.
+
 ## 2026-12-20 — نشر إصلاح اختبارات المسارات وقياس Lighthouse
 
 - دمج PR #196 إلى main بالـ commit `7395186065114f7b5ed94e9d3868310006f25d62`.
