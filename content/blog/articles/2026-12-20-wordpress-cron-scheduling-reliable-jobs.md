@@ -69,8 +69,7 @@ register_deactivation_hook(__FILE__, 'acme_deactivate_maintenance_plugin');
 
 function acme_run_daily_maintenance(): void
 {
-    // Keep the operation idempotent: repeated execution must not duplicate work.
-    do_action('acme_perform_maintenance');
+    update_option('acme_last_maintenance_at', time(), false);
 }
 ```
 
