@@ -3,19 +3,17 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: 8aaf6d610d0fc978e9fde8409e4eec90d2435e9e
+آخر commit منشور: b6424c332afd30f47658267a33e44d1492ee6ec6
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 159 مقالاً على main في ثمانية محاور بعد دمج PR #208.
-- Site Quality run 50569517972: نجاح.
-- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50569517945: نجاح.
-- Create initial release run 50569517923: نجاح.
-- Cloudflare Workers Builds: نجاح.
-- Smoke Tests تحققت من 48 مسار مقال حديث في Sitemap واستجابة صفحات المقالات وعلامة recommended-title.
+- 162 مقالاً على main في ثمانية محاور بعد دمج PR #209.
+- Site Quality run 50570248123: نجاح.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50570248040: نجاح.
+- Create initial release run 50570248102: نجاح.
+- Smoke Tests تحققت من 51 مسار مقال حديث في Sitemap واستجابة صفحات المقالات وعلامة recommended-title.
 - Lighthouse الحي: الهاتف median 77 (77/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
-- Lighthouse في PR #208: الهاتف median 76 (76/77/76)، الحاسوب 98؛ كل فئات Accessibility وBest Practices وSEO = 100.
 
 ## Google Search Console
 
@@ -26,26 +24,27 @@
 
 ## دفعة المحتوى الحالية
 
-فرع المراجعة: `content/ga4-reporting-identity-gsc-clicks-vs-sessions-woocommerce-stock`
+فرع المراجعة: `content/ga4-measurement-protocol-lighthouse-ci-budgets`
 
-1. GA4 Reporting Identity: Blended وObserved وDevice-Based وData Thresholds.
-2. Search Console Clicks vs GA4 Sessions: التوقيت والنطاق وCanonical وConsent.
-3. WooCommerce Stock Management وHold Stock وBackorders وOverselling.
+1. Lighthouse CI وPerformance Budgets في GitHub Actions.
+2. GA4 Measurement Protocol لأحداث Server-side وOffline والتحقق من Payload.
 
-بعد الدمج يرتفع العدد من 159 إلى 162. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
+بعد الدمج يرتفع العدد من 162 إلى 164، ويصبح لكل محور 20 مقالاً على الأقل.
 
-## أولويات المحاور على main
+## التوزيع الحالي
 
-- أدوات المطورين: 19 من 20.
-- SEO: 19 من 20.
-- البنية التحتية: 20 من 20.
-- التجارة الإلكترونية: 19 من 20.
-- إدارة المحتوى: 20 من 20.
-- التحليلات وقياس الأداء: 18 من 20.
+- تطوير الويب: 20.
+- أدوات المطورين: 19.
+- SEO: 20.
+- البنية التحتية: 20.
+- الأمن: 24.
+- التجارة الإلكترونية: 20.
+- إدارة المحتوى: 20.
+- التحليلات: 19.
 
 ## قواعد التنفيذ
 
-1. فرع مستقل لكل دفعة من 3–5 مقالات.
+1. فرع مستقل لكل دفعة من 2–4 مقالات.
 2. لا تعدّل روابط المقالات المنشورة.
 3. لكل مقال Front Matter صحيح، مثال عملي، جدول مفيد، ثلاث روابط داخلية ومراجع رسمية.
 4. حدّث CHANGELOG وWORKLOG وARTICLE_INVENTORY وARTICLE_CATEGORY_MAPPING وCONTENT_ROADMAP.
@@ -56,8 +55,8 @@
 
 ## مراجع
 
-- [PR #208](https://github.com/gpldroid/dev-v2/pull/208)
-- [Hugo build والنشر](https://github.com/gpldroid/dev-v2/actions/runs/50569517945)
-- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50569517972)
+- [PR #209](https://github.com/gpldroid/dev-v2/pull/209)
+- [Hugo build والنشر](https://github.com/gpldroid/dev-v2/actions/runs/50570248040)
+- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50570248123)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)
