@@ -32,7 +32,8 @@
 - PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
 - PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
 - PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.
-- PR #207 أضاف GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments.\n- PR #208 أضاف Chrome DevTools Application وWordPress Child Themes وGA4 Data API.
+- PR #207 أضاف GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments.
+- PR #208 أضاف Chrome DevTools Application وWordPress Child Themes وGA4 Data API.
 - التوزيع الحالي: تطوير الويب 20، أدوات المطورين 18، SEO 18، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 19، إدارة المحتوى 19، التحليلات 17.
 
 ## آخر فحوص PR #208 والنشر الحي
