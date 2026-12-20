@@ -3,17 +3,17 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: 79a31f78f22b53fd6ebb366ff823ad47dad68e6b
+آخر commit منشور: db9b4e552c644c1518867a721662e606b5ab2600
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 129 مقالاً على main في ثمانية محاور بعد دمج PR #198.
+- 132 مقالاً على main في ثمانية محاور بعد دمج PR #198.
 - Site Quality run 50559216389 نجح.
 - Hugo build وtaxonomy وSEO وJSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50559216424 نجحت.
 - Lighthouse الحي: الهاتف أداء 89، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 3.7s وTBT 50ms، الحاسوب LCP 1.0s وTBT 0ms.
-- PR #198 وسّع smoke tests لتشمل مقالات PR #197 وPR #198.
-- فُحصت 12 صفحة من PR #190 وPR #192 وPR #197 وPR #198 في Search Console؛ Google لم يتعرف عليها بعد.
+- PR #198 وPR #199 وسّعا smoke tests لتشمل المقالات الحديثة من PR #197 وPR #198 وPR #199.
+- فُحصت 15 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199 في Search Console؛ Google لم يتعرف عليها بعد.
 
 ## Google Search Console
 
@@ -24,13 +24,13 @@
 
 ## دفعة المحتوى الحالية
 
-فرع المراجعة: `content/xml-sitemap-dnssec-wordpress-rest-api`
+فرع المراجعة: `content/seo-pagination-caa-wordpress-multisite`
 
-1. XML Sitemap validation وSitemap Index.
-2. DNSSEC وDS Record validation.
-3. WordPress REST API Application Passwords.
+1. Pagination SEO وCanonical لأرشيفات المواقع.
+2. CAA DNS records لجهات إصدار TLS.
+3. WordPress Multisite Network architecture.
 
-بعد الدمج يرتفع العدد من 129 إلى 132. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
+بعد الدمج يرتفع العدد من 132 إلى 135. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
 
 ## أولويات المحاور على main
 
