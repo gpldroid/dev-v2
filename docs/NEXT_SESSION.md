@@ -8,11 +8,11 @@
 
 ## الحالة الحالية
 
-- 138 مقالاً على main في ثمانية محاور بعد دمج PR #198.
-- Site Quality run 50559216389 نجح.
-- Hugo build وtaxonomy وSEO وJSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50559216424 نجحت.
-- Lighthouse الحي: الهاتف أداء 91، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 3.4s وTBT 40ms، الحاسوب LCP 1.0s وTBT 0ms.
-- PR #198 وPR #199 وسّع smoke tests لتشمل المقالات الحديثة من PR #197 وPR #198 وPR #199.
+- 138 مقالاً على main في ثمانية محاور بعد دمج PR #201.
+- Site Quality run 50561241313 نجح.
+- Hugo build وtaxonomy وSEO وJSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50561241332 نجحت.
+- Lighthouse الحي: الهاتف أداء 87، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 4.0s وTBT 0ms، الحاسوب LCP 1.0s وTBT 0ms.
+- PR #198 و#199 و#200 و#201 وسعت smoke tests لتشمل المقالات الحديثة في Sitemap واستجابة الصفحات وعلامة recommended-title.
 - فُحصت 21 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199 وPR #200 وPR #201 في Search Console؛ Google لم يتعرف عليها بعد.
 
 ## Google Search Console
@@ -34,12 +34,12 @@
 
 ## أولويات المحاور على main
 
-- أدوات المطورين: 13 من 20.
-- SEO: 15 من 20.
-- البنية التحتية: 17 من 20.
-- التجارة الإلكترونية: 14 من 20.
-- إدارة المحتوى: 15 من 20.
-- التحليلات وقياس الأداء: 11 من 20.
+- أدوات المطورين: 15 من 20.
+- SEO: 17 من 20.
+- البنية التحتية: 19 من 20.
+- التجارة الإلكترونية: 16 من 20.
+- إدارة المحتوى: 17 من 20.
+- التحليلات وقياس الأداء: 13 من 20.
 
 ## قواعد التنفيذ
 
@@ -54,8 +54,8 @@
 
 ## مراجع
 
-- [PR #198](https://github.com/gpldroid/dev-v2/pull/198)
-- [Site Quality بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50559216389)
-- [Hugo build والنشر بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50559216424)
+- [PR #201](https://github.com/gpldroid/dev-v2/pull/201)
+- [Site Quality بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50561241313)
+- [Hugo build والنشر بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50561241332)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)
