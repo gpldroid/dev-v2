@@ -138,8 +138,15 @@ article_sources = [p for p in source_html if p.relative_to(LEGACY).as_posix().st
 markdown_articles = sorted((ROOT / "content" / "blog" / "articles").glob("*.md"))
 now_utc = datetime.now(timezone.utc)
 future_article_urls: set[str] = set()
+alias_article_urls: set[str] = set()
 for article in markdown_articles:
     raw = article.read_text(encoding="utf-8")
+    aliases_match = re.search(r"^aliases:\\s*\\n((?:[ \\t]+-[ \\t]*[\"'][^\"']+[\"']\\s*\\n)+)", raw, re.MULTILINE)
+    if aliases_match:
+        alias_article_urls.update(
+            alias.strip().strip("\\"'").rstrip("/")
+            for alias in re.findall(r"(?m)^\\s+-\\s*([\"'][^\"']+[\"'])\\s*$", aliases_match.group(1))
+        )
     date_match = re.search(r'^date:\s*["\']?([^"\'\n]+)', raw, re.MULTILINE)
     url_match = re.search(r'^url:\s*["\']([^"\']+)["\']', raw, re.MULTILINE)
     if date_match and url_match:
@@ -160,6 +167,10 @@ for source in source_html:
         continue
     if not output.is_file():
         fail(f"missing generated legacy route: /{relative.as_posix()}")
+        continue
+    # Hugo aliases intentionally emit lightweight redirect documents, not full article pages.
+    # Keep the legacy route available without applying canonical-page shell checks to it.
+    if legacy_url.rstrip("/") in alias_article_urls:
         continue
     if relative.as_posix() == "404.html":
         continue
@@ -242,6 +253,11 @@ def generated_route_path(route: str) -> Path:
 
 articles_output_dir = PUBLIC / "blog" / "articles"
 generated_articles = sorted(articles_output_dir.rglob("*.html")) if articles_output_dir.is_dir() else []
+# Exclude generated alias redirects from the count of canonical article pages.
+generated_articles = [
+    path for path in generated_articles
+    if "/" + path.relative_to(PUBLIC).as_posix() not in alias_article_urls
+]
 published_markdown_articles = [
     article for article in markdown_articles
     if markdown_article_route(article).rstrip("/") not in future_article_urls
