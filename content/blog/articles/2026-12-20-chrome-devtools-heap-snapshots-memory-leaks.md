@@ -12,7 +12,7 @@ draft: false
 
 قد يعمل تطبيق الويب بسرعة عند فتحه، ثم يصبح أبطأ بعد التنقل بين الصفحات أو فتح وإغلاق نافذة عدة مرات. قد تكون المشكلة تسرباً في الذاكرة، أو احتفاظاً بكائنات لم تعد مطلوبة، أو زيادة طبيعية في الذاكرة بسبب البيانات المحملة. تساعد أدوات **Chrome DevTools Memory** على قياس الذاكرة وتحليل كائنات JavaScript وعقد DOM التي تبقى في الذاكرة، بدلاً من التخمين اعتماداً على حجم الصفحة أو عدد الملفات.
 
-هذا الدليل يشرح كيف تبدأ من Chrome Task Manager، ثم تقارن Heap Snapshots وتتعقب Detached DOM وعمليات التخصيص. إذا كانت المشكلة مرتبطة بوقت تنفيذ الشيفرة لا باستهلاك الذاكرة، فراجع [تحليل Performance Flame Chart](/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html)، ويمكنك استخدام [Local Overrides وRequest Blocking](/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html) لإعادة إنتاج سيناريو الواجهة.
+هذا الدليل يشرح كيف تبدأ من Chrome Task Manager، ثم تقارن Heap Snapshots وتتعقب Detached DOM وعمليات التخصيص. إذا كانت المشكلة مرتبطة بوقت تنفيذ الشيفرة لا باستهلاك الذاكرة، فراجع [تحليل Performance Flame Chart](/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html)، ويمكنك استخدام [Local Overrides وRequest Blocking](/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html) لإعادة إنتاج سيناريو الواجهة، ثم مقارنة حجم الموارد مع [Coverage لتحديد الشيفرة غير المستخدمة](/blog/articles/2026-12-20-chrome-devtools-coverage-unused-code-audit.html).
 
 ## ميّز بين Memory Leak وMemory Bloat
 
