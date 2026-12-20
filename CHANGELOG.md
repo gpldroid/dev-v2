@@ -1,3 +1,10 @@
+## [2026-12-20] — نشر PR #200 وفحص Search Console
+
+- تأكد نشر 135 مقالاً بعد نجاح Hugo وGitHub Pages وSmoke Tests.
+- Lighthouse الحي: الهاتف 91، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100.
+- فُحصت المقالات الثلاثة من PR #200 عبر Search Console؛ Google لم يتعرف عليها عند آخر URL Inspection.
+- Search Console ما زالت تعرض sitemap.php القديمة فقط؛ إرسال sitemap.xml يظل إجراءً يدوياً مطلوباً من مالك الموقع.
+
 ## [2026-12-20] — PR #200 وأدلة Local Overrides وGA4 Retention وWooCommerce CSV
 
 - دمج PR #200 وإضافة ثلاثة أدلة: Pagination SEO، CAA DNS Records، WordPress Multisite.
