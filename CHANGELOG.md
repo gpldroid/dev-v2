@@ -1,3 +1,9 @@
+## [2026-12-20] — تحقق نشر PR #197 ونتائج Lighthouse
+
+- تأكد نشر 126 مقالاً على الموقع بعد نجاح Hugo وGitHub Pages وSmoke Tests.
+- Lighthouse الحي: الهاتف 87، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100.
+- الهاتف LCP 3.9s وTBT 0ms وCLS 0؛ الحاسوب LCP 1.0s وTBT 0ms وCLS 0.
+
 ## [2026-12-20] — PR #197 وأدلة Coverage وGA4 Definitions وWooCommerce Coupons
 
 - دمج PR #197 وإضافة أدلة GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles؛ العدد على main 126.
