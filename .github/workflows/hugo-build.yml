@@ -284,6 +284,9 @@ jobs:
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html"
           for article in \
             "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" \
             "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" \
@@ -317,7 +320,10 @@ jobs:
             "/blog/articles/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.html" \
             "/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html" \
             "/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html" \
-            "/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html"; do
+            "/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html" \
+            "/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html" \
+            "/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html" \
+            "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${article}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" "recommended-title"
@@ -353,6 +359,9 @@ jobs:
           check_url "/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html" "recommended-title"
           check_url "/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html" "recommended-title"
           check_url "/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html" "recommended-title"
+          check_url "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html" "recommended-title"
           check_url "/blog/" "global-category-cloud"
           check_url "/tools/keyword-density-checker/" "toolApp"
           pdf_file="$(mktemp)"
