@@ -1,3 +1,10 @@
+## [2026-12-20] — PR #200 وأدلة Local Overrides وGA4 Retention وWooCommerce CSV
+
+- دمج PR #200 وإضافة ثلاثة أدلة: Pagination SEO، CAA DNS Records، WordPress Multisite.
+- ارتفع العدد على main إلى 135؛ Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse نجحت على PR.
+- إعداد دفعة جديدة للمراجعة: Chrome DevTools Local Overrides/Request Blocking، GA4 Data Retention/Data Deletion، WooCommerce Product CSV Import/Export.
+- العدد المرشح بعد الدفعة 138، رهناً باجتياز CI والدمج.
+
 ## [2026-12-20] — نشر PR #199 وفحص Search Console
 
 - تأكد نشر 132 مقالاً بعد نجاح Hugo وGitHub Pages وSmoke Tests.
