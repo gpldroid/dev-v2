@@ -3,24 +3,24 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit: 79a31f78f22b53fd6ebb366ff823ad47dad68e6b
+آخر commit منشور: 79a31f78f22b53fd6ebb366ff823ad47dad68e6b
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 129 مقالاً على main في ثمانية محاور بعد دمج PR #197.
-- Site Quality run 50558354304 نجح.
-- Hugo build وtaxonomy وSEO وJSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50558354355 نجحت.
-- Lighthouse الحي: الهاتف أداء 87، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 3.9s وTBT 0ms، الحاسوب LCP 1.0s وTBT 0ms.
-- PR #196 أصلح خطأ Shell في smoke tests؛ جميع اختبارات المسارات الحية نجحت بعد الإصلاح.
-- آخر PR مدمج للمحتوى: #197 (GA4 DebugView، WooCommerce Shipping Zones، WordPress Roles).
+- 129 مقالاً على main في ثمانية محاور بعد دمج PR #198.
+- Site Quality run 50559216389 نجح.
+- Hugo build وtaxonomy وSEO وJSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50559216424 نجحت.
+- Lighthouse الحي: الهاتف أداء 89، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 3.7s وTBT 50ms، الحاسوب LCP 1.0s وTBT 0ms.
+- PR #198 وسّع smoke tests لتشمل مقالات PR #197 وPR #198.
+- فُحصت 12 صفحة من PR #190 وPR #192 وPR #197 وPR #198 في Search Console؛ Google لم يتعرف عليها بعد.
 
 ## Google Search Console
 
 - الخاصية: sc-domain:larache.xyz.
-- آخر حالة معروفة: sitemap.php القديمة فقط؛ يلزم إرسال https://larache.xyz/sitemap.xml يدوياً.
-- فُحصت تسعة عناوين من PR #190 وPR #192 وPR #197؛ Google لم يتعرف عليها بعد عند URL Inspection.
-- لا تدّعِ الفهرسة قبل أن تؤكدها Search Console.
+- لا تزال sitemap.php القديمة فقط مسجلة؛ يلزم إرسال https://larache.xyz/sitemap.xml يدوياً.
+- آخر أرقام الخريطة القديمة: 233 web submitted و0 indexed، ورابطا صور و0 indexed، و6 warnings و0 errors.
+- موصل Search Console للقراءة فقط؛ لا يستطيع إرسال Sitemap أو طلب الفهرسة.
 
 ## دفعة المحتوى الحالية
 
@@ -34,12 +34,12 @@
 
 ## أولويات المحاور على main
 
-- أدوات المطورين: 12 من 20.
+- أدوات المطورين: 13 من 20.
 - SEO: 15 من 20.
 - البنية التحتية: 17 من 20.
-- التجارة الإلكترونية: 13 من 20.
+- التجارة الإلكترونية: 14 من 20.
 - إدارة المحتوى: 15 من 20.
-- التحليلات وقياس الأداء: 10 من 20.
+- التحليلات وقياس الأداء: 11 من 20.
 
 ## قواعد التنفيذ
 
@@ -54,8 +54,8 @@
 
 ## مراجع
 
-- [PR #197](https://github.com/gpldroid/dev-v2/pull/197)
-- [Site Quality بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50558354304)
-- [Hugo build والنشر بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50558354355)
+- [PR #198](https://github.com/gpldroid/dev-v2/pull/198)
+- [Site Quality بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50559216389)
+- [Hugo build والنشر بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50559216424)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)
