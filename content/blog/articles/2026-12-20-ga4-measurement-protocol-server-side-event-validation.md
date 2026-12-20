@@ -82,7 +82,7 @@ Measurement Protocol واجهة HTTP تسمح بإرسال أحداث مباشر
       ]
     }
 
-الأرقام في المثال توضيحية وليست معرفات صالحة لزوار حقيقيين. يجب استخدام client_id وsession_id اللذين جرى التقاطهما من الجلسة الفعلية. استخدم أسماء أحداث ومعلمات متوافقة مع [قائمة الأحداث الموصى بها](https://developers.google.com/analytics/devguides/collection/ga4/reference/events) عندما ينطبق ذلك، ولا تنشئ أسماء مختلفة للحدث نفسه بين أجزاء النظام.
+الأرقام في المثال توضيحية وليست معرفات صالحة لزوار حقيقيين. يجب استخدام client_id وsession_id اللذين جرى التقاطهما من الجلسة الفعلية. استخدم أسماء أحداث ومعلمات متوافقة مع [قائمة الأحداث الموصى بها](https://developers.google.com/analytics/devguides/collection/ga4/reference/events) عندما ينطبق ذلك، ولا تنشئ أسماء مختلفة للحدث نفسه بين أجزاء النظام. المعلمة lead_type مخصصة؛ سجّلها كـ Custom Dimension في GA4 إذا أردت استخدامها كبعد في التقارير.
 
 ## اختبر الحدث عبر Validation Server أولاً
 
@@ -95,7 +95,10 @@ Measurement Protocol واجهة HTTP تسمح بإرسال أحداث مباشر
     : "${GA4_MEASUREMENT_ID:?Set GA4_MEASUREMENT_ID}"
     : "${GA4_API_SECRET:?Set GA4_API_SECRET}"
 
-    curl --fail-with-body --silent --show-error       -X POST "https://www.google-analytics.com/debug/mp/collect?measurement_id=${GA4_MEASUREMENT_ID}&api_secret=${GA4_API_SECRET}"       -H "Content-Type: application/json"       -d '{
+    curl --fail-with-body --silent --show-error \
+      -X POST "https://www.google-analytics.com/debug/mp/collect?measurement_id=${GA4_MEASUREMENT_ID}&api_secret=${GA4_API_SECRET}" \
+      -H "Content-Type: application/json" \
+      -d '{
         "client_id": "1234567890.1234567890",
         "events": [
           {
