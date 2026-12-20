@@ -840,3 +840,13 @@ node --check static/admin/supabase-config.js
 - Smoke Tests تحققت من 36 مسار مقال حديث في Sitemap واستجابة صفحات المقالات وعلامة recommended-title.
 - Lighthouse: الهاتف median 76 (73/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 - تم إعداد دفعة مراجعة تالية: GA4 Audiences، Google Crawl Budget/Server Logs، WooCommerce HPOS Migration.
+
+
+## 2026-12-20 — دمج PR #205 وبدء تحقق النشر
+
+- دمج PR #205 إلى main بالـ commit `f15891a35e9cdcf0a349fd227e31a9cdb27f9107`.
+- Site Quality run 50566426470: نجاح.
+- Hugo build run 50566426379: نجاح؛ Build, taxonomy/archive, SEO/JSON-LD, Accessibility وPages artifact كلها نجحت.
+- Lighthouse في PR: الهاتف median 76 (64/76/77)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Cloudflare Workers Builds: نجاح.
+- GitHub Pages deployment وSmoke Tests وLighthouse post-merge run 50566671720 كانت قيد التنفيذ عند بدء دفعة Rendering/HTTP3/WP-Cron.
