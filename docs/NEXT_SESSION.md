@@ -3,15 +3,17 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit: cb5771f0a9d1a3f748cefd0e641b68a166ac1484
+آخر commit: 7395186065114f7b5ed94e9d3868310006f25d62
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 123 مقالاً في ثمانية محاور.
+- 123 مقالاً على main في ثمانية محاور.
+- دفعة جديدة من ثلاثة مقالات قيد المراجعة في فرع `content/ga4-debugview-woocommerce-shipping-wordpress-roles-v2`؛ لا تُعد منشورة قبل الدمج والنشر.
+- PR #196 دمج لإصلاح smoke-test shell syntax بعد نشر PR #194؛ Site Quality على main ناجح، وHugo deployment وsmoke tests وLighthouse على main نجحت بعد PR #196.
 - PR #194 أضاف INP وLCP وCLS؛ Site Quality وHugo وLighthouse نجحت على PR.
 - بعد الدمج: Site Quality نجح؛ GitHub Pages build/deploy قيد التحقق في run 50557302907.
-- آخر Lighthouse حي مرجعي قبل PR #194: الهاتف 80، الحاسوب 98، والوصول وSEO وأفضل الممارسات 100.
+- آخر Lighthouse حي بعد PR #196: الهاتف 86، الحاسوب 99، والوصول وSEO وأفضل الممارسات 100؛ الهاتف LCP 3.4s وTBT 190ms، الحاسوب LCP 1.0s وTBT 0ms.
 - يجري تجهيز PR جديد من main الحالي لإضافة اختبارات النشر الحي لمقالات PR #192 إلى اختبارات ما بعد النشر.
 
 ## Google Search Console
@@ -30,6 +32,8 @@
 - التجارة الإلكترونية: 12 من 20.
 - إدارة المحتوى: 14 من 20.
 - التحليلات وقياس الأداء: 9 من 20.
+
+دفعة جديدة في فرع المراجعة (تضيف مقالاً لكل من التحليلات والتجارة الإلكترونية وإدارة المحتوى): GA4 DebugView، WooCommerce Shipping Zones، WordPress Roles/Capabilities. بعد دمجها يصبح الإجمالي 126.
 
 الدفعة التالية المقترحة تتناول نوايا بحث غير مغطاة في المحاور الأقل:
 1. GA4 DebugView والتحقق من الأحداث قبل النشر.

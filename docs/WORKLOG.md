@@ -1,3 +1,22 @@
+## 2026-12-20 — نشر إصلاح اختبارات المسارات وقياس Lighthouse
+
+- دمج PR #196 إلى main بالـ commit `7395186065114f7b5ed94e9d3868310006f25d62`.
+- Site Quality run 50557712921: نجاح.
+- Hugo build وtaxonomy/SEO/JSON-LD/Accessibility: نجاح.
+- GitHub Pages deployment وSmoke-test published admin routes وجميع اختبارات المسارات: نجاح في run 50557712847.
+- Lighthouse الحي: الهاتف أداء 86، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100 على الجهازين.
+- الهاتف: FCP 2.1s، LCP 3.4s، TBT 190ms، CLS 0، Speed Index 2.6s.
+- الحاسوب: FCP 0.5s، LCP 1.0s، TBT 0ms، CLS 0، Speed Index 0.6s.
+
+## 2026-12-20 — إعداد دفعة GA4 DebugView وWooCommerce Shipping وWordPress Roles
+
+- إعداد ثلاثة مقالات عربية جديدة: QA لأحداث GA4 عبر DebugView، إعداد Shipping Zones وأسعار الشحن في WooCommerce، وإدارة WordPress Roles/Capabilities وفق أقل امتياز.
+- تم فحص الموضوعات مقابل المقالات الموجودة لتجنب تكرار GA4 Measurement Plan/BigQuery، وWooCommerce Payment/Shipping Testing، وWordPress Setup/Plugin Management.
+- لكل مقال ثلاثة روابط داخلية موجودة على main، ومصدران إلى أربعة مصادر رسمية، وجداول عملية وأمثلة.
+- التصنيفات المقترحة: التحليلات وقياس الأداء، التجارة الإلكترونية، إدارة المحتوى والمنصات.
+- بعد اعتماد الدفعة يرتفع العدد من 123 إلى 126؛ التوزيع المستهدف يصبح 10 تحليلات، 13 تجارة إلكترونية، 15 إدارة محتوى.
+- المقالات في فرع مستقل وتنتظر فحوص CI ومراجعة PR؛ لا تعتبر منشورة قبل نجاح النشر.
+
 ## 2026-12-20 — دمج دفعة Core Web Vitals
 
 - دمج PR #194 إلى main بالـ commit `cb5771f0a9d1a3f748cefd0e641b68a166ac1484`.
