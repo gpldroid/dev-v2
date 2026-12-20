@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `7395186065114f7b5ed94e9d3868310006f25d62` على `main`؛ نشر GitHub Pages ناجح ومتحقق بعد PR #196.  
+**آخر تحديث:** 2026-12-20 — commit `271dd77f3bbfb121463b8d3a4eebe1d2e7a07925` على `main` بعد دمج PR #197؛ نشر GitHub Pages واجتاز smoke tests، وLighthouse النهائي قيد الإكمال.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,13 +15,13 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | تحقق CI | PR #196 أصلح حلقة Shell في smoke tests؛ Site Quality وHugo وGitHub Pages وsmoke tests وLighthouse على main نجحت. |
-| المحتوى | 123 على main؛ 3 قيد المراجعة | الدفعة الجديدة ترفع العدد إلى 126 بعد الدمج والنشر. |
+| المحتوى | 126 مقالاً | ثمانية محاور تحريرية؛ دفعة PR #197 منشورة في main. |
 
 ## تصنيفات المقالات
 
-- تضم main حالياً 123 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد. فرع المحتوى الحالي يضيف ثلاثة مقالات جديدة، ولا تُعد منشورة حتى دمجها ونشرها.
+- تضم main حالياً 126 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد. فرع المحتوى الحالي يضيف ثلاثة مقالات جديدة، ولا تُعد منشورة حتى دمجها ونشرها.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
-- PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS، ورفع العدد من 120 إلى 123. PR #196 أصلح فشل smoke test بعد النشر بإعادة كتابة حلقة مسارات المقالات.
+- PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS، ورفع العدد إلى 123. PR #196 أصلح فشل smoke test بعد النشر. PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles، ليصبح العدد 126.
 - التوزيع الحالي: تطوير الويب 20، أدوات المطورين 12، SEO 15، البنية التحتية 17، الأمن 24، التجارة الإلكترونية 12، إدارة المحتوى 14، التحليلات 9.
 - لا تتغير روابط المقالات الدائمة عند تحديث التصنيفات أو الأرشيفات.
 
@@ -32,6 +32,8 @@
 | Site Quality على PR #194 | [50556465915](https://github.com/gpldroid/dev-v2/actions/runs/50556465915) | نجاح |
 | Hugo build وLighthouse على PR #194 | [50556465962](https://github.com/gpldroid/dev-v2/actions/runs/50556465962) | نجاح |
 | Site Quality بعد دمج PR #194 | [50557302854](https://github.com/gpldroid/dev-v2/actions/runs/50557302854) | نجاح |
+| Site Quality بعد PR #197 | [50558354304](https://github.com/gpldroid/dev-v2/actions/runs/50558354304) | نجاح |
+| Hugo build وGitHub Pages بعد PR #197 | [50558354355](https://github.com/gpldroid/dev-v2/actions/runs/50558354355) | نشر وSmoke Tests ناجحة؛ Lighthouse المحلي قيد الإكمال |
 | Hugo build وGitHub Pages بعد PR #194 | [50557302907](https://github.com/gpldroid/dev-v2/actions/runs/50557302907) | فشل smoke test بسبب Shell syntax؛ أصلحه PR #196 |
 | Site Quality بعد PR #196 | [50557712921](https://github.com/gpldroid/dev-v2/actions/runs/50557712921) | نجاح |
 | Hugo build وGitHub Pages بعد PR #196 | [50557712847](https://github.com/gpldroid/dev-v2/actions/runs/50557712847) | نجاح |
@@ -45,10 +47,12 @@
 - تمت إضافة المقالات الثلاثة إلى سجل التصنيف والجرد وخارطة المحتوى ومدقق الجودة واختبارات النشر.
 - المقالات: `2026-12-19-inp-interaction-responsiveness-diagnostics.md`، `2026-12-19-lcp-image-priority-responsive-loading.md`، `2026-12-19-cls-layout-shift-debugging.md`.
 
-### دفعة PR #192
+### دفعات المحتوى PR #192 وPR #194 وPR #197
 
-- hreflang للنسخ متعددة اللغات، HTTP Cache-Control/ETag، وتحسين صور WordPress المتجاوبة.
-- إجمالي المقالات بعد PR #192: 120؛ وبعد PR #194: 123.
+- PR #192: hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
+- PR #194: أدلة INP وLCP وCLS.
+- PR #197: GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles.
+- إجمالي المقالات على main: 126.
 - PR #196 أضاف اختبارات نشر حي لهذه المقالات الثلاثة إلى قائمة smoke tests التي تشمل مقالات Core Web Vitals.
 
 ## نتائج Lighthouse المرجعية
@@ -96,3 +100,11 @@
 - WordPress Roles and Capabilities ومبدأ أقل امتياز.
 - فرع العمل: `content/ga4-debugview-woocommerce-shipping-wordpress-roles-v2`.
 - العدد على main يبقى 123 حتى نجاح الدمج والنشر؛ الجرد داخل فرع PR candidate يحصي 126.
+
+
+## دفعة جديدة قيد المراجعة
+
+- Chrome DevTools Coverage لتحديد JavaScript وCSS غير المستخدم.
+- GA4 Custom Dimensions وCustom Metrics واختيار Scope.
+- WooCommerce Coupon Restrictions وUsage Limits.
+- فرع العمل: `content/devtools-coverage-ga4-custom-definitions-woocommerce-coupons`؛ العدد المقترح 129 بعد الدمج.
