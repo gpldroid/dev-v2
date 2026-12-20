@@ -898,3 +898,13 @@ node --check static/admin/supabase-config.js
 - Hugo build وSite Quality وCreate initial release وCloudflare Workers Builds وLighthouse: نجاح.
 - Smoke Tests تحققت من 45 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
 - Lighthouse الحي: الهاتف median 76 (68/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+
+
+## 2026-12-20 — دمج PR #208 وبدء تحقق النشر
+
+- دمج PR #208 إلى main بالـ commit `8aaf6d610d0fc978e9fde8409e4eec90d2435e9e`.
+- Site Quality run 50569517972: نجاح.
+- Hugo build run 50569517945: نجاح؛ تم توليد 159 غلافاً والتحقق من اكتشاف 159 مقالاً في الأرشيف.
+- Lighthouse في PR: الهاتف median 76 (76/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Cloudflare Workers Builds: نجاح.
+- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج كانت queued عند إعداد دفعة Reporting Identity/GSC/Stock.
