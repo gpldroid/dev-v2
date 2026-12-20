@@ -1,3 +1,10 @@
+## [2026-12-20] — إصلاح smoke tests ونشر ناجح
+
+- دمج PR #196 لإصلاح خطأ Shell في حلقة فحص مسارات المقالات.
+- نجح Site Quality وHugo وGitHub Pages deployment وSmoke Tests بعد الدمج.
+- Lighthouse على النطاق الحي: الهاتف 86، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100.
+- تحسن LCP للهاتف إلى 3.4s، وTBT إلى 190ms، مع CLS 0.
+
 ## [2026-12-20] — أدلة GA4 DebugView وWooCommerce Shipping وWordPress Roles
 
 - إضافة ثلاثة مقالات جديدة إلى فرع المراجعة: التحقق من أحداث GA4 باستخدام DebugView، إعداد مناطق الشحن في WooCommerce، وإدارة أدوار وصلاحيات WordPress.
