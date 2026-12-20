@@ -3,17 +3,18 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: fe25cf9e998b2451fa1809661bf2e6071d636a5e
+آخر commit منشور: 4e37bbbc7422729242af2adf417f262e8941a7f5
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 138 مقالاً على main في ثمانية محاور بعد دمج PR #201.
-- Site Quality run 50561241313 نجح.
-- Hugo build وtaxonomy وSEO وJSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50561241332 نجحت.
-- Lighthouse الحي: الهاتف أداء 87، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 4.0s وTBT 0ms، الحاسوب LCP 1.0s وTBT 0ms.
-- PR #198 و#199 و#200 و#201 وسعت smoke tests لتشمل المقالات الحديثة في Sitemap واستجابة الصفحات وعلامة recommended-title.
-- فُحصت 21 صفحة من PR #190 وPR #192 وPR #197 وPR #198 وPR #199 وPR #200 وPR #201 في Search Console؛ Google لم يتعرف عليها بعد.
+- 141 مقالاً على main في ثمانية محاور بعد دمج PR #202.
+- Hugo build وGitHub Pages deployment وSmoke Tests run 50562109682 نجحت.
+- Site Quality run 50562109937 نجح.
+- Create release run 50562109751 نجح.
+- Lighthouse الحي: الهاتف أداء 86، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100.
+- فحوص النشر تحققت من 30 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- فُحصت 24 صفحة من PR #190 وPR #192 وPR #197 إلى PR #202 في Search Console؛ Google لم يتعرف عليها بعد.
 
 ## Google Search Console
 
@@ -24,13 +25,13 @@
 
 ## دفعة المحتوى الحالية
 
-فرع المراجعة: `content/devtools-memory-ga4-consent-woocommerce-emails`
+فرع المراجعة: `content/devtools-performance-monitor-ga4-cross-domain-woocommerce-reviews`
 
-1. Chrome DevTools Heap Snapshots وتشخيص Memory Leaks.
-2. GA4 Consent Mode v2 والتحقق من إشارات الموافقة.
-3. WooCommerce Order Emails وتشخيص التسليم.
+1. Chrome DevTools Performance Monitor ومؤشرات CPU/DOM/JS heap.
+2. GA4 User-ID وربط المستخدم عبر الأجهزة.
+3. WooCommerce Product Reviews وVerified Owner.
 
-بعد الدمج يرتفع العدد من 138 إلى 141. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
+بعد الدمج يرتفع العدد من 141 إلى 144. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
 
 ## أولويات المحاور على main
 
@@ -54,8 +55,8 @@
 
 ## مراجع
 
-- [PR #201](https://github.com/gpldroid/dev-v2/pull/201)
-- [Site Quality بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50561241313)
-- [Hugo build والنشر بعد الدمج](https://github.com/gpldroid/dev-v2/actions/runs/50561241332)
+- [PR #202](https://github.com/gpldroid/dev-v2/pull/202)
+- [Hugo build والنشر](https://github.com/gpldroid/dev-v2/actions/runs/50562109682)
+- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50562109937)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)

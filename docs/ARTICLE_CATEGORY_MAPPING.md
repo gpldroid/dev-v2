@@ -1,8 +1,8 @@
 # سجل تصنيف المقالات — مراجعة على مستوى الملفات
 
-**الحالة:** تمت مطابقة Front Matter لـ141 مقالاً مع سجل التصنيف داخل فرع المراجعة الحالي.
-**المرجع:** `main` بعد دمج PR #201 يحوي 138 مقالاً؛ فرع Memory/Consent Mode/Order Emails يضيف ثلاثة ملفات مرشحة ليصبح العدد 141 بعد الدمج.
-**النطاق:** جميع ملفات Markdown الـ141 في `content/blog/articles/` على فرع المراجعة.
+**الحالة:** تمت مطابقة Front Matter لـ144 مقالاً مع سجل التصنيف داخل فرع المراجعة الحالي.
+**المرجع:** `main` بعد دمج PR #202 يحوي 141 مقالاً؛ فرع Performance Monitor/User-ID/Reviews يضيف ثلاثة ملفات مرشحة ليصبح العدد 144 بعد الدمج.
+**النطاق:** جميع ملفات Markdown الـ144 في `content/blog/articles/` على فرع المراجعة.
 
 ## قواعد القرار
 
@@ -25,7 +25,7 @@
 | التجارة الإلكترونية | 17 | 3 |
 | إدارة المحتوى والمنصات | 17 | 3 |
 | التحليلات وقياس الأداء | 14 | 6 |
-| **الإجمالي** | **141** | **20** |
+| **الإجمالي** | **144** | **20** |
 
 > مجموع العجز في المحاور الأقل من 20 هو 20 مقالاً؛ وبعد احتساب تجاوز محور الأمن للهدف بأربعة مقالات تصبح الفجوة الصافية 16 للوصول إلى 160. هذه أرقام تخطيطية لا هدفاً لنشر محتوى حشوي.
 
@@ -228,3 +228,10 @@
 | `2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.md` | أدوات المطورين |
 | `2026-12-20-ga4-consent-mode-v2-implementation-verification.md` | التحليلات وقياس الأداء |
 | `2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.md` | التجارة الإلكترونية |
+
+
+## دفعة 2026-12-20 — Performance Monitor وUser-ID وProduct Reviews
+
+| `2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.md` | أدوات المطورين |
+| `2026-12-20-ga4-user-id-cross-device-measurement-implementation.md` | التحليلات وقياس الأداء |
+| `2026-12-20-woocommerce-product-reviews-moderation-verified-owners.md` | التجارة الإلكترونية |
