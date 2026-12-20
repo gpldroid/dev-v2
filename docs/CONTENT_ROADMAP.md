@@ -234,3 +234,24 @@
 - `2026-12-20-wordpress-rest-api-application-passwords-integration.md`
 
 بعد الدمج يصبح العدد 132، رهناً باجتياز CI والنشر.
+
+
+## نتيجة دفعة PR #199 — XML Sitemap وDNSSEC وWordPress REST API
+
+- دمج PR #199؛ أصبح عدد المقالات 132.
+- Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وGitHub Pages وSmoke Tests وLighthouse: نجاح.
+- Lighthouse الحي: الهاتف 88، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- فُحصت المقالات الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL عند آخر فحص.
+
+## دفعة 2026-12-20 — Pagination وCAA وWordPress Multisite
+
+1. **Pagination SEO:** URL فريد لكل صفحة ترقيم، canonical متوافق، روابط قابلة للزحف، وسياسة للفلاتر؛ يختلف عن Sitemap وSEO audit.
+2. **CAA DNS Records:** تقييد جهات إصدار شهادات TLS، والتحقق من الوراثة وسلاسل CNAME؛ يختلف عن DNSSEC.
+3. **WordPress Multisite:** تخطيط الشبكة واختيار subdomains/subdirectories ومشاركة الموارد وإدارة Network Admin؛ يختلف عن REST API وRoles.
+
+الملفات:
+- `2026-12-20-google-seo-pagination-canonical-archive-pages.md`
+- `2026-12-20-caa-dns-record-certificate-issuance-controls.md`
+- `2026-12-20-wordpress-multisite-network-architecture-setup.md`
+
+بعد الدمج يرتفع العدد من 132 إلى 135، رهناً باجتياز CI والنشر.
