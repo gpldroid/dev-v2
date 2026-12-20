@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `9f35a9defa3ddcda6c895710d027822fbd70d855` على `main` بعد PR #207؛ النشر وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — commit `8aaf6d610d0fc978e9fde8409e4eec90d2435e9e` على `main` بعد PR #208؛ النشر وفحوص ما بعد النشر ناجحة.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,7 +15,7 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #206 ناجحة؛ تحقق النشر الحي بعد الدمج جارٍ. |
-| المحتوى | 156 مقالاً | ثمانية محاور تحريرية؛ PR #207 آخر دفعة مدمجة ومنشورة. |
+| المحتوى | 159 مقالاً | ثمانية محاور تحريرية؛ PR #208 آخر دفعة مدمجة؛ تحقق النشر بعد الدمج جارٍ. |
 
 ## تصنيفات المقالات
 
@@ -32,18 +32,18 @@
 - PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
 - PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
 - PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.
-- PR #207 أضاف GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments.
+- PR #207 أضاف GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments.\n- PR #208 أضاف Chrome DevTools Application وWordPress Child Themes وGA4 Data API.
 - التوزيع الحالي: تطوير الويب 20، أدوات المطورين 18، SEO 18، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 19، إدارة المحتوى 19، التحليلات 17.
 
-## آخر فحوص PR #207 والنشر الحي
+## آخر فحوص PR #208
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + Smoke Tests | [50568426126](https://github.com/gpldroid/dev-v2/actions/runs/50568426126) | نجاح |
-| Site Quality | [50568426161](https://github.com/gpldroid/dev-v2/actions/runs/50568426161) | نجاح |
+| Hugo build + GitHub Pages deployment + Smoke Tests | [50569517945](https://github.com/gpldroid/dev-v2/actions/runs/50569517945) | نجاح |
+| Site Quality | [50569517972](https://github.com/gpldroid/dev-v2/actions/runs/50569517972) | نجاح |
 | Create release | [50568426244](https://github.com/gpldroid/dev-v2/actions/runs/50568426244) | نجاح |
 
-### نتائج Lighthouse في PR #207
+### نتائج Lighthouse في PR #208
 
 | الفئة | الهاتف | الحاسوب |
 |---|---:|---:|
@@ -54,7 +54,7 @@
 
 - الهاتف: وسيط الأداء من ثلاث قياسات (68، 76، 76)؛ CLS 0.
 - الحاسوب: الأداء 98؛ CLS 0.
-- اجتازت فحوص النشر الحي 45 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
+- اجتازت فحوص النشر الحي 48 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
 - اجتازت جميع حدود Lighthouse المطلوبة؛ نتيجة الهاتف أقل من القياس السابق وتستحق المراقبة في الدفعات التالية.
 
 ## إصلاحات الوصول والنشر والأداء
@@ -80,4 +80,4 @@
 - GA4 Custom Channel Groups وتصنيف مصادر الزيارات.
 - Search Console Regex Filters لتحليل Queries وPages.
 - WooCommerce Cart Fragments وMini Cart Performance.
-- العدد على `main`: 156؛ يصبح 159 بعد الدمج والنشر فقط.
+- العدد على `main`: 159؛ يصبح 162 بعد الدمج والنشر فقط.
