@@ -28,19 +28,19 @@
 فرع المراجعة: `content/devtools-performance-monitor-ga4-cross-domain-woocommerce-reviews`
 
 1. Chrome DevTools Performance Monitor ومؤشرات CPU/DOM/JS heap.
-2. GA4 Cross-Domain Measurement وUnwanted Referrals.
+2. GA4 User-ID وربط المستخدم عبر الأجهزة.
 3. WooCommerce Product Reviews وVerified Owner.
 
 بعد الدمج يرتفع العدد من 141 إلى 144. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
 
 ## أولويات المحاور على main
 
-- أدوات المطورين: 16 من 20.
+- أدوات المطورين: 15 من 20.
 - SEO: 17 من 20.
 - البنية التحتية: 19 من 20.
-- التجارة الإلكترونية: 17 من 20.
+- التجارة الإلكترونية: 16 من 20.
 - إدارة المحتوى: 17 من 20.
-- التحليلات وقياس الأداء: 14 من 20.
+- التحليلات وقياس الأداء: 13 من 20.
 
 ## قواعد التنفيذ
 
