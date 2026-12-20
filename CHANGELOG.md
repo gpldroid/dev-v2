@@ -1,3 +1,10 @@
+## [2026-12-20] — نشر PR #198 وفحص Search Console
+
+- تأكد نشر 129 مقالاً على الموقع بعد نجاح Hugo وGitHub Pages وSmoke Tests.
+- Lighthouse الحي: الهاتف 89، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100.
+- فُحصت المقالات الثلاثة من PR #198 عبر Search Console؛ Google لم يتعرف عليها عند آخر URL Inspection.
+- Search Console ما زالت تعرض sitemap.php القديمة فقط؛ إرسال sitemap.xml يظل إجراءً يدوياً مطلوباً من مالك الموقع.
+
 ## [2026-12-20] — PR #198 وأدلة XML Sitemap وDNSSEC وWordPress REST API
 
 - دمج PR #198 وإضافة ثلاثة أدلة: Chrome DevTools Coverage، GA4 Custom Dimensions/Metrics، وWooCommerce Coupon Restrictions/Usage Limits.
