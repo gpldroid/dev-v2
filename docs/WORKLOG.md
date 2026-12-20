@@ -1,3 +1,16 @@
+## 2026-12-20 — نشر PR #198 والتحقق من Search Console
+
+- دمج PR #198 إلى main بالـ commit `79a31f78f22b53fd6ebb366ff823ad47dad68e6b`.
+- Site Quality run 50559216389: نجاح.
+- Hugo build وtaxonomy/archive وSEO/JSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests وLighthouse run 50559216424: نجاح.
+- Lighthouse الحي: الهاتف أداء 89، الحاسوب 99؛ الوصول وأفضل الممارسات وSEO = 100.
+- الهاتف: FCP 1.8s، LCP 3.7s، TBT 50ms، CLS 0، Speed Index 2.4s.
+- الحاسوب: FCP 0.5s، LCP 1.0s، TBT 0ms، CLS 0، Speed Index 0.7s.
+- فُحصت مقالات PR #198 الثلاثة في Search Console؛ Google لم يتعرف على عناوين URL بعد، وحالات robots/fetch/indexing غير محددة.
+- إجمالي صفحات PR #190 وPR #192 وPR #197 وPR #198 المفحوصة: 12؛ Google لم يتعرف عليها بعد.
+- Search Console ما زالت تعرض sitemap.php القديمة فقط؛ يلزم إرسال sitemap.xml يدوياً من مالك الموقع.
+- إعداد دفعة جديدة: XML Sitemap validation، DNSSEC/DS records، WordPress REST API Application Passwords.
+
 ## 2026-12-20 — دمج PR #198 وإعداد دفعة جديدة
 
 - دمج PR #198 إلى main بالـ commit `79a31f78f22b53fd6ebb366ff823ad47dad68e6b`.
