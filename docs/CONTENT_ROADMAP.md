@@ -441,3 +441,26 @@
 - `2026-12-20-ga4-data-api-quotas-report-optimization.md`
 
 بعد الدمج يرتفع العدد من 156 إلى 159.
+
+
+## نتيجة PR #208 — Application Panel وChild Themes وGA4 Data API
+
+- دمج PR #208 بالـ commit `8aaf6d610d0fc978e9fde8409e4eec90d2435e9e`; أصبح العدد 159 مقالاً على main.
+- Site Quality run 50569517972: نجاح.
+- Hugo build run 50569517945: نجاح، بما يشمل التحقق من اكتشاف 159 مقالاً في أرشيف المدونة.
+- Lighthouse في PR: الهاتف median 76 (76/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Cloudflare Workers Builds: نجاح.
+- GitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج كانت في قائمة الانتظار عند إعداد هذه الدفعة.
+
+## دفعة 2026-12-20 — Reporting Identity وClicks vs Sessions وStock Reservations
+
+1. **GA4 Reporting Identity:** مقارنة Blended وObserved وDevice-Based، وفهم User-ID وDevice ID وModeling وData Thresholds؛ يختلف عن User-ID implementation وحده.
+2. **Search Console Clicks vs GA4 Sessions:** مطابقة تعريف المقاييس والفترة الزمنية وTimezone وCanonical وConsent؛ يختلف عن Regex query analysis.
+3. **WooCommerce Stock Reservations:** ضبط Hold Stock وBackorders وLow Stock Threshold والإشعارات ومنع Overselling؛ يختلف عن إدارة المنتجات المتغيرة وHPOS.
+
+الملفات:
+- `2026-12-20-ga4-reporting-identity-blended-observed-device.md`
+- `2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation.md`
+- `2026-12-20-woocommerce-stock-reservations-backorders-management.md`
+
+بعد الدمج يرتفع العدد من 159 إلى 162.
