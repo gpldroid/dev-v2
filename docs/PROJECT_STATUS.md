@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `8aaf6d610d0fc978e9fde8409e4eec90d2435e9e` على `main` بعد PR #208؛ النشر وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — commit `b6424c332afd30f47658267a33e44d1492ee6ec6` على `main` بعد PR #209؛ النشر وفحوص ما بعد النشر ناجحة.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,7 +15,7 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #206 ناجحة؛ تحقق النشر الحي بعد الدمج جارٍ. |
-| المحتوى | 159 مقالاً | ثمانية محاور تحريرية؛ PR #208 آخر دفعة مدمجة ومنشورة. |
+| المحتوى | 162 مقالاً | ثمانية محاور تحريرية؛ PR #209 آخر دفعة مدمجة ومنشورة. |
 
 ## تصنيفات المقالات
 
@@ -33,15 +33,15 @@
 - PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
 - PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.
 - PR #207 أضاف GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments.
-- PR #208 أضاف Chrome DevTools Application وWordPress Child Themes وGA4 Data API.
+- PR #208 أضاف Chrome DevTools Application وWordPress Child Themes وGA4 Data API.\n- PR #209 أضاف GA4 Reporting Identity وSearch Console Clicks vs Sessions وWooCommerce Stock Management.
 - التوزيع الحالي: تطوير الويب 20، أدوات المطورين 18، SEO 18، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 19، إدارة المحتوى 19، التحليلات 17.
 
-## آخر فحوص PR #208 والنشر الحي
+## آخر فحوص PR #209 والنشر الحي
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + Smoke Tests | [50569517945](https://github.com/gpldroid/dev-v2/actions/runs/50569517945) | نجاح |
-| Site Quality | [50569517972](https://github.com/gpldroid/dev-v2/actions/runs/50569517972) | نجاح |
+| Hugo build + GitHub Pages deployment + Smoke Tests | [50570248040](https://github.com/gpldroid/dev-v2/actions/runs/50570248040) | نجاح |
+| Site Quality | [50570248123](https://github.com/gpldroid/dev-v2/actions/runs/50570248123) | نجاح |
 | Create release | [50568426244](https://github.com/gpldroid/dev-v2/actions/runs/50568426244) | نجاح |
 
 ### نتائج Lighthouse بعد PR #208
@@ -55,7 +55,7 @@
 
 - الهاتف: وسيط الأداء من ثلاث قياسات (68، 76، 76)؛ CLS 0.
 - الحاسوب: الأداء 98؛ CLS 0.
-- اجتازت فحوص النشر الحي 48 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
+- اجتازت فحوص النشر الحي 51 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
 - اجتازت جميع حدود Lighthouse المطلوبة؛ نتيجة الهاتف أقل من القياس السابق وتستحق المراقبة في الدفعات التالية.
 
 ## إصلاحات الوصول والنشر والأداء
