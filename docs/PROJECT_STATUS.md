@@ -15,11 +15,11 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #206 ناجحة؛ تحقق النشر الحي بعد الدمج جارٍ. |
-| المحتوى | 153 مقالاً | ثمانية محاور تحريرية؛ PR #206 آخر دفعة مدمجة؛ تحقق النشر بعد الدمج جارٍ. |
+| المحتوى | 153 مقالاً | ثمانية محاور تحريرية؛ PR #206 آخر دفعة مدمجة ومنشورة. |
 
 ## تصنيفات المقالات
 
-- تضم `main` حالياً 150 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
+- تضم `main` حالياً 153 مقالاً في ثمانية محاور، ولكل مقال تصنيف رئيسي واحد.
 - PR #192 أضاف hreflang وHTTP Cache-Control/ETag وصور WordPress المتجاوبة.
 - PR #194 أضاف أدلة Core Web Vitals: INP وLCP وCLS.
 - PR #197 أضاف GA4 DebugView وWooCommerce Shipping Zones وWordPress Roles/Capabilities.
@@ -30,10 +30,11 @@
 - PR #202 أضاف Chrome DevTools Heap Snapshots وGA4 Consent Mode v2 وWooCommerce Order Emails.
 - PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.
 - PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
-- PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.\n- PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.
-- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 17، SEO 18، البنية التحتية 19، الأمن 24، التجارة الإلكترونية 18، إدارة المحتوى 18، التحليلات 16.
+- PR #205 أضاف GA4 Audiences وGoogle Crawl Budget وWooCommerce HPOS.
+- PR #206 أضاف Chrome DevTools Rendering وHTTP/3 وWordPress WP-Cron.
+- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 18، SEO 18، البنية التحتية 20، الأمن 24، التجارة الإلكترونية 19، إدارة المحتوى 19، التحليلات 17.
 
-## آخر فحوص PR #206
+## آخر فحوص PR #206 والنشر الحي
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
