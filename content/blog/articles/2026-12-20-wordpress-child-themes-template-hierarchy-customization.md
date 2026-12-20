@@ -1,5 +1,5 @@
 ---
-date: "2026-12-20T02:11:00+00:00"
+date: "2026-12-20T00:00:00+00:00"
 title: "إنشاء WordPress Child Theme وتخصيص Template Hierarchy بأمان"
 description: "أنشئ Child Theme قابلاً للتحديث، واضبط style.css وfunctions.php وtheme.json، وافهم أولوية القوالب في Classic وBlock Themes."
 url: "/blog/articles/2026-12-20-wordpress-child-themes-template-hierarchy-customization.html"
