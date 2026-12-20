@@ -141,11 +141,11 @@ future_article_urls: set[str] = set()
 alias_article_urls: set[str] = set()
 for article in markdown_articles:
     raw = article.read_text(encoding="utf-8")
-    aliases_match = re.search(r"(?ms)^aliases:\\s*\\n(.*?)(?=^[A-Za-z_][\\w-]*:|\\Z)", raw)
+    aliases_match = re.search(r"(?ms)^aliases:\s*\n(.*?)(?=^[A-Za-z_][\w-]*:|\Z)", raw)
     if aliases_match:
         alias_article_urls.update(
             value.rstrip("/")
-            for value in re.findall(r"""(?m)^\\s*-\\s*["']([^"']+)["']\\s*$""", aliases_match.group(1))
+            for value in re.findall(r"""(?m)^\s*-\s*["']([^"']+)["']\s*$""", aliases_match.group(1))
         )
     date_match = re.search(r'^date:\s*["\']?([^"\'\n]+)', raw, re.MULTILINE)
     url_match = re.search(r'^url:\s*["\']([^"\']+)["\']', raw, re.MULTILINE)
