@@ -3,12 +3,12 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: 8aaf6d610d0fc978e9fde8409e4eec90d2435e9e
+آخر commit على main عند إعداد هذا التحديث: 549a50833c2b2bce6e9faa3f5061e3a0ed3d6f2d
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 159 مقالاً على main في ثمانية محاور بعد دمج PR #208.
+- 164 مقالاً على main في ثمانية محاور قبل دمج تحديث Lighthouse CI.
 - Site Quality run 50569517972: نجاح.
 - Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50569517945: نجاح.
 - Create initial release run 50569517923: نجاح.
@@ -26,22 +26,22 @@
 
 ## دفعة المحتوى الحالية
 
-فرع المراجعة: `content/ga4-reporting-identity-gsc-clicks-vs-sessions-woocommerce-stock`
+فرع المراجعة الموحد: `content/pr210-rebased-consolidated`
 
-1. GA4 Reporting Identity: Blended وObserved وDevice-Based وData Thresholds.
-2. Search Console Clicks vs GA4 Sessions: التوقيت والنطاق وCanonical وConsent.
-3. WooCommerce Stock Management وHold Stock وBackorders وOverselling.
+1. إضافة دليل Lighthouse CI وPerformance Budgets إلى أدوات المطورين.
+2. الحفاظ على مسار GA4 Measurement Protocol المقترح في PR #210 كـ alias للمقال الموجود، لتجنب تكرار المحتوى.
 
-بعد الدمج يرتفع العدد من 159 إلى 162. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
+العدد المتوقع بعد الدمج 165 مقالاً: أدوات المطورين 21، الأمن 24، وبقية المحاور 20 لكل محور. لا يتم الدمج قبل نجاح CI على الفرع الموحد.
 
 ## أولويات المحاور على main
 
-- أدوات المطورين: 19 من 20.
-- SEO: 19 من 20.
-- البنية التحتية: 20 من 20.
-- التجارة الإلكترونية: 19 من 20.
-- إدارة المحتوى: 20 من 20.
-- التحليلات وقياس الأداء: 18 من 20.
+- أدوات المطورين: 20 على main، و21 بعد إضافة Lighthouse CI.
+- SEO: 20.
+- البنية التحتية: 20.
+- الأمن: 24.
+- التجارة الإلكترونية: 20.
+- إدارة المحتوى: 20.
+- التحليلات وقياس الأداء: 20.
 
 ## قواعد التنفيذ
 
