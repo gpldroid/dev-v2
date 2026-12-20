@@ -3,18 +3,18 @@
 آخر تحديث: 2026-12-20
 المستودع: https://github.com/gpldroid/dev-v2
 الفرع الأساسي: main
-آخر commit منشور: 4e37bbbc7422729242af2adf417f262e8941a7f5
+آخر commit منشور: 9298c7297bf891c31dead2c61303e3a86d8d1b9b
 الموقع: https://larache.xyz/
 
 ## الحالة الحالية
 
-- 141 مقالاً على main في ثمانية محاور بعد دمج PR #202.
-- Hugo build وGitHub Pages deployment وSmoke Tests run 50562109682 نجحت.
-- Site Quality run 50562109937 نجح.
-- Create release run 50562109751 نجح.
-- Lighthouse الحي: الهاتف أداء 86، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100.
-- فحوص النشر تحققت من 30 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
-- فُحصت 24 صفحة من PR #190 وPR #192 وPR #197 إلى PR #202 في Search Console؛ Google لم يتعرف عليها بعد.
+- 144 مقالاً على main في ثمانية محاور بعد دمج PR #203.
+- Hugo build وGitHub Pages deployment وSmoke Tests run 50563204275 نجحت.
+- Site Quality run 50563204262 نجح.
+- Create release run 50563204293 نجح.
+- Lighthouse الحي: الهاتف أداء 79، الحاسوب 98؛ الوصول وأفضل الممارسات وSEO = 100. الهاتف LCP 4.0s وTBT 300ms، الحاسوب LCP 1.0s وTBT 0ms.
+- فحوص النشر تحققت من 33 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- فُحصت 27 صفحة من PR #190 وPR #192 وPR #197 إلى PR #203 في Search Console؛ Google لم يتعرف عليها بعد.
 
 ## Google Search Console
 
@@ -25,22 +25,22 @@
 
 ## دفعة المحتوى الحالية
 
-فرع المراجعة: `content/devtools-performance-monitor-ga4-cross-domain-woocommerce-reviews`
+فرع المراجعة: `content/devtools-recorder-ga4-attribution-wordpress-cpt`
 
-1. Chrome DevTools Performance Monitor ومؤشرات CPU/DOM/JS heap.
-2. GA4 User-ID وربط المستخدم عبر الأجهزة.
-3. WooCommerce Product Reviews وVerified Owner.
+1. Chrome DevTools Recorder لتسجيل وإعادة تشغيل User Flows.
+2. GA4 Attribution Models وKey Event Credit.
+3. WordPress Custom Post Types وTaxonomies.
 
-بعد الدمج يرتفع العدد من 141 إلى 144. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
+بعد الدمج يرتفع العدد من 144 إلى 147. يجب انتظار Site Quality وHugo والتصنيف والأرشيف وSEO/JSON-LD وAccessibility وLighthouse قبل الدمج.
 
 ## أولويات المحاور على main
 
-- أدوات المطورين: 15 من 20.
+- أدوات المطورين: 16 من 20.
 - SEO: 17 من 20.
 - البنية التحتية: 19 من 20.
-- التجارة الإلكترونية: 16 من 20.
+- التجارة الإلكترونية: 17 من 20.
 - إدارة المحتوى: 17 من 20.
-- التحليلات وقياس الأداء: 13 من 20.
+- التحليلات وقياس الأداء: 14 من 20.
 
 ## قواعد التنفيذ
 
@@ -55,8 +55,8 @@
 
 ## مراجع
 
-- [PR #202](https://github.com/gpldroid/dev-v2/pull/202)
-- [Hugo build والنشر](https://github.com/gpldroid/dev-v2/actions/runs/50562109682)
-- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50562109937)
+- [PR #203](https://github.com/gpldroid/dev-v2/pull/203)
+- [Hugo build والنشر](https://github.com/gpldroid/dev-v2/actions/runs/50563204275)
+- [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50563204262)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)

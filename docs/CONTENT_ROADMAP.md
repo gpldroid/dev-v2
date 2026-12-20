@@ -310,3 +310,25 @@
 - `2026-12-20-woocommerce-product-reviews-moderation-verified-owners.md`
 
 بعد الدمج يرتفع العدد من 141 إلى 144.
+
+
+## نتيجة دفعة PR #203 — Performance Monitor وUser-ID وProduct Reviews
+
+- دمج PR #203؛ أصبح عدد المقالات 144.
+- Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وGitHub Pages deployment وSmoke Tests: نجاح.
+- Smoke Tests تحققت من 33 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف 79، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- فُحصت المقالات الثلاثة عبر Search Console؛ Google لم يتعرف على عناوين URL عند آخر فحص.
+
+## دفعة 2026-12-20 — Recorder وAttribution وCustom Post Types
+
+1. **Chrome DevTools Recorder:** تسجيل وإعادة تشغيل رحلات المستخدم، تعديل المحددات وإضافة Assertions وتصدير Puppeteer؛ يختلف عن Playwright وPerformance Monitor.
+2. **GA4 Attribution:** مقارنة Data-Driven وLast Click وضبط القنوات وLookback Window؛ يختلف عن UTM وCross-Domain وUser-ID.
+3. **WordPress Custom Post Types/Taxonomies:** بناء نموذج محتوى مستقل عبر register_post_type وregister_taxonomy، مع REST API والقوالب والصلاحيات؛ يختلف عن Multisite وRoles.
+
+الملفات:
+- `2026-12-20-chrome-devtools-recorder-user-flow-replay.md`
+- `2026-12-20-ga4-attribution-models-key-event-credit.md`
+- `2026-12-20-wordpress-custom-post-types-taxonomies-development.md`
+
+بعد الدمج يرتفع العدد من 144 إلى 147.
