@@ -392,3 +392,25 @@
 - `2026-12-20-wordpress-cron-scheduling-reliable-jobs.md`
 
 بعد الدمج يرتفع العدد من 150 إلى 153.
+
+
+## نتيجة PR #206 — Rendering وHTTP/3 وWP-Cron
+
+- دمج PR #206 بالـ commit `3dbe00d7f092afe2a22500568c76a2541de8e13a`; أصبح العدد 153 مقالاً على main.
+- Site Quality run 50567721062: قيد التنفيذ عند تحديث هذا السجل.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse run 50567721027: قيد التنفيذ بعد الدمج.
+- فحوص PR: Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds نجحت.
+- Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+
+## دفعة 2026-12-20 — GA4 Channel Groups وSearch Console Regex وCart Fragments
+
+1. **GA4 Custom Channel Groups:** تصميم قواعد تصنيف مصادر الزيارات، وترتيب القنوات، وفهم أثر Primary Channel Group؛ يختلف عن Attribution وUTM.
+2. **Search Console Regex Filters:** استخدام RE2 لتجميع Queries وPages وفصل Brand/Non-Brand وتحليل المجلدات؛ يختلف عن Sitemap وCrawl Budget.
+3. **WooCommerce Cart Fragments:** تشخيص wc-cart-fragments وget_refreshed_fragments وتحسين Mini Cart وCache؛ يختلف عن HPOS وإدارة الطلبات.
+
+الملفات:
+- `2026-12-20-ga4-custom-channel-groups-traffic-classification.md`
+- `2026-12-20-search-console-regex-filters-query-page-analysis.md`
+- `2026-12-20-woocommerce-cart-fragments-mini-cart-performance.md`
+
+بعد الدمج يرتفع العدد من 153 إلى 156.
