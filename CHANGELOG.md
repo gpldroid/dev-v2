@@ -3,7 +3,7 @@
 - دمج ثلاثة أدلة عن Chrome DevTools Application وWordPress Child Themes وGA4 Data API؛ أصبح العدد 159.
 - Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds في PR: نجاح.
 - Lighthouse في PR: الهاتف median 76 (76/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
-- GitHub Pages deployment بعد الدمج في قائمة الانتظار.
+- Site Quality وGitHub Pages deployment وSmoke Tests وCloudflare Workers Builds: نجاح.\n- Smoke Tests تحققت من 48 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.\n- Lighthouse الحي: الهاتف median 77 (77/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 
 ## [2026-12-20] — دمج PR #207
 
