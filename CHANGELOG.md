@@ -3,7 +3,9 @@
 - دمج ثلاثة أدلة عن GA4 Custom Channel Groups وSearch Console Regex وWooCommerce Cart Fragments؛ أصبح العدد 156.
 - Site Quality وHugo وtaxonomy/archive وSEO/JSON-LD وAccessibility وLighthouse وCloudflare Workers Builds في PR: نجاح.
 - Lighthouse في PR: الهاتف median 76 (77/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
-- Site Quality وGitHub Pages deployment وSmoke Tests وCloudflare Workers Builds: نجاح.\n- Smoke Tests تحققت من 45 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.\n- Lighthouse الحي: الهاتف median 76 (68/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
+- Site Quality وGitHub Pages deployment وSmoke Tests وCloudflare Workers Builds: نجاح.
+- Smoke Tests تحققت من 45 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.
+- Lighthouse الحي: الهاتف median 76 (68/76/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 
 ## [2026-12-20] — دمج PR #206
 
