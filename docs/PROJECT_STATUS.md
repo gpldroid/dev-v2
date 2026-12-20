@@ -1,6 +1,6 @@
 # حالة المشروع — Project Status
 
-**آخر تحديث:** 2026-12-20 — commit `9298c7297bf891c31dead2c61303e3a86d8d1b9b` على `main` بعد PR #203؛ النشر وفحوص ما بعد النشر ناجحة.  
+**آخر تحديث:** 2026-12-20 — commit `293ec13ac80ab2f3bda9277864d245acc866b5bc` على `main` بعد PR #204؛ النشر وفحوص ما بعد النشر ناجحة.  
 **المستودع:** gpldroid/dev-v2  
 **الفرع الأساسي:** main  
 **النطاق:** https://larache.xyz/
@@ -15,7 +15,7 @@
 | لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت بعد PR #203. |
-| المحتوى | 144 مقالاً | ثمانية محاور تحريرية؛ PR #203 آخر دفعة مدمجة. |
+| المحتوى | 147 مقالاً | ثمانية محاور تحريرية؛ PR #203 آخر دفعة مدمجة. |
 
 ## تصنيفات المقالات
 
@@ -28,16 +28,16 @@
 - PR #200 أضاف Pagination SEO وCAA وWordPress Multisite.
 - PR #201 أضاف Chrome DevTools Local Overrides وGA4 Data Retention وWooCommerce Product CSV.
 - PR #202 أضاف Chrome DevTools Heap Snapshots وGA4 Consent Mode v2 وWooCommerce Order Emails.
-- PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.
-- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 16، SEO 17، البنية التحتية 19، الأمن 24، التجارة الإلكترونية 17، إدارة المحتوى 17، التحليلات 14.
+- PR #203 أضاف Chrome DevTools Performance Monitor وGA4 User-ID وWooCommerce Product Reviews.\n- PR #204 أضاف Chrome DevTools Recorder وGA4 Attribution Models وWordPress Custom Post Types.
+- التوزيع الحالي: تطوير الويب 20، أدوات المطورين 17، SEO 17، البنية التحتية 19، الأمن 24، التجارة الإلكترونية 17، إدارة المحتوى 18، التحليلات 15.
 
-## آخر فحوص PR #203 والنشر
+## آخر فحوص PR #204 والنشر
 
 | الفحص | Run | النتيجة |
 |---|---:|---|
-| Hugo build + GitHub Pages deployment + Smoke Tests | [50563204275](https://github.com/gpldroid/dev-v2/actions/runs/50563204275) | نجاح |
-| Site Quality | [50563204262](https://github.com/gpldroid/dev-v2/actions/runs/50563204262) | نجاح |
-| Create release | [50563204293](https://github.com/gpldroid/dev-v2/actions/runs/50563204293) | نجاح |
+| Hugo build + GitHub Pages deployment + Smoke Tests | [50565917628](https://github.com/gpldroid/dev-v2/actions/runs/50563204275) | نجاح |
+| Site Quality | [50565917751](https://github.com/gpldroid/dev-v2/actions/runs/50563204262) | نجاح |
+| Create release | [50565917709](https://github.com/gpldroid/dev-v2/actions/runs/50563204293) | نجاح |
 
 ### نتائج Lighthouse على النطاق الحي بعد PR #203
 
@@ -50,7 +50,7 @@
 
 - الهاتف: LCP 4.0s، TBT 300ms؛ CLS 0.
 - الحاسوب: LCP 1.0s، TBT 0ms؛ CLS 0.
-- اجتازت فحوص النشر الحي 33 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
+- اجتازت فحوص النشر الحي 36 مسار مقال حديث، إلى جانب Sitemap والأرشيف وصفحات الأدوات.
 - اجتازت جميع حدود Lighthouse المطلوبة؛ نتيجة الهاتف أقل من القياس السابق وتستحق المراقبة في الدفعات التالية.
 
 ## إصلاحات الوصول والنشر والأداء
