@@ -59,6 +59,7 @@ function acme_register_course_post_type(): void
         'has_archive' => true,
         'rewrite' => ['slug' => 'courses'],
         'show_in_rest' => true,
+        'taxonomies' => ['acme_course_level'],
         'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'revisions'],
     ]);
 }
