@@ -364,7 +364,7 @@
 - Hugo build run 50566426379: نجاح، بما يشمل توليد الأغلفة، taxonomy/archive aliases، SEO/JSON-LD، Accessibility ورفع Pages artifact.
 - Lighthouse في PR: الهاتف median 76 (64/76/77)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 - Cloudflare Workers Builds: نجاح.
-- نشر GitHub Pages بعد الدمج قيد التحقق عبر run 50566671720 عند تحديث هذا السجل.
+- Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse بعد الدمج run 50566671720: نجاح.\n- Smoke Tests تحققت من 39 مسار مقال حديث في Sitemap واستجابة الصفحات وعلامة recommended-title.\n- Lighthouse الحي: الهاتف median 76 (76/77/76)، الحاسوب 98؛ Accessibility وBest Practices وSEO = 100.
 
 ## دفعة 2026-12-20 — Rendering وHTTP/3 وWP-Cron
 
