@@ -61,3 +61,11 @@
 - [Site Quality](https://github.com/gpldroid/dev-v2/actions/runs/50569517972)
 - [Project Status](PROJECT_STATUS.md)
 - [Content Roadmap](CONTENT_ROADMAP.md)
+
+
+## متابعة PR #210 بعد إعادة التسوية
+
+- PR #210 اجتاز Site Quality وHugo build وtaxonomy/archive validation وSEO/JSON-LD وAccessibility وLighthouse على commit `13cce01f7a8210dfba2bb18047c1a79232d9ed90`.
+- تعذر دمجه مباشرة لأن فرعه متباعد عن main ولأن موضوع GA4 Measurement Protocol موجود بالفعل على main.
+- فرع بديل موحد: `content/pr210-rebased-consolidated`؛ يحتفظ بمقال Lighthouse CI، ويضيف alias لمسار GA4 المقترح إلى المقال الأساسي، ويحدث الجرد وسجلات المشروع إلى 165 مقالاً.
+- يجب تشغيل Site Quality وHugo وLighthouse على هذا الفرع قبل الدمج، ثم التحقق من نشر المسارين والـ sitemap.
