@@ -77,16 +77,8 @@ register_activation_hook(
 إخفاء زر من لوحة التحكم ليس حماية كافية؛ يجب التحقق من الصلاحية في الخادم عند تنفيذ العملية نفسها. استخدم `current_user_can()` قبل تنفيذ إجراء حساس. وعند التعامل مع منشور محدد، مرر معرّف المنشور إلى القدرة الوصفية مثل `edit_post` حتى يستطيع WordPress تقييم ملكية المحتوى والقدرات المطلوبة.
 
 ```php
-function larache_update_editorial_note( int $post_id ): void {
-    if ( ! current_user_can( 'edit_post', $post_id ) ) {
-        wp_die(
-            esc_html__( 'You are not allowed to edit this content.', 'larache-editorial' ),
-            '',
-            array( 'response' => 403 )
-        );
-    }
-
-    // Continue only after the authorization check succeeds.
+function larache_can_edit_editorial_post( int $post_id ): bool {
+    return $post_id > 0 && current_user_can( 'edit_post', $post_id );
 }
 ```
 
