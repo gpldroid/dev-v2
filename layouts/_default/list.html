@@ -6,21 +6,6 @@
       {{ with .Description }}<p class="archive-lead">{{ . }}</p>{{ end }}
     </header>
     {{ if eq .Section "blog" }}
-      <nav class="archive-category-panel" aria-label="تصفح المقالات حسب الموضوع">
-        <div class="archive-category-heading">
-          <h2>تصفّح حسب الموضوع</h2>
-          <p>اختر المجال للوصول مباشرة إلى الشروحات المرتبطة به.</p>
-        </div>
-        <div class="archive-categories">
-          <a class="archive-category-link is-current" href="{{ "/blog/" | relURL }}" aria-current="page">كل المقالات</a>
-          {{ range site.Taxonomies.categories.Alphabetical }}
-            {{ $categoryTitle := lower .Page.Title }}
-            {{ if not (or (eq $categoryTitle "seo") (eq $categoryTitle "geo")) }}
-              <a class="archive-category-link" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
-            {{ end }}
-          {{ end }}
-        </div>
-      </nav>
       <div class="archive-toolbar" role="search" aria-label="البحث في المقالات">
         <label class="archive-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="articleSearch" type="search" placeholder="ابحث في عناوين المقالات ووصفها..." autocomplete="off" aria-label="ابحث في المقالات"></label>
         <label class="archive-sort-label" for="articleSort">ترتيب المقالات</label>
