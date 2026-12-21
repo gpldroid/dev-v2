@@ -166,11 +166,8 @@ jobs:
           python3 .github/scripts/check_lighthouse_thresholds.py --reports lighthouse-reports
 
       - name: Audit recent article pages on mobile
-        env:
-          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          site_url="${PAGES_URL%/}"
           mkdir -p lighthouse-reports/articles
           routes=(
             "/blog/articles/2026-12-21-ai-prompt-injection-defense.html"
@@ -187,7 +184,7 @@ jobs:
           for route in "${routes[@]}"; do
             slug="${route##*/}"
             slug="${slug%.html}"
-            lighthouse "${site_url}${route}" \
+            lighthouse "http://127.0.0.1:4173${route}" \
               --blocked-url-patterns="*googlesyndication.com/*" \
               --blocked-url-patterns="*doubleclick.net/*" \
               --blocked-url-patterns="*googleadservices.com/*" \
