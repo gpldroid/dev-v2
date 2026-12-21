@@ -8,6 +8,7 @@
     {{- $image = . | strings.TrimSpace -}}
   {{- end -}}
 {{- end -}}
+{{- if and (not $image) $page.Params.tool -}}{{ $image = printf "/images/tools/%s.svg" $page.Params.tool }}{{- end -}}
 {{- if not $image -}}{{ with $page.Params.image }}{{ $image = . | strings.TrimSpace }}{{ end }}{{ end -}}
 {{- /* Generated article covers are keyed by the source content filename. This
       fallback keeps Hugo cards working even before generated front matter is
@@ -25,7 +26,7 @@
     {{- $base := strings.TrimSuffix ".webp" $image -}}
     {{- $srcset = printf "%s-480.webp 480w, %s-768.webp 768w, %s 1200w" $base $base $image -}}
   {{- end -}}
-  <div class="{{ $class }}"><img src="{{ $image | relURL }}"{{ with $srcset }} srcset="{{ . | relURL }}" sizes="{{ $sizes }}"{{ end }} alt="{{ $page.Params.image_alt | default (printf "غلاف توضيحي لمقال: %s" $page.Title) }}" width="{{ $page.Params.image_width | default 1200 }}" height="{{ $page.Params.image_height | default 675 }}" loading="{{ $loading }}" decoding="async"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }}></div>
+  <div class="{{ $class }}"><img src="{{ $image | relURL }}"{{ with $srcset }} srcset="{{ . | relURL }}" sizes="{{ $sizes }}"{{ end }} alt="{{ $page.Params.image_alt | default (printf "غلاف توضيحي: %s" $page.Title) }}" width="{{ $page.Params.image_width | default 1200 }}" height="{{ if $page.Params.tool }}630{{ else }}{{ $page.Params.image_height | default 675 }}{{ end }}" loading="{{ $loading }}" decoding="async"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }}></div>
 {{- else -}}
   <div class="{{ $class }} article-cover-placeholder" role="img" aria-label="{{ printf "صورة توضيحية لمقال: %s" $page.Title }}">
     <span class="article-cover-placeholder__mark" aria-hidden="true">LW</span>
