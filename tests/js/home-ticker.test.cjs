@@ -11,7 +11,7 @@ test("latest-articles ticker loops with two identical groups using CSS only", ()
   const app = read("assets/js/app.js");
 
   assert.equal((ticker.match(/class="home-news-group"/g) || []).length, 2);
-  assert.match(css, /\.home-news-track\s*\{[^}]*animation:homeTicker[^}]*\}/);
+  assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:homeTicker[^}]*\}/);
   assert.match(css, /@keyframes homeTicker\s*\{to\s*\{transform:translate3d\(-50%,0,0\)\}\}/);
   assert.doesNotMatch(app, /initNewsTicker|home-news-ready|home-ticker-shift/);
 });
