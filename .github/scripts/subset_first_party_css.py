@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Conservatively remove first-party CSS rules unused by generated HTML or JS."""
+from __future__ import annotations
+
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import sys
+
+import tinycss2
+
+PUBLIC = Path("public")
+CSS_ROOT = PUBLIC / "assets" / "css"
+NESTED_RULE_AT_RULES = {
+    "media", "supports", "container", "layer", "document", "scope",
+    "starting-style",
+}
+CLASS_PATTERN = re.compile(r"(?<![\\w-])\\.([A-Za-z_][A-Za-z0-9_-]*)")
+CLASS_ATTR_PATTERN = re.compile(r"""\\bclass\\s*=\\s*["'`]([^"'`]*)["'`]""", re.I)
+CLASS_ASSIGN_PATTERN = re.compile(r"""\\bclassName?\\s*[:=]\\s*["'`]([^"'`]*)["'`]""", re.I)
+SET_ATTRIBUTE_PATTERN = re.compile(r"""setAttribute\\(\\s*["']class["']\\s*,\\s*["'`]([^"'`]*)["'`]""", re.I)
+CLASS_LIST_PATTERN = re.compile(r"""classList\\.(?:add|remove|toggle|contains)\\(([^)]*)\\)""", re.I)
+STRING_PATTERN = re.compile(r"""["'`]([^"'`]+)["'`]""")
+TOKEN_PATTERN = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
+
+# These state classes may be applied only after a user interaction or by runtime logic.
+SAFE_CLASSES = {
+    "dark", "js", "open", "active", "visible", "hidden", "is-visible",
+    "js-reveal", "scroll-controls", "scroll-control", "is-loading",
+    "is-hidden", "is-open", "needs-choice", "cookie-lock", "is-error",
+    "is-success", "is-active", "selected", "expanded", "collapsed",
+    "modal-open", "no-scroll", "scrolled", "is-sticky", "is-expanded",
+}
+SAFE_PREFIXES = ("is-", "has-", "js-", "state-", "theme-")
+
+
+class ClassCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.classes: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for name, value in attrs:
+            if name.lower() == "class" and value:
+                self.classes.update(value.split())
+
+
+def collect_used_classes() -> set[str]:
+    collector = ClassCollector()
+    html_files = sorted(PUBLIC.rglob("*.html"))
+    if not html_files:
+        raise SystemExit("No generated HTML pages were found; refusing to purge CSS.")
+
+    for path in html_files:
+        try:
+            collector.feed(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError) as exc:
+            raise RuntimeError(f"Cannot scan generated HTML: {path}: {exc}") from exc
+
+    js_root = PUBLIC / "assets" / "js"
+    if js_root.is_dir():
+        for path in sorted(js_root.rglob("*.js")):
+            source = path.read_text(encoding="utf-8", errors="replace")
+            for pattern in (CLASS_ATTR_PATTERN, CLASS_ASSIGN_PATTERN, SET_ATTRIBUTE_PATTERN):
+                for match in pattern.finditer(source):
+                    collector.classes.update(match.group(1).split())
+            for match in CLASS_LIST_PATTERN.finditer(source):
+                for literal in STRING_PATTERN.findall(match.group(1)):
+                    collector.classes.update(TOKEN_PATTERN.findall(literal))
+
+    return collector.classes | SAFE_CLASSES
+
+
+def filter_rules(rules: list, used_classes: set[str]) -> tuple[list, int, int]:
+    kept = []
+    removed = 0
+    examined = 0
+
+    for rule in rules:
+        if rule.type == "qualified-rule":
+            examined += 1
+            selector = tinycss2.serialize(rule.prelude)
+            classes = set(CLASS_PATTERN.findall(selector))
+            if (
+                classes
+                and not classes.intersection(used_classes)
+                and not any(selector_class.startswith(SAFE_PREFIXES) for selector_class in classes)
+                and ":not(" not in selector
+                and ":has(" not in selector
+            ):
+                removed += 1
+                continue
+            kept.append(rule)
+            continue
+
+        if rule.type == "at-rule" and rule.content is not None and rule.lower_at_keyword in NESTED_RULE_AT_RULES:
+            nested = tinycss2.parse_rule_list(
+                rule.content, skip_comments=False, skip_whitespace=False
+            )
+            filtered, nested_removed, nested_examined = filter_rules(nested, used_classes)
+            rule.content = tinycss2.parse_component_value_list(tinycss2.serialize(filtered))
+            removed += nested_removed
+            examined += nested_examined
+            kept.append(rule)
+            continue
+
+        kept.append(rule)
+
+    return kept, removed, examined
+
+
+def main() -> int:
+    if not CSS_ROOT.is_dir():
+        raise SystemExit(f"Generated first-party CSS directory not found: {CSS_ROOT}")
+
+    used_classes = collect_used_classes()
+    css_files = sorted(CSS_ROOT.rglob("*.css"))
+    if not css_files:
+        raise SystemExit("No first-party CSS files were found.")
+
+    total_before = total_after = total_removed = total_examined = 0
+    for path in css_files:
+        original = path.read_text(encoding="utf-8")
+        rules = tinycss2.parse_stylesheet(
+            original, skip_comments=False, skip_whitespace=False
+        )
+        parse_errors = [rule for rule in rules if rule.type == "error"]
+        if parse_errors:
+            raise SystemExit(
+                f"CSS parse errors in {path}: {len(parse_errors)}; refusing to rewrite."
+            )
+
+        filtered, removed, examined = filter_rules(rules, used_classes)
+        optimized = tinycss2.serialize(filtered)
+        if not optimized.strip():
+            raise SystemExit(f"CSS filtering produced an empty file: {path}")
+
+        before = len(original.encode("utf-8"))
+        after = len(optimized.encode("utf-8"))
+        total_before += before
+        total_after += after
+        total_removed += removed
+        total_examined += examined
+        path.write_text(optimized, encoding="utf-8")
+        print(
+            f"{path.relative_to(PUBLIC)}: {before:,} -> {after:,} bytes; "
+            f"removed {removed}/{examined} qualified rules"
+        )
+
+    saved = total_before - total_after
+    percent = (saved / total_before * 100) if total_before else 0
+    print(
+        f"First-party CSS: scanned {len(html_files := list(PUBLIC.rglob('*.html')))} HTML pages, "
+        f"retained {len(used_classes)} runtime classes; removed {total_removed}/{total_examined} "
+        f"qualified rules; saved {saved:,} bytes ({percent:.1f}%)."
+    )
+    if total_after < total_before * 0.25:
+        raise SystemExit(
+            "CSS reduction exceeded the conservative safety limit; refusing to publish."
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
