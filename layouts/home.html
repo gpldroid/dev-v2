@@ -87,7 +87,10 @@
           <h2>التصنيفات</h2>
           <ul>
             {{ range site.Taxonomies.categories.Alphabetical }}
-              <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="home-category-count">{{ .Count }}</span></a></li>
+              {{ $categoryTitle := lower .Page.Title }}
+              {{ if not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo")) }}
+                <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="home-category-count">{{ .Count }}</span></a></li>
+              {{ end }}
             {{ end }}
           </ul>
           <a class="home-side-action home-side-archive" href="{{ "/blog/" | relURL }}">جميع المقالات <span aria-hidden="true">←</span></a>
