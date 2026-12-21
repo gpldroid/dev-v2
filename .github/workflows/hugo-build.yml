@@ -436,8 +436,7 @@ jobs:
             "/blog/articles/2026-12-21-ai-red-teaming-continuous-security-testing.html" \
             "/blog/articles/2026-12-21-account-based-marketing-b2b-abm.html" \
             "/blog/articles/2026-12-21-whatsapp-business-marketing-consent-workflows.html" \
-            "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html"
-          ; do
+            "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${article}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" "recommended-title"
