@@ -1,16 +1,25 @@
 {{ define "main" }}
-  <section class="container section">
-    <header class="section-head">
+  <section class="container section blog-archive-page">
+    <header class="section-head blog-archive-head">
+      <span class="kicker">مكتبة المعرفة</span>
       <h1>{{ .Title }}</h1>
-      {{ with .Description }}<p>{{ . }}</p>{{ end }}
-      {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+      {{ with .Description }}<p class="archive-lead">{{ . }}</p>{{ end }}
     </header>
     {{ if eq .Section "blog" }}
-      <nav class="archive-categories" aria-label="تصفية المقالات حسب التصنيف">
-        <a class="archive-category-link is-current" href="{{ "/blog/" | relURL }}">كل المقالات</a>
-        {{ range site.Taxonomies.categories.Alphabetical }}
-          <a class="archive-category-link" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
-        {{ end }}
+      <nav class="archive-category-panel" aria-label="تصفح المقالات حسب الموضوع">
+        <div class="archive-category-heading">
+          <h2>تصفّح حسب الموضوع</h2>
+          <p>اختر المجال للوصول مباشرة إلى الشروحات المرتبطة به.</p>
+        </div>
+        <div class="archive-categories">
+          <a class="archive-category-link is-current" href="{{ "/blog/" | relURL }}" aria-current="page">كل المقالات</a>
+          {{ range site.Taxonomies.categories.Alphabetical }}
+            {{ $categoryTitle := lower .Page.Title }}
+            {{ if not (or (eq $categoryTitle "seo") (eq $categoryTitle "geo")) }}
+              <a class="archive-category-link" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+            {{ end }}
+          {{ end }}
+        </div>
       </nav>
       <div class="archive-toolbar" role="search" aria-label="البحث في المقالات">
         <label class="archive-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="articleSearch" type="search" placeholder="ابحث في عناوين المقالات ووصفها..." autocomplete="off" aria-label="ابحث في المقالات"></label>
