@@ -134,7 +134,7 @@ def main() -> int:
                 fail(name, "every informative Markdown image needs a meaningful descriptive alt text")
         for image_tag in html_images:
             alt_match = re.search(r"""\balt\s*=\s*["']([^"']*)["']""", image_tag, re.I | re.S)
-            if not alt_match or len(alt_match.group(2).strip()) < 8:
+            if not alt_match or len(alt_match.group(1).strip()) < 8:
                 fail(name, "every informative HTML img needs a meaningful descriptive alt attribute")
 
         lines = body.splitlines()
