@@ -8,7 +8,10 @@
     <nav class="category-cloud" aria-label="تصفح الموقع حسب التصنيف">
       <a class="cloud-tag cloud-tag-featured" href="{{ "/blog/" | relURL }}">جميع المقالات</a>
       {{ range site.Taxonomies.categories.Alphabetical }}
-        <a class="cloud-tag" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="category-count">{{ .Count }}</span></a>
+        {{ $categoryTitle := lower .Page.Title }}
+        {{ if not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo")) }}
+          <a class="cloud-tag" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="category-count">{{ .Count }}</span></a>
+        {{ end }}
       {{ end }}
     </nav>
   </div>
