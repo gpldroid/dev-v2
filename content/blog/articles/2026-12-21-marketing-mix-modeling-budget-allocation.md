@@ -59,7 +59,7 @@ image_alt: "مخطط يوضح مراحل Marketing Mix Modeling من جمع بي
 
 ROAS يقارن قيمة الإيراد المنسوب إلى حملة بإنفاقها، لكنه يتأثر بطريقة الإسناد وتعريف التحويل. أما MMM فيستخدم بيانات مجمعة عبر الزمن لتقدير مساهمة القنوات مع متغيرات أخرى. وتختبر دراسات Incrementality أثر نشاط معين عبر مقارنة مجموعة تعرضت للتدخل بمجموعة مقارنة مناسبة.
 
-هذه الأدوات تكمل بعضها. استخدم [دليل الإعلانات المدفوعة وقياس ROAS](/blog/articles/2026-12-21-paid-advertising-roas-guide.html) لقياس أداء الحملات، وراجع [Retail Media وقياس الأثر الإضافي](/blog/articles/2026-12-21-retail-media-incrementality-measurement.html) لفهم الاختبارات السببية في بيئات تجارة التجزئة. ويمكن أن تبدأ خطة القنوات من [استراتيجية التسويق الرقمي للمشروع الصغير](/blog/articles/2026-12-21-digital-marketing-plan-small-business.html).
+هذه الأدوات تكمل بعضها. استخدم [دليل الإعلانات المدفوعة وقياس ROAS](/blog/articles/2026-12-21-paid-advertising-roas-guide.html) لقياس أداء الحملات، وراجع [Retail Media وقياس الأثر الإضافي](/blog/articles/2026-12-21-retail-media-incrementality-measurement.html) لفهم الاختبارات السببية في بيئات تجارة التجزئة. ويمكن أن تبدأ خطة القنوات من [استراتيجية التسويق الرقمي للمشروع الصغير](/blog/articles/digital-marketing-plan-small-business.html).
 
 ## كيف تتجنب استنتاجات مضللة؟
 
