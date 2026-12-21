@@ -58,6 +58,9 @@ jobs:
       - name: Remove unused Font Awesome icon rules
         run: python3 .github/scripts/subset_fontawesome_css.py
 
+      - name: Remove unused first-party CSS rules
+        run: python3 .github/scripts/subset_first_party_css.py
+
       - name: Minify first-party CSS assets
         run: python3 .github/scripts/minify_css.py
  
