@@ -1,5 +1,5 @@
 ---
-date: "2026-12-21T12:00:00+00:00"
+date: "2026-12-21T00:15:00+00:00"
 title: "GitHub Actions OIDC: نشر آمن دون مفاتيح وصول طويلة الأجل"
 description: "تعرف إلى OpenID Connect في GitHub Actions، وصلاحية id-token، وشروط الثقة، وكيف تقلل أسرار النشر الثابتة."
 url: "/blog/articles/2026-12-21-github-actions-oidc-keyless-deployments.html"
