@@ -351,12 +351,15 @@ for term_page in category_term_pages:
 homepage_path = PUBLIC / "index.html"
 if homepage_path.is_file():
     homepage_html = homepage_path.read_text(encoding="utf-8")
-    actual_homepage_cards = homepage_html.count('class="card article-card"')
-    if actual_homepage_cards != 0:
-        fail(f"homepage: legacy featured article cards must remain removed; found {actual_homepage_cards}")
-    featured_grid_cards = homepage_html.count('class="home-featured-card"')
-    if featured_grid_cards != 8:
-        fail(f"homepage: expected exactly 8 chronological home article cards; found {featured_grid_cards}")
+    featured_grid_cards = homepage_html.count('class="card article-card"')
+    hidden_featured_cards = homepage_html.count('class="discovery-card is-hidden"')
+    initially_visible_featured_cards = featured_grid_cards - hidden_featured_cards
+    if initially_visible_featured_cards != 8:
+        fail(f"homepage: expected exactly 8 initially visible chronological article cards; found {initially_visible_featured_cards}")
+    if featured_grid_cards < 8:
+        fail(f"homepage: expected at least 8 article cards in the full archive grid; found {featured_grid_cards}")
+    if featured_grid_cards > 8 and 'class="discovery-load-more"' not in homepage_html:
+        fail("homepage: load-more button is missing although more than 8 articles are available")
     ticker_position = homepage_html.find('class="home-news global-news-ticker"')
     intro_position = homepage_html.find('class="home-intro"')
     featured_position = homepage_html.find('class="home-featured-section"')

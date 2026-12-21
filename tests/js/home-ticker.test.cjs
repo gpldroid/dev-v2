@@ -23,3 +23,20 @@ test("reduced-motion preference keeps the ticker moving at a slower pace", () =>
   assert.match(reducedMotion, /\.home-news-track\{animation-duration:90s\}/);
   assert.doesNotMatch(reducedMotion, /animation:none|transform:none/);
 });
+
+test("ticker never pauses when a link receives keyboard or touch focus", () => {
+  const css = read("assets/css/latest-articles-ticker.css");
+  assert.doesNotMatch(css, /\.global-news-ticker:focus-within\s+\.home-news-track\s*\{[^}]*animation-play-state\s*:\s*paused/);
+  assert.match(css, /\.home-news-track\s*\{[^}]*animation-play-state\s*:\s*running/);
+});
+
+test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
+  const home = read("layouts/home.html");
+  assert.match(home, /\$featuredArticles := \.RegularPagesRecursive\.ByDate/);
+  assert.match(home, /if lt \$index 8/);
+  assert.match(home, /partial "article-card\.html" \$article/);
+  assert.match(home, /class="discovery-load-more"/);
+  assert.match(home, /اكتشف محتوى الموقع/);
+  assert.match(home, /أقسام الموقع/);
+  assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
+});

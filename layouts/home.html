@@ -15,26 +15,28 @@
 
     {{ $blogSection := site.GetPage "/blog" }}
     {{ with $blogSection }}
-      {{ $featuredArticles := first 8 .RegularPagesRecursive.ByDate }}
+      {{ $featuredArticles := .RegularPagesRecursive.ByDate }}
       {{ if $featuredArticles }}
-        <section class="home-featured-section" aria-labelledby="home-featured-title">
+        <section class="home-featured-section" aria-labelledby="home-featured-title" data-discovery-section>
           <div class="home-featured-heading">
-            <span class="home-eyebrow">من أرشيف الموقع</span>
-            <h2 id="home-featured-title">أحدث المقالات من الأقدم إلى الأحدث</h2>
-            <p>ثمانية مقالات مرتبة زمنياً لمساعدتك على اكتشاف محتوى الموقع.</p>
+            <h2 id="home-featured-title">اكتشف محتوى الموقع</h2>
+            <p>مجموعة من المقالات المتخصصة التي تقدم إرشادات عملية في تطوير المواقع وإدارتها، وتحسين محركات البحث، والذكاء الاصطناعي، وأمن الويب، والتسويق الرقمي، مع حلول وأمثلة تساعدك على تطبيق المعرفة في مشاريعك.</p>
           </div>
-          <div class="home-featured-grid">
-            {{ range $featuredArticles }}
-              <article class="home-featured-card">
-                <a class="home-featured-cover" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "article-cover.html" (dict "page" . "class" "home-featured-image") }}</a>
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
-                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                <p>{{ .Description | default .Summary | plainify | htmlUnescape | truncate 112 }}</p>
-                <a class="home-featured-read" href="{{ .RelPermalink }}">قراءة المقال <span aria-hidden="true">←</span></a>
-              </article>
+          <div class="home-featured-grid homepage-article-grid">
+            {{ range $index, $article := $featuredArticles }}
+              {{ if lt $index 8 }}
+                {{ partial "article-card.html" $article }}
+              {{ else }}
+                <div class="discovery-card is-hidden" aria-hidden="true">{{ partial "article-card.html" $article }}</div>
+              {{ end }}
             {{ end }}
           </div>
-          <a class="home-featured-all" href="{{ "/blog/" | relURL }}">استعراض جميع المقالات</a>
+          {{ if gt (len $featuredArticles) 8 }}
+            <div class="home-featured-actions">
+              <button class="discovery-load-more" type="button"><span>تحميل المزيد</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+              <p class="discovery-status" role="status" aria-live="polite"></p>
+            </div>
+          {{ end }}
         </section>
       {{ end }}
     {{ end }}
@@ -68,7 +70,6 @@
 
       <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
         <nav class="home-side-card home-side-categories" aria-label="أقسام الموقع">
-          <span class="home-eyebrow">استكشف المحتوى</span>
           <h2>أقسام الموقع</h2>
           <ul>
             {{ range site.Taxonomies.categories.Alphabetical }}
