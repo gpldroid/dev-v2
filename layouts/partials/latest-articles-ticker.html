@@ -1,0 +1,24 @@
+{{- $blogSection := site.GetPage "/blog" -}}
+{{- $latest := slice -}}
+{{- with $blogSection -}}
+  {{- $latest = first 6 .RegularPagesRecursive.ByDate.Reverse -}}
+{{- end -}}
+{{- with $latest }}
+<section class="home-news global-news-ticker" aria-label="أحدث المقالات">
+  <div class="home-news-label"><span class="home-live-dot" aria-hidden="true"></span><span>آخر المقالات</span></div>
+  <div class="home-news-window">
+    <div class="home-news-track">
+      <div class="home-news-group">
+        {{- range . }}
+          <a class="home-news-item" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time><span>{{ .Title }}</span></a>
+        {{- end }}
+      </div>
+      <div class="home-news-group" aria-hidden="true">
+        {{- range . }}
+          <span class="home-news-item"><time>{{ .Date.Format "02/01/2006" }}</time><span>{{ .Title }}</span></span>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}

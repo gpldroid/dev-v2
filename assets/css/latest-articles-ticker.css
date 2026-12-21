@@ -1,0 +1,18 @@
+/* Global latest-articles ticker: shared by every page using the base layout. */
+.global-news-ticker{display:flex;align-items:stretch;gap:0;margin:12px auto 28px;width:min(100% - 32px,1200px);min-height:58px;border:1px solid var(--home-line,rgba(212,175,55,.22));border-radius:14px;overflow:hidden;background:linear-gradient(100deg,#15120a,#0d0d0d 42%,#15120a);box-shadow:0 10px 28px rgba(0,0,0,.24)}
+.global-news-ticker .home-news-label{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:0 18px;background:linear-gradient(135deg,#8d6b18,#d4af37);color:#090909;font-weight:900;white-space:nowrap}
+.global-news-ticker .home-live-dot{width:8px;height:8px;border-radius:50%;background:#111;box-shadow:0 0 0 4px rgba(0,0,0,.13)}
+.global-news-ticker .home-news-window{position:relative;min-width:0;overflow:hidden;display:flex;align-items:center;direction:ltr;isolation:isolate}
+.global-news-ticker .home-news-window:before,.global-news-ticker .home-news-window:after{content:'';position:absolute;z-index:2;top:0;bottom:0;width:34px;pointer-events:none}
+.global-news-ticker .home-news-window:before{left:0;background:linear-gradient(90deg,#0d0d0d,transparent)}
+.global-news-ticker .home-news-window:after{right:0;background:linear-gradient(270deg,#0d0d0d,transparent)}
+.global-news-ticker .home-news-track{display:flex;align-items:center;width:max-content;flex:0 0 auto;animation:homeTicker 42s linear infinite;backface-visibility:hidden}
+.global-news-ticker:focus-within .home-news-track{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.global-news-ticker:hover .home-news-track{animation-play-state:paused}}
+.global-news-ticker .home-news-group{display:flex;align-items:center;flex:0 0 auto}
+.global-news-ticker .home-news-item{direction:rtl;display:inline-flex;align-items:center;gap:12px;padding:12px 22px;color:#f5f5f5;white-space:nowrap;border-inline-end:1px solid rgba(212,175,55,.17);font-size:.92rem;text-decoration:none;transition:color .2s ease,background .2s ease}
+.global-news-ticker .home-news-item:hover{background:rgba(212,175,55,.07);color:#f0d477}
+.global-news-ticker .home-news-item time{font-size:.75rem;color:#d4af37;font-variant-numeric:tabular-nums}
+@keyframes homeTicker{to{transform:translate3d(-50%,0,0)}}
+@media(max-width:600px){.global-news-ticker{width:calc(100% - 20px);min-height:52px;margin:10px auto 22px;border-radius:11px}.global-news-ticker .home-news-label{padding:0 12px;font-size:.82rem}.global-news-ticker .home-news-item{gap:8px;padding:10px 14px;font-size:.82rem}.global-news-ticker .home-news-window:before,.global-news-ticker .home-news-window:after{width:18px}}
+@media(prefers-reduced-motion:reduce){.global-news-ticker .home-news-track{animation:none;transform:none}.global-news-ticker .home-news-group[aria-hidden="true"]{display:none}}
