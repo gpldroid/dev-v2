@@ -351,12 +351,19 @@ for term_page in category_term_pages:
 homepage_path = PUBLIC / "index.html"
 if homepage_path.is_file():
     homepage_html = homepage_path.read_text(encoding="utf-8")
-    expected_homepage_cards = 0
     actual_homepage_cards = homepage_html.count('class="card article-card"')
-    if actual_homepage_cards != expected_homepage_cards:
-        fail(f"homepage: featured article cards must remain removed; found {actual_homepage_cards}")
-    if "home-featured" in homepage_html or "home-featured-title" in homepage_html or "مختارات حديثة" in homepage_html:
-        fail("homepage: removed featured latest-articles section is still present")
+    if actual_homepage_cards != 0:
+        fail(f"homepage: legacy featured article cards must remain removed; found {actual_homepage_cards}")
+    featured_grid_cards = homepage_html.count('class="home-featured-card"')
+    if featured_grid_cards != 8:
+        fail(f"homepage: expected exactly 8 chronological home article cards; found {featured_grid_cards}")
+    ticker_position = homepage_html.find('class="home-news global-news-ticker"')
+    intro_position = homepage_html.find('class="home-intro"')
+    featured_position = homepage_html.find('class="home-featured-section"')
+    if not (0 <= intro_position < ticker_position < featured_position):
+        fail("homepage: standalone latest-articles ticker must appear after the intro and before the 8-card grid")
+    if "مختارات حديثة" in homepage_html:
+        fail("homepage: obsolete featured-section heading is still present")
     if "assets/css/article-covers.css" not in homepage_html:
         fail("homepage: topic-card cover stylesheet is missing")
     if "global-category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
@@ -392,7 +399,7 @@ if homepage_path.is_file():
     if 'srcset="' not in homepage_html or "-480.webp 480w" not in homepage_html or "-768.webp 768w" not in homepage_html:
         fail("homepage: article cards must expose 480px and 768px responsive cover sources")
     expected_topic_covers = homepage_html.count('class="home-topic-cover-link"')
-    expected_total_covers = expected_topic_covers
+    expected_total_covers = expected_topic_covers + featured_grid_cards
     if len(homepage_cover_sources) != expected_total_covers:
         fail(
             f"homepage: expected {expected_topic_covers} topic-card covers "

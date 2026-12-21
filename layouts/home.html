@@ -10,6 +10,34 @@
   <div class="home-shell">
     <div class="home-intro">{{ .Content }}</div>
 
+    {{ partial "latest-articles-ticker.html" . }}
+
+
+    {{ $blogSection := site.GetPage "/blog" }}
+    {{ with $blogSection }}
+      {{ $featuredArticles := first 8 .RegularPagesRecursive.ByDate }}
+      {{ if $featuredArticles }}
+        <section class="home-featured-section" aria-labelledby="home-featured-title">
+          <div class="home-featured-heading">
+            <span class="home-eyebrow">من أرشيف الموقع</span>
+            <h2 id="home-featured-title">أحدث المقالات من الأقدم إلى الأحدث</h2>
+            <p>ثمانية مقالات مرتبة زمنياً لمساعدتك على اكتشاف محتوى الموقع.</p>
+          </div>
+          <div class="home-featured-grid">
+            {{ range $featuredArticles }}
+              <article class="home-featured-card">
+                <a class="home-featured-cover" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "article-cover.html" (dict "page" . "class" "home-featured-image") }}</a>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
+                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <p>{{ .Description | default .Summary | plainify | htmlUnescape | truncate 112 }}</p>
+                <a class="home-featured-read" href="{{ .RelPermalink }}">قراءة المقال <span aria-hidden="true">←</span></a>
+              </article>
+            {{ end }}
+          </div>
+          <a class="home-featured-all" href="{{ "/blog/" | relURL }}">استعراض جميع المقالات</a>
+        </section>
+      {{ end }}
+    {{ end }}
 
     <div class="home-content-layout">
       <div class="home-main">
@@ -39,35 +67,14 @@
       </div>
 
       <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
-        <section class="home-side-card home-side-tools">
-          <span class="home-side-icon" aria-hidden="true">⌘</span>
-          <span class="home-eyebrow">أدوات مجانية</span>
-          <h2>أدوات الويب وSEO</h2>
-          <p>أدوات عملية لفحص ملفات XML، وإنشاء البيانات المنظمة، ومراجعة عناصر SEO وتنسيق HTML وCSS وJavaScript وJSON.</p>
-          <ul>
-            <li><a href="{{ "/tools/sitemap-validator/" | relURL }}">فاحص Sitemap XML</a></li>
-            <li><a href="{{ "/tools/schema-generator/" | relURL }}">مولّد Schema JSON-LD</a></li>
-            <li><a href="{{ "/tools/json-formatter/" | relURL }}">منسّق JSON</a></li>
-          </ul>
-          <a class="home-side-action" href="{{ "/tools/" | relURL }}">استعراض جميع الأدوات</a>
-        </section>
-
-        <section class="home-side-card home-side-books">
-          <span class="home-side-icon" aria-hidden="true">▤</span>
-          <span class="home-eyebrow">مكتبة تعليمية</span>
-          <h2>كتب PDF التعليمية</h2>
-          <p>كتب ومراجع في تحسين محركات البحث وتطوير الويب وإدارة المواقع، مع إمكانية قراءة الكتب أو تنزيل ملفات PDF المتاحة.</p>
-          <a class="home-side-action" href="{{ "/books/" | relURL }}">زيارة مكتبة الكتب</a>
-        </section>
-
-        <nav class="home-side-card home-side-categories" aria-label="التصنيفات">
+        <nav class="home-side-card home-side-categories" aria-label="أقسام الموقع">
           <span class="home-eyebrow">استكشف المحتوى</span>
-          <h2>التصنيفات</h2>
+          <h2>أقسام الموقع</h2>
           <ul>
             {{ range site.Taxonomies.categories.Alphabetical }}
               {{ $categoryTitle := lower .Page.Title }}
               {{ if not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo")) }}
-                <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="home-category-count">{{ .Count }}</span></a></li>
+                <li><a href="{{ .Page.RelPermalink }}">{{ partial "category-nav-icon.html" .Page.Title }}<span class="home-category-label">{{ .Page.Title }}</span><span class="home-category-count">{{ .Count }}</span></a></li>
               {{ end }}
             {{ end }}
           </ul>
