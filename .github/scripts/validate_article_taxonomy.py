@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the eight-pillar article taxonomy and generated legacy category routes."""
+"""Validate the ten-pillar article taxonomy and generated legacy category routes."""
 from __future__ import annotations
 
 import argparse
@@ -22,6 +22,8 @@ EXPECTED_CATEGORIES = {
     "التجارة الإلكترونية": "ecommerce",
     "إدارة المحتوى والمنصات": "cms-platforms",
     "التحليلات وقياس الأداء": "analytics-measurement",
+    "الذكاء الاصطناعي": "artificial-intelligence",
+    "التسويق الرقمي": "digital-marketing",
 }
 
 
