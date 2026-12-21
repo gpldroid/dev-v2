@@ -40,3 +40,10 @@
   font-weight: 800;
   line-height: 1.5;
 }
+
+
+/* Keep long recommendation grids out of the initial render work on article pages. */
+.article-discovery {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
