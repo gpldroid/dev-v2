@@ -34,6 +34,7 @@ SAFE_CLASSES = {
     "is-hidden", "is-open", "needs-choice", "cookie-lock", "is-error",
     "is-success", "is-active", "selected", "expanded", "collapsed",
     "modal-open", "no-scroll", "scrolled", "is-sticky", "is-expanded",
+    "rainbow-hexagon", "rainbow-hexagon-inner",
 }
 SAFE_PREFIXES = ("is-", "has-", "js-", "state-", "theme-", "fa-")
 
