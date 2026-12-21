@@ -25,7 +25,6 @@
 {{- end }}
 
 <!-- Load icon fonts as a normal stylesheet: icons must not depend on JavaScript execution. -->
-<link rel="preload" href="{{ "vendor/fontawesome/webfonts/fa-solid-900.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "vendor/fontawesome/webfonts/fa-brands-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "vendor/fontawesome/webfonts/fa-solid-900.woff2" | relURL }}" as="font" type="font/woff2" crossorigin fetchpriority="low">
 <link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}">
 <meta name="adsense-loader" content="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6996931662051674">
