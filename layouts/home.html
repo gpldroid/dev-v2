@@ -10,16 +10,6 @@
   <div class="home-shell">
     <div class="home-intro">{{ .Content }}</div>
 
-          </div>
-          <div class="home-news-group" aria-hidden="true">
-            {{ range $latest }}
-              <span class="home-news-item"><time>{{ .Date.Format "02/01/2006" }}</time><span>{{ .Title }}</span></span>
-            {{ end }}
-          </div>
-        </div>
-      </div>
-    </section>
-    {{ end }}
 
     <div class="home-content-layout">
       <div class="home-main">
