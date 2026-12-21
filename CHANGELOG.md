@@ -1,3 +1,13 @@
+## [2026-12-21] — إضافة ستة أدلة تقنية حديثة
+
+- إضافة دليل تهيئة المحتوى لتجارب البحث المدعومة بالذكاء الاصطناعي: `content/blog/articles/2026-12-21-ai-search-content-readiness.md`.
+- إضافة دليل Model Context Protocol وربط أدوات المطورين بأمان: `content/blog/articles/2026-12-21-model-context-protocol-developer-workflows.md`.
+- إضافة دليل Passkeys وWebAuthn للمصادقة دون كلمات مرور: `content/blog/articles/2026-12-21-passkeys-webauthn-website-authentication.md`.
+- إضافة دليل GitHub Actions OIDC للنشر دون مفاتيح طويلة الأجل: `content/blog/articles/2026-12-21-github-actions-oidc-keyless-deployments.md`.
+- إضافة دليل View Transitions API مع التحسين التدريجي وتقليل الحركة: `content/blog/articles/2026-12-21-view-transitions-api-progressive-enhancement.md`.
+- إضافة دليل WordPress Interactivity API لكتل Gutenberg: `content/blog/articles/2026-12-21-wordpress-interactivity-api-block-themes.md`.
+- إضافة روابط داخلية سياقية وثلاثة مراجع رسمية لكل مقال؛ وتحديث جرد المقالات وسجل التصنيف.
+
 ## [2026-12-20] — إضافة دليل Lighthouse CI وتوحيد GA4 Measurement Protocol
 
 - إضافة دليل Lighthouse CI وPerformance Budgets ضمن أدوات المطورين.
