@@ -84,7 +84,7 @@ A2A معيار للتواصل بين تطبيقات الوكلاء المستق�
 
 يجب أن يحدد الوكيل المنسق عقداً واضحاً لكل مهمة: الهدف، المدخلات المسموح بها، شكل المخرج، المهلة، معايير القبول، وما إذا كان مسموحاً للوكيل البعيد أن يستدعي خدمات أخرى. لا تجعل الوكيل المنسق يثق بكل نص يعود إليه؛ تعامل مع المخرجات على أنها بيانات غير موثوقة حتى تُراجع.
 
-راجع أيضاً [الدليل العملي لوكلاء الذكاء الاصطناعي](/blog/articles/2026-12-21-ai-agents-practical-guide.html) و[حماية الوكلاء من Prompt Injection](/blog/articles/2026-12-21-ai-prompt-injection-defense.html) و[مراقبة تطبيقات الذكاء الاصطناعي](/blog/articles/2026-12-21-ai-observability-monitoring.html).
+راجع أيضاً [الدليل العملي لوكلاء الذكاء الاصطناعي](/blog/articles/ai-agents-practical-guide.html) و[حماية الوكلاء من Prompt Injection](/blog/articles/2026-12-21-ai-prompt-injection-defense.html) و[مراقبة تطبيقات الذكاء الاصطناعي](/blog/articles/2026-12-21-ai-observability-monitoring.html).
 
 ## خطة اعتماد تدريجية
 
