@@ -16,10 +16,10 @@ test("latest-articles ticker loops with two identical groups using CSS only", ()
   assert.doesNotMatch(app, /initNewsTicker|home-news-ready|home-ticker-shift/);
 });
 
-test("reduced-motion preference disables the global ticker animation", () => {
+test("reduced-motion preference keeps the ticker moving at a slower pace", () => {
   const css = read("assets/css/latest-articles-ticker.css");
   const reducedMotion = css.match(/@media\(prefers-reduced-motion:reduce\)\{([^}]*(?:\}[^}]*)?)\}/)?.[0] || "";
 
-  assert.match(reducedMotion, /\.home-news-track\{animation:none;transform:none\}/);
-  assert.match(reducedMotion, /\.home-news-group\[aria-hidden="true"\]\{display:none\}/);
+  assert.match(reducedMotion, /\.home-news-track\{animation-duration:90s\}/);
+  assert.doesNotMatch(reducedMotion, /animation:none|transform:none/);
 });
