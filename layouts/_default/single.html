@@ -14,6 +14,7 @@
       {{ $article := partial "article-content.html" . }}
       {{ partial "table-of-contents.html" (dict "page" . "toc" $article.toc) }}
       <div class="content">{{ $article.content | safeHTML }}</div>
+      {{ if .Params.tool }}{{ partial "tool-guide.html" . }}{{ end }}
     </article>
   {{ end }}
   {{ with .Params.categories }}
