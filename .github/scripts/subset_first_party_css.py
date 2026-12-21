@@ -105,6 +105,9 @@ def filter_rules(rules: list, used_classes: set[str]) -> tuple[list, int, int]:
             nested = tinycss2.parse_rule_list(
                 rule.content, skip_comments=False, skip_whitespace=False
             )
+            if any(item.type == "error" for item in nested):
+                kept.append(rule)
+                continue
             filtered, nested_removed, nested_examined = filter_rules(nested, used_classes)
             rule.content = tinycss2.parse_component_value_list(tinycss2.serialize(filtered))
             removed += nested_removed
