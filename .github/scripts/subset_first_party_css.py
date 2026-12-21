@@ -82,6 +82,115 @@ def collect_used_classes() -> set[str]:
     return collector.classes | SAFE_CLASSES
 
 
+def collect_article_classes(article_pages: list[Path]) -> set[str]:
+    collector = ClassCollector()
+    script_paths: set[Path] = set()
+
+    for page in article_pages:
+        source = page.read_text(encoding="utf-8")
+        collector.feed(source)
+        for script in SCRIPT_PATTERN.findall(source):
+            collect_script_classes(script, collector.classes)
+        for src in SCRIPT_SRC_PATTERN.findall(source):
+            local_path = urlsplit(src).path.lstrip("/")
+            candidate = PUBLIC / local_path
+            if candidate.is_file():
+                script_paths.add(candidate)
+
+    # Shared interaction and consent scripts are present on article pages.
+    for name in ("app.js", "consent.js"):
+        candidate = PUBLIC / "assets" / "js" / name
+        if candidate.is_file():
+            script_paths.add(candidate)
+
+    for script_path in sorted(script_paths):
+        collect_script_classes(
+            script_path.read_text(encoding="utf-8", errors="replace"),
+            collector.classes,
+        )
+
+    return collector.classes | SAFE_CLASSES
+
+
+def rewrite_article_stylesheets(article_pages: list[Path]) -> int:
+    rewritten_pages = 0
+
+    for page in article_pages:
+        source = page.read_text(encoding="utf-8")
+        stylesheet_count = 0
+
+        def rewrite_link(match: re.Match[str]) -> str:
+            nonlocal stylesheet_count
+            tag = match.group(0)
+            rel_match = re.search(r"""\brel=["']([^"']+)["']""", tag, re.I)
+            href_match = re.search(r"""\bhref=["']([^"']+)["']""", tag, re.I)
+            if not rel_match or "stylesheet" not in rel_match.group(1).lower() or not href_match:
+                return tag
+
+            href = href_match.group(1)
+            if "assets/css/style.css" in href:
+                stylesheet_count += 1
+                return re.sub(
+                    r"""\bhref=(["'])[^"']*\1""",
+                    'href="/assets/css/article.css?v=20261221-1"',
+                    tag,
+                    count=1,
+                    flags=re.I,
+                )
+            if "assets/css/custom-theme.css" in href or "assets/css/article-covers.css" in href:
+                return ""
+            return tag
+
+        updated = LINK_PATTERN.sub(rewrite_link, source)
+        if stylesheet_count != 1:
+            raise SystemExit(
+                f"Expected one shared style.css link in article page {page}, found {stylesheet_count}."
+            )
+        page.write_text(updated, encoding="utf-8")
+        rewritten_pages += 1
+
+    return rewritten_pages
+
+
+def build_article_bundle(article_pages: list[Path]) -> tuple[int, int]:
+    article_classes = collect_article_classes(article_pages)
+    source_names = ("style.css", "custom-theme.css", "article-covers.css")
+    bundle_parts = []
+    source_bytes = 0
+    removed_rules = 0
+
+    for name in source_names:
+        path = CSS_ROOT / name
+        if not path.is_file():
+            raise SystemExit(f"Required article CSS source is missing: {path}")
+        original = path.read_text(encoding="utf-8")
+        source_bytes += len(original.encode("utf-8"))
+        rules = tinycss2.parse_stylesheet(
+            original, skip_comments=False, skip_whitespace=False
+        )
+        if any(rule.type == "error" for rule in rules):
+            raise SystemExit(f"CSS parse errors in article source {path}.")
+        filtered, removed, _ = filter_rules(rules, article_classes)
+        removed_rules += removed
+        bundle_parts.append(tinycss2.serialize(filtered))
+
+    bundle = "\n".join(part for part in bundle_parts if part.strip())
+    bundle_bytes = len(bundle.encode("utf-8"))
+    if bundle_bytes < 5_000 or bundle_bytes >= source_bytes:
+        raise SystemExit(
+            f"Unsafe article CSS bundle size: {bundle_bytes:,} bytes from {source_bytes:,} source bytes."
+        )
+
+    output = CSS_ROOT / "article.css"
+    output.write_text(bundle, encoding="utf-8")
+    rewritten = rewrite_article_stylesheets(article_pages)
+    print(
+        f"Article CSS bundle: {source_bytes:,} -> {bundle_bytes:,} bytes; "
+        f"removed {removed_rules} rules; rewrote {rewritten} article pages."
+    )
+    return source_bytes, bundle_bytes
+
+
 def filter_rules(rules: list, used_classes: set[str]) -> tuple[list, int, int]:
     kept = []
     removed = 0
