@@ -12,37 +12,36 @@
 
     {{ partial "latest-articles-ticker.html" . }}
 
-
-    {{ $blogSection := site.GetPage "/blog" }}
-    {{ with $blogSection }}
-      {{ $featuredArticles := .RegularPagesRecursive.ByDate }}
-      {{ if $featuredArticles }}
-        <section class="home-featured-section" aria-labelledby="home-featured-title" data-discovery-section>
-          <div class="home-featured-heading">
-            <h2 id="home-featured-title">اكتشف محتوى الموقع</h2>
-            <p>مجموعة من المقالات المتخصصة التي تقدم إرشادات عملية في تطوير المواقع وإدارتها، وتحسين محركات البحث، والذكاء الاصطناعي، وأمن الويب، والتسويق الرقمي، مع حلول وأمثلة تساعدك على تطبيق المعرفة في مشاريعك.</p>
-          </div>
-          <div class="home-featured-grid homepage-article-grid">
-            {{ range $index, $article := $featuredArticles }}
-              {{ if lt $index 8 }}
-                {{ partial "article-card.html" $article }}
-              {{ else }}
-                <div class="discovery-card is-hidden" aria-hidden="true">{{ partial "article-card.html" $article }}</div>
-              {{ end }}
-            {{ end }}
-          </div>
-          {{ if gt (len $featuredArticles) 8 }}
-            <div class="home-featured-actions">
-              <button class="discovery-load-more" type="button"><span>تحميل المزيد</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-              <p class="discovery-status" role="status" aria-live="polite"></p>
-            </div>
-          {{ end }}
-        </section>
-      {{ end }}
-    {{ end }}
-
     <div class="home-content-layout">
       <div class="home-main">
+        {{ $blogSection := site.GetPage "/blog" }}
+        {{ with $blogSection }}
+          {{ $featuredArticles := .RegularPagesRecursive.ByDate }}
+          {{ if $featuredArticles }}
+            <section class="home-featured-section" aria-labelledby="home-featured-title" data-discovery-section>
+              <div class="home-featured-heading">
+                <h2 id="home-featured-title">اكتشف محتوى الموقع</h2>
+                <p>مجموعة من المقالات المتخصصة التي تقدم إرشادات عملية في تطوير المواقع وإدارتها، وتحسين محركات البحث، والذكاء الاصطناعي، وأمن الويب، والتسويق الرقمي، مع حلول وأمثلة تساعدك على تطبيق المعرفة في مشاريعك.</p>
+              </div>
+              <div class="home-featured-grid homepage-article-grid">
+                {{ range $index, $article := $featuredArticles }}
+                  {{ if lt $index 8 }}
+                    {{ partial "article-card.html" $article }}
+                  {{ else }}
+                    <div class="discovery-card is-hidden" aria-hidden="true">{{ partial "article-card.html" $article }}</div>
+                  {{ end }}
+                {{ end }}
+              </div>
+              {{ if gt (len $featuredArticles) 8 }}
+                <div class="home-featured-actions">
+                  <button class="discovery-load-more" type="button"><span>تحميل المزيد</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                  <p class="discovery-status" role="status" aria-live="polite"></p>
+                </div>
+              {{ end }}
+            </section>
+          {{ end }}
+        {{ end }}
+
         {{ range $groups }}
           <section class="home-topic" id="home-{{ .id }}">
             <div class="home-topic-heading">
