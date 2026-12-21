@@ -1,0 +1,5 @@
+# Prevent this site and its SVG assets from being embedded by other origins.
+# Images referenced through <img> remain usable; these directives restrict framing.
+/*
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
