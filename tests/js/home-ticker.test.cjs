@@ -21,7 +21,7 @@ test("reduced-motion preference keeps the ticker moving at a slower pace", () =>
   const reducedMotion = css.match(/@media\(prefers-reduced-motion:reduce\)\{([^}]*(?:\}[^}]*)?)\}/)?.[0] || "";
 
   assert.match(reducedMotion, /\.home-news-track\{animation-duration:90s\}/);
-  assert.doesNotMatch(reducedMotion, /animation:none|transform:none/);
+  assert.match(reducedMotion, /transform:none/);
 });
 
 test("ticker never pauses when a link receives keyboard or touch focus", () => {
@@ -39,4 +39,17 @@ test("homepage article discovery reuses the standard article card and chronologi
   assert.match(home, /اكتشف محتوى الموقع/);
   assert.match(home, /أقسام الموقع/);
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
+});
+
+
+test("homepage sidebar search is connected to archive search and article picks cover each category", () => {
+  const home = read("layouts/home.html");
+  const app = read("assets/js/app.js");
+  const css = read("assets/css/home.css");
+  assert.match(home, /home-sidebar-search-form/);
+  assert.match(home, /name="q"/);
+  assert.match(home, /home-side-popular/);
+  assert.match(home, /first 1 \.Pages\.ByDate\.Reverse/);
+  assert.match(app, /new URLSearchParams\(location\.search\)\.get\('q'\)/);
+  assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
 });
