@@ -347,6 +347,8 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
  if(!grid)return;
  const search=document.getElementById('articleSearch');
  const sort=document.getElementById('articleSort');
+ const query=new URLSearchParams(location.search).get('q');
+ if(search&&query)search.value=query;
  const status=document.getElementById('articleFilterStatus');
  const empty=document.getElementById('articleNoResults');
  const category=new URLSearchParams(location.search).get('category')||'';
@@ -376,4 +378,40 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
  sort?.addEventListener('change',apply);
  grid.addEventListener('articles:updated',apply);
  apply();
+})();
+
+
+/* Keep the duplicated latest-articles ticker moving by exactly one measured group width. */
+(()=>{'use strict';
+ const tickers=[...document.querySelectorAll('.global-news-ticker')];
+ if(!tickers.length)return;
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const setup=ticker=>{
+  const track=ticker.querySelector('.home-news-track');
+  const first=ticker.querySelector('.home-news-group:not([aria-hidden="true"])');
+  if(!track||!first)return;
+  let frame=0;
+  const measure=()=>{
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    const distance=first.getBoundingClientRect().width;
+    if(distance>0){
+     track.style.setProperty('--ticker-distance',distance+'px');
+     track.style.animationDuration=Math.max(24,distance/42)+'s';
+    }
+   });
+  };
+  measure();
+  if('ResizeObserver' in window){
+   const observer=new ResizeObserver(measure);
+   observer.observe(first);
+   observer.observe(ticker.querySelector('.home-news-window')||ticker);
+  }else{
+   window.addEventListener('resize',measure,{passive:true});
+  }
+  const applyMotion=()=>{track.style.animationPlayState=reduceMotion.matches?'paused':'running'};
+  applyMotion();
+  reduceMotion.addEventListener?.('change',applyMotion);
+ };
+ tickers.forEach(setup);
 })();
