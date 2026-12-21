@@ -53,7 +53,7 @@ image_alt: "مخطط يوضح حملة التسويق عبر المؤثرين م
 
 يمكن حساب تكلفة النتيجة بقسمة تكلفة الحملة الكلية على عدد النتائج المؤهلة. لكن لا تخلط بين الإسناد والسببية: قد يشتري العميل بعد مشاهدة المحتوى دون أن يستخدم الرابط، وقد ينسب نظام آخر عملية البيع إلى قناة مختلفة. استخدم مقارنة زمنية أو مجموعة اختبار عند توفرها.
 
-راجع [تنظيم UTM وقياس الحملات في GA4](/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html) لضبط أسماء الروابط، و[فهم Attribution في GA4](/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html) لفهم حدود توزيع رصيد التحويلات.
+ابدأ بمواءمة الحملة مع [استراتيجية التسويق الرقمي للمشروعات الصغيرة](/blog/articles/digital-marketing-plan-small-business.html)، ثم راجع [تنظيم UTM وقياس الحملات في GA4](/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html) لضبط أسماء الروابط، و[فهم Attribution في GA4](/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html) لفهم حدود توزيع رصيد التحويلات.
 
 ## اختبر حملة صغيرة قبل التوسع
 
