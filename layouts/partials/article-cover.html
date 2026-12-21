@@ -20,7 +20,7 @@
   {{- if eq $class "article-hero-cover" }}{{ $loading = "eager" }}{{ end -}}
   {{- $srcset := "" -}}
   {{- $sizes := "(max-width: 480px) 100vw, (max-width: 900px) 50vw, 380px" -}}
-  {{- if eq $class "article-hero-cover" -}}{{- $sizes = "(max-width: 900px) 100vw, 800px" -}}{{- end -}}
+  {{- if eq $class "article-hero-cover" -}}{{- $sizes = "(max-width: 900px) 100vw, (max-width: 1100px) calc(100vw - 48px), 1040px" -}}{{- end -}}
   {{- if strings.HasPrefix $image "/images/posts/" -}}
     {{- $base := strings.TrimSuffix ".webp" $image -}}
     {{- $srcset = printf "%s-480.webp 480w, %s-768.webp 768w, %s 1200w" $base $base $image -}}
