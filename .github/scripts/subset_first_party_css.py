@@ -15,7 +15,7 @@ NESTED_RULE_AT_RULES = {
     "media", "supports", "container", "layer", "document", "scope",
     "starting-style",
 }
-CLASS_PATTERN = re.compile(r"(?<![\w-])\.([A-Za-z_][A-Za-z0-9_-]*)")
+CLASS_PATTERN = re.compile(r"\.([A-Za-z_][A-Za-z0-9_-]*)")
 CLASS_ATTR_PATTERN = re.compile(r"""\bclass\s*=\s*["'`]([^"'`]*)["'`]""", re.I)
 CLASS_ASSIGN_PATTERN = re.compile(r"""\bclassName?\s*[:=]\s*["'`]([^"'`]*)["'`]""", re.I)
 SET_ATTRIBUTE_PATTERN = re.compile(r"""setAttribute\(\s*["']class["']\s*,\s*["'`]([^"'`]*)["'`]""", re.I)
