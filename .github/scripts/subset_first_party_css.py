@@ -112,8 +112,9 @@ def collect_article_classes(article_pages: list[Path]) -> set[str]:
     return collector.classes | SAFE_CLASSES
 
 
-def rewrite_article_stylesheets(article_pages: list[Path]) -> int:
+def rewrite_article_stylesheets(article_pages: list[Path]) -> tuple[int, int]:
     rewritten_pages = 0
+    skipped_pages = 0
 
     for page in article_pages:
         source = page.read_text(encoding="utf-8")
@@ -142,6 +143,10 @@ def rewrite_article_stylesheets(article_pages: list[Path]) -> int:
             return tag
 
         updated = LINK_PATTERN.sub(rewrite_link, source)
+        if stylesheet_count == 0:
+            # Hugo aliases and redirect stubs do not load the shared site CSS.
+            skipped_pages += 1
+            continue
         if stylesheet_count != 1:
             raise SystemExit(
                 f"Expected one shared style.css link in article page {page}, found {stylesheet_count}."
@@ -149,7 +154,11 @@ def rewrite_article_stylesheets(article_pages: list[Path]) -> int:
         page.write_text(updated, encoding="utf-8")
         rewritten_pages += 1
 
-    return rewritten_pages
+    if rewritten_pages < len(article_pages) * 0.8:
+        raise SystemExit(
+            f"Only {rewritten_pages}/{len(article_pages)} article pages were rewritten; refusing to publish."
+        )
+    return rewritten_pages, skipped_pages
 
 
 def build_article_bundle(article_pages: list[Path]) -> tuple[int, int]:
@@ -183,10 +192,11 @@ def build_article_bundle(article_pages: list[Path]) -> tuple[int, int]:
 
     output = CSS_ROOT / "article.css"
     output.write_text(bundle, encoding="utf-8")
-    rewritten = rewrite_article_stylesheets(article_pages)
+    rewritten, skipped = rewrite_article_stylesheets(article_pages)
     print(
         f"Article CSS bundle: {source_bytes:,} -> {bundle_bytes:,} bytes; "
-        f"removed {removed_rules} rules; rewrote {rewritten} article pages."
+        f"removed {removed_rules} rules; rewrote {rewritten} article pages "
+        f"and skipped {skipped} alias/redirect pages."
     )
     return source_bytes, bundle_bytes
 
