@@ -1,5 +1,5 @@
 ---
-date: "2026-12-21T10:00:00+00:00"
+date: "2026-12-21T00:05:00+00:00"
 title: "Model Context Protocol (MCP): ربط أدوات المطورين بالمساعدات الذكية بأمان"
 description: "افهم بنية MCP والعميل والخادم والأدوات والموارد، ثم صمم اتصالاً محدود الصلاحيات مع مراجعة الأوامر ومخاطر الثقة."
 url: "/blog/articles/2026-12-21-model-context-protocol-developer-workflows.html"
