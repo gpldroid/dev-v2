@@ -3862,3 +3862,52 @@ table {
 @media (prefers-reduced-motion: reduce) {
   .archive-category-panel .archive-category-link { transition: none; }
 }
+
+
+/* 2026-12-21: colorful, recognizable navigation icons. */
+.header .navlinks > a:nth-of-type(1) > i,
+.header .mobile-nav > a:nth-of-type(1) > i { color: #f5c451 !important; }
+.header .navlinks > .nav-categories > summary > i:first-child,
+.header .mobile-nav > .nav-categories > summary > span > i { color: #f59e0b !important; }
+.header .navlinks > .nav-tools > summary > i:first-child,
+.header .mobile-nav > .nav-mobile-dropdown:nth-of-type(2) > summary > span > i { color: #38bdf8 !important; }
+.header .navlinks > .nav-dropdown:not(.nav-categories):not(.nav-tools) > summary > i:first-child,
+.header .mobile-nav > .nav-mobile-dropdown:nth-of-type(3) > summary > span > i { color: #b69cff !important; }
+.header .navlinks > a:nth-of-type(2) > i,
+.header .mobile-nav > a:nth-of-type(2) > i { color: #4ade80 !important; }
+.header .navlinks > a:nth-of-type(3) > i,
+.header .mobile-nav > a:nth-of-type(3) > i { color: #60a5fa !important; }
+.header .navlinks > a:nth-of-type(4) > i,
+.header .mobile-nav > a:nth-of-type(4) > i { color: #fb7185 !important; }
+
+/* Distinct accents inside dropdowns; keep the category taxonomy's own colors. */
+.header .nav-dropdown-panel a .nav-link-icon { text-shadow: 0 0 9px currentColor; }
+.header .nav-tools .nav-dropdown-group:nth-child(1) .nav-link-icon { color: #38bdf8 !important; }
+.header .nav-tools .nav-dropdown-group:nth-child(2) .nav-link-icon { color: #4ade80 !important; }
+.header .nav-tools .nav-dropdown-group:nth-child(3) .nav-link-icon { color: #fb923c !important; }
+.header .nav-dropdown:not(.nav-tools):not(.nav-categories) .nav-dropdown-panel a:nth-child(1) .nav-link-icon { color: #a78bfa !important; }
+.header .nav-dropdown:not(.nav-tools):not(.nav-categories) .nav-dropdown-panel a:nth-child(2) .nav-link-icon { color: #38bdf8 !important; }
+.header .nav-dropdown:not(.nav-tools):not(.nav-categories) .nav-dropdown-panel a:nth-child(3) .nav-link-icon { color: #4ade80 !important; }
+.header .nav-dropdown:not(.nav-tools):not(.nav-categories) .nav-dropdown-panel a:nth-child(4) .nav-link-icon { color: #fbbf24 !important; }
+
+/* WhatsApp now belongs to the footer's social group, never as a floating bubble. */
+.float-wa { display: none !important; }
+.footer .social > a.social-whatsapp,
+.footer .social > a.social-whatsapp > i {
+  color: #25d366 !important;
+  -webkit-text-fill-color: #25d366 !important;
+}
+.footer .social > a.social-whatsapp {
+  background: rgba(37, 211, 102, .12) !important;
+  border-color: rgba(37, 211, 102, .62) !important;
+}
+.footer .social > a.social-whatsapp:hover,
+.footer .social > a.social-whatsapp:focus-visible {
+  color: #25d366 !important;
+  border-color: #25d366 !important;
+  box-shadow: 0 7px 20px rgba(37, 211, 102, .22) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header .nav-link-icon,
+  .footer .social > a { transition: none !important; }
+}
