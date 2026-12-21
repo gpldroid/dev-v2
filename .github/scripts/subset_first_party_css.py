@@ -88,7 +88,7 @@ def filter_rules(rules: list, used_classes: set[str]) -> tuple[list, int, int]:
         if rule.type == "qualified-rule":
             examined += 1
             selector = tinycss2.serialize(rule.prelude)
-            selector_for_classes = re.sub(r"\\[[^\\]]*\\]", "", selector)
+            selector_for_classes = re.sub(r"\[[^\]]*\]", "", selector)
             classes = set(CLASS_PATTERN.findall(selector_for_classes))
             if (
                 classes
