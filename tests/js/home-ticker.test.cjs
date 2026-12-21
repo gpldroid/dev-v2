@@ -32,7 +32,8 @@ test("ticker never pauses when a link receives keyboard or touch focus", () => {
 
 test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
   const home = read("layouts/home.html");
-  assert.match(home, /first 8 \.RegularPagesRecursive\.ByDate/);
+  assert.match(home, /\$featuredArticles := \.RegularPagesRecursive\.ByDate/);
+  assert.match(home, /if lt \$index 8/);
   assert.match(home, /partial "article-card\.html" \$article/);
   assert.match(home, /class="discovery-load-more"/);
   assert.match(home, /اكتشف محتوى الموقع/);
