@@ -112,7 +112,7 @@ def validate_source() -> tuple[Counter[str], list[Path]]:
         counts[category] += 1
 
     if set(counts) != set(EXPECTED_CATEGORIES):
-        errors.append(f"Expected all eight categories; found {sorted(counts)}.")
+        errors.append(f"Expected all ten categories; found {sorted(counts)}.")
 
     term_pages = sorted(path for path in CATEGORY_DIR.glob("*/_index.md"))
     page_titles = set()
