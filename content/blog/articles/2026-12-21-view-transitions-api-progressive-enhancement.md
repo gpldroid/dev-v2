@@ -1,5 +1,5 @@
 ---
-date: "2026-12-21T13:00:00+00:00"
+date: "2026-12-21T00:20:00+00:00"
 title: "View Transitions API: انتقالات سلسة بين صفحات ومكونات الويب"
 description: "تعلم استخدام View Transitions API لتحسين التنقل وتحديث الواجهة تدريجياً، مع دعم المتصفحات واحترام تقليل الحركة."
 url: "/blog/articles/2026-12-21-view-transitions-api-progressive-enhancement.html"
