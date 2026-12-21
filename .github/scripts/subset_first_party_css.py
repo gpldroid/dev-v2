@@ -22,6 +22,7 @@ SET_ATTRIBUTE_PATTERN = re.compile(r"""setAttribute\(\s*["']class["']\s*,\s*["'`
 CLASS_LIST_PATTERN = re.compile(r"""classList\.(?:add|remove|toggle|contains)\(([^)]*)\)""", re.I)
 STRING_PATTERN = re.compile(r"""["'`]([^"'`]+)["'`]""")
 TOKEN_PATTERN = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
+SCRIPT_PATTERN = re.compile(r"<script\\b[^>]*>(.*?)</script\\s*>", re.I | re.S)
 
 # These state classes may be applied only after a user interaction or by runtime logic.
 SAFE_CLASSES = {
@@ -45,6 +46,15 @@ class ClassCollector(HTMLParser):
                 self.classes.update(value.split())
 
 
+def collect_script_classes(source: str, classes: set[str]) -> None:
+    for pattern in (CLASS_ATTR_PATTERN, CLASS_ASSIGN_PATTERN, SET_ATTRIBUTE_PATTERN):
+        for match in pattern.finditer(source):
+            classes.update(match.group(1).split())
+    for match in CLASS_LIST_PATTERN.finditer(source):
+        for literal in STRING_PATTERN.findall(match.group(1)):
+            classes.update(TOKEN_PATTERN.findall(literal))
+
+
 def collect_used_classes() -> set[str]:
     collector = ClassCollector()
     html_files = sorted(PUBLIC.rglob("*.html"))
@@ -53,7 +63,10 @@ def collect_used_classes() -> set[str]:
 
     for path in html_files:
         try:
-            collector.feed(path.read_text(encoding="utf-8"))
+            source = path.read_text(encoding="utf-8")
+            collector.feed(source)
+            for script in SCRIPT_PATTERN.findall(source):
+                collect_script_classes(script, collector.classes)
         except (OSError, UnicodeError) as exc:
             raise RuntimeError(f"Cannot scan generated HTML: {path}: {exc}") from exc
 
@@ -61,12 +74,7 @@ def collect_used_classes() -> set[str]:
     if js_root.is_dir():
         for path in sorted(js_root.rglob("*.js")):
             source = path.read_text(encoding="utf-8", errors="replace")
-            for pattern in (CLASS_ATTR_PATTERN, CLASS_ASSIGN_PATTERN, SET_ATTRIBUTE_PATTERN):
-                for match in pattern.finditer(source):
-                    collector.classes.update(match.group(1).split())
-            for match in CLASS_LIST_PATTERN.finditer(source):
-                for literal in STRING_PATTERN.findall(match.group(1)):
-                    collector.classes.update(TOKEN_PATTERN.findall(literal))
+            collect_script_classes(source, collector.classes)
 
     return collector.classes | SAFE_CLASSES
 
