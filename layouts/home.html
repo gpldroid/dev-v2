@@ -10,6 +10,8 @@
   <div class="home-shell">
     <div class="home-intro">{{ .Content }}</div>
 
+    {{ partial "latest-articles-ticker.html" . }}
+
 
     {{ $blogSection := site.GetPage "/blog" }}
     {{ with $blogSection }}
