@@ -22,7 +22,7 @@ SET_ATTRIBUTE_PATTERN = re.compile(r"""setAttribute\(\s*["']class["']\s*,\s*["'`
 CLASS_LIST_PATTERN = re.compile(r"""classList\.(?:add|remove|toggle|contains)\(([^)]*)\)""", re.I)
 STRING_PATTERN = re.compile(r"""["'`]([^"'`]+)["'`]""")
 TOKEN_PATTERN = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
-SCRIPT_PATTERN = re.compile(r"<script\\b[^>]*>(.*?)</script\\s*>", re.I | re.S)
+SCRIPT_PATTERN = re.compile(r"<script\b[^>]*>(.*?)</script\s*>", re.I | re.S)
 
 # These state classes may be applied only after a user interaction or by runtime logic.
 SAFE_CLASSES = {
