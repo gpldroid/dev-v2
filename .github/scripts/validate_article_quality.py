@@ -120,6 +120,23 @@ def main() -> int:
         if len(items(fm, "tags")) < 3:
             fail(name, "at least three relevant tags are required")
 
+        # A generated cover does not count as an educational visual inside the article.
+        markdown_images = re.findall(r"!\[([^\]]*)\]\(([^)\s]+)", body)
+        html_images = re.findall(r"<img\b[^>]*>", body, re.I | re.S)
+        visual_exception = re.search(
+            r"<!--\s*article-quality:\s*no-educational-image-needed\s*[—-]\s*[^>]{8,}-->",
+            body,
+        )
+        if not markdown_images and not html_images and not visual_exception:
+            fail(name, "add an educational image/diagram or a reasoned no-educational-image-needed exception")
+        for alt, _src in markdown_images:
+            if len(alt.strip()) < 8:
+                fail(name, "every informative Markdown image needs a meaningful descriptive alt text")
+        for image_tag in html_images:
+            alt_match = re.search(r"""\balt\s*=\s*["']([^"']*)["']""", image_tag, re.I | re.S)
+            if not alt_match or len(alt_match.group(1).strip()) < 8:
+                fail(name, "every informative HTML img needs a meaningful descriptive alt attribute")
+
         lines = body.splitlines()
         tables = sum(
             1 for i in range(len(lines)-1)
