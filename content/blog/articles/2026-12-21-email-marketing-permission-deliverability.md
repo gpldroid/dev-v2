@@ -41,7 +41,7 @@ image_alt: "مخطط يوضح دورة التسويق بالبريد من الا
 
 ## التزم بالقواعد وقس النتائج
 
-يشرح [دليل FTC لقانون CAN-SPAM](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) متطلبات الرسائل التجارية في الولايات المتحدة، ومنها احترام طلبات إيقاف الرسائل. تحقق من القواعد المحلية أيضاً. راقب الارتداد والشكاوى وإلغاء الاشتراك والنقرات والتحويلات الفعلية؛ لا تستخدم معدل الفتح وحده لأنه قد يتأثر بآليات الخصوصية. استخدم [أحداث GA4](https://developers.google.com/analytics/devguides/collection/ga4/events)، واربط الرسائل بـ[تقويم محتوى الشركات الصغيرة](/blog/articles/2026-12-14-content-calendar-for-small-business.html) لقياس الأثر.
+يشرح [دليل FTC لقانون CAN-SPAM](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) متطلبات الرسائل التجارية في الولايات المتحدة، ومنها احترام طلبات إيقاف الرسائل. تحقق من القواعد المحلية أيضاً. راقب الارتداد والشكاوى وإلغاء الاشتراك والنقرات والتحويلات الفعلية؛ لا تستخدم معدل الفتح وحده لأنه قد يتأثر بآليات الخصوصية. استخدم [أحداث GA4](https://developers.google.com/analytics/devguides/collection/ga4/events)، واربط الرسائل بـ[تقويم محتوى الشركات الصغيرة](/blog/articles/2026-12-14-content-calendar-for-small-business.html)، وراجع [استراتيجية التسويق الرقمي للمشروع الصغير](/blog/articles/digital-marketing-plan-small-business.html) لقياس الأثر.
 
 ## خطة إطلاق مختصرة
 
