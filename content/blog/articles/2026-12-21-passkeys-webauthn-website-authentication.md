@@ -1,5 +1,5 @@
 ---
-date: "2026-12-21T11:00:00+00:00"
+date: "2026-12-21T00:10:00+00:00"
 title: "Passkeys وWebAuthn: بناء تسجيل دخول حديث دون كلمات مرور"
 description: "شرح عملي لمفاتيح المرور وWebAuthn وعمليات التسجيل والتحقق، مع ضوابط الخادم والاسترداد والتوافق."
 url: "/blog/articles/2026-12-21-passkeys-webauthn-website-authentication.html"
