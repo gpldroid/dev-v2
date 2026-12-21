@@ -15,7 +15,7 @@
 
     {{ $blogSection := site.GetPage "/blog" }}
     {{ with $blogSection }}
-      {{ $featuredArticles := first 8 .RegularPagesRecursive.ByDate }}
+      {{ $featuredArticles := .RegularPagesRecursive.ByDate }}
       {{ if $featuredArticles }}
         <section class="home-featured-section" aria-labelledby="home-featured-title" data-discovery-section>
           <div class="home-featured-heading">
