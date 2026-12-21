@@ -2,11 +2,7 @@
 {{- $icon := "fa-folder-open" -}}
 {{- $color := "#38BDF8" -}}
 {{- $family := "fa-solid" -}}
-{{- if strings.Contains $title "الذكاء الاصطناعي" -}}
-  {{- $icon = "fa-brain" -}}{{- $color = "#A78BFA" -}}
-{{- else if strings.Contains $title "التسويق الرقمي" -}}
-  {{- $icon = "fa-bullhorn" -}}{{- $color = "#FB923C" -}}
-{{- else if or (strings.Contains $title "seo") (strings.Contains $title "تحسين محركات") (strings.Contains $title "السيو") -}}
+{{- if or (strings.Contains $title "seo") (strings.Contains $title "تحسين محركات") (strings.Contains $title "السيو") -}}
   {{- $icon = "fa-chart-line" -}}{{- $color = "#22D3EE" -}}
 {{- else if or (strings.Contains $title "أدوات") (strings.Contains $title "developer tools") -}}
   {{- $icon = "fa-wrench" -}}{{- $color = "#FBBF24" -}}

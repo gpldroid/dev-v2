@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the ten-pillar article taxonomy and generated category routes."""
+"""Validate the eight-pillar article taxonomy and generated legacy category routes."""
 from __future__ import annotations
 
 import argparse
@@ -22,8 +22,6 @@ EXPECTED_CATEGORIES = {
     "التجارة الإلكترونية": "ecommerce",
     "إدارة المحتوى والمنصات": "cms-platforms",
     "التحليلات وقياس الأداء": "analytics-measurement",
-    "الذكاء الاصطناعي": "artificial-intelligence",
-    "التسويق الرقمي": "digital-marketing",
 }
 
 
@@ -112,7 +110,7 @@ def validate_source() -> tuple[Counter[str], list[Path]]:
         counts[category] += 1
 
     if set(counts) != set(EXPECTED_CATEGORIES):
-        errors.append(f"Expected all ten categories; found {sorted(counts)}.")
+        errors.append(f"Expected all eight categories; found {sorted(counts)}.")
 
     term_pages = sorted(path for path in CATEGORY_DIR.glob("*/_index.md"))
     page_titles = set()
