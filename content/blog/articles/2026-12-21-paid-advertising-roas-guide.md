@@ -38,7 +38,7 @@ image_alt: "مخطط يوضح دورة الإعلان المدفوع من تحد
 
 اختبر رحلة التحويل كاملة: من النقر إلى تحميل الصفحة، ثم تنفيذ الحدث، ثم ظهوره في لوحة القياس. استخدم Google tag أو Pixel أو Conversions API وفق بنية الموقع وسياسات الخصوصية، وتجنب إرسال أحداث مكررة. تأكد من أن حدث الشراء يحمل قيمة العملة والمبلغ الصحيحين، وأن حدث العميل المحتمل لا يسجل عند مجرد فتح النموذج.
 
-إذا كنت تستخدم GA4، فراجع [تنظيم UTM وقياس الحملات في GA4](/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html) و[فهم نماذج Attribution وتوزيع رصيد Key Events](/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html) قبل مقارنة التقارير؛ فقد تختلف الأرقام بسبب تعريفات الإسناد وتوقيت تسجيل التحويل.
+إذا كنت تستخدم GA4، فابدأ بـ[استراتيجية التسويق الرقمي للمشروعات الصغيرة](/blog/articles/digital-marketing-plan-small-business.html) لتحديد القنوات، ثم راجع [تنظيم UTM وقياس الحملات في GA4](/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html) و[فهم نماذج Attribution وتوزيع رصيد Key Events](/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html) قبل مقارنة التقارير؛ فقد تختلف الأرقام بسبب تعريفات الإسناد وتوقيت تسجيل التحويل.
 
 ## احسب ROAS وافهم حدوده
 
