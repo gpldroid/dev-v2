@@ -84,7 +84,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 | الاعتماديات | مراجعة المصدر والإصدارات |
 | الخصوصية | توضيح الجمع والاستخدام والاحتفاظ |
 
-اربط المراجعة مع [تأمين اعتماديات المشروع البرمجية](/blog/articles/2026-12-19-dependency-supply-chain-security.html)، و[سياسة CSP باستخدام Report-Only وNonce](/blog/articles/2026-12-18-content-security-policy-csp-report-only-nonce.html)، و[أساسيات أمن المواقع والتطبيقات](/blog/articles/2026-12-14-website-security-basics.html).
+اربط المراجعة مع [تأمين اعتماديات المشروع البرمجية](/blog/articles/2026-12-19-dependency-supply-chain-security/)، و[سياسة CSP باستخدام Report-Only وNonce](/blog/articles/2026-12-18-content-security-policy-csp-report-only-nonce.html)، و[أساسيات أمن المواقع والتطبيقات](/blog/articles/2026-12-14-website-security-basics.html).
 
 **الخلاصة:** أمان الإضافة يبدأ من الصلاحيات ومصدرها، ويستمر عبر التحقق من الرسائل وحماية DOM ومراجعة التحديثات. اختبر الإضافة في ملف متصفح منفصل قبل منحها الوصول إلى بيانات مهمة.
 
