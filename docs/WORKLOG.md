@@ -1,3 +1,11 @@
+## 2026-12-21 — إعداد دفعة من ستة أدلة تقنية حديثة
+
+- أضيفت ستة مقالات تغطي AI Search وMCP وPasskeys/WebAuthn وGitHub Actions OIDC وView Transitions API وWordPress Interactivity API.
+- أضيفت ثلاثة روابط داخلية سياقية وثلاثة مصادر رسمية لكل مقال، مع Front Matter ووسوم وتصنيف رئيسي واحد.
+- حُدّث CHANGELOG وجرد المقالات وسجل التصنيف في فرع `content/modern-web-guides-dec-2026`.
+- إجمالي المقالات المتوقع في الفرع: 171 بدلاً من 165 قبل الدفعة.
+- لم يُدمج التغيير أو يُعتبر منشوراً؛ يلزم اجتياز GitHub Actions ومراجعة نتائجها قبل الدمج.
+
 ## 2026-12-20 — نشر PR #203 والتحقق من Search Console
 
 - دمج PR #203 إلى main بالـ commit `9298c7297bf891c31dead2c61303e3a86d8d1b9b`.
