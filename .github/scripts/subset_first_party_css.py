@@ -70,11 +70,11 @@ def collect_used_classes() -> set[str]:
         except (OSError, UnicodeError) as exc:
             raise RuntimeError(f"Cannot scan generated HTML: {path}: {exc}") from exc
 
-    js_root = PUBLIC / "assets" / "js"
-    if js_root.is_dir():
-        for path in sorted(js_root.rglob("*.js")):
-            source = path.read_text(encoding="utf-8", errors="replace")
-            collect_script_classes(source, collector.classes)
+    # Scan every published script, including vendor bundles, so runtime class
+    # names from third-party widgets are not accidentally purged.
+    for path in sorted(PUBLIC.rglob("*.js")):
+        source = path.read_text(encoding="utf-8", errors="replace")
+        collect_script_classes(source, collector.classes)
 
     return collector.classes | SAFE_CLASSES
 
