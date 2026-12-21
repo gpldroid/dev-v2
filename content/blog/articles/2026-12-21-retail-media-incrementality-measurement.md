@@ -66,7 +66,7 @@ image_alt: "مخطط يوضح دورة Retail Media من بيانات المتج
 - هل تتوفر بيانات مجمعة قابلة للتدقيق أو طرف ثالث للتحقق؟
 - ما حدود استخدام بيانات العملاء والاحتفاظ بها ومشاركتها؟
 
-تساعد [إرشادات IAB/MRC لقياس Retail Media](https://www.iab.com/wp-content/uploads/2024/01/IAB_Retail_Media_Measurement_Guidelines_January2024.pdf) على توحيد تعريفات المؤشرات والإفصاح عن المنهجية، بدلاً من مقارنة أرقام غير متكافئة بين الشبكات.
+تساعد [إرشادات IAB/MRC لقياس Retail Media](https://www.iab.com/guidelines/retail-media-advanced-measurement-and-data-collaboration/) على توحيد تعريفات المؤشرات والإفصاح عن المنهجية، بدلاً من مقارنة أرقام غير متكافئة بين الشبكات.
 
 ## احسب العائد دون المبالغة في قراءة ROAS
 
@@ -94,6 +94,6 @@ image_alt: "مخطط يوضح دورة Retail Media من بيانات المتج
 
 - [IAB — Guidelines for Incremental Measurement in Commerce Media](https://www.iab.com/guidelines/guidelines-for-incremental-measurement-in-commerce-media/) — منهجيات قياس الأثر الإضافي.
 - [IAB Europe — Commerce Media Measurement Standards V2](https://iabeurope.eu/iab-europe-releases-updated-commerce-incl-retail-media-standards-flexi-ad-sizes-guidelines-for-retail-media-networks/) — معايير قياس التجارة والإعلانات في شبكات التجزئة.
-- [IAB/MRC — Retail Media Measurement Guidelines](https://www.iab.com/wp-content/uploads/2024/01/IAB_Retail_Media_Measurement_Guidelines_January2024.pdf) — تعريفات المقاييس والإسناد وجودة البيانات.
+- [IAB/MRC — Retail Media Measurement Guidelines](https://www.iab.com/guidelines/retail-media-advanced-measurement-and-data-collaboration/) — تعريفات المقاييس والإسناد وجودة البيانات.
 
 المفاهيم الدلالية: Retail Media Networks، Commerce Media، Closed-Loop Measurement، Attributed Sales، Incrementality، Holdout Testing، New-to-Brand، Marketing Mix Modeling.
