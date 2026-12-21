@@ -43,7 +43,7 @@ image_alt: "مخطط يوضح دورة الاحتفاظ بالعملاء من ا
 - **معدل الشراء المتكرر:** العملاء الذين اشتروا أكثر من مرة ÷ إجمالي العملاء الفريدين × 100.
 - **معدل التسرب:** العملاء الذين فقدتهم ÷ العملاء في بداية الفترة × 100.
 
-تختلف طريقة الحساب في الاشتراكات عن المتاجر. قارن نشاطك بنفسه عبر فترات متكافئة. يمكن قياس التفاعلات عبر [أحداث Google Analytics 4](https://developers.google.com/analytics/devguides/collection/ga4/events)، والاستفادة من [تقسيم جماهير GA4](/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html)، ومراجعة [رسائل طلبات WooCommerce](/blog/articles/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.html).
+تختلف طريقة الحساب في الاشتراكات عن المتاجر. قارن نشاطك بنفسه عبر فترات متكافئة. يمكن قياس التفاعلات عبر [أحداث Google Analytics 4](https://developers.google.com/analytics/devguides/collection/ga4/events)، والاستفادة من [تقسيم جماهير GA4](/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html)، ومراجعة [رسائل طلبات WooCommerce](/blog/articles/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.html) و[دليل التسويق بالبريد الإلكتروني](/blog/articles/email-marketing-permission-deliverability.html).
 
 ## أنشئ حلقة تغذية راجعة
 
