@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlsplit
 
 import tinycss2
 
@@ -23,6 +24,8 @@ CLASS_LIST_PATTERN = re.compile(r"""classList\.(?:add|remove|toggle|contains)\((
 STRING_PATTERN = re.compile(r"""["'`]([^"'`]+)["'`]""")
 TOKEN_PATTERN = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
 SCRIPT_PATTERN = re.compile(r"<script\b[^>]*>(.*?)</script\s*>", re.I | re.S)
+SCRIPT_SRC_PATTERN = re.compile(r"""<script\b[^>]*\bsrc=["\']([^"\']+)["\'][^>]*>""", re.I)
+LINK_PATTERN = re.compile(r"<link\b[^>]*>", re.I)
 
 # These state classes may be applied only after a user interaction or by runtime logic.
 SAFE_CLASSES = {
