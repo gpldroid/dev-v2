@@ -32,7 +32,7 @@ SAFE_CLASSES = {
     "is-success", "is-active", "selected", "expanded", "collapsed",
     "modal-open", "no-scroll", "scrolled", "is-sticky", "is-expanded",
 }
-SAFE_PREFIXES = ("is-", "has-", "js-", "state-", "theme-")
+SAFE_PREFIXES = ("is-", "has-", "js-", "state-", "theme-", "fa-")
 
 
 class ClassCollector(HTMLParser):
@@ -88,10 +88,12 @@ def filter_rules(rules: list, used_classes: set[str]) -> tuple[list, int, int]:
         if rule.type == "qualified-rule":
             examined += 1
             selector = tinycss2.serialize(rule.prelude)
-            classes = set(CLASS_PATTERN.findall(selector))
+            selector_for_classes = re.sub(r"\\[[^\\]]*\\]", "", selector)
+            classes = set(CLASS_PATTERN.findall(selector_for_classes))
             if (
                 classes
                 and not classes.intersection(used_classes)
+                and "\\" not in selector
                 and not any(selector_class.startswith(SAFE_PREFIXES) for selector_class in classes)
                 and ":not(" not in selector
                 and ":has(" not in selector
