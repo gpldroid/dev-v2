@@ -99,7 +99,7 @@
 .home-featured-heading h2{margin:0 0 10px;color:#f0d477;font-size:clamp(1.4rem,2.7vw,1.9rem);line-height:1.5}
 .home-featured-heading p{margin:0;color:#c9c9c9;font-size:.96rem;line-height:1.95}
 .home-featured-grid.homepage-article-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
-.home-featured-grid>.article-card,.home-featured-grid>.discovery-card{min-width:0}
+.home-featured-grid>.article-card,.home-featured-grid>.discovery-card{min-width:0}.home-featured-grid>.discovery-card>.article-card{height:100%;padding:0}
 .home-featured-grid>.discovery-card.is-hidden{display:none}
 .home-featured-grid .article-card{height:100%;padding:0}
 .home-featured-grid .article-card-body{align-items:flex-start}
