@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">دورة بيانات الطرف الأول مع احترام الخصوصية</title><desc id="desc">تجمع البيانات من القنوات المملوكة، ثم توضح الغرض وتسجل الاختيارات، وتقلل البيانات وتوحدها، ثم تفعلها في التحليل والتسويق مع استمرار إدارة التفضيلات.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#1f2937"/></linearGradient><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="none" stroke="#d4af37" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="675" rx="28" fill="url(#bg)"/><text x="600" y="72" fill="#f8fafc" font-size="34" font-weight="700" text-anchor="middle">First-Party Data — من الجمع إلى التفعيل المسؤول</text>
+<g font-size="21" font-weight="700" text-anchor="middle"><rect x="65" y="205" width="225" height="145" rx="18" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/><text x="177" y="260" fill="#dbeafe">قنوات مملوكة</text><text x="177" y="300" fill="#bfdbfe" font-size="17">موقع · متجر · دعم</text>
+<rect x="355" y="205" width="225" height="145" rx="18" fill="#713f12" stroke="#fbbf24" stroke-width="2"/><text x="467" y="260" fill="#fef3c7">الغرض والإذن</text><text x="467" y="300" fill="#fde68a" font-size="17">شفافية · اختيار · سجل</text>
+<rect x="645" y="205" width="225" height="145" rx="18" fill="#115e59" stroke="#2dd4bf" stroke-width="2"/><text x="757" y="260" fill="#ccfbf1">حوكمة البيانات</text><text x="757" y="300" fill="#99f6e4" font-size="17">تقليل · توحيد · وصول</text>
+<rect x="935" y="205" width="200" height="145" rx="18" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/><text x="1035" y="260" fill="#ede9fe">التفعيل</text><text x="1035" y="300" fill="#ddd6fe" font-size="17">تحليل · تخصيص</text></g>
+<g stroke="#d4af37" stroke-width="3" marker-end="url(#arr)"><path d="M290 278 H345"/><path d="M580 278 H635"/><path d="M870 278 H925"/></g>
+<rect x="220" y="440" width="760" height="105" rx="18" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text x="600" y="485" fill="#f8fafc" font-size="22" text-anchor="middle" font-weight="700">مركز التفضيلات وسحب الإذن</text><text x="600" y="520" fill="#cbd5e1" font-size="18" text-anchor="middle">تحديث مستمر للخيارات · مزامنة الأنظمة · احترام الغرض</text>
+<path d="M1035 350 V395 H600 V430" fill="none" stroke="#c4b5fd" stroke-width="3" marker-end="url(#arr)"/><path d="M600 440 V390 H467 V360" fill="none" stroke="#fbbf24" stroke-width="3" marker-end="url(#arr)"/>
+<text x="600" y="620" fill="#fde68a" font-size="20" text-anchor="middle">اجمع ما تحتاجه فقط، واستخدمه للغرض المعلن، واحترم اختيار العميل</text>
+</svg>

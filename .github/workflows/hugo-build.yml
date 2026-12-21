@@ -165,6 +165,46 @@ jobs:
           PY
           python3 .github/scripts/check_lighthouse_thresholds.py --reports lighthouse-reports
 
+      - name: Audit recent article pages on mobile
+        run: |
+          set -euo pipefail
+          mkdir -p lighthouse-reports/articles
+          routes=(
+            "/blog/articles/2026-12-21-ai-prompt-injection-defense.html"
+            "/blog/articles/2026-12-21-ai-observability-monitoring.html"
+            "/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html"
+            "/blog/articles/2026-12-21-paid-advertising-roas-guide.html"
+            "/blog/articles/2026-12-21-influencer-marketing-campaigns.html"
+            "/blog/articles/2026-12-21-marketing-automation-workflows.html"
+            "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html"
+            "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html"
+            "/blog/articles/2026-12-21-retail-media-incrementality-measurement.html"
+            "/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html"
+          )
+          for route in "${routes[@]}"; do
+            slug="${route##*/}"
+            slug="${slug%.html}"
+            lighthouse "http://127.0.0.1:4173${route}" \
+              --blocked-url-patterns="*googlesyndication.com/*" \
+              --blocked-url-patterns="*doubleclick.net/*" \
+              --blocked-url-patterns="*googleadservices.com/*" \
+              --chrome-flags="--headless --no-sandbox" \
+              --form-factor=mobile \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json --output-path="./lighthouse-reports/articles/${slug}.json" --quiet
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path("lighthouse-reports/articles").glob("*.json")):
+              report = json.loads(path.read_text())
+              categories = report.get("categories", {})
+              scores = {name: round((item.get("score") or 0) * 100) for name, item in categories.items()}
+              audits = report.get("audits", {})
+              metrics = {key: audits.get(key, {}).get("displayValue", "n/a") for key in ("first-contentful-paint", "largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift")}
+              print(f"{path.stem}: scores={scores}; metrics={metrics}")
+          PY
+
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -309,6 +349,10 @@ jobs:
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-paid-advertising-roas-guide.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-influencer-marketing-campaigns.html"
           check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-marketing-automation-workflows.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-ai-agent-control-plane-governance.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-retail-media-incrementality-measurement.html"
+          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html"
           for article in \
             "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" \
             "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" \
@@ -367,7 +411,11 @@ jobs:
             "/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html" \
             "/blog/articles/2026-12-21-paid-advertising-roas-guide.html" \
             "/blog/articles/2026-12-21-influencer-marketing-campaigns.html" \
-            "/blog/articles/2026-12-21-marketing-automation-workflows.html"; do
+            "/blog/articles/2026-12-21-marketing-automation-workflows.html" \
+            "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html" \
+            "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html" \
+            "/blog/articles/2026-12-21-retail-media-incrementality-measurement.html" \
+            "/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${article}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" "recommended-title"
@@ -428,6 +476,10 @@ jobs:
           check_url "/blog/articles/2026-12-21-paid-advertising-roas-guide.html" "recommended-title"
           check_url "/blog/articles/2026-12-21-influencer-marketing-campaigns.html" "recommended-title"
           check_url "/blog/articles/2026-12-21-marketing-automation-workflows.html" "recommended-title"
+          check_url "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html" "recommended-title"
+          check_url "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html" "recommended-title"
+          check_url "/blog/articles/2026-12-21-retail-media-incrementality-measurement.html" "recommended-title"
+          check_url "/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html" "recommended-title"
           check_url "/blog/" "global-category-cloud"
           check_url "/tools/keyword-density-checker/" "toolApp"
           pdf_file="$(mktemp)"
