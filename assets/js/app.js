@@ -415,3 +415,40 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
  };
  tickers.forEach(setup);
 })();
+
+
+/* Global homepage search spans regular content and Hugo taxonomy terms. */
+(()=>{'use strict';
+ const form=document.querySelector('.home-sidebar-search-form');
+ const input=document.getElementById('home-sidebar-search');
+ const output=document.getElementById('home-global-search-results');
+ if(!form||!input||!output)return;
+ let indexPromise;
+ const normalize=value=>String(value||'').toLocaleLowerCase('ar').normalize('NFKC').trim();
+ const loadIndex=()=>indexPromise||(indexPromise=fetch('/search-index.json',{credentials:'same-origin'}).then(response=>{if(!response.ok)throw new Error('Search index unavailable');return response.json()}).catch(error=>{indexPromise=null;throw error}));
+ const render=(items,term)=>{
+  output.replaceChildren();
+  const heading=document.createElement('p');heading.className='home-search-status';heading.textContent=items.length?'نتائج البحث عن «'+term+'» ('+items.length+')':'لا توجد نتائج مطابقة في محتوى الموقع.';output.append(heading);
+  items.slice(0,12).forEach(item=>{
+   const link=document.createElement('a');link.className='home-search-result';link.href=item.url;
+   const title=document.createElement('strong');title.textContent=item.title;
+   const type=document.createElement('small');type.textContent=item.type;
+   link.append(title,type);output.append(link);
+  });
+  output.hidden=false;
+ };
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const term=input.value.trim();
+  if(!term){input.focus();return;}
+  output.hidden=false;output.textContent='جارٍ البحث في محتوى الموقع...';
+  try{
+   const index=await loadIndex(),needle=normalize(term);
+   const results=index.map(item=>({item,haystack:normalize([item.title,item.type,item.terms,item.text].join(' '))}))
+    .filter(entry=>entry.haystack.includes(needle))
+    .sort((a,b)=>Number(normalize(b.item.title).includes(needle))-Number(normalize(a.item.title).includes(needle)))
+    .map(entry=>entry.item);
+   render(results,term);
+  }catch(error){output.textContent='تعذر تحميل فهرس البحث. أعد المحاولة بعد قليل.';console.error(error);}
+ });
+})();
