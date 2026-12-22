@@ -12,7 +12,7 @@ test("latest-articles ticker loops using two groups and measured animation dista
 
   assert.equal((ticker.match(/class="home-news-group"/g) || []).length, 2);
   assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:homeTicker[^}]*\}/);
-    assert.match(css, /@keyframes homeTicker.*ticker-distance/);
+      assert.match(css, /@keyframes homeTicker.*ticker-distance/);
   assert.doesNotMatch(app, /initNewsTicker|home-news-ready|home-ticker-shift/);
 });
 
@@ -46,7 +46,7 @@ test("homepage sidebar search is connected to archive search and article picks c
   const home = read("layouts/home.html");
   const app = read("assets/js/app.js");
   const css = read("assets/css/home.css");
-  assert.match(home, /home-sidebar-search-form/);
+    assert.ok(home.includes("home-sidebar-search-form"));
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
   assert.match(home, /first 1 \.Pages\.ByDate\.Reverse/);
@@ -62,11 +62,11 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
   const index = read("layouts/index.searchindex.json");
     assert.match(home, /home-sidebar-search-form.*action/);
   assert.match(home, /home-global-search-results/);
-    assert.match(app, /search-index\\.json/);
+      assert.ok(app.includes("search-index.json"));
   assert.match(app, /home-global-search-results/);
     assert.match(config, /SearchIndex/);
-  assert.match(index, /site\\.RegularPages/);
-  assert.match(index, /site\\.Taxonomies/);
-  assert.match(index, /\\.Params\\.tags/);
-  assert.match(index, /\\.Params\\.keywords/);
+    assert.ok(index.includes("site.RegularPages"));
+    assert.ok(index.includes("site.Taxonomies"));
+    assert.ok(index.includes(".Params.tags"));
+    assert.ok(index.includes(".Params.keywords"));
 });
