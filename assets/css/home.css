@@ -133,3 +133,11 @@
 .home-popular-category{font-size:.68rem;color:#d4af37}
 .home-popular-title{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:.78rem;font-weight:700;line-height:1.55}
 @media(max-width:720px){.home-sidebar{grid-template-columns:1fr}.home-side-search,.home-side-categories,.home-side-popular{grid-column:1/-1}}
+
+
+.home-global-search-results{display:grid;gap:8px;margin-top:14px;max-height:360px;overflow:auto}
+.home-search-status{margin:0;color:var(--muted,#777);font-size:.84rem}
+.home-search-result{display:grid;gap:3px;padding:10px 12px;border:1px solid rgba(212,175,55,.22);border-radius:10px;background:rgba(212,175,55,.045);color:inherit;text-decoration:none}
+.home-search-result:hover{border-color:#d4af37;background:rgba(212,175,55,.1)}
+.home-search-result strong{font-size:.9rem}
+.home-search-result small{color:#b18a24;font-size:.75rem}
