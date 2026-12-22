@@ -8,7 +8,6 @@ relativeURLs = false
 [taxonomies]
   category = "categories"
   tag = "tags"
-  keyword = "keywords"
 
 [frontmatter]
   date = [":filename", ":default"]
