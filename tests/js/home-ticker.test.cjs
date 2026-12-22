@@ -12,7 +12,7 @@ test("latest-articles ticker loops using two groups and measured animation dista
 
   assert.equal((ticker.match(/class="home-news-group"/g) || []).length, 2);
   assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:homeTicker[^}]*\}/);
-      assert.match(css, /@keyframes homeTicker.*ticker-distance/);
+        assert.ok(css.includes("calc(-1 * var(--ticker-distance,50%))"));
   assert.doesNotMatch(app, /initNewsTicker|home-news-ready|home-ticker-shift/);
 });
 
