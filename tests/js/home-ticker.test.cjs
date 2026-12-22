@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("latest-articles ticker loops with two identical groups using CSS only", () => {
+test("latest-articles ticker loops using two groups and measured animation distance", () => {
   const ticker = read("layouts/partials/latest-articles-ticker.html");
   const css = read("assets/css/latest-articles-ticker.css");
   const app = read("assets/js/app.js");
