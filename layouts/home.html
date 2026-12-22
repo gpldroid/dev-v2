@@ -68,6 +68,15 @@
       </div>
 
       <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
+        <section class="home-side-card home-side-search" aria-labelledby="home-side-search-title">
+          <h2 id="home-side-search-title">ابحث في الموقع</h2>
+          <form class="home-sidebar-search-form" action="{{ "/" | relURL }}" method="get" role="search">
+            <label class="visually-hidden" for="home-sidebar-search">ابحث في المقالات والصفحات والتصنيفات والكلمات المفتاحية</label>
+            <input id="home-sidebar-search" type="search" name="q" placeholder="ابحث في كل محتوى الموقع..." autocomplete="off">
+            <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>بحث</span></button>
+          </form>
+          <div id="home-global-search-results" class="home-global-search-results" aria-live="polite" hidden></div>
+        </section>
         <nav class="home-side-card home-side-categories" aria-label="أقسام الموقع">
           <h2>أقسام الموقع</h2>
           <ul>
@@ -80,6 +89,27 @@
           </ul>
           <a class="home-side-action home-side-archive" href="{{ "/blog/" | relURL }}">جميع المقالات <span aria-hidden="true">←</span></a>
         </nav>
+        <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
+          <h2 id="home-side-popular-title">مختارات من التصنيفات</h2>
+          <p class="home-side-hint">أحدث مقال من كل تصنيف ظاهر في الموقع.</p>
+          <ol class="home-popular-list">
+            {{ range site.Taxonomies.categories.Alphabetical }}
+              {{ $categoryTitle := lower .Page.Title }}
+              {{ if not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo")) }}
+                {{ with first 1 .Pages.ByDate.Reverse }}
+                  {{ range . }}
+                    <li>
+                      <a class="home-popular-card" href="{{ .RelPermalink }}">
+                        {{ with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy" width="72" height="54">{{ else }}<span class="home-popular-placeholder" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>{{ end }}
+                        <span class="home-popular-copy"><span class="home-popular-category">{{ $categoryTitle }}</span><span class="home-popular-title">{{ .Title }}</span></span>
+                      </a>
+                    </li>
+                  {{ end }}
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          </ol>
+        </section>
       </aside>
     </div>
   </div>

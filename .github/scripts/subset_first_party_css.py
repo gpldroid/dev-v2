@@ -77,6 +77,8 @@ def collect_used_classes() -> set[str]:
     # Scan every published script, including vendor bundles, so runtime class
     # names from third-party widgets are not accidentally purged.
     for path in sorted(PUBLIC.rglob("*.js")):
+        if not path.is_file():
+            continue
         source = path.read_text(encoding="utf-8", errors="replace")
         collect_script_classes(source, collector.classes)
 

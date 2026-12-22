@@ -1,0 +1,15 @@
+{{- $items := slice -}}
+{{- range site.RegularPages -}}
+  {{- $terms := slice -}}
+  {{- range .Params.categories -}}{{- $terms = $terms | append . -}}{{- end -}}
+  {{- range .Params.tags -}}{{- $terms = $terms | append . -}}{{- end -}}
+  {{- range .Params.keywords -}}{{- $terms = $terms | append . -}}{{- end -}}
+  {{- $items = $items | append (dict "title" .Title "url" .RelPermalink "type" (cond .IsPage "مقال أو صفحة" "قسم") "terms" (delimit $terms " ") "text" (printf "%s %s %s" .Description .Summary .Plain | plainify | htmlUnescape)) -}}
+{{- end -}}
+{{- range $taxonomyName, $taxonomy := site.Taxonomies -}}
+  {{- range $term, $pages := $taxonomy -}}
+    {{- $termURL := printf "/%s/%s/" $taxonomyName ($term | urlize) | relURL -}}
+    {{- $items = $items | append (dict "title" $term "url" $termURL "type" (printf "تصنيف / %s" $taxonomyName) "terms" (printf "%s %s" $taxonomyName $term) "text" (printf "%s %s" $term $taxonomyName)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $items | jsonify -}}

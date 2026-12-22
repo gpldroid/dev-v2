@@ -8,7 +8,7 @@ import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 
@@ -346,6 +346,23 @@ for term_page in category_term_pages:
             f"{term_page.relative_to(PUBLIC)}: category page is missing Hugo article cards "
             f"(grid={term_parser.has_blog_article_grid}, cards={term_parser.article_card_count})"
         )
+
+# Hugo's configured tag taxonomy is intentionally published. Include its
+# generated term pages in the canonical sitemap inventory rather than treating
+# every tag URL as an unexpected route.
+tags_root = PUBLIC / "tags"
+if tags_root.is_dir():
+    for tag_page in sorted(tags_root.rglob("index.html")):
+        relative_tag = tag_page.parent.relative_to(PUBLIC).as_posix()
+        tag_url = f"{BASE}/" if relative_tag == "." else f"{BASE}/{quote(relative_tag, safe='/')}/"
+        tag_html = tag_page.read_text(encoding="utf-8")
+        tag_parser = OutputParser()
+        tag_parser.feed(tag_html)
+        tag_parser.close()
+        if tag_parser.canonicals == [tag_url]:
+            expected_urls.add(tag_url)
+        else:
+            fail(f"{relative_tag}/index.html: tag canonical URL mismatch; expected {tag_url}")
 
 # Validate the editorial homepage category cloud and article discovery sections.
 homepage_path = PUBLIC / "index.html"

@@ -347,6 +347,8 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
  if(!grid)return;
  const search=document.getElementById('articleSearch');
  const sort=document.getElementById('articleSort');
+ const query=new URLSearchParams(location.search).get('q');
+ if(search&&query)search.value=query;
  const status=document.getElementById('articleFilterStatus');
  const empty=document.getElementById('articleNoResults');
  const category=new URLSearchParams(location.search).get('category')||'';
@@ -376,4 +378,77 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
  sort?.addEventListener('change',apply);
  grid.addEventListener('articles:updated',apply);
  apply();
+})();
+
+
+/* Keep the duplicated latest-articles ticker moving by exactly one measured group width. */
+(()=>{'use strict';
+ const tickers=[...document.querySelectorAll('.global-news-ticker')];
+ if(!tickers.length)return;
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const setup=ticker=>{
+  const track=ticker.querySelector('.home-news-track');
+  const first=ticker.querySelector('.home-news-group:not([aria-hidden="true"])');
+  if(!track||!first)return;
+  let frame=0;
+  const measure=()=>{
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    const distance=first.getBoundingClientRect().width;
+    if(distance>0){
+     track.style.setProperty('--ticker-distance',distance+'px');
+     track.style.animationDuration=Math.max(24,distance/42)+'s';
+    }
+   });
+  };
+  measure();
+  if('ResizeObserver' in window){
+   const observer=new ResizeObserver(measure);
+   observer.observe(first);
+   observer.observe(ticker.querySelector('.home-news-window')||ticker);
+  }else{
+   window.addEventListener('resize',measure,{passive:true});
+  }
+  const applyMotion=()=>{track.style.animationPlayState=reduceMotion.matches?'paused':'running'};
+  applyMotion();
+  reduceMotion.addEventListener?.('change',applyMotion);
+ };
+ tickers.forEach(setup);
+})();
+
+
+/* Global homepage search spans regular content and Hugo taxonomy terms. */
+(()=>{'use strict';
+ const form=document.querySelector('.home-sidebar-search-form');
+ const input=document.getElementById('home-sidebar-search');
+ const output=document.getElementById('home-global-search-results');
+ if(!form||!input||!output)return;
+ let indexPromise;
+ const normalize=value=>String(value||'').toLocaleLowerCase('ar').normalize('NFKC').trim();
+ const loadIndex=()=>indexPromise||(indexPromise=fetch('/search-index.json',{credentials:'same-origin'}).then(response=>{if(!response.ok)throw new Error('Search index unavailable');return response.json()}).catch(error=>{indexPromise=null;throw error}));
+ const render=(items,term)=>{
+  output.replaceChildren();
+  const heading=document.createElement('p');heading.className='home-search-status';heading.textContent=items.length?'نتائج البحث عن «'+term+'» ('+items.length+')':'لا توجد نتائج مطابقة في محتوى الموقع.';output.append(heading);
+  items.slice(0,12).forEach(item=>{
+   const link=document.createElement('a');link.className='home-search-result';link.href=item.url;
+   const title=document.createElement('strong');title.textContent=item.title;
+   const type=document.createElement('small');type.textContent=item.type;
+   link.append(title,type);output.append(link);
+  });
+  output.hidden=false;
+ };
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const term=input.value.trim();
+  if(!term){input.focus();return;}
+  output.hidden=false;output.textContent='جارٍ البحث في محتوى الموقع...';
+  try{
+   const index=await loadIndex(),needle=normalize(term);
+   const results=index.map(item=>({item,haystack:normalize([item.title,item.type,item.terms,item.text].join(' '))}))
+    .filter(entry=>entry.haystack.includes(needle))
+    .sort((a,b)=>Number(normalize(b.item.title).includes(needle))-Number(normalize(a.item.title).includes(needle)))
+    .map(entry=>entry.item);
+   render(results,term);
+  }catch(error){output.textContent='تعذر تحميل فهرس البحث. أعد المحاولة بعد قليل.';console.error(error);}
+ });
 })();

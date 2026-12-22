@@ -7,6 +7,7 @@ relativeURLs = false
 
 [taxonomies]
   category = "categories"
+  tag = "tags"
 
 [frontmatter]
   date = [":filename", ":default"]
@@ -45,3 +46,12 @@ relativeURLs = false
   startLevel = 2
   endLevel = 4
   ordered = false
+
+[outputs]
+  home = ["HTML", "SearchIndex"]
+
+[outputFormats.SearchIndex]
+  mediaType = "application/json"
+  baseName = "search-index"
+  isPlainText = true
+  notAlternative = true
