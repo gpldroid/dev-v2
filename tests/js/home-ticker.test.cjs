@@ -65,6 +65,7 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
       assert.ok(app.includes("search-index.json"));
   assert.match(app, /home-global-search-results/);
     assert.match(config, /SearchIndex/);
+    assert.doesNotMatch(config, /keyword\s*=\s*"keywords"/);
     assert.ok(index.includes("site.RegularPages"));
     assert.ok(index.includes("site.Taxonomies"));
     assert.ok(index.includes(".Params.tags"));
