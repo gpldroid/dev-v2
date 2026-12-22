@@ -368,8 +368,16 @@ if tags_root.is_dir():
 homepage_path = PUBLIC / "index.html"
 if homepage_path.is_file():
     homepage_html = homepage_path.read_text(encoding="utf-8")
-    featured_grid_cards = homepage_html.count('class="card article-card"')
-    hidden_featured_cards = homepage_html.count('class="discovery-card is-hidden"')
+    # Scope discovery-card counts to the chronological grid. The sidebar also
+    # intentionally renders four article-card components under "مواضيع مميزة".
+    grid_match = re.search(
+        r'<div class="home-featured-grid homepage-article-grid">(.*?)</section>',
+        homepage_html,
+        re.DOTALL,
+    )
+    featured_grid_html = grid_match.group(1) if grid_match else ""
+    featured_grid_cards = featured_grid_html.count('class="card article-card"')
+    hidden_featured_cards = featured_grid_html.count('class="discovery-card is-hidden"')
     initially_visible_featured_cards = featured_grid_cards - hidden_featured_cards
     if initially_visible_featured_cards != 8:
         fail(f"homepage: expected exactly 8 initially visible chronological article cards; found {initially_visible_featured_cards}")
