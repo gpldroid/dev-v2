@@ -8,7 +8,7 @@ import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 
@@ -354,7 +354,7 @@ tags_root = PUBLIC / "tags"
 if tags_root.is_dir():
     for tag_page in sorted(tags_root.rglob("index.html")):
         relative_tag = tag_page.parent.relative_to(PUBLIC).as_posix()
-        tag_url = f"{BASE}/" if relative_tag == "." else f"{BASE}/{relative_tag}/"
+        tag_url = f"{BASE}/" if relative_tag == "." else f"{BASE}/{quote(relative_tag, safe='/')}/"
         tag_html = tag_page.read_text(encoding="utf-8")
         tag_parser = OutputParser()
         tag_parser.feed(tag_html)
