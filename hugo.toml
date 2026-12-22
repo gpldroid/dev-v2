@@ -4,7 +4,6 @@ defaultContentLanguage = "ar"
 title = "Larache Web Dev"
 canonifyURLs = false
 relativeURLs = false
-disableKinds = ["taxonomy", "term"]
 
 [taxonomies]
   category = "categories"
