@@ -141,3 +141,15 @@
 .home-search-result:hover{border-color:#d4af37;background:rgba(212,175,55,.1)}
 .home-search-result strong{font-size:.9rem}
 .home-search-result small{color:#b18a24;font-size:.75rem}
+
+
+/* Place the homepage sidebar on the right in the RTL layout. */
+@media(min-width:721px){
+  .home-content-layout{grid-template-columns:310px minmax(0,1fr)}
+  .home-sidebar{grid-column:1;grid-row:1}
+  .home-main{grid-column:2;grid-row:1}
+}
+@media(max-width:720px){
+  .home-content-layout{grid-template-columns:1fr}
+  .home-main,.home-sidebar{grid-column:1;grid-row:auto}
+}
