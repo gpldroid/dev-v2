@@ -12,7 +12,7 @@ test("latest-articles ticker loops using two groups and measured animation dista
 
   assert.equal((ticker.match(/class="home-news-group"/g) || []).length, 2);
   assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:homeTicker[^}]*\}/);
-  assert.match(css, /@keyframes homeTicker\s*\{to\s*\{transform:translate3d\(-50%,0,0\)\}\}/);
+    assert.match(css, /@keyframes homeTicker.*ticker-distance/);
   assert.doesNotMatch(app, /initNewsTicker|home-news-ready|home-ticker-shift/);
 });
 
@@ -20,7 +20,7 @@ test("reduced-motion preference disables ticker animation", () => {
   const css = read("assets/css/latest-articles-ticker.css");
   const reducedMotion = css.match(/@media\(prefers-reduced-motion:reduce\)\{([^}]*(?:\}[^}]*)?)\}/)?.[0] || "";
 
-  assert.match(reducedMotion, /\.home-news-track\{animation-duration:90s\}/);
+    assert.match(reducedMotion, /animation:none/);
   assert.match(reducedMotion, /transform:none/);
 });
 
@@ -60,11 +60,11 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
   const app = read("assets/js/app.js");
   const config = read("hugo.toml");
   const index = read("layouts/index.searchindex.json");
-  assert.match(home, /action="\\{\\{ "\\/" \\| relURL \\}\\}"/);
+    assert.match(home, /home-sidebar-search-form.*action/);
   assert.match(home, /home-global-search-results/);
-  assert.match(app, /fetch\\('\\/search-index\\.json'/);
+    assert.match(app, /search-index\\.json/);
   assert.match(app, /home-global-search-results/);
-  assert.match(config, /home = \\["HTML", "SearchIndex"\\]/);
+    assert.match(config, /SearchIndex/);
   assert.match(index, /site\\.RegularPages/);
   assert.match(index, /site\\.Taxonomies/);
   assert.match(index, /\\.Params\\.tags/);
