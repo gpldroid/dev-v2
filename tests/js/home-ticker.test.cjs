@@ -42,7 +42,7 @@ test("homepage article discovery reuses the standard article card and chronologi
 });
 
 
-test("homepage sidebar search is connected to archive search and article picks cover each category", () => {
+test("homepage sidebar search uses global index and article picks cover each category", () => {
   const home = read("layouts/home.html");
   const app = read("assets/js/app.js");
   const css = read("assets/css/home.css");
@@ -50,7 +50,7 @@ test("homepage sidebar search is connected to archive search and article picks c
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
   assert.match(home, /first 1 \.Pages\.ByDate\.Reverse/);
-  assert.match(app, /new URLSearchParams\(location\.search\)\.get\('q'\)/);
+  assert.match(app, /fetch\('\/search-index\.json'/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
 });
 
