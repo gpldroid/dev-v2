@@ -66,6 +66,7 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
   assert.match(app, /home-global-search-results/);
     assert.match(config, /SearchIndex/);
     assert.doesNotMatch(config, /keyword\s*=\s*"keywords"/);
+    assert.match(config, /disableKinds\s*=\s*\["taxonomy",\s*"term"\]/);
     assert.ok(index.includes("site.RegularPages"));
     assert.ok(index.includes("site.Taxonomies"));
     assert.ok(index.includes(".Params.tags"));
