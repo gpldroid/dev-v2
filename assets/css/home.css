@@ -53,7 +53,6 @@
 @media(max-width:980px){.homepage-article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-content-layout{grid-template-columns:minmax(0,1fr) 270px;gap:18px}.home-article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.home-shell{padding-inline:14px;padding-bottom:48px}.home-content-layout{grid-template-columns:1fr}.home-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.home-side-categories{grid-column:1/-1}}
 @media(max-width:480px){.homepage-article-grid{grid-template-columns:1fr}.home-intro .hero{padding:42px 0 32px}.home-intro h1{font-size:1.85rem}.home-intro .hero p{font-size:.96rem}.home-article-grid{grid-template-columns:1fr}.home-topic{padding-block:22px}.home-topic-heading{align-items:flex-start}.home-topic-heading h2{font-size:1.2rem}.home-article-card{padding:16px}.home-sidebar{grid-template-columns:1fr}.home-side-categories{grid-column:auto}.home-side-card{padding:19px}}
-}
 
 /* Topic cards on the homepage also display their generated editorial covers. */
 .home-topic-cover-link{display:block;margin:-17px -16px 13px;overflow:hidden;border-radius:13px 13px 0 0}
@@ -177,3 +176,14 @@
 .home-sidebar-search-form button{font-size:var(--fs-sm);white-space:nowrap}
 @media(min-width:721px){.home-popular-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.home-popular-grid .article-card h2{font-size:var(--fs-md)}}
+
+
+/* Desktop typography: keep homepage hierarchy readable without oversized bold headings. */
+@media (min-width: 1024px) {
+  .home-shell .home-intro h1 { font-size: clamp(2rem, 3.1vw, 3rem); line-height: 1.38; font-weight: 700; }
+  .home-shell .home-featured-heading h2,
+  .home-shell .home-side-card h2 { font-size: 1.35rem; line-height: 1.5; font-weight: 700; }
+  .home-shell .home-featured-grid .article-card h2,
+  .home-shell .home-popular-grid .article-card h2 { font-size: .98rem; line-height: 1.6; font-weight: 650; }
+  .home-shell .home-featured-heading p { font-size: .92rem; }
+}
