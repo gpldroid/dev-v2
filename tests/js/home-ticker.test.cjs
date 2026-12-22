@@ -16,7 +16,7 @@ test("latest-articles ticker loops using two groups and measured animation dista
   assert.doesNotMatch(app, /initNewsTicker|home-news-ready|home-ticker-shift/);
 });
 
-test("reduced-motion preference keeps the ticker moving at a slower pace", () => {
+test("reduced-motion preference disables ticker animation", () => {
   const css = read("assets/css/latest-articles-ticker.css");
   const reducedMotion = css.match(/@media\(prefers-reduced-motion:reduce\)\{([^}]*(?:\}[^}]*)?)\}/)?.[0] || "";
 
@@ -52,4 +52,21 @@ test("homepage sidebar search is connected to archive search and article picks c
   assert.match(home, /first 1 \.Pages\.ByDate\.Reverse/);
   assert.match(app, /new URLSearchParams\(location\.search\)\.get\('q'\)/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
+});
+
+
+test("gold homepage search indexes all site pages and taxonomy terms", () => {
+  const home = read("layouts/home.html");
+  const app = read("assets/js/app.js");
+  const config = read("hugo.toml");
+  const index = read("layouts/index.searchindex.json");
+  assert.match(home, /action="\\{\\{ "\\/" \\| relURL \\}\\}"/);
+  assert.match(home, /home-global-search-results/);
+  assert.match(app, /fetch\\('\\/search-index\\.json'/);
+  assert.match(app, /home-global-search-results/);
+  assert.match(config, /home = \\["HTML", "SearchIndex"\\]/);
+  assert.match(index, /site\\.RegularPages/);
+  assert.match(index, /site\\.Taxonomies/);
+  assert.match(index, /\\.Params\\.tags/);
+  assert.match(index, /\\.Params\\.keywords/);
 });
