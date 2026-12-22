@@ -7,9 +7,9 @@
   {{- $items = $items | append (dict "title" .Title "url" .RelPermalink "type" (cond .IsPage "مقال أو صفحة" "قسم") "terms" (delimit $terms " ") "text" (printf "%s %s %s" .Description .Summary .Plain | plainify | htmlUnescape)) -}}
 {{- end -}}
 {{- range $taxonomyName, $taxonomy := site.Taxonomies -}}
-  {{- range $taxonomy -}}
-    {{- $termPage := .Page -}}
-    {{- $items = $items | append (dict "title" $termPage.Title "url" $termPage.RelPermalink "type" (printf "تصنيف / %s" $taxonomyName) "terms" (printf "%s %s" $taxonomyName $termPage.Title) "text" (printf "%s %s" $termPage.Title $termPage.Content | plainify | htmlUnescape)) -}}
+  {{- range $term, $pages := $taxonomy -}}
+    {{- $termURL := printf "/%s/%s/" $taxonomyName ($term | urlize) | relURL -}}
+    {{- $items = $items | append (dict "title" $term "url" $termURL "type" (printf "تصنيف / %s" $taxonomyName) "terms" (printf "%s %s" $taxonomyName $term) "text" (printf "%s %s" $term $taxonomyName)) -}}
   {{- end -}}
 {{- end -}}
 {{- $items | jsonify -}}
