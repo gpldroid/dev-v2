@@ -1,27 +1,18 @@
 {{ define "main" }}
-  {{ $groups := slice
-    (dict "id" "development" "title" "تطوير المواقع" "description" "بنية المواقع والواجهات وتجربة الاستخدام وتطوير التطبيقات." "links" (slice "planning-business-website" "website-information-architecture" "php-application-architecture-planning"))
-    (dict "id" "commerce" "title" "المتاجر الإلكترونية" "description" "تجهيز المتجر والمنتجات وتجربة الشراء والتشغيل." "links" (slice "2026-12-14-ecommerce-store-readiness" "ecommerce-launch-plan" "ecommerce-product-catalog-structure"))
-    (dict "id" "content" "title" "إدارة المحتوى" "description" "أنظمة إدارة المحتوى وتنظيم النشر وإدارة مواقع WordPress وBlogger." "links" (slice "2026-12-14-static-site-or-cms" "wordpress-site-setup-structure" "blogger-editorial-blog-setup"))
-    (dict "id" "hosting" "title" "الاستضافة والدومينات" "description" "اختيار الاستضافة وإعداد DNS وربط النطاقات وتشغيل HTTPS." "links" (slice "2026-12-14-web-hosting-selection" "dns-records-explained-for-site-owners" "github-pages-custom-domain-dns"))
-    (dict "id" "seo" "title" "SEO والتحليلات" "description" "الفهرسة والبيانات المنظمة وقياس أداء الظهور والزيارات." "links" (slice "2026-12-14-technical-seo-audit" "2026-12-14-structured-data-practical-guide" "google-search-console-performance-analysis"))
-    (dict "id" "security" "title" "الأمان والصيانة" "description" "حماية المواقع والتحديثات والنسخ الاحتياطي ومراقبة التوفر." "links" (slice "2026-12-14-website-security-basics" "website-backup-and-restore-plan" "2026-12-14-website-uptime-monitoring-incident-runbook"))
-  }}
   <div class="home-shell">
     <div class="home-intro">{{ .Content }}</div>
-
     {{ partial "latest-articles-ticker.html" . }}
 
     <div class="home-content-layout">
       <div class="home-main">
         {{ $blogSection := site.GetPage "/blog" }}
         {{ with $blogSection }}
-          {{ $featuredArticles := .RegularPagesRecursive.ByDate }}
+          {{ $featuredArticles := .RegularPagesRecursive.ByDate.Reverse }}
           {{ if $featuredArticles }}
             <section class="home-featured-section" aria-labelledby="home-featured-title" data-discovery-section>
               <div class="home-featured-heading">
-                <h2 id="home-featured-title">اكتشف محتوى الموقع</h2>
-                <p>مجموعة من المقالات المتخصصة التي تقدم إرشادات عملية في تطوير المواقع وإدارتها، وتحسين محركات البحث، والذكاء الاصطناعي، وأمن الويب، والتسويق الرقمي، مع حلول وأمثلة تساعدك على تطبيق المعرفة في مشاريعك.</p>
+                <h2 id="home-featured-title">أحدث المقالات</h2>
+                <p>اقرأ أحدث الشروحات والأدلة العملية، واختر الموضوع الذي يساعدك على تطوير موقعك وتحسين أدائه وإدارته بكفاءة.</p>
               </div>
               <div class="home-featured-grid homepage-article-grid">
                 {{ range $index, $article := $featuredArticles }}
@@ -41,38 +32,15 @@
             </section>
           {{ end }}
         {{ end }}
-
-        {{ range $groups }}
-          <section class="home-topic" id="home-{{ .id }}">
-            <div class="home-topic-heading">
-              <div><h2>{{ .title }}</h2><p>{{ .description }}</p></div>
-              <a href="{{ "/blog/" | relURL }}">كل المقالات</a>
-            </div>
-            <div class="home-article-grid">
-              {{ range .links }}
-                {{ $article := site.GetPage (printf "/blog/articles/%s" .) }}
-                {{ with $article }}
-                  <article class="home-article-card">
-                    <a class="home-topic-cover-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "article-cover.html" (dict "page" . "class" "home-topic-cover") }}</a>
-                    <span class="home-article-date">{{ .Date.Format "02/01/2006" }}</span>
-                    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                    <p>{{ .Description | default .Summary | plainify | htmlUnescape | truncate 145 }}</p>
-                    <a class="home-read-link" href="{{ .RelPermalink }}">قراءة المقال <span aria-hidden="true">←</span></a>
-                  </article>
-                {{ end }}
-              {{ end }}
-            </div>
-          </section>
-        {{ end }}
         <div class="home-archive-cta"><a href="{{ "/blog/" | relURL }}">الانتقال إلى أرشيف جميع المقالات</a></div>
       </div>
 
       <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
         <section class="home-side-card home-side-search" aria-labelledby="home-side-search-title">
-          <h2 id="home-side-search-title">البحث</h2>
+          <h2 id="home-side-search-title">بحث</h2>
           <form class="home-sidebar-search-form" action="{{ "/" | relURL }}" method="get" role="search">
-            <label class="visually-hidden" for="home-sidebar-search">ابحث في المقالات والصفحات والتصنيفات والكلمات المفتاحية</label>
-            <input id="home-sidebar-search" type="search" name="q" placeholder="ابحث في كل محتوى الموقع..." autocomplete="off">
+            <label class="visually-hidden" for="home-sidebar-search">عبارة البحث</label>
+            <input id="home-sidebar-search" type="search" name="q" placeholder="ابحث في الموقع..." autocomplete="off">
             <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>بحث</span></button>
           </form>
           <div id="home-global-search-results" class="home-global-search-results" aria-live="polite" hidden></div>
@@ -91,23 +59,13 @@
         </nav>
         <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
           <h2 id="home-side-popular-title">مواضيع مميزة</h2>
-          <ol class="home-popular-list">
-            {{ range site.Taxonomies.categories.Alphabetical }}
-              {{ $categoryTitle := lower .Page.Title }}
-              {{ if not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo")) }}
-                {{ with first 1 .Pages.ByDate.Reverse }}
-                  {{ range . }}
-                    <li>
-                      <a class="home-popular-card" href="{{ .RelPermalink }}">
-                        {{ with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy" width="72" height="54">{{ else }}<span class="home-popular-placeholder" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>{{ end }}
-                        <span class="home-popular-copy"><span class="home-popular-category">{{ $categoryTitle }}</span><span class="home-popular-title">{{ .Title }}</span></span>
-                      </a>
-                    </li>
-                  {{ end }}
-                {{ end }}
+          <div class="home-popular-grid">
+            {{ with site.GetPage "/blog" }}
+              {{ range first 4 .RegularPagesRecursive.ByDate.Reverse }}
+                {{ partial "article-card.html" . }}
               {{ end }}
             {{ end }}
-          </ol>
+          </div>
         </section>
       </aside>
     </div>
