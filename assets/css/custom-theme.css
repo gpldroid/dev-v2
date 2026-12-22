@@ -105,3 +105,36 @@
     transition: none;
   }
 }
+
+
+/* Desktop editorial typography: restrained hierarchy and readable weights. */
+@media (min-width: 769px) {
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: 700 !important;
+    letter-spacing: 0;
+  }
+  h1 { font-size: clamp(1.9rem, 2.5vw, 2.75rem) !important; line-height: 1.35 !important; }
+  h2 { font-size: clamp(1.35rem, 1.55vw, 1.8rem) !important; line-height: 1.5 !important; }
+  h3 { font-size: clamp(1.08rem, 1.1vw, 1.32rem) !important; line-height: 1.55 !important; }
+  .home-intro h1 { max-width: 780px; font-size: clamp(2rem, 2.8vw, 3rem) !important; }
+  .home-featured-heading h2,
+  .home-side-card h2,
+  .section-head h2,
+  .category-cloud-heading h2,
+  .discovery-heading h2 { font-size: clamp(1.3rem, 1.45vw, 1.7rem) !important; }
+  .article-card h2,
+  .blog-article-grid .article-card h2,
+  .home-featured-grid .article-card h2,
+  .home-popular-grid .article-card h2 {
+    font-size: clamp(.98rem, .35vw + .9rem, 1.08rem) !important;
+    line-height: 1.65 !important;
+    font-weight: 650 !important;
+  }
+  .article-page .post h1 { font-size: clamp(1.9rem, 2.4vw, 2.65rem) !important; }
+  .article-page .post h2,
+  .article-page .content h2,
+  .article-page .body h2 { font-size: clamp(1.3rem, 1.45vw, 1.7rem) !important; }
+  .article-page .post h3,
+  .article-page .content h3,
+  .article-page .body h3 { font-size: clamp(1.08rem, 1.05vw, 1.28rem) !important; }
+}
