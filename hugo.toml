@@ -45,4 +45,12 @@ relativeURLs = false
   startLevel = 2
   endLevel = 4
   ordered = false
-\n[outputs]\n  home = ["HTML", "SearchIndex"]\n\n[outputFormats.SearchIndex]\n  mediaType = "application/json"\n  baseName = "search-index"\n  isPlainText = true\n  notAlternative = true\n
+
+[outputs]
+  home = ["HTML", "SearchIndex"]
+
+[outputFormats.SearchIndex]
+  mediaType = "application/json"
+  baseName = "search-index"
+  isPlainText = true
+  notAlternative = true
