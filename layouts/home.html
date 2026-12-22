@@ -90,8 +90,8 @@
           <a class="home-side-action home-side-archive" href="{{ "/blog/" | relURL }}">جميع المقالات <span aria-hidden="true">←</span></a>
         </nav>
         <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
-          <h2 id="home-side-popular-title">الأكثر مشاهدة</h2>
-          <p class="home-side-hint">مقالات مختارة من مختلف تصنيفات الموقع.</p>
+          <h2 id="home-side-popular-title">مختارات من التصنيفات</h2>
+          <p class="home-side-hint">أحدث مقال من كل تصنيف ظاهر في الموقع.</p>
           <ol class="home-popular-list">
             {{ range site.Taxonomies.categories.Alphabetical }}
               {{ $categoryTitle := lower .Page.Title }}
