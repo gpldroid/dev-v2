@@ -1,11 +1,12 @@
 (function () {
   'use strict';
 
-  if (!window.CMS || !window.React) {
+  var createElement = window.h || (window.React && window.React.createElement);
+  if (!window.CMS || typeof createElement !== 'function') {
     return;
   }
 
-  var h = window.React.createElement;
+  var h = createElement;
   var collectionNames = [
     'blog_articles',
     'guides',
