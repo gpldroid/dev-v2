@@ -36,7 +36,7 @@ test("homepage article discovery reuses the standard article card and chronologi
   assert.match(home, /if lt \$index 8/);
   assert.match(home, /partial "article-card\.html" \$article/);
   assert.match(home, /class="discovery-load-more"/);
-  assert.match(home, /اكتشف محتوى الموقع/);
+  assert.match(home, /أحدث المقالات/);
   assert.match(home, /أقسام الموقع/);
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
 });
@@ -49,7 +49,7 @@ test("homepage sidebar search uses global index and article picks cover each cat
     assert.ok(home.includes("home-sidebar-search-form"));
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
-  assert.match(home, /first 1 \.Pages\.ByDate\.Reverse/);
+  assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\.Reverse/);
   assert.match(app, /fetch\('\/search-index\.json'/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
 });
