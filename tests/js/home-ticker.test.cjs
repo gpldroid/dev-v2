@@ -19,7 +19,10 @@ test("news ticker uses a measured requestAnimationFrame loop and duplicates cont
   assert.match(script, /IntersectionObserver/);
   assert.match(script, /fillGroup\(primaryGroup/);
   assert.match(script, /fillGroup\(duplicateGroup/);
-  assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:none!important/);
+  assert.match(css, /\.home-news-track\{[^}]*display:flex!important/);
+  assert.match(css, /\.home-news-track\{[^}]*width:max-content/);
+  assert.match(css, /\.home-news-track\{[^}]*direction:ltr/);
+  assert.match(css, /\.home-news-track\{[^}]*animation-play-state:running!important/);
   assert.match(css, /will-change:transform/);
   assert.match(css, /home-news-window[^}]*direction:ltr/);
   assert.match(css, /home-news-item[^}]*direction:rtl/);
@@ -38,11 +41,11 @@ test("news ticker pauses on pointer hover and keyboard focus, then resumes", () 
   assert.match(script, /ticker\.dataset\.tickerPaused = 'true'/);
 });
 
-test("reduced-motion preference disables ticker animation", () => {
+test("reduced-motion preference disables ticker animation without overriding normal playback state", () => {
   const css = read("assets/css/latest-articles-ticker.css");
   const script = read("assets/js/latest-articles-ticker.js");
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
-  assert.match(css, /animation:none!important/);
+  assert.match(css, /animation-play-state:paused!important/);
   assert.match(css, /transform:none!important/);
   assert.match(script, /prefers-reduced-motion: reduce/);
   assert.match(script, /motionQuery\.matches/);
@@ -96,7 +99,8 @@ test("homepage sidebar search uses global index and article picks cover each cat
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
   assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
-  assert.ok(app.includes("fetch(\'/search-index.json\'"));
+  assert.ok(app.includes("fetch\('/search-index.json'"));
+  assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
 });
 
