@@ -6,7 +6,7 @@ const path = require("node:path");
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
 test("latest-articles ticker uses a measured requestAnimationFrame loop with duplicated content", () => {
-  const ticker = read("layouts/partials/latest-articles-ticker.html");
+  const ticker = read("layouts/partials/news-ticker.html");
   const css = read("assets/css/latest-articles-ticker.css");
   const script = read("assets/js/latest-articles-ticker.js");
 
@@ -20,7 +20,7 @@ test("latest-articles ticker uses a measured requestAnimationFrame loop with dup
   assert.match(script, /fillGroup\(primaryGroup/);
   assert.match(script, /fillGroup\(duplicateGroup/);
   assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:none!important/);
-  assert.match(css, /will-change:transform/);
+  assert.match(css, /will-change:transform/);\n  assert.match(css, /home-news-window[^}]*direction:ltr/);\n  assert.match(css, /home-news-item[^}]*direction:rtl/);\n  assert.match(css, /overflow:hidden/);
 });
 
 test("ticker pauses on pointer hover and keyboard focus, then resumes", () => {
@@ -55,7 +55,7 @@ test("ticker pauses when hidden or outside the viewport and avoids duplicate ini
 });
 
 test("ticker renders only when Hugo has published blog articles", () => {
-  const ticker = read("layouts/partials/latest-articles-ticker.html");
+  const ticker = read("layouts/partials/news-ticker.html");
   assert.match(ticker, /site\.GetPage \"\/blog\"/);
   assert.match(ticker, /\.RegularPagesRecursive\.ByDate\.Reverse/);
   assert.match(ticker, /with \$latest/);
