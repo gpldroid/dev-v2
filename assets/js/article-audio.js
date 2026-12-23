@@ -33,6 +33,7 @@
     label.textContent = state === 'playing' ? 'إيقاف' : 'تشغيل';
     play.setAttribute('aria-label', label.textContent);
     play.title = label.textContent;
+    play.setAttribute('aria-pressed', String(state === 'playing'));
     status.textContent = state === 'playing' ? 'جارٍ الاستماع…' : '';
   };
   const reset = () => {
