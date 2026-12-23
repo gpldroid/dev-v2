@@ -49,7 +49,7 @@ test("homepage sidebar search uses global index and article picks cover each cat
     assert.ok(home.includes("home-sidebar-search-form"));
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
-  assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\.Reverse/);
+  assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
   assert.match(app, /fetch\('\/search-index\.json'/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
 });
