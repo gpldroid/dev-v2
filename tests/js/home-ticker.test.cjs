@@ -45,7 +45,7 @@ test("homepage article discovery reuses the standard article card and chronologi
   assert.match(home, /partial "article-card\.html" \$article/);
   assert.match(home, /class="discovery-load-more"/);
   assert.match(home, /id="home-featured-title">أحدث المقالات/);
-  assert.match(home, /id="home-category-mosaic-title">مختارات متنوعة/);
+  assert.match(home, /id="home-category-grid-title">مختارات متنوعة/);
   assert.match(home, /أقسام الموقع/);
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
 });
@@ -86,11 +86,11 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
   assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
-  assert.match(home, /home-category-cards home-featured-grid homepage-article-grid/);
+  assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
   assert.match(home, /first 1 \$category\.Page\.Pages\.ByDate\.Reverse/);
   assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
-  assert.match(css, /\.home-category-cards\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:560px\)/);
 });
 test("ticker avoids duplicate initialization and keeps one animation frame active", () => {
@@ -118,4 +118,25 @@ test("gold filled buttons use white text in homepage and global styles", () => {
   assert.match(homeCss, /\.home-featured-actions \.discovery-load-more[\s\S]*?color:#fff!important/);
   assert.match(globalCss, /\.btn-primary,[\s\S]*?color:#fff!important/);
   assert.match(globalCss, /\.load-more-btn/);
+});
+
+test("homepage category picks render in a stable responsive CSS grid", () => {
+  const home = read("layouts/home.html");
+  const css = read("assets/css/home.css");
+  assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
+  assert.match(css, /home-category-grid-section[\s\S]*?display:grid!important/);
+  assert.match(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(css, /@media\(max-width:980px\)[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
+  assert.match(css, /@media\(max-width:560px\)[\s\S]*?grid-template-columns:1fr!important/);
+});
+
+test("homepage sidebar and footer reuse the same accessible social links", () => {
+  const home = read("layouts/home.html");
+  const footer = read("layouts/partials/footer.html");
+  const social = read("layouts/partials/social-links.html");
+  assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
+  assert.match(footer, /partial "social-links\.html"/);
+  for (const platform of ["social-whatsapp", "social-facebook", "social-github", "social-email"]) {
+    assert.ok(social.includes(platform), "missing social platform " + platform);
+  }
 });
