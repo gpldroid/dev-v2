@@ -309,8 +309,9 @@ jobs:
           # Public tools hub and every standalone tool route must be reachable after deployment.
           check_url "/" "ca-pub-6996931662051674"
           check_url "/" "adsbygoogle.js"
-          check_url "/" "category-cloud"
-          check_url "/" "home-topic-cover"
+          check_url "/" "home-featured-section"
+          check_url "/" "home-category-grid-section"
+          check_url "/" "global-news-ticker"
           check_url "/tools/" "toolsSearch"
           check_url "/tools/" "tool-card"
           check_url "/blog/" "articleSearch"
@@ -587,8 +588,8 @@ jobs:
           homepage="$(mktemp)"
           curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 \
             "${base_url}/?deploy=${GITHUB_SHA}" -o "${homepage}"
-          if ! grep -Fq "category-cloud" "${homepage}"; then
-            echo "Homepage editorial category cloud is missing" >&2
+          if ! grep -Fq "home-category-grid-section" "${homepage}"; then
+            echo "Homepage editorial category grid is missing" >&2
             exit 1
           fi
           if grep -Fq "مختارات حديثة" "${homepage}" || grep -Fq "أحدث المقالات التقنية" "${homepage}"; then
