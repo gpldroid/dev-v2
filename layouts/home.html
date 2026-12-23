@@ -35,13 +35,13 @@
         {{ with site.GetPage "/blog" }}
           {{ $categories := site.Taxonomies.categories.Alphabetical }}
           {{ if $categories }}
-            <section class="home-category-mosaic-section" aria-labelledby="home-category-mosaic-title">
-              <div class="home-category-mosaic-heading">
-                <span class="home-category-mosaic-eyebrow">اكتشف حسب التصنيف</span>
-                <h2 id="home-category-mosaic-title">مختارات متنوعة</h2>
+            <section class="home-category-grid-section" aria-labelledby="home-category-grid-title">
+              <div class="home-category-grid-heading">
+                <span class="home-category-grid-eyebrow">اكتشف حسب التصنيف</span>
+                <h2 id="home-category-grid-title">مختارات متنوعة</h2>
                 <p>مختارات متنوعة؛ مقال واحد من كل تصنيف لتجد موضوعك التالي بسهولة.</p>
               </div>
-              <div class="home-category-cards home-featured-grid homepage-article-grid">
+              <div class="home-category-grid home-featured-grid homepage-article-grid">
                 {{ range $category := $categories }}
                   {{ $categoryTitle := lower $category.Page.Title }}
                   {{ if not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo")) }}
@@ -89,6 +89,10 @@
               {{ end }}
             {{ end }}
           </div>
+        </section>
+        <section class="home-side-card home-side-social" aria-labelledby="home-side-social-title">
+          <h2 id="home-side-social-title">تابعنا وتواصل معنا</h2>
+          {{ partial "social-links.html" . }}
         </section>
       </aside>
     </div>
