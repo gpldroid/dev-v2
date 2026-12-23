@@ -14,3 +14,35 @@
 @media(max-width:600px){.global-news-ticker{width:calc(100% - 20px);min-height:52px;margin:10px auto 22px;border-radius:11px}.global-news-ticker .home-news-label{padding:0 12px;font-size:.82rem}.global-news-ticker .home-news-item{gap:8px;padding:10px 14px;font-size:.82rem}.global-news-ticker .home-news-window:before,.global-news-ticker .home-news-window:after{width:18px}}
 @media(prefers-reduced-motion:reduce){.global-news-ticker .home-news-track{animation-play-state:paused!important;transform:none!important}.global-news-ticker .home-news-item{transition:none}}
 .global-news-ticker .home-news-group[aria-hidden="true"]{user-select:none;pointer-events:none}
+
+
+/* Reliable continuous ticker: CSS owns the animation; JS only measures and fills both loops. */
+@keyframes larache-news-ticker-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.global-news-ticker .home-news-track {
+  animation: larache-news-ticker-scroll var(--ticker-duration, 42s) linear infinite !important;
+  animation-play-state: running;
+  transform: translate3d(0, 0, 0);
+}
+.global-news-ticker[data-ticker-ready="true"] .home-news-track {
+  animation-play-state: running;
+}
+.global-news-ticker[data-ticker-paused="true"] .home-news-track,
+.global-news-ticker:hover .home-news-track,
+.global-news-ticker:focus-within .home-news-track {
+  animation-play-state: paused !important;
+}
+.global-news-ticker .home-news-group {
+  flex-shrink: 0;
+}
+.global-news-ticker .home-news-window {
+  direction: ltr;
+}
+@media (prefers-reduced-motion: reduce) {
+  .global-news-ticker .home-news-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
