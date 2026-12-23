@@ -48,14 +48,14 @@ test("reduced-motion preference disables ticker animation without overriding nor
   assert.match(script, /motionQuery\.matches/);
 });
 
-test("ticker pauses when hidden or outside the viewport and avoids duplicate initialization", () => {
+test("ticker pauses only when the tab is hidden and avoids offscreen observer deadlocks", () => {
   const script = read("assets/js/latest-articles-ticker.js");
-  assert.match(script, /ticker\.dataset\.tickerInitialized === 'true'/);
-  assert.match(script, /document\.hidden/);
-  assert.match(script, /visible/);
+  assert.match(script, /ticker\\.dataset\\.tickerInitialized === 'true'/);
+  assert.match(script, /document\\.hidden/);
   assert.match(script, /visibilitychange/);
-  assert.match(script, /IntersectionObserver/);
-  assert.match(script, /ticker\.dataset\.tickerPaused/);
+  assert.match(script, /ticker\\.dataset\\.tickerPaused/);
+  assert.doesNotMatch(script, /IntersectionObserver/);
+  assert.doesNotMatch(script, /!visible/);
 });
 test("ticker renders only when Hugo has published blog articles", () => {
   const ticker = read("layouts/partials/news-ticker.html");
