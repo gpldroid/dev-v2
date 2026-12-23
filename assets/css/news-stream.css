@@ -131,3 +131,17 @@ a.news-stream-item:hover, a.news-stream-item:focus-visible { color: #f0d477; }
 @media (hover: none) {
   .news-stream:hover .news-stream-track { animation-play-state: running; }
 }
+
+
+/* Preserve the operating-system reduced-motion preference after ticker overrides. */
+@media (prefers-reduced-motion: reduce) {
+  .news-stream-track {
+    animation: none !important;
+    min-width: 100%;
+    will-change: auto;
+  }
+  .news-stream-window { overflow-x: auto; }
+  .news-stream-copy,
+  .news-stream-control,
+  .news-stream-toggle { display: none; }
+}
