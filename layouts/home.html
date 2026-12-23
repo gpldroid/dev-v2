@@ -41,16 +41,13 @@
                 <h2 id="home-category-mosaic-title">مقالات من أقسام الموقع</h2>
                 <p>مختارات متنوعة؛ مقال واحد من كل تصنيف لتجد موضوعك التالي بسهولة.</p>
               </div>
-              <div class="home-category-mosaic">
+              <div class="home-category-cards home-featured-grid homepage-article-grid">
                 {{ range $category := $categories }}
                   {{ $categoryTitle := lower $category.Page.Title }}
                   {{ if not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo")) }}
                     {{ with first 1 $category.Page.Pages.ByDate.Reverse }}
                       {{ range . }}
-                        <article class="home-mosaic-item">
-                          <span class="home-mosaic-category">{{ $category.Page.Title }}</span>
-                          {{ partial "article-card.html" . }}
-                        </article>
+                        {{ partial "article-card.html" . }}
                       {{ end }}
                     {{ end }}
                   {{ end }}
