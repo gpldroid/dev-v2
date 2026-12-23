@@ -70,3 +70,24 @@
 @media (prefers-reduced-motion: reduce) {
   .article-audio *, .article-audio *::before { animation: none !important; transition: none !important; }
 }
+
+@media (max-width: 640px) {
+  .article-audio {
+    gap: .65rem;
+    padding: .65rem .75rem;
+  }
+
+  .article-audio .article-audio__play {
+    width: 56px;
+    height: 56px;
+  }
+
+  .article-audio__play svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .article-audio__title {
+    font-size: .68rem;
+  }
+}
