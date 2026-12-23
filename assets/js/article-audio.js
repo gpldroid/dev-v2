@@ -30,7 +30,7 @@
   let state = 'idle', index = 0, generation = 0;
   const render = () => {
     root.dataset.state = state;
-    label.textContent = state === 'playing' ? 'إيقاف الاستماع' : 'استمع للنص';
+    label.textContent = state === 'playing' ? 'إيقاف' : 'تشغيل';
     play.setAttribute('aria-label', label.textContent);
     play.title = label.textContent;
     status.textContent = state === 'playing' ? 'جارٍ الاستماع…' : '';
