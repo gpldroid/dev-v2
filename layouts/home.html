@@ -33,7 +33,6 @@
           {{ end }}
         {{ end }}
         {{ with site.GetPage "/blog" }}
-          {{ $blogPages := .RegularPagesRecursive }}
           {{ $categories := site.Taxonomies.categories.Alphabetical }}
           {{ if $categories }}
             <section class="home-category-mosaic-section" aria-labelledby="home-category-mosaic-title">
