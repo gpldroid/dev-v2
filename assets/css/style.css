@@ -4026,3 +4026,22 @@ table {
   main .article-page-title,
   main .post-title { font-size: clamp(1.9rem, 2.5vw, 2.55rem); font-weight: 700; }
 }
+
+
+/* Final contrast rule: gold and muted-gold filled buttons always use white labels. */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.load-more-btn,
+.load-more-btn:hover,
+.load-more-btn:focus-visible,
+.discovery-load-more,
+.discovery-load-more:hover,
+.discovery-load-more:focus-visible,
+.cookie-btn.cookie-accept,
+.cookie-btn.cookie-save,
+.home-sidebar-search-form button,
+.global-news-ticker .home-news-label{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
