@@ -73,16 +73,17 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
 });
 
 
-test("homepage popular sidebar is oldest-first and category mosaic selects one newest article per category", () => {
+test("homepage popular sidebar is oldest-first and category picks reuse standard responsive article cards", () => {
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
   assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
-  assert.match(home, /home-category-mosaic/);
+  assert.match(home, /home-category-cards home-featured-grid homepage-article-grid/);
   assert.match(home, /first 1 \$category\.Page\.Pages\.ByDate\.Reverse/);
-  assert.match(css, /\.home-category-mosaic\s*\{[^}]*grid-template-columns:repeat\(12,minmax\(0,1fr\)\)/);
+  assert.match(home, /partial "article-card\.html" \./);
+  assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
+  assert.match(css, /\.home-category-cards\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:560px\)/);
 });
-
 test("ticker avoids duplicate initialization and only rebuilds animation when measured width changes", () => {
   const script = read("assets/js/latest-articles-ticker.js");
   assert.match(script, /ticker\.dataset\.tickerInitialized==='true'/);
