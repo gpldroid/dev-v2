@@ -12,7 +12,7 @@ test("homepage ticker is a dedicated Hugo component with measured seamless motio
   const partial = read("layouts/partials/news-stream.html");
   const css = read("assets/css/news-stream.css");
   const js = read("assets/js/news-stream.js");
-  assert.match(base, /partial "news-stream\.html"/);
+  assert.match(home, /partial "news-stream\.html"/);
   assert.match(head, /news-stream\.css/);
   assert.match(scripts, /news-stream\.js/);
   assert.match(partial, /\.RegularPagesRecursive/);
