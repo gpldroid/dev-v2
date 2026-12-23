@@ -6,7 +6,7 @@ const path = require("node:path");
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
 test("homepage ticker is a dedicated Hugo component with measured seamless motion", () => {
-  const base = read("layouts/_default/baseof.html");
+  const home = read("layouts/home.html");
   const head = read("layouts/partials/head.html");
   const scripts = read("layouts/partials/scripts.html");
   const partial = read("layouts/partials/news-stream.html");
