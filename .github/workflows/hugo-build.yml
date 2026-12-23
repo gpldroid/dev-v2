@@ -167,6 +167,18 @@ jobs:
               categories = report.get("categories", {})
               scores = {name: round((item.get("score") or 0) * 100) for name, item in categories.items()}
               print(f"{path.stem}: {scores}")
+              audits = report.get("audits", {})
+              lcp = audits.get("largest-contentful-paint-element", {})
+              print(f"{path.stem} LCP element: {json.dumps(lcp.get('details', {}), ensure_ascii=False)[:12000]}")
+              for key in ("render-blocking-resources", "render-blocking-insight", "network-requests"):
+                  audit = audits.get(key, {})
+                  details = audit.get("details", {})
+                  items = details.get("items", [])
+                  if key == "network-requests":
+                      items = sorted(items, key=lambda item: item.get("transferSize", 0), reverse=True)[:10]
+                  else:
+                      items = items[:10]
+                  print(f"{path.stem} {key}: {json.dumps(items, ensure_ascii=False)[:12000]}")
           PY
           python3 .github/scripts/check_lighthouse_thresholds.py --reports lighthouse-reports
 

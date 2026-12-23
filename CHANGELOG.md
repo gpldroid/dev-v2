@@ -1,3 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use a version identifier with a corresponding Git tag.
+
+## [Unreleased]
+
+### Changed
+- Refreshed the project README with setup, Hugo build, Decap CMS, repository structure, dependencies, validation, deployment, and licensing guidance.
+- Aligned package metadata with the planned v2 release (2.0.0 package version).
+- Corrected Decap CMS documentation to the self-hosted 3.20.0 bundle.
+- Preserved the existing v1.0.0 release and its historical tag.
+
+### Notes
+- The v2 release is not published yet. Move these changes into a dated [2.0.0] section only after the release tag is created and validation is complete.
+- No production deployment or end-to-end CMS authentication test is claimed by this preparation change.
+- Earlier project history is retained below.
+
+---
+
 ## [2026-12-21] — تقليل CSS غير المستخدم وإصلاح smoke test
 
 - إضافة مرحلة محافظة لإزالة قواعد CSS غير المستخدمة عبر فحص جميع صفحات HTML وملفات JavaScript المنشورة، مع حماية محددات الحالة الديناميكية والمحددات غير المؤكدة.

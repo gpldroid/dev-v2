@@ -5,7 +5,7 @@
 | الإعداد | القيمة |
 |---|---|
 | عنوان لوحة الإدارة | https://larache.xyz/admin/ |
-| إصدار Decap CMS | 3.19.0 |
+| إصدار Decap CMS | 3.20.0 |
 | Backend | `turbo-github` |
 | Site ID | `5fba1a34-4fef-4a7b-9dc7-ea08c5adb632` |
 | المستودع | `gpldroid/dev-v2` |

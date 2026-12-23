@@ -12,7 +12,7 @@
 | الموقع العام | قائم | Hugo مع صفحات ثابتة منشورة عبر GitHub Pages. |
 | صفحة 404 | موحدة بالقالب المشترك | `layouts/404.html` يرث `baseof.html` ويستخدم Header وFooter المشتركين. |
 | مصدر المحتوى | مستقر | ملفات Markdown وFront Matter داخل `content/`. |
-| لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.19.0 على `/admin/` مع Decap Turbo GitHub backend. |
+| لوحة الإدارة | تعمل ومختبرة يدوياً | Decap CMS 3.20.0 على `/admin/` مع Decap Turbo GitHub backend. |
 | المصادقة والتحرير | تم التحقق | نجاح تسجيل الدخول وتعديل مقال وحفظه حسب تحقق مالك الموقع. |
 | النشر | ناجح ومتحقق | Hugo build وGitHub Pages deployment وSmoke Tests وLighthouse نجحت فحوص PR #206 ناجحة؛ تحقق النشر الحي بعد الدمج جارٍ. |
 | المحتوى | 165 مقالاً قبل الدفعة | ثمانية محاور تحريرية؛ فرع `content/modern-web-guides-dec-2026` يضيف ستة مقالات جديدة (171 في الفرع) بانتظار CI والمراجعة. |
