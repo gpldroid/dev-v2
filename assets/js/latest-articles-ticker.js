@@ -44,6 +44,7 @@
           const clone = source.cloneNode(true);
           clone.dataset.tickerClone = 'true';
           clone.setAttribute('aria-hidden', 'true');
+          if (clone.matches('a,button,[tabindex]')) clone.setAttribute('tabindex', '-1');
           clone.querySelectorAll('a,button,[tabindex]').forEach(element => {
             element.setAttribute('tabindex', '-1');
           });
