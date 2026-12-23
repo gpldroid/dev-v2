@@ -1,4 +1,4 @@
-/* CSS-only seamless news ticker. The template renders two identical groups. */
+/* CSS-only seamless ticker: two equal groups travel as one continuous strip. */
 .news-stream {
   position: relative;
   display: flex;
@@ -24,12 +24,7 @@
   font-weight: 800;
   white-space: nowrap;
 }
-.news-stream-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff;
-}
+.news-stream-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
 .news-stream-window {
   display: flex;
   align-items: center;
@@ -42,6 +37,7 @@
   display: flex;
   flex: 0 0 auto;
   width: max-content;
+  min-width: 200%;
   direction: ltr;
   animation: news-stream-loop 48s linear infinite;
   will-change: transform;
@@ -49,8 +45,8 @@
 .news-stream-group {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  flex: 0 0 auto;
+  justify-content: space-around;
+  flex: 1 0 auto;
 }
 .news-stream-item {
   display: inline-flex;
@@ -67,12 +63,7 @@
 }
 a.news-stream-item:hover, a.news-stream-item:focus-visible { color: #f0d477; }
 .news-stream-item time { color: #d4af37; font-size: .75rem; }
-.news-stream-toggle {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
+.news-stream-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .news-stream-control {
   display: flex;
   align-items: center;
@@ -88,12 +79,10 @@ a.news-stream-item:hover, a.news-stream-item:focus-visible { color: #f0d477; }
 .news-stream-toggle:checked + .news-stream-control .news-stream-pause { display: none; }
 .news-stream-toggle:checked + .news-stream-control .news-stream-resume { display: inline; }
 .news-stream-toggle:checked ~ .news-stream-window .news-stream-track { animation-play-state: paused; }
-.news-stream:hover .news-stream-track,
-.news-stream:focus-within .news-stream-track { animation-play-state: paused; }
 
 @keyframes news-stream-loop {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @media (max-width: 600px) {
@@ -101,9 +90,6 @@ a.news-stream-item:hover, a.news-stream-item:focus-visible { color: #f0d477; }
   .news-stream-label { padding: 0 9px; font-size: .8rem; }
   .news-stream-control { padding: 0 7px; }
   .news-stream-item { padding: 10px 12px; font-size: .82rem; }
-}
-@media (hover: none) {
-  .news-stream:hover .news-stream-track { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: reduce) {
   .news-stream-track { animation: none; will-change: auto; }
