@@ -57,7 +57,7 @@
 .article-audio[data-state="playing"] .article-audio__play-icon { display: none; }
 .article-audio[data-state="playing"] .article-audio__stop-icon { display: block; }
 .article-audio__title { font-weight: 700; font-size: .8rem; line-height: 1.2; color: #fff; }
-.article-audio[data-state="playing"] .article-audio :focus-visible { outline: 3px solid var(--audio-glow); outline-offset: 4px; }
+.article-audio :focus-visible { outline: 3px solid var(--audio-glow); outline-offset: 4px; }
 .article-audio__status { flex-basis: 100%; margin: 0; font-size: .85rem; }
 .article-audio__status:empty { display: none; }
 @media (hover: hover) {
