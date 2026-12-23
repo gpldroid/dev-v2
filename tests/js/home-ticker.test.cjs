@@ -133,7 +133,9 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
 test("ticker animation duration follows the measured duplicated group width", () => {
   const script = read("assets/js/latest-articles-ticker.js");
   const css = read("assets/css/latest-articles-ticker.css");
-  assert.match(script, /Math\.max\(22, groupWidth \/ 38\)/);\n  assert.match(script, /--ticker-offset/);\n  assert.match(script, /Math\.abs\(groupWidth - duplicateWidth\) > 1/);
+  assert.match(script, /Math\.max\(22, groupWidth \/ 38\)/);
+  assert.match(script, /--ticker-offset/);
+  assert.match(script, /Math\.abs\(groupWidth - duplicateWidth\) > 1/);
   assert.match(script, /fillGroup\(primaryGroup/);
   assert.match(script, /fillGroup\(duplicateGroup/);
   assert.match(css, /animation: larache-news-ticker-scroll/);
