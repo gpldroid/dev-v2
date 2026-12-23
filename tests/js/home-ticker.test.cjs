@@ -5,30 +5,15 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("news stream renders recent articles and uses a CSS-only loop", () => {
-  const ticker = read("layouts/partials/news-ticker.html");
-  const css = read("assets/css/news-stream.css");
-  assert.match(ticker, /first 6 \.RegularPagesRecursive\.ByDate\.Reverse/);
-  assert.match(ticker, /aria-hidden="true"/);
-  assert.match(ticker, /href="{{ \.RelPermalink }}"/);
-  assert.match(ticker, /type="checkbox"/);
-  assert.match(css, /@keyframes news-stream-loop/);
-  assert.match(css, /translateX\(-50%\)/);
-  assert.match(css, /min-width: 200%/);
-  assert.match(css, /prefers-reduced-motion: reduce/);
-  assert.match(css, /animation-play-state: paused/);
-});
-
-test("shared ticker is included once per page without legacy scripts", () => {
+test("news ticker is fully removed from every page template and stylesheet", () => {
   const home = read("layouts/home.html");
   const base = read("layouts/_default/baseof.html");
   const head = read("layouts/partials/head.html");
-  const scripts = read("layouts/partials/scripts.html");
-  assert.match(home, /home-intro[\s\S]*?partial "news-ticker\.html"/);
-  assert.match(base, /if not \.IsHome }}{{ partial "news-ticker\.html"/);
-  assert.ok(head.includes("assets/css/news-stream.css"));
-  assert.doesNotMatch(head, /latest-articles-ticker/);
-  assert.doesNotMatch(scripts, /latest-articles-ticker/);
+  assert.doesNotMatch(home, /news-ticker|news-stream/);
+  assert.doesNotMatch(base, /news-ticker|news-stream/);
+  assert.doesNotMatch(head, /news-stream\.css/);
+  assert.throws(() => read("layouts/partials/news-ticker.html"));
+  assert.throws(() => read("assets/css/news-stream.css"));
 });
 
 test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
