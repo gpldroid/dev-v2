@@ -1,8 +1,8 @@
 {
   "name": "larache-web-dev-quality",
   "private": true,
-  "version": "1.0.0",
-  "description": "Repository quality checks for the Larache Web Dev static site",
+  "version": "2.0.0",
+  "description": "Hugo static site and quality checks for Larache Web Dev",
   "scripts": {
     "test:js": "node --test tests/js/*.test.cjs"
   },
