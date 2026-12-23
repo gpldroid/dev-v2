@@ -12,7 +12,7 @@
   const copy = content.cloneNode(true);
   copy.querySelectorAll('script, style, noscript, nav, button, input, select, textarea, [hidden], [aria-hidden="true"], [data-audio-ignore], pre, code, iframe, svg, .adsbygoogle, .ad, .advertisement').forEach(node => node.remove());
   copy.querySelectorAll('p, div, li, h1, h2, h3, h4, h5, h6, br, blockquote, tr').forEach(node => node.append(document.createTextNode(' . ')));
-  const text = copy.textContent.replace(/\\s+/g, ' ').replace(/(?:\\s*\\.\\s*){2,}/g, '. ').trim();
+  const text = copy.textContent.replace(/\s+/g, ' ').replace(/(?:\s*\.\s*){2,}/g, '. ').trim();
   if (!text) return;
   const chunks = [];
   let remaining = text;
