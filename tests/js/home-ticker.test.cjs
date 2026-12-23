@@ -20,7 +20,7 @@ test("news ticker uses a measured CSS animation loop and duplicates content", ()
   assert.match(script, /document.addEventListener\('visibilitychange', updateMotion\)/);
   assert.match(css, /@keyframes larache-news-ticker-scroll/);
   assert.match(css, /animation: larache-news-ticker-scroll/);
-  assert.match(css, /translate3d\(-50%, 0, 0\)/);
+  assert.match(css, /translate3d\(var\(--ticker-offset, -50%\), 0, 0\)/);
   assert.match(css, /will-change:transform/);
   assert.match(css, /home-news-window[^}]*direction:ltr/);
   assert.match(css, /home-news-item[^}]*direction:rtl/);
@@ -30,8 +30,8 @@ test("news ticker pauses on pointer hover and keyboard focus, then resumes", () 
   const script = read("assets/js/latest-articles-ticker.js");
   const css = read("assets/css/latest-articles-ticker.css");
 
-  assert.match(script, /addEventListener\('pointerenter'/);
-  assert.match(script, /addEventListener\('pointerleave'/);
+  assert.doesNotMatch(script, /addEventListener\('pointerenter'/);
+  assert.doesNotMatch(script, /addEventListener\('pointerleave'/);
   assert.match(script, /addEventListener\('focusin'/);
   assert.match(script, /addEventListener\('focusout'/);
   assert.match(script, /ticker\.dataset\.tickerPaused/);
@@ -134,7 +134,7 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
 test("ticker animation duration follows the measured duplicated group width", () => {
   const script = read("assets/js/latest-articles-ticker.js");
   const css = read("assets/css/latest-articles-ticker.css");
-  assert.match(script, /Math\.max\(22, groupWidth \/ 38\)/);
+  assert.match(script, /Math\.max\(22, groupWidth \/ 38\)/);\n  assert.match(script, /--ticker-offset/);\n  assert.match(script, /Math\.abs\(groupWidth - duplicateWidth\) > 1/);
   assert.match(script, /fillGroup\(primaryGroup/);
   assert.match(script, /fillGroup\(duplicateGroup/);
   assert.match(css, /animation: larache-news-ticker-scroll/);
