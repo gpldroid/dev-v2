@@ -8,3 +8,6 @@
 <script src="{{ "assets/js/books.js" | relURL }}" defer></script>
 <script src="{{ "assets/js/book-reader.js" | relURL }}?v=20261216-1" defer></script>
 {{- end }}
+{{- if .IsPage }}
+<script src="{{ "assets/js/article-audio.js" | relURL }}" defer></script>
+{{- end }}
