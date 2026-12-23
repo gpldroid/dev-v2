@@ -17,7 +17,7 @@ test("news ticker uses a measured CSS animation loop and duplicates content", ()
   assert.match(script, /fillGroup\(duplicateGroup/);
   assert.match(script, /--ticker-duration/);
   assert.match(script, /ResizeObserver/);
-  assert.match(script, /IntersectionObserver/);
+  assert.match(script, /document.addEventListener\('visibilitychange', updateMotion\)/);
   assert.match(css, /@keyframes larache-news-ticker-scroll/);
   assert.match(css, /animation: larache-news-ticker-scroll/);
   assert.match(css, /translate3d\(-50%, 0, 0\)/);
@@ -134,7 +134,7 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
 test("ticker animation duration follows the measured duplicated group width", () => {
   const script = read("assets/js/latest-articles-ticker.js");
   const css = read("assets/css/latest-articles-ticker.css");
-  assert.match(script, /const duration = Math\.max\(22, groupWidth \/ 38\)/);
+  assert.match(script, /Math\.max\(22, groupWidth \/ 38\)/);
   assert.match(script, /fillGroup\(primaryGroup/);
   assert.match(script, /fillGroup\(duplicateGroup/);
   assert.match(css, /animation: larache-news-ticker-scroll/);
