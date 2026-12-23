@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import re
+from pathlib import Path
+import arabic_reshaper
+from bidi.algorithm import get_display
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_RIGHT, TA_CENTER
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import mm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle, Image, KeepTogether
+from svglib.svglib import svg2rlg
+
+ROOT = Path(__file__).resolve().parents[2]
+FONT = ROOT / "static/vendor/fonts/tajawal/Tajawal-Regular.ttf"
+BOLD = ROOT / "static/vendor/fonts/tajawal/Tajawal-Bold.ttf"
+if not FONT.is_file() or not BOLD.is_file():
+    raise FileNotFoundError("Tajawal Arabic fonts are required to generate book PDFs.")
+pdfmetrics.registerFont(TTFont("Tajawal", str(FONT)))
+pdfmetrics.registerFont(TTFont("Tajawal-Bold", str(BOLD)))
+pdfmetrics.registerFontFamily("Tajawal", normal="Tajawal", bold="Tajawal-Bold", italic="Tajawal", boldItalic="Tajawal-Bold")
+
+BOOKS = [
+    {
+        "file": "book-02-ai-practical-guide.md",
+        "folder": "book-02-ai-practical-guide",
+        "pdf": "book-02-practical-ai-guide.pdf",
+        "title": "الدليل العملي للتعامل مع الذكاء الاصطناعي",
+        "subtitle": "من الفهم إلى الاستخدام الواعي والفعّال",
+        "cover": "book-02-practical-ai-guide.svg",
+        "footer": "الدليل العملي للتعامل مع الذكاء الاصطناعي",
+    },
+    {
+        "file": "book-03-prompt-atlas.md",
+        "folder": "book-03-prompt-atlas",
+        "pdf": "book-03-prompt-atlas.pdf",
+        "title": "موسوعة هندسة الأوامر PROMPTS",
+        "subtitle": "قوالب عملية وأمثلة قابلة للتخصيص",
+        "cover": "book-03-prompt-atlas.svg",
+        "footer": "موسوعة هندسة الأوامر PROMPTS",
+    },
+]
+
+styles = getSampleStyleSheet()
+styles.add(ParagraphStyle(name="ArabicBody", fontName="Tajawal", fontSize=10, leading=17, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=6, wordWrap="RTL"))
+styles.add(ParagraphStyle(name="ArabicH1", fontName="Tajawal-Bold", fontSize=20, leading=28, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=13, spaceAfter=10, keepWithNext=True))
+styles.add(ParagraphStyle(name="ArabicH2", fontName="Tajawal-Bold", fontSize=14, leading=21, alignment=TA_RIGHT, textColor=colors.HexColor("#155C91"), spaceBefore=11, spaceAfter=6, keepWithNext=True))
+styles.add(ParagraphStyle(name="ArabicH3", fontName="Tajawal-Bold", fontSize=12, leading=18, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=8, spaceAfter=5, keepWithNext=True))
+styles.add(ParagraphStyle(name="ArabicSmall", fontName="Tajawal", fontSize=8, leading=12, alignment=TA_RIGHT, textColor=colors.HexColor("#30465A")))
+styles.add(ParagraphStyle(name="ArabicCover", fontName="Tajawal-Bold", fontSize=24, leading=35, alignment=TA_CENTER, textColor=colors.white))
+styles.add(ParagraphStyle(name="ArabicCoverSub", fontName="Tajawal", fontSize=12, leading=20, alignment=TA_CENTER, textColor=colors.HexColor("#D9EAF7")))
+
+def rtl(s: str) -> str:
+    s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return get_display(arabic_reshaper.reshape(s))
+
+def inline(s: str) -> str:
+    s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
+    s = re.sub(r'\*(.+?)\*', r'<i>\1</i>', s)
+    s = re.sub(r'`([^`]+)`', r'<font name="Courier" size="8">\1</font>', s)
+    return rtl(s)
+
+def footer(canvas, doc, title):
+    if doc.page > 1:
+        canvas.saveState()
+        canvas.setStrokeColor(colors.HexColor("#DCE5EC"))
+        canvas.line(18*mm, 14*mm, A4[0]-18*mm, 14*mm)
+        canvas.setFont("Tajawal", 8)
+        canvas.setFillColor(colors.HexColor("#607487"))
+        canvas.drawRightString(A4[0]-18*mm, 9*mm, get_display(arabic_reshaper.reshape(title)))
+        canvas.drawString(18*mm, 9*mm, str(doc.page-1))
+        canvas.restoreState()
+
+def add_table(lines, story):
+    rows = []
+    for line in lines:
+        if re.match(r'^\s*\|?\s*:?-{3,}', line):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        rows.append([Paragraph(inline(c), styles["ArabicSmall"]) for c in cells])
+    if not rows:
+        return
+    cols = max(len(r) for r in rows)
+    rows = [r + [Paragraph("", styles["ArabicSmall"])]*(cols-len(r)) for r in rows]
+    rows = [list(reversed(r)) for r in rows]
+    width = (A4[0]-36*mm)/cols
+    table = Table(rows, colWidths=[width]*cols, repeatRows=1, hAlign="RIGHT")
+    table.setStyle(TableStyle([
+        ("BACKGROUND",(0,0),(-1,0),colors.HexColor("#EAF2F8")),
+        ("GRID",(0,0),(-1,-1),0.35,colors.HexColor("#D5E0E8")),
+        ("VALIGN",(0,0),(-1,-1),"MIDDLE"),
+        ("ALIGN",(0,0),(-1,-1),"RIGHT"),
+        ("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6),
+        ("TOPPADDING",(0,0),(-1,-1),6),("BOTTOMPADDING",(0,0),(-1,-1),6),
+    ]))
+    story.extend([table, Spacer(1, 7)])
+
+def add_markdown(path: Path, story):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    in_front = False
+    clean = []
+    for line in lines:
+        if line.strip() == "---":
+            in_front = not in_front
+            continue
+        if in_front:
+            continue
+        if re.match(r'^(title|description|date|draft|weight):', line):
+            continue
+        clean.append(line)
+    i = 0
+    para = []
+    code = False
+    code_lines = []
+    def flush():
+        nonlocal para
+        if para:
+            text = " ".join(x.strip() for x in para).strip()
+            if text:
+                story.append(Paragraph(inline(text), styles["ArabicBody"]))
+            para = []
+    while i < len(clean):
+        raw = clean[i]
+        line = raw.strip()
+        if line.startswith("```"):
+            flush()
+            if code:
+                text = "\n".join(code_lines)
+                story.append(Paragraph(rtl(text).replace("\n","<br/>"), ParagraphStyle("CodeArabic", parent=styles["ArabicBody"], fontName="Tajawal", backColor=colors.HexColor("#F0F4F8"), borderPadding=7, fontSize=8.5, leading=14)))
+                code_lines = []
+                code = False
+            else:
+                code = True
+            i += 1
+            continue
+        if code:
+            code_lines.append(raw)
+            i += 1
+            continue
+        if not line:
+            flush()
+            i += 1
+            continue
+        if line.startswith("|"):
+            flush()
+            rows = []
+            while i < len(clean) and clean[i].strip().startswith("|"):
+                rows.append(clean[i].strip())
+                i += 1
+            add_table(rows, story)
+            continue
+        if line.startswith("# "):
+            flush(); story.append(Paragraph(inline(line[2:]), styles["ArabicH1"])); i += 1; continue
+        if line.startswith("## "):
+            flush(); story.append(Paragraph(inline(line[3:]), styles["ArabicH2"])); i += 1; continue
+        if line.startswith("### "):
+            flush(); story.append(Paragraph(inline(line[4:]), styles["ArabicH3"])); i += 1; continue
+        if line.startswith("!["):
+            flush()
+            m = re.match(r'!\[[^\]]*\]\(([^)]+)\)', line)
+            if m:
+                img_path = ROOT / "static" / m.group(1).lstrip("/")
+                if img_path.is_file() and img_path.suffix.lower() in (".png",".jpg",".jpeg"):
+                    story.append(Image(str(img_path), width=150*mm, height=65*mm, kind="proportional"))
+                elif img_path.is_file() and img_path.suffix.lower() == ".svg":
+                    drawing = svg2rlg(str(img_path))
+                    if drawing:
+                        scale = min(150*mm/drawing.width, 85*mm/drawing.height, 1)
+                        drawing.width *= scale; drawing.height *= scale; drawing.scale(scale,scale)
+                        story.append(drawing)
+            i += 1
+            continue
+        if line.startswith(">"):
+            flush(); story.append(Paragraph(inline(line.lstrip("> ")), ParagraphStyle("QuoteArabic", parent=styles["ArabicBody"], backColor=colors.HexColor("#F0F5F9"), borderPadding=7))); i += 1; continue
+        if re.match(r'^[-*] ', line) or re.match(r'^\d+\. ', line):
+            flush()
+            item = re.sub(r'^([-*]|\d+\.)\s*', "", line)
+            story.append(Paragraph("• " + inline(item), styles["ArabicBody"]))
+            i += 1
+            continue
+        para.append(line)
+        i += 1
+    flush()
+
+def main():
+    for item in BOOKS:
+        book_path = ROOT / "content/books" / item["file"]
+        chapter_dir = ROOT / "content/book-chapters" / item["folder"]
+        chapters = sorted(chapter_dir.glob("chapter-*.md"))
+        if not book_path.is_file() or not chapters:
+            raise FileNotFoundError(f"Missing book or chapters for {item['title']}")
+        out = ROOT / "static/books/pdf" / item["pdf"]
+        out.parent.mkdir(parents=True, exist_ok=True)
+        story = [Spacer(1, 18*mm)]
+        cover = ROOT / "static/books/covers" / item["cover"]
+        if cover.is_file():
+            drawing = svg2rlg(str(cover))
+            if drawing:
+                scale = min(150*mm/drawing.width, 205*mm/drawing.height, 1)
+                drawing.width *= scale; drawing.height *= scale; drawing.scale(scale,scale)
+                story.append(drawing)
+        story += [Spacer(1, 5*mm), Paragraph(rtl(item["title"]), styles["ArabicCover"]), Spacer(1, 3*mm), Paragraph(rtl(item["subtitle"]), styles["ArabicCoverSub"]), PageBreak()]
+        story.append(Paragraph(rtl("فهرس الفصول"), styles["ArabicH1"]))
+        for chapter in chapters:
+            title = chapter.stem.replace("chapter-", "الفصل ")
+            story.append(Paragraph(rtl(title), styles["ArabicBody"]))
+        story.append(PageBreak())
+        for idx, chapter in enumerate(chapters):
+            if idx:
+                story.append(PageBreak())
+            add_markdown(chapter, story)
+        doc = SimpleDocTemplate(str(out), pagesize=A4, rightMargin=18*mm, leftMargin=18*mm, topMargin=18*mm, bottomMargin=20*mm, title=item["title"], author="Larache Web Dev")
+        doc.build(story, onFirstPage=lambda c,d: None, onLaterPages=lambda c,d,t=item["footer"]: footer(c,d,t))
+        metadata = book_path.read_text(encoding="utf-8")
+        metadata = re.sub(r'(?m)^pdf_pending:.*$', 'pdf_pending: false', metadata)
+        metadata = re.sub(r'(?m)^pdf_file:.*$', f'pdf_file: "/books/pdf/{item["pdf"]}"', metadata)
+        metadata = re.sub(r'(?m)^allow_download:.*$', 'allow_download: true', metadata)
+        metadata = re.sub(r'(?m)^allow_embed:.*$', 'allow_embed: true', metadata)
+        book_path.write_text(metadata, encoding="utf-8")
+        print(f"Generated {out} ({out.stat().st_size} bytes)")
+if __name__ == "__main__":
+    main()
