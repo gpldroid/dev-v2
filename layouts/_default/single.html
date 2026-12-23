@@ -1,6 +1,7 @@
 {{ define "main" }}
   {{ if .Params.legacyhtml }}
-    {{ .Content }}
+    {{ partial "article-audio.html" . }}
+    <div data-audio-content>{{ .Content }}</div>
   {{ else }}
     <article class="article-page">
       <header class="post">
@@ -13,7 +14,8 @@
       {{ partial "article-cover.html" (dict "page" . "class" "article-hero-cover") }}
       {{ $article := partial "article-content.html" . }}
       {{ partial "table-of-contents.html" (dict "page" . "toc" $article.toc) }}
-      <div class="content">{{ $article.content | safeHTML }}</div>
+      {{ partial "article-audio.html" . }}
+      <div class="content" data-audio-content>{{ $article.content | safeHTML }}</div>
       {{ if .Params.tool }}{{ partial "tool-guide.html" . }}{{ end }}
     </article>
   {{ end }}
