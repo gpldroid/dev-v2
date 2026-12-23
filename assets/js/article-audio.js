@@ -4,10 +4,11 @@
   const content = document.querySelector('[data-audio-content]');
   if (!root || !content || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
   const play = root.querySelector('[data-audio-play]');
+  const label = root.querySelector('[data-audio-label]');
   const stop = root.querySelector('[data-audio-stop]');
   const rate = root.querySelector('[data-audio-rate]');
   const status = root.querySelector('[data-audio-status]');
-  if (!play || !stop || !rate || !status) return;
+  if (!play || !label || !stop || !rate || !status) return;
   const synth = window.speechSynthesis;
   const copy = content.cloneNode(true);
   copy.querySelectorAll('script, style, noscript, nav, button, input, select, textarea, [hidden], [aria-hidden="true"], [data-audio-ignore], pre, code, iframe, svg, .adsbygoogle, .ad, .advertisement').forEach(node => node.remove());
@@ -30,7 +31,8 @@
   }
   let state = 'idle', index = 0, generation = 0, current = null;
   const render = () => {
-    play.textContent = state === 'playing' ? 'Ⅱ إيقاف مؤقت' : state === 'paused' ? '▶ متابعة' : '▶ استمع للنص';
+    root.dataset.state = state;
+    label.textContent = state === 'playing' ? 'إيقاف مؤقت' : state === 'paused' ? 'متابعة الاستماع' : 'استمع للنص';
     stop.disabled = state === 'idle';
     status.textContent = state === 'playing' ? 'جارٍ الاستماع…' : state === 'paused' ? 'متوقف مؤقتاً' : '';
   };
