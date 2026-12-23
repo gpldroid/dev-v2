@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" role="img" aria-labelledby="title desc">
+<title id="title">الدليل العملي للتعامل مع الذكاء الاصطناعي</title>
+<desc id="desc">غلاف عربي تجريدي يرمز إلى التعاون بين الإنسان والذكاء الاصطناعي.</desc>
+
+<rect width="1200" height="1600" fill="#071a33"/>
+<circle cx="880" cy="520" r="390" fill="#164e63"/>
+<g fill="none" stroke="#a5f3fc" stroke-opacity=".55" stroke-width="5">
+<path d="M600 280 L820 410 L820 670 L600 800 L380 670 L380 410 Z"/>
+<path d="M600 280 V800 M380 410 L820 670 M820 410 L380 670"/>
+<circle cx="600" cy="540" r="145" stroke-width="12"/>
+<circle cx="600" cy="540" r="65" stroke-width="9"/>
+</g>
+<g fill="#cffafe"><circle cx="600" cy="280" r="15"/><circle cx="820" cy="410" r="15"/><circle cx="820" cy="670" r="15"/><circle cx="600" cy="800" r="15"/><circle cx="380" cy="670" r="15"/><circle cx="380" cy="410" r="15"/></g>
+<text x="105" y="190" fill="#a5f3fc" font-family="Arial,sans-serif" font-size="34" letter-spacing="7">LARACHE WEB DEV · AI SERIES</text>
+<text x="1090" y="1030" text-anchor="end" fill="#ffffff" font-family="Arial,sans-serif" font-size="88" font-weight="700">الدليل العملي</text>
+<text x="1090" y="1145" text-anchor="end" fill="#ffffff" font-family="Arial,sans-serif" font-size="76" font-weight="700">للتعامل مع</text>
+<text x="1090" y="1260" text-anchor="end" fill="#67e8f9" font-family="Arial,sans-serif" font-size="86" font-weight="700">الذكاء الاصطناعي</text>
+<text x="1090" y="1370" text-anchor="end" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="34">من الفهم إلى الاستخدام الواعي والفعّال</text>
+<path d="M105 1450 H1095" stroke="#67e8f9" stroke-width="3" opacity=".7"/>
+<text x="105" y="1510" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="28">دليل عربي تطبيقي</text>
+</svg>
