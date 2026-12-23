@@ -8,11 +8,13 @@ const test = require('node:test');
 const root = path.resolve(__dirname, '../..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('Decap admin loads a pinned supported bundle and local preview registration', () => {
+test('Decap admin loads a pinned local bundle and registers local previews', () => {
   const html = read('static/admin/index.html');
-  assert.match(html, /decap-cms@3\.20\.0\/dist\/decap-cms\.js/);
+  const installer = read('.github/scripts/install_browser_dependencies.sh');
+  assert.match(html, /\/vendor\/js\/decap-cms\.js/);
   assert.match(html, /\/admin\/preview\.js/);
-  assert.doesNotMatch(html, /\/vendor\/js\/decap-cms\.js/);
+  assert.match(installer, /decap-cms@3\.20\.0\/dist\/decap-cms\.js/);
+  assert.doesNotMatch(html, /cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|@latest/);
 });
 
 test('Decap configuration preserves Turbo GitHub and editorial workflow', () => {
