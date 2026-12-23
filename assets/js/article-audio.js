@@ -5,9 +5,8 @@
   if (!root || !content || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
   const play = root.querySelector('[data-audio-play]');
   const label = root.querySelector('[data-audio-label]');
-  const stop = root.querySelector('[data-audio-stop]');
   const status = root.querySelector('[data-audio-status]');
-  if (!play || !label || !stop || !status) return;
+  if (!play || !label || !status) return;
   const synth = window.speechSynthesis;
   const copy = content.cloneNode(true);
   copy.querySelectorAll('script, style, noscript, nav, button, input, select, textarea, [hidden], [aria-hidden="true"], [data-audio-ignore], pre, code, iframe, svg, .adsbygoogle, .ad, .advertisement').forEach(node => node.remove());
@@ -31,11 +30,10 @@
   let state = 'idle', index = 0, generation = 0;
   const render = () => {
     root.dataset.state = state;
-    label.textContent = state === 'playing' ? 'إيقاف مؤقت' : state === 'paused' ? 'متابعة الاستماع' : 'استمع للنص';
+    label.textContent = state === 'playing' ? 'إيقاف الاستماع' : 'استمع للنص';
     play.setAttribute('aria-label', label.textContent);
     play.title = label.textContent;
-    stop.disabled = state === 'idle';
-    status.textContent = state === 'playing' ? 'جارٍ الاستماع…' : state === 'paused' ? 'متوقف مؤقتاً' : '';
+    status.textContent = state === 'playing' ? 'جارٍ الاستماع…' : '';
   };
   const reset = () => {
     generation++;
@@ -68,14 +66,7 @@
   };
   play.addEventListener('click', () => {
     if (state === 'playing') {
-      state = 'paused';
-      synth.pause();
-      render();
-    } else if (state === 'paused') {
-      state = 'playing';
-      if (synth.paused) synth.resume();
-      else if (!synth.speaking) speak();
-      render();
+      reset();
     } else {
       generation++;
       synth.cancel();
@@ -85,7 +76,6 @@
       speak();
     }
   });
-  stop.addEventListener('click', reset);
   window.addEventListener('pagehide', reset);
   root.hidden = false;
   render();
