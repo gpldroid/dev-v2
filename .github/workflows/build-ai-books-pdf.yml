@@ -1,0 +1,57 @@
+name: Build Arabic AI books PDFs
+on:
+  push:
+    branches:
+      - ai-books-series
+    paths:
+      - "content/book-chapters/book-02-ai-practical-guide/**"
+      - "content/book-chapters/book-03-prompt-atlas/**"
+      - "content/books/book-02-ai-practical-guide.md"
+      - "content/books/book-03-prompt-atlas.md"
+      - "static/books/covers/book-02-practical-ai-guide.svg"
+      - "static/books/covers/book-03-prompt-atlas.svg"
+      - "static/books/illustrations/**"
+      - ".github/scripts/generate_ai_books_pdf.py"
+      - ".github/workflows/build-ai-books-pdf.yml"
+      - "requirements-build.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-ai-books-pdf-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out AI books branch
+        uses: actions/checkout@v4
+        with:
+          ref: ai-books-series
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PDF dependencies
+        run: |
+          python -m pip install --upgrade pip==25.0.1
+          python -m pip install -r requirements-build.txt
+      - name: Generate Arabic RTL PDFs
+        run: python .github/scripts/generate_ai_books_pdf.py
+      - name: Validate generated PDFs
+        run: |
+          set -euo pipefail
+          for file in static/books/pdf/book-02-practical-ai-guide.pdf static/books/pdf/book-03-prompt-atlas.pdf; do
+            test -s "$file"
+            head -c 5 "$file" | grep -Fq "%PDF-"
+          done
+      - name: Commit PDFs and publication metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/books/pdf/book-02-practical-ai-guide.pdf static/books/pdf/book-03-prompt-atlas.pdf content/books/book-02-ai-practical-guide.md content/books/book-03-prompt-atlas.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Arabic AI books PDF editions"
+            git push origin ai-books-series
+          fi
