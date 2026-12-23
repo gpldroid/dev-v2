@@ -5,10 +5,8 @@
   if (!root || !content || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
   const play = root.querySelector('[data-audio-play]');
   const label = root.querySelector('[data-audio-label]');
-  const stop = root.querySelector('[data-audio-stop]');
-  const rate = root.querySelector('[data-audio-rate]');
   const status = root.querySelector('[data-audio-status]');
-  if (!play || !label || !stop || !rate || !status) return;
+  if (!play || !label || !status) return;
   const synth = window.speechSynthesis;
   const copy = content.cloneNode(true);
   copy.querySelectorAll('script, style, noscript, nav, button, input, select, textarea, [hidden], [aria-hidden="true"], [data-audio-ignore], pre, code, iframe, svg, .adsbygoogle, .ad, .advertisement').forEach(node => node.remove());
@@ -29,16 +27,17 @@
     chunks.push(remaining.slice(0, end).trim());
     remaining = remaining.slice(end).trim();
   }
-  let state = 'idle', index = 0, generation = 0, current = null;
+  let state = 'idle', index = 0, generation = 0;
   const render = () => {
     root.dataset.state = state;
-    label.textContent = state === 'playing' ? 'إيقاف مؤقت' : state === 'paused' ? 'متابعة الاستماع' : 'استمع للنص';
-    stop.disabled = state === 'idle';
-    status.textContent = state === 'playing' ? 'جارٍ الاستماع…' : state === 'paused' ? 'متوقف مؤقتاً' : '';
+    label.textContent = state === 'playing' ? 'إيقاف' : 'تشغيل';
+    play.setAttribute('aria-label', label.textContent);
+    play.title = label.textContent;
+    play.setAttribute('aria-pressed', String(state === 'playing'));
+    status.textContent = state === 'playing' ? 'جارٍ الاستماع…' : '';
   };
   const reset = () => {
     generation++;
-    current = null;
     synth.cancel();
     state = 'idle';
     index = 0;
@@ -48,13 +47,12 @@
     if (index >= chunks.length) { reset(); status.textContent = 'انتهت القراءة'; return; }
     const token = generation;
     const utterance = new SpeechSynthesisUtterance(chunks[index]);
-    current = utterance;
     const lang = content.closest('[lang]')?.lang || document.documentElement.lang || 'ar-MA';
     utterance.lang = lang;
     const voices = synth.getVoices();
     const voice = voices.find(v => v.lang.toLowerCase() === lang.toLowerCase()) || voices.find(v => v.lang.toLowerCase().split('-')[0] === lang.toLowerCase().split('-')[0]);
     if (voice) utterance.voice = voice;
-    utterance.rate = Number(rate.value) || 1;
+    utterance.rate = 1;
     utterance.onend = () => {
       if (token !== generation) return;
       index++;
@@ -69,14 +67,7 @@
   };
   play.addEventListener('click', () => {
     if (state === 'playing') {
-      state = 'paused';
-      synth.pause();
-      render();
-    } else if (state === 'paused') {
-      state = 'playing';
-      if (synth.paused) synth.resume();
-      else if (!synth.speaking) speak();
-      render();
+      reset();
     } else {
       generation++;
       synth.cancel();
@@ -85,14 +76,6 @@
       render();
       speak();
     }
-  });
-  stop.addEventListener('click', reset);
-  rate.addEventListener('change', () => {
-    if (state === 'idle') return;
-    generation++;
-    synth.cancel();
-    current = null;
-    if (state === 'playing') speak();
   });
   window.addEventListener('pagehide', reset);
   root.hidden = false;
