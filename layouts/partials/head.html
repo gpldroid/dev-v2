@@ -41,3 +41,6 @@
 <meta name="adsense-loader" content="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6996931662051674">
 
 <script src="{{ "assets/js/deferred-styles.js" | relURL }}" defer></script>
+{{- if .IsPage }}
+<link rel="stylesheet" href="{{ "assets/css/article-audio.css" | relURL }}">
+{{- end }}
