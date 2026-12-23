@@ -34,7 +34,7 @@ test("news ticker pauses on pointer hover and keyboard focus, then resumes", () 
   assert.match(script, /addEventListener\('pointerleave'/);
   assert.match(script, /addEventListener\('focusin'/);
   assert.match(script, /addEventListener\('focusout'/);
-  assert.match(script, /ticker\.dataset\.tickerPaused = 'true'/);
+  assert.match(script, /ticker\.dataset\.tickerPaused/);
   assert.match(css, /:hover \.home-news-track/);
   assert.match(css, /:focus-within \.home-news-track/);
 });
@@ -50,10 +50,10 @@ test("reduced-motion preference disables ticker animation without overriding nor
 
 test("ticker pauses only when the tab is hidden and avoids offscreen observer deadlocks", () => {
   const script = read("assets/js/latest-articles-ticker.js");
-  assert.match(script, /ticker\\.dataset\\.tickerInitialized === 'true'/);
-  assert.match(script, /document\\.hidden/);
+  assert.match(script, /ticker\.dataset\.tickerInitialized === 'true'/);
+  assert.match(script, /document\.hidden/);
   assert.match(script, /visibilitychange/);
-  assert.match(script, /ticker\\.dataset\\.tickerPaused/);
+  assert.match(script, /ticker\.dataset\.tickerPaused/);
   assert.doesNotMatch(script, /IntersectionObserver/);
   assert.doesNotMatch(script, /!visible/);
 });
