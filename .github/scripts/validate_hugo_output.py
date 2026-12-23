@@ -427,7 +427,19 @@ if homepage_path.is_file():
     if 'srcset="' not in homepage_html or "-480.webp 480w" not in homepage_html or "-768.webp 768w" not in homepage_html:
         fail("homepage: article cards must expose 480px and 768px responsive cover sources")
     expected_topic_covers = homepage_html.count('class="home-topic-cover-link"')
-    expected_total_covers = expected_topic_covers + featured_grid_cards
+    # The sidebar intentionally renders four additional article cards. Include
+    # their cover images in the homepage total rather than misclassifying them
+    # as unexpected topic-card covers.
+    popular_grid_match = re.search(
+        r'<div class="home-popular-grid">(.*?)</div>',
+        homepage_html,
+        re.DOTALL,
+    )
+    popular_grid_cards = (
+        popular_grid_match.group(1).count('class="card article-card"')
+        if popular_grid_match else 0
+    )
+    expected_total_covers = expected_topic_covers + featured_grid_cards + popular_grid_cards
     if len(homepage_cover_sources) != expected_total_covers:
         fail(
             f"homepage: expected {expected_topic_covers} topic-card covers "
