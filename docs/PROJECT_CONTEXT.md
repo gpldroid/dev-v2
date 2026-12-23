@@ -31,7 +31,7 @@
 - `.github/scripts/`: فاحص مخرجات Hugo وفاحص جودة مصادر الموقع.
 - `.github/workflows/`: بناء Hugo والنشر وفحوص الجودة.
 - `docs/`: أدلة التشغيل والحالة وسجل العمل وخطط الصيانة.
-- `docs/archive/`: إعدادات قديمة محفوظة وغير مستخدمة في الإنتاج.
+- مجلدات الأرشيف التاريخية لا تدخل ضمن مخرجات الموقع؛ راجع وجودها واستخدامها قبل حذفها.
 
 راجع `docs/REPOSITORY_STRUCTURE.md` للخريطة التفصيلية.
 
@@ -52,7 +52,7 @@
 
 ## إدارة المحتوى عبر Decap CMS
 
-- المسار الرسمي: /admin/ ويقدّم Decap CMS 3.19.0.
+- المسار الرسمي: /admin/ ويقدّم Decap CMS 3.20.0.
 - الإعداد: static/admin/config.yml، والbackend هو turbo-github.
 - Site ID مضبوط: `5fba1a34-4fef-4a7b-9dc7-ea08c5adb632`؛ Config path في Turbo هو `static/admin/config.yml`، والمستودع `gpldroid/dev-v2` والفرع `main`.
 - أكد مالك الموقع نجاح تسجيل الدخول وتعديل مقال وحفظه؛ راجع `docs/ADMIN_SETUP.md`.
@@ -69,7 +69,7 @@
 - قالب العرض: `layouts/books/single.html`، ومنطق القارئ: `assets/js/book-reader.js`، والتنسيقات: `assets/css/books.css`.
 - القارئ مخفي افتراضياً؛ يجب ألا يبدأ تحميل PDF.js أو PDF قبل ضغط «اقرأ الكتاب». زر تنزيل PDF واحد في رأس صفحة الكتاب، ولا روابط تنزيل مكررة داخل القارئ أو رسائل fallback.
 - PR #136 مدمج بالالتزام `b5b02bbbcba008f0581f9a26c63dff413d1e6f5e`.
-- ملاحظة مهمة: Workflow run 966 نجح في البناء ورفع artifact وخطوة Publish site، لكنه فشل في `Smoke-test published admin routes`. لا تعتبر النشر متحققاً بالكامل حتى ينجح فحص ما بعد النشر وصفحة الكتاب وملف PDF.
+- ملاحظة مهمة: آخر سجل نشر معروف يتضمن نجاح خطوة نشر Pages مع إخفاق فحوص ما بعد النشر (Smoke test وLighthouse). لا تعتبر النشر متحققاً بالكامل حتى تنجح جميع فحوص ما بعد النشر.
 
 ## البناء والتحقق
 
