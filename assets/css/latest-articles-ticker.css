@@ -1,4 +1,3 @@
-/* News ticker: JavaScript owns motion so resize, visibility and reduced-motion stay in sync. */
 .global-news-ticker{display:flex;align-items:stretch;gap:0;margin:12px auto 28px;width:min(100% - 32px,1200px);min-height:58px;border:1px solid var(--home-line,rgba(212,175,55,.22));border-radius:14px;overflow:hidden;background:linear-gradient(100deg,#15120a,#0d0d0d 42%,#15120a);box-shadow:0 10px 28px rgba(0,0,0,.24)}
 .global-news-ticker .home-news-label{position:relative;z-index:3;flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:0 18px;background:linear-gradient(135deg,#8d6b18,#d4af37);color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:900;white-space:nowrap}
 .global-news-ticker .home-live-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.13)}
@@ -16,7 +15,6 @@
 .global-news-ticker .home-news-group[aria-hidden="true"]{user-select:none;pointer-events:none}
 
 
-/* Reliable continuous ticker: CSS owns the animation; JS only measures and fills both loops. */
 @keyframes larache-news-ticker-scroll {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
@@ -36,9 +34,6 @@
 }
 .global-news-ticker .home-news-group {
   flex-shrink: 0;
-}
-.global-news-ticker .home-news-window {
-  direction: ltr;
 }
 @media (prefers-reduced-motion: reduce) {
   .global-news-ticker .home-news-track {
