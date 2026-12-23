@@ -1,4 +1,4 @@
-/* Independent, CSS-only ticker. Two identical groups form one seamless loop. */
+/* CSS-only seamless news ticker. The template renders two identical groups. */
 .news-stream {
   position: relative;
   display: flex;
@@ -42,15 +42,15 @@
   display: flex;
   flex: 0 0 auto;
   width: max-content;
-  min-width: 200%;
   direction: ltr;
-  animation: news-stream-loop 60s linear infinite;
+  animation: news-stream-loop 48s linear infinite;
+  will-change: transform;
 }
 .news-stream-group {
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  flex: 1 0 auto;
+  justify-content: flex-start;
+  flex: 0 0 auto;
 }
 .news-stream-item {
   display: inline-flex;
@@ -76,72 +76,37 @@ a.news-stream-item:hover, a.news-stream-item:focus-visible { color: #f0d477; }
 .news-stream-control {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
   padding: 0 10px;
   color: #f0d477;
   font-size: .75rem;
   cursor: pointer;
+  white-space: nowrap;
 }
 .news-stream-toggle:focus-visible + .news-stream-control { outline: 2px solid #f0d477; outline-offset: -3px; }
 .news-stream-resume { display: none; }
 .news-stream-toggle:checked + .news-stream-control .news-stream-pause { display: none; }
 .news-stream-toggle:checked + .news-stream-control .news-stream-resume { display: inline; }
 .news-stream-toggle:checked ~ .news-stream-window .news-stream-track { animation-play-state: paused; }
+.news-stream:hover .news-stream-track,
+.news-stream:focus-within .news-stream-track { animation-play-state: paused; }
+
 @keyframes news-stream-loop {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
+
 @media (max-width: 600px) {
   .news-stream { width: calc(100% - 20px); min-height: 46px; margin: 10px auto 20px; }
   .news-stream-label { padding: 0 9px; font-size: .8rem; }
   .news-stream-control { padding: 0 7px; }
   .news-stream-item { padding: 10px 12px; font-size: .82rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .news-stream-track { animation: none; min-width: 100%; }
-  .news-stream-window { overflow-x: auto; }
-  .news-stream-copy, .news-stream-control, .news-stream-toggle { display: none; }
-}
-
-
-/* Robust seamless ticker: each loop travels exactly one original article group. */
-.news-stream-track {
-  width: max-content;
-  min-width: 0;
-  animation: news-stream-loop var(--news-stream-duration, 48s) linear infinite;
-  will-change: transform;
-}
-.news-stream-group {
-  flex: 0 0 auto;
-  justify-content: flex-start;
-}
-.news-stream-track.news-stream-ready {
-  animation-timing-function: linear;
-}
-.news-stream-track.news-stream-ready {
-  animation-name: news-stream-loop;
-}
-@keyframes news-stream-loop {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(calc(0px - var(--news-stream-distance, 50%)), 0, 0); }
-}
-.news-stream:focus-within .news-stream-track,
-.news-stream:hover .news-stream-track {
-  animation-play-state: paused;
-}
 @media (hover: none) {
   .news-stream:hover .news-stream-track { animation-play-state: running; }
 }
-
-
-/* Preserve the operating-system reduced-motion preference after ticker overrides. */
 @media (prefers-reduced-motion: reduce) {
-  .news-stream-track {
-    animation: none !important;
-    min-width: 100%;
-    will-change: auto;
-  }
+  .news-stream-track { animation: none; will-change: auto; }
   .news-stream-window { overflow-x: auto; }
-  .news-stream-copy,
-  .news-stream-control,
-  .news-stream-toggle { display: none; }
+  .news-stream-copy, .news-stream-control, .news-stream-toggle { display: none; }
 }
