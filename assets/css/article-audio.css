@@ -7,7 +7,6 @@
   direction: rtl;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: .85rem;
   margin-block: 1.25rem;
   padding: .85rem 1rem;
@@ -57,22 +56,14 @@
 .article-audio .article-audio__stop-icon,
 .article-audio[data-state="playing"] .article-audio__play-icon { display: none; }
 .article-audio[data-state="playing"] .article-audio__stop-icon { display: block; }
-.article-audio__info { display: flex; flex-direction: column; gap: .3rem; }
 .article-audio__title { font-weight: 700; font-size: .8rem; line-height: 1.2; color: #fff; }
-.article-audio__wave { display: inline-flex; align-items: center; gap: 3px; height: 20px; color: var(--audio-glow); }
-.article-audio__wave i { width: 3px; height: 8px; border-radius: 4px; background: currentColor; }
-.article-audio__wave i:nth-child(2), .article-audio__wave i:nth-child(4) { height: 14px; }
-.article-audio__wave i:nth-child(3) { height: 20px; }
-.article-audio[data-state="playing"] .article-audio__wave i { animation: audio-wave .7s ease-in-out infinite alternate; }
-.article-audio__wave i:nth-child(2n) { animation-delay: .15s !important; }
-.article-audio :focus-visible { outline: 3px solid var(--audio-glow); outline-offset: 4px; }
+.article-audio[data-state="playing"] .article-audio :focus-visible { outline: 3px solid var(--audio-glow); outline-offset: 4px; }
 .article-audio__status { flex-basis: 100%; margin: 0; font-size: .85rem; }
 .article-audio__status:empty { display: none; }
 @media (hover: hover) {
   .article-audio .article-audio__play:hover { transform: translateY(-2px); }
 }
 .article-audio .article-audio__play:active { transform: translateY(2px) scale(.97); }
-@keyframes audio-wave { to { transform: scaleY(.45); } }
 @media (prefers-color-scheme: dark) {
   .article-audio { --audio-surface: #30211d; --audio-ink: #ffdfd2; --audio-line: #754636; }
 }
