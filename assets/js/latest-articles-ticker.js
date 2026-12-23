@@ -18,10 +18,9 @@
     if (!track || !viewport || !primaryGroup || !duplicateGroup) return;
 
     const sourceItems = [...primaryGroup.children].map(item => item.cloneNode(true));
-    if (!sourceItems.length || !duplicateGroup.children.length) return;
+    if (!sourceItems.length) return;
 
     ticker.dataset.tickerInitialized = 'true';
-    let visible = true;
 
     const fillGroup = (group, minimumWidth) => {
       let safetyCounter = 0;
@@ -41,10 +40,11 @@
     };
 
     const updateMotion = () => {
-      const paused = document.hidden || !visible || motionQuery.matches;
-      ticker.dataset.tickerPaused = String(paused);
-      if (paused) ticker.dataset.tickerPaused = 'true';
-      else delete ticker.dataset.tickerPaused;
+      if (document.hidden || motionQuery.matches) {
+        ticker.dataset.tickerPaused = 'true';
+      } else {
+        delete ticker.dataset.tickerPaused;
+      }
     };
 
     const measure = () => {
@@ -56,8 +56,7 @@
 
       const groupWidth = primaryGroup.getBoundingClientRect().width;
       if (Number.isFinite(groupWidth) && groupWidth > 1) {
-        const duration = Math.max(22, groupWidth / 38);
-        track.style.setProperty('--ticker-duration', duration + 's');
+        track.style.setProperty('--ticker-duration', Math.max(22, groupWidth / 38) + 's');
         ticker.dataset.tickerReady = 'true';
       } else {
         delete ticker.dataset.tickerReady;
@@ -88,15 +87,6 @@
       resizeObserver.observe(primaryGroup);
     } else {
       window.addEventListener('resize', measure, { passive: true });
-    }
-
-    if ('IntersectionObserver' in window) {
-      const intersectionObserver = new IntersectionObserver(entries => {
-        const entry = entries[entries.length - 1];
-        visible = Boolean(entry && entry.isIntersecting);
-        updateMotion();
-      }, { threshold: 0 });
-      intersectionObserver.observe(ticker);
     }
 
     if (document.fonts && document.fonts.ready) {
