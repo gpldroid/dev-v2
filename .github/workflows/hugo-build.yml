@@ -90,8 +90,10 @@ jobs:
           test -f public/admin/index.html
           test -f public/admin/config.yml
           grep -Fq "/vendor/js/decap-cms.js" public/admin/index.html
-          test -s public/vendor/js/decap-cms.js
+          test -s public/admin/preview.js
+          test -s public/admin/preview.css
           grep -Fq "name: turbo-github" public/admin/config.yml
+          grep -Fq "publish_mode: editorial_workflow" public/admin/config.yml
 
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
@@ -275,6 +277,8 @@ jobs:
           }
           check_url "/admin/" "/vendor/js/decap-cms.js"
           check_url "/admin/index.html" "/vendor/js/decap-cms.js"
+          check_url "/admin/preview.js" "registerPreviewTemplate"
+          check_url "/admin/preview.css" "cms-preview__article"
           for asset in "/vendor/js/decap-cms.js" "/vendor/js/pdfjs/pdf.min.js" "/vendor/js/pdfjs/pdf.worker.min.js" "/vendor/js/prettier/standalone.js" "/vendor/js/prettier/plugins/html.js" "/vendor/js/prettier/plugins/postcss.js" "/vendor/js/prettier/plugins/babel.js" "/vendor/js/terser/bundle.min.js"; do
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 --max-time 60 "${base_url}${asset}?deploy=${GITHUB_SHA}" -o /dev/null
           done

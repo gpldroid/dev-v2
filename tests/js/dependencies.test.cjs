@@ -39,7 +39,7 @@ test("browser libraries use pinned local assets installed by the build", () => {
   assert.match(cms, /\/vendor\/js\/decap-cms\.js/);
   assert.match(iconOptimizer, /tinycss2\.parse_stylesheet/);
   assert.match(iconOptimizer, /used_icons/);
-  for (const version of ["3.11.174", "3.6.2", "5.43.1", "3.19.0"]) {
+  for (const version of ["3.11.174", "3.6.2", "5.43.1", "3.20.0"]) {
     assert.ok(installer.includes(version), `Missing pinned browser dependency version: ${version}`);
   }
 });

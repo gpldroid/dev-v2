@@ -17,7 +17,7 @@ test("news ticker uses a measured CSS animation loop and duplicates content", ()
   assert.match(script, /fillGroup\(duplicateGroup/);
   assert.match(script, /--ticker-duration/);
   assert.match(script, /ResizeObserver/);
-  assert.match(script, /IntersectionObserver/);
+  assert.match(script, /document.addEventListener\('visibilitychange', updateMotion\)/);
   assert.match(css, /@keyframes larache-news-ticker-scroll/);
   assert.match(css, /animation: larache-news-ticker-scroll/);
   assert.match(css, /translate3d\(-50%, 0, 0\)/);
@@ -34,7 +34,7 @@ test("news ticker pauses on pointer hover and keyboard focus, then resumes", () 
   assert.match(script, /addEventListener\('pointerleave'/);
   assert.match(script, /addEventListener\('focusin'/);
   assert.match(script, /addEventListener\('focusout'/);
-  assert.match(script, /ticker\.dataset\.tickerPaused = 'true'/);
+  assert.match(script, /ticker\.dataset\.tickerPaused/);
   assert.match(css, /:hover \.home-news-track/);
   assert.match(css, /:focus-within \.home-news-track/);
 });
@@ -50,10 +50,10 @@ test("reduced-motion preference disables ticker animation without overriding nor
 
 test("ticker pauses only when the tab is hidden and avoids offscreen observer deadlocks", () => {
   const script = read("assets/js/latest-articles-ticker.js");
-  assert.match(script, /ticker\\.dataset\\.tickerInitialized === 'true'/);
-  assert.match(script, /document\\.hidden/);
+  assert.match(script, /ticker\.dataset\.tickerInitialized === 'true'/);
+  assert.match(script, /document\.hidden/);
   assert.match(script, /visibilitychange/);
-  assert.match(script, /ticker\\.dataset\\.tickerPaused/);
+  assert.match(script, /ticker\.dataset\.tickerPaused/);
   assert.doesNotMatch(script, /IntersectionObserver/);
   assert.doesNotMatch(script, /!visible/);
 });
@@ -134,7 +134,7 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
 test("ticker animation duration follows the measured duplicated group width", () => {
   const script = read("assets/js/latest-articles-ticker.js");
   const css = read("assets/css/latest-articles-ticker.css");
-  assert.match(script, /const duration = Math\.max\(22, groupWidth \/ 38\)/);
+  assert.match(script, /Math\.max\(22, groupWidth \/ 38\)/);
   assert.match(script, /fillGroup\(primaryGroup/);
   assert.match(script, /fillGroup\(duplicateGroup/);
   assert.match(css, /animation: larache-news-ticker-scroll/);

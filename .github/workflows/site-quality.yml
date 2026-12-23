@@ -2,7 +2,7 @@ name: Site quality checks
 
 on:
   push:
-    branches: ["main", "maintenance/**", "fix/**", "feat/**", "security/**", "refactor/**", "perf/**", "quality/**", "quality-improvements"]
+    branches: ["main", "maintenance/**", "fix/**", "feat/**", "feature/**", "security/**", "refactor/**", "perf/**", "quality/**", "quality-improvements"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -56,6 +56,8 @@ jobs:
           node --check assets/js/app.js
           node --check assets/js/consent.js
           node --check assets/js/tools.js
+          node --check static/admin/preview.js
+          node --check tests/js/decap-admin.test.cjs
           node --check tests/js/tools.test.cjs
           node --check tests/js/consent.test.cjs
 
