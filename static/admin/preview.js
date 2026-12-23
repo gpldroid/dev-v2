@@ -42,6 +42,9 @@
     var description = toText(readValue(entry, 'description'));
     var date = toText(readValue(entry, 'date'));
     var categories = toText(readValue(entry, 'categories'));
+    var image = readValue(entry, 'image') || readValue(entry, 'cover');
+    var imageAlt = toText(readValue(entry, 'image_alt') || readValue(entry, 'cover_alt')) || title;
+    var imageUrl = image && typeof props.getAsset === 'function' ? props.getAsset(image) : image;
     var body = typeof props.widgetFor === 'function' ? props.widgetFor('body') : null;
 
     return h('main', { className: 'cms-preview', dir: 'rtl' },
@@ -49,6 +52,7 @@
         h('header', { className: 'cms-preview__header' },
           h('p', { className: 'cms-preview__eyebrow' }, 'معاينة المحتوى · Larache Web Dev'),
           h('h1', null, title),
+          imageUrl ? h('img', { className: 'cms-preview__cover', src: String(imageUrl), alt: imageAlt, loading: 'lazy' }) : null,
           description ? h('p', { className: 'cms-preview__description' }, description) : null,
           h('div', { className: 'cms-preview__meta' },
             date ? h('time', null, date) : null,
