@@ -6,14 +6,29 @@
 
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  const makeInertClone = source => {
+    const clone = source.cloneNode(true);
+    clone.dataset.tickerClone = 'true';
+    clone.setAttribute('aria-hidden', 'true');
+
+    if (clone.matches('a, button, [tabindex]')) {
+      clone.setAttribute('tabindex', '-1');
+    }
+
+    clone.querySelectorAll('a, button, [tabindex]').forEach(element => {
+      element.setAttribute('tabindex', '-1');
+    });
+
+    return clone;
+  };
+
   tickers.forEach(ticker => {
     if (ticker.dataset.tickerInitialized === 'true') return;
 
     const track = ticker.querySelector('.home-news-track');
     const viewport = ticker.querySelector('.home-news-window');
-    const groups = track ? [...track.querySelectorAll('.home-news-group')] : [];
-    const primaryGroup = groups.find(group => !group.hasAttribute('aria-hidden'));
-    const duplicateGroup = groups.find(group => group !== primaryGroup);
+    const primaryGroup = track?.querySelector('.home-news-group:not([aria-hidden])');
+    const duplicateGroup = track?.querySelector('.home-news-group[aria-hidden="true"]');
 
     if (!track || !viewport || !primaryGroup || !duplicateGroup) return;
 
@@ -21,26 +36,22 @@
     if (!sourceItems.length) return;
 
     ticker.dataset.tickerInitialized = 'true';
+    duplicateGroup.replaceChildren(...sourceItems.map(makeInertClone));
 
-    const fillGroup = (group, minimumWidth) => {
+    const fillGroup = (group, minimumWidth, inert = false) => {
       let safetyCounter = 0;
+
       while (group.scrollWidth < minimumWidth && safetyCounter < 100) {
         sourceItems.forEach(source => {
-          const clone = source.cloneNode(true);
-          clone.dataset.tickerClone = 'true';
-          clone.setAttribute('aria-hidden', 'true');
-          clone.querySelectorAll('a,button,[tabindex]').forEach(element => {
-            element.setAttribute('tabindex', '-1');
-          });
-          if (clone.matches('a,button,[tabindex]')) clone.setAttribute('tabindex', '-1');
-          group.appendChild(clone);
+          group.appendChild(inert ? makeInertClone(source) : source.cloneNode(true));
         });
         safetyCounter += 1;
       }
     };
 
     const updateMotion = () => {
-      if (document.hidden || motionQuery.matches) {
+      const shouldPause = document.hidden || motionQuery.matches || ticker.matches(':focus-within');
+      if (shouldPause) {
         ticker.dataset.tickerPaused = 'true';
       } else {
         delete ticker.dataset.tickerPaused;
@@ -52,24 +63,21 @@
       if (viewportWidth <= 1) return;
 
       fillGroup(primaryGroup, viewportWidth + 1);
-      fillGroup(duplicateGroup, viewportWidth + 1);
+      fillGroup(duplicateGroup, viewportWidth + 1, true);
 
       const groupWidth = primaryGroup.getBoundingClientRect().width;
-      if (Number.isFinite(groupWidth) && groupWidth > 1) {
-        track.style.setProperty('--ticker-duration', Math.max(22, groupWidth / 38) + 's');
-        ticker.dataset.tickerReady = 'true';
-      } else {
-        delete ticker.dataset.tickerReady;
-      }
+      const duplicateWidth = duplicateGroup.getBoundingClientRect().width;
+
+      if (!Number.isFinite(groupWidth) || groupWidth <= 1) return;
+      if (Math.abs(groupWidth - duplicateWidth) > 1) return;
+
+      track.style.setProperty('--ticker-offset', '-' + groupWidth + 'px');
+      track.style.setProperty('--ticker-duration', Math.max(22, groupWidth / 38) + 's');
+      ticker.dataset.tickerReady = 'true';
+      updateMotion();
     };
 
-    ticker.addEventListener('pointerenter', () => {
-      ticker.dataset.tickerPaused = 'true';
-    });
-    ticker.addEventListener('pointerleave', updateMotion);
-    ticker.addEventListener('focusin', () => {
-      ticker.dataset.tickerPaused = 'true';
-    });
+    ticker.addEventListener('focusin', updateMotion);
     ticker.addEventListener('focusout', event => {
       if (!ticker.contains(event.relatedTarget)) updateMotion();
     });
@@ -89,7 +97,7 @@
       window.addEventListener('resize', measure, { passive: true });
     }
 
-    if (document.fonts && document.fonts.ready) {
+    if (document.fonts?.ready) {
       document.fonts.ready.then(measure).catch(() => {});
     }
 
