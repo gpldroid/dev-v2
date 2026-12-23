@@ -73,7 +73,8 @@ test("homepage and inner pages include the shared ticker in the correct layout p
 
   assert.match(home, /home-intro[\s\S]*?partial "news-ticker\.html"/);
   assert.match(base, /if not \.IsHome }}\{\{ partial "news-ticker\.html"/);
-  assert.match(scripts, /assets\/js\/latest-articles-ticker\.js/);
+  assert.ok(scripts.includes("assets/js/latest-articles-ticker.js?v=20261223-4"));
+  assert.ok(read("layouts/partials/head.html").includes("latest-articles-ticker.css?v=20261223-4"));
 });
 
 test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
