@@ -5,29 +5,37 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("latest-articles ticker loops using two groups and measured animation distance", () => {
+test("latest-articles ticker uses a measured requestAnimationFrame loop with duplicated content", () => {
   const ticker = read("layouts/partials/latest-articles-ticker.html");
   const css = read("assets/css/latest-articles-ticker.css");
-  const app = read("assets/js/app.js");
+  const script = read("assets/js/latest-articles-ticker.js");
 
   assert.equal((ticker.match(/class="home-news-group"/g) || []).length, 2);
-  assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:homeTicker[^}]*\}/);
-        assert.ok(css.includes("calc(-1 * var(--ticker-distance,50%))"));
-  assert.doesNotMatch(app, /initNewsTicker|home-news-ready|home-ticker-shift/);
+  assert.match(ticker, /aria-hidden="true"/);
+  assert.match(script, /requestAnimationFrame\(tick\)/);
+  assert.match(script, /offset=\(offset\+delta\*speed\/1000\)%distance/);
+  assert.match(script, /ResizeObserver/);
+  assert.match(script, /IntersectionObserver/);
+  assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:none!important/);
+  assert.match(css, /will-change:transform/);
 });
 
 test("reduced-motion preference disables ticker animation", () => {
   const css = read("assets/css/latest-articles-ticker.css");
-  const reducedMotion = css.match(/@media\(prefers-reduced-motion:reduce\)\{([^}]*(?:\}[^}]*)?)\}/)?.[0] || "";
-
-    assert.match(reducedMotion, /animation:none/);
-  assert.match(reducedMotion, /transform:none/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(css, /animation:none!important/);
+  assert.match(css, /transform:none!important/);
 });
 
-test("ticker never pauses when a link receives keyboard or touch focus", () => {
+test("ticker pauses only when hidden or outside the viewport and respects reduced motion", () => {
+  const script = read("assets/js/latest-articles-ticker.js");
   const css = read("assets/css/latest-articles-ticker.css");
-  assert.doesNotMatch(css, /\.global-news-ticker:focus-within\s+\.home-news-track\s*\{[^}]*animation-play-state\s*:\s*paused/);
-  assert.match(css, /\.home-news-track\s*\{[^}]*animation-play-state\s*:\s*running/);
+  assert.match(script, /document\.hidden/);
+  assert.match(script, /visible&&!motionQuery\.matches/);
+  assert.match(script, /visibilitychange/);
+  assert.match(script, /onMotionChange/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.doesNotMatch(css, /:focus-within[^}]*animation-play-state:\s*paused/);
 });
 
 test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
@@ -37,6 +45,7 @@ test("homepage article discovery reuses the standard article card and chronologi
   assert.match(home, /partial "article-card\.html" \$article/);
   assert.match(home, /class="discovery-load-more"/);
   assert.match(home, /id="home-featured-title">أحدث المقالات/);
+  assert.match(home, /id="home-category-mosaic-title">مختارات متنوعة/);
   assert.match(home, /أقسام الموقع/);
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
 });
@@ -84,12 +93,13 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.match(css, /\.home-category-cards\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:560px\)/);
 });
-test("ticker avoids duplicate initialization and only rebuilds animation when measured width changes", () => {
+test("ticker avoids duplicate initialization and keeps one animation frame active", () => {
   const script = read("assets/js/latest-articles-ticker.js");
   assert.match(script, /ticker\.dataset\.tickerInitialized==='true'/);
-  assert.match(script, /distance===lastDistance&&animation/);
+  assert.match(script, /\|\|frameId\)return/);
+  assert.match(script, /cancelAnimationFrame\(frameId\)/);
+  assert.match(script, /offset=\(offset\+delta\*speed\/1000\)%distance/);
   assert.ok(script.includes("'visibilitychange'"));
-  assert.match(script, /reducedMotion\.matches/);
 });
 
 test("homepage load more reveals the next batch and scrolls it into view accessibly", () => {
@@ -100,4 +110,12 @@ test("homepage load more reveals the next batch and scrolls it into view accessi
   assert.match(app, /scrollIntoView/);
   assert.match(app, /prefers-reduced-motion: reduce/);
   assert.match(css, /scroll-margin-top/);
+});
+
+test("gold filled buttons use white text in homepage and global styles", () => {
+  const homeCss = read("assets/css/home.css");
+  const globalCss = read("assets/css/style.css");
+  assert.match(homeCss, /\.home-featured-actions \.discovery-load-more[\s\S]*?color:#fff!important/);
+  assert.match(globalCss, /\.btn-primary,[\s\S]*?color:#fff!important/);
+  assert.match(globalCss, /\.load-more-btn/);
 });

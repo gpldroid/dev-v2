@@ -201,3 +201,14 @@
 
 /* Keep newly revealed homepage articles clear of sticky navigation after load-more. */
 .home-featured-grid .discovery-card{scroll-margin-top:clamp(76px,10vh,120px)}
+
+
+/* Gold-filled homepage actions keep white text for consistent contrast. */
+.home-featured-actions .discovery-load-more,
+.home-sidebar-search-form button,
+.home-side-action,
+.home-archive-cta a{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.home-featured-actions .discovery-load-more:hover,
+.home-sidebar-search-form button:hover,
+.home-side-action:hover,
+.home-archive-cta a:hover{color:#fff!important;-webkit-text-fill-color:#fff!important}
