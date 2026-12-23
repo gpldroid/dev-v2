@@ -7,18 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Changed
-- Release preparation is being performed on an isolated branch; no production deployment or release tag is created by this documentation update.
-
-## [2.0.0] - 2026-12-23
-
-### Changed
 - Refreshed the project README with setup, Hugo build, Decap CMS, repository structure, dependencies, validation, deployment, and licensing guidance.
 - Aligned package metadata with the planned v2 release (2.0.0 package version).
 - Corrected Decap CMS documentation to the self-hosted 3.20.0 bundle.
 - Preserved the existing v1.0.0 release and its historical tag.
 
 ### Notes
-- This changelog entry records release-preparation documentation changes. It does not claim that a production release, deployment, or end-to-end CMS authentication test has completed.
+- The v2 release is not published yet. Move these changes into a dated [2.0.0] section only after the release tag is created and validation is complete.
+- No production deployment or end-to-end CMS authentication test is claimed by this preparation change.
 - Earlier project history is retained below.
 
 ---
