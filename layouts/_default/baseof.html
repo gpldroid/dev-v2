@@ -7,7 +7,6 @@
     <a class="skip" href="#main">تخطي إلى المحتوى</a>
     <div class="progress" id="progress" aria-hidden="true"></div>
     {{ partial "header.html" . }}
-    {{ if not .IsHome }}{{ partial "news-ticker.html" . }}{{ end }}
     <main id="main">
       {{ block "main" . }}{{ end }}
     </main>
