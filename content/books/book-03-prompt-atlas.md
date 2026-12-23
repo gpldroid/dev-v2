@@ -11,10 +11,10 @@ cover: "/books/covers/book-03-prompt-atlas.svg"
 cover_alt: "غلاف موسوعة هندسة الأوامر للذكاء الاصطناعي"
 categories: ["الذكاء الاصطناعي", "PROMPTS", "هندسة الأوامر"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
-pdf_pending: true
-pdf_file: ""
-allow_download: false
-allow_embed: false
+pdf_pending: false
+pdf_file: "/books/pdf/book-03-prompt-atlas.pdf"
+allow_download: true
+allow_embed: true
 ---
 
 ## مقدمة: الأمر الجيد يشرح المهمة، لا يستعرض المصطلحات

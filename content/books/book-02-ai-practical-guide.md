@@ -11,10 +11,10 @@ cover: "/books/covers/book-02-practical-ai-guide.svg"
 cover_alt: "غلاف الدليل العملي للتعامل مع الذكاء الاصطناعي"
 categories: ["الذكاء الاصطناعي", "التعلم الرقمي", "الإنتاجية"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
-pdf_pending: true
-pdf_file: ""
-allow_download: false
-allow_embed: false
+pdf_pending: false
+pdf_file: "/books/pdf/book-02-practical-ai-guide.pdf"
+allow_download: true
+allow_embed: true
 ---
 
 ## مقدمة: الذكاء الاصطناعي أداة تفكير وعمل، لا عصا سحرية
