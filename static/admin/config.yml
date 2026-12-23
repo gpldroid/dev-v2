@@ -29,13 +29,15 @@ collections:
       - { label: العنوان, name: title, widget: string }
       - { label: تاريخ النشر, name: date, widget: datetime, default: "{{now}}" }
       - { label: الوصف, name: description, widget: text }
-      - { label: الرابط الدائم, name: url, widget: string, required: false, hint: "لا تغيّر رابط مقال منشور دون إعداد تحويل مناسب." }
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: SEO Description, name: seoDescription, widget: text, required: false }
+      - { label: الرابط الدائم, name: url, widget: string, required: false, hint: "اتركه فارغاً عادةً؛ تغييره قد يبدل مسار Hugo ويكسر الروابط المنشورة." }
       - { label: الكاتب, name: authors, widget: list, required: false }
       - { label: التصنيفات, name: categories, widget: list, required: false }
       - { label: الوسوم, name: tags, widget: list, required: false }
       - { label: الصورة, name: image, widget: image, required: false }
       - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
-      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: نوع المحتوى, name: type, widget: hidden, default: blog }
       - { label: المحتوى, name: body, widget: markdown }
 
@@ -63,7 +65,7 @@ collections:
       - { label: SEO Description, name: seoDescription, widget: text, required: false }
       - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
       - { label: تاريخ آخر تحديث, name: lastmod, widget: datetime, required: false }
-      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
       - { label: بيانات Schema, name: structuredData, widget: text, required: false }
       - { label: المحتوى, name: body, widget: markdown }
@@ -84,7 +86,7 @@ collections:
       - { label: الصورة, name: image, widget: image, required: false }
       - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
       - { label: الكاتب, name: authors, widget: list, required: false }
-      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
       - { label: بيانات Schema, name: structuredData, widget: text, required: false }
       - { label: المحتوى, name: body, widget: markdown }
@@ -99,10 +101,13 @@ collections:
     fields:
       - { label: العنوان, name: title, widget: string }
       - { label: الوصف, name: description, widget: text }
-      - { label: الرابط الدائم, name: url, widget: string, required: false }
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: SEO Description, name: seoDescription, widget: text, required: false }
+      - { label: الرابط الدائم, name: url, widget: string, required: false, hint: "اتركه فارغاً عادةً؛ تغييره قد يبدل مسار Hugo ويكسر الروابط المنشورة." }
       - { label: الصورة, name: image, widget: image, required: false }
+      - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
       - { label: الكاتب, name: authors, widget: list, required: false }
-      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
       - { label: بيانات Schema, name: structuredData, widget: text, required: false }
       - { label: المحتوى, name: body, widget: markdown }
@@ -117,11 +122,14 @@ collections:
     fields:
       - { label: العنوان, name: title, widget: string }
       - { label: الوصف, name: description, widget: text }
-      - { label: الرابط الدائم, name: url, widget: string, required: false }
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: SEO Description, name: seoDescription, widget: text, required: false }
+      - { label: الرابط الدائم, name: url, widget: string, required: false, hint: "اتركه فارغاً عادةً؛ تغييره قد يبدل مسار Hugo ويكسر الروابط المنشورة." }
       - { label: الصورة, name: image, widget: image, required: false }
+      - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
       - { label: الكاتب, name: authors, widget: list, required: false }
       - { label: الكلمات المفتاحية, name: keywords, widget: list, required: false }
-      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
       - { label: بيانات Schema, name: structuredData, widget: text, required: false }
       - { label: المحتوى, name: body, widget: markdown }
@@ -212,6 +220,7 @@ collections:
           - { label: SEO Description, name: seoDescription, widget: text, required: false }
           - { label: الرابط, name: url, widget: string, required: false }
           - { label: الصورة, name: image, widget: image, required: false }
+          - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
           - { label: Layout, name: layout, widget: string, required: false }
           - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
           - { label: بيانات Schema, name: structuredData, widget: text, required: false }
