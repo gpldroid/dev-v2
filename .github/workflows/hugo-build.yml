@@ -311,7 +311,7 @@ jobs:
           check_url "/" "adsbygoogle.js"
           check_url "/" "home-featured-section"
           check_url "/" "home-category-grid-section"
-          check_url "/" "global-news-ticker"
+          check_url "/" "news-stream"
           check_url "/tools/" "toolsSearch"
           check_url "/tools/" "tool-card"
           check_url "/blog/" "articleSearch"
