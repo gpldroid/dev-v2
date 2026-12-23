@@ -61,10 +61,7 @@ collections:
       - { label: الوسوم, name: tags, widget: list, required: false }
       - { label: الكلمات المفتاحية, name: keywords, widget: list, required: false }
       - { label: الصورة, name: image, widget: image, required: false }
-      - { label: SEO Title, name: seoTitle, widget: string, required: false }
-      - { label: SEO Description, name: seoDescription, widget: text, required: false }
       - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
-      - { label: تاريخ آخر تحديث, name: lastmod, widget: datetime, required: false }
       - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: HTML قديم, name: legacyHTML, widget: boolean, required: false }
       - { label: بيانات Schema, name: structuredData, widget: text, required: false }
@@ -152,7 +149,7 @@ collections:
       - { label: اسم التصنيف, name: category_label, widget: string, required: false }
       - { label: الأيقونة, name: icon, widget: string, required: false }
       - { label: الترتيب, name: weight, widget: number, required: false }
-      - { label: مسودة, name: draft, widget: boolean, default: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
       - label: إعدادات البناء
         name: build
         widget: object
