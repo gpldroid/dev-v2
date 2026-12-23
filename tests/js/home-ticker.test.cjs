@@ -5,14 +5,14 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("latest-articles ticker uses a measured requestAnimationFrame loop with duplicated content", () => {
+test("news ticker uses a measured requestAnimationFrame loop and duplicates content", () => {
   const ticker = read("layouts/partials/news-ticker.html");
   const css = read("assets/css/latest-articles-ticker.css");
   const script = read("assets/js/latest-articles-ticker.js");
 
   assert.equal((ticker.match(/class="home-news-group"/g) || []).length, 2);
-  assert.match(ticker, /aria-hidden="true"/);
   assert.match(ticker, /first 6 \.RegularPagesRecursive\.ByDate\.Reverse/);
+  assert.match(ticker, /aria-hidden="true"/);
   assert.match(script, /requestAnimationFrame\(tick\)/);
   assert.match(script, /offset = \(offset \+ delta \* speed \/ 1000\) % distance/);
   assert.match(script, /ResizeObserver/);
@@ -20,10 +20,13 @@ test("latest-articles ticker uses a measured requestAnimationFrame loop with dup
   assert.match(script, /fillGroup\(primaryGroup/);
   assert.match(script, /fillGroup\(duplicateGroup/);
   assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:none!important/);
-  assert.match(css, /will-change:transform/);\n  assert.match(css, /home-news-window[^}]*direction:ltr/);\n  assert.match(css, /home-news-item[^}]*direction:rtl/);\n  assert.match(css, /overflow:hidden/);
+  assert.match(css, /will-change:transform/);
+  assert.match(css, /home-news-window[^}]*direction:ltr/);
+  assert.match(css, /home-news-item[^}]*direction:rtl/);
+  assert.match(css, /overflow:hidden/);
 });
 
-test("ticker pauses on pointer hover and keyboard focus, then resumes", () => {
+test("news ticker pauses on pointer hover and keyboard focus, then resumes", () => {
   const script = read("assets/js/latest-articles-ticker.js");
 
   assert.match(script, /addEventListener\('pointerenter', onPointerEnter\)/);
@@ -56,11 +59,11 @@ test("ticker pauses when hidden or outside the viewport and avoids duplicate ini
 
 test("ticker renders only when Hugo has published blog articles", () => {
   const ticker = read("layouts/partials/news-ticker.html");
-  assert.match(ticker, /site\.GetPage \"\/blog\"/);
-  assert.match(ticker, /\.RegularPagesRecursive\.ByDate\.Reverse/);
-  assert.match(ticker, /with \$latest/);
-  assert.match(ticker, /href=\"\{\{ \.RelPermalink \}\}\"/);
-  assert.match(ticker, /aria-hidden=\"true\"/);
+  assert.ok(ticker.includes('site.GetPage "/blog"'));
+  assert.ok(ticker.includes(".RegularPagesRecursive.ByDate.Reverse"));
+  assert.ok(ticker.includes("with $latest"));
+  assert.ok(ticker.includes('href="{{ .RelPermalink }}"'));
+  assert.ok(ticker.includes('aria-hidden="true"'));
 });
 
 test("homepage and inner pages include the shared ticker in the correct layout positions", () => {
@@ -68,8 +71,8 @@ test("homepage and inner pages include the shared ticker in the correct layout p
   const base = read("layouts/_default/baseof.html");
   const scripts = read("layouts/partials/scripts.html");
 
-  assert.match(home, /home-intro[\s\S]*?partial \"latest-articles-ticker\.html\"/);
-  assert.match(base, /if not \.IsHome }}\{\{ partial \"latest-articles-ticker\.html\"/);
+  assert.match(home, /home-intro[\s\S]*?partial "news-ticker\.html"/);
+  assert.match(base, /if not \.IsHome }}\{\{ partial "news-ticker\.html"/);
   assert.match(scripts, /assets\/js\/latest-articles-ticker\.js/);
 });
 
@@ -77,10 +80,10 @@ test("homepage article discovery reuses the standard article card and chronologi
   const home = read("layouts/home.html");
   assert.match(home, /\$featuredArticles := \.RegularPagesRecursive\.ByDate/);
   assert.match(home, /if lt \$index 8/);
-  assert.match(home, /partial \"article-card\.html\" \$article/);
-  assert.match(home, /class=\"discovery-load-more\"/);
-  assert.match(home, /id=\"home-featured-title\">أحدث المقالات/);
-  assert.match(home, /id=\"home-category-grid-title\">مختارات متنوعة/);
+  assert.match(home, /partial "article-card\.html" \$article/);
+  assert.match(home, /class="discovery-load-more"/);
+  assert.match(home, /id="home-featured-title">أحدث المقالات/);
+  assert.match(home, /id="home-category-grid-title">مختارات متنوعة/);
   assert.match(home, /أقسام الموقع/);
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
 });
@@ -93,7 +96,7 @@ test("homepage sidebar search uses global index and article picks cover each cat
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
   assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
-  assert.match(app, /fetch\('\/search-index\.json'/);
+  assert.match(app, /fetch\('\\/search-index\.json'/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
 });
 
@@ -120,7 +123,7 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
   assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
   assert.match(home, /first 1 \$category\.Page\.Pages\.ByDate\.Reverse/);
-  assert.match(home, /partial \"article-card\.html\" \./);
+  assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
   assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:560px\)/);
@@ -165,8 +168,8 @@ test("homepage sidebar and footer reuse the same accessible social links", () =>
   const home = read("layouts/home.html");
   const footer = read("layouts/partials/footer.html");
   const social = read("layouts/partials/social-links.html");
-  assert.match(home, /home-side-social[\s\S]*?partial \"social-links\.html\"/);
-  assert.match(footer, /partial \"social-links\.html\"/);
+  assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
+  assert.match(footer, /partial "social-links\.html"/);
   for (const platform of ["social-whatsapp", "social-facebook", "social-github", "social-email"]) {
     assert.ok(social.includes(platform), "missing social platform " + platform);
   }
