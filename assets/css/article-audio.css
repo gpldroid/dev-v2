@@ -1,0 +1,9 @@
+.article-audio[hidden] { display: none !important; }
+.article-audio { margin-block: 1rem; padding: .85rem; border: 1px solid currentColor; border-radius: .8rem; }
+.article-audio__controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.article-audio button, .article-audio select { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .5rem; padding: .45rem .7rem; min-height: 44px; }
+.article-audio button { cursor: pointer; }
+.article-audio button:disabled { opacity: .5; cursor: default; }
+.article-audio :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.article-audio__status { margin: .35rem 0 0; font-size: .85rem; }
+.article-audio__status:empty { display: none; }
