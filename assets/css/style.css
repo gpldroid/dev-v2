@@ -3594,8 +3594,7 @@ table {
 /* FINAL CONSOLIDATED OVERRIDES: publication dates, rainbow frames and social brands. */
 .article-page .post .post-published-date,
 .article-card-date,
-.home-article-date,
-.home-news-item time {
+.home-article-date {
   color: #ffb86b !important;
   font-weight: 800 !important;
 }
@@ -4040,8 +4039,7 @@ table {
 .discovery-load-more:focus-visible,
 .cookie-btn.cookie-accept,
 .cookie-btn.cookie-save,
-.home-sidebar-search-form button,
-.global-news-ticker .home-news-label{
+.home-sidebar-search-form button{
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
