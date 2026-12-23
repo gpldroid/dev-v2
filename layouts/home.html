@@ -32,6 +32,34 @@
             </section>
           {{ end }}
         {{ end }}
+        {{ with site.GetPage "/blog" }}
+          {{ $blogPages := .RegularPagesRecursive }}
+          {{ $categories := site.Taxonomies.categories.Alphabetical }}
+          {{ if $categories }}
+            <section class="home-category-mosaic-section" aria-labelledby="home-category-mosaic-title">
+              <div class="home-category-mosaic-heading">
+                <span class="home-category-mosaic-eyebrow">اكتشف حسب التصنيف</span>
+                <h2 id="home-category-mosaic-title">مقالات من أقسام الموقع</h2>
+                <p>مختارات متنوعة؛ مقال واحد من كل تصنيف لتجد موضوعك التالي بسهولة.</p>
+              </div>
+              <div class="home-category-mosaic">
+                {{ range $category := $categories }}
+                  {{ $categoryTitle := lower $category.Page.Title }}
+                  {{ if not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo")) }}
+                    {{ with first 1 $category.Page.Pages.ByDate.Reverse }}
+                      {{ range . }}
+                        <article class="home-mosaic-item">
+                          <span class="home-mosaic-category">{{ $category.Page.Title }}</span>
+                          {{ partial "article-card.html" . }}
+                        </article>
+                      {{ end }}
+                    {{ end }}
+                  {{ end }}
+                {{ end }}
+              </div>
+            </section>
+          {{ end }}
+        {{ end }}
       </div>
 
       <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
@@ -60,7 +88,7 @@
           <h2 id="home-side-popular-title">مواضيع مميزة</h2>
           <div class="home-popular-grid">
             {{ with site.GetPage "/blog" }}
-              {{ range first 4 .RegularPagesRecursive.ByDate.Reverse }}
+              {{ range first 4 .RegularPagesRecursive.ByDate }}
                 {{ partial "article-card.html" . }}
               {{ end }}
             {{ end }}
