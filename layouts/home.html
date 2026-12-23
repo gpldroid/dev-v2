@@ -19,7 +19,7 @@
                   {{ if lt $index 8 }}
                     {{ partial "article-card.html" $article }}
                   {{ else }}
-                    <div class="discovery-card is-hidden" aria-hidden="true">{{ partial "article-card.html" $article }}</div>
+                    <div class="discovery-card is-hidden" aria-hidden="true"><template data-discovery-card-template>{{ partial "article-card.html" $article }}</template></div>
                   {{ end }}
                 {{ end }}
               </div>

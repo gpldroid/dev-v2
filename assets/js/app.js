@@ -334,7 +334,7 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
   button.addEventListener('click',event=>{
    event.preventDefault();
    const hidden=[...section.querySelectorAll('.discovery-card.is-hidden')].slice(0,4);
-   hidden.forEach(card=>{card.classList.remove('is-hidden');card.removeAttribute('aria-hidden')});
+   hidden.forEach(card=>{const template=card.querySelector('template[data-discovery-card-template]');if(template)card.replaceChildren(template.content.cloneNode(true));card.classList.remove('is-hidden');card.removeAttribute('aria-hidden')});
    if(status)status.textContent=hidden.length?'تم عرض '+hidden.length+' مقالات إضافية.':'لا توجد مقالات أخرى.';
    if(hidden.length){
     const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
