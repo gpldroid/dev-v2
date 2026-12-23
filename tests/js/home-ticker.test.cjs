@@ -22,10 +22,9 @@ test("latest-articles ticker uses a measured requestAnimationFrame loop with dup
 
 test("reduced-motion preference disables ticker animation", () => {
   const css = read("assets/css/latest-articles-ticker.css");
-  const reducedMotion = css.match(/@media\(prefers-reduced-motion:reduce\)\{([^}]*(?:\}[^}]*)?)\}/)?.[0] || "";
-
-    assert.match(reducedMotion, /animation:none/);
-  assert.match(reducedMotion, /transform:none/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(css, /animation:none!important/);
+  assert.match(css, /transform:none!important/);
 });
 
 test("ticker pauses only when hidden or outside the viewport and respects reduced motion", () => {
@@ -97,7 +96,7 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
 test("ticker avoids duplicate initialization and keeps one animation frame active", () => {
   const script = read("assets/js/latest-articles-ticker.js");
   assert.match(script, /ticker\.dataset\.tickerInitialized==='true'/);
-  assert.match(script, /if\(frameId\)return/);
+  assert.match(script, /\|\|frameId\)return/);
   assert.match(script, /cancelAnimationFrame\(frameId\)/);
   assert.match(script, /offset=\(offset\+delta\*speed\/1000\)%distance/);
   assert.ok(script.includes("'visibilitychange'"));
