@@ -190,14 +190,14 @@
 
 
 /* Category picks reuse the same responsive article-card grid as the latest articles section. */
-.home-category-mosaic-section{margin:38px 0 8px;padding:28px 0 8px;border-top:1px solid rgba(212,175,55,.22)}
-.home-category-mosaic-heading{max-width:760px;margin:0 auto 22px;text-align:center}
-.home-category-mosaic-eyebrow{display:inline-block;margin-bottom:7px;color:#d9b94e;font-size:.78rem;font-weight:800}
-.home-category-mosaic-heading h2{margin:0 0 8px;color:#f0d477;font-size:clamp(1.4rem,2.8vw,1.9rem);line-height:1.5}
-.home-category-mosaic-heading p{margin:0;color:#c4c4c4;font-size:.92rem;line-height:1.85}
-.home-category-cards.home-featured-grid.homepage-article-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:980px){.home-category-cards.home-featured-grid.homepage-article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}
-@media(max-width:560px){.home-category-mosaic-section{margin-top:28px;padding-top:22px}.home-category-cards.home-featured-grid.homepage-article-grid{grid-template-columns:1fr;gap:14px}.home-category-mosaic-heading p{font-size:.88rem}}
+.home-category-grid-section{margin:38px 0 8px;padding:28px 0 8px;border-top:1px solid rgba(212,175,55,.22)}
+.home-category-grid-heading{max-width:760px;margin:0 auto 22px;text-align:center}
+.home-category-grid-eyebrow{display:inline-block;margin-bottom:7px;color:#d9b94e;font-size:.78rem;font-weight:800}
+.home-category-grid-heading h2{margin:0 0 8px;color:#f0d477;font-size:clamp(1.4rem,2.8vw,1.9rem);line-height:1.5}
+.home-category-grid-heading p{margin:0;color:#c4c4c4;font-size:.92rem;line-height:1.85}
+.home-category-grid.home-featured-grid.homepage-article-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.home-category-grid.home-featured-grid.homepage-article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}
+@media(max-width:560px){.home-category-grid-section{margin-top:28px;padding-top:22px}.home-category-grid.home-featured-grid.homepage-article-grid{grid-template-columns:1fr;gap:14px}.home-category-grid-heading p{font-size:.88rem}}
 
 /* Keep newly revealed homepage articles clear of sticky navigation after load-more. */
 .home-featured-grid .discovery-card{scroll-margin-top:clamp(76px,10vh,120px)}
@@ -212,3 +212,20 @@
 .home-sidebar-search-form button:hover,
 .home-side-action:hover,
 .home-archive-cta a:hover{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+
+/* Stable category-card grid: avoid inherited mosaic/featured layout overrides on desktop. */
+.home-shell .home-category-grid-section .home-category-grid.home-featured-grid.homepage-article-grid{display:grid!important;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row;align-items:stretch;gap:16px}
+.home-shell .home-category-grid-section .home-category-grid>.article-card{display:flex;min-width:0;width:100%;height:100%;flex-direction:column}
+.home-shell .home-category-grid-section .home-category-grid .article-card-cover-link{display:block;width:100%;aspect-ratio:16/9;overflow:hidden}
+.home-shell .home-category-grid-section .home-category-grid .article-card-cover{display:block;width:100%;height:100%;object-fit:cover}
+.home-side-social .home-social-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.home-side-social .home-social-links>a{display:inline-flex;flex:0 0 42px;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid rgba(212,175,55,.32);border-radius:50%;background:rgba(255,255,255,.04);font-size:1.2rem;text-decoration:none;transition:transform .2s ease,filter .2s ease}
+.home-side-social .home-social-links>a:hover,.home-side-social .home-social-links>a:focus-visible{transform:translateY(-2px);filter:brightness(1.18)}
+.home-side-social .social-whatsapp,.home-side-social .social-whatsapp i{color:#25d366!important}
+.home-side-social .social-facebook,.home-side-social .social-facebook i{color:#0866ff!important}
+.home-side-social .social-github,.home-side-social .social-github i{color:#f0f6fc!important}
+.home-side-social .social-email,.home-side-social .social-email i{color:#ea4335!important}
+@media(max-width:980px){.home-shell .home-category-grid-section .home-category-grid.home-featured-grid.homepage-article-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px}}
+@media(max-width:560px){.home-shell .home-category-grid-section .home-category-grid.home-featured-grid.homepage-article-grid{grid-template-columns:1fr!important;gap:14px}}
+@media(prefers-reduced-motion:reduce){.home-side-social .home-social-links>a{transition:none}.home-side-social .home-social-links>a:hover,.home-side-social .home-social-links>a:focus-visible{transform:none}}
