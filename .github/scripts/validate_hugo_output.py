@@ -435,7 +435,13 @@ if homepage_path.is_file():
         else ""
     )
     popular_grid_cards = popular_grid_html.count('class="card article-card"')
-    category_mosaic_cards = homepage_html.count('class="home-mosaic-item"')
+    category_grid_match = re.search(
+        r'<div class="home-category-grid home-featured-grid homepage-article-grid">(.*?)</div>\s*</section>',
+        homepage_html,
+        re.DOTALL,
+    )
+    category_grid_html = category_grid_match.group(1) if category_grid_match else ""
+    category_mosaic_cards = category_grid_html.count('class="card article-card"')
     expected_total_covers = expected_topic_covers + featured_grid_cards + popular_grid_cards + category_mosaic_cards
     if len(homepage_cover_sources) != expected_total_covers:
         fail(
