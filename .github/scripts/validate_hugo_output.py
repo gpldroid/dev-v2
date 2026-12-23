@@ -563,7 +563,7 @@ else:
         admin_parser.feed(admin_html)
         admin_parser.close()
         if "/vendor/js/decap-cms.js" not in admin_html:
-            fail("admin/index.html: locally hosted Decap CMS 3.19.0 script is missing")
+            fail("admin/index.html: locally hosted Decap CMS 3.20.0 script is missing")
         if not admin_parser.title_text.strip():
             fail("admin/index.html: missing title element")
         if "name: turbo-github" not in admin_config:
