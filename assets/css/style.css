@@ -4045,3 +4045,37 @@ table {
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+
+/* Illustrated informational pages (About, Terms, Privacy and User Guide). */
+.article-page .article-hero-cover {
+  width: min(100% - 2rem, 1040px);
+  margin: 0 auto 28px;
+}
+.article-page .article-hero-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 650;
+  object-fit: cover;
+  border: 1px solid var(--brand-line, rgba(212,175,55,.3));
+  border-radius: 18px;
+  background: #101820;
+}
+.article-page .content h2 {
+  margin: 30px 0 12px;
+  line-height: 1.45;
+}
+.article-page .content ul {
+  padding-inline-start: 1.5rem;
+  list-style: disc;
+}
+.article-page .content small {
+  display: block;
+  margin-top: 24px;
+  color: var(--text-muted, #c9c9c9);
+}
+@media (max-width: 640px) {
+  .article-page .article-hero-cover { width: calc(100% - 1.25rem); }
+  .article-page .content { padding: 20px 16px; }
+}
