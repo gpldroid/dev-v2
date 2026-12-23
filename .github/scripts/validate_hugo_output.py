@@ -435,11 +435,13 @@ if homepage_path.is_file():
         else ""
     )
     popular_grid_cards = popular_grid_html.count('class="card article-card"')
-    expected_total_covers = expected_topic_covers + featured_grid_cards + popular_grid_cards
+    category_mosaic_cards = homepage_html.count('class="home-mosaic-item"')
+    expected_total_covers = expected_topic_covers + featured_grid_cards + popular_grid_cards + category_mosaic_cards
     if len(homepage_cover_sources) != expected_total_covers:
         fail(
             f"homepage: expected {expected_topic_covers} topic-card covers, "
-            f"{featured_grid_cards} archive covers and {popular_grid_cards} sidebar covers "
+            f"{featured_grid_cards} archive covers, {popular_grid_cards} sidebar covers "
+            f"and {category_mosaic_cards} category mosaic covers "
             f"({expected_total_covers} total), "
             f"found {len(homepage_cover_sources)}"
         )

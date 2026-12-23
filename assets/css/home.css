@@ -208,3 +208,7 @@
 .home-mosaic-item .article-card-excerpt{font-size:.83rem;line-height:1.8}
 @media(max-width:900px){.home-category-mosaic{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}.home-mosaic-item,.home-mosaic-item:nth-child(n){grid-column:span 3}.home-mosaic-item:nth-child(4n+1){grid-column:span 6}}
 @media(max-width:560px){.home-category-mosaic-section{margin-top:28px;padding-top:22px}.home-category-mosaic{grid-template-columns:1fr;gap:12px}.home-mosaic-item,.home-mosaic-item:nth-child(n){grid-column:1}.home-category-mosaic-heading p{font-size:.88rem}}
+
+
+/* Keep newly revealed homepage articles clear of sticky navigation after load-more. */
+.home-featured-grid .discovery-card{scroll-margin-top:clamp(76px,10vh,120px)}

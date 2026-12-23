@@ -87,6 +87,16 @@ test("ticker avoids duplicate initialization and only rebuilds animation when me
   const script = read("assets/js/latest-articles-ticker.js");
   assert.match(script, /ticker\.dataset\.tickerInitialized==='true'/);
   assert.match(script, /distance===lastDistance&&animation/);
-  assert.match(script, /document\.visibilitychange/);
+  assert.ok(script.includes("'visibilitychange'"));
   assert.match(script, /reducedMotion\.matches/);
+});
+
+test("homepage load more reveals the next batch and scrolls it into view accessibly", () => {
+  const app = read("assets/js/app.js");
+  const home = read("layouts/home.html");
+  const css = read("assets/css/home.css");
+  assert.match(home, /class="discovery-load-more"/);
+  assert.match(app, /scrollIntoView/);
+  assert.match(app, /prefers-reduced-motion: reduce/);
+  assert.match(css, /scroll-margin-top/);
 });

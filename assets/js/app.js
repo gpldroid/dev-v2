@@ -336,6 +336,10 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
    const hidden=[...section.querySelectorAll('.discovery-card.is-hidden')].slice(0,4);
    hidden.forEach(card=>{card.classList.remove('is-hidden');card.removeAttribute('aria-hidden')});
    if(status)status.textContent=hidden.length?'تم عرض '+hidden.length+' مقالات إضافية.':'لا توجد مقالات أخرى.';
+   if(hidden.length){
+    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.requestAnimationFrame(()=>hidden[0].scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'start'}));
+   }
    if(!section.querySelector('.discovery-card.is-hidden'))button.remove();
   });
  });
