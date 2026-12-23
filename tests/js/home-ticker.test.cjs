@@ -5,17 +5,25 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("news ticker is fully removed from every page template and stylesheet", () => {
+test("homepage ticker is a dedicated Hugo component with measured seamless motion", () => {
   const home = read("layouts/home.html");
-  const base = read("layouts/_default/baseof.html");
   const head = read("layouts/partials/head.html");
-  assert.doesNotMatch(home, /news-ticker|news-stream/);
-  assert.doesNotMatch(base, /news-ticker|news-stream/);
-  assert.doesNotMatch(head, /news-stream\.css/);
-  assert.throws(() => read("layouts/partials/news-ticker.html"));
-  assert.throws(() => read("assets/css/news-stream.css"));
+  const scripts = read("layouts/partials/scripts.html");
+  const partial = read("layouts/partials/news-stream.html");
+  const css = read("assets/css/news-stream.css");
+  const js = read("assets/js/news-stream.js");
+  assert.match(home, /partial "news-stream\.html"/);
+  assert.match(head, /news-stream\.css/);
+  assert.match(scripts, /news-stream\.js/);
+  assert.match(partial, /\.RegularPagesRecursive/);
+  assert.match(partial, /range first 12 \$articles/);
+  assert.match(css, /@keyframes newsStreamTravel/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(js, /getBoundingClientRect\(\)\.width/);
+  assert.match(js, /--news-stream-distance/);
+  assert.match(js, /ResizeObserver/);
+  assert.match(js, /prefers-reduced-motion: reduce/);
 });
-
 test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
   const home = read("layouts/home.html");
   assert.match(home, /\$featuredArticles := \.RegularPagesRecursive\.ByDate/);
