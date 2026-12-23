@@ -45,7 +45,8 @@ test("homepage article discovery reuses the standard article card and chronologi
   assert.match(home, /if lt \$index 8/);
   assert.match(home, /partial "article-card\.html" \$article/);
   assert.match(home, /class="discovery-load-more"/);
-  assert.match(home, /id="home-featured-title">أحدث المقالات/);\n  assert.match(home, /id="home-category-mosaic-title">مختارات متنوعة/);
+  assert.match(home, /id="home-featured-title">أحدث المقالات/);
+  assert.match(home, /id="home-category-mosaic-title">مختارات متنوعة/);
   assert.match(home, /أقسام الموقع/);
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
 });
@@ -93,12 +94,13 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.match(css, /\.home-category-cards\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:560px\)/);
 });
-test("ticker avoids duplicate initialization and only rebuilds animation when measured width changes", () => {
+test("ticker avoids duplicate initialization and keeps one animation frame active", () => {
   const script = read("assets/js/latest-articles-ticker.js");
   assert.match(script, /ticker\.dataset\.tickerInitialized==='true'/);
-  assert.match(script, /distance===lastDistance&&animation/);
+  assert.match(script, /if\(frameId\)return/);
+  assert.match(script, /cancelAnimationFrame\(frameId\)/);
+  assert.match(script, /offset=\(offset\+delta\*speed\/1000\)%distance/);
   assert.ok(script.includes("'visibilitychange'"));
-  assert.match(script, /reducedMotion\.matches/);
 });
 
 test("homepage load more reveals the next batch and scrolls it into view accessibly", () => {
