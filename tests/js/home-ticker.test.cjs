@@ -21,10 +21,10 @@ test("news ticker uses a measured CSS animation loop and duplicates content", ()
   assert.match(css, /@keyframes larache-news-ticker-scroll/);
   assert.match(css, /animation: larache-news-ticker-scroll/);
   assert.match(css, /translate3d\(var\(--ticker-offset, -50%\), 0, 0\)/);
-  assert.match(css, /will-change:transform/);
-  assert.match(css, /home-news-window[^}]*direction:ltr/);
-  assert.match(css, /home-news-item[^}]*direction:rtl/);
-  assert.match(css, /overflow:hidden/);
+  assert.match(css, /will-change: transform/);
+  assert.match(css, /home-news-window[^}]*direction: ltr/);
+  assert.match(css, /home-news-item[^}]*direction: rtl/);
+  assert.match(css, /overflow: hidden/);
 });
 test("news ticker pauses for keyboard focus without freezing under a stationary pointer", () => {
   const script = read("assets/js/latest-articles-ticker.js");
