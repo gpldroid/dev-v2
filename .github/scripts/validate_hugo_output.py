@@ -702,6 +702,22 @@ for html_path in PUBLIC.rglob("*.html"):
         if parts.scheme or parts.netloc or not parts.path.startswith("/books/pdf/"):
             fail(f"{html_path.relative_to(PUBLIC).as_posix()}: external or non-library PDF reference is forbidden: {raw_pdf}")
 
+# Include explicitly routed informational Markdown pages (for example, /about.html)
+# in the expected canonical sitemap inventory, not only routes mirrored from legacy HTML.
+for info_page in sorted((ROOT / "content" / "pages").glob("*.md")):
+    raw = info_page.read_text(encoding="utf-8")
+    if re.search(r"(?m)^draft:\s*true\s*$", raw, re.IGNORECASE):
+        continue
+    route_match = re.search(r"""(?m)^url:\s*["']([^"']+)["']\s*$""", raw)
+    if not route_match:
+        continue
+    route = route_match.group(1)
+    target = generated_route_path(route)
+    if not target.is_file():
+        fail(f"{info_page.name}: informational page route is not generated: {route}")
+        continue
+    expected_urls.add(f"{BASE}{route if route.startswith('/') else '/' + route}")
+
 try:
     sitemap = ET.parse(PUBLIC / "sitemap.xml")
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
