@@ -49,7 +49,7 @@ test("homepage sidebar search uses global index and article picks cover each cat
     assert.ok(home.includes("home-sidebar-search-form"));
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
-  assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\.Reverse/);
+  assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
   assert.match(app, /fetch\('\/search-index\.json'/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
 });
@@ -70,4 +70,23 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
     assert.ok(index.includes("site.Taxonomies"));
     assert.ok(index.includes(".Params.tags"));
     assert.ok(index.includes(".Params.keywords"));
+});
+
+
+test("homepage popular sidebar is oldest-first and category mosaic selects one newest article per category", () => {
+  const home = read("layouts/home.html");
+  const css = read("assets/css/home.css");
+  assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
+  assert.match(home, /home-category-mosaic/);
+  assert.match(home, /first 1 \$category\.Page\.Pages\.ByDate\.Reverse/);
+  assert.match(css, /\.home-category-mosaic\s*\{[^}]*grid-template-columns:repeat\(12,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:560px\)/);
+});
+
+test("ticker avoids duplicate initialization and only rebuilds animation when measured width changes", () => {
+  const script = read("assets/js/latest-articles-ticker.js");
+  assert.match(script, /ticker\.dataset\.tickerInitialized==='true'/);
+  assert.match(script, /distance===lastDistance&&animation/);
+  assert.match(script, /document\.visibilitychange/);
+  assert.match(script, /reducedMotion\.matches/);
 });
