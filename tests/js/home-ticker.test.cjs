@@ -5,37 +5,75 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("latest-articles ticker uses a measured requestAnimationFrame loop with duplicated content", () => {
-  const ticker = read("layouts/partials/latest-articles-ticker.html");
+test("news ticker uses a measured requestAnimationFrame loop and duplicates content", () => {
+  const ticker = read("layouts/partials/news-ticker.html");
   const css = read("assets/css/latest-articles-ticker.css");
   const script = read("assets/js/latest-articles-ticker.js");
 
   assert.equal((ticker.match(/class="home-news-group"/g) || []).length, 2);
+  assert.match(ticker, /first 6 \.RegularPagesRecursive\.ByDate\.Reverse/);
   assert.match(ticker, /aria-hidden="true"/);
   assert.match(script, /requestAnimationFrame\(tick\)/);
-  assert.match(script, /offset=\(offset\+delta\*speed\/1000\)%distance/);
+  assert.match(script, /offset = \(offset \+ delta \* speed \/ 1000\) % distance/);
   assert.match(script, /ResizeObserver/);
   assert.match(script, /IntersectionObserver/);
+  assert.match(script, /fillGroup\(primaryGroup/);
+  assert.match(script, /fillGroup\(duplicateGroup/);
   assert.match(css, /\.global-news-ticker \.home-news-track\s*\{[^}]*animation:none!important/);
   assert.match(css, /will-change:transform/);
+  assert.match(css, /home-news-window[^}]*direction:ltr/);
+  assert.match(css, /home-news-item[^}]*direction:rtl/);
+  assert.match(css, /overflow:hidden/);
+});
+
+test("news ticker pauses on pointer hover and keyboard focus, then resumes", () => {
+  const script = read("assets/js/latest-articles-ticker.js");
+
+  assert.match(script, /addEventListener\('pointerenter', onPointerEnter\)/);
+  assert.match(script, /addEventListener\('pointerleave', onPointerLeave\)/);
+  assert.match(script, /addEventListener\('focusin', onFocusIn\)/);
+  assert.match(script, /addEventListener\('focusout', onFocusOut\)/);
+  assert.match(script, /!hovered/);
+  assert.match(script, /!focused/);
+  assert.match(script, /ticker\.dataset\.tickerPaused = 'true'/);
 });
 
 test("reduced-motion preference disables ticker animation", () => {
   const css = read("assets/css/latest-articles-ticker.css");
+  const script = read("assets/js/latest-articles-ticker.js");
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(css, /animation:none!important/);
   assert.match(css, /transform:none!important/);
+  assert.match(script, /prefers-reduced-motion: reduce/);
+  assert.match(script, /motionQuery\.matches/);
 });
 
-test("ticker pauses only when hidden or outside the viewport and respects reduced motion", () => {
+test("ticker pauses when hidden or outside the viewport and avoids duplicate initialization", () => {
   const script = read("assets/js/latest-articles-ticker.js");
-  const css = read("assets/css/latest-articles-ticker.css");
+  assert.match(script, /ticker\.dataset\.tickerInitialized === 'true'/);
+  assert.match(script, /cancelAnimationFrame\(frameId\)/);
   assert.match(script, /document\.hidden/);
-  assert.match(script, /visible&&!motionQuery\.matches/);
+  assert.match(script, /visible/);
   assert.match(script, /visibilitychange/);
-  assert.match(script, /onMotionChange/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.doesNotMatch(css, /:focus-within[^}]*animation-play-state:\s*paused/);
+});
+
+test("ticker renders only when Hugo has published blog articles", () => {
+  const ticker = read("layouts/partials/news-ticker.html");
+  assert.ok(ticker.includes('site.GetPage "/blog"'));
+  assert.ok(ticker.includes(".RegularPagesRecursive.ByDate.Reverse"));
+  assert.ok(ticker.includes("with $latest"));
+  assert.ok(ticker.includes('href="{{ .RelPermalink }}"'));
+  assert.ok(ticker.includes('aria-hidden="true"'));
+});
+
+test("homepage and inner pages include the shared ticker in the correct layout positions", () => {
+  const home = read("layouts/home.html");
+  const base = read("layouts/_default/baseof.html");
+  const scripts = read("layouts/partials/scripts.html");
+
+  assert.match(home, /home-intro[\s\S]*?partial "news-ticker\.html"/);
+  assert.match(base, /if not \.IsHome }}\{\{ partial "news-ticker\.html"/);
+  assert.match(scripts, /assets\/js\/latest-articles-ticker\.js/);
 });
 
 test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
@@ -50,37 +88,34 @@ test("homepage article discovery reuses the standard article card and chronologi
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
 });
 
-
 test("homepage sidebar search uses global index and article picks cover each category", () => {
   const home = read("layouts/home.html");
   const app = read("assets/js/app.js");
   const css = read("assets/css/home.css");
-    assert.ok(home.includes("home-sidebar-search-form"));
+  assert.ok(home.includes("home-sidebar-search-form"));
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
   assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
-  assert.match(app, /fetch\('\/search-index\.json'/);
+  assert.ok(app.includes("fetch(\'/search-index.json\'"));
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
 });
-
 
 test("gold homepage search indexes all site pages and taxonomy terms", () => {
   const home = read("layouts/home.html");
   const app = read("assets/js/app.js");
   const config = read("hugo.toml");
   const index = read("layouts/index.searchindex.json");
-    assert.match(home, /home-sidebar-search-form.*action/);
+  assert.match(home, /home-sidebar-search-form.*action/);
   assert.match(home, /home-global-search-results/);
-      assert.ok(app.includes("search-index.json"));
+  assert.ok(app.includes("search-index.json"));
   assert.match(app, /home-global-search-results/);
-    assert.match(config, /SearchIndex/);
-    assert.doesNotMatch(config, /keyword\s*=\s*"keywords"/);
-    assert.ok(index.includes("site.RegularPages"));
-    assert.ok(index.includes("site.Taxonomies"));
-    assert.ok(index.includes(".Params.tags"));
-    assert.ok(index.includes(".Params.keywords"));
+  assert.match(config, /SearchIndex/);
+  assert.doesNotMatch(config, /keyword\s*=\s*"keywords"/);
+  assert.ok(index.includes("site.RegularPages"));
+  assert.ok(index.includes("site.Taxonomies"));
+  assert.ok(index.includes(".Params.tags"));
+  assert.ok(index.includes(".Params.keywords"));
 });
-
 
 test("homepage popular sidebar is oldest-first and category picks reuse standard responsive article cards", () => {
   const home = read("layouts/home.html");
@@ -93,13 +128,12 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:560px\)/);
 });
-test("ticker avoids duplicate initialization and keeps one animation frame active", () => {
+
+test("ticker animation remains single-frame and bounded by the duplicated group width", () => {
   const script = read("assets/js/latest-articles-ticker.js");
-  assert.match(script, /ticker\.dataset\.tickerInitialized==='true'/);
-  assert.match(script, /\|\|frameId\)return/);
-  assert.match(script, /cancelAnimationFrame\(frameId\)/);
-  assert.match(script, /offset=\(offset\+delta\*speed\/1000\)%distance/);
-  assert.ok(script.includes("'visibilitychange'"));
+  assert.match(script, /\|\| frameId\) return/);
+  assert.match(script, /offset = \(offset \+ delta \* speed \/ 1000\) % distance/);
+  assert.match(script, /const delta = Math\.min\(64/);
 });
 
 test("homepage load more reveals the next batch and scrolls it into view accessibly", () => {
