@@ -22,10 +22,20 @@
 <link rel="stylesheet" href="{{ "assets/css/books.css" | relURL }}">
 {{- end }}
 {{- if or .IsHome (eq .Section "blog") }}
+{{- if .IsHome }}
+<link rel="stylesheet" href="{{ "assets/css/article-covers.css" | relURL }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ "assets/css/article-covers.css" | relURL }}"></noscript>
+{{- else }}
 <link rel="stylesheet" href="{{ "assets/css/article-covers.css" | relURL }}">
+{{- end }}
 {{- end }}
 
 <!-- Load icon fonts as a normal stylesheet: icons must not depend on JavaScript execution. -->
 <link rel="preload" href="{{ "vendor/fontawesome/webfonts/fa-solid-900.woff2" | relURL }}" as="font" type="font/woff2" crossorigin fetchpriority="low">
+{{- if .IsHome }}
+<link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}"></noscript>
+{{- else }}
 <link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}">
+{{- end }}
 <meta name="adsense-loader" content="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6996931662051674">
