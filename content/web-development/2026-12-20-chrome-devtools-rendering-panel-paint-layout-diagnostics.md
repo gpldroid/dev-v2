@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "تشخيص Repaints وLayers وRendering باستخدام Chrome DevTools"
 description: "استخدم Rendering panel وPaint Flashing وLayout Shift Regions وLayer Borders وFrame Rendering Stats لتحديد مشاكل الرسم والتحريك."
-url: "/blog/articles/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics.html"
+aliases:
+  - "/blog/articles/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics.html"
+url: "/web-development/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Rendering", "Paint Flashing", "Layers", "Layout Shift", "Frontend Performance"]
+tags: ["Chrome DevTools", "Rendering", "Paint Flashing", "Layers", "Layout Shift", "Frontend Performance", "أدوات المطورين"]
 type: blog
 draft: false
 ---

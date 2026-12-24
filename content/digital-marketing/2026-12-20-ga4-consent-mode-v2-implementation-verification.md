@@ -2,10 +2,12 @@
 date: "2026-12-20T00:36:00+00:00"
 title: "تطبيق Consent Mode v2 في GA4 والتحقق من إشارات الموافقة"
 description: "اضبط default consent قبل تحميل الوسوم، وحدّث ad_user_data وad_personalization وanalytics_storage وفق اختيار المستخدم، ثم تحقق عبر Tag Assistant."
-url: "/blog/articles/2026-12-20-ga4-consent-mode-v2-implementation-verification.html"
+aliases:
+  - "/blog/articles/2026-12-20-ga4-consent-mode-v2-implementation-verification.html"
+url: "/digital-marketing/2026-12-20-ga4-consent-mode-v2-implementation-verification/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Consent Mode v2", "Google Tag Manager", "Consent Management", "Privacy", "Analytics"]
+tags: ["GA4", "Consent Mode v2", "Google Tag Manager", "Consent Management", "Privacy", "Analytics", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

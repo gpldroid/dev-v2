@@ -2,12 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "تنفيذ GA4 Measurement Protocol لإرسال الأحداث من الخادم"
 description: "اربط أحداث الخادم بجلسات GA4 باستخدام client_id وsession_id، واختبر payload عبر Validation Server، واحمِ API Secret من التسريب والتكرار."
-url: "/blog/articles/2026-12-20-ga4-measurement-protocol-server-side-event-validation.html"
 aliases:
-  - "/blog/articles/2026-12-20-ga4-measurement-protocol-server-side-events-validation.html"
+  - "/blog/articles/2026-12-20-ga4-measurement-protocol-server-side-event-validation.html"
+url: "/digital-marketing/2026-12-20-ga4-measurement-protocol-server-side-event-validation/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Measurement Protocol", "Server-side Tracking", "client_id", "session_id", "Event Validation", "Node.js"]
+tags: ["GA4", "Measurement Protocol", "Server-side Tracking", "client_id", "session_id", "Event Validation", "Node.js", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

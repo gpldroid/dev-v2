@@ -2,10 +2,12 @@
 date: "2026-12-20T00:22:00+00:00"
 title: "تفعيل DNSSEC والتحقق من DS Record دون تعطيل النطاق"
 description: "افهم سلسلة الثقة بين DNSKEY وDS، وفعّل DNSSEC عند مزود DNS والمسجل بالترتيب الصحيح، ثم تحقق باستخدام dig وtrace."
-url: "/blog/articles/2026-12-20-dnssec-deployment-ds-record-validation.html"
+aliases:
+  - "/blog/articles/2026-12-20-dnssec-deployment-ds-record-validation.html"
+url: "/web-development/2026-12-20-dnssec-deployment-ds-record-validation/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["DNSSEC", "DNS", "DS Record", "DNSKEY", "Cloudflare", "Domain Security"]
+tags: ["DNSSEC", "DNS", "DS Record", "DNSKEY", "Cloudflare", "Domain Security", "الاستضافة والنطاقات والبنية التحتية"]
 type: blog
 draft: false
 ---

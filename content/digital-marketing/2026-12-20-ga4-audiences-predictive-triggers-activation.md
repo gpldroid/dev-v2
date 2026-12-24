@@ -2,10 +2,12 @@
 date: "2026-12-20T01:40:00+00:00"
 title: "إنشاء Audiences في GA4 واستخدام Predictive Metrics وAudience Triggers"
 description: "صمم شرائح مستخدمين قابلة للتفعيل في GA4، وافهم شروط Predictive Audiences، وفعّل Audience Triggers دون تضخيم أحداث التحويل."
-url: "/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html"
+aliases:
+  - "/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html"
+url: "/digital-marketing/2026-12-20-ga4-audiences-predictive-triggers-activation/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Audiences", "Predictive Metrics", "Audience Triggers", "Remarketing", "Analytics"]
+tags: ["GA4", "Audiences", "Predictive Metrics", "Audience Triggers", "Remarketing", "Analytics", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

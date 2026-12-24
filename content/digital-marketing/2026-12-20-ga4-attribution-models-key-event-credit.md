@@ -2,10 +2,12 @@
 date: "2026-12-20T00:54:00+00:00"
 title: "فهم نماذج Attribution في GA4 وتوزيع رصيد Key Events"
 description: "قارن Data-Driven وPaid and Organic Last Click، واضبط Attribution Settings وLookback Window، وافهم اختلاف تقارير Google Ads."
-url: "/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html"
+aliases:
+  - "/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html"
+url: "/digital-marketing/2026-12-20-ga4-attribution-models-key-event-credit/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Attribution", "Data-Driven Attribution", "Key Events", "Last Click", "Marketing Analytics"]
+tags: ["GA4", "Attribution", "Data-Driven Attribution", "Key Events", "Last Click", "Marketing Analytics", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

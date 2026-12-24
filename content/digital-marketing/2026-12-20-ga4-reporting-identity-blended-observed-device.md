@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "اختيار Reporting Identity في GA4: Blended وObserved وDevice-Based"
 description: "افهم User-ID وDevice ID وBehavioral Modeling، وقارن هويات التقارير وتأثير Data Thresholds على أعداد المستخدمين وقراءة التقارير."
-url: "/blog/articles/2026-12-20-ga4-reporting-identity-blended-observed-device.html"
+aliases:
+  - "/blog/articles/2026-12-20-ga4-reporting-identity-blended-observed-device.html"
+url: "/digital-marketing/2026-12-20-ga4-reporting-identity-blended-observed-device/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Reporting Identity", "Blended", "Observed", "Device-Based", "User-ID", "Data Thresholds"]
+tags: ["GA4", "Reporting Identity", "Blended", "Observed", "Device-Based", "User-ID", "Data Thresholds", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

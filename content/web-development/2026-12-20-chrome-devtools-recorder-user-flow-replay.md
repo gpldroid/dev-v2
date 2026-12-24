@@ -2,10 +2,12 @@
 date: "2026-12-20T00:53:00+00:00"
 title: "تسجيل وإعادة تشغيل رحلات المستخدم باستخدام Chrome DevTools Recorder"
 description: "سجل خطوات المستخدم، وعدّل محددات العناصر، وأضف Assertions، وأعد تشغيل الرحلات وصدّرها إلى Puppeteer لرفع موثوقية الاختبار."
-url: "/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html"
+aliases:
+  - "/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html"
+url: "/web-development/2026-12-20-chrome-devtools-recorder-user-flow-replay/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Recorder", "User Flow", "Puppeteer", "E2E Testing", "Frontend Testing"]
+tags: ["Chrome DevTools", "Recorder", "User Flow", "Puppeteer", "E2E Testing", "Frontend Testing", "أدوات المطورين"]
 type: blog
 draft: false
 ---

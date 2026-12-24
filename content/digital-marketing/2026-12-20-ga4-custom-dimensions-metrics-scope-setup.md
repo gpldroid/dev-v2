@@ -2,10 +2,12 @@
 date: "2026-12-20T00:07:00+00:00"
 title: "إعداد الأبعاد والمقاييس المخصصة في GA4 واختيار Scope الصحيح"
 description: "ميّز بين Event وUser وItem scope في GA4، وسجل Custom Dimensions وCustom Metrics بعد وصول المعلمات مع تجنب ارتفاع Cardinality."
-url: "/blog/articles/2026-12-20-ga4-custom-dimensions-metrics-scope-setup.html"
+aliases:
+  - "/blog/articles/2026-12-20-ga4-custom-dimensions-metrics-scope-setup.html"
+url: "/digital-marketing/2026-12-20-ga4-custom-dimensions-metrics-scope-setup/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics", "Custom Dimensions", "Custom Metrics", "Event Parameters", "Cardinality"]
+tags: ["GA4", "Google Analytics", "Custom Dimensions", "Custom Metrics", "Event Parameters", "Cardinality", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

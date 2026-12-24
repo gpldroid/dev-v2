@@ -2,10 +2,12 @@
 date: "2026-12-20T02:00:00+00:00"
 title: "إنشاء Custom Channel Groups في GA4 لتصنيف مصادر الزيارات"
 description: "صمم قنوات مخصصة في GA4 وفق Source وMedium وCampaign، واضبط ترتيب القواعد وPrimary Channel Group دون إفساد المقارنات التاريخية."
-url: "/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html"
+aliases:
+  - "/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html"
+url: "/digital-marketing/2026-12-20-ga4-custom-channel-groups-traffic-classification/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Custom Channel Groups", "Traffic Acquisition", "Source Medium", "Marketing Analytics", "Attribution"]
+tags: ["GA4", "Custom Channel Groups", "Traffic Acquisition", "Source Medium", "Marketing Analytics", "Attribution", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

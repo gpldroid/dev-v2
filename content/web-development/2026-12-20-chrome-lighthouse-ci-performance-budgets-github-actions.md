@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "أتمتة Lighthouse CI ووضع Performance Budgets في GitHub Actions"
 description: "اضبط collect وassert وupload، وحدد حدود الأداء وLCP وحجم الموارد، واستخدم قياسات متعددة لمنع تراجع الصفحات بين Pull Requests."
-url: "/blog/articles/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.html"
+aliases:
+  - "/blog/articles/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.html"
+url: "/web-development/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Lighthouse CI", "Performance Budgets", "GitHub Actions", "Core Web Vitals", "Frontend Testing", "CI/CD"]
+tags: ["Lighthouse CI", "Performance Budgets", "GitHub Actions", "Core Web Vitals", "Frontend Testing", "CI/CD", "أدوات المطورين"]
 type: blog
 draft: false
 ---

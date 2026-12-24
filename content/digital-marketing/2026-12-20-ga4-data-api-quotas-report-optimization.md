@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "إدارة GA4 Data API Quotas وتحسين تقارير runReport"
 description: "افهم Quota Tokens و429 وPropertyQuota، واستخدم limit وoffset وbatchRunReports لتقليل الطلبات وبناء تقارير GA4 مستقرة."
-url: "/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html"
+aliases:
+  - "/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html"
+url: "/digital-marketing/2026-12-20-ga4-data-api-quotas-report-optimization/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics Data API", "runReport", "API Quotas", "PropertyQuota", "Reporting"]
+tags: ["GA4", "Google Analytics Data API", "runReport", "API Quotas", "PropertyQuota", "Reporting", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---
