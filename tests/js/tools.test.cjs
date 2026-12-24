@@ -58,7 +58,7 @@ test("safeJSON prevents closing script tags while preserving valid JSON", () => 
 test("formatter parser registry exposes only supported local Prettier plugins", () => {
   const tools = loadTools();
   assert.deepEqual(Object.keys(tools.FORMATTER_PARSERS).sort(), [
-    "babel", "css", "html", "markdown", "typescript", "yaml"
+    "babel", "css", "html", "less", "markdown", "scss", "typescript", "yaml"
   ]);
   for (const entry of Object.values(tools.FORMATTER_PARSERS)) {
     assert.ok(entry.file.endsWith(".js"));
