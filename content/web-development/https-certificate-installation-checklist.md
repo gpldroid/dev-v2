@@ -2,13 +2,16 @@
 date: "2026-11-29T18:00:00+00:00"
 title: "تركيب شهادة HTTPS والتحقق من سلسلة الثقة"
 description: "طابق اسم النطاق وسلسلة الشهادة وآلية التجديد."
-url: "/blog/articles/https-certificate-installation-checklist.html"
+aliases:
+  - "/blog/articles/https-certificate-installation-checklist.html"
+url: "/web-development/https-certificate-installation-checklist/"
 authors: ["عماد لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/https-certificate-installation-checklist.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تركيب شهادة HTTPS والتحقق من سلسلة الثقة"
+tags: ["أمن المواقع والتطبيقات"]
 ---
 <p>تثبيت شهادة HTTPS يتطلب أكثر من رفع ملف الشهادة إلى الخادم. يجب أن تطابق الشهادة اسم النطاق، وأن يحتوي الخادم على السلسلة الصحيحة والمفتاح الخاص المقابل، وأن يكون التجديد والمراقبة جزءاً من التشغيل المعتاد.</p>
 <h2>حدد أسماء النطاقات المطلوبة</h2><p>احصر النطاق الجذري والنطاقات الفرعية التي يجب أن تغطيها الشهادة. تحقق من أن الشهادة تشمل الأسماء المطلوبة عبر SAN أو wildcard مناسب. لا تفترض أن شهادة www تغطي النطاق الجذري تلقائياً.</p>

@@ -2,13 +2,16 @@
 date: "2026-11-28T18:00:00+00:00"
 title: "قراءة Search Console لتحويل تقارير البحث إلى قرارات"
 description: "حلل الظهور والنقرات والاستعلامات دون استنتاجات مضللة."
-url: "/blog/articles/google-search-console-performance-analysis.html"
+aliases:
+  - "/blog/articles/google-search-console-performance-analysis.html"
+url: "/digital-marketing/google-search-console-performance-analysis/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
+categories: ["التحليلات وقياس الأداء"]
 images: ["/images/posts/google-search-console-performance-analysis.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: قراءة Search Console لتحويل تقارير البحث إلى قرارات"
+tags: ["SEO وظهور المواقع"]
 ---
 <p>تقرير الأداء في Google Search Console يوضح كيف يصل الباحثون إلى الموقع من نتائج Google، وما الاستعلامات والصفحات والأجهزة التي تسهم في الظهور والنقر. فائدته ليست في جمع الأرقام فقط، بل في تحديد فرص تحسين المحتوى والظهور بناءً على سياق كل صفحة.</p>
 <h2>افهم المقاييس الأساسية</h2><p>مرات الظهور تعني أن رابطاً ظهر في نتائج البحث، والنقرات هي الزيارات التي جاءت من تلك النتائج. CTR هو نسبة النقر إلى الظهور، ومتوسط الموضع مؤشر تقريبي لموقع النتائج ضمن الفترة المحددة. لا تقارن هذه المقاييس بمعزل عن نوع الاستعلام والجهاز والبلد والصفحة.</p>

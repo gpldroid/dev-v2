@@ -2,13 +2,16 @@
 date: "2026-11-27T18:00:00+00:00"
 title: "حل مشكلة ظهور GitHub Pages دون CSS أو JavaScript"
 description: "شخّص مسارات الأصول والـ base path في مواقع المستودعات."
-url: "/blog/articles/github-pages-missing-assets-paths.html"
+aliases:
+  - "/blog/articles/github-pages-missing-assets-paths.html"
+url: "/web-development/github-pages-missing-assets-paths/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/github-pages-missing-assets-paths.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: حل مشكلة ظهور GitHub Pages دون CSS أو JavaScript"
+tags: ["الاستضافة والنطاقات والبنية التحتية"]
 ---
 <p>تظهر مشكلة الملفات المفقودة في GitHub Pages غالباً بعد نقل المشروع من بيئة محلية إلى مسار نشر مختلف، أو عند استخدام روابط تبدأ من الجذر في مشروع منشور ضمن مسار مستودع. التشخيص الصحيح يبدأ بفحص عنوان الطلب النهائي وطريقة بناء المسارات.</p>
 <h2>افهم الفرق بين نطاق المستخدم ومسار المشروع</h2><p>قد ينشر GitHub Pages موقع المستخدم على الجذر، بينما ينشر موقع المشروع تحت اسم المستودع. الرابط /assets/app.css يشير إلى جذر النطاق، وليس بالضرورة إلى جذر مشروعك. لذلك يجب أن تتوافق الروابط مع عنوان النشر الفعلي.</p>

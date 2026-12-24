@@ -2,10 +2,12 @@
 date: "2026-12-19T20:00:00+00:00"
 title: "إعداد Product Feed لمتجر Google Merchant Center دون أخطاء بيانات"
 description: "دليل تنظيم ملف المنتجات ومزامنة السعر والمخزون والصور والمعرفات حتى تتطابق بيانات Merchant Center مع صفحة المنتج."
-url: "/blog/articles/google-merchant-center-product-feed-quality.html"
+aliases:
+  - "/blog/articles/google-merchant-center-product-feed-quality.html"
+url: "/digital-marketing/google-merchant-center-product-feed-quality/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["Google Merchant Center", "Product Feed", "Ecommerce SEO", "GTIN", "Product Data"]
+tags: ["Google Merchant Center", "Product Feed", "Ecommerce SEO", "GTIN", "Product Data", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---

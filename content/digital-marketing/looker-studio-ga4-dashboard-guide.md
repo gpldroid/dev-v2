@@ -2,10 +2,12 @@
 date: "2026-12-19T15:00:00+00:00"
 title: "إنشاء لوحة GA4 في Looker Studio لمتابعة مؤشرات الموقع"
 description: "خطوات ربط Google Analytics 4 بـLooker Studio وبناء لوحة واضحة، مع ضبط الصلاحيات وفهم حداثة البيانات وحصص Data API."
-url: "/blog/articles/looker-studio-ga4-dashboard-guide.html"
+aliases:
+  - "/blog/articles/looker-studio-ga4-dashboard-guide.html"
+url: "/digital-marketing/looker-studio-ga4-dashboard-guide/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics", "Looker Studio", "Analytics Dashboard", "Data API"]
+tags: ["GA4", "Google Analytics", "Looker Studio", "Analytics Dashboard", "Data API", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

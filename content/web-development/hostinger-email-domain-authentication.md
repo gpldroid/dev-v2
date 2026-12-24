@@ -2,13 +2,16 @@
 date: "2026-11-29T09:00:00+00:00"
 title: "إعداد مصادقة البريد للنطاق مع Hostinger Mail: SPF وDKIM وDMARC"
 description: "شرح عملي لفهم سجلات SPF وDKIM وDMARC والتحقق منها عند استخدام بريد Hostinger دون إفساد سجلات DNS الأخرى."
-url: "/blog/articles/hostinger-email-domain-authentication.html"
+aliases:
+  - "/blog/articles/hostinger-email-domain-authentication.html"
+url: "/web-development/hostinger-email-domain-authentication/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
 type: blog
 draft: false
 images: ["/images/posts/hostinger-email-domain-authentication.webp"]
 image_alt: "غلاف مقال: إعداد مصادقة البريد للنطاق مع Hostinger Mail: SPF وDKIM وDMARC"
+tags: ["الاستضافة والنطاقات والبنية التحتية"]
 ---
 <p>وصول الرسائل إلى صندوق الوارد لا يعتمد على عنوان البريد وحده؛ إذ تحتاج خوادم الاستقبال إلى مؤشرات تساعدها على التأكد من أن الرسالة مرسلة من جهة مخولة وأن محتواها لم يتعرض للتلاعب أثناء النقل. عند استخدام Hostinger Mail، ينبغي إعداد سجلات مصادقة النطاق ومراجعتها من لوحة الخدمة، مع الانتباه إلى أن قيم السجلات قد تختلف بحسب إعداد الحساب والنطاق.</p>
 

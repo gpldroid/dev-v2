@@ -2,13 +2,16 @@
 date: "2026-12-01T09:00:00+00:00"
 title: "معالجة تحذير المحتوى المختلط بعد تفعيل HTTPS"
 description: "حدد موارد HTTP التي تمنع الصفحة من العمل بأمان كامل."
-url: "/blog/articles/mixed-content-https-cleanup.html"
+aliases:
+  - "/blog/articles/mixed-content-https-cleanup.html"
+url: "/web-development/mixed-content-https-cleanup/"
 authors: ["عماد لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/mixed-content-https-cleanup.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: معالجة تحذير المحتوى المختلط بعد تفعيل HTTPS"
+tags: ["أمن المواقع والتطبيقات"]
 ---
 <p>يحدث المحتوى المختلط عندما تُفتح صفحة عبر HTTPS لكنها تطلب صورة أو خطاً أو ملف CSS أو JavaScript عبر HTTP. قد يحجب المتصفح بعض الموارد النشطة، أو يحول الطلبات القابلة للترقية، كما يضعف ذلك سلامة تجربة التصفح. أصلح مصدر الرابط بدلاً من الاعتماد على سلوك المتصفح.</p>
 <h2>اكتشف الموارد غير الآمنة</h2><p>افتح أدوات المطور ثم Console وNetwork وابحث عن تحذيرات Mixed Content. سجل عنوان المورد ونوعه والصفحة التي تستدعيه. افحص أيضاً ملفات CSS لأن الروابط قد تكون داخل background-image أو @font-face وليس في HTML الظاهر فقط.</p>
