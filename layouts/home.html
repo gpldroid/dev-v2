@@ -93,7 +93,7 @@
             {{ range site.RegularPages }}
               {{ if eq .Type "blog" }}{{ $popularArticles = $popularArticles | append . }}{{ end }}
             {{ end }}
-            {{ range first 4 (sort $popularArticles "Date" "desc") }}
+            {{ range first 4 (sort $popularArticles "Date" "asc") }}
               {{ partial "article-card.html" . }}
             {{ end }}
           </div>

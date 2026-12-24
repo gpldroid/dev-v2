@@ -36,7 +36,9 @@ test("book pages expose their cover as visible artwork and share metadata", () =
 
 test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
   const home = read("layouts/home.html");
-  assert.match(home, /\$featuredArticles := \.RegularPagesRecursive\.ByDate/);
+  assert.match(home, /\$featuredArticles := slice/);
+  assert.match(home, /if eq \.Type "blog"/);
+  assert.match(home, /sort \$featuredArticles "Date" "desc"/);
   assert.match(home, /if lt \$index 8/);
   assert.match(home, /partial "article-card\.html" \$article/);
   assert.match(home, /class="discovery-load-more"/);
@@ -53,7 +55,8 @@ test("homepage sidebar search uses global index and article picks cover each cat
   assert.ok(home.includes("home-sidebar-search-form"));
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
-  assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
+  assert.match(home, /range site\.RegularPages/);
+  assert.match(home, /range first 4 \(sort \$popularArticles "Date" "asc"\)/);
   assert.ok(app.includes("fetch\('/search-index.json'"));
   assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
@@ -79,9 +82,9 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
 test("homepage popular sidebar is oldest-first and category picks reuse standard responsive article cards", () => {
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
-  assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
+  assert.match(home, /range first 4 \(sort \$popularArticles "Date" "asc"\)/);
   assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
-  assert.match(home, /\$blogCategoryPages := where \$category\.Page\.Pages "Section" "blog"/);
+  assert.match(home, /\$blogCategoryPages := where \$category\.Page\.Pages "Type" "blog"/);
   assert.match(home, /first 1 \$blogCategoryPages\.ByDate\.Reverse/);
   assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
