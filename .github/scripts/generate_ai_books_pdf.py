@@ -18,13 +18,25 @@ from svglib.svglib import svg2rlg
 
 ROOT = Path(__file__).resolve().parents[2]
 RESHAPER = arabic_reshaper.ArabicReshaper(configuration={"support_ligatures": False})
-FONT = ROOT / "static/vendor/fonts/tajawal/Tajawal-Regular.ttf"
-BOLD = ROOT / "static/vendor/fonts/tajawal/Tajawal-Bold.ttf"
-if not FONT.is_file() or not BOLD.is_file():
-    raise FileNotFoundError("Tajawal Arabic fonts are required to generate book PDFs.")
-pdfmetrics.registerFont(TTFont("Tajawal", str(FONT)))
-pdfmetrics.registerFont(TTFont("Tajawal-Bold", str(BOLD)))
-pdfmetrics.registerFontFamily("Tajawal", normal="Tajawal", bold="Tajawal-Bold", italic="Tajawal", boldItalic="Tajawal-Bold")
+FONT_SOURCE = ROOT / "assets/fonts/NotoSansArabic-VF.ttf"
+if not FONT_SOURCE.is_file():
+    raise FileNotFoundError("Noto Sans Arabic variable font is required to generate Arabic PDFs.")
+from fontTools.ttLib import TTFont as FontToolsTTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+import tempfile
+
+variable_font = FontToolsTTFont(str(FONT_SOURCE))
+axis_tags = {axis.axisTag for axis in variable_font["fvar"].axes}
+if "wght" not in axis_tags:
+    raise ValueError(f"Expected a wght axis in {FONT_SOURCE}; found {sorted(axis_tags)}")
+font_dir = Path(tempfile.mkdtemp(prefix="prompt-pdf-fonts-"))
+FONT = font_dir / "NotoSansArabic-Regular.ttf"
+BOLD = font_dir / "NotoSansArabic-Bold.ttf"
+instantiateVariableFont(variable_font, {"wght": 400}, inplace=False).save(str(FONT))
+instantiateVariableFont(variable_font, {"wght": 700}, inplace=False).save(str(BOLD))
+pdfmetrics.registerFont(TTFont("NotoArabic", str(FONT)))
+pdfmetrics.registerFont(TTFont("NotoArabic-Bold", str(BOLD)))
+pdfmetrics.registerFontFamily("NotoArabic", normal="NotoArabic", bold="NotoArabic-Bold", italic="NotoArabic", boldItalic="NotoArabic-Bold")
 
 BOOKS = [
     {
@@ -48,16 +60,16 @@ BOOKS = [
 ]
 
 styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name="ArabicBody", fontName="Tajawal", fontSize=10, leading=17, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=6, wordWrap="RTL"))
-styles.add(ParagraphStyle(name="ArabicH1", fontName="Tajawal-Bold", fontSize=20, leading=28, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=13, spaceAfter=10, keepWithNext=True))
-styles.add(ParagraphStyle(name="ArabicH2", fontName="Tajawal-Bold", fontSize=14, leading=21, alignment=TA_RIGHT, textColor=colors.HexColor("#155C91"), spaceBefore=11, spaceAfter=6, keepWithNext=True))
-styles.add(ParagraphStyle(name="ArabicH3", fontName="Tajawal-Bold", fontSize=12, leading=18, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=8, spaceAfter=5, keepWithNext=True))
-styles.add(ParagraphStyle(name="ArabicSmall", fontName="Tajawal", fontSize=8, leading=12, alignment=TA_RIGHT, textColor=colors.HexColor("#30465A")))
-styles.add(ParagraphStyle(name="ArabicCover", fontName="Tajawal-Bold", fontSize=24, leading=35, alignment=TA_CENTER, textColor=colors.HexColor("#14283B")))
-styles.add(ParagraphStyle(name="ArabicCoverSub", fontName="Tajawal", fontSize=12, leading=20, alignment=TA_CENTER, textColor=colors.HexColor("#456174")))
-styles.add(ParagraphStyle(name="ArabicTOCTitle", fontName="Tajawal-Bold", fontSize=19, leading=27, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=12))
-styles.add(ParagraphStyle(name="ArabicTOC0", fontName="Tajawal-Bold", fontSize=11, leading=19, alignment=TA_RIGHT, rightIndent=0, leftIndent=0, firstLineIndent=0, spaceBefore=4))
-styles.add(ParagraphStyle(name="ArabicTOC1", fontName="Tajawal", fontSize=9, leading=15, alignment=TA_RIGHT, rightIndent=0, leftIndent=12, firstLineIndent=0))
+styles.add(ParagraphStyle(name="ArabicBody", fontName="NotoArabic", fontSize=10, leading=17, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=6, wordWrap="RTL"))
+styles.add(ParagraphStyle(name="ArabicH1", fontName="NotoArabic-Bold", fontSize=20, leading=28, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=13, spaceAfter=10, keepWithNext=True))
+styles.add(ParagraphStyle(name="ArabicH2", fontName="NotoArabic-Bold", fontSize=14, leading=21, alignment=TA_RIGHT, textColor=colors.HexColor("#155C91"), spaceBefore=11, spaceAfter=6, keepWithNext=True))
+styles.add(ParagraphStyle(name="ArabicH3", fontName="NotoArabic-Bold", fontSize=12, leading=18, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=8, spaceAfter=5, keepWithNext=True))
+styles.add(ParagraphStyle(name="ArabicSmall", fontName="NotoArabic", fontSize=8, leading=12, alignment=TA_RIGHT, textColor=colors.HexColor("#30465A")))
+styles.add(ParagraphStyle(name="ArabicCover", fontName="NotoArabic-Bold", fontSize=24, leading=35, alignment=TA_CENTER, textColor=colors.HexColor("#14283B")))
+styles.add(ParagraphStyle(name="ArabicCoverSub", fontName="NotoArabic", fontSize=12, leading=20, alignment=TA_CENTER, textColor=colors.HexColor("#456174")))
+styles.add(ParagraphStyle(name="ArabicTOCTitle", fontName="NotoArabic-Bold", fontSize=19, leading=27, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=12))
+styles.add(ParagraphStyle(name="ArabicTOC0", fontName="NotoArabic-Bold", fontSize=11, leading=19, alignment=TA_RIGHT, rightIndent=0, leftIndent=0, firstLineIndent=0, spaceBefore=4))
+styles.add(ParagraphStyle(name="ArabicTOC1", fontName="NotoArabic", fontSize=9, leading=15, alignment=TA_RIGHT, rightIndent=0, leftIndent=12, firstLineIndent=0))
 
 def shape_text(s: str) -> str:
     escaped = html.escape(s, quote=False)
@@ -146,7 +158,7 @@ def add_markdown(path: Path, story):
             flush()
             if code:
                 text = "\n".join(code_lines)
-                story.append(Paragraph(rtl(text).replace("\n","<br/>"), ParagraphStyle("CodeArabic", parent=styles["ArabicBody"], fontName="Tajawal", backColor=colors.HexColor("#F0F4F8"), borderPadding=7, fontSize=8.5, leading=14)))
+                story.append(Paragraph(rtl(text).replace("\n","<br/>"), ParagraphStyle("CodeArabic", parent=styles["ArabicBody"], fontName="NotoArabic", backColor=colors.HexColor("#F0F4F8"), borderPadding=7, fontSize=8.5, leading=14)))
                 code_lines = []
                 code = False
             else:
