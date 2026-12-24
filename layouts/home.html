@@ -15,7 +15,7 @@
                 <p>اقرأ أحدث الشروحات والأدلة العملية، واختر الموضوع الذي يساعدك على تطوير موقعك وتحسين أدائه وإدارته بكفاءة.</p>
               </div>
               <div class="home-featured-grid homepage-article-grid">
-                {{ range $index, $article := $featuredArticles }}
+                {{ range $index, $article := first 20 $featuredArticles }}
                   {{ if lt $index 8 }}
                     {{ partial "article-card.html" $article }}
                   {{ else }}
