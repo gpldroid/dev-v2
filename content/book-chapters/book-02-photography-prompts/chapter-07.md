@@ -71,7 +71,7 @@ weight: 7
 3. [فهم سرعة الغالق من Nikon](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-shutter-speed): التحكم في تجميد الحركة والطمس المقصود.
 4. [مثلث التكوين الفوتوغرافي من Nikon](https://www.nikonusa.com/learn-and-explore/c/ideas-and-inspiration/the-composition-triangle): مادة تعليمية للتفكير في عناصر التكوين والاختيارات البصرية.
 5. [مقدمة Adobe لمعالجة ملفات Camera Raw](https://helpx.adobe.com/camera-raw/desktop/get-started/overview-and-setup/introduction-camera-raw.html): مرجع رسمي لتنظيم ملفات RAW وبدء المعالجة وضبط اللون.
-6. [سير عمل RAW بإدارة لونية من Adobe](https://www.adobe.com/digitalimag/pdfs/color_managed_raw_workflow.pdf): ورقة تقنية حول إدارة اللون من الالتقاط إلى الطباعة؛ قد تختلف الواجهات والبرامج عن الإصدارات الحالية.
+6. [سير عمل RAW بإدارة لونية من Adobe](https://helpx.adobe.com/photoshop/desktop/adjust-color/color-profiles/color-profiles.html): مرجع رسمي يشرح ملفات تعريف اللون وكيفية الحفاظ على اتساق الألوان بين المصدر والشاشة والطباعة.
 
 **حدود التطبيق:** أرقام التعريض أمثلة تعليمية لا وصفات ثابتة. ارجع إلى دليل طراز الكاميرا والعدسة، واختبر ملف الإخراج على وسيط العرض النهائي، وميّز بين تصحيح تقني وتغيير تحريري يبدل معنى الصورة.
 
