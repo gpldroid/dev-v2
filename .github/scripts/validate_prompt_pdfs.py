@@ -98,7 +98,14 @@ def main():
                 if rendered.width < 700 or rendered.height < 900:
                     raise SystemExit(f"Visual preview is undersized: {png.name}")
                 deviation = max(ImageStat.Stat(rendered.convert("RGB")).stddev)
-                if deviation < 8:
+                if label == "contents-continuation":
+                    page_text = unicodedata.normalize(
+                        "NFKC",
+                        run(["pdftotext", "-f", str(page), "-l", str(page), "-layout", str(path), "-"])
+                    ).strip()
+                    if len(page_text) < 20:
+                        raise SystemExit(f"Contents continuation page is empty: {png.name}")
+                elif deviation < 8:
                     raise SystemExit(f"Visual preview appears blank: {png.name}")
                 print(f"  preview {png.name}: {rendered.width}x{rendered.height}, contrast spread {deviation:.1f}")
 
