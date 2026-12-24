@@ -31,7 +31,7 @@ test("book pages expose their cover as visible artwork and share metadata", () =
   assert.match(seo, /"@type" "Organization"/);
   assert.match(seo, /"logo" \(dict "@type" "ImageObject"/);
   assert.match(seo, /summary_large_image/);
-  assert.match(header, /class="brand-name">\{\{ site\.Title \}\}/);
+  assert.doesNotMatch(header, /brand-name|<span>\{\{ site\.Title \}\}<\/span>/);
 });
 
 test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
