@@ -103,7 +103,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: hugo-homepage-diagnostics
-          path: public/index.html
+          path: |
+            public/index.html
+            public/book-chapters/book-02-ai-practical-guide/chapter-08/index.html
           if-no-files-found: warn
 
       - name: Validate generated JSON-LD structured data
