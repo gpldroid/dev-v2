@@ -16,7 +16,7 @@
           {{- range $items }}
             <li class="home-news-ticker__item">
               <a href="{{ .RelPermalink }}">
-                <span class="home-news-ticker__item-title">{{ .LinkTitle | plainify | htmlEscape }}</span>
+                <span class="home-news-ticker__item-title">{{ .LinkTitle | plainify }}</span>
                 {{- with .Date }}
                   <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
                 {{- end }}
