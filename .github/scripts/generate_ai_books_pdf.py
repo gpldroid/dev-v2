@@ -17,6 +17,7 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from svglib.svglib import svg2rlg
 
 ROOT = Path(__file__).resolve().parents[2]
+RESHAPER = arabic_reshaper.ArabicReshaper(configuration={"support_ligatures": False})
 FONT = ROOT / "static/vendor/fonts/tajawal/Tajawal-Regular.ttf"
 BOLD = ROOT / "static/vendor/fonts/tajawal/Tajawal-Bold.ttf"
 if not FONT.is_file() or not BOLD.is_file():
@@ -60,7 +61,7 @@ styles.add(ParagraphStyle(name="ArabicTOC1", fontName="Tajawal", fontSize=9, lea
 
 def shape_text(s: str) -> str:
     escaped = html.escape(s, quote=False)
-    return get_display(arabic_reshaper.reshape(escaped))
+    return get_display(RESHAPER.reshape(escaped))
 
 def rtl(s: str) -> str:
     return shape_text(s)

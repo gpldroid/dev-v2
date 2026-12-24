@@ -35,7 +35,7 @@ def main():
             raise SystemExit(f"Insufficient Arabic manuscript text in {name}: {arabic_count} Arabic characters")
         pages = int(match.group(1))
         print(f"PASS {name}: {pages} pages, {path.stat().st_size} bytes, {arabic_count} Arabic characters")
-        for label, page in (("cover", 1), ("contents", 2), ("last", pages)):
+        for label, page in (("cover", 1), ("contents", 2), ("chapter1", 3), ("last", pages)):
             prefix = pdf_dir / f"{path.stem}-{label}"
             subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-scale-to", "1200", "-png", "-singlefile", str(path), str(prefix)], check=True, capture_output=True)
             png = prefix.with_suffix(".png")

@@ -59,5 +59,6 @@ jobs:
           git add static/books/pdf/cinema-prompts.pdf static/books/pdf/photography-prompts.pdf static/books/pdf/design-architecture-prompts.pdf content/books/book-04-cinema-prompts.md content/books/book-05-photography-prompts.md content/books/book-06-design-architecture-prompts.md
           if ! git diff --cached --quiet; then
             git commit -m "Build and validate specialist PROMPTS PDF books"
+            git pull --rebase origin prompt-encyclopedia-batch-01
             git push origin prompt-encyclopedia-batch-01
           fi
