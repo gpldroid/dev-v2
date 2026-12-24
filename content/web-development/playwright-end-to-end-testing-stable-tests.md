@@ -2,10 +2,12 @@
 date: "2026-12-19T16:00:00+00:00"
 title: "اختبارات End-to-End باستخدام Playwright: بناء سيناريوهات مستقرة"
 description: "دليل بناء اختبارات متصفح موثوقة باستخدام Playwright، من locators والعزل إلى fixtures وTrace Viewer وتقليل الاختبارات الهشة."
-url: "/blog/articles/playwright-end-to-end-testing-stable-tests.html"
+aliases:
+  - "/blog/articles/playwright-end-to-end-testing-stable-tests.html"
+url: "/web-development/playwright-end-to-end-testing-stable-tests/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Playwright", "End-to-End Testing", "Browser Automation", "TypeScript", "Test Isolation"]
+tags: ["Playwright", "End-to-End Testing", "Browser Automation", "TypeScript", "Test Isolation", "أدوات المطورين"]
 type: blog
 draft: false
 ---

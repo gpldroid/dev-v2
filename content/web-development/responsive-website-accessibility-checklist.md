@@ -2,13 +2,16 @@
 date: "2026-12-04T09:00:00+00:00"
 title: "كيف تراجع سهولة استخدام موقعك على الهاتف وإمكانية الوصول؟"
 description: "خطوات عملية لفحص القوائم والنماذج والأزرار والتباين والتنقل بلوحة المفاتيح قبل إطلاق موقع متجاوب."
-url: "/blog/articles/responsive-website-accessibility-checklist.html"
+aliases:
+  - "/blog/articles/responsive-website-accessibility-checklist.html"
+url: "/web-development/responsive-website-accessibility-checklist/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
+categories: ["أدوات المطورين"]
 type: blog
 draft: false
 images: ["/images/posts/responsive-website-accessibility-checklist.webp"]
 image_alt: "غلاف مقال: كيف تراجع سهولة استخدام موقعك على الهاتف وإمكانية الوصول؟"
+tags: ["تطوير الويب والبرمجة"]
 ---
 <p>قد يبدو الموقع جميلاً على شاشة الحاسوب، لكنه يصبح مرهقاً عندما يفتحه الزائر من هاتف صغير أو يحاول استخدامه بلوحة المفاتيح. جودة الواجهة لا تقاس بالمظهر وحده؛ بل بقدرة الزائر على فهم الصفحة والوصول إلى ما يريد دون عوائق. هذه المراجعة تساعدك على اكتشاف المشكلات الشائعة قبل نشر أي تحديث.</p>
 

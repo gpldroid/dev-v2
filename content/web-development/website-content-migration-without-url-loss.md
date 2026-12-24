@@ -2,13 +2,16 @@
 date: "2026-12-08T18:00:00+00:00"
 title: "ترحيل محتوى موقع مع الحفاظ على الروابط والبيانات"
 description: "انقل الصفحات والوسائط والبيانات الوصفية مع خريطة تحويل دقيقة."
-url: "/blog/articles/website-content-migration-without-url-loss.html"
+aliases:
+  - "/blog/articles/website-content-migration-without-url-loss.html"
+url: "/web-development/website-content-migration-without-url-loss/"
 authors: ["عماد لمراني"]
 categories: ["إدارة المحتوى والمنصات"]
 images: ["/images/posts/website-content-migration-without-url-loss.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: ترحيل محتوى موقع مع الحفاظ على الروابط والبيانات"
+tags: ["إدارة المحتوى والمنصات"]
 ---
 <p>ترحيل محتوى موقع إلى منصة أو بنية جديدة قد يحسن الإدارة والأداء، لكنه قد يضر الزيارات إذا تغيرت الروابط أو فُقدت البيانات الوصفية والصور. أفضل عملية ترحيل تبدأ بجرد شامل، ثم خريطة تحويلات، ثم اختبار قبل تغيير النطاق أو النشر.</p>
 <h2>جرد الصفحات والمحتوى الحالي</h2><p>استخرج كل عناوين URL المنشورة مع عنوان الصفحة ونوعها وحالتها وروابطها الداخلية وبياناتها الوصفية والصور. استخدم Sitemap والزحف وتقارير Search Console وسجلات التحليلات. صنف الصفحات إلى محتوى سيُنقل كما هو، ومحتوى سيُدمج، وصفحات ستُحذف لعدم وجود بديل مناسب.</p>

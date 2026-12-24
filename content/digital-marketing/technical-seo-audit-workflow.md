@@ -2,13 +2,16 @@
 date: "2026-12-07T09:00:00+00:00"
 title: "مراجعة SEO تقنية تبدأ بالزحف والفهرسة لا بالتخمين"
 description: "اربط أخطاء الزحف والفهرسة بمشكلات حقيقية في الصفحات."
-url: "/blog/articles/technical-seo-audit-workflow.html"
+aliases:
+  - "/blog/articles/technical-seo-audit-workflow.html"
+url: "/digital-marketing/technical-seo-audit-workflow/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
+categories: ["التحليلات وقياس الأداء"]
 images: ["/images/posts/technical-seo-audit-workflow.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: مراجعة SEO تقنية تبدأ بالزحف والفهرسة لا بالتخمين"
+tags: ["SEO وظهور المواقع"]
 ---
 <p>مراجعة SEO التقنية ليست قائمة تغييرات عشوائية، بل عملية للتحقق من أن محركات البحث تستطيع اكتشاف الصفحات المهمة والوصول إليها وفهم نسختها الأساسية. ابدأ بجمع عناوين الموقع المنشورة، ثم قارنها بما يظهر في خريطة الموقع وتقارير Search Console وسجلات الزحف. الهدف هو تحديد العائق الفعلي قبل تعديل القالب أو الروابط.</p>
 <h2>1. ابدأ بجرد الصفحات وحالة الفهرسة</h2>

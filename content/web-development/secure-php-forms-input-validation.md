@@ -2,13 +2,16 @@
 date: "2026-12-05T18:00:00+00:00"
 title: "حماية نماذج PHP من SQL Injection وCSRF"
 description: "تحقق من المدخلات واستخدم الاستعلامات المهيأة ورموز CSRF."
-url: "/blog/articles/secure-php-forms-input-validation.html"
+aliases:
+  - "/blog/articles/secure-php-forms-input-validation.html"
+url: "/web-development/secure-php-forms-input-validation/"
 authors: ["عماد لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
 images: ["/images/posts/secure-php-forms-input-validation.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: حماية نماذج PHP من SQL Injection وCSRF"
+tags: ["أمن المواقع والتطبيقات"]
 ---
 <p>نماذج PHP تستقبل بيانات من مصادر لا يمكن الوثوق بها، حتى عندما تكون الحقول ظاهرة وبسيطة. يجب التحقق من البيانات على الخادم، وحماية الطلبات التي تغير الحالة، وتخزين القيم بأمان، ثم ترميز المخرجات بحسب سياق عرضها.</p>
 <h2>تحقق من المدخلات على الخادم</h2><p>اعتبر التحقق في JavaScript تحسيناً للتجربة فقط؛ يمكن تجاوزه بسهولة. تحقق من وجود الحقول ونوعها وطولها ونطاقها وقيمها المسموح بها داخل PHP. استخدم allowlist للقيم المحددة، ولا تعتمد على إزالة أحرف عشوائية من النص.</p>

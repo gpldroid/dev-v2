@@ -2,13 +2,16 @@
 date: "2026-12-04T18:00:00+00:00"
 title: "تحليل أداء المقالات في Google Search Console وتحويل البيانات إلى قرارات"
 description: "خطوات عملية لفهم مرات الظهور والنقرات ونسبة CTR ومتوسط الموضع واكتشاف فرص تحسين المحتوى."
-url: "/blog/articles/search-console-content-performance-review.html"
+aliases:
+  - "/blog/articles/search-console-content-performance-review.html"
+url: "/digital-marketing/search-console-content-performance-review/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
+categories: ["التحليلات وقياس الأداء"]
 type: blog
 draft: false
 images: ["/images/posts/search-console-content-performance-review.webp"]
 image_alt: "غلاف مقال: تحليل أداء المقالات في Google Search Console وتحويل البيانات إلى قرارات"
+tags: ["SEO وظهور المواقع"]
 ---
 <p>تمنحك Google Search Console صورة عن كيفية ظهور صفحات موقعك في نتائج بحث Google، لكنها لا تقدم حكماً جاهزاً على جودة المقال. الأرقام تحتاج إلى سياق: قد تحصل صفحة على مرات ظهور كثيرة ونقرات قليلة لأنها تظهر لعبارات غير دقيقة، وقد يكون انخفاض الزيارات نتيجة موسمية أو تغير في الطلب. لذلك ابدأ بالسؤال الذي تريد الإجابة عنه قبل تعديل المحتوى.</p>
 

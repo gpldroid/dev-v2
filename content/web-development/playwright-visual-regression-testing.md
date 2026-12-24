@@ -2,10 +2,12 @@
 date: "2026-12-19T18:00:00+00:00"
 title: "اختبار التغييرات البصرية باستخدام Playwright Visual Comparisons"
 description: "إنشاء لقطات مرجعية للصفحات والمكونات ومقارنة التغييرات البصرية بثبات، مع ضبط الحركة والبيانات الديناميكية ومراجعة تحديثات snapshots."
-url: "/blog/articles/playwright-visual-regression-testing.html"
+aliases:
+  - "/blog/articles/playwright-visual-regression-testing.html"
+url: "/web-development/playwright-visual-regression-testing/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Playwright", "Visual Regression", "Screenshot Testing", "UI Testing", "Browser Automation"]
+tags: ["Playwright", "Visual Regression", "Screenshot Testing", "UI Testing", "Browser Automation", "أدوات المطورين"]
 type: blog
 draft: false
 ---
