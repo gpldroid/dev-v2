@@ -5,7 +5,8 @@
     <nav class="book-breadcrumb" aria-label="مسار التنقل"><a href="{{ "/" | relURL }}">الرئيسية</a><span aria-hidden="true">/</span><a href="{{ "/books/" | relURL }}">مكتبة الكتب</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span></nav>
     <header class="book-detail-header">
       <div class="book-detail-cover">
-        {{ with .Params.cover }}
+        {{ $cover := .Params.cover | default .Params.image }}
+        {{ with $cover }}
           <img src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $.Params.cover_alt | default (printf "غلاف كتاب %s" $.Title) }}" decoding="async">
         {{ else }}
           <span class="book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
