@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2026-12-24] — تطوير أدوات تنسيق الأكواد وإضافة أدوات جديدة
+
+- تحديث محرك Prettier إلى 3.10.3 وتثبيت إضافات HTML وPostCSS وBabel وTypeScript وMarkdown وYAML محلياً أثناء البناء.
+- تحسين أدوات HTML وCSS وJSON وJavaScript، وإضافة أدوات مستقلة لتنسيق JavaScript وTypeScript وMarkdown وYAML.
+- إضافة إعدادات عرض السطر والمسافة البادئة، ودعم CSS وSCSS وLess في أداة تنسيق الأنماط.
+- توسيع أدلة الاستخدام لكل أداة تنسيق وإضافة مراجع رسمية وحدود واضحة لما تنفذه الأداة.
+- تصحيح العناوين والوصف التي كانت توحي بوجود تصغير HTML/CSS غير منفذ فعلياً.
+- إنشاء صور أغلفة أدوات SVG أثناء البناء مع تضمين شعار Larache Web Dev الأصلي، وإعادة استخدامها في بطاقات الأدوات وبيانات Open Graph.
+- أضيفت اختبارات أولية لسجل المحللات؛ يلزم انتظار فحوص GitHub Actions ومراجعة مخرجات Hugo قبل الدمج أو النشر.
+
+
+
 ### Changed
 - Refreshed the project README with setup, Hugo build, Decap CMS, repository structure, dependencies, validation, deployment, and licensing guidance.
 - Aligned package metadata with the planned v2 release (2.0.0 package version).
