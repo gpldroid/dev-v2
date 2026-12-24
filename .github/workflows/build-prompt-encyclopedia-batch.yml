@@ -1,4 +1,5 @@
 name: Build specialist PROMPTS PDFs
+# Rebuild trigger: regenerate all three five-chapter Arabic editions.
 on:
   push:
     branches: [prompt-encyclopedia-batch-01]
