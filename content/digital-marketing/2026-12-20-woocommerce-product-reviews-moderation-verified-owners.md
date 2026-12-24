@@ -2,10 +2,12 @@
 date: "2026-12-20T00:52:00+00:00"
 title: "إدارة تقييمات WooCommerce ومراجعات المنتجات والتحقق من المشتري"
 description: "فعّل تقييمات المنتجات، واضبط Verified Owner والنجوم، وأدر الموافقة والردود والرسائل المزعجة مع اختبار تجربة المشتري."
-url: "/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html"
+aliases:
+  - "/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html"
+url: "/digital-marketing/2026-12-20-woocommerce-product-reviews-moderation-verified-owners/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Product Reviews", "Verified Owner", "Star Ratings", "Review Moderation", "Ecommerce"]
+tags: ["WooCommerce", "Product Reviews", "Verified Owner", "Star Ratings", "Review Moderation", "Ecommerce", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---

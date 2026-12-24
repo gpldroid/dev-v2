@@ -2,10 +2,12 @@
 date: "2026-12-20T00:08:00+00:00"
 title: "إعداد كوبونات WooCommerce وشروط الخصم وحدود الاستخدام"
 description: "اضبط أنواع الكوبونات والحد الأدنى للطلب والمنتجات المستثناة وقيود الاستخدام لكل عميل، ثم اختبر تراكم الخصومات والشحن والضرائب."
-url: "/blog/articles/2026-12-20-woocommerce-coupon-restrictions-usage-limits.html"
+aliases:
+  - "/blog/articles/2026-12-20-woocommerce-coupon-restrictions-usage-limits.html"
+url: "/digital-marketing/2026-12-20-woocommerce-coupon-restrictions-usage-limits/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Coupons", "Discount Rules", "Usage Restrictions", "Checkout", "Ecommerce"]
+tags: ["WooCommerce", "Coupons", "Discount Rules", "Usage Restrictions", "Checkout", "Ecommerce", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---

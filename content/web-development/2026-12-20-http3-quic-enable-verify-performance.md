@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "تفعيل HTTP/3 وQUIC والتحقق من بروتوكول الاتصال بالموقع"
 description: "افهم HTTP/3 فوق QUIC وTLS 1.3، واضبط Alt-Svc وUDP 443، واختبر دعم المتصفح وCloudflare دون الخلط بين اتصال الحافة والخادم الأصلي."
-url: "/blog/articles/2026-12-20-http3-quic-enable-verify-performance.html"
+aliases:
+  - "/blog/articles/2026-12-20-http3-quic-enable-verify-performance.html"
+url: "/web-development/2026-12-20-http3-quic-enable-verify-performance/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["HTTP/3", "QUIC", "TLS 1.3", "Cloudflare", "Alt-Svc", "Web Performance"]
+tags: ["HTTP/3", "QUIC", "TLS 1.3", "Cloudflare", "Alt-Svc", "Web Performance", "الاستضافة والنطاقات والبنية التحتية"]
 type: blog
 draft: false
 ---

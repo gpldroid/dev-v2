@@ -2,10 +2,12 @@
 date: "2026-12-20T02:01:00+00:00"
 title: "استخدام Regex في Google Search Console لتحليل Queries وPages"
 description: "أنشئ فلاتر RE2 لتجميع الاستعلامات وعناوين الصفحات، وافصل Brand وNon-Brand والصفحات حسب المجلد مع فهم حدود بيانات Search Console."
-url: "/blog/articles/2026-12-20-search-console-regex-filters-query-page-analysis.html"
+aliases:
+  - "/blog/articles/2026-12-20-search-console-regex-filters-query-page-analysis.html"
+url: "/digital-marketing/2026-12-20-search-console-regex-filters-query-page-analysis/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["Google Search Console", "Regex", "RE2", "Search Performance", "Queries", "Technical SEO"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Google Search Console", "Regex", "RE2", "Search Performance", "Queries", "Technical SEO", "SEO وظهور المواقع"]
 type: blog
 draft: false
 ---

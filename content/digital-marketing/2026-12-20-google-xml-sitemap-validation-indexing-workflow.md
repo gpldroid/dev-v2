@@ -2,10 +2,12 @@
 date: "2026-12-20T00:21:00+00:00"
 title: "إنشاء Sitemap XML والتحقق منها وإرسالها إلى Google Search Console"
 description: "أنشئ خريطة XML بروابط canonical مطلقة، واضبط lastmod بدقة، واستخدم sitemap index عند الحاجة، ثم تحقق من الاستجابة والأخطاء."
-url: "/blog/articles/2026-12-20-google-xml-sitemap-validation-indexing-workflow.html"
+aliases:
+  - "/blog/articles/2026-12-20-google-xml-sitemap-validation-indexing-workflow.html"
+url: "/digital-marketing/2026-12-20-google-xml-sitemap-validation-indexing-workflow/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["XML Sitemap", "Google Search Console", "Technical SEO", "Sitemap Index", "Indexing"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["XML Sitemap", "Google Search Console", "Technical SEO", "Sitemap Index", "Indexing", "SEO وظهور المواقع"]
 type: blog
 draft: false
 ---

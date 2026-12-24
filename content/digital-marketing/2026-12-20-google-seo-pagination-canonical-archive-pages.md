@@ -2,10 +2,12 @@
 date: "2026-12-20T00:30:00+00:00"
 title: "تحسين صفحات Pagination وCanonical لأرشيفات المواقع"
 description: "أنشئ روابط فريدة لصفحات الترقيم، واضبط canonical لكل صفحة، وحافظ على روابط التنقل القابلة للزحف دون فهرسة فلاتر مكررة."
-url: "/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html"
+aliases:
+  - "/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html"
+url: "/digital-marketing/2026-12-20-google-seo-pagination-canonical-archive-pages/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["SEO", "Pagination", "Canonical", "Archive Pages", "Google Search", "Crawlability"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["SEO", "Pagination", "Canonical", "Archive Pages", "Google Search", "Crawlability", "SEO وظهور المواقع"]
 type: blog
 draft: false
 ---

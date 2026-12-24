@@ -2,10 +2,12 @@
 date: "2026-12-20T00:51:00+00:00"
 title: "تطبيق GA4 User-ID لربط رحلة المستخدم بين الأجهزة"
 description: "أنشئ معرفاً داخلياً ثابتاً للمستخدم المسجل، وأرسله كإعداد user_id لا كمعلمة حدث، ثم تحقق من Reporting Identity وBigQuery."
-url: "/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html"
+aliases:
+  - "/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html"
+url: "/digital-marketing/2026-12-20-ga4-user-id-cross-device-measurement-implementation/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "User-ID", "Cross-Device Measurement", "Google Tag Manager", "BigQuery", "Analytics Identity"]
+tags: ["GA4", "User-ID", "Cross-Device Measurement", "Google Tag Manager", "BigQuery", "Analytics Identity", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

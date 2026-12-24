@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "لماذا تختلف Clicks في Search Console عن Sessions في GA4؟"
 description: "قارن نقرات Google Search بجلسات Organic Search في GA4، وافهم فروق التعريف والتوقيت والموافقة وJavaScript وCanonical URLs قبل تشخيص التتبع."
-url: "/blog/articles/2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation.html"
+aliases:
+  - "/blog/articles/2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation.html"
+url: "/digital-marketing/2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["Google Search Console", "GA4", "Clicks", "Sessions", "Organic Search", "Measurement Reconciliation"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Google Search Console", "GA4", "Clicks", "Sessions", "Organic Search", "Measurement Reconciliation", "SEO وظهور المواقع"]
 type: blog
 draft: false
 ---

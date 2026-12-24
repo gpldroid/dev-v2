@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "تشخيص اختبارات Playwright المتقطعة باستخدام Trace Viewer"
 description: "سجّل Trace عند إعادة المحاولة، وافحص DOM snapshots وNetwork وConsole وTimeline لتحديد أسباب Flaky Tests داخل CI دون زيادة المهلات عشوائياً."
-url: "/blog/articles/2026-12-20-playwright-trace-viewer-flaky-test-debugging.html"
+aliases:
+  - "/blog/articles/2026-12-20-playwright-trace-viewer-flaky-test-debugging.html"
+url: "/web-development/2026-12-20-playwright-trace-viewer-flaky-test-debugging/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Playwright", "Trace Viewer", "E2E Testing", "Flaky Tests", "CI", "Debugging", "DOM Snapshots"]
+tags: ["Playwright", "Trace Viewer", "E2E Testing", "Flaky Tests", "CI", "Debugging", "DOM Snapshots", "أدوات المطورين"]
 type: blog
 draft: false
 ---

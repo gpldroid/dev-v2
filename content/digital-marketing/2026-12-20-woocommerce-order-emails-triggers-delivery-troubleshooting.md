@@ -2,10 +2,12 @@
 date: "2026-12-20T00:37:00+00:00"
 title: "إعداد رسائل WooCommerce للطلبات وتشخيص فشل التسليم"
 description: "افهم رسائل الطلبات حسب الحالة، واضبط المرسل والمستلمين والقوالب، ثم افحص wp_mail وSMTP وسجلات WooCommerce عند غياب البريد."
-url: "/blog/articles/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.html"
+aliases:
+  - "/blog/articles/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.html"
+url: "/digital-marketing/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Order Emails", "Transactional Email", "SMTP", "wp_mail", "Email Deliverability"]
+tags: ["WooCommerce", "Order Emails", "Transactional Email", "SMTP", "wp_mail", "Email Deliverability", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---

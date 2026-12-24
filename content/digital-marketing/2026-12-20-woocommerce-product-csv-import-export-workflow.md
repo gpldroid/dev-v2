@@ -2,10 +2,12 @@
 date: "2026-12-20T00:37:00+00:00"
 title: "استيراد وتصدير منتجات WooCommerce باستخدام CSV بأمان"
 description: "جهز ملف UTF-8، وطابق المنتجات عبر SKU أو ID، واضبط الأعمدة والمنتجات المتغيرة، ثم راجع سجل الاستيراد قبل تحديث الكتالوج."
-url: "/blog/articles/2026-12-20-woocommerce-product-csv-import-export-workflow.html"
+aliases:
+  - "/blog/articles/2026-12-20-woocommerce-product-csv-import-export-workflow.html"
+url: "/digital-marketing/2026-12-20-woocommerce-product-csv-import-export-workflow/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "CSV Import", "CSV Export", "Product Catalog", "SKU", "Bulk Product Updates"]
+tags: ["WooCommerce", "CSV Import", "CSV Export", "Product Catalog", "SKU", "Bulk Product Updates", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---

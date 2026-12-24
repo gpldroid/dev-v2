@@ -2,10 +2,12 @@
 date: "2026-12-20T01:41:00+00:00"
 title: "تحليل Crawl Budget في Google باستخدام Server Logs وSearch Console"
 description: "افهم Crawl Capacity وCrawl Demand، وحلل زيارات Googlebot في سجلات الخادم، وعالج URL Inventory والهدر دون حظر صفحات مهمة."
-url: "/blog/articles/2026-12-20-google-crawl-budget-server-log-analysis.html"
+aliases:
+  - "/blog/articles/2026-12-20-google-crawl-budget-server-log-analysis.html"
+url: "/digital-marketing/2026-12-20-google-crawl-budget-server-log-analysis/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["Technical SEO", "Googlebot", "Crawl Budget", "Server Logs", "Google Search Console", "Indexing"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Technical SEO", "Googlebot", "Crawl Budget", "Server Logs", "Google Search Console", "Indexing", "SEO وظهور المواقع"]
 type: blog
 draft: false
 ---
