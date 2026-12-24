@@ -47,6 +47,9 @@ jobs:
       - name: Install pinned self-hosted browser libraries
         run: bash .github/scripts/install_browser_dependencies.sh
 
+      - name: Generate branded tool cover images
+        run: python3 .github/scripts/brand_tool_covers.py
+
       - name: Generate article covers before Hugo build
         run: python generate_article_images.py
 
@@ -304,7 +307,7 @@ jobs:
           check_url "/admin/index.html" "/vendor/js/decap-cms.js"
           check_url "/admin/preview.js" "registerPreviewTemplate"
           check_url "/admin/preview.css" "cms-preview__article"
-          for asset in "/vendor/js/decap-cms.js" "/vendor/js/pdfjs/pdf.min.js" "/vendor/js/pdfjs/pdf.worker.min.js" "/vendor/js/prettier/standalone.js" "/vendor/js/prettier/plugins/html.js" "/vendor/js/prettier/plugins/postcss.js" "/vendor/js/prettier/plugins/babel.js" "/vendor/js/terser/bundle.min.js"; do
+          for asset in "/vendor/js/decap-cms.js" "/vendor/js/pdfjs/pdf.min.js" "/vendor/js/pdfjs/pdf.worker.min.js" "/vendor/js/prettier/standalone.js" "/vendor/js/prettier/plugins/html.js" "/vendor/js/prettier/plugins/postcss.js" "/vendor/js/prettier/plugins/babel.js" "/vendor/js/prettier/plugins/typescript.js" "/vendor/js/prettier/plugins/markdown.js" "/vendor/js/prettier/plugins/yaml.js" "/vendor/js/terser/bundle.min.js"; do
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 --max-time 60 "${base_url}${asset}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/admin/config.yml" "name: turbo-github"
@@ -327,6 +330,10 @@ jobs:
           check_url "/" "news-stream"
           check_url "/tools/" "toolsSearch"
           check_url "/tools/" "tool-card"
+          for tool in javascript-formatter typescript-formatter markdown-formatter yaml-formatter; do
+            check_url "/tools/${tool}/" "toolApp"
+            check_url "/images/tools/${tool}.svg" "larache-brand-mark"
+          done
           check_url "/blog/" "articleSearch"
           check_url "/blog/" "articleSort"
           check_url "/robots.txt" "Sitemap: https://larache.xyz/sitemap.xml"
