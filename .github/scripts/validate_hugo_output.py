@@ -360,7 +360,13 @@ for section in ARTICLE_SECTIONS:
         expected_section = f"{BASE}/{section}/"
         if section_parser.canonicals != [expected_section]:
             fail(f"{section}/index.html: section canonical mismatch; expected {expected_section}")
-        expected_urls.add(expected_section)
+        if section == "productivity":
+            if "noindex" not in section_parser.robots.lower():
+                fail("productivity section must remain noindex until it has substantive content")
+        elif "noindex" in section_parser.robots.lower():
+            fail(f"{section}/index.html: populated section must remain indexable")
+        if "noindex" not in section_parser.robots.lower():
+            expected_urls.add(expected_section)
 
 # Hugo's configured tag taxonomy is intentionally published. Include its
 # generated term pages in the canonical sitemap inventory rather than treating

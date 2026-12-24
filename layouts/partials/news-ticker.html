@@ -4,7 +4,7 @@
 {{- if eq $config.section "articles" -}}
   {{- $allArticles := slice -}}
   {{- range site.RegularPages -}}
-    {{- if eq .Params.type "blog" -}}{{- $allArticles = $allArticles | append . -}}{{- end -}}
+    {{- if eq .Type "blog" -}}{{- $allArticles = $allArticles | append . -}}{{- end -}}
   {{- end -}}
   {{- $items = first ($config.limit | default 8) (sort $allArticles "Date" "desc") -}}
 {{- else -}}

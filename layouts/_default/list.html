@@ -8,7 +8,7 @@
     {{ if eq .Section "blog" }}
       {{ $articles := slice }}
       {{ range site.RegularPages }}
-        {{ if eq .Params.type "blog" }}{{ $articles = $articles | append . }}{{ end }}
+        {{ if eq .Type "blog" }}{{ $articles = $articles | append . }}{{ end }}
       {{ end }}
       {{ $paginator := .Paginate (sort $articles "Date" "desc") 8 }}
       <div class="archive-toolbar" role="search" aria-label="البحث في المقالات">

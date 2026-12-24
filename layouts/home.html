@@ -8,7 +8,7 @@
       <div class="home-main">
         {{ $featuredArticles := slice }}
         {{ range site.RegularPages }}
-          {{ if eq .Params.type "blog" }}{{ $featuredArticles = $featuredArticles | append . }}{{ end }}
+          {{ if eq .Type "blog" }}{{ $featuredArticles = $featuredArticles | append . }}{{ end }}
         {{ end }}
         {{ $featuredArticles = sort $featuredArticles "Date" "desc" }}
         {{ with $featuredArticles }}
@@ -91,7 +91,7 @@
           <div class="home-popular-grid">
             {{ $popularArticles := slice }}
             {{ range site.RegularPages }}
-              {{ if eq .Params.type "blog" }}{{ $popularArticles = $popularArticles | append . }}{{ end }}
+              {{ if eq .Type "blog" }}{{ $popularArticles = $popularArticles | append . }}{{ end }}
             {{ end }}
             {{ range first 4 (sort $popularArticles "Date" "desc") }}
               {{ partial "article-card.html" . }}

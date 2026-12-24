@@ -12,6 +12,8 @@ relativeURLs = false
 [frontmatter]
   date = [":filename", ":default"]
 
+mainSections = ["web-development", "artificial-intelligence", "digital-marketing", "productivity"]
+
 [permalinks]
   blog = "/blog/:slug/"
 

@@ -3,7 +3,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {{- range $pages }}
   {{- $thinTerm := and (eq .Kind "term") (eq .Data.Plural "categories") (le (len .Pages) 1) -}}
-  {{- if and (not .Draft) (not $thinTerm) }}
+  {{- $thinSection := and (eq .Kind "section") (eq .Section "productivity") (le (len .RegularPagesRecursive) 1) -}}
+  {{- if and (not .Draft) (not $thinTerm) (not $thinSection) }}
   <url>
     <loc>{{ .Permalink | htmlEscape }}</loc>
     {{- with .Lastmod }}
