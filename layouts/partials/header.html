@@ -1,6 +1,6 @@
 <header class="header">
   <div class="container nav">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}"><img src="{{ "assets/brand/larache-logo-source.png" | relURL }}" width="92" height="46" alt="شعار Larache Web Dev"></a>
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}"><img src="{{ "assets/brand/larache-logo-source.png" | relURL }}" width="92" height="46" alt="شعار {{ site.Title }}"><span class="brand-name">{{ site.Title }}</span></a>
     <nav class="navlinks" aria-label="التنقل الرئيسي">
       <a href="{{ "/" | relURL }}"><i class="fa-solid fa-house nav-link-icon" aria-hidden="true"></i><span>الرئيسية</span></a>
       {{ $toolPages := where site.RegularPages "Section" "tools" }}
