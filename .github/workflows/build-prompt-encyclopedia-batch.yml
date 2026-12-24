@@ -52,6 +52,7 @@ jobs:
             static/books/pdf/*.pdf
             static/books/pdf/*-cover.png
             static/books/pdf/*-contents.png
+            static/books/pdf/*-contents-continuation.png
             static/books/pdf/*-chapter1.png
             static/books/pdf/*-chapter2.png
             static/books/pdf/*-last.png
