@@ -3,7 +3,7 @@
     {{ partial "article-audio.html" . }}
     <div data-audio-content>{{ .Content }}</div>
   {{ else }}
-    <article class="article-page">
+    <article class="article-page{{ if .Params.tool }} tool-article-page{{ end }}">
       <header class="post">
         {{ with .Params.categories }}<nav class="post-categories" aria-label="تصنيفات المقال">{{ range . }}{{ $category := . }}{{ with site.GetPage (printf "/categories/%s" (urlize $category)) }}<a class="category-tag" href="{{ .RelPermalink }}">{{ $category }}</a>{{ end }}{{ end }}</nav>{{ end }}
         <h1>{{ .Title }}</h1>
