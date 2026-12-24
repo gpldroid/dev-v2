@@ -213,9 +213,9 @@ class PromptDocTemplate(SimpleDocTemplate):
         if not isinstance(flowable, Paragraph):
             return
         style = flowable.style.name
-        if style not in ("ArabicH1", "ArabicH2"):
+        if style != "ArabicH1":
             return
-        level = 0 if style == "ArabicH1" else 1
+        level = 0
         title = flowable.getPlainText()
         key = "prompt-heading-" + str(self.page) + "-" + str(self.seq.nextf("toc"))
         self.canv.bookmarkPage(key)
@@ -253,7 +253,7 @@ def main():
         ])
         story.append(Paragraph(rtl("فهرس المحتويات"), styles["ArabicTOCTitle"]))
         toc = TableOfContents()
-        toc.levelStyles = [styles["ArabicTOC0"], styles["ArabicTOC1"]]
+        toc.levelStyles = [styles["ArabicTOC0"]]
         toc.dotsMinLevel = 0
         story.extend([toc, PageBreak()])
         for idx, chapter in enumerate(chapters):
