@@ -67,6 +67,7 @@ styles.add(ParagraphStyle(name="ArabicH2", fontName="NotoArabic-Bold", fontSize=
 styles.add(ParagraphStyle(name="ArabicH3", fontName="NotoArabic-Bold", fontSize=12, leading=18, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=8, spaceAfter=5, keepWithNext=True))
 styles.add(ParagraphStyle(name="ArabicSmall", fontName="NotoArabic", fontSize=8, leading=12, alignment=TA_RIGHT, textColor=colors.HexColor("#30465A")))
 styles.add(ParagraphStyle(name="ArabicPromptLabel", fontName="NotoArabic-Bold", fontSize=9.5, leading=14, alignment=TA_RIGHT, textColor=colors.HexColor("#155C91")))
+styles.add(ParagraphStyle(name="ArabicPromptId", fontName="Courier", fontSize=7.5, leading=12, alignment=TA_LEFT, textColor=colors.HexColor("#155C91")))
 styles.add(ParagraphStyle(name="ArabicPromptBody", fontName="NotoArabic", fontSize=9, leading=15, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B")))
 styles.add(ParagraphStyle(name="ArabicCover", fontName="NotoArabic-Bold", fontSize=24, leading=35, alignment=TA_CENTER, textColor=colors.HexColor("#14283B")))
 styles.add(ParagraphStyle(name="ArabicCoverSub", fontName="NotoArabic", fontSize=12, leading=20, alignment=TA_CENTER, textColor=colors.HexColor("#456174")))
@@ -76,13 +77,6 @@ styles.add(ParagraphStyle(name="ArabicTOC1", fontName="NotoArabic", fontSize=8, 
 
 def shape_text(s: str) -> str:
     escaped = html.escape(s, quote=False)
-    # Keep Latin identifiers, model names, camera settings and numeric tokens
-    # in left-to-right runs inside Arabic paragraphs.
-    escaped = re.sub(
-        r"(?<![A-Za-z0-9])(?=[A-Za-z0-9._:/+#%&-]*[A-Za-z])([A-Za-z0-9][A-Za-z0-9._:/+#%&-]*)(?![A-Za-z0-9])",
-        lambda m: "\u00A0\u200E" + m.group(1) + "\u200E\u00A0",
-        escaped,
-    )
     return get_display(RESHAPER.reshape(escaped))
 
 def rtl(s: str) -> str:
@@ -168,13 +162,20 @@ def add_markdown(path: Path, story):
             if text:
                 prompt = re.match(r"^\*\*((?:CIN|PHO|ARC)-[A-Z0-9-]+)\s+—\s+(.+?):\*\*\s*(.*)$", text)
                 if prompt:
-                    label = Paragraph(inline(prompt.group(1) + " — " + prompt.group(2)), styles["ArabicPromptLabel"])
+                    identifier = Paragraph(html.escape(prompt.group(1)), styles["ArabicPromptId"])
+                    label = Paragraph(shape_text(prompt.group(2)), styles["ArabicPromptLabel"])
                     body = Paragraph(inline(prompt.group(3)), styles["ArabicPromptBody"])
-                    card = Table([[label], [body]], colWidths=[A4[0]-36*mm], hAlign="RIGHT")
+                    card = Table(
+                        [[identifier, label], [body, ""]],
+                        colWidths=[52*mm, A4[0]-88*mm],
+                        hAlign="RIGHT",
+                    )
                     card.setStyle(TableStyle([
+                        ("SPAN",(0,1),(-1,1)),
                         ("BACKGROUND",(0,0),(-1,-1),colors.HexColor("#F4F8FB")),
                         ("BOX",(0,0),(-1,-1),0.5,colors.HexColor("#D5E0E8")),
                         ("LINEBEFORE",(0,0),(0,-1),2.2,colors.HexColor("#4B87A5")),
+                        ("ALIGN",(0,0),(0,0),"LEFT"),("ALIGN",(1,0),(1,0),"RIGHT"),
                         ("LEFTPADDING",(0,0),(-1,-1),8),("RIGHTPADDING",(0,0),(-1,-1),8),
                         ("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),5),
                     ]))
