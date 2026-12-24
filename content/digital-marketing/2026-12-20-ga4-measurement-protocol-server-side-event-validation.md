@@ -4,6 +4,7 @@ title: "تنفيذ GA4 Measurement Protocol لإرسال الأحداث من ا�
 description: "اربط أحداث الخادم بجلسات GA4 باستخدام client_id وsession_id، واختبر payload عبر Validation Server، واحمِ API Secret من التسريب والتكرار."
 aliases:
   - "/blog/articles/2026-12-20-ga4-measurement-protocol-server-side-event-validation.html"
+  - "/blog/articles/2026-12-20-ga4-measurement-protocol-server-side-events-validation.html"
 url: "/digital-marketing/2026-12-20-ga4-measurement-protocol-server-side-event-validation/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]

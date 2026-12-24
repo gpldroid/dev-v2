@@ -6,9 +6,12 @@
 
     <div class="home-content-layout">
       <div class="home-main">
-        {{ $blogSection := site.GetPage "/blog" }}
-        {{ with $blogSection }}
-          {{ $featuredArticles := .RegularPagesRecursive.ByDate.Reverse }}
+        {{ $featuredArticles := slice }}
+        {{ range site.RegularPages }}
+          {{ if eq .Params.type "blog" }}{{ $featuredArticles = $featuredArticles | append . }}{{ end }}
+        {{ end }}
+        {{ $featuredArticles = sort $featuredArticles "Date" "desc" }}
+        {{ with $featuredArticles }}
           {{ if $featuredArticles }}
             <section class="home-featured-section" aria-labelledby="home-featured-title" data-discovery-section>
               <div class="home-featured-heading">
@@ -45,7 +48,7 @@
               <div class="home-category-grid home-featured-grid homepage-article-grid">
                 {{ range $category := $categories }}
                   {{ $categoryTitle := lower $category.Page.Title }}
-                  {{ $blogCategoryPages := where $category.Page.Pages "Section" "blog" }}
+                  {{ $blogCategoryPages := where $category.Page.Pages "Params.type" "blog" }}
                   {{ if and (gt (len $blogCategoryPages) 0) (not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo"))) }}
                     {{ with first 1 $blogCategoryPages.ByDate.Reverse }}
                       {{ range . }}
@@ -75,7 +78,7 @@
           <ul>
             {{ range site.Taxonomies.categories.Alphabetical }}
               {{ $categoryTitle := lower .Page.Title }}
-              {{ $blogCategoryPages := where .Page.Pages "Section" "blog" }}
+              {{ $blogCategoryPages := where .Page.Pages "Params.type" "blog" }}
               {{ if and (gt (len $blogCategoryPages) 0) (not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo"))) }}
                 <li><a href="{{ .Page.RelPermalink }}">{{ partial "category-nav-icon.html" .Page.Title }}<span class="home-category-label">{{ .Page.Title }}</span><span class="home-category-count">{{ len $blogCategoryPages }}</span></a></li>
               {{ end }}
@@ -86,10 +89,12 @@
         <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
           <h2 id="home-side-popular-title">مواضيع مميزة</h2>
           <div class="home-popular-grid">
-            {{ with site.GetPage "/blog" }}
-              {{ range first 4 .RegularPagesRecursive.ByDate }}
-                {{ partial "article-card.html" . }}
-              {{ end }}
+            {{ $popularArticles := slice }}
+            {{ range site.RegularPages }}
+              {{ if eq .Params.type "blog" }}{{ $popularArticles = $popularArticles | append . }}{{ end }}
+            {{ end }}
+            {{ range first 4 (sort $popularArticles "Date" "desc") }}
+              {{ partial "article-card.html" . }}
             {{ end }}
           </div>
         </section>
