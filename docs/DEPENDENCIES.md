@@ -24,21 +24,16 @@ libraries explicit so CI and production do not silently move to newer releases.
 | --- | --- | --- |
 | Font Awesome Free | 6.5.2 | Self-hosted CSS and WOFF2 files under `static/vendor/fontawesome/`; MIT/OFL/CC BY notices in `static/vendor/Font-Awesome-LICENSE.txt` |
 | Tajawal | Google Fonts upstream | Self-hosted TTF weights and CSS under `static/vendor/fonts/`; SIL OFL 1.1 notice in `static/vendor/Tajawal-OFL.txt` |
-| Decap CMS | 3.19.0 | jsDelivr in `static/admin/index.html` |
-| Prettier | 3.6.2 | jsDelivr, loaded on demand by `assets/js/tools.js` |
-| Terser | 5.43.1 | jsDelivr, loaded on demand by `assets/js/tools.js` |
+| Decap CMS | 3.20.0 | Self-hosted bundle under `static/vendor/js/decap-cms.js` |
+| Prettier | 3.10.3 | Self-hosted build artifacts under `static/vendor/js/prettier/`, loaded on demand by `assets/js/tools.js` |
+| Terser | 5.43.1 | Self-hosted build artifact under `static/vendor/js/terser/`, loaded on demand by `assets/js/tools.js` |
 
 Font Awesome and Tajawal no longer require Google Fonts or cdnjs requests.
 Font files are separate static assets, allowing the browser and GitHub Pages to
 cache them independently from their stylesheets. Upstream license notices are
 included alongside the vendored distributions.
 
-Decap CMS remains an explicitly version-pinned CDN application bundle. Prettier
-and Terser remain explicitly version-pinned and are fetched only when a visitor
-uses the formatting/minification tool. These packages are not copied from source
-repositories because their published browser bundles are generated release
-artifacts; copying source modules in their place would not be a compatible
-substitute for the currently used browser bundles.
+Decap CMS remains an explicitly version-pinned application bundle. Prettier and Terser are fetched from exact package versions during CI, then served locally from the site's own origin. These packages are not copied from source repositories because their published browser bundles are generated release artifacts; copying source modules in their place would not be a compatible substitute for the browser bundles.
 
 The JavaScript utilities in this repository intentionally use Node's built-in test
 runner and have no npm runtime or development dependencies. This keeps the test
@@ -57,5 +52,10 @@ suite install-free and avoids an unnecessary dependency tree.
    copy minified third-party code without recording its upstream version and
    license.
 
-> Note: Decap CMS, Prettier, and Terser remain version-pinned external assets.
+ > Note: Decap CMS is pinned as an application bundle; Prettier and Terser are pinned build-time downloads and served as local static assets.
 > The font libraries are fully self-hosted in independently cacheable files.
+
+
+## Formatting tools
+
+Prettier 3.10.3 is pinned in `.github/scripts/install_browser_dependencies.sh`. The build downloads the standalone runtime and the HTML, PostCSS, Babel, ESTree, TypeScript, Markdown, and YAML plugins into `static/vendor/js/prettier/`. The formatter loads only the parser needed by the current tool. Do not use floating CDN tags or execute user code on a remote service.

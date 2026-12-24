@@ -1,18 +1,22 @@
 ---
-title: "منسّق ومصغّر CSS"
+title: "منسّق CSS وSCSS وLess"
 date: "2026-12-11T22:44:55Z"
-description: "نسّق قواعد CSS أو صغّرها لتسهيل قراءة الأنماط ومراجعتها، مع فحص الناتج قبل استبدال ملفات التنسيق في المشروع."
+description: "نسّق ملفات CSS وSCSS وLess باستخدام محلل PostCSS، واضبط المسافات البادئة وعرض السطر لتحسين صيانة الأنماط."
 tool: "css-formatter"
 category: "developer"
-category_label: "Developer"
+category_label: "أدوات المطور"
 icon: "fa-palette"
 weight: 8
 draft: false
 build:
   list: always
+images: ["/images/tools/css-formatter.svg"]
+image_alt: "غلاف منسّق CSS وSCSS وLess من Larache Web Dev"
+image_width: 1200
+image_height: 630
 ---
-نسّق قواعد CSS أو صغّرها.
+نظّم قواعد الأنماط واجعل المحددات والخصائص والاستعلامات الوسائطية أسهل في القراءة. يمكنك اختيار CSS أو SCSS أو Less قبل بدء التنسيق.
 
 <div class="tool-workspace" id="toolApp" data-tool="css-formatter"><div class="tool-loading">جارٍ تجهيز الأداة...</div></div>
 
-تعالج هذه الأداة المدخلات داخل متصفحك. راجع النتيجة قبل اعتمادها في موقعك.
+تستخدم الأداة محلل PostCSS المضمّن في Prettier. لا تنفّذ الأداة تصغيراً أو تحويلاً بين صيغ الأنماط؛ احتفظ بنسخة المصدر واختبر التصميم في المتصفحات المستهدفة بعد أي تعديل.
