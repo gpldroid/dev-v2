@@ -24,7 +24,7 @@ libraries explicit so CI and production do not silently move to newer releases.
 | --- | --- | --- |
 | Font Awesome Free | 6.5.2 | Self-hosted CSS and WOFF2 files under `static/vendor/fontawesome/`; MIT/OFL/CC BY notices in `static/vendor/Font-Awesome-LICENSE.txt` |
 | Tajawal | Google Fonts upstream | Self-hosted TTF weights and CSS under `static/vendor/fonts/`; SIL OFL 1.1 notice in `static/vendor/Tajawal-OFL.txt` |
-| Decap CMS | 3.19.0 | jsDelivr in `static/admin/index.html` |
+| Decap CMS | 3.20.0 | Self-hosted bundle under `static/vendor/js/decap-cms.js` |
 | Prettier | 3.10.3 | Self-hosted build artifacts under `static/vendor/js/prettier/`, loaded on demand by `assets/js/tools.js` |
 | Terser | 5.43.1 | Self-hosted build artifact under `static/vendor/js/terser/`, loaded on demand by `assets/js/tools.js` |
 
