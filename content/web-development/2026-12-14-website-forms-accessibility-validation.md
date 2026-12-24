@@ -2,10 +2,12 @@
 date: "2026-11-15T18:00:00+00:00"
 title: "نماذج المواقع: تحسين سهولة الاستخدام والتحقق من المدخلات"
 description: "صمم نماذج تواصل واضحة ومتاحة، واجمع بين التحقق في المتصفح والخادم ورسائل الخطأ المفهومة."
-url: "/blog/articles/2026-12-14-website-forms-accessibility-validation.html"
+aliases:
+  - "/blog/articles/2026-12-14-website-forms-accessibility-validation.html"
+url: "/web-development/2026-12-14-website-forms-accessibility-validation/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["نماذج HTML", "إمكانية الوصول", "التحقق من المدخلات", "UX", "أمان النماذج"]
+categories: ["أدوات المطورين"]
+tags: ["نماذج HTML", "إمكانية الوصول", "التحقق من المدخلات", "UX", "أمان النماذج", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 image_alt: "مقال: نماذج المواقع: تحسين سهولة الاستخدام والتحقق من المدخلات"

@@ -2,12 +2,15 @@
 date: "2026-11-14T18:00:00+00:00"
 title: "فحص SEO التقني للموقع: خطوات مرتبة لاكتشاف المشاكل"
 description: "نفّذ تدقيق SEO تقنياً يشمل الزحف والفهرسة وحالات HTTP والروابط الداخلية ووسوم canonical والبيانات الوصفية لتحديد أولويات الإصلاح."
-url: "/blog/articles/2026-12-14-technical-seo-audit.html"
+aliases:
+  - "/blog/articles/2026-12-14-technical-seo-audit.html"
+url: "/digital-marketing/2026-12-14-technical-seo-audit/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
+categories: ["التحليلات وقياس الأداء"]
 type: blog
 draft: false
 image_alt: "مقال: فحص SEO التقني للموقع: خطوات مرتبة لاكتشاف المشاكل"
+tags: ["SEO وظهور المواقع"]
 ---
 
 ## افصل بين الزحف والفهرسة والترتيب

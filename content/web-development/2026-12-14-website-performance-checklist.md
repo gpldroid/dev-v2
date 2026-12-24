@@ -2,12 +2,15 @@
 date: "2026-11-16T18:00:00+00:00"
 title: "تحسين سرعة الموقع: قائمة عملية قبل وبعد النشر"
 description: "راجع سرعة الموقع عملياً عبر فحص الصور والخطوط وملفات CSS وJavaScript ومؤشرات Core Web Vitals، ثم قارن النتائج قبل التحسين وبعده."
-url: "/blog/articles/2026-12-14-website-performance-checklist.html"
+aliases:
+  - "/blog/articles/2026-12-14-website-performance-checklist.html"
+url: "/web-development/2026-12-14-website-performance-checklist/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
+categories: ["أدوات المطورين"]
 type: blog
 draft: false
 image_alt: "مقال: تحسين سرعة الموقع: قائمة عملية قبل وبعد النشر"
+tags: ["تطوير الويب والبرمجة"]
 ---
 
 ## قِس قبل أن تغيّر

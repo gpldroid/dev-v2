@@ -2,12 +2,15 @@
 date: "2026-11-17T09:00:00+00:00"
 title: "أساسيات حماية موقع الشركة: إجراءات لا ينبغي تأجيلها"
 description: "دليل عملي لتقليل مخاطر الاختراق عبر HTTPS والتحديثات والصلاحيات والنسخ الاحتياطي وحماية النماذج."
-url: "/blog/articles/2026-12-14-website-security-basics.html"
+aliases:
+  - "/blog/articles/2026-12-14-website-security-basics.html"
+url: "/web-development/2026-12-14-website-security-basics/"
 authors: ["عماد لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
 type: blog
 draft: false
 image_alt: "مقال: أساسيات حماية موقع الشركة: إجراءات لا ينبغي تأجيلها"
+tags: ["أمن المواقع والتطبيقات"]
 ---
 
 ## ابدأ بتحديد ما تريد حمايته

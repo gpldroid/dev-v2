@@ -2,12 +2,15 @@
 date: "2026-11-16T09:00:00+00:00"
 title: "اختبار الموقع قبل الإطلاق: قائمة تحقق للمطور وصاحب المشروع"
 description: "قائمة اختبار تغطي الروابط والنماذج والهاتف وSEO والأمان والنسخ الاحتياطي قبل نشر الموقع."
-url: "/blog/articles/2026-12-14-website-launch-testing.html"
+aliases:
+  - "/blog/articles/2026-12-14-website-launch-testing.html"
+url: "/web-development/2026-12-14-website-launch-testing/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
+categories: ["أدوات المطورين"]
 type: blog
 draft: false
 image_alt: "مقال: اختبار الموقع قبل الإطلاق: قائمة تحقق للمطور وصاحب المشروع"
+tags: ["تطوير الويب والبرمجة"]
 ---
 
 ## اختبر الرحلات الأساسية
