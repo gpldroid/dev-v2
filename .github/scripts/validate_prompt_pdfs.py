@@ -23,14 +23,14 @@ def main():
         if not path.is_file() or path.stat().st_size < 12000:
             raise SystemExit(f"Missing or unexpectedly small PDF: {path}")
         info = run(["pdfinfo", str(path)])
-        match = re.search(r"(?m)^Pages:\\s+(\\d+)", info)
+        match = re.search(r"(?m)^Pages:\s+(\d+)", info)
         if not match or int(match.group(1)) < min_pages:
             raise SystemExit(f"Insufficient page count for {name}")
         if "A4" not in info:
             raise SystemExit(f"Unexpected page size for {name}")
         extracted = run(["pdftotext", "-layout", str(path), "-"])
         normalized = unicodedata.normalize("NFKC", extracted)
-        arabic_count = len(re.findall(r"[\\u0600-\\u06FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]", normalized))
+        arabic_count = len(re.findall(r"[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]", normalized))
         if arabic_count < 2500 or len(normalized) < 5000:
             raise SystemExit(f"Insufficient Arabic manuscript text in {name}: {arabic_count} Arabic characters")
         pages = int(match.group(1))
