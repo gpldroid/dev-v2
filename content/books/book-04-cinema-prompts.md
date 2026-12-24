@@ -6,7 +6,7 @@ slug: "cinema-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.1"
+edition: "2026.1.1"
 categories: ["PROMPTS", "السينما", "صناعة الأفلام"]
 pdf_pending: true
 pdf_file: ""
