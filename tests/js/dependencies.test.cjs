@@ -35,7 +35,7 @@ test("browser libraries use pinned local assets installed by the build", () => {
   const iconOptimizer = read(".github/scripts/subset_fontawesome_css.py");
   const toolImageBuilder = read(".github/scripts/brand_tool_covers.py");
   assert.match(tools, /\/vendor\/js\/prettier\/standalone\.js/);
-  for (const plugin of ["html", "postcss", "babel", "typescript", "markdown", "yaml"]) {
+  for (const plugin of ["html", "postcss", "babel", "estree", "typescript", "markdown", "yaml"]) {
     assert.ok(installer.includes("plugins/" + plugin + ".js"), "Missing pinned Prettier plugin: " + plugin);
   }
   assert.match(tools, /\/vendor\/js\/terser\/bundle\.min\.js/);
