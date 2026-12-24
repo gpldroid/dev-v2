@@ -48,7 +48,7 @@
               <div class="home-category-grid home-featured-grid homepage-article-grid">
                 {{ range $category := $categories }}
                   {{ $categoryTitle := lower $category.Page.Title }}
-                  {{ $blogCategoryPages := where $category.Page.Pages "Params.type" "blog" }}
+                  {{ $blogCategoryPages := where $category.Page.Pages "Type" "blog" }}
                   {{ if and (gt (len $blogCategoryPages) 0) (not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo"))) }}
                     {{ with first 1 $blogCategoryPages.ByDate.Reverse }}
                       {{ range . }}
@@ -78,7 +78,7 @@
           <ul>
             {{ range site.Taxonomies.categories.Alphabetical }}
               {{ $categoryTitle := lower .Page.Title }}
-              {{ $blogCategoryPages := where .Page.Pages "Params.type" "blog" }}
+              {{ $blogCategoryPages := where .Page.Pages "Type" "blog" }}
               {{ if and (gt (len $blogCategoryPages) 0) (not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo"))) }}
                 <li><a href="{{ .Page.RelPermalink }}">{{ partial "category-nav-icon.html" .Page.Title }}<span class="home-category-label">{{ .Page.Title }}</span><span class="home-category-count">{{ len $blogCategoryPages }}</span></a></li>
               {{ end }}
