@@ -79,9 +79,12 @@ def rtl(s: str) -> str:
     return shape_text(s)
 
 def inline(s: str) -> str:
-    parts = re.split(r'(\\[[^\\]]+\\]\\(https?://[^)]+\\)|\\*\\*.*?\\*\\*|\\*.*?\\*|`.*?`)', s)
+    token_re = re.compile(r"\\[[^\\]]+\\]\\(https?://[^)]+\\)|\\*\\*.*?\\*\\*|\\*.*?\\*|`.*?`")
     rendered = []
-    for part in parts:
+    cursor = 0
+    for match in token_re.finditer(s):
+        rendered.append(shape_text(s[cursor:match.start()]))
+        part = match.group(0)
         if part.startswith("[") and "](" in part and part.endswith(")"):
             label, url = part[1:].split("](", 1)
             url = url[:-1]
@@ -92,8 +95,8 @@ def inline(s: str) -> str:
             rendered.append("<i>" + shape_text(part[1:-1]) + "</i>")
         elif part.startswith("`") and part.endswith("`"):
             rendered.append("<font name='Courier' size='8'>" + html.escape(part[1:-1]) + "</font>")
-        else:
-            rendered.append(shape_text(part))
+        cursor = match.end()
+    rendered.append(shape_text(s[cursor:]))
     return "".join(rendered)
 
 def footer(canvas, doc, title):
