@@ -30,6 +30,11 @@
   {{- $imageWidth = .Params.image_width | default 1200 -}}{{- $imageHeight = .Params.image_height | default 675 -}}
   {{- $imageAlt = .Params.image_alt | default (printf "صورة توضيحية: %s" .Title) -}}
 {{- end -}}
+{{- if .Params.tool -}}
+  {{- $image = printf "/images/tool-social/%s.webp" .Params.tool -}}
+  {{- $imageWidth = 1200 -}}{{- $imageHeight = 630 -}}
+  {{- $imageAlt = printf "غلاف أداة %s من %s" .Title site.Title -}}
+{{- end -}}
 {{- $imageURL := $image | absURL -}}
 {{- $author := site.Params.author -}}{{- with .Params.authors }}{{ $author = index . 0 }}{{ end -}}
 {{- $title := .Title | default site.Title -}}
