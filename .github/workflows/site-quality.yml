@@ -2,7 +2,7 @@ name: Site quality checks
 
 on:
   push:
-    branches: ["main", "maintenance/**", "fix/**", "feat/**", "feature/**", "security/**", "refactor/**", "perf/**", "quality/**", "quality-improvements"]
+    branches: ["main", "maintenance/**", "fix/**", "feat/**", "feature/**", "security/**", "refactor/**", "perf/**", "quality/**", "quality-improvements", "prompt-encyclopedia-batch-01"]
   pull_request:
     branches: ["main"]
     types: [opened, synchronize, reopened, ready_for_review]

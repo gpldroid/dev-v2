@@ -8,9 +8,9 @@ from PIL import Image, ImageStat
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = {
-    "cinema-prompts.pdf": 10,
-    "photography-prompts.pdf": 10,
-    "design-architecture-prompts.pdf": 10,
+    "cinema-prompts.pdf": 14,
+    "photography-prompts.pdf": 14,
+    "design-architecture-prompts.pdf": 14,
 }
 
 def run(args):
@@ -31,11 +31,15 @@ def main():
         extracted = run(["pdftotext", "-layout", str(path), "-"])
         normalized = unicodedata.normalize("NFKC", extracted)
         arabic_count = len(re.findall(r"[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]", normalized))
-        if arabic_count < 2500 or len(normalized) < 5000:
+        if arabic_count < 6000 or len(normalized) < 10000:
             raise SystemExit(f"Insufficient Arabic manuscript text in {name}: {arabic_count} Arabic characters")
+        if re.search(r"\\[[^\\]]+\\]\\(https?://", normalized):
+            raise SystemExit(f"Unrendered Markdown link syntax in {name}")
+        if normalized.count("الفصل") < 7:
+            raise SystemExit(f"Expected seven chapter headings in {name}")
         pages = int(match.group(1))
         print(f"PASS {name}: {pages} pages, {path.stat().st_size} bytes, {arabic_count} Arabic characters")
-        for label, page in (("cover", 1), ("contents", 2), ("chapter1", 3), ("last", pages)):
+        for label, page in (("cover", 1), ("contents", 2), ("chapter1", 3), ("chapter2", 4), ("last", pages)):
             prefix = pdf_dir / f"{path.stem}-{label}"
             subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-scale-to", "1200", "-png", "-singlefile", str(path), str(prefix)], check=True, capture_output=True)
             png = prefix.with_suffix(".png")

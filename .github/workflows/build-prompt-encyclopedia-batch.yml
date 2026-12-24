@@ -18,6 +18,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: specialist-prompt-pdf-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -50,10 +53,12 @@ jobs:
             static/books/pdf/*-cover.png
             static/books/pdf/*-contents.png
             static/books/pdf/*-chapter1.png
+            static/books/pdf/*-chapter2.png
             static/books/pdf/*-last.png
           if-no-files-found: error
           retention-days: 14
       - name: Commit generated PDFs and publication metadata
+        if: github.event_name == 'push'
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
