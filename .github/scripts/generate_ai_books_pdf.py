@@ -66,6 +66,8 @@ styles.add(ParagraphStyle(name="ArabicH1", fontName="NotoArabic-Bold", fontSize=
 styles.add(ParagraphStyle(name="ArabicH2", fontName="NotoArabic-Bold", fontSize=14, leading=21, alignment=TA_RIGHT, textColor=colors.HexColor("#155C91"), spaceBefore=11, spaceAfter=6, keepWithNext=True))
 styles.add(ParagraphStyle(name="ArabicH3", fontName="NotoArabic-Bold", fontSize=12, leading=18, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=8, spaceAfter=5, keepWithNext=True))
 styles.add(ParagraphStyle(name="ArabicSmall", fontName="NotoArabic", fontSize=8, leading=12, alignment=TA_RIGHT, textColor=colors.HexColor("#30465A")))
+styles.add(ParagraphStyle(name="ArabicPromptLabel", fontName="NotoArabic-Bold", fontSize=9.5, leading=14, alignment=TA_RIGHT, textColor=colors.HexColor("#155C91")))
+styles.add(ParagraphStyle(name="ArabicPromptBody", fontName="NotoArabic", fontSize=9, leading=15, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B")))
 styles.add(ParagraphStyle(name="ArabicCover", fontName="NotoArabic-Bold", fontSize=24, leading=35, alignment=TA_CENTER, textColor=colors.HexColor("#14283B")))
 styles.add(ParagraphStyle(name="ArabicCoverSub", fontName="NotoArabic", fontSize=12, leading=20, alignment=TA_CENTER, textColor=colors.HexColor("#456174")))
 styles.add(ParagraphStyle(name="ArabicTOCTitle", fontName="NotoArabic-Bold", fontSize=19, leading=27, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=12))
@@ -74,6 +76,13 @@ styles.add(ParagraphStyle(name="ArabicTOC1", fontName="NotoArabic", fontSize=8, 
 
 def shape_text(s: str) -> str:
     escaped = html.escape(s, quote=False)
+    # Keep Latin identifiers, model names, camera settings and numeric tokens
+    # in left-to-right runs inside Arabic paragraphs.
+    escaped = re.sub(
+        r"(?<![A-Za-z0-9])([A-Za-z0-9][A-Za-z0-9._:/+#%&-]*)(?![A-Za-z0-9])",
+        lambda m: "\\u2066" + m.group(1) + "\\u2069",
+        escaped,
+    )
     return get_display(RESHAPER.reshape(escaped))
 
 def rtl(s: str) -> str:
@@ -157,7 +166,21 @@ def add_markdown(path: Path, story):
         if para:
             text = " ".join(x.strip() for x in para).strip()
             if text:
-                story.append(Paragraph(inline(text), styles["ArabicBody"]))
+                prompt = re.match(r"^\\*\\*((?:CIN|PHO|ARC)-[A-Z0-9-]+)\\s+—\\s+(.+?):\\*\\*\\s*(.*)$", text)
+                if prompt:
+                    label = Paragraph(inline(prompt.group(1) + " — " + prompt.group(2)), styles["ArabicPromptLabel"])
+                    body = Paragraph(inline(prompt.group(3)), styles["ArabicPromptBody"])
+                    card = Table([[label], [body]], colWidths=[A4[0]-36*mm], hAlign="RIGHT")
+                    card.setStyle(TableStyle([
+                        ("BACKGROUND",(0,0),(-1,-1),colors.HexColor("#F4F8FB")),
+                        ("BOX",(0,0),(-1,-1),0.5,colors.HexColor("#D5E0E8")),
+                        ("LINEBEFORE",(0,0),(0,-1),2.2,colors.HexColor("#4B87A5")),
+                        ("LEFTPADDING",(0,0),(-1,-1),8),("RIGHTPADDING",(0,0),(-1,-1),8),
+                        ("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),5),
+                    ]))
+                    story.extend([KeepTogether([card, Spacer(1, 3)])])
+                else:
+                    story.append(Paragraph(inline(text), styles["ArabicBody"]))
             para = []
     while i < len(clean):
         raw = clean[i]
