@@ -6,7 +6,7 @@ slug: "design-architecture-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.1"
+edition: "2026.1.2"
 categories: ["PROMPTS", "التصميم", "العمارة"]
 pdf_pending: true
 pdf_file: ""
