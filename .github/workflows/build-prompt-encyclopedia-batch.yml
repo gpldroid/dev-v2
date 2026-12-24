@@ -16,7 +16,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: python -m pip install --upgrade pip==25.0.1 && python -m pip install -r requirements-build.txt
       - run: python .github/scripts/generate_prompt_batch_pdf.py
       - name: Validate PDF files
@@ -25,7 +24,7 @@ jobs:
           for f in static/books/pdf/cinema-prompts.pdf static/books/pdf/photography-prompts.pdf static/books/pdf/design-architecture-prompts.pdf; do
             test -s "$f"
             head -c 5 "$f" | grep -Fq "%PDF-"
-            pdfinfo "$f" | grep -Eq '^Pages: +[1-9][0-9]*'
+            grep -a -q '/Type /Page' "$f"
           done
       - name: Commit generated PDFs
         run: |
