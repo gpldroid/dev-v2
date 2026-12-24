@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "كيف تبني مساعد معرفة يعتمد على ملفاتك باستخدام RAG؟"
 description: "تعرف إلى بناء مساعد ذكي يسترجع الإجابات من ملفاتك عبر RAG، من تجهيز المستندات وتقسيمها إلى اختبار الاسترجاع والصلاحيات."
-url: "/blog/articles/rag-private-knowledge-assistant.html"
+aliases:
+  - "/blog/articles/rag-private-knowledge-assistant.html"
+url: "/artificial-intelligence/rag-private-knowledge-assistant/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["RAG", "Retrieval-Augmented Generation", "Vector Search", "File Search", "قواعد المعرفة"]
+categories: ["هندسة الأوامر"]
+tags: ["RAG", "Retrieval-Augmented Generation", "Vector Search", "File Search", "قواعد المعرفة", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مسار RAG من ملفات المعرفة إلى الفهرسة والاسترجاع ثم إجابة مرتبطة بالمصادر"

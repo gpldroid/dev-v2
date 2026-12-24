@@ -2,10 +2,12 @@
 date: "2026-12-21T00:30:00+00:00"
 title: "البحث متعدد الوسائط: كيف تهيئ محتوى الصور والنص والفيديو للاكتشاف"
 description: "افهم البحث متعدد الوسائط وكيف تربط النص بالصور والفيديو والبيانات الوصفية لتحسين قابلية الاكتشاف وتجربة المستخدم دون حشو SEO."
-url: "/blog/articles/2026-12-21-multimodal-search-content-optimization.html"
+aliases:
+  - "/blog/articles/2026-12-21-multimodal-search-content-optimization.html"
+url: "/digital-marketing/2026-12-21-multimodal-search-content-optimization/"
 authors: ["عماد الدين لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["Multimodal Search", "Image SEO", "Video SEO", "Structured Data", "Accessibility", "Content Discovery"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Multimodal Search", "Image SEO", "Video SEO", "Structured Data", "Accessibility", "Content Discovery", "SEO وظهور المواقع"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح كيف ترتبط النصوص والصور والفيديو والبيانات الوصفية بصفحة محتوى واحدة"

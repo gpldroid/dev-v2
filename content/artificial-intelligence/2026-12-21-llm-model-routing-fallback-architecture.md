@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "توجيه طلبات النماذج اللغوية: بناء Model Router يوازن الجودة والتكلفة"
 description: "تعرف إلى Model Routing وFallback بين نماذج LLM، وكيف تصمم قواعد اختيار النموذج حسب تعقيد المهمة والجودة والكمون والميزانية والخصوصية."
-url: "/blog/articles/2026-12-21-llm-model-routing-fallback-architecture.html"
+aliases:
+  - "/blog/articles/2026-12-21-llm-model-routing-fallback-architecture.html"
+url: "/artificial-intelligence/2026-12-21-llm-model-routing-fallback-architecture/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["LLM Routing", "Model Router", "Model Gateway", "Fallback Routing", "AI Cost Optimization"]
+categories: ["هندسة الأوامر"]
+tags: ["LLM Routing", "Model Router", "Model Gateway", "Fallback Routing", "AI Cost Optimization", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح توجيه طلبات الذكاء الاصطناعي عبر بوابة تصنف المهمة ثم تختار نموذجاً مناسباً مع مسار احتياطي ومراقبة النتائج"

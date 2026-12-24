@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "Retail Media Networks في 2026: قياس المبيعات والأثر الإضافي للحملات"
 description: "دليل عملي لفهم شبكات إعلانات التجزئة Retail Media، وقياس المبيعات المنسوبة والأثر الإضافي، واختيار اختبارات أكثر موثوقية."
-url: "/blog/articles/2026-12-21-retail-media-incrementality-measurement.html"
+aliases:
+  - "/blog/articles/2026-12-21-retail-media-incrementality-measurement.html"
+url: "/digital-marketing/2026-12-21-retail-media-incrementality-measurement/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Retail Media", "Commerce Media", "Incrementality", "Closed-Loop Measurement", "Marketing Measurement"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Retail Media", "Commerce Media", "Incrementality", "Closed-Loop Measurement", "Marketing Measurement", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة Retail Media من بيانات المتجر إلى ظهور الإعلان ثم قياس المبيعات واختبار الأثر الإضافي"

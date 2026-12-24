@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "تحسين صفحات الهبوط لزيادة التحويلات: من الزيارة إلى طلب الخدمة"
 description: "دليل عملي لتحسين صفحة الهبوط عبر وضوح العرض والعنوان والدليل والثقة والنموذج وتجربة الهاتف واختبارات التحسين."
-url: "/blog/articles/landing-page-conversion-optimization.html"
+aliases:
+  - "/blog/articles/landing-page-conversion-optimization.html"
+url: "/digital-marketing/landing-page-conversion-optimization/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Landing Page Optimization", "Conversion Rate Optimization", "CRO", "Lead Generation", "A/B Testing"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Landing Page Optimization", "Conversion Rate Optimization", "CRO", "Lead Generation", "A/B Testing", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح عناصر صفحة الهبوط التي تقود الزائر من فهم العرض إلى تنفيذ الإجراء"

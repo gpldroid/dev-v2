@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "الإعلانات المدفوعة في 2026: بناء الحملات وقياس ROAS وتقليل الهدر"
 description: "دليل عملي لتخطيط حملات Google Ads وMeta Ads، واختيار هدف التحويل والميزانية وقياس ROAS وتحسين الإنفاق بناءً على بيانات موثوقة."
-url: "/blog/articles/2026-12-21-paid-advertising-roas-guide.html"
+aliases:
+  - "/blog/articles/2026-12-21-paid-advertising-roas-guide.html"
+url: "/digital-marketing/2026-12-21-paid-advertising-roas-guide/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Paid Advertising", "Google Ads", "Meta Ads", "ROAS", "Campaign Optimization"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Paid Advertising", "Google Ads", "Meta Ads", "ROAS", "Campaign Optimization", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة الإعلان المدفوع من تحديد الهدف إلى إعداد التتبع وإطلاق الحملة وقياس العائد والتحسين"

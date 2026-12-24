@@ -2,10 +2,12 @@
 date: "2026-12-21T00:20:00+00:00"
 title: "تحليل استهلاك الذاكرة في Node.js باستخدام Heap Profiles"
 description: "دليل عملي لالتقاط Heap Profiles وتحليل نمو الذاكرة في Node.js، والتمييز بين التسرب والارتفاع الطبيعي، واختبار الإصلاح بأمان."
-url: "/blog/articles/2026-12-21-nodejs-heap-profiling-production-memory.html"
+aliases:
+  - "/blog/articles/2026-12-21-nodejs-heap-profiling-production-memory.html"
+url: "/web-development/2026-12-21-nodejs-heap-profiling-production-memory/"
 authors: ["عماد الدين لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Node.js", "Heap Profiling", "Memory Leak", "V8", "Inspector", "Production Debugging"]
+tags: ["Node.js", "Heap Profiling", "Memory Leak", "V8", "Inspector", "Production Debugging", "أدوات المطورين"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة التقاط ملف Heap Profile وتحليل الدوال الأعلى استهلاكاً ثم إعادة الاختبار"

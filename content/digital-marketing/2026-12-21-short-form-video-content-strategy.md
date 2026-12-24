@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "استراتيجية الفيديو القصير: تحويل فكرة واحدة إلى محتوى متعدد المنصات"
 description: "منهج عملي لتخطيط الفيديو القصير وكتابة الخطاف والسيناريو وإعادة إنتاج الفكرة لكل منصة وقياس الاحتفاظ والتفاعل."
-url: "/blog/articles/short-form-video-content-strategy.html"
+aliases:
+  - "/blog/articles/short-form-video-content-strategy.html"
+url: "/digital-marketing/short-form-video-content-strategy/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Short Form Video", "Video Marketing", "Reels", "YouTube Shorts", "TikTok"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Short Form Video", "Video Marketing", "Reels", "YouTube Shorts", "TikTok", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح تحويل فكرة محتوى واحدة إلى نسخ فيديو قصيرة مهيأة لمنصات مختلفة"

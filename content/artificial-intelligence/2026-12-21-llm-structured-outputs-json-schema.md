@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "Structured Outputs في تطبيقات الذكاء الاصطناعي: ضبط المخرجات باستخدام JSON Schema"
 description: "دليل عملي لاستخدام Structured Outputs وJSON Schema للتحقق من شكل إجابات LLM، ومعالجة الرفض والمخرجات الناقصة وفصل التحقق البنيوي عن صحة البيانات."
-url: "/blog/articles/2026-12-21-llm-structured-outputs-json-schema.html"
+aliases:
+  - "/blog/articles/2026-12-21-llm-structured-outputs-json-schema.html"
+url: "/artificial-intelligence/2026-12-21-llm-structured-outputs-json-schema/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["Structured Outputs", "JSON Schema", "LLM Validation", "Schema Validation", "AI Integration"]
+categories: ["هندسة الأوامر"]
+tags: ["Structured Outputs", "JSON Schema", "LLM Validation", "Schema Validation", "AI Integration", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح انتقال طلب النموذج إلى مخطط JSON ثم التحقق من البنية وقواعد العمل قبل اعتماد النتيجة"

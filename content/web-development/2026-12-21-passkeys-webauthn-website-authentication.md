@@ -2,10 +2,12 @@
 date: "2026-12-21T00:10:00+00:00"
 title: "Passkeys وWebAuthn: بناء تسجيل دخول حديث دون كلمات مرور"
 description: "شرح عملي لمفاتيح المرور وWebAuthn وعمليات التسجيل والتحقق، مع ضوابط الخادم والاسترداد والتوافق."
-url: "/blog/articles/2026-12-21-passkeys-webauthn-website-authentication.html"
+aliases:
+  - "/blog/articles/2026-12-21-passkeys-webauthn-website-authentication.html"
+url: "/web-development/2026-12-21-passkeys-webauthn-website-authentication/"
 authors: ["عماد لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["Passkeys", "WebAuthn", "FIDO2", "المصادقة", "أمن تسجيل الدخول", "Public Key Cryptography"]
+tags: ["Passkeys", "WebAuthn", "FIDO2", "المصادقة", "أمن تسجيل الدخول", "Public Key Cryptography", "أمن المواقع والتطبيقات"]
 type: blog
 draft: false
 image_alt: "رسم يوضح تسجيل الدخول بمفتاح مرور Passkey بدلاً من كلمة المرور"

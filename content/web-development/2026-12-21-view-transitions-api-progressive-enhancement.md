@@ -2,10 +2,12 @@
 date: "2026-12-21T00:20:00+00:00"
 title: "View Transitions API: انتقالات سلسة بين صفحات ومكونات الويب"
 description: "تعلم استخدام View Transitions API لتحسين التنقل وتحديث الواجهة تدريجياً، مع دعم المتصفحات واحترام تقليل الحركة."
-url: "/blog/articles/2026-12-21-view-transitions-api-progressive-enhancement.html"
+aliases:
+  - "/blog/articles/2026-12-21-view-transitions-api-progressive-enhancement.html"
+url: "/web-development/2026-12-21-view-transitions-api-progressive-enhancement/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["View Transitions API", "CSS", "JavaScript", "Progressive Enhancement", "Web Animations", "Accessibility"]
+categories: ["أدوات المطورين"]
+tags: ["View Transitions API", "CSS", "JavaScript", "Progressive Enhancement", "Web Animations", "Accessibility", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 image_alt: "توضيح انتقال بصري بين حالتين لواجهة موقع باستخدام View Transitions API"

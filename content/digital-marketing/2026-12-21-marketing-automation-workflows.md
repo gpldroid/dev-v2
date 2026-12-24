@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "أتمتة التسويق الرقمي: بناء رحلات العميل من التسجيل إلى التحويل"
 description: "دليل عملي لبناء Marketing Automation عبر تقسيم الجمهور ومحفزات السلوك ورسائل المتابعة واختبار سير العمل وقياس التحويلات."
-url: "/blog/articles/2026-12-21-marketing-automation-workflows.html"
+aliases:
+  - "/blog/articles/2026-12-21-marketing-automation-workflows.html"
+url: "/digital-marketing/2026-12-21-marketing-automation-workflows/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Marketing Automation", "Customer Journey", "Email Workflows", "Lead Nurturing", "CRM"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Marketing Automation", "Customer Journey", "Email Workflows", "Lead Nurturing", "CRM", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح رحلة أتمتة التسويق من موافقة الاشتراك إلى التقسيم ورسائل المتابعة ثم قياس التحويل"

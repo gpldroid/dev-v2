@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "Marketing Mix Modeling: قياس أثر القنوات وتوزيع ميزانية التسويق بذكاء"
 description: "تعرف إلى Marketing Mix Modeling وMMM، وكيف تستخدم بيانات المبيعات والإنفاق والعوامل الخارجية لتقدير مساهمة القنوات وبناء سيناريوهات لتوزيع الميزانية."
-url: "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html"
+aliases:
+  - "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html"
+url: "/digital-marketing/2026-12-21-marketing-mix-modeling-budget-allocation/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Marketing Mix Modeling", "Media Mix Modeling", "MMM", "Budget Allocation", "Marketing Measurement"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Marketing Mix Modeling", "Media Mix Modeling", "MMM", "Budget Allocation", "Marketing Measurement", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مراحل Marketing Mix Modeling من جمع بيانات المبيعات والإنفاق إلى بناء النموذج وتحليل العائد واقتراح توزيع الميزانية"

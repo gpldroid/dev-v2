@@ -2,10 +2,12 @@
 date: "2026-12-21T00:05:00+00:00"
 title: "Model Context Protocol (MCP): ربط أدوات المطورين بالمساعدات الذكية بأمان"
 description: "افهم بنية MCP والعميل والخادم والأدوات والموارد، ثم صمم اتصالاً محدود الصلاحيات مع مراجعة الأوامر ومخاطر الثقة."
-url: "/blog/articles/2026-12-21-model-context-protocol-developer-workflows.html"
+aliases:
+  - "/blog/articles/2026-12-21-model-context-protocol-developer-workflows.html"
+url: "/web-development/2026-12-21-model-context-protocol-developer-workflows/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["MCP", "Model Context Protocol", "AI Agents", "Developer Tools", "أمن التطبيقات", "تكامل الأدوات"]
+tags: ["MCP", "Model Context Protocol", "AI Agents", "Developer Tools", "أمن التطبيقات", "تكامل الأدوات", "أدوات المطورين"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح ربط المساعد الذكي بأدوات المطور عبر MCP"
