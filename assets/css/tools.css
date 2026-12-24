@@ -77,3 +77,91 @@
 .tool-format-options .tool-field{min-width:0}
 .tool-format-options select{width:100%;min-width:0}
 @media(max-width:640px){.tool-format-options{grid-template-columns:1fr;gap:.55rem}}
+
+
+/* Editorial rhythm for individual tool pages; inherits the site's Tajawal typography. */
+.tool-article-page .content {
+  font-family: inherit;
+  line-height: 1.95;
+}
+.tool-article-page .content p {
+  max-width: 72ch;
+  margin: 0 auto 1.2rem;
+  color: var(--text-secondary, #e8e8e8);
+  font-size: clamp(.98rem, .94rem + .18vw, 1.06rem);
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+.tool-article-page .content p:last-child {
+  margin-bottom: 0;
+}
+.tool-article-page .tool-guide {
+  width: min(900px, calc(100% - 2rem));
+  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+  padding: clamp(1.25rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--brand-line, rgba(212,175,55,.22));
+  border-radius: 18px;
+  background: var(--brand-surface, #101010);
+  font-family: inherit;
+  line-height: 1.95;
+}
+.tool-article-page .tool-guide > p {
+  max-width: 72ch;
+  margin: 0 auto 1.2rem;
+  color: var(--text-secondary, #e8e8e8);
+  font-size: clamp(.98rem, .94rem + .18vw, 1.06rem);
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+.tool-article-page .tool-guide h2 {
+  margin: 0 0 1.35rem;
+  font-size: clamp(1.4rem, 1.15rem + .8vw, 1.8rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.tool-article-page .tool-guide h3 {
+  margin: 2rem 0 .8rem;
+  font-size: clamp(1.12rem, 1rem + .35vw, 1.3rem);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.tool-article-page .tool-guide h4 {
+  margin: 1.35rem 0 .55rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+.tool-article-page .tool-guide ol,
+.tool-article-page .tool-guide ul {
+  max-width: 72ch;
+  margin: 0 auto 1.35rem;
+  padding-inline-start: 1.5rem;
+}
+.tool-article-page .tool-guide li {
+  margin: 0 0 .7rem;
+  padding-inline-start: .25rem;
+  color: var(--text-secondary, #e8e8e8);
+  line-height: 1.9;
+}
+.tool-article-page .tool-guide li:last-child {
+  margin-bottom: 0;
+}
+.tool-article-page .tool-guide a {
+  text-decoration: underline;
+  text-decoration-color: rgba(212,175,55,.5);
+  text-underline-offset: .2em;
+}
+@media (max-width: 600px) {
+  .tool-article-page .tool-guide {
+    width: 100%;
+    padding: 1.15rem 1rem;
+    border-radius: 14px;
+  }
+  .tool-article-page .content p,
+  .tool-article-page .tool-guide > p {
+    font-size: .97rem;
+    line-height: 1.9;
+  }
+  .tool-article-page .tool-guide h3 {
+    margin-top: 1.65rem;
+  }
+}
