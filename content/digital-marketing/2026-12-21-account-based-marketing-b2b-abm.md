@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "التسويق القائم على الحسابات ABM: خطة عملية لاستهداف عملاء B2B ذوي القيمة العالية"
 description: "تعرف إلى Account-Based Marketing وكيف تختار الحسابات المستهدفة وتنسق التسويق والمبيعات وتصمم محتوى مخصصاً وتقيس أثر الحملات على خط المبيعات."
-url: "/blog/articles/2026-12-21-account-based-marketing-b2b-abm.html"
+aliases:
+  - "/blog/articles/2026-12-21-account-based-marketing-b2b-abm.html"
+url: "/digital-marketing/2026-12-21-account-based-marketing-b2b-abm/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Account-Based Marketing", "ABM", "B2B Marketing", "Buying Committee", "Lead Generation"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Account-Based Marketing", "ABM", "B2B Marketing", "Buying Committee", "Lead Generation", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح استراتيجية ABM من اختيار الحسابات المستهدفة إلى فهم لجنة الشراء وتخصيص المحتوى وقياس فرص المبيعات"

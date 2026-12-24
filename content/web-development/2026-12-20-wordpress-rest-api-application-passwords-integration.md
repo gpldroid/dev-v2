@@ -2,10 +2,12 @@
 date: "2026-12-20T00:23:00+00:00"
 title: "ربط WordPress REST API باستخدام Application Passwords بأمان"
 description: "أنشئ بيانات اعتماد مستقلة وقابلة للإلغاء للتكاملات، واستخدم HTTPS وBasic Auth وصلاحيات محدودة لاستهلاك WordPress REST API."
-url: "/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html"
+aliases:
+  - "/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html"
+url: "/web-development/2026-12-20-wordpress-rest-api-application-passwords-integration/"
 authors: ["عماد لمراني"]
 categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress REST API", "Application Passwords", "API Authentication", "HTTPS", "Integration", "Security"]
+tags: ["WordPress REST API", "Application Passwords", "API Authentication", "HTTPS", "Integration", "Security", "إدارة المحتوى والمنصات"]
 type: blog
 draft: false
 ---

@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "وكلاء البرمجة بالذكاء الاصطناعي: سير عمل آمن لمراجعة الكود ودمجه"
 description: "تعلم استخدام Coding Agents في المستودعات البرمجية مع تحديد نطاق المهمة والصلاحيات والاختبارات ومراجعة Pull Requests قبل الدمج."
-url: "/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html"
+aliases:
+  - "/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html"
+url: "/artificial-intelligence/2026-12-21-ai-coding-agents-safe-workflow/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["Coding Agents", "AI Coding", "Software Engineering", "Pull Requests", "Secure Development"]
+categories: ["هندسة الأوامر"]
+tags: ["Coding Agents", "AI Coding", "Software Engineering", "Pull Requests", "Secure Development", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة وكيل البرمجة من وصف المهمة إلى فرع مستقل واختبارات ومراجعة بشرية ثم الدمج"

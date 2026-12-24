@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "بروتوكول A2A: كيف تتواصل وكلاء الذكاء الاصطناعي وتتعاون بأمان؟"
 description: "شرح عملي لبروتوكول Agent2Agent ‏(A2A)، وAgent Cards والمهام طويلة التشغيل والبث والمصادقة، مع توضيح الفرق بين A2A وMCP."
-url: "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html"
+aliases:
+  - "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html"
+url: "/artificial-intelligence/2026-12-21-ai-a2a-agent-interoperability-guide/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["A2A Protocol", "Agent2Agent", "AI Agents", "Agent Interoperability", "MCP"]
+categories: ["هندسة الأوامر"]
+tags: ["A2A Protocol", "Agent2Agent", "AI Agents", "Agent Interoperability", "MCP", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح اكتشاف وكيل ذكاء اصطناعي لوكيل آخر عبر بطاقة Agent Card ثم إرسال مهمة ومتابعة نتيجتها عبر A2A"

@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "وكلاء الذكاء الاصطناعي AI Agents: متى تستخدمهم وكيف تضبط صلاحياتهم؟"
 description: "شرح عملي لوكلاء الذكاء الاصطناعي والفرق بينهم وبين روبوتات المحادثة وسير العمل، مع الأدوات والذاكرة والموافقات وحدود التنفيذ."
-url: "/blog/articles/ai-agents-practical-guide.html"
+aliases:
+  - "/blog/articles/ai-agents-practical-guide.html"
+url: "/artificial-intelligence/ai-agents-practical-guide/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["AI Agents", "وكلاء الذكاء الاصطناعي", "Agentic Workflows", "Function Calling", "Human Approval"]
+categories: ["هندسة الأوامر"]
+tags: ["AI Agents", "وكلاء الذكاء الاصطناعي", "Agentic Workflows", "Function Calling", "Human Approval", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة وكيل الذكاء الاصطناعي من فهم المهمة إلى اختيار أداة ثم التحقق من النتيجة"

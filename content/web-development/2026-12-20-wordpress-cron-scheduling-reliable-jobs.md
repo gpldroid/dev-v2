@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "إدارة WP-Cron وجدولة المهام في WordPress باستخدام System Cron"
 description: "أنشئ أحداثاً مجدولة دون تكرار، واستخدم wp_next_scheduled وWP-CLI، وانقل التنفيذ إلى System Cron للمهام الحساسة للوقت."
-url: "/blog/articles/2026-12-20-wordpress-cron-scheduling-reliable-jobs.html"
+aliases:
+  - "/blog/articles/2026-12-20-wordpress-cron-scheduling-reliable-jobs.html"
+url: "/web-development/2026-12-20-wordpress-cron-scheduling-reliable-jobs/"
 authors: ["عماد لمراني"]
 categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "WP-Cron", "System Cron", "WP-CLI", "Scheduling", "Action Scheduler"]
+tags: ["WordPress", "WP-Cron", "System Cron", "WP-CLI", "Scheduling", "Action Scheduler", "إدارة المحتوى والمنصات"]
 type: blog
 draft: false
 ---

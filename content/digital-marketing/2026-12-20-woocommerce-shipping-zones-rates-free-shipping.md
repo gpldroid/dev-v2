@@ -2,10 +2,12 @@
 date: "2026-12-20T00:01:00+00:00"
 title: "إعداد مناطق الشحن في WooCommerce وحساب الأسعار المجانية والثابتة"
 description: "أنشئ Shipping Zones مرتبة حسب الموقع، واضبط Flat Rate وFree Shipping وفئات الشحن، ثم اختبر عناوين العملاء قبل إطلاق المتجر."
-url: "/blog/articles/2026-12-20-woocommerce-shipping-zones-rates-free-shipping.html"
+aliases:
+  - "/blog/articles/2026-12-20-woocommerce-shipping-zones-rates-free-shipping.html"
+url: "/digital-marketing/2026-12-20-woocommerce-shipping-zones-rates-free-shipping/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Shipping Zones", "Flat Rate Shipping", "Free Shipping", "Checkout", "Ecommerce Operations"]
+tags: ["WooCommerce", "Shipping Zones", "Flat Rate Shipping", "Free Shipping", "Checkout", "Ecommerce Operations", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---

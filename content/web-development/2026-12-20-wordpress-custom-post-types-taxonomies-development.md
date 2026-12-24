@@ -2,10 +2,12 @@
 date: "2026-12-20T00:55:00+00:00"
 title: "بناء Custom Post Types وTaxonomies مخصصة في WordPress"
 description: "سجل أنواع المحتوى والتصنيفات باستخدام register_post_type وregister_taxonomy، واضبط REST API والقوالب والصلاحيات وروابط الأرشيف."
-url: "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html"
+aliases:
+  - "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html"
+url: "/web-development/2026-12-20-wordpress-custom-post-types-taxonomies-development/"
 authors: ["عماد لمراني"]
 categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Custom Post Types", "Custom Taxonomies", "register_post_type", "register_taxonomy", "REST API"]
+tags: ["WordPress", "Custom Post Types", "Custom Taxonomies", "register_post_type", "register_taxonomy", "REST API", "إدارة المحتوى والمنصات"]
 type: blog
 draft: false
 ---

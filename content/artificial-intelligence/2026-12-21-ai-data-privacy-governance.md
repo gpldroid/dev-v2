@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "حماية البيانات والخصوصية عند استخدام أدوات الذكاء الاصطناعي"
 description: "دليل عملي لتقليل مخاطر مشاركة البيانات مع أدوات الذكاء الاصطناعي عبر التصنيف وتقليل البيانات والصلاحيات وسياسات الاحتفاظ والمراجعة."
-url: "/blog/articles/ai-data-privacy-governance.html"
+aliases:
+  - "/blog/articles/ai-data-privacy-governance.html"
+url: "/artificial-intelligence/ai-data-privacy-governance/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["AI Privacy", "Data Governance", "حماية البيانات", "Data Minimization", "AI Security"]
+categories: ["هندسة الأوامر"]
+tags: ["AI Privacy", "Data Governance", "حماية البيانات", "Data Minimization", "AI Security", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح بوابات حماية البيانات قبل إرسالها إلى أداة ذكاء اصطناعي وبعد استلام المخرجات"

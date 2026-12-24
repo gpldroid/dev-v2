@@ -2,10 +2,12 @@
 date: "2026-12-20T00:32:00+00:00"
 title: "تصميم شبكة WordPress Multisite وإعداد المواقع الفرعية"
 description: "قارن Subdomains وSubdirectories، وافهم مشاركة الملفات والمستخدمين والإضافات، وخطط DNS والصلاحيات والنسخ الاحتياطي قبل إنشاء الشبكة."
-url: "/blog/articles/2026-12-20-wordpress-multisite-network-architecture-setup.html"
+aliases:
+  - "/blog/articles/2026-12-20-wordpress-multisite-network-architecture-setup.html"
+url: "/web-development/2026-12-20-wordpress-multisite-network-architecture-setup/"
 authors: ["عماد لمراني"]
 categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress Multisite", "Network Admin", "Subdomains", "Subdirectories", "WordPress Architecture", "CMS"]
+tags: ["WordPress Multisite", "Network Admin", "Subdomains", "Subdirectories", "WordPress Architecture", "CMS", "إدارة المحتوى والمنصات"]
 type: blog
 draft: false
 ---

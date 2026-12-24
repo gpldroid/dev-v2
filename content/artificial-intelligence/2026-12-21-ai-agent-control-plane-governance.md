@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "البنية التشغيلية لوكلاء الذكاء الاصطناعي: بناء Control Plane للحوكمة والمراقبة"
 description: "تعرف إلى طبقات التحكم في منظومات AI Agents: سجل الوكلاء والهويات والسياسات والتشغيل والموافقات البشرية والتدقيق قبل التوسع إلى الإنتاج."
-url: "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html"
+aliases:
+  - "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html"
+url: "/artificial-intelligence/2026-12-21-ai-agent-control-plane-governance/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["Agentic AI", "AI Control Plane", "AI Governance", "Agent Registry", "Runtime Security"]
+categories: ["هندسة الأوامر"]
+tags: ["Agentic AI", "AI Control Plane", "AI Governance", "Agent Registry", "Runtime Security", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط معماري يوضح طبقة التحكم المركزية التي تربط سجل الوكلاء بالهوية والسياسات والتشغيل والمراقبة والمراجعة البشرية"

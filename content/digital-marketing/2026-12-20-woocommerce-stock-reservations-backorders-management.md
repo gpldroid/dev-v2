@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "إدارة مخزون WooCommerce وHold Stock وBackorders دون Overselling"
 description: "اضبط Stock Management وHold Stock وLow Stock Threshold وBackorders، وافهم حجز المخزون للطلبات المعلقة واختبر تقارير المخزون."
-url: "/blog/articles/2026-12-20-woocommerce-stock-reservations-backorders-management.html"
+aliases:
+  - "/blog/articles/2026-12-20-woocommerce-stock-reservations-backorders-management.html"
+url: "/digital-marketing/2026-12-20-woocommerce-stock-reservations-backorders-management/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Inventory", "Hold Stock", "Backorders", "Stock Management", "Overselling"]
+tags: ["WooCommerce", "Inventory", "Hold Stock", "Backorders", "Stock Management", "Overselling", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---
