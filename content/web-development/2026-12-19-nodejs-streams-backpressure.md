@@ -2,10 +2,12 @@
 date: "2026-12-19T11:00:00+00:00"
 title: "استخدام Streams في Node.js دون استنزاف الذاكرة"
 description: "تعلم قراءة وكتابة البيانات تدريجياً باستخدام Node.js Streams، وفهم Backpressure والأخطاء وإدارة تدفق الملفات."
-url: "/blog/articles/2026-12-19-nodejs-streams-backpressure.html"
+aliases:
+  - "/blog/articles/2026-12-19-nodejs-streams-backpressure.html"
+url: "/web-development/2026-12-19-nodejs-streams-backpressure/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["Node.js", "Streams", "Backpressure", "File Handling", "JavaScript", "Performance"]
+categories: ["أدوات المطورين"]
+tags: ["Node.js", "Streams", "Backpressure", "File Handling", "JavaScript", "Performance", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,10 @@ draft: false
 type: blog
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["IDOR", "Authorization", "Access Control", "API Security", "OWASP"]
-url: "/blog/articles/2026-12-19-preventing-id-or-id-authorization-flaws/"
+tags: ["IDOR", "Authorization", "Access Control", "API Security", "OWASP", "أمن المواقع والتطبيقات"]
+aliases:
+  - "/blog/articles/2026-12-19-preventing-id-or-id-authorization-flaws/"
+url: "/web-development/2026-12-19-preventing-id-or-id-authorization-flaws/"
 ---
 
 تظهر ثغرات **IDOR** (Insecure Direct Object Reference) عندما يعتمد التطبيق على معرّف يرسله العميل للوصول إلى سجل، من دون التحقق من أن المستخدم الحالي يملك صلاحية تنفيذ العملية على ذلك السجل. قد يكون المعرّف رقمياً متسلسلاً أو UUID؛ تغييره أو تعقيده لا يعوّض التفويض الصحيح.

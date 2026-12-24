@@ -2,10 +2,12 @@
 date: "2026-12-20T00:06:00+00:00"
 title: "تحليل JavaScript وCSS غير المستخدم باستخدام Chrome DevTools Coverage"
 description: "سجّل تغطية الشيفرة في Chrome DevTools، وحدد الموارد ذات البايتات غير المستخدمة، ثم قرر ما يمكن تقسيمه أو حذفه بأمان."
-url: "/blog/articles/2026-12-20-chrome-devtools-coverage-unused-code-audit.html"
+aliases:
+  - "/blog/articles/2026-12-20-chrome-devtools-coverage-unused-code-audit.html"
+url: "/web-development/2026-12-20-chrome-devtools-coverage-unused-code-audit/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Coverage", "JavaScript", "CSS", "Code Splitting", "Web Performance"]
+tags: ["Chrome DevTools", "Coverage", "JavaScript", "CSS", "Code Splitting", "Web Performance", "أدوات المطورين"]
 type: blog
 draft: false
 ---

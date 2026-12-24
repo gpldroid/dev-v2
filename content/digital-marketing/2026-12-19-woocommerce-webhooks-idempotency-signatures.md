@@ -2,10 +2,12 @@
 date: "2026-12-19T09:10:00+00:00"
 title: "تأمين Webhooks في WooCommerce ومنع معالجة الطلب مرتين"
 description: "تحقق من توقيع Webhooks في WooCommerce، وصمم استقبالاً آمناً قابلاً لإعادة المحاولة مع Idempotency وسجل تسليم واضح."
-url: "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html"
+aliases:
+  - "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html"
+url: "/digital-marketing/2026-12-19-woocommerce-webhooks-idempotency-signatures/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Webhooks", "HMAC", "Idempotency", "Order Processing", "Ecommerce Integrations"]
+tags: ["WooCommerce", "Webhooks", "HMAC", "Idempotency", "Order Processing", "Ecommerce Integrations", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---

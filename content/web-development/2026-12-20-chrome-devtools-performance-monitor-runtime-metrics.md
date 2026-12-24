@@ -2,10 +2,12 @@
 date: "2026-12-20T00:50:00+00:00"
 title: "مراقبة CPU وDOM وJavaScript في Chrome DevTools Performance Monitor"
 description: "استخدم Performance Monitor لقياس CPU وJS heap وعقد DOM ومستمعات الأحداث وعمليات Layout أثناء التفاعل والتنقل."
-url: "/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html"
+aliases:
+  - "/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html"
+url: "/web-development/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Performance Monitor", "CPU Usage", "DOM Nodes", "JavaScript Heap", "Runtime Performance"]
+tags: ["Chrome DevTools", "Performance Monitor", "CPU Usage", "DOM Nodes", "JavaScript Heap", "Runtime Performance", "أدوات المطورين"]
 type: blog
 draft: false
 ---

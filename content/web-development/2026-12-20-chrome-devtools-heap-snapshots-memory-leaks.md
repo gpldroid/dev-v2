@@ -2,10 +2,12 @@
 date: "2026-12-20T00:35:00+00:00"
 title: "تشخيص تسرب الذاكرة في JavaScript باستخدام Chrome DevTools Heap Snapshots"
 description: "قارن Heap Snapshots وتتبع Detached DOM وAllocation Timeline لتحديد المراجع التي تمنع تحرير الذاكرة في تطبيقات الويب."
-url: "/blog/articles/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.html"
+aliases:
+  - "/blog/articles/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.html"
+url: "/web-development/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Heap Snapshot", "Memory Leak", "JavaScript Heap", "Detached DOM", "Performance"]
+tags: ["Chrome DevTools", "Heap Snapshot", "Memory Leak", "JavaScript Heap", "Detached DOM", "Performance", "أدوات المطورين"]
 type: blog
 draft: false
 ---

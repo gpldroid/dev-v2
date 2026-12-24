@@ -2,10 +2,12 @@
 date: "2026-12-19T16:00:00+00:00"
 title: "تشخيص سلسلة شهادات TLS باستخدام OpenSSL"
 description: "افحص شهادة TLS واسم النطاق وSNI وسلسلة الثقة وتاريخ الانتهاء باستخدام openssl s_client، وحدد هل الخلل في الشهادة الطرفية أم الشهادات الوسيطة أم الخادم الأصلي."
-url: "/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.html"
+aliases:
+  - "/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.html"
+url: "/web-development/2026-12-19-tls-certificate-chain-openssl-diagnostics/"
 authors: ["عماد لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["TLS", "OpenSSL", "Certificate Chain", "X.509", "SNI", "HTTPS", "Security"]
+tags: ["TLS", "OpenSSL", "Certificate Chain", "X.509", "SNI", "HTTPS", "Security", "أمن المواقع والتطبيقات"]
 type: blog
 draft: false
 ---

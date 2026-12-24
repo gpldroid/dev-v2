@@ -6,8 +6,10 @@ draft: false
 type: blog
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["SSRF", "Server Side Request Forgery", "Network Security", "OWASP", "API Security"]
-url: "/blog/articles/2026-12-19-ssrf-prevention-server-side-requests/"
+tags: ["SSRF", "Server Side Request Forgery", "Network Security", "OWASP", "API Security", "أمن المواقع والتطبيقات"]
+aliases:
+  - "/blog/articles/2026-12-19-ssrf-prevention-server-side-requests/"
+url: "/web-development/2026-12-19-ssrf-prevention-server-side-requests/"
 ---
 
 تظهر ثغرة **SSRF** عندما يقبل الخادم عنواناً يتحكم به المستخدم ثم ينفذ طلباً نيابة عنه. قد يستغل المهاجم ذلك للوصول إلى خدمات داخلية أو بيانات اعتماد بيئة التشغيل أو واجهات إدارة غير مكشوفة للإنترنت.

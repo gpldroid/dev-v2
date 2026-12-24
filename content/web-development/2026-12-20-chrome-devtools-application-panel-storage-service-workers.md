@@ -2,10 +2,12 @@
 date: "2026-12-20T00:00:00+00:00"
 title: "استخدام Chrome DevTools Application لفحص Storage وService Workers"
 description: "افحص Cookies وLocal Storage وIndexedDB وCache Storage وWeb App Manifest، وشخّص Service Workers وبيانات الموقع دون حذف جلسات مهمة."
-url: "/blog/articles/2026-12-20-chrome-devtools-application-panel-storage-service-workers.html"
+aliases:
+  - "/blog/articles/2026-12-20-chrome-devtools-application-panel-storage-service-workers.html"
+url: "/web-development/2026-12-20-chrome-devtools-application-panel-storage-service-workers/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Application Panel", "Service Workers", "Local Storage", "IndexedDB", "PWA"]
+tags: ["Chrome DevTools", "Application Panel", "Service Workers", "Local Storage", "IndexedDB", "PWA", "أدوات المطورين"]
 type: blog
 draft: false
 ---

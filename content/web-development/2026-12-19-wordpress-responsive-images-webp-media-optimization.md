@@ -2,10 +2,12 @@
 date: "2026-12-19T09:30:00+00:00"
 title: "تحسين صور WordPress باستخدام WebP وsrcset وأحجام responsive"
 description: "نظم أحجام الصور في WordPress، واستخدم srcset وsizes وWebP مع أبعاد واضحة وAlt Text وتحميل مناسب لتحسين الأداء دون إفساد جودة العرض."
-url: "/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.html"
+aliases:
+  - "/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.html"
+url: "/web-development/2026-12-19-wordpress-responsive-images-webp-media-optimization/"
 authors: ["عماد لمراني"]
 categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Responsive Images", "srcset", "sizes", "WebP", "Media Library", "Image Optimization"]
+tags: ["WordPress", "Responsive Images", "srcset", "sizes", "WebP", "Media Library", "Image Optimization", "إدارة المحتوى والمنصات"]
 type: blog
 draft: false
 ---

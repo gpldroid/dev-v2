@@ -2,10 +2,12 @@
 date: "2026-12-20T00:31:00+00:00"
 title: "إعداد سجلات CAA لتقييد جهات إصدار شهادات TLS"
 description: "استخدم DNS CAA لتحديد Certificate Authorities المسموح لها بإصدار الشهادات، وافحص inherited CAA وسلاسل CNAME قبل تغيير السجلات."
-url: "/blog/articles/2026-12-20-caa-dns-record-certificate-issuance-controls.html"
+aliases:
+  - "/blog/articles/2026-12-20-caa-dns-record-certificate-issuance-controls.html"
+url: "/web-development/2026-12-20-caa-dns-record-certificate-issuance-controls/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["CAA Record", "DNS", "TLS", "Certificate Authority", "Cloudflare", "HTTPS Security"]
+tags: ["CAA Record", "DNS", "TLS", "Certificate Authority", "Cloudflare", "HTTPS Security", "الاستضافة والنطاقات والبنية التحتية"]
 type: blog
 draft: false
 ---

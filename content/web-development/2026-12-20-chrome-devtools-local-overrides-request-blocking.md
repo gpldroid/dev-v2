@@ -2,10 +2,12 @@
 date: "2026-12-20T00:35:00+00:00"
 title: "اختبار الواجهات وواجهات API باستخدام Chrome DevTools Local Overrides"
 description: "استخدم Local Overrides لمحاكاة استجابات API وتعديل رؤوس HTTP محلياً، وRequest Blocking وThrottling لاختبار حالات الفشل والبطء."
-url: "/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html"
+aliases:
+  - "/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html"
+url: "/web-development/2026-12-20-chrome-devtools-local-overrides-request-blocking/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Local Overrides", "Request Blocking", "API Mocking", "Network Testing", "Frontend Debugging"]
+tags: ["Chrome DevTools", "Local Overrides", "Request Blocking", "API Mocking", "Network Testing", "Frontend Debugging", "أدوات المطورين"]
 type: blog
 draft: false
 ---
