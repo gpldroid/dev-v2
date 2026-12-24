@@ -22,6 +22,7 @@ fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/standalone.js" "${DEST}/pret
 fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/plugins/html.js" "${DEST}/prettier/plugins/html.js" 10000
 fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/plugins/postcss.js" "${DEST}/prettier/plugins/postcss.js" 10000
 fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/plugins/babel.js" "${DEST}/prettier/plugins/babel.js" 10000
+fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/plugins/estree.js" "${DEST}/prettier/plugins/estree.js" 10000
 fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/plugins/typescript.js" "${DEST}/prettier/plugins/typescript.js" 10000
 fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/plugins/markdown.js" "${DEST}/prettier/plugins/markdown.js" 10000
 fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/plugins/yaml.js" "${DEST}/prettier/plugins/yaml.js" 10000
@@ -31,7 +32,7 @@ fetch "https://cdn.jsdelivr.net/npm/terser@5.43.1/dist/bundle.min.js" "${DEST}/t
 fetch "https://cdn.jsdelivr.net/npm/decap-cms@3.20.0/dist/decap-cms.js" "${DEST}/decap-cms.js" 100000
 cat > "${DEST}/DEPENDENCIES.txt" <<'LOCK'
 PDF.js 3.11.174
-Prettier 3.10.3 (standalone, html, postcss, babel, typescript, markdown, yaml plugins)
+Prettier 3.10.3 (standalone, html, postcss, babel, estree, typescript, markdown, yaml plugins)
 Terser 5.43.1
 Decap CMS 3.19.0
 Browser libraries are downloaded at build time and served locally.
