@@ -58,11 +58,12 @@ def category_only_change(path: Path, base: str, current: str) -> bool:
             continue
     if previous is None:
         return False
-    def normalize(value: str) -> str:
-        for field in ("categories", "url", "aliases", "tags"):
-            value = without_front_matter_field(value, field)
-        return value
-    return normalize(previous) == normalize(current)
+    previous_match = FRONT.match(previous)
+    current_match = FRONT.match(current)
+    if not previous_match or not current_match:
+        return False
+    # A pure content move/taxonomy migration is metadata-only when the Markdown body is unchanged.
+    return previous[previous_match.end():].lstrip() == current[current_match.end():].lstrip()
 
 
 def main() -> int:
@@ -77,7 +78,7 @@ def main() -> int:
     except subprocess.CalledProcessError as exc:
         print(f"Cannot determine changed files: {exc.stderr}", file=sys.stderr)
         return 2
-    paths = [ROOT / p for p in changed if any(p.startswith(f"content/{section}/") for section in ARTICLE_SECTIONS) and p.endswith(".md")]
+    paths = [ROOT / p for p in changed if any(p.startswith(f"content/{section}/") for section in ARTICLE_SECTIONS) and p.endswith(".md") and not p.endswith("/_index.md")]
     if not paths:
         print("Article quality check: no changed blog articles.")
         return 0

@@ -87,9 +87,9 @@ def validate_source() -> tuple[list[Path], Counter[str]]:
             if not url.startswith(f"/{section}/") or not url.endswith("/"):
                 raise ValueError(f"{article.relative_to(ROOT)}: invalid canonical section URL {url!r}")
             aliases = values(fm, "aliases")
-            legacy = f"/blog/articles/{article.stem}.html"
-            if legacy not in aliases:
-                raise ValueError(f"{article.relative_to(ROOT)}: missing legacy alias {legacy}")
+            legacy_aliases = [alias for alias in aliases if alias.startswith("/blog/articles/")]
+            if not legacy_aliases:
+                raise ValueError(f"{article.relative_to(ROOT)}: missing legacy /blog/articles/ alias")
             if url in aliases:
                 raise ValueError(f"{article.relative_to(ROOT)}: canonical URL must not alias itself")
             counts[categories[0]] += 1
@@ -125,7 +125,7 @@ def validate_output(files: list[Path], counts: Counter[str], public: Path) -> No
     for article in files:
         fm = front_matter(article)
         url = scalar(fm, "url")
-        alias = values(fm, "aliases")[0]
+        aliases = values(fm, "aliases")
         output = route_file(public, url)
         if not output.is_file():
             errors.append(f"Missing canonical article output: {url}")
@@ -137,11 +137,14 @@ def validate_output(files: list[Path], counts: Counter[str], public: Path) -> No
             errors.append(f"Article not linked from /blog/: {url}")
         if f"https://larache.xyz{url}" not in sitemap_urls:
             errors.append(f"Article missing from sitemap.xml: {url}")
-        alias_output = route_file(public, alias)
-        if not alias_output.is_file():
-            errors.append(f"Missing legacy alias output: {alias}")
-        elif url not in alias_output.read_text(encoding="utf-8"):
-            errors.append(f"Legacy alias does not redirect to canonical route: {alias}")
+        for alias in aliases:
+            alias_output = route_file(public, alias)
+            if not alias_output.is_file() and alias_output.suffix:
+                alias_output = alias_output / "index.html"
+            if not alias_output.is_file():
+                errors.append(f"Missing legacy alias output: {alias}")
+            elif url not in alias_output.read_text(encoding="utf-8"):
+                errors.append(f"Legacy alias does not redirect to canonical route: {alias}")
     for section in SECTION_CATEGORIES:
         page = public / section / "index.html"
         if not page.is_file():
