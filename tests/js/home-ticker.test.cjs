@@ -5,25 +5,35 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("homepage ticker is a dedicated Hugo component with measured seamless motion", () => {
+test("homepage news ticker is fully removed without stale asset references", () => {
   const home = read("layouts/home.html");
   const head = read("layouts/partials/head.html");
   const scripts = read("layouts/partials/scripts.html");
-  const partial = read("layouts/partials/news-stream.html");
-  const css = read("assets/css/news-stream.css");
-  const js = read("assets/js/news-stream.js");
-  assert.match(home, /partial "news-stream\.html"/);
-  assert.match(head, /news-stream\.css/);
-  assert.match(scripts, /news-stream\.js/);
-  assert.match(partial, /\.RegularPagesRecursive/);
-  assert.match(partial, /range first 12 \$articles/);
-  assert.match(css, /@keyframes newsStreamTravel/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(js, /getBoundingClientRect\(\)\.width/);
-  assert.match(js, /--news-stream-distance/);
-  assert.match(js, /ResizeObserver/);
-  assert.match(js, /prefers-reduced-motion: reduce/);
+  assert.doesNotMatch(home, /news-stream/);
+  assert.doesNotMatch(head, /news-stream/);
+  assert.doesNotMatch(scripts, /news-stream/);
+  for (const asset of [
+    "layouts/partials/news-stream.html",
+    "assets/css/news-stream.css",
+    "assets/js/news-stream.js"
+  ]) {
+    assert.equal(fs.existsSync(path.join(__dirname, "../..", asset)), false, asset + " should be deleted");
+  }
 });
+
+test("book pages expose their cover as visible artwork and share metadata", () => {
+  const single = read("layouts/books/single.html");
+  const seo = read("layouts/partials/seo.html");
+  const header = read("layouts/partials/header.html");
+  assert.match(single, /\.Params\.cover\s*\|\s*default\s*\.Params\.image/);
+  assert.match(seo, /"@type" "Book"/);
+  assert.match(seo, /"image" \$bookImage/);
+  assert.match(seo, /"@type" "Organization"/);
+  assert.match(seo, /"logo" \(dict "@type" "ImageObject"/);
+  assert.match(seo, /summary_large_image/);
+  assert.match(header, /class="brand-name">\{\{ site\.Title \}\}/);
+});
+
 test("homepage article discovery reuses the standard article card and chronological Hugo order", () => {
   const home = read("layouts/home.html");
   assert.match(home, /\$featuredArticles := \.RegularPagesRecursive\.ByDate/);
