@@ -106,6 +106,9 @@ jobs:
           path: |
             public/index.html
             public/book-chapters/book-02-ai-practical-guide/chapter-08/index.html
+            public/books/cinema-prompts/index.html
+            public/books/photography-prompts/index.html
+            public/books/design-architecture-prompts/index.html
           if-no-files-found: warn
 
       - name: Validate generated JSON-LD structured data
