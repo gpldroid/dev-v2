@@ -17,7 +17,7 @@ categories: ["PROMPTS", "السينما وصناعة الأفلام"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
 pdf_pending: false
 pdf_file: "/books/pdf/cinema-prompts.pdf"
-pages: 21
+pages: 24
 allow_download: true
 allow_embed: true
 ---
