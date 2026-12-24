@@ -1,0 +1,1 @@
+PDF batch build trigger; source files are maintained in the adjacent book and chapter paths.
