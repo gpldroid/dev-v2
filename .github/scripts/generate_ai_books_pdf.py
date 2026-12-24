@@ -64,12 +64,13 @@ styles = getSampleStyleSheet()
 styles.add(ParagraphStyle(name="ArabicBody", fontName="NotoArabic", fontSize=10, leading=17, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=6, wordWrap="RTL"))
 styles.add(ParagraphStyle(name="ArabicH1", fontName="NotoArabic-Bold", fontSize=20, leading=28, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=13, spaceAfter=10, keepWithNext=True))
 styles.add(ParagraphStyle(name="ArabicH2", fontName="NotoArabic-Bold", fontSize=14, leading=21, alignment=TA_RIGHT, textColor=colors.HexColor("#155C91"), spaceBefore=11, spaceAfter=6, keepWithNext=True))
+styles.add(ParagraphStyle(name="ArabicH2TOC", parent=styles["ArabicH2"]))
 styles.add(ParagraphStyle(name="ArabicH3", fontName="NotoArabic-Bold", fontSize=12, leading=18, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=8, spaceAfter=5, keepWithNext=True))
 styles.add(ParagraphStyle(name="ArabicSmall", fontName="NotoArabic", fontSize=8, leading=12, alignment=TA_RIGHT, textColor=colors.HexColor("#30465A")))
 styles.add(ParagraphStyle(name="ArabicCover", fontName="NotoArabic-Bold", fontSize=24, leading=35, alignment=TA_CENTER, textColor=colors.HexColor("#14283B")))
 styles.add(ParagraphStyle(name="ArabicCoverSub", fontName="NotoArabic", fontSize=12, leading=20, alignment=TA_CENTER, textColor=colors.HexColor("#456174")))
 styles.add(ParagraphStyle(name="ArabicTOCTitle", fontName="NotoArabic-Bold", fontSize=19, leading=27, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=12))
-styles.add(ParagraphStyle(name="ArabicTOC0", fontName="NotoArabic-Bold", fontSize=11, leading=19, alignment=TA_RIGHT, rightIndent=42, leftIndent=0, firstLineIndent=0, spaceBefore=4))
+styles.add(ParagraphStyle(name="ArabicTOC0", fontName="NotoArabic-Bold", fontSize=9.5, leading=13, alignment=TA_RIGHT, rightIndent=28, leftIndent=0, firstLineIndent=0, spaceBefore=2))
 styles.add(ParagraphStyle(name="ArabicTOC1", fontName="NotoArabic", fontSize=8, leading=11, alignment=TA_RIGHT, rightIndent=18, leftIndent=0, firstLineIndent=0))
 
 def shape_text(s: str) -> str:
@@ -192,7 +193,10 @@ def add_markdown(path: Path, story):
         if line.startswith("# "):
             flush(); story.append(Paragraph(inline(line[2:]), styles["ArabicH1"])); i += 1; continue
         if line.startswith("## "):
-            flush(); story.append(Paragraph(inline(line[3:]), styles["ArabicH2"])); i += 1; continue
+            flush()
+            heading = line[3:]
+            style = styles["ArabicH2TOC"] if re.match(r"^\\d+\\.\\d+\\s", heading) else styles["ArabicH2"]
+            story.append(Paragraph(inline(heading), style)); i += 1; continue
         if line.startswith("### "):
             flush(); story.append(Paragraph(inline(line[4:]), styles["ArabicH3"])); i += 1; continue
         if line.startswith("!["):
@@ -234,7 +238,7 @@ class PromptDocTemplate(SimpleDocTemplate):
         if not isinstance(flowable, Paragraph):
             return
         style = flowable.style.name
-        if style not in ("ArabicH1", "ArabicH2"):
+        if style not in ("ArabicH1", "ArabicH2TOC"):
             return
         level = 0 if style == "ArabicH1" else 1
         title = flowable.getPlainText()
