@@ -79,8 +79,8 @@ def shape_text(s: str) -> str:
     # Keep Latin identifiers, model names, camera settings and numeric tokens
     # in left-to-right runs inside Arabic paragraphs.
     escaped = re.sub(
-        r"(?<![A-Za-z0-9])([A-Za-z0-9][A-Za-z0-9._:/+#%&-]*)(?![A-Za-z0-9])",
-        lambda m: "\u200E" + m.group(1) + "\u200E",
+        r"(?<![A-Za-z0-9])(?=[A-Za-z0-9._:/+#%&-]*[A-Za-z])([A-Za-z0-9][A-Za-z0-9._:/+#%&-]*)(?![A-Za-z0-9])",
+        lambda m: "\u00A0\u200E" + m.group(1) + "\u200E\u00A0",
         escaped,
     )
     return get_display(RESHAPER.reshape(escaped))
