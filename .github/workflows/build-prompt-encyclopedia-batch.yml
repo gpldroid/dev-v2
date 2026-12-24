@@ -2,7 +2,7 @@ name: Build specialist PROMPTS PDFs
 on:
   push:
     branches: [prompt-encyclopedia-batch-01]
-    paths: ["content/books/book-0[456]-*.md","content/book-chapters/book-0[123]-*-prompts/**",".github/scripts/generate_prompt_batch_pdf.py",".github/workflows/build-prompt-encyclopedia-batch.yml"]
+    paths: ["content/books/**","content/book-chapters/**",".github/scripts/generate_prompt_batch_pdf.py",".github/workflows/build-prompt-encyclopedia-batch.yml"]
   workflow_dispatch:
 permissions:
   contents: write
