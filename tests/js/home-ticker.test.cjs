@@ -27,7 +27,7 @@ test("book pages expose their cover as visible artwork and share metadata", () =
   const header = read("layouts/partials/header.html");
   assert.match(single, /\.Params\.cover\s*\|\s*default\s*\.Params\.image/);
   assert.match(seo, /"@type" "Book"/);
-  assert.match(seo, /"image" \$imageURL/);
+  assert.match(seo, /"image" \$bookImage/);
   assert.match(seo, /"@type" "Organization"/);
   assert.match(seo, /"logo" \(dict "@type" "ImageObject"/);
   assert.match(seo, /summary_large_image/);
