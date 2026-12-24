@@ -190,8 +190,10 @@ def add_markdown(path: Path, story):
 
 def chapter_title(path: Path) -> str:
     text = path.read_text(encoding="utf-8")
-    match = re.search(r'(?m)^title:\\s*["\\']?(.*?)["\\']?\\s*, text)
-    return match.group(1).strip() if match else path.stem.replace("chapter-", "الفصل ")
+    match = re.search("^title:\\s*(.+)$", text, re.MULTILINE)
+    if match:
+        return match.group(1).strip().strip('"').strip("'")
+    return path.stem.replace("chapter-", "الفصل ")
 
 class PromptDocTemplate(SimpleDocTemplate):
     def afterFlowable(self, flowable):
@@ -202,7 +204,7 @@ class PromptDocTemplate(SimpleDocTemplate):
             return
         level = 0 if style == "ArabicH1" else 1
         title = flowable.getPlainText()
-        key = f"prompt-heading-{self.page}-{self.seq.nextf('toc')}"
+        key = "prompt-heading-" + str(self.page) + "-" + str(self.seq.nextf("toc"))
         self.canv.bookmarkPage(key)
         self.canv.addOutlineEntry(title, key, level=level, closed=(level > 0))
         self.notify("TOCEntry", (level, title, self.page, key))
@@ -224,8 +226,17 @@ def main():
         if not drawing:
             raise ValueError(f"Could not parse cover artwork: {cover}")
         scale = min(105*mm/drawing.width, 140*mm/drawing.height)
-        drawing.width *= scale; drawing.height *= scale; drawing.scale(scale,scale)
-        story.extend([drawing, Spacer(1, 4*mm), Paragraph(rtl(item["title"]), styles["ArabicCover"]), Spacer(1, 2*mm), Paragraph(rtl(item["subtitle"]), styles["ArabicCoverSub"]), PageBreak()])
+        drawing.width *= scale
+        drawing.height *= scale
+        drawing.scale(scale, scale)
+        story.extend([
+            drawing,
+            Spacer(1, 4*mm),
+            Paragraph(rtl(item["title"]), styles["ArabicCover"]),
+            Spacer(1, 2*mm),
+            Paragraph(rtl(item["subtitle"]), styles["ArabicCoverSub"]),
+            PageBreak(),
+        ])
         story.append(Paragraph(rtl("فهرس المحتويات"), styles["ArabicTOCTitle"]))
         toc = TableOfContents()
         toc.levelStyles = [styles["ArabicTOC0"], styles["ArabicTOC1"]]
@@ -235,14 +246,23 @@ def main():
             if idx:
                 story.append(PageBreak())
             add_markdown(chapter, story)
-        doc = PromptDocTemplate(str(out), pagesize=A4, rightMargin=18*mm, leftMargin=18*mm, topMargin=18*mm, bottomMargin=20*mm, title=item["title"], author="Larache Web Dev")
-        doc.multiBuild(story, onFirstPage=lambda c,d: None, onLaterPages=lambda c,d,t=item["footer"]: footer(c,d,t))
+        doc = PromptDocTemplate(
+            str(out), pagesize=A4, rightMargin=18*mm, leftMargin=18*mm,
+            topMargin=18*mm, bottomMargin=20*mm, title=item["title"],
+            author="Larache Web Dev"
+        )
+        doc.multiBuild(
+            story,
+            onFirstPage=lambda c, d: None,
+            onLaterPages=lambda c, d, t=item["footer"]: footer(c, d, t)
+        )
         metadata = book_path.read_text(encoding="utf-8")
-        metadata = re.sub(r'(?m)^pdf_pending:.*, 'pdf_pending: false', metadata)
-        metadata = re.sub(r'(?m)^pdf_file:.*, f'pdf_file: "/books/pdf/{item["pdf"]}"', metadata)
-        metadata = re.sub(r'(?m)^allow_download:.*, 'allow_download: true', metadata)
-        metadata = re.sub(r'(?m)^allow_embed:.*, 'allow_embed: true', metadata)
+        metadata = re.sub(r"(?m)^pdf_pending:.*$", "pdf_pending: false", metadata)
+        metadata = re.sub(r"(?m)^pdf_file:.*$", 'pdf_file: "/books/pdf/' + item["pdf"] + '"', metadata)
+        metadata = re.sub(r"(?m)^allow_download:.*$", "allow_download: true", metadata)
+        metadata = re.sub(r"(?m)^allow_embed:.*$", "allow_embed: true", metadata)
         book_path.write_text(metadata, encoding="utf-8")
         print(f"Generated {out} ({out.stat().st_size} bytes)")
+
 if __name__ == "__main__":
     main()
