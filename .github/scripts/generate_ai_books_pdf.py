@@ -2,6 +2,7 @@
 from __future__ import annotations
 import re
 import html
+import subprocess
 from pathlib import Path
 import arabic_reshaper
 from bidi.algorithm import get_display
@@ -295,8 +296,21 @@ def main():
         metadata = re.sub(r"(?m)^pdf_file:.*$", 'pdf_file: "/books/pdf/' + item["pdf"] + '"', metadata)
         metadata = re.sub(r"(?m)^allow_download:.*$", "allow_download: true", metadata)
         metadata = re.sub(r"(?m)^allow_embed:.*$", "allow_embed: true", metadata)
+        pdf_info = subprocess.run(["pdfinfo", str(out)], check=True, capture_output=True, text=True).stdout
+        page_match = re.search(r"(?m)^Pages:\\s+(\\d+)", pdf_info)
+        if not page_match:
+            raise RuntimeError(f"Could not determine page count for {out}")
+        page_line = "pages: " + page_match.group(1)
+        if re.search(r"(?m)^pages:.*$", metadata):
+            metadata = re.sub(r"(?m)^pages:.*$", page_line, metadata)
+        else:
+            metadata = re.sub(r'(?m)^(pdf_file:.*)
+
+if __name__ == "__main__":
+    main()
+, r'\\1\\n' + page_line, metadata)
         book_path.write_text(metadata, encoding="utf-8")
-        print(f"Generated {out} ({out.stat().st_size} bytes)")
+        print(f"Generated {out} ({out.stat().st_size} bytes, {page_match.group(1)} pages)")
 
 if __name__ == "__main__":
     main()

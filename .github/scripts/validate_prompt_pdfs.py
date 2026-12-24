@@ -18,6 +18,11 @@ def run(args):
 
 def main():
     pdf_dir = ROOT / "static/books/pdf"
+    folders = ("book-01-cinema-prompts", "book-02-photography-prompts", "book-03-design-architecture-prompts")
+    for folder in folders:
+        chapter_count = len(list((ROOT / "content/book-chapters" / folder).glob("chapter-*.md")))
+        if chapter_count != 7:
+            raise SystemExit(f"Expected seven chapters in {folder}, found {chapter_count}")
     for name, min_pages in FILES.items():
         path = pdf_dir / name
         if not path.is_file() or path.stat().st_size < 12000:
@@ -33,7 +38,7 @@ def main():
         arabic_count = len(re.findall(r"[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]", normalized))
         if arabic_count < 6000 or len(normalized) < 10000:
             raise SystemExit(f"Insufficient Arabic manuscript text in {name}: {arabic_count} Arabic characters")
-        if re.search(r"\[[^\]]+\]\(https?://[^)]+\)", normalized):
+        if re.search(r"\[[^\]]+\]\(https?://", normalized):
             raise SystemExit(f"Unrendered Markdown link syntax in {name}")
         if normalized.count("الفصل") < 7:
             raise SystemExit(f"Expected seven chapter headings in {name}")
