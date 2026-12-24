@@ -65,29 +65,27 @@ def main():
             raise SystemExit(f"Unrendered Markdown link syntax in {name}")
 
         pages = int(match.group(1))
-        contents = unicodedata.normalize(
-            "NFKC",
-            run(["pdftotext", "-f", "2", "-l", "2", "-layout", str(path), "-"])
-        )
-        if "الفصل السابع" not in contents:
-            raise SystemExit(f"Detailed contents page does not list all seven chapters in {name}")
-
         chapter1_page = page_with_heading(path, config["chapter1"], pages)
         chapter2_page = page_with_heading(path, config["chapter2"], pages)
-        if chapter1_page != 3 or not chapter2_page or chapter2_page <= chapter1_page:
+        if not chapter1_page or chapter1_page < 3 or not chapter2_page or chapter2_page <= chapter1_page:
             raise SystemExit(
-                f"Unexpected contents pagination in {name}: "
+                f"Unexpected chapter pagination in {name}: "
                 f"chapter1={chapter1_page}, chapter2={chapter2_page}"
             )
+        contents_parts = [
+            run(["pdftotext", "-f", str(page), "-l", str(page), "-layout", str(path), "-"])
+            for page in range(2, chapter1_page)
+        ]
+        contents = unicodedata.normalize("NFKC", "\\n".join(contents_parts))
+        if "الفصل السابع" not in contents:
+            raise SystemExit(f"Detailed contents pages do not list all seven chapters in {name}")
 
         print(f"PASS {name}: {pages} pages, {path.stat().st_size} bytes, {arabic_count} Arabic characters")
-        for label, page in (
-            ("cover", 1),
-            ("contents", 2),
-            ("chapter1", chapter1_page),
-            ("chapter2", chapter2_page),
-            ("last", pages),
-        ):
+        previews = [("cover", 1), ("contents", 2)]
+        if chapter1_page > 3:
+            previews.append(("contents-continuation", 3))
+        previews.extend([("chapter1", chapter1_page), ("chapter2", chapter2_page), ("last", pages)])
+        for label, page in previews:
             prefix = pdf_dir / f"{path.stem}-{label}"
             subprocess.run(
                 ["pdftoppm", "-f", str(page), "-l", str(page), "-scale-to", "1200",
