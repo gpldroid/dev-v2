@@ -80,7 +80,7 @@ def shape_text(s: str) -> str:
     # in left-to-right runs inside Arabic paragraphs.
     escaped = re.sub(
         r"(?<![A-Za-z0-9])([A-Za-z0-9][A-Za-z0-9._:/+#%&-]*)(?![A-Za-z0-9])",
-        lambda m: "\u2066" + m.group(1) + "\u2069",
+        lambda m: "\u200E" + m.group(1) + "\u200E",
         escaped,
     )
     return get_display(RESHAPER.reshape(escaped))
