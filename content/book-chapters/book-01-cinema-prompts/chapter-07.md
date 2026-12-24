@@ -68,12 +68,12 @@ weight: 7
 
 هذه المراجع بوابات للرجوع إلى المواصفات والممارسات المهنية؛ ليست بديلاً عن وثيقة الإنتاج أو العقد أو مواصفات جهة التوزيع. عند استخدام إصدار تقني، سجّل رقم الإصدار وتاريخ التحقق.
 
-1. [SMPTE — Top Standards](https://www.smpte.org/top-standards): مدخل إلى معايير التصوير السينمائي والصوت والصيغ والتشغيل البيني. راجع المعيار المحدد قبل اعتماد مواصفة تسليم.
-2. [SMPTE — About Standards](https://www.smpte.org/standards/about): شرح دور المعايير والممارسات الهندسية في توحيد سير العمل وجودة الصورة والصوت.
-3. [Kodak — The Essential Reference Guide for Filmmakers](https://www.kodak.com/en/motion/page/essential-reference-guide-for-filmmakers/): مرجع تقني تمهيدي للكاميرا والضوء والمواد والتصوير وما بعد الإنتاج؛ انتبه إلى اختلاف سياق الفيلم والأنظمة الرقمية الحديثة.
-4. [American Society of Cinematographers — American Cinematographer Manual, 11th edition](https://theasc.com/news/announcing-new-edition-of-american-cinematographer-manual/): مرجع مهني متقدم في قياس الضوء والكاميرات والعدسات والتصوير الافتراضي وإدارة اللون؛ كتاب متخصص وليس مواصفة مجانية.
-5. [Academy of Motion Picture Arts and Sciences — ACES and the Academy Software Foundation](https://press.oscars.org/news/academy-motion-picture-arts-and-sciences-launches-next-chapter-aces-academy-software): خلفية رسمية عن نظام ACES وإدارة اللون خلال دورة إنتاج الصورة المتحركة.
-6. [SMPTE — Standards Overview](https://www.smpte.org/standards/overview): نقطة انطلاق للبحث عن المعايير ذات الصلة بالتوزيع والأرشفة والتشغيل.
+1. [معايير SMPTE الأساسية](https://www.smpte.org/top-standards): مدخل إلى معايير التصوير السينمائي والصوت والصيغ والتشغيل البيني. راجع المعيار المحدد قبل اعتماد مواصفة تسليم.
+2. [تعريف SMPTE بالمعايير](https://www.smpte.org/standards/about): شرح دور المعايير والممارسات الهندسية في توحيد سير العمل وجودة الصورة والصوت.
+3. [دليل Kodak التقني لصانعي الأفلام](https://www.kodak.com/en/motion/page/essential-reference-guide-for-filmmakers/): مرجع تقني تمهيدي للكاميرا والضوء والمواد والتصوير وما بعد الإنتاج؛ انتبه إلى اختلاف سياق الفيلم والأنظمة الرقمية الحديثة.
+4. [دليل جمعية المصورين السينمائيين الأمريكية، الطبعة الحادية عشرة](https://theasc.com/news/announcing-new-edition-of-american-cinematographer-manual/): مرجع مهني متقدم في قياس الضوء والكاميرات والعدسات والتصوير الافتراضي وإدارة اللون؛ كتاب متخصص وليس مواصفة مجانية.
+5. [أكاديمية فنون وعلوم الصور المتحركة ونظام ACES](https://press.oscars.org/news/academy-motion-picture-arts-and-sciences-launches-next-chapter-aces-academy-software): خلفية رسمية عن نظام ACES وإدارة اللون خلال دورة إنتاج الصورة المتحركة.
+6. [نظرة عامة على معايير SMPTE](https://www.smpte.org/standards/overview): نقطة انطلاق للبحث عن المعايير ذات الصلة بالتوزيع والأرشفة والتشغيل.
 
 **حدود التطبيق:** لا تخلط بين التوصية الإبداعية ومواصفة فنية ملزمة. تحقق من مواصفات الكاميرا والعدسة والترميز ومعدل الإطارات والصوت والتسليم لدى الشركة المصنّعة والجهة المستلمة، ولا تفترض أن قيمة واحدة تصلح لكل مشروع.
 
