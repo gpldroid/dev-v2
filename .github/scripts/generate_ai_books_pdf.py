@@ -80,7 +80,7 @@ def shape_text(s: str) -> str:
     # in left-to-right runs inside Arabic paragraphs.
     escaped = re.sub(
         r"(?<![A-Za-z0-9])([A-Za-z0-9][A-Za-z0-9._:/+#%&-]*)(?![A-Za-z0-9])",
-        lambda m: "\\u2066" + m.group(1) + "\\u2069",
+        lambda m: "\u2066" + m.group(1) + "\u2069",
         escaped,
     )
     return get_display(RESHAPER.reshape(escaped))
@@ -166,7 +166,7 @@ def add_markdown(path: Path, story):
         if para:
             text = " ".join(x.strip() for x in para).strip()
             if text:
-                prompt = re.match(r"^\\*\\*((?:CIN|PHO|ARC)-[A-Z0-9-]+)\\s+—\\s+(.+?):\\*\\*\\s*(.*)$", text)
+                prompt = re.match(r"^\*\*((?:CIN|PHO|ARC)-[A-Z0-9-]+)\s+—\s+(.+?):\*\*\s*(.*)$", text)
                 if prompt:
                     label = Paragraph(inline(prompt.group(1) + " — " + prompt.group(2)), styles["ArabicPromptLabel"])
                     body = Paragraph(inline(prompt.group(3)), styles["ArabicPromptBody"])
