@@ -11,7 +11,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle, Image, KeepTogether
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle, Image, KeepTogether, TableOfContents
 from svglib.svglib import svg2rlg
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,6 +52,9 @@ styles.add(ParagraphStyle(name="ArabicH3", fontName="Tajawal-Bold", fontSize=12,
 styles.add(ParagraphStyle(name="ArabicSmall", fontName="Tajawal", fontSize=8, leading=12, alignment=TA_RIGHT, textColor=colors.HexColor("#30465A")))
 styles.add(ParagraphStyle(name="ArabicCover", fontName="Tajawal-Bold", fontSize=24, leading=35, alignment=TA_CENTER, textColor=colors.white))
 styles.add(ParagraphStyle(name="ArabicCoverSub", fontName="Tajawal", fontSize=12, leading=20, alignment=TA_CENTER, textColor=colors.HexColor("#D9EAF7")))
+styles.add(ParagraphStyle(name="ArabicTOCTitle", fontName="Tajawal-Bold", fontSize=19, leading=27, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=12))
+styles.add(ParagraphStyle(name="ArabicTOC0", fontName="Tajawal-Bold", fontSize=11, leading=19, alignment=TA_RIGHT, rightIndent=0, leftIndent=0, firstLineIndent=0, spaceBefore=4))
+styles.add(ParagraphStyle(name="ArabicTOC1", fontName="Tajawal", fontSize=9, leading=15, alignment=TA_RIGHT, rightIndent=0, leftIndent=12, firstLineIndent=0))
 
 def rtl(s: str) -> str:
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -185,40 +188,60 @@ def add_markdown(path: Path, story):
         i += 1
     flush()
 
+def chapter_title(path: Path) -> str:
+    text = path.read_text(encoding="utf-8")
+    match = re.search(r'(?m)^title:\\s*["\\']?(.*?)["\\']?\\s*, text)
+    return match.group(1).strip() if match else path.stem.replace("chapter-", "الفصل ")
+
+class PromptDocTemplate(SimpleDocTemplate):
+    def afterFlowable(self, flowable):
+        if not isinstance(flowable, Paragraph):
+            return
+        style = flowable.style.name
+        if style not in ("ArabicH1", "ArabicH2"):
+            return
+        level = 0 if style == "ArabicH1" else 1
+        title = flowable.getPlainText()
+        key = f"prompt-heading-{self.page}-{self.seq.nextf('toc')}"
+        self.canv.bookmarkPage(key)
+        self.canv.addOutlineEntry(title, key, level=level, closed=(level > 0))
+        self.notify("TOCEntry", (level, title, self.page, key))
+
 def main():
     for item in BOOKS:
         book_path = ROOT / "content/books" / item["file"]
         chapter_dir = ROOT / "content/book-chapters" / item["folder"]
         chapters = sorted(chapter_dir.glob("chapter-*.md"))
-        if not book_path.is_file() or not chapters:
-            raise FileNotFoundError(f"Missing book or chapters for {item['title']}")
+        if not book_path.is_file() or len(chapters) < 5:
+            raise FileNotFoundError(f"Expected book overview and at least five chapters for {item['title']}; found {len(chapters)}")
         out = ROOT / "static/books/pdf" / item["pdf"]
         out.parent.mkdir(parents=True, exist_ok=True)
-        story = [Spacer(1, 18*mm)]
+        story = [Spacer(1, 6*mm)]
         cover = ROOT / "static/books/covers" / item["cover"]
-        if cover.is_file():
-            drawing = svg2rlg(str(cover))
-            if drawing:
-                scale = min(150*mm/drawing.width, 205*mm/drawing.height, 1)
-                drawing.width *= scale; drawing.height *= scale; drawing.scale(scale,scale)
-                story.append(drawing)
-        story += [Spacer(1, 5*mm), Paragraph(rtl(item["title"]), styles["ArabicCover"]), Spacer(1, 3*mm), Paragraph(rtl(item["subtitle"]), styles["ArabicCoverSub"]), PageBreak()]
-        story.append(Paragraph(rtl("فهرس الفصول"), styles["ArabicH1"]))
-        for chapter in chapters:
-            title = chapter.stem.replace("chapter-", "الفصل ")
-            story.append(Paragraph(rtl(title), styles["ArabicBody"]))
-        story.append(PageBreak())
+        if not cover.is_file():
+            raise FileNotFoundError(f"Missing cover artwork: {cover}")
+        drawing = svg2rlg(str(cover))
+        if not drawing:
+            raise ValueError(f"Could not parse cover artwork: {cover}")
+        scale = min(105*mm/drawing.width, 140*mm/drawing.height)
+        drawing.width *= scale; drawing.height *= scale; drawing.scale(scale,scale)
+        story.extend([drawing, Spacer(1, 4*mm), Paragraph(rtl(item["title"]), styles["ArabicCover"]), Spacer(1, 2*mm), Paragraph(rtl(item["subtitle"]), styles["ArabicCoverSub"]), PageBreak()])
+        story.append(Paragraph(rtl("فهرس المحتويات"), styles["ArabicTOCTitle"]))
+        toc = TableOfContents()
+        toc.levelStyles = [styles["ArabicTOC0"], styles["ArabicTOC1"]]
+        toc.dotsMinLevel = 0
+        story.extend([toc, PageBreak()])
         for idx, chapter in enumerate(chapters):
             if idx:
                 story.append(PageBreak())
             add_markdown(chapter, story)
-        doc = SimpleDocTemplate(str(out), pagesize=A4, rightMargin=18*mm, leftMargin=18*mm, topMargin=18*mm, bottomMargin=20*mm, title=item["title"], author="Larache Web Dev")
-        doc.build(story, onFirstPage=lambda c,d: None, onLaterPages=lambda c,d,t=item["footer"]: footer(c,d,t))
+        doc = PromptDocTemplate(str(out), pagesize=A4, rightMargin=18*mm, leftMargin=18*mm, topMargin=18*mm, bottomMargin=20*mm, title=item["title"], author="Larache Web Dev")
+        doc.multiBuild(story, onFirstPage=lambda c,d: None, onLaterPages=lambda c,d,t=item["footer"]: footer(c,d,t))
         metadata = book_path.read_text(encoding="utf-8")
-        metadata = re.sub(r'(?m)^pdf_pending:.*$', 'pdf_pending: false', metadata)
-        metadata = re.sub(r'(?m)^pdf_file:.*$', f'pdf_file: "/books/pdf/{item["pdf"]}"', metadata)
-        metadata = re.sub(r'(?m)^allow_download:.*$', 'allow_download: true', metadata)
-        metadata = re.sub(r'(?m)^allow_embed:.*$', 'allow_embed: true', metadata)
+        metadata = re.sub(r'(?m)^pdf_pending:.*, 'pdf_pending: false', metadata)
+        metadata = re.sub(r'(?m)^pdf_file:.*, f'pdf_file: "/books/pdf/{item["pdf"]}"', metadata)
+        metadata = re.sub(r'(?m)^allow_download:.*, 'allow_download: true', metadata)
+        metadata = re.sub(r'(?m)^allow_embed:.*, 'allow_embed: true', metadata)
         book_path.write_text(metadata, encoding="utf-8")
         print(f"Generated {out} ({out.stat().st_size} bytes)")
 if __name__ == "__main__":
