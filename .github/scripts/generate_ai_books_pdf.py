@@ -280,7 +280,7 @@ def main():
         toc = TableOfContents()
         toc.levelStyles = [styles["ArabicTOC0"], styles["ArabicTOC1"]]
         toc.dotsMinLevel = 0
-        story.extend([toc, PageBreak()])
+        story.append(toc)
         for idx, chapter in enumerate(chapters):
             if idx:
                 story.append(PageBreak())
