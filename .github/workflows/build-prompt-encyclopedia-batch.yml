@@ -49,6 +49,7 @@ jobs:
             static/books/pdf/*.pdf
             static/books/pdf/*-cover.png
             static/books/pdf/*-contents.png
+            static/books/pdf/*-chapter1.png
             static/books/pdf/*-last.png
           if-no-files-found: error
           retention-days: 14
