@@ -8,6 +8,7 @@ category_label: "أدوات المطور"
 icon: "fa-palette"
 weight: 8
 draft: false
+authors: ["عماد الدين لمراني"]
 build:
   list: always
 images: ["/images/tools/css-formatter.svg"]
