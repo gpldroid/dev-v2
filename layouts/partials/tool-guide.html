@@ -24,6 +24,16 @@
 "word-counter" (dict "intro" "يساعد عدّاد الكلمات والأحرف على تقدير طول المقال والنصوص القصيرة وتحسين الإيجاز وسهولة القراءة." "steps" (slice "الصق النص المراد قياسه." "راجع عدد الكلمات والأحرف والجمل." "استخدم وقت القراءة التقديري لفهم طول النص." "حرر الجمل المتكررة أو الطويلة ثم أعد القياس.") "tips" "تختلف طرق العد بين التطبيقات واللغات. لا يوجد طول مقالة واحد يضمن ترتيباً أفضل؛ اكتمال الإجابة أهم.")
 "blogger-cleaner" (dict "intro" "قد يحتوي HTML المنسوخ من Blogger على سمات تنسيق زائدة أو عناصر لا تحتاج إليها في قالب آخر. التنظيف يحتاج إلى مراجعة قبل النشر." "steps" (slice "انسخ HTML مع الاحتفاظ بنسخة أصلية." "مرر المحتوى إلى الأداة لمراجعة العناصر والسمات." "افحص الصور والروابط والقوائم والجداول." "اختبر النتيجة في مسودة قبل تحديث المقال المنشور.") "tips" "راجع وسوم الصور وروابطها وخصائص الوصول والتضمينات. لا تحذف عناصر يعتمد عليها القالب دون معرفة وظيفتها.")
 -}}
+{{- $relatedTools := dict
+"html-formatter" (slice (dict "title" "منسّق CSS وSCSS وLess" "url" "/tools/css-formatter/") (dict "title" "منسّق JavaScript" "url" "/tools/javascript-formatter/") (dict "title" "منسّق Markdown" "url" "/tools/markdown-formatter/"))
+"css-formatter" (slice (dict "title" "منسّق HTML" "url" "/tools/html-formatter/") (dict "title" "منسّق JavaScript" "url" "/tools/javascript-formatter/") (dict "title" "منسّق TypeScript" "url" "/tools/typescript-formatter/"))
+"json-formatter" (slice (dict "title" "منسّق JavaScript" "url" "/tools/javascript-formatter/") (dict "title" "منسّق TypeScript" "url" "/tools/typescript-formatter/") (dict "title" "منسّق YAML" "url" "/tools/yaml-formatter/"))
+"javascript-minifier" (slice (dict "title" "منسّق JavaScript" "url" "/tools/javascript-formatter/") (dict "title" "منسّق TypeScript" "url" "/tools/typescript-formatter/") (dict "title" "منسّق JSON" "url" "/tools/json-formatter/"))
+"javascript-formatter" (slice (dict "title" "مصغّر JavaScript" "url" "/tools/javascript-minifier/") (dict "title" "منسّق TypeScript" "url" "/tools/typescript-formatter/") (dict "title" "منسّق JSON" "url" "/tools/json-formatter/"))
+"typescript-formatter" (slice (dict "title" "منسّق JavaScript" "url" "/tools/javascript-formatter/") (dict "title" "منسّق JSON" "url" "/tools/json-formatter/") (dict "title" "منسّق HTML" "url" "/tools/html-formatter/"))
+"markdown-formatter" (slice (dict "title" "منسّق YAML" "url" "/tools/yaml-formatter/") (dict "title" "منسّق HTML" "url" "/tools/html-formatter/") (dict "title" "منسّق JSON" "url" "/tools/json-formatter/"))
+"yaml-formatter" (slice (dict "title" "منسّق Markdown" "url" "/tools/markdown-formatter/") (dict "title" "منسّق JSON" "url" "/tools/json-formatter/") (dict "title" "منسّق CSS" "url" "/tools/css-formatter/"))
+-}}
 {{- with index $guides $id -}}
 <section class="tool-guide" aria-labelledby="tool-guide-title">
   <h2 id="tool-guide-title">دليل الاستخدام والنصائح العملية</h2>
@@ -36,6 +46,7 @@
   <p>{{ .tips }}</p>
   <h3>حدود الأداة وما لا تقوم به</h3>
   <p>{{ with .limits }}{{ . }}{{ else }}تساعد الأداة في المهمة المحددة ولا تستبدل مراجعة المطور أو الاختبارات أو التحقق من توافق الناتج مع النظام المستهدف.{{ end }}</p>
+  {{ with index $relatedTools $id }}<h3>أدوات مرتبطة</h3><ul>{{ range . }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul>{{ end }}
   {{ with .refs }}<h3>مراجع رسمية للتوسع</h3><ul>{{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}</a></li>{{ end }}</ul>{{ end }}
   <h3>أسئلة شائعة</h3>
   <h4>هل تضمن الأداة تحسين ترتيب الصفحة؟</h4>
