@@ -8,6 +8,7 @@ category_label: "أدوات المطور"
 icon: "fa-file-code"
 weight: 13
 draft: false
+authors: ["عماد الدين لمراني"]
 build:
   list: always
 images: ["/images/tools/yaml-formatter.svg"]

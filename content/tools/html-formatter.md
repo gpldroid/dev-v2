@@ -8,6 +8,7 @@ category_label: "أدوات المطور"
 icon: "fa-code"
 weight: 7
 draft: false
+authors: ["عماد الدين لمراني"]
 build:
   list: always
 images: ["/images/tools/html-formatter.svg"]

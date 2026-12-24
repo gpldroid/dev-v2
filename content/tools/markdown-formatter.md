@@ -8,6 +8,7 @@ category_label: "أدوات المطور"
 icon: "fa-file-lines"
 weight: 12
 draft: false
+authors: ["عماد الدين لمراني"]
 build:
   list: always
 images: ["/images/tools/markdown-formatter.svg"]
