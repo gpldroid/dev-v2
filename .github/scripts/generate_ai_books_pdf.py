@@ -97,7 +97,7 @@ def footer(canvas, doc, title):
         canvas.saveState()
         canvas.setStrokeColor(colors.HexColor("#DCE5EC"))
         canvas.line(18*mm, 14*mm, A4[0]-18*mm, 14*mm)
-        canvas.setFont("Tajawal", 8)
+        canvas.setFont("NotoArabic", 8)
         canvas.setFillColor(colors.HexColor("#607487"))
         canvas.drawRightString(A4[0]-18*mm, 9*mm, get_display(arabic_reshaper.reshape(title)))
         canvas.drawString(18*mm, 9*mm, str(doc.page-1))
