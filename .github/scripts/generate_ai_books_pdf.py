@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 import re
+import html
 from pathlib import Path
 import arabic_reshaper
 from bidi.algorithm import get_display
@@ -56,15 +57,26 @@ styles.add(ParagraphStyle(name="ArabicTOCTitle", fontName="Tajawal-Bold", fontSi
 styles.add(ParagraphStyle(name="ArabicTOC0", fontName="Tajawal-Bold", fontSize=11, leading=19, alignment=TA_RIGHT, rightIndent=0, leftIndent=0, firstLineIndent=0, spaceBefore=4))
 styles.add(ParagraphStyle(name="ArabicTOC1", fontName="Tajawal", fontSize=9, leading=15, alignment=TA_RIGHT, rightIndent=0, leftIndent=12, firstLineIndent=0))
 
+def shape_text(s: str) -> str:
+    escaped = html.escape(s, quote=False)
+    return get_display(arabic_reshaper.reshape(escaped))
+
 def rtl(s: str) -> str:
-    s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    return get_display(arabic_reshaper.reshape(s))
+    return shape_text(s)
 
 def inline(s: str) -> str:
-    s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
-    s = re.sub(r'\*(.+?)\*', r'<i>\1</i>', s)
-    s = re.sub(r'`([^`]+)`', r'<font name="Courier" size="8">\1</font>', s)
-    return rtl(s)
+    parts = re.split(r'(\\*\\*.*?\\*\\*|\\*.*?\\*|`.*?`)', s)
+    rendered = []
+    for part in parts:
+        if part.startswith("**") and part.endswith("**"):
+            rendered.append("<b>" + shape_text(part[2:-2]) + "</b>")
+        elif part.startswith("*") and part.endswith("*"):
+            rendered.append("<i>" + shape_text(part[1:-1]) + "</i>")
+        elif part.startswith("`") and part.endswith("`"):
+            rendered.append("<font name='Courier' size='8'>" + html.escape(part[1:-1]) + "</font>")
+        else:
+            rendered.append(shape_text(part))
+    return "".join(rendered)
 
 def footer(canvas, doc, title):
     if doc.page > 1:
