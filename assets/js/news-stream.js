@@ -15,7 +15,6 @@
       clone.dataset.newsStreamGenerated = 'true';
       clone.setAttribute('aria-hidden', 'true');
       clone.querySelectorAll('a,button,[tabindex]').forEach(node => {
-        node.removeAttribute('href');
         node.setAttribute('tabindex', '-1');
       });
       return clone;

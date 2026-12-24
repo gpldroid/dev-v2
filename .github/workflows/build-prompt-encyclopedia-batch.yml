@@ -1,0 +1,81 @@
+name: Build specialist PROMPTS PDFs
+# Rebuild trigger: regenerate all three five-chapter Arabic editions.
+on:
+  push:
+    branches: [prompt-encyclopedia-batch-01]
+    paths:
+      - "content/books/book-0[456]-*.md"
+      - "content/book-chapters/book-0[123]-*-prompts/**"
+      - "static/books/covers/book-*-prompts.svg"
+      - ".github/scripts/generate_prompt_batch_pdf.py"
+      - ".github/scripts/generate_ai_books_pdf.py"
+      - ".github/scripts/validate_prompt_pdfs.py"
+      - ".github/workflows/build-prompt-encyclopedia-batch.yml"
+      - "requirements-build.txt"
+  pull_request:
+    branches: [main, prompt-encyclopedia-batch-01]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: specialist-prompt-pdf-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: prompt-encyclopedia-batch-01
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.8"
+      - name: Install PDF validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          python -m pip install --upgrade pip==25.0.1
+          python -m pip install -r requirements-build.txt
+      - name: Compile PDF generation and validation scripts
+        run: python -m py_compile .github/scripts/generate_ai_books_pdf.py .github/scripts/generate_prompt_batch_pdf.py .github/scripts/validate_prompt_pdfs.py
+      - name: Generate PDFs with cover art and dynamic contents
+        id: generate-pdfs
+        run: python .github/scripts/generate_prompt_batch_pdf.py
+      - name: Validate PDF structure and extracted Arabic content
+        run: python .github/scripts/validate_prompt_pdfs.py
+      - name: Upload PDFs and rendered review pages
+        if: always() && steps.generate-pdfs.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: specialist-prompt-books-pdf-review
+          path: |
+            static/books/pdf/*.pdf
+            static/books/pdf/*-cover.png
+            static/books/pdf/*-contents.png
+            static/books/pdf/*-contents-continuation.png
+            static/books/pdf/*-chapter1.png
+            static/books/pdf/*-chapter2.png
+            static/books/pdf/*-last.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: Commit generated PDFs and publication metadata
+        if: github.event_name == 'push'
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin prompt-encyclopedia-batch-01
+          REMOTE_SHA="$(git rev-parse origin/prompt-encyclopedia-batch-01)"
+          if [ "$REMOTE_SHA" != "$SOURCE_SHA" ]; then
+            echo "Source branch advanced during PDF generation; skipping stale PDF commit."
+            exit 0
+          fi
+          git add static/books/pdf/cinema-prompts.pdf static/books/pdf/photography-prompts.pdf static/books/pdf/design-architecture-prompts.pdf content/books/book-04-cinema-prompts.md content/books/book-05-photography-prompts.md content/books/book-06-design-architecture-prompts.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Build and validate specialist PROMPTS PDF books"
+            git push origin prompt-encyclopedia-batch-01
+          fi

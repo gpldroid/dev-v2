@@ -8,6 +8,10 @@ author: "Larache Web Dev"
 language: "العربية"
 edition: "2027"
 cover: "/books/covers/book-01-seo-geo-2027.svg"
+image: "/books/covers/book-01-seo-geo-2027.svg"
+image_alt: "غلاف أساسيات SEO وGEO — إصدار 2027"
+image_width: 900
+image_height: 1200
 cover_alt: "غلاف كتاب أساسيات SEO وGEO إصدار 2027 من Larache Web Dev"
 categories: ["SEO", "GEO", "الذكاء الاصطناعي", "التسويق الرقمي"]
 license: "حقوق النشر محفوظة © Larache Web Dev"

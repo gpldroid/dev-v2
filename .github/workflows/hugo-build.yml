@@ -2,9 +2,10 @@ name: Hugo build and GitHub Pages deployment
 
 on:
   push:
-    branches: ["main", "refactor/**", "feature/**", "fix/**", "perf/**", "quality/**", "quality-improvements"]
+    branches: ["main", "refactor/**", "feature/**", "fix/**", "perf/**", "quality/**", "quality-improvements", "prompt-encyclopedia-batch-01"]
   pull_request:
     branches: ["main"]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
   schedule:
     # Rebuild after the two daily publication slots (UTC).
@@ -97,6 +98,18 @@ jobs:
 
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
+      - name: Upload homepage diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hugo-homepage-diagnostics
+          path: |
+            public/index.html
+            public/book-chapters/book-02-ai-practical-guide/chapter-08/index.html
+            public/books/cinema-prompts/index.html
+            public/books/photography-prompts/index.html
+            public/books/design-architecture-prompts/index.html
+          if-no-files-found: warn
 
       - name: Validate generated JSON-LD structured data
         run: python3 .github/scripts/validate_jsonld.py

@@ -10,3 +10,4 @@ cssselect2==0.10.1
 lxml==6.2.1
 tinycss2==1.5.1
 webencodings==0.6.1
+fonttools==4.55.0

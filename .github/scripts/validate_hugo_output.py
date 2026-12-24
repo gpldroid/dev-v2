@@ -383,6 +383,8 @@ if homepage_path.is_file():
         fail(f"homepage: expected exactly 8 initially visible chronological article cards; found {initially_visible_featured_cards}")
     if featured_grid_cards < 8:
         fail(f"homepage: expected at least 8 article cards in the full archive grid; found {featured_grid_cards}")
+    if featured_grid_cards > 20:
+        fail(f"homepage: limit pre-rendered discovery cards to 20 to protect mobile DOM and LCP; found {featured_grid_cards}")
     if featured_grid_cards > 8 and 'class="discovery-load-more"' not in homepage_html:
         fail("homepage: load-more button is missing although more than 8 articles are available")
     ticker_position = homepage_html.find('class="news-stream"')
