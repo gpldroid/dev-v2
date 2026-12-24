@@ -71,7 +71,8 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   const css = read("assets/css/home.css");
   assert.match(home, /range first 4 \.RegularPagesRecursive\.ByDate\s*}}/);
   assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
-  assert.match(home, /first 1 \$category\.Page\.Pages\.ByDate\.Reverse/);
+  assert.match(home, /\$blogCategoryPages := where \$category\.Page\.Pages "Section" "blog"/);
+  assert.match(home, /first 1 \$blogCategoryPages\.ByDate\.Reverse/);
   assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
   assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
