@@ -8,6 +8,7 @@ category_label: "أدوات المطور"
 icon: "fa-code"
 weight: 10
 draft: false
+authors: ["عماد الدين لمراني"]
 build:
   list: always
 images: ["/images/tools/javascript-formatter.svg"]
