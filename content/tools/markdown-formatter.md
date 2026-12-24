@@ -5,7 +5,7 @@ description: "نسّق ملفات Markdown والعناوين والقوائم �
 tool: "markdown-formatter"
 category: "developer"
 category_label: "أدوات المطور"
-icon: "fa-markdown"
+icon: "fa-file-lines"
 weight: 12
 draft: false
 build:
