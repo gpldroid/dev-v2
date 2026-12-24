@@ -8,10 +8,10 @@ author: "Larache Web Dev"
 language: "العربية"
 edition: "2026.1"
 categories: ["PROMPTS", "التصوير الفوتوغرافي"]
-pdf_pending: true
-pdf_file: ""
-allow_download: false
-allow_embed: false
+pdf_pending: false
+pdf_file: "/books/pdf/photography-prompts.pdf"
+allow_download: true
+allow_embed: true
 ---
 
 # موسوعة أوامر التصوير الفوتوغرافي
