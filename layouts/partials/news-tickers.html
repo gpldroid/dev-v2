@@ -1,0 +1,8 @@
+{{- $tickers := index site.Data "news-tickers" -}}
+<div class="home-news-tickers" aria-label="آخر المستجدات">
+  {{- range slice "books" "tools" "articles" }}
+    {{- with index $tickers . }}
+      {{ partial "news-ticker.html" (dict "config" .) }}
+    {{- end }}
+  {{- end }}
+</div>

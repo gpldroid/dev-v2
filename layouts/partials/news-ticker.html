@@ -1,0 +1,37 @@
+{{- $config := .config -}}
+{{- $section := site.GetPage (printf "/%s" $config.section) -}}
+{{- $items := slice -}}
+{{- with $section -}}
+  {{- $items = first ($config.limit | default 8) (.RegularPagesRecursive.ByDate.Reverse) -}}
+{{- end -}}
+<section class="home-news-ticker" aria-label="{{ $config.ariaLabel | default $config.title }}">
+  <div class="home-news-ticker__heading">
+    <span class="home-news-ticker__badge">{{ $config.badge }}</span>
+    <h2>{{ $config.title }}</h2>
+  </div>
+  <div class="home-news-ticker__content">
+    {{- if gt (len $items) 0 }}
+      <div class="home-news-ticker__viewport" data-ticker-viewport tabindex="0" aria-label="{{ $config.ariaLabel }}">
+        <ul class="home-news-ticker__track" data-ticker-track>
+          {{- range $items }}
+            <li class="home-news-ticker__item">
+              <a href="{{ .RelPermalink }}">
+                <span class="home-news-ticker__item-title">{{ .LinkTitle | plainify }}</span>
+                {{- with .Date }}
+                  <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
+                {{- end }}
+              </a>
+            </li>
+          {{- end }}
+        </ul>
+      </div>
+      <div class="home-news-ticker__controls">
+        <button type="button" data-ticker-prev aria-label="العنصر السابق">‹</button>
+        <button type="button" data-ticker-toggle aria-pressed="false">إيقاف الحركة</button>
+        <button type="button" data-ticker-next aria-label="العنصر التالي">›</button>
+      </div>
+    {{- else }}
+      <p class="home-news-ticker__empty">{{ $config.emptyText | default "لا توجد عناصر منشورة حالياً." }}</p>
+    {{- end }}
+  </div>
+</section>

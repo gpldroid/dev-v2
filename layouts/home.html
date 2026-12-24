@@ -2,6 +2,8 @@
   <div class="home-shell">
     <div class="home-intro">{{ .Content }}</div>
 
+    {{ partial "news-tickers.html" . }}
+
     <div class="home-content-layout">
       <div class="home-main">
         {{ $blogSection := site.GetPage "/blog" }}
