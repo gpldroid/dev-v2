@@ -1,0 +1,35 @@
+name: Build specialist PROMPTS PDFs
+on:
+  push:
+    branches: [prompt-encyclopedia-batch-01]
+    paths: ["content/books/book-0[456]-*.md","content/book-chapters/book-0[123]-*-prompts/**",".github/scripts/generate_prompt_batch_pdf.py",".github/workflows/build-prompt-encyclopedia-batch.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: prompt-encyclopedia-batch-01
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python -m pip install --upgrade pip==25.0.1 && python -m pip install -r requirements-build.txt
+      - run: python .github/scripts/generate_prompt_batch_pdf.py
+      - name: Validate PDF files
+        run: |
+          set -euo pipefail
+          for f in static/books/pdf/cinema-prompts.pdf static/books/pdf/photography-prompts.pdf static/books/pdf/design-architecture-prompts.pdf; do
+            test -s "$f"
+            head -c 5 "$f" | grep -Fq "%PDF-"
+            pdfinfo "$f" | grep -Eq '^Pages: +[1-9][0-9]*'
+          done
+      - name: Commit generated PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/books/pdf/*.pdf content/books/book-0[456]-*.md
+          if ! git diff --cached --quiet; then git commit -m "Build specialist PROMPTS PDF batch"; git push; fi
