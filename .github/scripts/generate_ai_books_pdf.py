@@ -245,12 +245,10 @@ class PromptDocTemplate(SimpleDocTemplate):
             if not re.search(r"\d+\.\d+", searchable):
                 return
             level = 1
-        title = flowable.getPlainText()
         key = "prompt-heading-" + str(self.page) + "-" + str(self.seq.nextf("toc"))
         self.canv.bookmarkPage(key)
         self.canv.addOutlineEntry(title, key, level=level, closed=(level > 0))
-        if style == "ArabicH1":
-            self.notify("TOCEntry", (0, title, self.page, key))
+        self.notify("TOCEntry", (level, title, self.page, key))
 
 def main():
     for item in BOOKS:
