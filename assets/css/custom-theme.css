@@ -138,3 +138,22 @@
   .article-page .content h3,
   .article-page .body h3 { font-size: clamp(1.08rem, 1.05vw, 1.28rem) !important; }
 }
+
+
+/* Brand lockup: keep the site name visible beside the logo on all pages. */
+.header .brand {
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+}
+.header .brand-name {
+  color: var(--custom-gold-soft, #ffe9a8);
+  font-size: clamp(.9rem, 1.15vw, 1.08rem);
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .header .brand { gap: 7px; }
+  .header .brand-name { font-size: .88rem; }
+}

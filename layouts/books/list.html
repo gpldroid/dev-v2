@@ -16,7 +16,7 @@
       <div class="books-grid" id="booksGrid">
         {{ range $books.ByTitle }}
           {{ $book := . }}
-          {{ $cover := $book.Params.cover }}
+          {{ $cover := $book.Params.cover | default $book.Params.image }}
           {{ $searchText := printf "%s %s %s %s" .Title .Params.author .Description (delimit (.Params.categories | default (slice)) " ") | plainify | lower }}
           <article class="book-card" data-book-card data-search="{{ $searchText }}">
             <a class="book-cover-link" href="{{ $book.RelPermalink }}" aria-label="تفاصيل كتاب {{ $book.Title }}">
