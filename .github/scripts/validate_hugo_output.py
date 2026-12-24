@@ -135,7 +135,8 @@ LEGACY = ROOT / "legacy"
 source_html = sorted(LEGACY.rglob("*.html"))
 expected_urls: set[str] = set()
 article_sources = [p for p in source_html if p.relative_to(LEGACY).as_posix().startswith("blog/articles/")]
-markdown_articles = sorted((ROOT / "content" / "blog" / "articles").glob("*.md"))
+ARTICLE_SECTIONS = ("web-development", "artificial-intelligence", "digital-marketing", "productivity")
+markdown_articles = sorted(article for section in ARTICLE_SECTIONS for article in (ROOT / "content" / section).glob("*.md") if article.name != "_index.md")
 now_utc = datetime.now(timezone.utc)
 future_article_urls: set[str] = set()
 alias_article_urls: set[str] = set()
@@ -251,16 +252,14 @@ def generated_route_path(route: str) -> Path:
     return target
 
 
-articles_output_dir = PUBLIC / "blog" / "articles"
-generated_articles = sorted(articles_output_dir.rglob("*.html")) if articles_output_dir.is_dir() else []
-# Exclude generated alias redirects from the count of canonical article pages.
-generated_articles = [
-    path for path in generated_articles
-    if "/" + path.relative_to(PUBLIC).as_posix() not in alias_article_urls
-]
 published_markdown_articles = [
     article for article in markdown_articles
     if markdown_article_route(article).rstrip("/") not in future_article_urls
+]
+generated_articles = [
+    generated_route_path(markdown_article_route(article))
+    for article in published_markdown_articles
+    if generated_route_path(markdown_article_route(article)).is_file()
 ]
 for article in published_markdown_articles:
     route = markdown_article_route(article)
@@ -338,14 +337,30 @@ for term_page in category_term_pages:
     if len(term_parser.canonicals) != 1 or not term_parser.canonicals[0].startswith(f"{BASE}/categories/"):
         fail(f"{term_page.relative_to(PUBLIC)}: category canonical URL is incorrect")
     else:
-        expected_urls.add(term_parser.canonicals[0])
+        if "noindex" not in term_parser.robots.lower():
+            expected_urls.add(term_parser.canonicals[0])
     if term_parser.h1 != 1 or term_parser.h2 < 1:
-        fail(f"{term_page.relative_to(PUBLIC)}: category page must contain one H1 and article headings")
-    if not term_parser.has_blog_article_grid or term_parser.article_card_count < 1:
-        fail(
-            f"{term_page.relative_to(PUBLIC)}: category page is missing Hugo article cards "
-            f"(grid={term_parser.has_blog_article_grid}, cards={term_parser.article_card_count})"
-        )
+        fail(f"{term_page.relative_to(PUBLIC)}: category page must contain one H1 and at least one H2")
+    if not term_parser.has_blog_article_grid:
+        fail(f"{term_page.relative_to(PUBLIC)}: category page is missing its article grid")
+    if term_parser.article_card_count <= 1 and "noindex" not in term_parser.robots.lower():
+        fail(f"{term_page.relative_to(PUBLIC)}: thin category archive must use noindex, follow")
+    if term_parser.article_card_count > 1 and "noindex" in term_parser.robots.lower():
+        fail(f"{term_page.relative_to(PUBLIC)}: category archive with more than one article should remain indexable")
+
+# Include canonical section landing pages in the expected sitemap inventory.
+for section in ARTICLE_SECTIONS:
+    section_path = PUBLIC / section / "index.html"
+    if not section_path.is_file():
+        fail(f"missing generated section landing page: /{section}/")
+    else:
+        section_parser = OutputParser()
+        section_parser.feed(section_path.read_text(encoding="utf-8"))
+        section_parser.close()
+        expected_section = f"{BASE}/{section}/"
+        if section_parser.canonicals != [expected_section]:
+            fail(f"{section}/index.html: section canonical mismatch; expected {expected_section}")
+        expected_urls.add(expected_section)
 
 # Hugo's configured tag taxonomy is intentionally published. Include its
 # generated term pages in the canonical sitemap inventory rather than treating
