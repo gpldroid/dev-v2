@@ -4,6 +4,10 @@ description: "مكتبة عربية تضم كتباً عملية وموسوعا�
 seoTitle: "مكتبة الكتب الرقمية | الذكاء الاصطناعي وSEO وتطوير الويب"
 seoDescription: "تصفح كتباً عربية عملية وموسوعات PROMPTS تخصصية في السينما والتصوير والتصميم والعمارة والذكاء الاصطناعي وSEO."
 url: "/books/"
+image: "/books/covers/book-cinema-prompts.svg"
+image_alt: "غلاف موسوعة أوامر السينما وصناعة الأفلام — مكتبة Larache Web Dev"
+image_width: 900
+image_height: 1200
 draft: false
 ---
 
