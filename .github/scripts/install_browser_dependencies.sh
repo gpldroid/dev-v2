@@ -34,7 +34,7 @@ cat > "${DEST}/DEPENDENCIES.txt" <<'LOCK'
 PDF.js 3.11.174
 Prettier 3.10.3 (standalone, html, postcss, babel, estree, typescript, markdown, yaml plugins)
 Terser 5.43.1
-Decap CMS 3.19.0
+Decap CMS 3.20.0
 Browser libraries are downloaded at build time and served locally.
 LOCK
 echo "Installed all pinned browser dependencies into static/vendor/js."
