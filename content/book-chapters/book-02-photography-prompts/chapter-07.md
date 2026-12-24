@@ -61,3 +61,18 @@ weight: 7
 ## تمرين ختامي
 
 اختر منتجاً وشخصية وموقعاً معمارياً. أنشئ لكل حالة brief وshot list وسياسة تعديل وmanifest وقائمة QC. اشرح كيف تختلف النزاهة والحقوق ومعايير القبول بين الحالات الثلاث.
+
+## مراجع مختارة وروابط تحقق
+
+تساعد المراجع التالية على فهم أساسيات الالتقاط والمعالجة، لكنها لا تحل محل دليل الكاميرا أو معايرة الشاشة والطابعة أو اتفاق العميل على مواصفات التسليم.
+
+1. [Nikon — A Basic Look at the Basics of Exposure](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/a-basic-look-at-the-basics-of-exposure): شرح العلاقة بين فتحة العدسة وسرعة الغالق وISO.
+2. [Nikon — Understanding Maximum Aperture](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-maximum-aperture): أثر فتحة العدسة على التعريض وعمق المجال.
+3. [Nikon — Understanding Shutter Speed](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-shutter-speed): التحكم في تجميد الحركة والطمس المقصود.
+4. [Nikon — The Composition Triangle](https://www.nikonusa.com/learn-and-explore/c/ideas-and-inspiration/the-composition-triangle): مادة تعليمية للتفكير في عناصر التكوين والاختيارات البصرية.
+5. [Adobe — Introduction to Camera Raw](https://helpx.adobe.com/camera-raw/desktop/get-started/overview-and-setup/introduction-camera-raw.html): مرجع رسمي لتنظيم ملفات RAW وبدء المعالجة وضبط اللون.
+6. [Adobe — A Color Managed Raw Workflow](https://www.adobe.com/digitalimag/pdfs/color_managed_raw_workflow.pdf): ورقة تقنية حول إدارة اللون من الالتقاط إلى الطباعة؛ قد تختلف الواجهات والبرامج عن الإصدارات الحالية.
+
+**حدود التطبيق:** أرقام التعريض أمثلة تعليمية لا وصفات ثابتة. ارجع إلى دليل طراز الكاميرا والعدسة، واختبر ملف الإخراج على وسيط العرض النهائي، وميّز بين تصحيح تقني وتغيير تحريري يبدل معنى الصورة.
+
+*تاريخ مراجعة الروابط: 24 ديسمبر 2026.*
