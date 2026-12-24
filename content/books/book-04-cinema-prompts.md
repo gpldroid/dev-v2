@@ -1,20 +1,20 @@
 ---
 title: "موسوعة أوامر السينما وصناعة الأفلام"
-description: "مرجع تطبيقي موسع لبناء المشهد وما قبل الإنتاج والإخراج والتصوير والإضاءة والصوت والمونتاج والمؤثرات والوثائقي والإعلان والرسوم المتحركة."
+description: "موسوعة تطبيقية من سبعة فصول تشمل بناء المشهد والتطوير وما قبل الإنتاج والإخراج والتصوير والإضاءة والصوت والمونتاج والمؤثرات والوثائقي والإعلان والرسوم المتحركة والتوجيه بين أدوات الصورة والفيديو والصوت وحزم الإنتاج ومراجعة الجودة."
 date: 2026-12-24
 slug: "cinema-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.2"
+edition: "2026.3"
 cover: "/books/covers/book-cinema-prompts.svg"
 cover_alt: "غلاف موسوعة أوامر السينما وصناعة الأفلام"
 categories: ["PROMPTS", "السينما وصناعة الأفلام"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
-pdf_pending: false
+pdf_pending: true
 pdf_file: "/books/pdf/cinema-prompts.pdf"
-allow_download: true
-allow_embed: true
+allow_download: false
+allow_embed: false
 ---
 
 ## عن هذا المرجع
@@ -50,6 +50,14 @@ allow_embed: true
 ### الفصل 5 — الأنواع السينمائية وسير العمل المتقدم
 
 [قراءة الفصل](/book-chapters/book-01-cinema-prompts/chapter-05/)
+
+### الفصل 6 — هندسة الأوامر عبر أدوات الصورة والفيديو والصوت
+
+[قراءة الفصل](/book-chapters/book-01-cinema-prompts/chapter-06/)
+
+### الفصل 7 — حزم العمل والسيناريوهات ومراجعة الجودة
+
+[قراءة الفصل](/book-chapters/book-01-cinema-prompts/chapter-07/)
 
 ## منهجية التحرير والجودة
 

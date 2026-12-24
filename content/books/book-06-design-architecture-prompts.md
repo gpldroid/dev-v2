@@ -1,20 +1,20 @@
 ---
 title: "موسوعة أوامر التصميم والعمارة"
-description: "مرجع تطبيقي موسع لصياغة المشروع وتحليل الموقع والبرنامج والكتلة والواجهة والمواد والتصميم الداخلي والرسومات وBIM والاستدامة والتسليم."
+description: "مرجع تطبيقي من سبعة فصول لصياغة المشروع وتحليل الموقع والبرنامج والكتلة والواجهة والمواد والتصميم الداخلي والرسومات وBIM والتنسيق التقني وحزم المشاريع والتقييم المهني."
 date: 2026-12-24
 slug: "design-architecture-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.2"
+edition: "2026.3"
 cover: "/books/covers/book-design-architecture-prompts.svg"
 cover_alt: "غلاف موسوعة أوامر التصميم والعمارة"
 categories: ["PROMPTS", "التصميم والعمارة"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
-pdf_pending: false
+pdf_pending: true
 pdf_file: "/books/pdf/design-architecture-prompts.pdf"
-allow_download: true
-allow_embed: true
+allow_download: false
+allow_embed: false
 ---
 
 ## عن هذا المرجع
@@ -50,6 +50,14 @@ allow_embed: true
 ### الفصل 5 — BIM والاستدامة والتسليم والمعجم
 
 [قراءة الفصل](/book-chapters/book-03-design-architecture-prompts/chapter-05/)
+
+### الفصل 6 — التوجيه التقني والرسومات والنماذج
+
+[قراءة الفصل](/book-chapters/book-03-design-architecture-prompts/chapter-06/)
+
+### الفصل 7 — حزم المشاريع والتقييم المهني
+
+[قراءة الفصل](/book-chapters/book-03-design-architecture-prompts/chapter-07/)
 
 ## منهجية التحرير والجودة
 

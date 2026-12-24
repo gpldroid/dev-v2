@@ -1,20 +1,20 @@
 ---
 title: "موسوعة أوامر التصوير الفوتوغرافي"
-description: "مرجع تطبيقي موسع للتكوين والمنظور وهندسة الضوء والتعريض واللون والتخصصات الفوتوغرافية والمعالجة وسير العمل والتوليد والحقوق."
+description: "مرجع تطبيقي من سبعة فصول للتكوين والمنظور والضوء والتعريض واللون والتخصصات الفوتوغرافية والمعالجة والتصوير المولد والتوجيه التقني وحزم التصوير والنزاهة والتسليم."
 date: 2026-12-24
 slug: "photography-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.2"
+edition: "2026.3"
 cover: "/books/covers/book-photography-prompts.svg"
 cover_alt: "غلاف موسوعة أوامر التصوير الفوتوغرافي"
 categories: ["PROMPTS", "التصوير الفوتوغرافي"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
-pdf_pending: false
+pdf_pending: true
 pdf_file: "/books/pdf/photography-prompts.pdf"
-allow_download: true
-allow_embed: true
+allow_download: false
+allow_embed: false
 ---
 
 ## عن هذا المرجع
@@ -50,6 +50,14 @@ allow_embed: true
 ### الفصل 5 — التوليد والتحرير والحقوق ومعجم التصوير
 
 [قراءة الفصل](/book-chapters/book-02-photography-prompts/chapter-05/)
+
+### الفصل 6 — التوجيه التقني والتكييف بين أدوات التصوير
+
+[قراءة الفصل](/book-chapters/book-02-photography-prompts/chapter-06/)
+
+### الفصل 7 — حزم التصوير وإدارة الجودة والنزاهة
+
+[قراءة الفصل](/book-chapters/book-02-photography-prompts/chapter-07/)
 
 ## منهجية التحرير والجودة
 
