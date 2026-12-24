@@ -2,10 +2,12 @@
 date: "2026-12-19T09:05:00+00:00"
 title: "تنظيم UTM وقياس الحملات التسويقية في GA4"
 description: "أنشئ نظام تسمية ثابتاً لمعلمات UTM، وتجنب تشتت مصادر الزيارات، واختبر إسناد الحملات في تقارير Google Analytics 4."
-url: "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html"
+aliases:
+  - "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html"
+url: "/digital-marketing/2026-12-19-ga4-utm-campaign-naming-governance/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "UTM", "Campaign Tracking", "Attribution", "Google Analytics", "Marketing Analytics"]
+tags: ["GA4", "UTM", "Campaign Tracking", "Attribution", "Google Analytics", "Marketing Analytics", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

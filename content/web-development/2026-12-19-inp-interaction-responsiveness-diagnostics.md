@@ -2,10 +2,12 @@
 date: "2026-12-19T14:00:00+00:00"
 title: "تشخيص بطء التفاعل في المواقع وتحسين INP"
 description: "حلل تأخر النقر واللمس ولوحة المفاتيح عبر Input Delay وProcessing وPresentation، ثم عالج أسباب INP باستخدام Chrome DevTools."
-url: "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html"
+aliases:
+  - "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html"
+url: "/web-development/2026-12-19-inp-interaction-responsiveness-diagnostics/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["INP", "Interaction to Next Paint", "Core Web Vitals", "JavaScript", "Chrome DevTools", "Frontend Performance"]
+tags: ["INP", "Interaction to Next Paint", "Core Web Vitals", "JavaScript", "Chrome DevTools", "Frontend Performance", "أدوات المطورين"]
 type: blog
 draft: false
 ---

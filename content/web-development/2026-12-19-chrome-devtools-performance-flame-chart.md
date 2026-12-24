@@ -2,10 +2,12 @@
 date: "2026-12-19T12:00:00+00:00"
 title: "تشخيص بطء JavaScript والرسم باستخدام Chrome DevTools Performance"
 description: "حلل Main Thread وFlame Chart وLong Tasks وأحداث Layout في Chrome DevTools لتحديد سبب بطء التفاعل والرسم قبل تعديل الكود."
-url: "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html"
+aliases:
+  - "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html"
+url: "/web-development/2026-12-19-chrome-devtools-performance-flame-chart/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Performance Panel", "Flame Chart", "Main Thread", "Frontend Performance", "JavaScript"]
+tags: ["Chrome DevTools", "Performance Panel", "Flame Chart", "Main Thread", "Frontend Performance", "JavaScript", "أدوات المطورين"]
 type: blog
 draft: false
 ---

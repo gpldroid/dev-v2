@@ -2,10 +2,12 @@
 date: "2026-12-19T16:00:00+00:00"
 title: "تشخيص تحولات التخطيط CLS ومنع قفز عناصر الصفحة"
 description: "حدد أسباب Cumulative Layout Shift الناتجة عن الصور والخطوط والإعلانات والمحتوى الديناميكي، واحجز المساحة واختبر الاستقرار البصري."
-url: "/blog/articles/2026-12-19-cls-layout-shift-debugging.html"
+aliases:
+  - "/blog/articles/2026-12-19-cls-layout-shift-debugging.html"
+url: "/web-development/2026-12-19-cls-layout-shift-debugging/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["CLS", "Cumulative Layout Shift", "Core Web Vitals", "CSS", "Layout Stability", "Web Performance"]
+tags: ["CLS", "Cumulative Layout Shift", "Core Web Vitals", "CSS", "Layout Stability", "Web Performance", "أدوات المطورين"]
 type: blog
 draft: false
 ---

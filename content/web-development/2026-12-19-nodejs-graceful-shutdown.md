@@ -2,10 +2,12 @@
 date: "2026-12-19T12:00:00+00:00"
 title: "الإيقاف الآمن لتطبيقات Node.js دون فقد الطلبات"
 description: "خطوات تنفيذ Graceful Shutdown في Node.js للتعامل مع SIGTERM والطلبات النشطة وإغلاق الاتصالات والموارد ضمن مهلة."
-url: "/blog/articles/2026-12-19-nodejs-graceful-shutdown.html"
+aliases:
+  - "/blog/articles/2026-12-19-nodejs-graceful-shutdown.html"
+url: "/web-development/2026-12-19-nodejs-graceful-shutdown/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["Node.js", "Graceful Shutdown", "SIGTERM", "HTTP Server", "Operations", "Reliability"]
+categories: ["أدوات المطورين"]
+tags: ["Node.js", "Graceful Shutdown", "SIGTERM", "HTTP Server", "Operations", "Reliability", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 ---

@@ -2,10 +2,12 @@
 date: "2026-12-19T10:00:00+00:00"
 title: "تشخيص بطء تطبيقات Node.js واستهلاك الذاكرة"
 description: "منهج عملي لقياس Event Loop Lag واستهلاك CPU والذاكرة، واكتشاف تسرب الذاكرة قبل تعديل تطبيق Node.js."
-url: "/blog/articles/2026-12-19-nodejs-performance-event-loop-memory.html"
+aliases:
+  - "/blog/articles/2026-12-19-nodejs-performance-event-loop-memory.html"
+url: "/web-development/2026-12-19-nodejs-performance-event-loop-memory/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["Node.js", "Performance", "Event Loop", "Memory Leak", "Profiling", "Diagnostics"]
+categories: ["أدوات المطورين"]
+tags: ["Node.js", "Performance", "Event Loop", "Memory Leak", "Profiling", "Diagnostics", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 ---

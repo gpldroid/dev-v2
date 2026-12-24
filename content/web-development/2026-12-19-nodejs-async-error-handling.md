@@ -2,10 +2,12 @@
 date: "2026-12-19T09:00:00+00:00"
 title: "معالجة الأخطاء غير المتزامنة في Node.js"
 description: "دليل عملي لفهم أخطاء Promise وasync/await، ومعالجة الرفض، وضبط المهلات وإلغاء العمليات في تطبيقات Node.js."
-url: "/blog/articles/2026-12-19-nodejs-async-error-handling.html"
+aliases:
+  - "/blog/articles/2026-12-19-nodejs-async-error-handling.html"
+url: "/web-development/2026-12-19-nodejs-async-error-handling/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["Node.js", "JavaScript", "async/await", "Promises", "Error Handling", "Backend"]
+categories: ["أدوات المطورين"]
+tags: ["Node.js", "JavaScript", "async/await", "Promises", "Error Handling", "Backend", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 ---

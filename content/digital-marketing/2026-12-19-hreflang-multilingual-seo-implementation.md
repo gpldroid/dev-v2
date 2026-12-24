@@ -2,10 +2,12 @@
 date: "2026-12-19T09:20:00+00:00"
 title: "تنفيذ hreflang للمواقع متعددة اللغات دون إرباك الفهرسة"
 description: "أنشئ إشارات hreflang متبادلة وصحيحة بين نسخ الصفحات اللغوية، مع ضبط canonical وخرائط Sitemap واختبارات تمنع تعارض إشارات الفهرسة."
-url: "/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.html"
+aliases:
+  - "/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.html"
+url: "/digital-marketing/2026-12-19-hreflang-multilingual-seo-implementation/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["hreflang", "International SEO", "Multilingual SEO", "Canonical", "Google Search Central", "XML Sitemap"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["hreflang", "International SEO", "Multilingual SEO", "Canonical", "Google Search Central", "XML Sitemap", "SEO وظهور المواقع"]
 type: blog
 draft: false
 ---

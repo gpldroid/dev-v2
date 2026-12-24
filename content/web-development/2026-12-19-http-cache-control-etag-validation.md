@@ -2,10 +2,12 @@
 date: "2026-12-19T09:25:00+00:00"
 title: "ضبط HTTP Cache-Control وETag لتسريع الموقع دون عرض محتوى قديم"
 description: "صمم سياسة تخزين مؤقت للمتصفح وCDN باستخدام Cache-Control وETag وLast-Modified، مع أمثلة عملية للملفات الثابتة وHTML والبيانات الشخصية."
-url: "/blog/articles/2026-12-19-http-cache-control-etag-validation.html"
+aliases:
+  - "/blog/articles/2026-12-19-http-cache-control-etag-validation.html"
+url: "/web-development/2026-12-19-http-cache-control-etag-validation/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["HTTP Caching", "Cache-Control", "ETag", "Last-Modified", "304 Not Modified", "Web Performance"]
+tags: ["HTTP Caching", "Cache-Control", "ETag", "Last-Modified", "304 Not Modified", "Web Performance", "الاستضافة والنطاقات والبنية التحتية"]
 type: blog
 draft: false
 ---

@@ -2,10 +2,12 @@
 date: "2026-12-19T09:00:00+00:00"
 title: "تصحيح أخطاء JavaScript في الإنتاج باستخدام Source Maps"
 description: "تعلم إعداد Source Maps بأمان وربط ملفات JavaScript المصغرة بالمصدر الأصلي، وتشخيص أخطاء الإنتاج عبر Chrome DevTools دون كشف الشيفرة الحساسة."
-url: "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html"
+aliases:
+  - "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html"
+url: "/web-development/2026-12-19-chrome-devtools-source-maps-production-debugging/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Source Maps", "JavaScript Debugging", "Production Debugging", "Build Tools", "Error Monitoring"]
+tags: ["Chrome DevTools", "Source Maps", "JavaScript Debugging", "Production Debugging", "Build Tools", "Error Monitoring", "أدوات المطورين"]
 type: blog
 draft: false
 ---

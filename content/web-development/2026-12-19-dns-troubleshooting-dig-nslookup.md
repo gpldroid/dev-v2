@@ -2,10 +2,12 @@
 date: "2026-12-19T14:00:00+00:00"
 title: "تشخيص مشكلات DNS باستخدام dig وnslookup خطوة بخطوة"
 description: "استخدم dig وnslookup لفحص سجلات DNS وNameservers وTTL وDNSSEC، وميّز بين أخطاء التفويض والتخزين المؤقت واستجابة المحللات."
-url: "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html"
+aliases:
+  - "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html"
+url: "/web-development/2026-12-19-dns-troubleshooting-dig-nslookup/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["DNS", "dig", "nslookup", "TTL", "DNSSEC", "Nameservers", "Infrastructure"]
+tags: ["DNS", "dig", "nslookup", "TTL", "DNSSEC", "Nameservers", "Infrastructure", "الاستضافة والنطاقات والبنية التحتية"]
 type: blog
 draft: false
 ---

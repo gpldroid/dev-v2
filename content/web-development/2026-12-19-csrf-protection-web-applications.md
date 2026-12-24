@@ -6,8 +6,10 @@ draft: false
 type: blog
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["CSRF", "SameSite Cookies", "Web Security", "OWASP", "HTTP"]
-url: "/blog/articles/2026-12-19-csrf-protection-web-applications/"
+tags: ["CSRF", "SameSite Cookies", "Web Security", "OWASP", "HTTP", "أمن المواقع والتطبيقات"]
+aliases:
+  - "/blog/articles/2026-12-19-csrf-protection-web-applications/"
+url: "/web-development/2026-12-19-csrf-protection-web-applications/"
 ---
 
 تحدث هجمات **CSRF** عندما يستغل موقع خارجي متصفح مستخدم مسجّل الدخول لإرسال طلب إلى تطبيق يعتمد على Cookies لإثبات الجلسة. قد ينفذ الطلب تغيير بريد الحساب أو إجراءً حساساً إذا لم يميز الخادم الطلب المقصود عن الطلب الذي حفزه موقع آخر.

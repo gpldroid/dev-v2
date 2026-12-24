@@ -2,10 +2,12 @@
 date: "2026-12-19T15:00:00+00:00"
 title: "تحسين LCP لصورة الصفحة الرئيسية وأولوية تحميل الصور"
 description: "اكتشف عنصر LCP، واجعل صورة Hero قابلة للاكتشاف مبكراً، واستخدم fetchpriority وpreload وsrcset وsizes دون تحميل موارد زائدة."
-url: "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html"
+aliases:
+  - "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html"
+url: "/web-development/2026-12-19-lcp-image-priority-responsive-loading/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["LCP", "Largest Contentful Paint", "Core Web Vitals", "fetchpriority", "Responsive Images", "Performance"]
+tags: ["LCP", "Largest Contentful Paint", "Core Web Vitals", "fetchpriority", "Responsive Images", "Performance", "أدوات المطورين"]
 type: blog
 draft: false
 ---

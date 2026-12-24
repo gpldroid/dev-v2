@@ -6,8 +6,10 @@ draft: false
 type: blog
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["Dependency Security", "Supply Chain Security", "npm", "SBOM", "CI/CD"]
-url: "/blog/articles/2026-12-19-dependency-supply-chain-security/"
+tags: ["Dependency Security", "Supply Chain Security", "npm", "SBOM", "CI/CD", "أمن المواقع والتطبيقات"]
+aliases:
+  - "/blog/articles/2026-12-19-dependency-supply-chain-security/"
+url: "/web-development/2026-12-19-dependency-supply-chain-security/"
 ---
 
 تعتمد تطبيقات الويب على حزم مباشرة وغير مباشرة وأدوات بناء وإضافات ومهام CI. قد يؤدي تحديث خبيث أو حزمة مهجورة أو اعتماد قابل للاستغلال إلى اختراق التطبيق حتى لو كان كود المشروع سليماً.
