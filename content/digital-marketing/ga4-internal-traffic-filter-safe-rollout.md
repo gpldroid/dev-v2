@@ -2,10 +2,12 @@
 date: "2026-12-19T13:00:00+00:00"
 title: "استبعاد الزيارات الداخلية في GA4 دون إفساد بيانات التحليل"
 description: "دليل عملي لتعريف الزيارات الداخلية واختبار فلتر GA4 قبل تفعيله، مع توضيح أثر الاستبعاد الدائم والفرق عن زيارات المطورين."
-url: "/blog/articles/ga4-internal-traffic-filter-safe-rollout.html"
+aliases:
+  - "/blog/articles/ga4-internal-traffic-filter-safe-rollout.html"
+url: "/digital-marketing/ga4-internal-traffic-filter-safe-rollout/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics", "Internal Traffic", "Data Filters", "Data Quality"]
+tags: ["GA4", "Google Analytics", "Internal Traffic", "Data Filters", "Data Quality", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

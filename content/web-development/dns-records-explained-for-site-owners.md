@@ -2,13 +2,16 @@
 date: "2026-11-24T09:00:00+00:00"
 title: "فهم سجلات DNS قبل تعديل النطاق"
 description: "افهم سجلات A وAAAA وCNAME وMX وTXT قبل تغيير المنطقة."
-url: "/blog/articles/dns-records-explained-for-site-owners.html"
+aliases:
+  - "/blog/articles/dns-records-explained-for-site-owners.html"
+url: "/web-development/dns-records-explained-for-site-owners/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/dns-records-explained-for-site-owners.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: فهم سجلات DNS قبل تعديل النطاق"
+tags: ["الاستضافة والنطاقات والبنية التحتية"]
 ---
 <p>سجلات DNS تربط أسماء النطاقات بالخدمات التي تقدمها. قبل تعديل المنطقة، يجب معرفة وظيفة كل سجل وتأثير تغييره، لأن سجل الموقع قد يكون مرتبطاً بالبريد أو التحقق أو خدمة خارجية. هذا الدليل يشرح الأنواع الأكثر شيوعاً وما ينبغي مراجعته قبل الحفظ.</p>
 <h2>سجل A وAAAA</h2><p>يربط A اسم المضيف بعنوان IPv4، بينما يربط AAAA الاسم بعنوان IPv6. إذا كان الموقع يستخدم عنوانين أو أكثر، تأكد من أن جميع الوجهات صحيحة وتخدم النطاق نفسه. وجود عنوان قديم قد يسبب اختلافاً في الوصول بحسب الشبكة أو نوع الاتصال.</p>

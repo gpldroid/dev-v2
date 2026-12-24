@@ -2,10 +2,12 @@
 date: "2026-12-19T21:00:00+00:00"
 title: "تصدير GA4 إلى BigQuery وتحليل الأحداث باستخدام SQL"
 description: "اربط GA4 بـBigQuery، وافهم جداول الأحداث اليومية والآنية وبنية event_params وitems، واكتب استعلامات SQL للتحقق من عمليات الشراء وجودة القياس."
-url: "/blog/articles/ga4-bigquery-export-sql-event-analysis.html"
+aliases:
+  - "/blog/articles/ga4-bigquery-export-sql-event-analysis.html"
+url: "/digital-marketing/ga4-bigquery-export-sql-event-analysis/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "BigQuery", "SQL", "Data Export", "Analytics Engineering"]
+tags: ["GA4", "BigQuery", "SQL", "Data Export", "Analytics Engineering", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

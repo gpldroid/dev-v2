@@ -2,10 +2,12 @@
 date: "2026-12-19T19:00:00+00:00"
 title: "قياس التجارة الإلكترونية في GA4: أحداث المنتجات والشراء والاسترداد"
 description: "نفّذ أحداث ecommerce الموصى بها في GA4، ونظّم عناصر المنتجات ومعرّفات المعاملات، واختبر الشراء والاسترداد دون تكرار الإيرادات أو إرسال بيانات شخصية."
-url: "/blog/articles/ga4-ecommerce-events-purchase-refund-tracking.html"
+aliases:
+  - "/blog/articles/ga4-ecommerce-events-purchase-refund-tracking.html"
+url: "/digital-marketing/ga4-ecommerce-events-purchase-refund-tracking/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Ecommerce Tracking", "Purchase Event", "Google Tag Manager", "Data Quality"]
+tags: ["GA4", "Ecommerce Tracking", "Purchase Event", "Google Tag Manager", "Data Quality", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

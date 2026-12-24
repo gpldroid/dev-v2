@@ -2,10 +2,12 @@
 date: "2026-12-19T14:00:00+00:00"
 title: "قياس رحلة الزائر بين نطاقات متعددة في GA4 دون تشويه مصدر الزيارة"
 description: "الفرق بين Cross-domain measurement وUnwanted referrals في GA4، وخطوات ضبط النطاقات والتحقق من معامل _gl ومنع self-referrals."
-url: "/blog/articles/ga4-cross-domain-measurement-referral-attribution.html"
+aliases:
+  - "/blog/articles/ga4-cross-domain-measurement-referral-attribution.html"
+url: "/digital-marketing/ga4-cross-domain-measurement-referral-attribution/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics", "Cross-domain Measurement", "Referral Traffic", "Attribution"]
+tags: ["GA4", "Google Analytics", "Cross-domain Measurement", "Referral Traffic", "Attribution", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---

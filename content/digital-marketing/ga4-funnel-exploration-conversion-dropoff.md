@@ -2,10 +2,12 @@
 date: "2026-12-19T20:00:00+00:00"
 title: "تحليل مسار التحويل في GA4 باستخدام Funnel Exploration"
 description: "أنشئ مسار تحويل مفتوحاً أو مغلقاً في GA4، وحدد نقاط التسرب وتسلسل الأحداث وشرائح المستخدمين دون الخلط بين عدد الأحداث ومعدل إكمال الرحلة."
-url: "/blog/articles/ga4-funnel-exploration-conversion-dropoff.html"
+aliases:
+  - "/blog/articles/ga4-funnel-exploration-conversion-dropoff.html"
+url: "/digital-marketing/ga4-funnel-exploration-conversion-dropoff/"
 authors: ["عماد لمراني"]
 categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Funnel Exploration", "Conversion Rate", "User Journey", "Analytics"]
+tags: ["GA4", "Funnel Exploration", "Conversion Rate", "User Journey", "Analytics", "التحليلات وقياس الأداء"]
 type: blog
 draft: false
 ---
