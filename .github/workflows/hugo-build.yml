@@ -307,7 +307,7 @@ jobs:
           check_url "/admin/index.html" "/vendor/js/decap-cms.js"
           check_url "/admin/preview.js" "registerPreviewTemplate"
           check_url "/admin/preview.css" "cms-preview__article"
-          for asset in "/vendor/js/decap-cms.js" "/vendor/js/pdfjs/pdf.min.js" "/vendor/js/pdfjs/pdf.worker.min.js" "/vendor/js/prettier/standalone.js" "/vendor/js/prettier/plugins/html.js" "/vendor/js/prettier/plugins/postcss.js" "/vendor/js/prettier/plugins/babel.js" "/vendor/js/prettier/plugins/typescript.js" "/vendor/js/prettier/plugins/markdown.js" "/vendor/js/prettier/plugins/yaml.js" "/vendor/js/terser/bundle.min.js"; do
+          for asset in "/vendor/js/decap-cms.js" "/vendor/js/pdfjs/pdf.min.js" "/vendor/js/pdfjs/pdf.worker.min.js" "/vendor/js/prettier/standalone.js" "/vendor/js/prettier/plugins/html.js" "/vendor/js/prettier/plugins/postcss.js" "/vendor/js/prettier/plugins/babel.js" "/vendor/js/prettier/plugins/estree.js" "/vendor/js/prettier/plugins/typescript.js" "/vendor/js/prettier/plugins/markdown.js" "/vendor/js/prettier/plugins/yaml.js" "/vendor/js/terser/bundle.min.js"; do
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 --max-time 60 "${base_url}${asset}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/admin/config.yml" "name: turbo-github"
