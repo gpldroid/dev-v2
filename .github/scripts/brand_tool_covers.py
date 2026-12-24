@@ -11,11 +11,14 @@ import hashlib
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS_DIR = ROOT / "content" / "tools"
 COVERS_DIR = ROOT / "static" / "images" / "tools"
+SOCIAL_DIR = ROOT / "static" / "images" / "tool-social"
 LOGO_FILE = ROOT / "assets" / "brand" / "larache-logo.svg"
+LOGO_PNG = ROOT / "assets" / "brand" / "larache-logo-source.png"
 NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", NS)
 
@@ -77,12 +80,46 @@ def create_cover(path: Path, tool_id: str) -> None:
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
+def create_social_cover(tool_id: str) -> None:
+    """Render a 1200x630 WebP share image with the official raster logo."""
+    digest = hashlib.sha256(tool_id.encode("utf-8")).digest()
+    bg, secondary, accent = PALETTE[digest[0] % len(PALETTE)]
+    rgb_a = tuple(int(bg[i:i + 2], 16) for i in (1, 3, 5))
+    rgb_b = tuple(int(secondary[i:i + 2], 16) for i in (1, 3, 5))
+    rgb_accent = tuple(int(accent[i:i + 2], 16) for i in (1, 3, 5))
+    width, height = 1200, 630
+    image = Image.new("RGB", (width, height))
+    draw = ImageDraw.Draw(image)
+    for y in range(height):
+        ratio = y / max(1, height - 1)
+        color = tuple(round(rgb_a[i] * (1 - ratio) + rgb_b[i] * ratio) for i in range(3))
+        draw.line((0, y, width, y), fill=color)
+    draw.rounded_rectangle((38, 38, 1162, 592), radius=38, outline=rgb_accent, width=3)
+    draw.ellipse((330, 85, 870, 625), outline=rgb_accent, width=3)
+    draw.rounded_rectangle((390, 165, 810, 465), radius=28, outline=(242, 246, 252), width=12)
+    draw.line((390, 235, 810, 235), fill=rgb_accent, width=10)
+    for y, x2 in ((300, 690), (355, 750), (410, 630)):
+        draw.line((470, y, x2, y), fill=rgb_accent, width=12)
+    if not LOGO_PNG.is_file():
+        raise SystemExit(f"Official raster logo is missing: {LOGO_PNG}")
+    logo = Image.open(LOGO_PNG).convert("RGBA")
+    logo.thumbnail((112, 112), Image.Resampling.LANCZOS)
+    canvas = image.convert("RGBA")
+    canvas.alpha_composite(logo, (width - 48 - logo.width, height - 48 - logo.height))
+    output = SOCIAL_DIR / f"{tool_id}.webp"
+    SOCIAL_DIR.mkdir(parents=True, exist_ok=True)
+    canvas.convert("RGB").save(output, "WEBP", quality=88, method=6)
+    with Image.open(output) as check:
+        if check.size != (width, height) or check.format != "WEBP":
+            raise RuntimeError(f"Invalid social cover: {output} ({check.size}, {check.format})")
+
+
 def main() -> None:
-    if not TOOLS_DIR.is_dir() or not LOGO_FILE.is_file():
-        raise SystemExit("Tool content or official brand logo is missing.")
+    if not TOOLS_DIR.is_dir() or not LOGO_FILE.is_file() or not LOGO_PNG.is_file():
+        raise SystemExit("Tool content or official vector/raster brand logo is missing.")
     logo_root = ET.parse(LOGO_FILE).getroot()
     COVERS_DIR.mkdir(parents=True, exist_ok=True)
-    created = branded = 0
+    created = branded = social = 0
     for page in sorted(TOOLS_DIR.glob("*.md")):
         raw = page.read_text(encoding="utf-8")
         match = re.search(r"(?m)^tool:\s*[\"']?([a-z0-9-]+)", raw)
@@ -100,7 +137,9 @@ def main() -> None:
         if add_logo(tree.getroot(), logo_root):
             tree.write(cover, encoding="utf-8", xml_declaration=True)
             branded += 1
-    print(f"Tool covers ready: {created} created, {branded} branded with Larache logo.")
+        create_social_cover(tool_id)
+        social += 1
+    print(f"Tool covers ready: {created} SVG created, {branded} SVG branded, {social} 1200x630 WebP social images rendered with Larache logo.")
 
 
 if __name__ == "__main__":
