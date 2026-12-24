@@ -53,6 +53,7 @@ jobs:
           node --check assets/js/app.js
           node --check assets/js/consent.js
           node --check assets/js/tools.js
+          node --check assets/js/news-tickers.js
           node --check static/admin/preview.js
           node --check tests/js/decap-admin.test.cjs
           node --check tests/js/tools.test.cjs
