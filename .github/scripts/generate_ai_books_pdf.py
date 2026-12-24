@@ -195,7 +195,7 @@ def add_markdown(path: Path, story):
         if line.startswith("## "):
             flush()
             heading = line[3:]
-            style = styles["ArabicH2TOC"] if re.match(r"^\\d+\\.\\d+\\s", heading) else styles["ArabicH2"]
+            style = styles["ArabicH2TOC"] if re.match(r"^\d+\.\d+\s", heading) else styles["ArabicH2"]
             story.append(Paragraph(inline(heading), style)); i += 1; continue
         if line.startswith("### "):
             flush(); story.append(Paragraph(inline(line[4:]), styles["ArabicH3"])); i += 1; continue
