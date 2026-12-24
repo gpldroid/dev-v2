@@ -3,6 +3,7 @@
 from pathlib import Path
 import re
 import subprocess
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = {

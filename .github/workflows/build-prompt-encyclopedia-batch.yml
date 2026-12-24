@@ -11,6 +11,9 @@ on:
       - ".github/scripts/validate_prompt_pdfs.py"
       - ".github/workflows/build-prompt-encyclopedia-batch.yml"
       - "requirements-build.txt"
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 permissions:
   contents: write
