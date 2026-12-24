@@ -2,10 +2,12 @@
 date: "2026-11-10T18:00:00+00:00"
 title: "تحديث المحتوى القديم: كيف تحدد الصفحات التي تستحق المراجعة؟"
 description: "رتب تحديث المقالات وفق الأداء والدقة والنية البحثية، وحدد متى تحدث الصفحة أو تدمجها أو تتركها كما هي."
-url: "/blog/articles/2026-12-14-content-refresh-prioritization-audit.html"
+aliases:
+  - "/blog/articles/2026-12-14-content-refresh-prioritization-audit.html"
+url: "/digital-marketing/2026-12-14-content-refresh-prioritization-audit/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["تحديث المحتوى", "Content Refresh", "تدقيق المحتوى", "Google Search Console", "SEO"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["تحديث المحتوى", "Content Refresh", "تدقيق المحتوى", "Google Search Console", "SEO", "SEO وظهور المواقع"]
 type: blog
 draft: false
 image_alt: "مقال: تحديث المحتوى القديم: كيف تحدد الصفحات التي تستحق المراجعة؟"

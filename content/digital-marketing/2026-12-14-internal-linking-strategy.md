@@ -2,12 +2,15 @@
 date: "2026-11-12T18:00:00+00:00"
 title: "بناء الروابط الداخلية: كيف تنظم المقالات وتوزع قيمة الصفحات"
 description: "تعلم إنشاء روابط داخلية مفيدة تربط المقالات بالأدلة والخدمات وتساعد الزائر ومحركات البحث على فهم بنية الموقع."
-url: "/blog/articles/2026-12-14-internal-linking-strategy.html"
+aliases:
+  - "/blog/articles/2026-12-14-internal-linking-strategy.html"
+url: "/digital-marketing/2026-12-14-internal-linking-strategy/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
+categories: ["التحليلات وقياس الأداء"]
 type: blog
 draft: false
 image_alt: "مقال: بناء الروابط الداخلية: كيف تنظم المقالات وتوزع قيمة الصفحات"
+tags: ["SEO وظهور المواقع"]
 ---
 
 ## الروابط الداخلية جزء من بنية المحتوى

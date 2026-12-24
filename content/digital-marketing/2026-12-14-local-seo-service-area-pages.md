@@ -2,10 +2,12 @@
 date: "2026-11-13T09:00:00+00:00"
 title: "SEO المحلي: بناء صفحات الخدمات والمناطق دون تكرار المحتوى"
 description: "خطط لصفحات الخدمات المحلية وفق نية الباحث ونطاق الخدمة، وتجنب إنشاء صفحات مدن متشابهة لا تقدم قيمة مستقلة."
-url: "/blog/articles/2026-12-14-local-seo-service-area-pages.html"
+aliases:
+  - "/blog/articles/2026-12-14-local-seo-service-area-pages.html"
+url: "/digital-marketing/2026-12-14-local-seo-service-area-pages/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["SEO المحلي", "Local SEO", "صفحات الخدمات", "نية البحث", "المحتوى المحلي"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["SEO المحلي", "Local SEO", "صفحات الخدمات", "نية البحث", "المحتوى المحلي", "SEO وظهور المواقع"]
 type: blog
 draft: false
 image_alt: "مقال: SEO المحلي: بناء صفحات الخدمات والمناطق دون تكرار المحتوى"

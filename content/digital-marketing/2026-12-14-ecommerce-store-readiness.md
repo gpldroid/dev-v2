@@ -2,12 +2,15 @@
 date: "2026-11-11T18:00:00+00:00"
 title: "قبل إنشاء متجر إلكتروني: المتطلبات التقنية والتشغيلية الأساسية"
 description: "خطط للمنتجات والدفع والشحن والسياسات والأمان وتجربة الشراء قبل اختيار منصة المتجر."
-url: "/blog/articles/2026-12-14-ecommerce-store-readiness.html"
+aliases:
+  - "/blog/articles/2026-12-14-ecommerce-store-readiness.html"
+url: "/digital-marketing/2026-12-14-ecommerce-store-readiness/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
 type: blog
 draft: false
 image_alt: "مقال: قبل إنشاء متجر إلكتروني: المتطلبات التقنية والتشغيلية الأساسية"
+tags: ["التجارة الإلكترونية"]
 ---
 
 ## ابدأ بتشغيل المتجر لا بتصميمه فقط
