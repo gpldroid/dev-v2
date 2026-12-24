@@ -63,3 +63,18 @@ weight: 7
 ## تمرين ختامي
 
 أنشئ حزمة لفيلم قصير من 60 ثانية: موجز و6 لقطات و6 keyframes وخريطة صوت وخطة تصوير وسجل حقوق ومصفوفة تسليم. نفذ مراجعتين، درامية وتقنية، ثم وثق التغييرات في سجل إصدار.
+
+## مراجع مختارة وروابط تحقق
+
+هذه المراجع بوابات للرجوع إلى المواصفات والممارسات المهنية؛ ليست بديلاً عن وثيقة الإنتاج أو العقد أو مواصفات جهة التوزيع. عند استخدام إصدار تقني، سجّل رقم الإصدار وتاريخ التحقق.
+
+1. [SMPTE — Top Standards](https://www.smpte.org/top-standards): مدخل إلى معايير التصوير السينمائي والصوت والصيغ والتشغيل البيني. راجع المعيار المحدد قبل اعتماد مواصفة تسليم.
+2. [SMPTE — About Standards](https://www.smpte.org/standards/about): شرح دور المعايير والممارسات الهندسية في توحيد سير العمل وجودة الصورة والصوت.
+3. [Kodak — The Essential Reference Guide for Filmmakers](https://www.kodak.com/en/motion/page/essential-reference-guide-for-filmmakers/): مرجع تقني تمهيدي للكاميرا والضوء والمواد والتصوير وما بعد الإنتاج؛ انتبه إلى اختلاف سياق الفيلم والأنظمة الرقمية الحديثة.
+4. [American Society of Cinematographers — American Cinematographer Manual, 11th edition](https://theasc.com/news/announcing-new-edition-of-american-cinematographer-manual/): مرجع مهني متقدم في قياس الضوء والكاميرات والعدسات والتصوير الافتراضي وإدارة اللون؛ كتاب متخصص وليس مواصفة مجانية.
+5. [Academy of Motion Picture Arts and Sciences — ACES and the Academy Software Foundation](https://press.oscars.org/news/academy-motion-picture-arts-and-sciences-launches-next-chapter-aces-academy-software): خلفية رسمية عن نظام ACES وإدارة اللون خلال دورة إنتاج الصورة المتحركة.
+6. [SMPTE — Standards Overview](https://www.smpte.org/standards/overview): نقطة انطلاق للبحث عن المعايير ذات الصلة بالتوزيع والأرشفة والتشغيل.
+
+**حدود التطبيق:** لا تخلط بين التوصية الإبداعية ومواصفة فنية ملزمة. تحقق من مواصفات الكاميرا والعدسة والترميز ومعدل الإطارات والصوت والتسليم لدى الشركة المصنّعة والجهة المستلمة، ولا تفترض أن قيمة واحدة تصلح لكل مشروع.
+
+*تاريخ مراجعة الروابط: 24 ديسمبر 2026.*
