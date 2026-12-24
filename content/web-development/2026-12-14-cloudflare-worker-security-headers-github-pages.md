@@ -2,10 +2,12 @@
 date: "2026-11-09T18:00:00+00:00"
 title: "إضافة ترويسات الأمان إلى GitHub Pages عبر Cloudflare Worker"
 description: "طبّق ترويسات HTTP على موقع ثابت مستضاف في GitHub Pages عبر Worker، مع اختبار CSP وحدود النشر وخطة تراجع."
-url: "/blog/articles/2026-12-14-cloudflare-worker-security-headers-github-pages.html"
+aliases:
+  - "/blog/articles/2026-12-14-cloudflare-worker-security-headers-github-pages.html"
+url: "/web-development/2026-12-14-cloudflare-worker-security-headers-github-pages/"
 authors: ["عماد لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["Cloudflare Workers", "GitHub Pages", "Security Headers", "CSP", "أمان المواقع"]
+tags: ["Cloudflare Workers", "GitHub Pages", "Security Headers", "CSP", "أمان المواقع", "أمن المواقع والتطبيقات"]
 type: blog
 draft: false
 image_alt: "مقال: إضافة ترويسات الأمان إلى GitHub Pages عبر Cloudflare Worker"

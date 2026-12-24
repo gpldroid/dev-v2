@@ -2,12 +2,15 @@
 date: "2026-11-07T18:00:00+00:00"
 title: "إعداد SEO لمدونة Blogger: العناوين والوصف والروابط والفهرسة"
 description: "اضبط عناوين تدوينات Blogger وأوصافها وروابطها وإعدادات الفهرسة، ونظّم التسميات والروابط الداخلية لتسهيل وصول محركات البحث إلى المحتوى."
-url: "/blog/articles/2026-12-14-blogger-seo-setup.html"
+aliases:
+  - "/blog/articles/2026-12-14-blogger-seo-setup.html"
+url: "/digital-marketing/2026-12-14-blogger-seo-setup/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
+categories: ["التحليلات وقياس الأداء"]
 type: blog
 draft: false
 image_alt: "مقال: إعداد SEO لمدونة Blogger: العناوين والوصف والروابط والفهرسة"
+tags: ["SEO وظهور المواقع"]
 ---
 
 ## اكتب عنواناً يصف المقال

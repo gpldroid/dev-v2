@@ -2,10 +2,12 @@
 date: "2026-11-09T09:00:00+00:00"
 title: "تحليل Network Waterfall في Chrome DevTools لتشخيص بطء الموقع"
 description: "استخدم لوحة Network لتحديد الطلبات البطيئة والموارد المتكررة وأخطاء التحميل قبل تعديل الكود أو إعدادات التخزين المؤقت."
-url: "/blog/articles/2026-12-14-chrome-devtools-network-waterfall-debugging.html"
+aliases:
+  - "/blog/articles/2026-12-14-chrome-devtools-network-waterfall-debugging.html"
+url: "/web-development/2026-12-14-chrome-devtools-network-waterfall-debugging/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Network Waterfall", "تشخيص الأداء", "HTTP", "Frontend"]
+tags: ["Chrome DevTools", "Network Waterfall", "تشخيص الأداء", "HTTP", "Frontend", "أدوات المطورين"]
 type: blog
 draft: false
 image_alt: "مقال: تحليل Network Waterfall في Chrome DevTools لتشخيص بطء الموقع"

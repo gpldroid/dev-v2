@@ -2,12 +2,15 @@
 date: "2026-11-10T09:00:00+00:00"
 title: "خطة محتوى لموقع شركة صغيرة: من أسئلة العملاء إلى جدول نشر"
 description: "حوّل أسئلة العملاء وخدمات الشركة إلى مجموعات مقالات مترابطة وخطة نشر قابلة للاستمرار."
-url: "/blog/articles/2026-12-14-content-calendar-for-small-business.html"
+aliases:
+  - "/blog/articles/2026-12-14-content-calendar-for-small-business.html"
+url: "/digital-marketing/2026-12-14-content-calendar-for-small-business/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
+categories: ["التحليلات وقياس الأداء"]
 type: blog
 draft: false
 image_alt: "مقال: خطة محتوى لموقع شركة صغيرة: من أسئلة العملاء إلى جدول نشر"
+tags: ["SEO وظهور المواقع"]
 ---
 
 ## اجمع الأسئلة من الواقع

@@ -2,10 +2,12 @@
 date: "2026-11-07T09:00:00+00:00"
 title: "إعداد علامات Robots في Blogger دون منع فهرسة المقالات"
 description: "افهم إعدادات robots.txt والعلامات الوصفية المخصصة في Blogger، واختبر أثرها قبل تطبيق قواعد قد تحجب صفحات مهمة."
-url: "/blog/articles/2026-12-14-blogger-custom-robots-meta-tags.html"
+aliases:
+  - "/blog/articles/2026-12-14-blogger-custom-robots-meta-tags.html"
+url: "/digital-marketing/2026-12-14-blogger-custom-robots-meta-tags/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["Blogger", "بلوجر", "Robots Meta Tags", "robots.txt", "فهرسة Google"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Blogger", "بلوجر", "Robots Meta Tags", "robots.txt", "فهرسة Google", "SEO وظهور المواقع"]
 type: blog
 draft: false
 image_alt: "مقال: إعداد علامات Robots في Blogger دون منع فهرسة المقالات"

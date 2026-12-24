@@ -2,10 +2,12 @@
 date: "2026-11-08T18:00:00+00:00"
 title: "تحديث قالب Blogger بأمان: النسخ الاحتياطي واختبار التغييرات"
 description: "احمِ قالب بلوجر قبل التعديل، واختبر HTML وCSS والودجات والروابط ثم انشر التغيير بخطة تراجع واضحة."
-url: "/blog/articles/2026-12-14-blogger-template-backup-safe-update.html"
+aliases:
+  - "/blog/articles/2026-12-14-blogger-template-backup-safe-update.html"
+url: "/web-development/2026-12-14-blogger-template-backup-safe-update/"
 authors: ["عماد لمراني"]
 categories: ["إدارة المحتوى والمنصات"]
-tags: ["قالب Blogger", "بلوجر", "نسخ احتياطي", "تحديث القالب", "HTML CSS"]
+tags: ["قالب Blogger", "بلوجر", "نسخ احتياطي", "تحديث القالب", "HTML CSS", "إدارة المحتوى والمنصات"]
 type: blog
 draft: false
 image_alt: "مقال: تحديث قالب Blogger بأمان: النسخ الاحتياطي واختبار التغييرات"
