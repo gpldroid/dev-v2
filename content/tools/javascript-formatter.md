@@ -5,7 +5,7 @@ description: "نسّق JavaScript باحتراف باستخدام Prettier دا�
 tool: "javascript-formatter"
 category: "developer"
 category_label: "أدوات المطور"
-icon: "fa-js"
+icon: "fa-code"
 weight: 10
 draft: false
 build:
