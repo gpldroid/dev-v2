@@ -17,7 +17,7 @@ categories: ["PROMPTS", "التصميم والعمارة"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
 pdf_pending: false
 pdf_file: "/books/pdf/design-architecture-prompts.pdf"
-pages: 17
+pages: 18
 allow_download: true
 allow_embed: true
 ---
