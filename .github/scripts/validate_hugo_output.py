@@ -387,11 +387,8 @@ if homepage_path.is_file():
         fail(f"homepage: limit pre-rendered discovery cards to 20 to protect mobile DOM and LCP; found {featured_grid_cards}")
     if featured_grid_cards > 8 and 'class="discovery-load-more"' not in homepage_html:
         fail("homepage: load-more button is missing although more than 8 articles are available")
-    ticker_position = homepage_html.find('class="news-stream"')
-    intro_position = homepage_html.find('class="home-intro"')
-    featured_position = homepage_html.find('class="home-featured-section"')
-    if not (0 <= intro_position < ticker_position < featured_position):
-        fail("homepage: news-stream ticker must appear after the intro and before the 8-card grid")
+    if 'class="news-stream"' in homepage_html or "news-stream" in homepage_html:
+        fail("homepage: removed news-stream ticker is still present in generated HTML")
     if "مختارات حديثة" in homepage_html:
         fail("homepage: obsolete featured-section heading is still present")
     if "assets/css/article-covers.css" not in homepage_html:
