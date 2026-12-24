@@ -2,10 +2,12 @@
 date: "2026-12-21T00:25:00+00:00"
 title: "WordPress Interactivity API: بناء تفاعلات حديثة لكتل Gutenberg"
 description: "دليل لفهم Interactivity API في WordPress وربط الحالة والإجراءات بقوالب الكتل مع مراعاة الأداء وإمكانية الوصول."
-url: "/blog/articles/2026-12-21-wordpress-interactivity-api-block-themes.html"
+aliases:
+  - "/blog/articles/2026-12-21-wordpress-interactivity-api-block-themes.html"
+url: "/web-development/2026-12-21-wordpress-interactivity-api-block-themes/"
 authors: ["عماد لمراني"]
 categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Interactivity API", "Gutenberg", "Block Themes", "JavaScript", "Performance"]
+tags: ["WordPress", "Interactivity API", "Gutenberg", "Block Themes", "JavaScript", "Performance", "إدارة المحتوى والمنصات"]
 type: blog
 draft: false
 image_alt: "واجهة كتل WordPress تفاعلية باستخدام Interactivity API"

@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "التسويق عبر WhatsApp Business: بناء حملات مفيدة تحترم الموافقة وسياسات Meta"
 description: "دليل لإعداد التسويق عبر WhatsApp Business، من جمع الإذن وتجزئة الجمهور إلى قوالب الرسائل ونافذة خدمة العملاء وقياس الجودة وإدارة إلغاء الاشتراك."
-url: "/blog/articles/2026-12-21-whatsapp-business-marketing-consent-workflows.html"
+aliases:
+  - "/blog/articles/2026-12-21-whatsapp-business-marketing-consent-workflows.html"
+url: "/digital-marketing/2026-12-21-whatsapp-business-marketing-consent-workflows/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["WhatsApp Business", "Conversational Marketing", "Opt-In", "Message Templates", "Customer Engagement"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["WhatsApp Business", "Conversational Marketing", "Opt-In", "Message Templates", "Customer Engagement", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح رحلة التسويق عبر واتساب من مصدر الاشتراك وتسجيل التفضيلات إلى إرسال الرسالة وقياس التفاعل وإدارة إلغاء الاشتراك"

@@ -2,13 +2,16 @@
 date: "2026-11-22T09:00:00+00:00"
 title: "إعداد DNS في Cloudflare دون تعطيل خدمات النطاق"
 description: "راجع سجلات الموقع والبريد والتحقق قبل تغيير Nameservers."
-url: "/blog/articles/cloudflare-dns-zone-setup.html"
+aliases:
+  - "/blog/articles/cloudflare-dns-zone-setup.html"
+url: "/web-development/cloudflare-dns-zone-setup/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
 images: ["/images/posts/cloudflare-dns-zone-setup.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: إعداد DNS في Cloudflare دون تعطيل خدمات النطاق"
+tags: ["الاستضافة والنطاقات والبنية التحتية"]
 ---
 <p>إدارة منطقة DNS في Cloudflare تعني التحكم في توجيه النطاق إلى الموقع والخدمات المرتبطة به. أكثر الأخطاء شيوعاً هو نقل النطاق أو تعديل سجلاته دون جرد البريد والتحقق والخدمات الفرعية. لذلك ابدأ بنسخة كاملة من المنطقة قبل تغيير Nameservers أو السجلات.</p>
 <h2>جرد السجلات والخدمات الحالية</h2>

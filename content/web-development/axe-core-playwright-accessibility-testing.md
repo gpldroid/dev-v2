@@ -2,10 +2,12 @@
 date: "2026-12-19T17:00:00+00:00"
 title: "اختبار إمكانية الوصول آلياً باستخدام axe-core وPlaywright"
 description: "دمج axe-core مع Playwright لاكتشاف مشكلات WCAG الشائعة في الصفحات والحالات التفاعلية، مع توضيح حدود الفحص الآلي والمراجعة اليدوية."
-url: "/blog/articles/axe-core-playwright-accessibility-testing.html"
+aliases:
+  - "/blog/articles/axe-core-playwright-accessibility-testing.html"
+url: "/web-development/axe-core-playwright-accessibility-testing/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["axe-core", "Playwright", "Accessibility Testing", "WCAG", "Automated Testing"]
+tags: ["axe-core", "Playwright", "Accessibility Testing", "WCAG", "Automated Testing", "أدوات المطورين"]
 type: blog
 draft: false
 ---

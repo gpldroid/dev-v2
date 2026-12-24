@@ -2,13 +2,16 @@
 date: "2026-11-18T18:00:00+00:00"
 title: "تحسين أرشيف Blogger والروابط الداخلية"
 description: "نظم الأرشيف والتسميات واربط المقالات ذات الصلة."
-url: "/blog/articles/blogger-archive-internal-links.html"
+aliases:
+  - "/blog/articles/blogger-archive-internal-links.html"
+url: "/digital-marketing/blogger-archive-internal-links/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
+categories: ["التحليلات وقياس الأداء"]
 images: ["/images/posts/blogger-archive-internal-links.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تحسين أرشيف Blogger والروابط الداخلية"
+tags: ["SEO وظهور المواقع"]
 ---
 <p>يؤثر تنظيم أرشيف Blogger في قدرة القارئ على اكتشاف الموضوعات القديمة وفي سهولة انتقاله بين المقالات. لا يكفي عرض قائمة طويلة من الروابط؛ الأفضل أن تساعد صفحات الأرشيف والتسميات والزمن على الوصول إلى محتوى محدد من دون إنشاء نسخ متكررة أو صفحات فارغة.</p>
 <h2>كيف يعمل أرشيف Blogger؟</h2>

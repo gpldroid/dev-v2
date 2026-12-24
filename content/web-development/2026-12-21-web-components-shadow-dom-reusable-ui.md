@@ -2,10 +2,12 @@
 date: "2026-12-21T00:10:00+00:00"
 title: "بناء مكونات واجهة قابلة لإعادة الاستخدام باستخدام Web Components"
 description: "تعلم إنشاء Custom Elements وShadow DOM وواجهات مكونات مستقلة، مع أمثلة عملية للتسجيل والتواصل وإدارة دورة الحياة."
-url: "/blog/articles/2026-12-21-web-components-shadow-dom-reusable-ui.html"
+aliases:
+  - "/blog/articles/2026-12-21-web-components-shadow-dom-reusable-ui.html"
+url: "/web-development/2026-12-21-web-components-shadow-dom-reusable-ui/"
 authors: ["عماد الدين لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["Web Components", "Custom Elements", "Shadow DOM", "HTML Templates", "JavaScript", "Frontend Architecture"]
+categories: ["أدوات المطورين"]
+tags: ["Web Components", "Custom Elements", "Shadow DOM", "HTML Templates", "JavaScript", "Frontend Architecture", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح العلاقة بين Custom Elements وShadow DOM وHTML Template داخل مكون ويب مستقل"
