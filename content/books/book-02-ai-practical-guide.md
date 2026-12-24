@@ -8,6 +8,10 @@ author: "Larache Web Dev"
 language: "العربية"
 edition: "2026.1"
 cover: "/books/covers/book-02-practical-ai-guide.svg"
+image: "/books/covers/book-02-practical-ai-guide.svg"
+image_alt: "غلاف الدليل العملي للتعامل مع الذكاء الاصطناعي"
+image_width: 900
+image_height: 1200
 cover_alt: "غلاف الدليل العملي للتعامل مع الذكاء الاصطناعي"
 categories: ["الذكاء الاصطناعي", "التعلم الرقمي", "الإنتاجية"]
 license: "حقوق النشر محفوظة © Larache Web Dev"

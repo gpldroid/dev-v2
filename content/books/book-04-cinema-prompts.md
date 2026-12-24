@@ -8,6 +8,10 @@ author: "Larache Web Dev"
 language: "العربية"
 edition: "2026.3"
 cover: "/books/covers/book-cinema-prompts.svg"
+image: "/books/covers/book-cinema-prompts.svg"
+image_alt: "غلاف موسوعة أوامر السينما وصناعة الأفلام"
+image_width: 900
+image_height: 1200
 cover_alt: "غلاف موسوعة أوامر السينما وصناعة الأفلام"
 categories: ["PROMPTS", "السينما وصناعة الأفلام"]
 license: "حقوق النشر محفوظة © Larache Web Dev"

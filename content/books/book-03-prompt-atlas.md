@@ -8,6 +8,10 @@ author: "Larache Web Dev"
 language: "العربية"
 edition: "2026.1"
 cover: "/books/covers/book-03-prompt-atlas.svg"
+image: "/books/covers/book-03-prompt-atlas.svg"
+image_alt: "غلاف موسوعة هندسة الأوامر PROMPTS"
+image_width: 900
+image_height: 1200
 cover_alt: "غلاف موسوعة هندسة الأوامر للذكاء الاصطناعي"
 categories: ["الذكاء الاصطناعي", "PROMPTS", "هندسة الأوامر"]
 license: "حقوق النشر محفوظة © Larache Web Dev"

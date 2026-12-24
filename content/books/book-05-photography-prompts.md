@@ -8,6 +8,10 @@ author: "Larache Web Dev"
 language: "العربية"
 edition: "2026.3"
 cover: "/books/covers/book-photography-prompts.svg"
+image: "/books/covers/book-photography-prompts.svg"
+image_alt: "غلاف موسوعة أوامر التصوير الفوتوغرافي"
+image_width: 900
+image_height: 1200
 cover_alt: "غلاف موسوعة أوامر التصوير الفوتوغرافي"
 categories: ["PROMPTS", "التصوير الفوتوغرافي"]
 license: "حقوق النشر محفوظة © Larache Web Dev"

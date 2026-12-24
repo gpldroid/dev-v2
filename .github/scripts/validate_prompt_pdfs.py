@@ -33,7 +33,7 @@ def page_with_heading(path: Path, heading: str, page_count: int):
     for page in range(3, page_count + 1):
         extracted = run(["pdftotext", "-f", str(page), "-l", str(page), "-layout", str(path), "-"])
         normalized = unicodedata.normalize("NFKC", extracted)
-        if heading in normalized:
+        if heading in normalized or heading[::-1] in normalized:
             return page
     return None
 

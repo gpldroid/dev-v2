@@ -8,6 +8,10 @@ author: "Larache Web Dev"
 language: "العربية"
 edition: "2026.3"
 cover: "/books/covers/book-design-architecture-prompts.svg"
+image: "/books/covers/book-design-architecture-prompts.svg"
+image_alt: "غلاف موسوعة أوامر التصميم والعمارة"
+image_width: 900
+image_height: 1200
 cover_alt: "غلاف موسوعة أوامر التصميم والعمارة"
 categories: ["PROMPTS", "التصميم والعمارة"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
