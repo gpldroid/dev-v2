@@ -43,10 +43,11 @@
 <meta property="og:image:type" content="{{ if strings.HasSuffix $image ".svg" }}image/svg+xml{{ else if strings.HasSuffix $image ".webp" }}image/webp{{ else if strings.HasSuffix $image ".jpg" }}image/jpeg{{ else if strings.HasSuffix $image ".png" }}image/png{{ else }}image/jpeg{{ end }}">
 <meta property="og:image:width" content="{{ $imageWidth }}"><meta property="og:image:height" content="{{ $imageHeight }}">
 <meta property="og:image:alt" content="{{ $imageAlt | htmlEscape }}">
-<meta name="twitter:card" content="{{ if and .IsPage (eq .Section "blog") }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:card" content="{{ if or (and .IsPage (eq .Section "blog")) .Params.image .Params.images }}summary_large_image{{ else }}summary{{ end }}">
 <meta name="twitter:title" content="{{ $seoTitle | htmlEscape }}"><meta name="twitter:description" content="{{ $description | htmlEscape }}">
 <meta name="twitter:image" content="{{ $imageURL }}"><meta name="twitter:image:alt" content="{{ $imageAlt | htmlEscape }}">
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Title "description" site.Params.description "inLanguage" "ar-MA" "publisher" (dict "@id" (printf "%s#organization" site.BaseURL)) | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Organization" "@id" (printf "%s#organization" site.BaseURL) "name" site.Title "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("assets/brand/larache-logo-source.png" | absURL) "width" 512 "height" 512) | jsonify | safeJS }}</script>
 {{- if and .IsPage (not .IsHome) }}
   {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "الرئيسية" "item" site.BaseURL) -}}
   {{- if eq .Section "blog" -}}
@@ -65,6 +66,10 @@
 {{- if and .IsPage (eq .Section "blog") }}
 {{- $imageObject := dict "@type" "ImageObject" "url" $imageURL "width" $imageWidth "height" $imageHeight "caption" $imageAlt "representativeOfPage" true -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "@id" (printf "%s#article" $.Permalink) "headline" $.Title "description" $description "author" (dict "@type" "Person" "name" $author) "publisher" (dict "@type" "Organization" "@id" (printf "%s#organization" site.BaseURL) "name" site.Title "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("/assets/brand/larache-logo-source.png" | absURL) "width" 512 "height" 512)) "mainEntityOfPage" $.Permalink "datePublished" ($.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (($.Lastmod | default $.Date).Format "2006-01-02T15:04:05Z07:00") "inLanguage" "ar-MA" "image" $imageObject | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "books") }}
+{{- $bookAuthor := .Params.author | default site.Title -}}
+{{- $bookImage := dict "@type" "ImageObject" "url" $imageURL "caption" $imageAlt "width" $imageWidth "height" $imageHeight -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Book" "@id" (printf "%s#book" .Permalink) "url" .Permalink "name" .Title "description" $description "image" $bookImage "author" (dict "@type" "Organization" "name" $bookAuthor) "publisher" (dict "@type" "Organization" "@id" (printf "%s#organization" site.BaseURL) "name" site.Title "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("assets/brand/larache-logo-source.png" | absURL) "width" 512 "height" 512) "inLanguage" "ar-MA" "bookFormat" "https://schema.org/EBook" "datePublished" (.Date.Format "2006-01-02") "mainEntityOfPage" .Permalink "isPartOf" (dict "@id" (printf "%s#website" site.BaseURL)) | jsonify | safeJS }}</script>
 {{- else }}
 {{- if .IsPage }}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" $title "description" $description "inLanguage" "ar-MA" "isPartOf" (dict "@id" (printf "%s#website" site.BaseURL)) | jsonify | safeJS }}</script>
