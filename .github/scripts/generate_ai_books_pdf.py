@@ -64,7 +64,6 @@ styles = getSampleStyleSheet()
 styles.add(ParagraphStyle(name="ArabicBody", fontName="NotoArabic", fontSize=10, leading=17, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=6, wordWrap="RTL"))
 styles.add(ParagraphStyle(name="ArabicH1", fontName="NotoArabic-Bold", fontSize=20, leading=28, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=13, spaceAfter=10, keepWithNext=True))
 styles.add(ParagraphStyle(name="ArabicH2", fontName="NotoArabic-Bold", fontSize=14, leading=21, alignment=TA_RIGHT, textColor=colors.HexColor("#155C91"), spaceBefore=11, spaceAfter=6, keepWithNext=True))
-styles.add(ParagraphStyle(name="ArabicH2TOC", parent=styles["ArabicH2"]))
 styles.add(ParagraphStyle(name="ArabicH3", fontName="NotoArabic-Bold", fontSize=12, leading=18, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=8, spaceAfter=5, keepWithNext=True))
 styles.add(ParagraphStyle(name="ArabicSmall", fontName="NotoArabic", fontSize=8, leading=12, alignment=TA_RIGHT, textColor=colors.HexColor("#30465A")))
 styles.add(ParagraphStyle(name="ArabicCover", fontName="NotoArabic-Bold", fontSize=24, leading=35, alignment=TA_CENTER, textColor=colors.HexColor("#14283B")))
@@ -195,8 +194,7 @@ def add_markdown(path: Path, story):
         if line.startswith("## "):
             flush()
             heading = line[3:]
-            style = styles["ArabicH2TOC"] if re.match(r"^\d+\.\d+\s", heading) else styles["ArabicH2"]
-            story.append(Paragraph(inline(heading), style)); i += 1; continue
+            story.append(Paragraph(inline(heading), styles["ArabicH2"])); i += 1; continue
         if line.startswith("### "):
             flush(); story.append(Paragraph(inline(line[4:]), styles["ArabicH3"])); i += 1; continue
         if line.startswith("!["):
@@ -238,9 +236,15 @@ class PromptDocTemplate(SimpleDocTemplate):
         if not isinstance(flowable, Paragraph):
             return
         style = flowable.style.name
-        if style not in ("ArabicH1", "ArabicH2TOC"):
+        if style not in ("ArabicH1", "ArabicH2"):
             return
-        level = 0 if style == "ArabicH1" else 1
+        title = flowable.getPlainText()
+        level = 0
+        if style == "ArabicH2":
+            searchable = re.sub(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", title)
+            if not re.search(r"\d+\.\d+", searchable):
+                return
+            level = 1
         title = flowable.getPlainText()
         key = "prompt-heading-" + str(self.page) + "-" + str(self.seq.nextf("toc"))
         self.canv.bookmarkPage(key)
