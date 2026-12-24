@@ -34,6 +34,8 @@ jobs:
           sudo apt-get install -y poppler-utils
           python -m pip install --upgrade pip==25.0.1
           python -m pip install -r requirements-build.txt
+      - name: Compile PDF generation and validation scripts
+        run: python -m py_compile .github/scripts/generate_ai_books_pdf.py .github/scripts/generate_prompt_batch_pdf.py .github/scripts/validate_prompt_pdfs.py
       - name: Generate PDFs with cover art and dynamic contents
         run: python .github/scripts/generate_prompt_batch_pdf.py
       - name: Validate PDF structure and extracted Arabic content
