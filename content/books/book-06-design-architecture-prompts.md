@@ -6,7 +6,7 @@ slug: "design-architecture-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.3.2"
+edition: "2026.3.3"
 cover: "/books/covers/book-design-architecture-prompts.svg"
 image: "/books/covers/book-design-architecture-prompts.svg"
 image_alt: "غلاف موسوعة أوامر التصميم والعمارة"

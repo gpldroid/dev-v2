@@ -6,7 +6,7 @@ slug: "photography-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.3.2"
+edition: "2026.3.3"
 cover: "/books/covers/book-photography-prompts.svg"
 image: "/books/covers/book-photography-prompts.svg"
 image_alt: "غلاف موسوعة أوامر التصوير الفوتوغرافي"
