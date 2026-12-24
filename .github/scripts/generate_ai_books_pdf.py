@@ -53,7 +53,7 @@ styles.add(ParagraphStyle(name="ArabicH2", fontName="Tajawal-Bold", fontSize=14,
 styles.add(ParagraphStyle(name="ArabicH3", fontName="Tajawal-Bold", fontSize=12, leading=18, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceBefore=8, spaceAfter=5, keepWithNext=True))
 styles.add(ParagraphStyle(name="ArabicSmall", fontName="Tajawal", fontSize=8, leading=12, alignment=TA_RIGHT, textColor=colors.HexColor("#30465A")))
 styles.add(ParagraphStyle(name="ArabicCover", fontName="Tajawal-Bold", fontSize=24, leading=35, alignment=TA_CENTER, textColor=colors.HexColor("#14283B")))
-styles.add(ParagraphStyle(name="ArabicCoverSub", fontName="Tajawal", fontSize=12, leading=20, alignment=TA_CENTER, textColor=colors.HexColor("#456174"))))
+styles.add(ParagraphStyle(name="ArabicCoverSub", fontName="Tajawal", fontSize=12, leading=20, alignment=TA_CENTER, textColor=colors.HexColor("#456174")))
 styles.add(ParagraphStyle(name="ArabicTOCTitle", fontName="Tajawal-Bold", fontSize=19, leading=27, alignment=TA_RIGHT, textColor=colors.HexColor("#14283B"), spaceAfter=12))
 styles.add(ParagraphStyle(name="ArabicTOC0", fontName="Tajawal-Bold", fontSize=11, leading=19, alignment=TA_RIGHT, rightIndent=0, leftIndent=0, firstLineIndent=0, spaceBefore=4))
 styles.add(ParagraphStyle(name="ArabicTOC1", fontName="Tajawal", fontSize=9, leading=15, alignment=TA_RIGHT, rightIndent=0, leftIndent=12, firstLineIndent=0))
