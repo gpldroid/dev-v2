@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "بيانات الطرف الأول في التسويق الرقمي: استراتيجية عملية تحترم الخصوصية"
 description: "خطوات لبناء استراتيجية First-Party Data تجمع بيانات العملاء من القنوات المملوكة وتدير الأذونات والتفضيلات قبل التحليل والتخصيص والإعلان."
-url: "/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html"
+aliases:
+  - "/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html"
+url: "/digital-marketing/2026-12-21-first-party-data-privacy-first-marketing/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["First-Party Data", "Privacy-First Marketing", "Consent Management", "Customer Data", "Data Governance"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["First-Party Data", "Privacy-First Marketing", "Consent Management", "Customer Data", "Data Governance", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح جمع بيانات الطرف الأول من القنوات المملوكة ثم تسجيل الأذونات وتوحيد البيانات وتفعيلها وفق التفضيلات"

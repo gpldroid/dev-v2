@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "مراقبة تطبيقات الذكاء الاصطناعي: تتبع الطلبات وجودة الإجابات والتكلفة"
 description: "دليل عملي لبناء AI Observability عبر تتبع الطلبات والنماذج والأدوات والاسترجاع وقياس الجودة وزمن الاستجابة والتكلفة بعد الإطلاق."
-url: "/blog/articles/2026-12-21-ai-observability-monitoring.html"
+aliases:
+  - "/blog/articles/2026-12-21-ai-observability-monitoring.html"
+url: "/artificial-intelligence/2026-12-21-ai-observability-monitoring/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["AI Observability", "LLM Monitoring", "Tracing", "LLM Evaluation", "AI Operations"]
+categories: ["هندسة الأوامر"]
+tags: ["AI Observability", "LLM Monitoring", "Tracing", "LLM Evaluation", "AI Operations", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح تتبع طلب الذكاء الاصطناعي من المستخدم إلى النموذج والاسترجاع والأدوات ثم مؤشرات الجودة والتكلفة"

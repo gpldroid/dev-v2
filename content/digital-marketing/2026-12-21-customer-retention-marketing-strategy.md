@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "التسويق للاحتفاظ بالعملاء: كيف تجعل العميل يعود مرة أخرى؟"
 description: "تعرف إلى بناء استراتيجية احتفاظ بالعملاء عبر تجربة ما بعد الشراء والتقسيم والولاء والتواصل وقياس تكرار الشراء."
-url: "/blog/articles/customer-retention-marketing-strategy.html"
+aliases:
+  - "/blog/articles/customer-retention-marketing-strategy.html"
+url: "/digital-marketing/customer-retention-marketing-strategy/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Customer Retention", "Customer Loyalty", "Lifecycle Marketing", "Repeat Purchase", "CRM"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Customer Retention", "Customer Loyalty", "Lifecycle Marketing", "Repeat Purchase", "CRM", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة الاحتفاظ بالعملاء من الشراء الأول إلى الدعم والمتابعة والعودة للشراء"

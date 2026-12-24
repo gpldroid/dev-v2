@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "حماية وكلاء الذكاء الاصطناعي من Prompt Injection: ضوابط عملية للتطبيقات"
 description: "تعرف إلى مخاطر Prompt Injection في تطبيقات LLM والوكلاء، وكيف تفصل التعليمات عن البيانات وتقيّد الأدوات وتختبر مسارات الهجوم."
-url: "/blog/articles/2026-12-21-ai-prompt-injection-defense.html"
+aliases:
+  - "/blog/articles/2026-12-21-ai-prompt-injection-defense.html"
+url: "/artificial-intelligence/2026-12-21-ai-prompt-injection-defense/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["Prompt Injection", "LLM Security", "AI Agents", "OWASP GenAI", "أمن الذكاء الاصطناعي"]
+categories: ["هندسة الأوامر"]
+tags: ["Prompt Injection", "LLM Security", "AI Agents", "OWASP GenAI", "أمن الذكاء الاصطناعي", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح انتقال مدخل غير موثوق إلى نموذج الذكاء الاصطناعي ثم طبقات التحقق قبل السماح باستدعاء الأدوات"

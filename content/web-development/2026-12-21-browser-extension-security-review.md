@@ -2,10 +2,12 @@
 date: "2026-12-21T00:50:00+00:00"
 title: "مراجعة أمان إضافات المتصفح قبل تثبيتها أو تطويرها"
 description: "تعرف إلى صلاحيات إضافات المتصفح وContent Scripts وHost Permissions وCSP، وكيف تراجع المصدر والتحديثات وتقلل مخاطر سلسلة التوريد."
-url: "/blog/articles/2026-12-21-browser-extension-security-review.html"
+aliases:
+  - "/blog/articles/2026-12-21-browser-extension-security-review.html"
+url: "/web-development/2026-12-21-browser-extension-security-review/"
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["Browser Extensions", "Chrome Extensions", "Manifest V3", "Host Permissions", "Content Security Policy", "Extension Security"]
+tags: ["Browser Extensions", "Chrome Extensions", "Manifest V3", "Host Permissions", "Content Security Policy", "Extension Security", "أمن المواقع والتطبيقات"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مكونات إضافة المتصفح وحدود الصلاحيات والتواصل مع صفحة الويب والخدمة الخلفية"

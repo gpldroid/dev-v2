@@ -2,10 +2,12 @@
 date: "2026-12-21T00:00:00+00:00"
 title: "تهيئة المحتوى للبحث المدعوم بالذكاء الاصطناعي دون مطاردة الحيل"
 description: "دليل عملي لبناء محتوى واضح وموثوق يسهل فهمه واكتشافه في تجارب البحث بالذكاء الاصطناعي، مع الحفاظ على أساسيات SEO."
-url: "/blog/articles/2026-12-21-ai-search-content-readiness.html"
+aliases:
+  - "/blog/articles/2026-12-21-ai-search-content-readiness.html"
+url: "/digital-marketing/2026-12-21-ai-search-content-readiness/"
 authors: ["عماد لمراني"]
-categories: ["SEO وظهور المواقع"]
-tags: ["AI Search", "SEO", "المحتوى المفيد", "Google Search", "GEO", "نية البحث"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["AI Search", "SEO", "المحتوى المفيد", "Google Search", "GEO", "نية البحث", "SEO وظهور المواقع"]
 type: blog
 draft: false
 image_alt: "تهيئة محتوى المواقع لتجارب البحث المدعومة بالذكاء الاصطناعي"

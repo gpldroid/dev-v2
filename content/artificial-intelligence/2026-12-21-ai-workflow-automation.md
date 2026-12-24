@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "أتمتة المهام بالذكاء الاصطناعي: بناء سير عمل عملي وآمن"
 description: "دليل عملي لتصميم سير عمل بالذكاء الاصطناعي يختصر المهام المتكررة، ويربط الأدوات، ويضيف المراجعة البشرية وقياس النتائج."
-url: "/blog/articles/ai-workflow-automation.html"
+aliases:
+  - "/blog/articles/ai-workflow-automation.html"
+url: "/artificial-intelligence/ai-workflow-automation/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["AI Automation", "سير العمل", "أتمتة الأعمال", "Human in the Loop", "تكامل الأدوات"]
+categories: ["هندسة الأوامر"]
+tags: ["AI Automation", "سير العمل", "أتمتة الأعمال", "Human in the Loop", "تكامل الأدوات", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مراحل سير عمل آلي يبدأ باستقبال الطلب ثم التحقق والمعالجة والمراجعة البشرية"

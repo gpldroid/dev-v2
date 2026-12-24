@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "التسويق عبر البريد الإلكتروني: بناء قائمة مشتركين وتحويلها إلى عملاء"
 description: "تعلم بناء قائمة بريدية قائمة على الموافقة، وتصميم رسائل الترحيب والحملات، وتحسين التسليم وقياس التحويلات."
-url: "/blog/articles/email-marketing-permission-deliverability.html"
+aliases:
+  - "/blog/articles/email-marketing-permission-deliverability.html"
+url: "/digital-marketing/email-marketing-permission-deliverability/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Email Marketing", "Permission Marketing", "Email Deliverability", "SPF", "DKIM", "DMARC"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Email Marketing", "Permission Marketing", "Email Deliverability", "SPF", "DKIM", "DMARC", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة التسويق بالبريد من الاشتراك بموافقة إلى التقسيم وإرسال الرسالة وقياس النتيجة"

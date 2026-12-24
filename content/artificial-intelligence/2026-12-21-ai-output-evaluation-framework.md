@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "كيف تختبر جودة إجابات الذكاء الاصطناعي قبل الاعتماد عليها؟"
 description: "منهج عملي لتقييم مخرجات الذكاء الاصطناعي بقياسات الدقة والاتساق والاستناد إلى المصادر والتكلفة، مع مجموعة اختبارات قابلة للتكرار."
-url: "/blog/articles/ai-output-evaluation-framework.html"
+aliases:
+  - "/blog/articles/ai-output-evaluation-framework.html"
+url: "/artificial-intelligence/ai-output-evaluation-framework/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["AI Evaluation", "LLM Evals", "اختبار النماذج", "Groundedness", "Quality Assurance"]
+categories: ["هندسة الأوامر"]
+tags: ["AI Evaluation", "LLM Evals", "اختبار النماذج", "Groundedness", "Quality Assurance", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة تقييم إجابات الذكاء الاصطناعي من مجموعة الاختبار إلى القياس ثم التحسين"

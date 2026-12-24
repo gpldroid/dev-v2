@@ -2,10 +2,12 @@
 date: "2026-12-21T00:40:00+00:00"
 title: "تأمين هوية البريد الإلكتروني باستخدام SPF وDKIM وDMARC وBIMI"
 description: "دليل عملي لربط SPF وDKIM وDMARC والتحقق من التقارير وسياسة الرفض، ثم فهم متطلبات BIMI وعلامة المرسل."
-url: "/blog/articles/2026-12-21-dmarc-bimi-email-domain-authentication.html"
+aliases:
+  - "/blog/articles/2026-12-21-dmarc-bimi-email-domain-authentication.html"
+url: "/web-development/2026-12-21-dmarc-bimi-email-domain-authentication/"
 authors: ["عماد الدين لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["DMARC", "SPF", "DKIM", "BIMI", "Email Authentication", "DNS Security"]
+tags: ["DMARC", "SPF", "DKIM", "BIMI", "Email Authentication", "DNS Security", "أمن المواقع والتطبيقات"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مرور رسالة البريد عبر SPF وDKIM ثم تقييم DMARC وإمكان عرض BIMI"

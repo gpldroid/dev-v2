@@ -2,10 +2,12 @@
 date: "2026-12-21T00:15:00+00:00"
 title: "GitHub Actions OIDC: نشر آمن دون مفاتيح وصول طويلة الأجل"
 description: "تعرف إلى OpenID Connect في GitHub Actions، وصلاحية id-token، وشروط الثقة، وكيف تقلل أسرار النشر الثابتة."
-url: "/blog/articles/2026-12-21-github-actions-oidc-keyless-deployments.html"
+aliases:
+  - "/blog/articles/2026-12-21-github-actions-oidc-keyless-deployments.html"
+url: "/web-development/2026-12-21-github-actions-oidc-keyless-deployments/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["GitHub Actions", "OIDC", "OpenID Connect", "CI/CD", "أمن النشر", "Workload Identity"]
+tags: ["GitHub Actions", "OIDC", "OpenID Connect", "CI/CD", "أمن النشر", "Workload Identity", "الاستضافة والنطاقات والبنية التحتية"]
 type: blog
 draft: false
 image_alt: "مخطط تدفق مصادقة GitHub Actions عبر OpenID Connect"

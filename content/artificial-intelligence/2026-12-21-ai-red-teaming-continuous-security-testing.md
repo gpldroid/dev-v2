@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "اختبار الاختراق للذكاء الاصطناعي: بناء برنامج AI Red Teaming مستمر"
 description: "كيف تختبر تطبيقات LLM والوكلاء ضد حقن التعليمات وتسريب البيانات وإساءة استخدام الأدوات، وتحول نتائج AI Red Teaming إلى اختبارات أمنية مستمرة."
-url: "/blog/articles/2026-12-21-ai-red-teaming-continuous-security-testing.html"
+aliases:
+  - "/blog/articles/2026-12-21-ai-red-teaming-continuous-security-testing.html"
+url: "/artificial-intelligence/2026-12-21-ai-red-teaming-continuous-security-testing/"
 authors: ["عماد الدين لمراني"]
-categories: ["الذكاء الاصطناعي"]
-tags: ["AI Red Teaming", "Adversarial Testing", "LLM Security", "Threat Modeling", "OWASP"]
+categories: ["هندسة الأوامر"]
+tags: ["AI Red Teaming", "Adversarial Testing", "LLM Security", "Threat Modeling", "OWASP", "الذكاء الاصطناعي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح برنامج اختبار أمني للذكاء الاصطناعي يبدأ بتحديد سطح الهجوم ثم تنفيذ سيناريوهات عدائية وتقييم النتائج وإضافة اختبارات انحدارية"

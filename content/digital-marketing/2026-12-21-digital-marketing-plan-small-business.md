@@ -2,10 +2,12 @@
 date: "2026-12-21"
 title: "كيف تبني استراتيجية تسويق رقمي لمشروع صغير بميزانية محدودة؟"
 description: "خطة عملية لتسويق مشروع صغير عبر تحديد الجمهور والعرض والقنوات والميزانية ومؤشرات الأداء دون تشتيت الموارد."
-url: "/blog/articles/digital-marketing-plan-small-business.html"
+aliases:
+  - "/blog/articles/digital-marketing-plan-small-business.html"
+url: "/digital-marketing/digital-marketing-plan-small-business/"
 authors: ["عماد الدين لمراني"]
-categories: ["التسويق الرقمي"]
-tags: ["Digital Marketing", "Small Business", "Marketing Strategy", "Target Audience"]
+categories: ["التحليلات وقياس الأداء"]
+tags: ["Digital Marketing", "Small Business", "Marketing Strategy", "Target Audience", "التسويق الرقمي"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح بناء استراتيجية التسويق الرقمي من فهم الجمهور إلى اختيار القنوات وقياس النتائج"
