@@ -1,3 +1,10 @@
+## [2026-12-24] — تحسين تنسيق صفحات أدوات التنسيق
+
+- إضافة إيقاع طباعي موحد لمقدمات صفحات الأدوات وأدلة الاستخدام، مع ضبط عرض الفقرات وارتفاع الأسطر والمسافات والعناوين والقوائم على الهاتف والحاسوب.
+- ربط تنسيق صفحات الأدوات بنظام الطباعة العام وخط Tajawal دون إنشاء خطوط أو أحجام مستقلة عن هوية الموقع.
+- استكمال بيانات الكاتب في صفحات HTML وCSS وJavaScript وTypeScript وJSON وMarkdown وYAML Formatter.
+- الملفات: `assets/css/tools.css`، `layouts/_default/single.html`، وسبع صفحات ضمن `content/tools/`.
+
 # Changelog
 
 All notable changes to this project are documented in this file.
