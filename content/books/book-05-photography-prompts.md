@@ -11,10 +11,11 @@ cover: "/books/covers/book-photography-prompts.svg"
 cover_alt: "غلاف موسوعة أوامر التصوير الفوتوغرافي"
 categories: ["PROMPTS", "التصوير الفوتوغرافي"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
-pdf_pending: true
-pdf_file: ""
-allow_download: false
-allow_embed: false
+pdf_pending: false
+pdf_file: "/books/pdf/photography-prompts.pdf"
+pages: 20
+allow_download: true
+allow_embed: true
 ---
 
 ## عن هذا المرجع
