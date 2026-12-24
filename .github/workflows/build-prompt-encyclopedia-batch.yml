@@ -14,7 +14,7 @@ on:
       - "requirements-build.txt"
   pull_request:
     branches: [main, prompt-encyclopedia-batch-01]
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: write
