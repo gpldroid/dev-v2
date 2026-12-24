@@ -2,10 +2,12 @@
 date: "2026-12-19T19:00:00+00:00"
 title: "إدارة طلبات WooCommerce من الدفع إلى الشحن والاسترداد"
 description: "افهم حالات الطلب في WooCommerce، ومتى تغيّر الحالة، وكيف تميّز الإلغاء عن رد الأموال وتراجع المخزون وملاحظات الطلب."
-url: "/blog/articles/woocommerce-order-management-refunds-workflow.html"
+aliases:
+  - "/blog/articles/woocommerce-order-management-refunds-workflow.html"
+url: "/digital-marketing/woocommerce-order-management-refunds-workflow/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Order Management", "Refunds", "Ecommerce Operations", "Inventory"]
+tags: ["WooCommerce", "Order Management", "Refunds", "Ecommerce Operations", "Inventory", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---

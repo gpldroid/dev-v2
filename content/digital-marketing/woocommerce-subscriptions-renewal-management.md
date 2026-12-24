@@ -2,10 +2,12 @@
 date: "2026-12-19T21:00:00+00:00"
 title: "إدارة اشتراكات WooCommerce والتجديدات والمدفوعات المتعثرة"
 description: "نظم دورة الاشتراك والتجديد والإيقاف والإلغاء في WooCommerce Subscriptions، وميّز بين حالة الاشتراك وحالة طلب التجديد."
-url: "/blog/articles/woocommerce-subscriptions-renewal-management.html"
+aliases:
+  - "/blog/articles/woocommerce-subscriptions-renewal-management.html"
+url: "/digital-marketing/woocommerce-subscriptions-renewal-management/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "WooCommerce Subscriptions", "Recurring Payments", "Renewals", "Ecommerce Operations"]
+tags: ["WooCommerce", "WooCommerce Subscriptions", "Recurring Payments", "Renewals", "Ecommerce Operations", "التجارة الإلكترونية"]
 type: blog
 draft: false
 ---

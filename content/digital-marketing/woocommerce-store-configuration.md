@@ -2,13 +2,16 @@
 date: "2026-12-13T09:00:00+00:00"
 title: "إعداد WooCommerce من المنتجات إلى إعدادات المتجر"
 description: "هيئ المنتجات والعملة والدفع والشحن ورسائل الطلبات."
-url: "/blog/articles/woocommerce-store-configuration.html"
+aliases:
+  - "/blog/articles/woocommerce-store-configuration.html"
+url: "/digital-marketing/woocommerce-store-configuration/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
 images: ["/images/posts/woocommerce-store-configuration.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: إعداد WooCommerce من المنتجات إلى إعدادات المتجر"
+tags: ["التجارة الإلكترونية"]
 ---
 <p>تهيئة متجر WooCommerce تبدأ من إعدادات المتجر الأساسية ثم تمتد إلى المنتجات والضرائب والشحن والدفع ورسائل البريد والخصوصية. الترتيب الصحيح يقلل التعارضات ويجعل اختبار المتجر قبل الإطلاق أكثر وضوحاً.</p>
 <h2>الإعدادات العامة للمتجر</h2><p>حدد عنوان المتجر وبلد النشاط والبلدان التي تبيع إليها والعملة ووحدة الوزن والأبعاد. راجع تنسيق الأسعار والضرائب والموقع الجغرافي الافتراضي للعملاء. لا تغيّر العملة بعد بدء البيع دون خطة لمعالجة الطلبات والتقارير القديمة.</p>

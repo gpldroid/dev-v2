@@ -2,13 +2,16 @@
 date: "2026-12-12T18:00:00+00:00"
 title: "كتابة صفحة منتج تساعد العميل على الاختيار في WooCommerce"
 description: "دليل عملي لبناء صفحة منتج واضحة تشمل الصور والوصف والمواصفات والأسئلة الشائعة وتجربة الشراء."
-url: "/blog/articles/woocommerce-product-page-content.html"
+aliases:
+  - "/blog/articles/woocommerce-product-page-content.html"
+url: "/digital-marketing/woocommerce-product-page-content/"
 authors: ["عماد لمراني"]
 categories: ["التجارة الإلكترونية"]
 type: blog
 draft: false
 images: ["/images/posts/woocommerce-product-page-content.webp"]
 image_alt: "غلاف مقال: كتابة صفحة منتج تساعد العميل على الاختيار في WooCommerce"
+tags: ["التجارة الإلكترونية"]
 ---
 <p>صفحة المنتج هي المكان الذي يقرر فيه الزائر إن كان العرض مناسباً له أم لا. كثرة المؤثرات أو العبارات التسويقية لا تعوض نقص المعلومات؛ فالعميل يحتاج إلى فهم ما الذي سيشتريه، وما الذي يميزه، وما الشروط المرتبطة بالتوصيل والاسترجاع. في WooCommerce يمكنك تنظيم هذه التفاصيل دون تحويل الصفحة إلى نص طويل يصعب قراءته.</p>
 
