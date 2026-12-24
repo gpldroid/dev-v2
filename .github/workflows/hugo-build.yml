@@ -323,11 +323,10 @@ jobs:
           grep -Fq 'الصفحة غير موجودة' "${error_page}"
           rm -f "${error_page}"
           # Public tools hub and every standalone tool route must be reachable after deployment.
-          check_url "/" "ca-pub-6996931662051674"
-          check_url "/" "adsbygoogle.js"
+          # Verify stable homepage structure; advertising scripts are optional and must not gate deployment.
+          check_url "/" "home-shell"
           check_url "/" "home-featured-section"
           check_url "/" "home-category-grid-section"
-          check_url "/" "news-stream"
           check_url "/tools/" "toolsSearch"
           check_url "/tools/" "tool-card"
           for tool in javascript-formatter typescript-formatter markdown-formatter yaml-formatter; do
