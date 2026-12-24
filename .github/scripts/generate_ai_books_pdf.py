@@ -245,7 +245,8 @@ class PromptDocTemplate(SimpleDocTemplate):
         key = "prompt-heading-" + str(self.page) + "-" + str(self.seq.nextf("toc"))
         self.canv.bookmarkPage(key)
         self.canv.addOutlineEntry(title, key, level=level, closed=(level > 0))
-        self.notify("TOCEntry", (level, title, self.page, key))
+        if style == "ArabicH1":
+            self.notify("TOCEntry", (0, title, self.page, key))
 
 def main():
     for item in BOOKS:
@@ -278,7 +279,7 @@ def main():
         ])
         story.append(Paragraph(rtl("فهرس المحتويات"), styles["ArabicTOCTitle"]))
         toc = TableOfContents()
-        toc.levelStyles = [styles["ArabicTOC0"], styles["ArabicTOC1"]]
+        toc.levelStyles = [styles["ArabicTOC0"]]
         toc.dotsMinLevel = 0
         story.append(toc)
         for idx, chapter in enumerate(chapters):
