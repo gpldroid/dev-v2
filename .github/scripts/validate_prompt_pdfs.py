@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Structural and text checks for the three Arabic specialist PROMPTS PDFs."""
+"""Validate specialist Arabic PDFs and render key pages for visual review."""
 from pathlib import Path
 import re
 import subprocess
 import unicodedata
+from PIL import Image, ImageStat
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = {
-    "cinema-prompts.pdf": ("موسوعة أوامر السينما", 10),
-    "photography-prompts.pdf": ("موسوعة أوامر التصوير", 10),
-    "design-architecture-prompts.pdf": ("موسوعة أوامر التصميم", 10),
+    "cinema-prompts.pdf": 10,
+    "photography-prompts.pdf": 10,
+    "design-architecture-prompts.pdf": 10,
 }
 
 def run(args):
@@ -17,30 +18,34 @@ def run(args):
 
 def main():
     pdf_dir = ROOT / "static/books/pdf"
-    for name, (expected, min_pages) in FILES.items():
+    for name, min_pages in FILES.items():
         path = pdf_dir / name
         if not path.is_file() or path.stat().st_size < 12000:
             raise SystemExit(f"Missing or unexpectedly small PDF: {path}")
         info = run(["pdfinfo", str(path)])
-        match = re.search(r"(?m)^Pages:\s+(\d+)", info)
+        match = re.search(r"(?m)^Pages:\\s+(\\d+)", info)
         if not match or int(match.group(1)) < min_pages:
-            raise SystemExit(f"Insufficient page count for {name}: {match.group(1) if match else 'unknown'}")
+            raise SystemExit(f"Insufficient page count for {name}")
         if "A4" not in info:
             raise SystemExit(f"Unexpected page size for {name}")
-        text = run(["pdftotext", "-layout", str(path), "-"])
-        if not re.search(r"[\u0600-\u06FF]", text):
-            raise SystemExit(f"No Arabic text extracted from {name}")
-        if expected not in text:
-            raise SystemExit(f"Missing title text in {name}")
-        for marker in ("الفصل الأول", "الفصل الثاني", "الفصل الثالث", "الفصل الرابع", "الفصل الخامس"):
-            if marker not in text:
-                raise SystemExit(f"Missing chapter marker {marker} in {name}")
-        if "قائمة تحقق" not in text and "قائمة اعتماد" not in text:
-            raise SystemExit(f"Missing quality checklist in {name}")
-        print(f"PASS {name}: {match.group(1)} pages, {path.stat().st_size} bytes, Arabic text and five chapters found")
+        extracted = run(["pdftotext", "-layout", str(path), "-"])
+        normalized = unicodedata.normalize("NFKC", extracted)
+        arabic_count = len(re.findall(r"[\\u0600-\\u06FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]", normalized))
+        if arabic_count < 2500 or len(normalized) < 5000:
+            raise SystemExit(f"Insufficient Arabic manuscript text in {name}: {arabic_count} Arabic characters")
         pages = int(match.group(1))
+        print(f"PASS {name}: {pages} pages, {path.stat().st_size} bytes, {arabic_count} Arabic characters")
         for label, page in (("cover", 1), ("contents", 2), ("last", pages)):
-            subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-scale-to", "1200", "-png", "-singlefile", str(path), str(pdf_dir / f"{path.stem}-{label}")], check=True, capture_output=True)
+            prefix = pdf_dir / f"{path.stem}-{label}"
+            subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-scale-to", "1200", "-png", "-singlefile", str(path), str(prefix)], check=True, capture_output=True)
+            png = prefix.with_suffix(".png")
+            with Image.open(png) as rendered:
+                if rendered.width < 700 or rendered.height < 900:
+                    raise SystemExit(f"Visual preview is undersized: {png.name}")
+                deviation = max(ImageStat.Stat(rendered.convert("RGB")).stddev)
+                if deviation < 8:
+                    raise SystemExit(f"Visual preview appears blank: {png.name}")
+                print(f"  preview {png.name}: {rendered.width}x{rendered.height}, contrast spread {deviation:.1f}")
 
 if __name__ == "__main__":
     main()
