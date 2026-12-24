@@ -16,6 +16,11 @@
 {{- $image := "/assets/brand/larache-logo-source.png" -}}
 {{- $imageWidth := 512 -}}{{- $imageHeight := 512 -}}
 {{- $imageAlt := printf "شعار %s" site.Title -}}
+{{- if .Params.tool -}}
+  {{- $image = printf "/images/tools/%s.svg" .Params.tool -}}
+  {{- $imageWidth = 1200 -}}{{- $imageHeight = 630 -}}
+  {{- $imageAlt = printf "غلاف أداة %s من %s" .Title site.Title -}}
+{{- end -}}
 {{- if or .Params.image .Params.images -}}
   {{- if .Params.images -}}
     {{- if reflect.IsSlice .Params.images -}}{{- $image = index .Params.images 0 -}}{{- else -}}{{- $image = .Params.images -}}{{- end -}}
@@ -43,7 +48,7 @@
 <meta property="og:image:type" content="{{ if strings.HasSuffix $image ".svg" }}image/svg+xml{{ else if strings.HasSuffix $image ".webp" }}image/webp{{ else if strings.HasSuffix $image ".jpg" }}image/jpeg{{ else if strings.HasSuffix $image ".png" }}image/png{{ else }}image/jpeg{{ end }}">
 <meta property="og:image:width" content="{{ $imageWidth }}"><meta property="og:image:height" content="{{ $imageHeight }}">
 <meta property="og:image:alt" content="{{ $imageAlt | htmlEscape }}">
-<meta name="twitter:card" content="{{ if or (and .IsPage (eq .Section "blog")) .Params.image .Params.images }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:card" content="{{ if or (and .IsPage (eq .Section "blog")) .Params.image .Params.images .Params.tool }}summary_large_image{{ else }}summary{{ end }}">
 <meta name="twitter:title" content="{{ $seoTitle | htmlEscape }}"><meta name="twitter:description" content="{{ $description | htmlEscape }}">
 <meta name="twitter:image" content="{{ $imageURL }}"><meta name="twitter:image:alt" content="{{ $imageAlt | htmlEscape }}">
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Title "description" site.Params.description "inLanguage" "ar-MA" "publisher" (dict "@id" (printf "%s#organization" site.BaseURL)) | jsonify | safeJS }}</script>
