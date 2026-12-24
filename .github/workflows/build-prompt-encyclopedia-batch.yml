@@ -1,7 +1,7 @@
 name: Build specialist PROMPTS PDFs
 on:
   push:
-    branches: [prompt-encyclopedia-batch-01]
+    branches: [prompt-encyclopedia-batch-01-build]
     paths: ["content/books/**","content/book-chapters/**",".github/scripts/generate_prompt_batch_pdf.py",".github/workflows/build-prompt-encyclopedia-batch.yml"]
   workflow_dispatch:
 permissions:
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: prompt-encyclopedia-batch-01
+          ref: prompt-encyclopedia-batch-01-build
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
