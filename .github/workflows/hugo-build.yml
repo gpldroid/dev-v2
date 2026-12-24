@@ -54,7 +54,7 @@ jobs:
         run: python generate_article_images.py
 
       - name: Build site
-        run: hugo --minify --destination public
+        run: hugo --gc --minify --destination public
 
       - name: Validate article taxonomy archives and legacy aliases
         run: python3 .github/scripts/validate_article_taxonomy.py --public-dir public

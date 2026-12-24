@@ -302,6 +302,7 @@ def main() -> int:
         page
         for section in article_sections
         for page in (PUBLIC / section).rglob("*.html")
+        if page.parent != PUBLIC / section
     )
     if not article_pages:
         raise SystemExit("No article pages were found; cannot build the article CSS bundle.")
