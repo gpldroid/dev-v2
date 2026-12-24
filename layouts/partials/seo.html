@@ -16,7 +16,7 @@
 {{- $image := "/assets/brand/larache-logo-source.png" -}}
 {{- $imageWidth := 512 -}}{{- $imageHeight := 512 -}}
 {{- $imageAlt := printf "شعار %s" site.Title -}}
-{{- if and .IsPage (or .Params.image .Params.images) -}}
+{{- if or .Params.image .Params.images -}}
   {{- if .Params.images -}}
     {{- if reflect.IsSlice .Params.images -}}{{- $image = index .Params.images 0 -}}{{- else -}}{{- $image = .Params.images -}}{{- end -}}
   {{- else -}}
