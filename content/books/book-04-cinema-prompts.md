@@ -6,7 +6,7 @@ slug: "cinema-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.3.1"
+edition: "2026.3.2"
 cover: "/books/covers/book-cinema-prompts.svg"
 image: "/books/covers/book-cinema-prompts.svg"
 image_alt: "غلاف موسوعة أوامر السينما وصناعة الأفلام"
@@ -15,11 +15,11 @@ image_height: 1200
 cover_alt: "غلاف موسوعة أوامر السينما وصناعة الأفلام"
 categories: ["PROMPTS", "السينما وصناعة الأفلام"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
-pdf_pending: true
+pdf_pending: false
 pdf_file: "/books/pdf/cinema-prompts.pdf"
 pages: 20
-allow_download: false
-allow_embed: false
+allow_download: true
+allow_embed: true
 ---
 
 ## عن هذا المرجع

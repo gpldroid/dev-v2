@@ -6,7 +6,7 @@ slug: "design-architecture-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.3.1"
+edition: "2026.3.2"
 cover: "/books/covers/book-design-architecture-prompts.svg"
 image: "/books/covers/book-design-architecture-prompts.svg"
 image_alt: "غلاف موسوعة أوامر التصميم والعمارة"
@@ -15,11 +15,11 @@ image_height: 1200
 cover_alt: "غلاف موسوعة أوامر التصميم والعمارة"
 categories: ["PROMPTS", "التصميم والعمارة"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
-pdf_pending: true
+pdf_pending: false
 pdf_file: "/books/pdf/design-architecture-prompts.pdf"
 pages: 17
-allow_download: false
-allow_embed: false
+allow_download: true
+allow_embed: true
 ---
 
 ## عن هذا المرجع
