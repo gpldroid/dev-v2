@@ -54,12 +54,20 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Commit generated PDFs and publication metadata
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin prompt-encyclopedia-batch-01
+          REMOTE_SHA="$(git rev-parse origin/prompt-encyclopedia-batch-01)"
+          if [ "$REMOTE_SHA" != "$SOURCE_SHA" ]; then
+            echo "Source branch advanced during PDF generation; skipping stale PDF commit."
+            exit 0
+          fi
           git add static/books/pdf/cinema-prompts.pdf static/books/pdf/photography-prompts.pdf static/books/pdf/design-architecture-prompts.pdf content/books/book-04-cinema-prompts.md content/books/book-05-photography-prompts.md content/books/book-06-design-architecture-prompts.md
           if ! git diff --cached --quiet; then
             git commit -m "Build and validate specialist PROMPTS PDF books"
-            git pull --rebase origin prompt-encyclopedia-batch-01
             git push origin prompt-encyclopedia-batch-01
           fi
