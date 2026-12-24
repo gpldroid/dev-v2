@@ -6,7 +6,7 @@ slug: "photography-prompts"
 draft: false
 author: "Larache Web Dev"
 language: "العربية"
-edition: "2026.1"
+edition: "2026.1.1"
 categories: ["PROMPTS", "التصوير الفوتوغرافي"]
 pdf_pending: true
 pdf_file: ""
