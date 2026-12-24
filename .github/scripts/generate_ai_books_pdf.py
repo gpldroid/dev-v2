@@ -79,7 +79,7 @@ def rtl(s: str) -> str:
     return shape_text(s)
 
 def inline(s: str) -> str:
-    token_re = re.compile(r"\\[[^\\]]+\\]\\(https?://[^)]+\\)|\\*\\*.*?\\*\\*|\\*.*?\\*|`.*?`")
+    token_re = re.compile(r"\[[^\]]+\]\(https?://[^)]+\)|\*\*.*?\*\*|\*.*?\*|`.*?`")
     rendered = []
     cursor = 0
     for match in token_re.finditer(s):
