@@ -17,7 +17,7 @@ categories: ["PROMPTS", "التصوير الفوتوغرافي"]
 license: "حقوق النشر محفوظة © Larache Web Dev"
 pdf_pending: false
 pdf_file: "/books/pdf/photography-prompts.pdf"
-pages: 20
+pages: 19
 allow_download: true
 allow_embed: true
 ---
