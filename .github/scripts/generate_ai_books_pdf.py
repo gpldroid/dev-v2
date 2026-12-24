@@ -65,7 +65,7 @@ def rtl(s: str) -> str:
     return shape_text(s)
 
 def inline(s: str) -> str:
-    parts = re.split(r'(\\*\\*.*?\\*\\*|\\*.*?\\*|`.*?`)', s)
+    parts = re.split(r'(\*\*.*?\*\*|\*.*?\*|`.*?`)', s)
     rendered = []
     for part in parts:
         if part.startswith("**") and part.endswith("**"):
