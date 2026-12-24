@@ -333,6 +333,7 @@ jobs:
           for tool in javascript-formatter typescript-formatter markdown-formatter yaml-formatter; do
             check_url "/tools/${tool}/" "toolApp"
             check_url "/images/tools/${tool}.svg" "larache-brand-mark"
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 --max-time 60 "${base_url}/images/tool-social/${tool}.webp?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/blog/" "articleSearch"
           check_url "/blog/" "articleSort"
