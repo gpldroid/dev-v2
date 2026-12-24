@@ -2,7 +2,7 @@
 """Brand every tool-card and social-preview SVG with the official Larache logo.
 
 Runs before Hugo. Existing artwork is preserved; missing covers for newly
-registered tools are generated as lightweight, text-free SVG illustrations.
+registered tools are generated as lightweight SVG illustrations.
 """
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def main() -> None:
     created = branded = 0
     for page in sorted(TOOLS_DIR.glob("*.md")):
         raw = page.read_text(encoding="utf-8")
-        match = re.search(r"(?m)^tool:\\s*[\"']?([a-z0-9-]+)", raw)
+        match = re.search(r"(?m)^tool:\s*[\"']?([a-z0-9-]+)", raw)
         if not match:
             continue
         tool_id = match.group(1)
