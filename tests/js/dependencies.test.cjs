@@ -33,6 +33,7 @@ test("browser libraries use pinned local assets installed by the build", () => {
   const cms = read("static/admin/index.html");
   const installer = read(".github/scripts/install_browser_dependencies.sh");
   const iconOptimizer = read(".github/scripts/subset_fontawesome_css.py");
+  const toolImageBuilder = read(".github/scripts/brand_tool_covers.py");
   assert.match(tools, /\/vendor\/js\/prettier\/standalone\.js/);
   for (const plugin of ["html", "postcss", "babel", "typescript", "markdown", "yaml"]) {
     assert.ok(installer.includes("plugins/" + plugin + ".js"), "Missing pinned Prettier plugin: " + plugin);
@@ -42,6 +43,9 @@ test("browser libraries use pinned local assets installed by the build", () => {
   assert.match(cms, /\/vendor\/js\/decap-cms\.js/);
   assert.match(iconOptimizer, /tinycss2\.parse_stylesheet/);
   assert.match(iconOptimizer, /used_icons/);
+  assert.match(toolImageBuilder, /larache-logo\\.svg/);
+  assert.match(toolImageBuilder, /larache-logo-source\\.png/);
+  assert.match(toolImageBuilder, /WEBP/);
   for (const version of ["3.11.174", "3.10.3", "5.43.1", "3.20.0"]) {
     assert.ok(installer.includes(version), `Missing pinned browser dependency version: ${version}`);
   }
