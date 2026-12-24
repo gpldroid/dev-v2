@@ -2,10 +2,12 @@
 date: "2026-12-18T16:20:00+00:00"
 title: "تطبيق Content Security Policy في الموقع باستخدام Report-Only وNonces"
 description: "تعرف إلى CSP وReport-Only وNonce وHash، وخطة تدريجية لاكتشاف مصادر السكربتات ثم فرض سياسة تقلل مخاطر XSS."
-url: "/blog/articles/2026-12-18-content-security-policy-csp-report-only-nonce.html"
+aliases:
+  - "/blog/articles/2026-12-18-content-security-policy-csp-report-only-nonce.html"
+url: "/web-development/2026-12-18-content-security-policy-csp-report-only-nonce/"
 authors: ["عماد لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["Content Security Policy", "CSP", "XSS", "Nonce", "Security Headers", "Web Security"]
+tags: ["Content Security Policy", "CSP", "XSS", "Nonce", "Security Headers", "Web Security", "أمن المواقع والتطبيقات"]
 type: blog
 draft: false
 ---

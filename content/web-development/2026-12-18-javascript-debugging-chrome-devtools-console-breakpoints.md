@@ -2,10 +2,12 @@
 date: "2026-12-18T10:00:00+00:00"
 title: "تشخيص أخطاء JavaScript باستخدام Console وBreakpoints في Chrome DevTools"
 description: "دليل تطبيقي لتتبع أخطاء JavaScript وفهم Call Stack وفحص المتغيرات باستخدام أدوات Chrome DevTools."
-url: "/blog/articles/2026-12-18-javascript-debugging-chrome-devtools-console-breakpoints.html"
+aliases:
+  - "/blog/articles/2026-12-18-javascript-debugging-chrome-devtools-console-breakpoints.html"
+url: "/web-development/2026-12-18-javascript-debugging-chrome-devtools-console-breakpoints/"
 authors: ["عماد لمراني"]
 categories: ["أدوات المطورين"]
-tags: ["JavaScript", "Chrome DevTools", "Debugging", "Console", "Breakpoints"]
+tags: ["JavaScript", "Chrome DevTools", "Debugging", "Console", "Breakpoints", "أدوات المطورين"]
 type: blog
 draft: false
 ---

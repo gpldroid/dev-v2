@@ -2,10 +2,12 @@
 date: "2026-12-18T16:00:00+00:00"
 title: "التعامل الآمن مع قواعد البيانات في PHP باستخدام PDO"
 description: "استخدم PDO وPrepared Statements والمعاملات وإدارة الاتصالات لبناء طبقة بيانات آمنة وقابلة للصيانة في PHP."
-url: "/blog/articles/2026-12-18-php-pdo-prepared-statements-transactions.html"
+aliases:
+  - "/blog/articles/2026-12-18-php-pdo-prepared-statements-transactions.html"
+url: "/web-development/2026-12-18-php-pdo-prepared-statements-transactions/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["PHP", "PDO", "Prepared Statements", "MySQL", "Transactions", "Database Security"]
+categories: ["أدوات المطورين"]
+tags: ["PHP", "PDO", "Prepared Statements", "MySQL", "Transactions", "Database Security", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 ---

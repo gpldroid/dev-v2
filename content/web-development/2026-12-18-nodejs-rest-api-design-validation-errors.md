@@ -2,10 +2,12 @@
 date: "2026-12-18T15:00:00+00:00"
 title: "تصميم REST API باستخدام Node.js وExpress من المسار إلى الاستجابة"
 description: "خطوات عملية لبناء REST API واضحة في Node.js: تنظيم المسارات، دلالات HTTP، التحقق من المدخلات، وتوحيد معالجة الأخطاء."
-url: "/blog/articles/2026-12-18-nodejs-rest-api-design-validation-errors.html"
+aliases:
+  - "/blog/articles/2026-12-18-nodejs-rest-api-design-validation-errors.html"
+url: "/web-development/2026-12-18-nodejs-rest-api-design-validation-errors/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["Node.js", "REST API", "Express", "HTTP", "Zod", "Backend"]
+categories: ["أدوات المطورين"]
+tags: ["Node.js", "REST API", "Express", "HTTP", "Zod", "Backend", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 ---

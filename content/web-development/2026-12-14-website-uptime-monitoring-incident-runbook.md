@@ -2,10 +2,12 @@
 date: "2026-11-17T18:00:00+00:00"
 title: "مراقبة توفر الموقع: إعداد التنبيهات وخطة التعامل مع الانقطاع"
 description: "أنشئ مراقبة عملية لتوفر الموقع، وحدد فحوص HTTP والتنبيهات وخطوات الاستجابة دون الاعتماد على اختبار واحد."
-url: "/blog/articles/2026-12-14-website-uptime-monitoring-incident-runbook.html"
+aliases:
+  - "/blog/articles/2026-12-14-website-uptime-monitoring-incident-runbook.html"
+url: "/web-development/2026-12-14-website-uptime-monitoring-incident-runbook/"
 authors: ["عماد لمراني"]
 categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["مراقبة المواقع", "Uptime Monitoring", "HTTP", "تنبيهات الأعطال", "صيانة المواقع"]
+tags: ["مراقبة المواقع", "Uptime Monitoring", "HTTP", "تنبيهات الأعطال", "صيانة المواقع", "الاستضافة والنطاقات والبنية التحتية"]
 type: blog
 draft: false
 image_alt: "مقال: مراقبة توفر الموقع: إعداد التنبيهات وخطة التعامل مع الانقطاع"

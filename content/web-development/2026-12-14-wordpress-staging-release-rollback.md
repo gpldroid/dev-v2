@@ -2,10 +2,12 @@
 date: "2026-11-18T09:00:00+00:00"
 title: "تحديث WordPress عبر بيئة Staging: الاختبار والنشر والتراجع"
 description: "خطط لتحديث WordPress والإضافات والقالب عبر بيئة تجريبية، واختبر الوظائف والبيانات ثم انشر مع نسخة قابلة للاستعادة."
-url: "/blog/articles/2026-12-14-wordpress-staging-release-rollback.html"
+aliases:
+  - "/blog/articles/2026-12-14-wordpress-staging-release-rollback.html"
+url: "/web-development/2026-12-14-wordpress-staging-release-rollback/"
 authors: ["عماد لمراني"]
 categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Staging", "تحديث WordPress", "نسخ احتياطي", "Rollback"]
+tags: ["WordPress", "Staging", "تحديث WordPress", "نسخ احتياطي", "Rollback", "إدارة المحتوى والمنصات"]
 type: blog
 draft: false
 image_alt: "مقال: تحديث WordPress عبر بيئة Staging: الاختبار والنشر والتراجع"

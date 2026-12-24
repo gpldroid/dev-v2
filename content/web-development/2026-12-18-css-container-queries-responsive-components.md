@@ -2,10 +2,12 @@
 date: "2026-12-18T23:10:00+00:00"
 title: "CSS Container Queries: تصميم مكونات تتكيف مع مساحة الحاوية"
 description: "شرح عملي لـ CSS Container Queries لبناء بطاقات ومكونات مرنة تستجيب لعرض الحاوية بدلاً من حجم الشاشة."
-url: "/blog/articles/2026-12-18-css-container-queries-responsive-components.html"
+aliases:
+  - "/blog/articles/2026-12-18-css-container-queries-responsive-components.html"
+url: "/web-development/2026-12-18-css-container-queries-responsive-components/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["CSS", "Container Queries", "Responsive Design", "CSS Layout", "Frontend"]
+categories: ["أدوات المطورين"]
+tags: ["CSS", "Container Queries", "Responsive Design", "CSS Layout", "Frontend", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 ---

@@ -2,10 +2,12 @@
 date: "2026-12-18T23:00:00+00:00"
 title: "اختبار REST API في Node.js: بناء اختبارات موثوقة للمسارات والاستجابات"
 description: "تطبيق اختبارات آلية لواجهات Node.js وExpress باستخدام Node Test Runner وSupertest، مع فحص الحالات الناجحة والأخطاء والمصادقة."
-url: "/blog/articles/2026-12-18-nodejs-rest-api-testing-node-test-supertest.html"
+aliases:
+  - "/blog/articles/2026-12-18-nodejs-rest-api-testing-node-test-supertest.html"
+url: "/web-development/2026-12-18-nodejs-rest-api-testing-node-test-supertest/"
 authors: ["عماد لمراني"]
-categories: ["تطوير الويب والبرمجة"]
-tags: ["Node.js", "Express", "REST API", "Automated Testing", "node:test", "Supertest"]
+categories: ["أدوات المطورين"]
+tags: ["Node.js", "Express", "REST API", "Automated Testing", "node:test", "Supertest", "تطوير الويب والبرمجة"]
 type: blog
 draft: false
 ---

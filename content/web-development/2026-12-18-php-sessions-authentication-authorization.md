@@ -2,10 +2,12 @@
 date: "2026-12-18T11:00:00+00:00"
 title: "إدارة جلسات PHP والمصادقة والصلاحيات بطريقة آمنة"
 description: "تعلم إعداد جلسات PHP وتسجيل الدخول والخروج وحماية الصفحات ومراجعة الصلاحيات مع أمثلة عملية."
-url: "/blog/articles/2026-12-18-php-sessions-authentication-authorization.html"
+aliases:
+  - "/blog/articles/2026-12-18-php-sessions-authentication-authorization.html"
+url: "/web-development/2026-12-18-php-sessions-authentication-authorization/"
 authors: ["عماد لمراني"]
 categories: ["أمن المواقع والتطبيقات"]
-tags: ["PHP", "Sessions", "Authentication", "Authorization", "Password Hashing"]
+tags: ["PHP", "Sessions", "Authentication", "Authorization", "Password Hashing", "أمن المواقع والتطبيقات"]
 type: blog
 draft: false
 ---
