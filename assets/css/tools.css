@@ -70,3 +70,10 @@
 .tools-hub .tool-open{margin-bottom:1.15rem}
 @media(max-width:600px){.tools-hub .tool-card-top,.tools-hub .tool-card h3,.tools-hub .tool-card>p,.tools-hub .tool-open{margin-inline:1rem}}
 @media(prefers-reduced-motion:reduce){.tools-hub .tool-card-cover{transition:none}.tools-hub .tool-card:hover .tool-card-cover{transform:none}}
+
+
+/* Advanced formatter controls */
+.tool-format-options{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;min-width:0}
+.tool-format-options .tool-field{min-width:0}
+.tool-format-options select{width:100%;min-width:0}
+@media(max-width:640px){.tool-format-options{grid-template-columns:1fr;gap:.55rem}}
