@@ -14,13 +14,15 @@
     if (!viewport || items.length < 2 || !previous || !next || !toggle) return;
 
     let index = 0;
-    let paused = reducedMotion.matches;
+    let manuallyPaused = false;
+    let hovered = false;
+    let focused = false;
     let interval = 0;
 
-    const setPaused = (value) => {
-      paused = value;
-      toggle.setAttribute("aria-pressed", String(paused));
-      toggle.textContent = paused ? "تشغيل الحركة" : "إيقاف الحركة";
+    const syncPlayback = () => {
+      const paused = manuallyPaused || hovered || focused || reducedMotion.matches;
+      toggle.setAttribute("aria-pressed", String(manuallyPaused));
+      toggle.textContent = manuallyPaused ? "تشغيل الحركة" : "إيقاف الحركة";
       if (interval) window.clearInterval(interval);
       interval = 0;
       if (!paused) interval = window.setInterval(() => move(1), 5000);
@@ -35,18 +37,16 @@
       });
     };
 
-    previous.addEventListener("click", () => { setPaused(true); move(-1); });
-    next.addEventListener("click", () => { setPaused(true); move(1); });
-    toggle.addEventListener("click", () => setPaused(!paused));
-    ticker.addEventListener("mouseenter", () => setPaused(true));
-    ticker.addEventListener("mouseleave", () => {
-      if (!reducedMotion.matches && document.activeElement && !ticker.contains(document.activeElement)) setPaused(false);
-    });
-    ticker.addEventListener("focusin", () => setPaused(true));
+    previous.addEventListener("click", () => { manuallyPaused = true; syncPlayback(); move(-1); });
+    next.addEventListener("click", () => { manuallyPaused = true; syncPlayback(); move(1); });
+    toggle.addEventListener("click", () => { manuallyPaused = !manuallyPaused; syncPlayback(); });
+    ticker.addEventListener("mouseenter", () => { hovered = true; syncPlayback(); });
+    ticker.addEventListener("mouseleave", () => { hovered = false; syncPlayback(); });
+    ticker.addEventListener("focusin", () => { focused = true; syncPlayback(); });
     ticker.addEventListener("focusout", (event) => {
-      if (!ticker.contains(event.relatedTarget) && !reducedMotion.matches) setPaused(false);
+      if (!ticker.contains(event.relatedTarget)) { focused = false; syncPlayback(); }
     });
-    reducedMotion.addEventListener?.("change", (event) => setPaused(event.matches));
-    setPaused(paused);
+    reducedMotion.addEventListener?.("change", syncPlayback);
+    syncPlayback();
   });
 })();
