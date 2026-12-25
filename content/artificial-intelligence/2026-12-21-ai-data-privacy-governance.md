@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/ai-data-privacy-governance.html"
 url: "/artificial-intelligence/ai-data-privacy-governance/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["أمن وحوكمة الذكاء الاصطناعي"]
 tags: ["AI Privacy", "Data Governance", "حماية البيانات", "Data Minimization", "AI Security", "الذكاء الاصطناعي"]
 type: blog
 draft: false
