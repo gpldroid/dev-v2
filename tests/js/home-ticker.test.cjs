@@ -12,7 +12,7 @@ test("news tickers are scoped to articles, books, and homepage latest articles",
   const home = read("layouts/home.html");
   const partial = read("layouts/partials/news-tickers.html");
   assert.match(list, /eq \.Section "blog"[\s\S]*?news-tickers\.html/);
-  assert.match(single, /eq \.Section "blog"[\s\S]*?news-tickers\.html/);
+  assert.doesNotMatch(single, /news-tickers\.html/);
   assert.match(books, /news-tickers\.html/);
   assert.match(home, /home-featured-title[\s\S]*?news-tickers\.html/);
   assert.match(partial, /\.IsHome/);
