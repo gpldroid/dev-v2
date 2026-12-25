@@ -73,3 +73,8 @@ firebase-debug.log
 # Generated article covers are created during the Hugo build.
 static/images/posts/*.webp
 !static/images/posts/.gitkeep
+
+# Hugo build output and cache
+/public/
+/resources/_gen/
+/.hugo_build.lock
