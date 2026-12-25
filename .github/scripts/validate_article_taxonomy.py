@@ -18,6 +18,15 @@ SECTION_CATEGORIES = {
     "productivity": {"التعلم الرقمي"},
 }
 EXPECTED_CATEGORIES = set().union(*SECTION_CATEGORIES.values())
+EXPECTED_AI_CATEGORY_COUNTS = {
+    "وكلاء الذكاء الاصطناعي": 4,
+    "هندسة الأوامر والمخرجات": 1,
+    "نماذج وبنية الأنظمة اللغوية": 1,
+    "RAG والمساعدات المعرفية": 1,
+    "أتمتة سير العمل": 1,
+    "أمن وحوكمة الذكاء الاصطناعي": 3,
+    "تقييم ومراقبة أنظمة الذكاء الاصطناعي": 2,
+}
 
 def front_matter(path: Path) -> str:
     raw = path.read_text(encoding="utf-8")
@@ -96,7 +105,7 @@ def validate_source() -> tuple[list[Path], Counter[str]]:
             files.append(article)
     if len(files) != 203:
         raise ValueError(f"Expected 203 migrated articles, found {len(files)}")
-    if set(counts) != EXPECTED_CATEGORIES - {"التعلم الرقمي"}:
+    if {name: counts[name] for name in EXPECTED_AI_CATEGORY_COUNTS} != EXPECTED_AI_CATEGORY_COUNTS:\n        raise ValueError(f"AI category counts mismatch: { {name: counts[name] for name in EXPECTED_AI_CATEGORY_COUNTS} }")\n    if set(counts) != EXPECTED_CATEGORIES - {"التعلم الرقمي"}:
         raise ValueError(f"Taxonomy coverage mismatch: {sorted(counts)}")
     if (ROOT / "content" / "blog" / "articles").exists() and any((ROOT / "content" / "blog" / "articles").glob("*.md")):
         raise ValueError("Legacy content/blog/articles must be empty after migration")
