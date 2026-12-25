@@ -84,20 +84,29 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
   assert.match(home, /\$blogCategoryPages := where \$category\.Page\.Pages "Type" "blog"/);
   assert.match(home, /first 1 \$blogCategoryPages\.ByDate\.Reverse/);
+  assert.match(home, /class="discovery-card is-hidden"/);
+  assert.doesNotMatch(home, /<span>بحث<\/span>/);
+  assert.doesNotMatch(home, /الإنتاجية/);
+  assert.doesNotMatch(read("layouts/partials/header.html"), /الإنتاجية/);
+  assert.doesNotMatch(read("layouts/partials/news-ticker.html"), /home-news-ticker__badge/);
+  assert.doesNotMatch(read("data/news-tickers.yaml"), /badge:/);
   assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
   assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:560px\)/);
 });
 
-test("homepage load more reveals the next batch and scrolls it into view accessibly", () => {
+test("homepage load more reveals the next batch without forcing a page scroll", () => {
   const app = read("assets/js/app.js");
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
   assert.match(home, /class="discovery-load-more"/);
-  assert.match(app, /scrollIntoView/);
-  assert.match(app, /prefers-reduced-motion: reduce/);
-  assert.match(css, /scroll-margin-top/);
+  assert.match(app, /card\.replaceWith\(template\.content\.cloneNode\(true\)\)/);
+  assert.doesNotMatch(app, /scrollIntoView/);
+  assert.match(home, /\$categoryArticleCount := 0/);
+  assert.match(home, /if lt \$categoryArticleCount 4/);
+  assert.match(home, /if gt \$categoryArticleCount 4/);
+  assert.match(css, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
 });
 
 test("gold filled buttons use white text in homepage and global styles", () => {
