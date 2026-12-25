@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/2026-12-21-ai-observability-monitoring.html"
 url: "/artificial-intelligence/2026-12-21-ai-observability-monitoring/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["تقييم ومراقبة أنظمة الذكاء الاصطناعي"]
 tags: ["AI Observability", "LLM Monitoring", "Tracing", "LLM Evaluation", "AI Operations", "الذكاء الاصطناعي"]
 type: blog
 draft: false
