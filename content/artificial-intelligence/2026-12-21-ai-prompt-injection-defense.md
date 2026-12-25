@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/2026-12-21-ai-prompt-injection-defense.html"
 url: "/artificial-intelligence/2026-12-21-ai-prompt-injection-defense/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["أمن وحوكمة الذكاء الاصطناعي"]
 tags: ["Prompt Injection", "LLM Security", "AI Agents", "OWASP GenAI", "أمن الذكاء الاصطناعي", "الذكاء الاصطناعي"]
 type: blog
 draft: false
