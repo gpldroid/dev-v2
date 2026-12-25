@@ -35,7 +35,7 @@ The script reads the Git index, not untracked files or working-tree edits.
 It does not modify or delete anything. Identical content is not proof of
 unused paths.
 
-## Remaining work
+## Review scope
 
 - Trace references in Hugo templates, content front matter, CSS, JS, CMS
   configuration, manifests and generated output before proposing deletions.
