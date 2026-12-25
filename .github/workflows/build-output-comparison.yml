@@ -1,0 +1,53 @@
+name: Compare generated site outputs
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/scripts/compare_build_outputs.py'
+      - '.github/workflows/build-output-comparison.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.8"
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.170.1"
+          extended: true
+      - name: Build baseline and candidate
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/baseline" 957e45d5b56b0f7fbdcfb19bb9eecfe5fceb79be
+          for tree in "$RUNNER_TEMP/baseline" "$GITHUB_WORKSPACE"; do
+            (
+              cd "$tree"
+              python -m pip install --upgrade pip==25.0.1
+              python -m pip install -r requirements-build.txt
+              bash .github/scripts/install_browser_dependencies.sh
+              python3 .github/scripts/brand_tool_covers.py
+              python3 generate_article_images.py
+              hugo --gc --minify --destination public
+              python3 .github/scripts/subset_fontawesome_css.py
+              python3 .github/scripts/subset_first_party_css.py
+              python3 .github/scripts/minify_css.py
+              python3 .github/scripts/strip_image_tags.py
+            )
+          done
+      - name: Compare generated paths and hashes
+        run: |
+          python3 .github/scripts/compare_build_outputs.py "$RUNNER_TEMP/baseline/public" public --report "$RUNNER_TEMP/build-comparison.json"
+      - name: Upload comparison report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output-comparison
+          path: ${{ runner.temp }}/build-comparison.json
+          if-no-files-found: warn
