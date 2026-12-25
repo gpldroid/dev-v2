@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/2026-12-21-llm-model-routing-fallback-architecture.html"
 url: "/artificial-intelligence/2026-12-21-llm-model-routing-fallback-architecture/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["نماذج وبنية الأنظمة اللغوية"]
 tags: ["LLM Routing", "Model Router", "Model Gateway", "Fallback Routing", "AI Cost Optimization", "الذكاء الاصطناعي"]
 type: blog
 draft: false

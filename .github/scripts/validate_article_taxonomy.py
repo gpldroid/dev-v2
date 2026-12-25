@@ -13,11 +13,20 @@ ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
 SECTION_CATEGORIES = {
     "web-development": {"أدوات المطورين", "أمن المواقع والتطبيقات", "إدارة المحتوى والمنصات", "الاستضافة والنطاقات والبنية التحتية"},
-    "artificial-intelligence": {"هندسة الأوامر"},
+    "artificial-intelligence": {"وكلاء الذكاء الاصطناعي", "هندسة الأوامر والمخرجات", "نماذج وبنية الأنظمة اللغوية", "RAG والمساعدات المعرفية", "أتمتة سير العمل", "أمن وحوكمة الذكاء الاصطناعي", "تقييم ومراقبة أنظمة الذكاء الاصطناعي"},
     "digital-marketing": {"التجارة الإلكترونية", "التحليلات وقياس الأداء"},
     "productivity": {"التعلم الرقمي"},
 }
 EXPECTED_CATEGORIES = set().union(*SECTION_CATEGORIES.values())
+EXPECTED_AI_CATEGORY_COUNTS = {
+    "وكلاء الذكاء الاصطناعي": 4,
+    "هندسة الأوامر والمخرجات": 1,
+    "نماذج وبنية الأنظمة اللغوية": 1,
+    "RAG والمساعدات المعرفية": 1,
+    "أتمتة سير العمل": 1,
+    "أمن وحوكمة الذكاء الاصطناعي": 3,
+    "تقييم ومراقبة أنظمة الذكاء الاصطناعي": 2,
+}
 
 def front_matter(path: Path) -> str:
     raw = path.read_text(encoding="utf-8")
@@ -96,6 +105,8 @@ def validate_source() -> tuple[list[Path], Counter[str]]:
             files.append(article)
     if len(files) != 203:
         raise ValueError(f"Expected 203 migrated articles, found {len(files)}")
+    if {name: counts[name] for name in EXPECTED_AI_CATEGORY_COUNTS} != EXPECTED_AI_CATEGORY_COUNTS:
+        raise ValueError(f"AI category counts mismatch: { {name: counts[name] for name in EXPECTED_AI_CATEGORY_COUNTS} }")
     if set(counts) != EXPECTED_CATEGORIES - {"التعلم الرقمي"}:
         raise ValueError(f"Taxonomy coverage mismatch: {sorted(counts)}")
     if (ROOT / "content" / "blog" / "articles").exists() and any((ROOT / "content" / "blog" / "articles").glob("*.md")):

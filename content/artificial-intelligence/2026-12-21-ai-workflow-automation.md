@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/ai-workflow-automation.html"
 url: "/artificial-intelligence/ai-workflow-automation/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["أتمتة سير العمل"]
 tags: ["AI Automation", "سير العمل", "أتمتة الأعمال", "Human in the Loop", "تكامل الأدوات", "الذكاء الاصطناعي"]
 type: blog
 draft: false

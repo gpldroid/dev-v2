@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html"
 url: "/artificial-intelligence/2026-12-21-ai-agent-control-plane-governance/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["وكلاء الذكاء الاصطناعي"]
 tags: ["Agentic AI", "AI Control Plane", "AI Governance", "Agent Registry", "Runtime Security", "الذكاء الاصطناعي"]
 type: blog
 draft: false

@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/2026-12-21-llm-structured-outputs-json-schema.html"
 url: "/artificial-intelligence/2026-12-21-llm-structured-outputs-json-schema/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["هندسة الأوامر والمخرجات"]
 tags: ["Structured Outputs", "JSON Schema", "LLM Validation", "Schema Validation", "AI Integration", "الذكاء الاصطناعي"]
 type: blog
 draft: false

@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/rag-private-knowledge-assistant.html"
 url: "/artificial-intelligence/rag-private-knowledge-assistant/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["RAG والمساعدات المعرفية"]
 tags: ["RAG", "Retrieval-Augmented Generation", "Vector Search", "File Search", "قواعد المعرفة", "الذكاء الاصطناعي"]
 type: blog
 draft: false
