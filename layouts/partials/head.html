@@ -5,6 +5,9 @@
 <link rel="preload" href="{{ "vendor/fonts/tajawal/Tajawal-Regular.ttf" | relURL }}" as="font" type="font/ttf" crossorigin fetchpriority="high">
 <link rel="preload" href="{{ "vendor/fonts/tajawal/Tajawal-ExtraBold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin fetchpriority="high">
 {{- end }}
+{{- if or .IsHome (eq .Section "blog") (eq .Section "books") }}
+<link rel="stylesheet" href="{{ "assets/css/news-tickers.css?v=20261225-2" | relURL }}">
+{{- end }}
 <meta name="theme-color" content="#050505">
 {{ partial "seo.html" . }}
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
