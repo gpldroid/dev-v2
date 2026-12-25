@@ -5,11 +5,37 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("news ticker components are not included in page layouts", () => {
-  const layouts = [read("layouts/_default/list.html"), read("layouts/_default/single.html"), read("layouts/books/list.html"), read("layouts/tools/list.html")].join("\n");
-  const head = read("layouts/partials/head.html");
-  assert.doesNotMatch(layouts, /news-tickers\.html/);
-  assert.doesNotMatch(head, /news-tickers\.css/);
+test("news tickers are scoped to articles, books, and homepage latest articles", () => {
+  const list = read("layouts/_default/list.html");
+  const single = read("layouts/_default/single.html");
+  const books = read("layouts/books/list.html");
+  const home = read("layouts/home.html");
+  const partial = read("layouts/partials/news-tickers.html");
+  assert.match(list, /eq \.Section "blog"[\s\S]*?news-tickers\.html/);
+  assert.match(single, /eq \.Section "blog"[\s\S]*?news-tickers\.html/);
+  assert.match(books, /news-tickers\.html/);
+  assert.match(home, /home-featured-title[\s\S]*?news-tickers\.html/);
+  assert.match(partial, /\.IsHome/);
+  assert.match(read("layouts/partials/head.html"), /news-tickers\.css/);
+});
+
+test("book search submits without navigation and filters as the user types", () => {
+  const template = read("layouts/books/list.html");
+  const script = read("assets/js/books.js");
+  const css = read("assets/css/books.css");
+  assert.match(template, /id="booksSearchForm"/);
+  assert.match(template, /class="books-search-button"/);
+  assert.match(script, /addEventListener\("input", filterBooks\)/);
+  assert.match(script, /form\?\.addEventListener\("submit"/);
+  assert.match(css, /\.books-search-control/);
+});
+
+test("homepage sidebar search uses one accessible input label and an icon-only action", () => {
+  const home = read("layouts/home.html");
+  assert.match(home, /aria-label="البحث في الموقع"/);
+  assert.match(home, /aria-label="اكتب كلمة البحث"/);
+  assert.doesNotMatch(home, /<h2 id="home-side-search-title">بحث<\/h2>/);
+  assert.doesNotMatch(home, /visually-hidden[^>]*>إبحث/);
 });
 
 test("book pages expose their cover as visible artwork and share metadata", () => {

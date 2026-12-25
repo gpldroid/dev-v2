@@ -1,0 +1,16 @@
+{{- $section := .Section -}}
+{{- $tickerKey := "" -}}
+{{- if .IsHome -}}
+  {{- $tickerKey = "articles" -}}
+{{- else if eq $section "books" -}}
+  {{- $tickerKey = "books" -}}
+{{- else if eq $section "tools" -}}
+  {{- $tickerKey = "tools" -}}
+{{- else if or (eq $section "blog") (eq .Type "blog") -}}
+  {{- $tickerKey = "articles" -}}
+{{- end -}}
+{{- with index (index site.Data "news-tickers") $tickerKey -}}
+  <div class="section-news-ticker" aria-label="آخر المستجدات">
+    {{ partial "news-ticker.html" (dict "config" . "title" (cond $.IsHome "أحدث المقالات" .title)) }}
+  </div>
+{{- end -}}
