@@ -5,21 +5,7 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("homepage news ticker runs automatically without controls or scrollIntoView", () => {
-  const ticker = read("layouts/partials/news-ticker.html");
-  const css = read("assets/css/news-tickers.css");
-  const scripts = read("layouts/partials/scripts.html");
-  assert.doesNotMatch(ticker, /data-ticker-(?:prev|next|toggle)/);
-  assert.doesNotMatch(ticker, /home-news-ticker__controls/);
-  assert.match(ticker, /aria-hidden="true" inert/);
-  assert.match(css, /@keyframes home-news-ticker-marquee/);
-  assert.match(css, /:hover[\s\S]*?animation-play-state:paused/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.doesNotMatch(scripts, /news-tickers\.js/);
-  assert.equal(fs.existsSync(path.join(__dirname, "../..", "assets/js/news-tickers.js")), false);
-});
-
-test("book pages expose their cover as visible artwork and share metadata", () => {
+test("news ticker components are not included in page layouts", () => {\n  const layouts = [read("layouts/_default/list.html"), read("layouts/_default/single.html"), read("layouts/books/list.html"), read("layouts/tools/list.html")].join("\\n");\n  const head = read("layouts/partials/head.html");\n  assert.doesNotMatch(layouts, /news-tickers\\.html/);\n  assert.doesNotMatch(head, /news-tickers\\.css/);\n});\n\ntest("book pages expose their cover as visible artwork and share metadata", () => {
   const single = read("layouts/books/single.html");
   const seo = read("layouts/partials/seo.html");
   const header = read("layouts/partials/header.html");
