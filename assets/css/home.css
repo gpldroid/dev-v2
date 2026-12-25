@@ -229,3 +229,39 @@
 @media(max-width:980px){.home-shell .home-category-grid-section .home-category-grid.home-featured-grid.homepage-article-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px}}
 @media(max-width:560px){.home-shell .home-category-grid-section .home-category-grid.home-featured-grid.homepage-article-grid{grid-template-columns:1fr!important;gap:14px}}
 @media(prefers-reduced-motion:reduce){.home-side-social .home-social-links>a{transition:none}.home-side-social .home-social-links>a:hover,.home-side-social .home-social-links>a:focus-visible{transform:none}}
+
+
+/* Category discovery: hidden templates become native grid items when revealed. */
+.home-category-grid-section .discovery-card.is-hidden { display:none!important; }
+.home-category-grid-section .home-category-grid>.article-card {
+  min-width:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+.home-category-grid-section .home-category-grid .article-card-cover-link {
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  overflow:hidden;
+}
+.home-category-grid-section .home-category-grid .article-card-cover {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.home-category-actions { margin-top:22px; }
+.home-category-actions .discovery-load-more { min-width:150px; }
+@media(max-width:560px) {
+  .home-category-grid-section .home-category-grid.home-featured-grid.homepage-article-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  .home-category-grid-section .home-category-grid .article-card { padding:10px; }
+  .home-category-grid-section .home-category-grid .article-card-body { padding:10px 2px 2px; }
+  .home-category-grid-section .home-category-grid .article-card h2 { font-size:.88rem; line-height:1.55; }
+  .home-category-grid-section .home-category-grid .article-card-excerpt { font-size:.76rem; line-height:1.65; }
+  .home-category-grid-section .home-category-grid .article-card-categories { flex-wrap:wrap; }
+}
