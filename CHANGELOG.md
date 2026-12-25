@@ -13,6 +13,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Maintenance — repository cleanup
+
+- Remove the empty stray `pages/1` file outside Hugo source directories.
+- Retire completed one-off release workflows for v1.0.0, v2.0.0 and v2.0.1; existing tags and releases remain intact.
+- Add a read-only duplicate-blob inventory and document retention of legacy archives and GitHub Pages as the production deployment target.
+
 ## [2.0.1] — 2026-12-25
 
 ### Changed
