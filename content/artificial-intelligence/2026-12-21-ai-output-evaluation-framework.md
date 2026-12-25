@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/ai-output-evaluation-framework.html"
 url: "/artificial-intelligence/ai-output-evaluation-framework/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["تقييم ومراقبة أنظمة الذكاء الاصطناعي"]
 tags: ["AI Evaluation", "LLM Evals", "اختبار النماذج", "Groundedness", "Quality Assurance", "الذكاء الاصطناعي"]
 type: blog
 draft: false
