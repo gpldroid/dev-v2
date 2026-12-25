@@ -389,6 +389,17 @@ if tags_root.is_dir():
 homepage_path = PUBLIC / "index.html"
 if homepage_path.is_file():
     homepage_html = homepage_path.read_text(encoding="utf-8")
+    desktop_nav_match = re.search(r'<nav class="navlinks"[^>]*>(.*?)</nav>', homepage_html, re.S)
+    mobile_nav_match = re.search(r'<nav class="mobile-nav[^"]*"[^>]*>(.*?)</nav>', homepage_html, re.S)
+    if not desktop_nav_match or not mobile_nav_match:
+        fail("homepage is missing desktop or mobile navigation")
+    else:
+        for section in ARTICLE_SECTIONS:
+            route = f'href="/{section}/"'
+            if route not in desktop_nav_match.group(1):
+                fail(f"desktop navigation is missing section link /{section}/")
+            if route not in mobile_nav_match.group(1):
+                fail(f"mobile navigation is missing section link /{section}/")
     # Scope discovery-card counts to the chronological grid. The sidebar also
     # intentionally renders four article-card components under "مواضيع مميزة".
     grid_match = re.search(
