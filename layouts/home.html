@@ -16,6 +16,7 @@
                 <h2 id="home-featured-title">أحدث المقالات</h2>
                 <p>اقرأ أحدث الشروحات والأدلة العملية، واختر الموضوع الذي يساعدك على تطوير موقعك وتحسين أدائه وإدارته بكفاءة.</p>
               </div>
+              {{ partial "news-tickers.html" . }}
               <div class="home-featured-grid homepage-article-grid">
                 {{ range $index, $article := first 20 $featuredArticles }}
                   {{ if lt $index 8 }}
@@ -75,10 +76,8 @@
 
       <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
         <section class="home-side-card home-side-search" aria-labelledby="home-side-search-title">
-          <h2 id="home-side-search-title">بحث</h2>
-          <form class="home-sidebar-search-form" action="{{ "/" | relURL }}" method="get" role="search">
-            <label class="visually-hidden" for="home-sidebar-search">إبحث</label>
-            <input id="home-sidebar-search" type="search" name="q" placeholder="ابحث.." autocomplete="off">
+          <form class="home-sidebar-search-form" action="{{ "/" | relURL }}" method="get" role="search" aria-label="البحث في الموقع">
+            <input id="home-sidebar-search" type="search" name="q" placeholder="اكتب كلمة البحث..." autocomplete="off" aria-label="اكتب كلمة البحث">
             <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
           </form>
           <div id="home-global-search-results" class="home-global-search-results" aria-live="polite" hidden></div>
