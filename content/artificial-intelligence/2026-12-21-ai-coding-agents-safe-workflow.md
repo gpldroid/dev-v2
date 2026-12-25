@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html"
 url: "/artificial-intelligence/2026-12-21-ai-coding-agents-safe-workflow/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["وكلاء الذكاء الاصطناعي"]
 tags: ["Coding Agents", "AI Coding", "Software Engineering", "Pull Requests", "Secure Development", "الذكاء الاصطناعي"]
 type: blog
 draft: false
