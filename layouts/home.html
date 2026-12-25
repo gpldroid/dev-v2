@@ -4,8 +4,6 @@
 
     <div class="home-content-layout">
       <div class="home-main">
-        {{ partial "news-tickers.html" . }}
-
         {{ $featuredArticles := slice }}
         {{ range site.RegularPages }}
           {{ if eq .Type "blog" }}{{ $featuredArticles = $featuredArticles | append . }}{{ end }}

@@ -7,6 +7,7 @@
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
       {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
     </header>
+    {{ partial "news-tickers.html" . }}
     <div class="books-toolbar" role="search" aria-label="البحث في الكتب">
       <label for="bookSearch">ابحث في عنوان الكتاب أو المؤلف أو الوصف</label>
       <input id="bookSearch" type="search" placeholder="مثال: البرمجة، HTML، اسم المؤلف..." autocomplete="off">

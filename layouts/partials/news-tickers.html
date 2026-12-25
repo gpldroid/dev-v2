@@ -1,8 +1,14 @@
-{{- $tickers := index site.Data "news-tickers" -}}
-<div class="home-news-tickers" aria-label="آخر المستجدات">
-  {{- range slice "books" "tools" "articles" }}
-    {{- with index $tickers . }}
-      {{ partial "news-ticker.html" (dict "config" .) }}
-    {{- end }}
-  {{- end }}
-</div>
+{{- $section := .Section -}}
+{{- $tickerKey := "" -}}
+{{- if eq $section "books" -}}
+  {{- $tickerKey = "books" -}}
+{{- else if eq $section "tools" -}}
+  {{- $tickerKey = "tools" -}}
+{{- else if or (eq $section "blog") (eq .Type "blog") -}}
+  {{- $tickerKey = "articles" -}}
+{{- end -}}
+{{- with index (index site.Data "news-tickers") $tickerKey -}}
+  <div class="section-news-ticker" aria-label="آخر المستجدات">
+    {{ partial "news-ticker.html" (dict "config" .) }}
+  </div>
+{{- end -}}
