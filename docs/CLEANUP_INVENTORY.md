@@ -46,4 +46,13 @@ unused paths.
 - Compare Hugo output and run existing CI after any removal.
 - Review release workflows for historical purpose before retiring any.
 
-No files were deleted in this inventory change.
+## Deployment and cleanup decisions
+
+- GitHub Pages is the production deployment target. Cloudflare Workers Builds
+  checks are external and are not a release gate for GitHub Pages.
+- The newline-only `pages/1` file was removed as a stray artifact outside
+  Hugo's source and static directories.
+- Retain `legacy/` archives and redirect pages pending an explicit retention
+  decision. Do not delete identical blobs based on content alone.
+
+The original inventory change did not delete files.
