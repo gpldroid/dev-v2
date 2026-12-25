@@ -16,7 +16,7 @@
                 <h2 id="home-featured-title">أحدث المقالات</h2>
                 <p>اقرأ أحدث الشروحات والأدلة العملية، واختر الموضوع الذي يساعدك على تطوير موقعك وتحسين أدائه وإدارته بكفاءة.</p>
               </div>
-              {{ partial "news-tickers.html" . }}
+              {{ partial "news-tickers.html" $ }}
               <div class="home-featured-grid homepage-article-grid">
                 {{ range $index, $article := first 20 $featuredArticles }}
                   {{ if lt $index 8 }}
