@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/ai-agents-practical-guide.html"
 url: "/artificial-intelligence/ai-agents-practical-guide/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["وكلاء الذكاء الاصطناعي"]
 tags: ["AI Agents", "وكلاء الذكاء الاصطناعي", "Agentic Workflows", "Function Calling", "Human Approval", "الذكاء الاصطناعي"]
 type: blog
 draft: false
