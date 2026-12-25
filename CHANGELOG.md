@@ -13,7 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-## [2.0.1] — قيد التجهيز
+## [2.0.1] — 2026-12-25
 
 ### Changed
 
@@ -22,7 +22,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Validation
 
-- يلزم اجتياز فحوص البناء والجودة ومراجعة التغييرات قبل إصدار الوسم.
+- نجحت فحوص جودة الموقع وبناء Hugo والنشر واختبارات المسارات بعد النشر على الفرع الرئيسي.
+- نُشر [إصدار v2.0.1](https://github.com/gpldroid/dev-v2/releases/tag/v2.0.1) بعد نجاح سير عمل النشر.
 
 ## [2026-12-24] — تطوير أدوات تنسيق الأكواد وإضافة أدوات جديدة
 
