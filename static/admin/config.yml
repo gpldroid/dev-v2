@@ -18,9 +18,81 @@ slug:
 
 collections:
   - name: blog_articles
-    label: مقالات المدونة
+    label: مقالات تطوير الويب
     label_singular: مقال
-    folder: content/blog/articles
+    folder: content/web-development
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: العنوان, name: title, widget: string }
+      - { label: تاريخ النشر, name: date, widget: datetime, default: "{{now}}" }
+      - { label: الوصف, name: description, widget: text }
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: SEO Description, name: seoDescription, widget: text, required: false }
+      - { label: الرابط الدائم, name: url, widget: string, required: false, hint: "اتركه فارغاً عادةً؛ تغييره قد يبدل مسار Hugo ويكسر الروابط المنشورة." }
+      - { label: الكاتب, name: authors, widget: list, required: false }
+      - { label: التصنيفات, name: categories, widget: list, required: false }
+      - { label: الوسوم, name: tags, widget: list, required: false }
+      - { label: الصورة, name: image, widget: image, required: false }
+      - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
+      - { label: نوع المحتوى, name: type, widget: hidden, default: blog }
+      - { label: المحتوى, name: body, widget: markdown }
+
+  - name: ai_articles
+    label: مقالات الذكاء الاصطناعي
+    label_singular: مقال
+    folder: content/artificial-intelligence
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: العنوان, name: title, widget: string }
+      - { label: تاريخ النشر, name: date, widget: datetime, default: "{{now}}" }
+      - { label: الوصف, name: description, widget: text }
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: SEO Description, name: seoDescription, widget: text, required: false }
+      - { label: الرابط الدائم, name: url, widget: string, required: false, hint: "اتركه فارغاً عادةً؛ تغييره قد يبدل مسار Hugo ويكسر الروابط المنشورة." }
+      - { label: الكاتب, name: authors, widget: list, required: false }
+      - { label: التصنيفات, name: categories, widget: list, required: false }
+      - { label: الوسوم, name: tags, widget: list, required: false }
+      - { label: الصورة, name: image, widget: image, required: false }
+      - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
+      - { label: نوع المحتوى, name: type, widget: hidden, default: blog }
+      - { label: المحتوى, name: body, widget: markdown }
+
+  - name: digital_marketing_articles
+    label: مقالات التسويق الرقمي
+    label_singular: مقال
+    folder: content/digital-marketing
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: العنوان, name: title, widget: string }
+      - { label: تاريخ النشر, name: date, widget: datetime, default: "{{now}}" }
+      - { label: الوصف, name: description, widget: text }
+      - { label: SEO Title, name: seoTitle, widget: string, required: false }
+      - { label: SEO Description, name: seoDescription, widget: text, required: false }
+      - { label: الرابط الدائم, name: url, widget: string, required: false, hint: "اتركه فارغاً عادةً؛ تغييره قد يبدل مسار Hugo ويكسر الروابط المنشورة." }
+      - { label: الكاتب, name: authors, widget: list, required: false }
+      - { label: التصنيفات, name: categories, widget: list, required: false }
+      - { label: الوسوم, name: tags, widget: list, required: false }
+      - { label: الصورة, name: image, widget: image, required: false }
+      - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
+      - { label: مسودة, name: draft, widget: boolean, default: true }
+      - { label: نوع المحتوى, name: type, widget: hidden, default: blog }
+      - { label: المحتوى, name: body, widget: markdown }
+
+  - name: productivity_articles
+    label: مقالات الإنتاجية
+    label_singular: مقال
+    folder: content/productivity
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     summary: "{{title}} — {{date}}"

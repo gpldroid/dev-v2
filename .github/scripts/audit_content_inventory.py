@@ -61,8 +61,13 @@ def main():
     if args.target_per_category < 1:
         parser.error("--target-per-category must be at least 1")
 
-    article_dir = args.root / "content/blog/articles"
-    files = sorted(article_dir.glob("*.md"))
+    article_sections = ("web-development", "artificial-intelligence", "digital-marketing", "productivity")
+    files = sorted(
+        article
+        for section in article_sections
+        for article in (args.root / "content" / section).glob("*.md")
+        if article.name != "_index.md"
+    )
     categories = defaultdict(list)
     titles = []
     missing = []
@@ -102,7 +107,7 @@ def main():
     lines = [
         "# جرد المقالات — خط الأساس",
         "",
-        "> تقرير آلي قابل لإعادة التوليد من ملفات Markdown في `content/blog/articles/`. لا يغيّر هذا التقرير التصنيفات أو روابط الموقع.",
+        "> تقرير آلي قابل لإعادة التوليد من ملفات Markdown في أقسام Hugo الأربعة. لا يغيّر هذا التقرير التصنيفات أو روابط الموقع.",
         "",
         "## الملخص",
         "",
@@ -129,7 +134,7 @@ def main():
     lines += [
         "",
         f"- مجموع الفجوات الحسابية عبر التصنيفات الحالية: **{total_gap}** مقالة.",
-        "- هذا المجموع يفترض الإبقاء على أسماء التصنيفات الحالية كما هي؛ لا يُعد توصية بتوسيع 21 تصنيفاً منفصلاً قبل مراجعة بنية التصنيف.",
+        "- يعتمد التقرير على التصنيفات الفرعية الحالية داخل الأقسام الأربعة، لا على أقسام مستقلة لكل موضوع.",
         "",
         "## فهرس المقالات حسب التصنيف",
         "",

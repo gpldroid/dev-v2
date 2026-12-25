@@ -41,11 +41,13 @@
 <title>{{ $seoTitle | htmlEscape }}</title>
 <meta name="description" content="{{ $description | htmlEscape }}">
 <meta name="author" content="{{ .Params.author | default $author | htmlEscape }}">
-<meta name="robots" content="{{ if or .Draft (eq .Kind "404") }}noindex,nofollow{{ else }}index,follow,max-image-preview:large{{ end }}">
+{{- $thinTerm := and (eq .Kind "term") (eq .Data.Plural "categories") (le (len .Pages) 1) -}}
+{{- $thinSection := and (eq .Kind "section") (eq .Section "productivity") (le (len .RegularPagesRecursive) 1) -}}
+<meta name="robots" content="{{ if or .Draft (eq .Kind "404") }}noindex,nofollow{{ else if or $thinTerm $thinSection }}noindex,follow{{ else }}index,follow,max-image-preview:large{{ end }}">
 {{- if ne .Kind "404" }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{- end }}
-<meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Type "blog") }}article{{ else }}website{{ end }}">
 <meta property="og:locale" content="ar_MA"><meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $seoTitle | htmlEscape }}"><meta property="og:description" content="{{ $description | htmlEscape }}">
 <meta property="og:url" content="{{ .Permalink }}"><meta property="og:image" content="{{ $imageURL }}">
@@ -53,17 +55,30 @@
 <meta property="og:image:type" content="{{ if strings.HasSuffix $image ".svg" }}image/svg+xml{{ else if strings.HasSuffix $image ".webp" }}image/webp{{ else if strings.HasSuffix $image ".jpg" }}image/jpeg{{ else if strings.HasSuffix $image ".png" }}image/png{{ else }}image/jpeg{{ end }}">
 <meta property="og:image:width" content="{{ $imageWidth }}"><meta property="og:image:height" content="{{ $imageHeight }}">
 <meta property="og:image:alt" content="{{ $imageAlt | htmlEscape }}">
-<meta name="twitter:card" content="{{ if or (and .IsPage (eq .Section "blog")) .Params.image .Params.images .Params.tool }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:card" content="{{ if or (and .IsPage (eq .Type "blog")) .Params.image .Params.images .Params.tool }}summary_large_image{{ else }}summary{{ end }}">
 <meta name="twitter:title" content="{{ $seoTitle | htmlEscape }}"><meta name="twitter:description" content="{{ $description | htmlEscape }}">
 <meta name="twitter:image" content="{{ $imageURL }}"><meta name="twitter:image:alt" content="{{ $imageAlt | htmlEscape }}">
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Title "description" site.Params.description "inLanguage" "ar-MA" "publisher" (dict "@id" (printf "%s#organization" site.BaseURL)) | jsonify | safeJS }}</script>
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Organization" "@id" (printf "%s#organization" site.BaseURL) "name" site.Title "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("assets/brand/larache-logo-source.png" | absURL) "width" 512 "height" 512) | jsonify | safeJS }}</script>
 {{- if and .IsPage (not .IsHome) }}
   {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "الرئيسية" "item" site.BaseURL) -}}
-  {{- if eq .Section "blog" -}}
+  {{- $articleSections := slice "web-development" "artificial-intelligence" "digital-marketing" "productivity" -}}
+  {{- if and (eq .Type "blog") (in $articleSections .Section) -}}
+    {{- $sectionPage := site.GetPage (printf "/%s" .Section) -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" ($sectionPage.Title | default .Section) "item" ($sectionPage.Permalink | default (printf "%s%s/" site.BaseURL .Section))) -}}
+    {{- with .Params.categories -}}
+      {{- $categoryName := index . 0 -}}
+      {{- with site.GetPage (printf "/categories/%s" (urlize $categoryName)) -}}
+        {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" $categoryName "item" .Permalink) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" $title "item" .Permalink) -}}
+  {{- else if eq .Section "blog" -}}
     {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" "المقالات" "item" ("/blog/" | absURL)) -}}
     {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" $title "item" .Permalink) -}}
-  {{- else -}}{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" $title "item" .Permalink) -}}{{- end -}}
+  {{- else -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" $title "item" .Permalink) -}}
+  {{- end -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs | jsonify | safeJS }}</script>
 {{- end }}
 {{- if .Params.structureddata }}
@@ -73,7 +88,7 @@
   {{- end -}}
 <script type="application/ld+json">{{ $structuredData | jsonify | safeJS }}</script>
 {{- else }}
-{{- if and .IsPage (eq .Section "blog") }}
+{{- if and .IsPage (eq .Type "blog") }}
 {{- $imageObject := dict "@type" "ImageObject" "url" $imageURL "width" $imageWidth "height" $imageHeight "caption" $imageAlt "representativeOfPage" true -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "@id" (printf "%s#article" $.Permalink) "headline" $.Title "description" $description "author" (dict "@type" "Person" "name" $author) "publisher" (dict "@type" "Organization" "@id" (printf "%s#organization" site.BaseURL) "name" site.Title "url" site.BaseURL "logo" (dict "@type" "ImageObject" "url" ("/assets/brand/larache-logo-source.png" | absURL) "width" 512 "height" 512)) "mainEntityOfPage" $.Permalink "datePublished" ($.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (($.Lastmod | default $.Date).Format "2006-01-02T15:04:05Z07:00") "inLanguage" "ar-MA" "image" $imageObject | jsonify | safeJS }}</script>
 {{- else if and .IsPage (eq .Section "books") }}

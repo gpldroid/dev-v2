@@ -1,18 +1,22 @@
 {{ define "main" }}
   <section class="container section blog-archive-page">
     <header class="section-head blog-archive-head">
-      <span class="kicker">مكتبة المعرفة</span>
+      <span class="kicker">{{ if eq .Section "blog" }}مكتبة المعرفة{{ else }}محور معرفي{{ end }}</span>
       <h1>{{ .Title }}</h1>
       {{ with .Description }}<p class="archive-lead">{{ . }}</p>{{ end }}
     </header>
     {{ if eq .Section "blog" }}
+      {{ $articles := slice }}
+      {{ range site.RegularPages }}
+        {{ if eq .Type "blog" }}{{ $articles = $articles | append . }}{{ end }}
+      {{ end }}
+      {{ $paginator := .Paginate (sort $articles "Date" "desc") 8 }}
       <div class="archive-toolbar" role="search" aria-label="البحث في المقالات">
         <label class="archive-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="articleSearch" type="search" placeholder="ابحث في عناوين المقالات ووصفها..." autocomplete="off" aria-label="ابحث في المقالات"></label>
         <label class="archive-sort-label" for="articleSort">ترتيب المقالات</label>
         <select id="articleSort" class="archive-sort"><option value="newest">الأحدث أولاً</option><option value="oldest">الأقدم أولاً</option><option value="title">العنوان: أ–ي</option></select>
         <p id="articleFilterStatus" class="archive-filter-status" role="status" aria-live="polite"></p>
       </div>
-      {{ $paginator := .Paginate (.RegularPagesRecursive.ByDate.Reverse) 8 }}
       <div class="grid blog-article-grid" id="articleGrid" aria-live="polite">
         {{ range $paginator.Pages }}{{ partial "article-card.html" . }}{{ end }}
       </div>
@@ -23,6 +27,37 @@
           <p class="load-more-status" id="loadMoreStatus" role="status" aria-live="polite"></p>
         </div>
       {{ end }}
+    {{ else if in (slice "web-development" "artificial-intelligence" "digital-marketing" "productivity") .Section }}
+      {{ $sectionPages := .RegularPagesRecursive.ByDate.Reverse }}
+      {{ $categoryNames := slice }}
+      {{ range $sectionPages }}
+        {{ range .Params.categories }}
+          {{ if not (in $categoryNames .) }}{{ $categoryNames = $categoryNames | append . }}{{ end }}
+        {{ end }}
+      {{ end }}
+      {{ with $categoryNames }}
+        <section class="section-category-links" aria-labelledby="section-categories-title">
+          <h2 id="section-categories-title">التصنيفات الفرعية</h2>
+          <nav class="category-cloud" aria-label="التصنيفات المرتبطة بهذا المحور">
+            {{ range $categoryNames }}
+              {{ $categoryName := . }}
+              {{ with site.GetPage (printf "/categories/%s" (urlize $categoryName)) }}
+                <a class="category-tag" href="{{ .RelPermalink }}">{{ $categoryName }}</a>
+              {{ end }}
+            {{ end }}
+          </nav>
+        </section>
+      {{ end }}
+      <section aria-labelledby="section-latest-title">
+        <h2 id="section-latest-title">أحدث المقالات</h2>
+        {{ if $sectionPages }}
+          <div class="grid blog-article-grid">
+            {{ range first 12 $sectionPages }}{{ partial "article-card.html" . }}{{ end }}
+          </div>
+        {{ else }}
+          <p class="category-empty">يجري إعداد المقالات لهذا المحور. ستظهر هنا عند نشرها.</p>
+        {{ end }}
+      </section>
     {{ else if ne .Section "tools" }}
       <div class="grid">{{ range .RegularPagesRecursive.ByDate.Reverse }}{{ partial "article-card.html" . }}{{ end }}</div>
     {{ end }}

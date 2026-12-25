@@ -15,7 +15,7 @@ tools:
 articles:
   title: "آخر المقالات"
   badge: "المدونة"
-  section: "blog"
+  section: "articles"
   ariaLabel: "أحدث المقالات المنشورة"
   emptyText: "ستظهر المقالات الجديدة هنا فور نشرها."
   limit: 8

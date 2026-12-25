@@ -9,7 +9,8 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT=Path(__file__).resolve().parent
-ARTICLES=ROOT/"content/blog/articles"
+ARTICLE_SECTIONS=("web-development","artificial-intelligence","digital-marketing","productivity")
+ARTICLES=[ROOT/"content"/section for section in ARTICLE_SECTIONS]
 OUTPUT=ROOT/"static/images/posts"
 LOGO=ROOT/"assets/brand/larache-logo-source.png"
 ARABIC_FONT=ROOT/"assets/fonts/NotoSansArabic-VF.ttf"
@@ -142,9 +143,10 @@ def make_cover(data,slug,dest):
                 raise RuntimeError(f"Invalid responsive cover output: {variant} ({check.size}, {check.format})")
 
 def main():
-    if not ARTICLES.is_dir(): raise SystemExit(f"Missing article directory: {ARTICLES}")
+    missing=[directory for directory in ARTICLES if not directory.is_dir()]
+    if missing: raise SystemExit("Missing article section directories: "+", ".join(map(str,missing)))
     OUTPUT.mkdir(parents=True,exist_ok=True); made=changed=0
-    for article in sorted(ARTICLES.glob("*.md")):
+    for article in sorted((path for directory in ARTICLES for path in directory.glob("*.md")),key=lambda path:path.as_posix()):
         raw=article.read_text(encoding="utf-8")
         m=re.match(r"\A---\s*\n(.*?)\n---\s*\n?",raw,re.S)
         if not m: print(f"SKIP: no YAML front matter: {article}"); continue

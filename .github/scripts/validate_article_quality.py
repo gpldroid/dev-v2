@@ -9,7 +9,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTICLE_ROOT = ROOT / "content" / "blog" / "articles"
+ARTICLE_SECTIONS = ("web-development", "artificial-intelligence", "digital-marketing", "productivity")
+ARTICLE_ROOT = ROOT / "content"
 FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 URL = re.compile(r"^url:\s*[\"']?([^\"'\s]+)", re.M)
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
@@ -44,19 +45,25 @@ def without_front_matter_field(content: str, field: str) -> str:
 
 def category_only_change(path: Path, base: str, current: str) -> bool:
     relative = path.relative_to(ROOT).as_posix()
-    try:
-        previous = subprocess.run(
-            ["git", "show", f"{base}:{relative}"],
-            cwd=ROOT,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout
-    except subprocess.CalledProcessError:
+    candidates = [relative, f"content/blog/articles/{path.name}"]
+    previous = None
+    for candidate in candidates:
+        try:
+            previous = subprocess.run(
+                ["git", "show", f"{base}:{candidate}"], cwd=ROOT, check=True,
+                capture_output=True, text=True
+            ).stdout
+            break
+        except subprocess.CalledProcessError:
+            continue
+    if previous is None:
         return False
-    return without_front_matter_field(previous, "categories") == without_front_matter_field(
-        current, "categories"
-    )
+    previous_match = FRONT.match(previous)
+    current_match = FRONT.match(current)
+    if not previous_match or not current_match:
+        return False
+    # A pure content move/taxonomy migration is metadata-only when the Markdown body is unchanged.
+    return previous[previous_match.end():].lstrip() == current[current_match.end():].lstrip()
 
 
 def main() -> int:
@@ -71,20 +78,25 @@ def main() -> int:
     except subprocess.CalledProcessError as exc:
         print(f"Cannot determine changed files: {exc.stderr}", file=sys.stderr)
         return 2
-    paths = [ROOT / p for p in changed if p.startswith("content/blog/articles/") and p.endswith(".md")]
+    paths = [ROOT / p for p in changed if any(p.startswith(f"content/{section}/") for section in ARTICLE_SECTIONS) and p.endswith(".md") and not p.endswith("/_index.md")]
     if not paths:
         print("Article quality check: no changed blog articles.")
         return 0
 
     known: set[str] = set()
-    for article in ARTICLE_ROOT.rglob("*.md"):
-        try:
-            match = FRONT.match(article.read_text(encoding="utf-8"))
-            url = URL.search(match.group(1)) if match else None
-            if url:
-                known.add(url.group(1).rstrip("/"))
-        except (OSError, UnicodeError):
-            continue
+    for section in ARTICLE_SECTIONS:
+        for article in (ARTICLE_ROOT / section).glob("*.md"):
+            try:
+                raw = article.read_text(encoding="utf-8")
+                match = FRONT.match(raw)
+                if not match:
+                    continue
+                url = URL.search(match.group(1))
+                if url:
+                    known.add(url.group(1).rstrip("/"))
+                known.update(value.rstrip("/") for value in re.findall(r"""(?m)^\s*-\s*["']([^"']+)["']\s*$""", match.group(1)))
+            except (OSError, UnicodeError):
+                continue
 
     validated = 0
     skipped_metadata_only = 0
@@ -109,7 +121,7 @@ def main() -> int:
         for field, pattern in (
             ("title", r"^title:\s*[\"']?.+\S"),
             ("description", r"^description:\s*[\"']?.+\S"),
-            ("url", r"^url:\s*[\"']?/blog/articles/[^\"'\s]+"),
+            ("url", r"^url:\s*[\"']?/(?:web-development|artificial-intelligence|digital-marketing|productivity)/[^\"'\s]+"),
             ("draft", r"^draft:\s*(true|false)\s*$"),
         ):
             if not re.search(pattern, fm, re.M):
@@ -153,7 +165,7 @@ def main() -> int:
             parts = urlsplit(link)
             if parts.scheme in {"http", "https"}:
                 external.add(link)
-            elif not parts.scheme and not link.startswith("//") and parts.path.startswith("/blog/articles/"):
+            elif not parts.scheme and not link.startswith("//") and (parts.path.startswith("/blog/articles/") or any(parts.path.startswith(f"/{section}/") for section in ARTICLE_SECTIONS)):
                 internal.add(parts.path.rstrip("/"))
         if len(external) < 2:
             fail(name, f"found {len(external)} external sources; at least two required")

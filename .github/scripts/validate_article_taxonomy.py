@@ -1,42 +1,43 @@
 #!/usr/bin/env python3
-"""Validate the ten-pillar article taxonomy and generated legacy category routes."""
+"""Validate native Hugo sections, category taxonomy, aliases and generated routes."""
 from __future__ import annotations
-
 import argparse
 import ast
 import re
 import sys
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTICLE_DIR = ROOT / "content" / "blog" / "articles"
-MAPPING_FILE = ROOT / "docs" / "ARTICLE_CATEGORY_MAPPING.md"
-CATEGORY_DIR = ROOT / "content" / "categories"
-EXPECTED_CATEGORIES = {
-    "تطوير الويب والبرمجة": "web-development-programming",
-    "أدوات المطورين": "developer-tools",
-    "SEO وظهور المواقع": "seo-visibility",
-    "الاستضافة والنطاقات والبنية التحتية": "hosting-domains-infrastructure",
-    "أمن المواقع والتطبيقات": "website-application-security",
-    "التجارة الإلكترونية": "ecommerce",
-    "إدارة المحتوى والمنصات": "cms-platforms",
-    "التحليلات وقياس الأداء": "analytics-measurement",
-    "الذكاء الاصطناعي": "artificial-intelligence",
-    "التسويق الرقمي": "digital-marketing",
+PUBLIC = ROOT / "public"
+SECTION_CATEGORIES = {
+    "web-development": {"أدوات المطورين", "أمن المواقع والتطبيقات", "إدارة المحتوى والمنصات", "الاستضافة والنطاقات والبنية التحتية"},
+    "artificial-intelligence": {"هندسة الأوامر"},
+    "digital-marketing": {"التجارة الإلكترونية", "التحليلات وقياس الأداء"},
+    "productivity": {"التعلم الرقمي"},
 }
+EXPECTED_CATEGORIES = set().union(*SECTION_CATEGORIES.values())
 
-
-def read_front_matter(path: Path) -> str:
-    content = path.read_text(encoding="utf-8")
-    match = re.match(r"^---\s*\n(.*?)\n---(?:\s*\n|$)", content, re.S)
+def front_matter(path: Path) -> str:
+    raw = path.read_text(encoding="utf-8")
+    match = re.match(r"^---\s*\n(.*?)\n---(?:\s*\n|$)", raw, re.S)
     if not match:
-        raise ValueError(f"Missing or invalid front matter: {path.relative_to(ROOT)}")
+        raise ValueError(f"Missing or invalid Front Matter: {path.relative_to(ROOT)}")
     return match.group(1)
 
+def scalar(fm: str, key: str) -> str:
+    match = re.search(rf"^{re.escape(key)}:\s*(.*?)\s*$", fm, re.M)
+    if not match:
+        return ""
+    value = match.group(1).strip()
+    try:
+        return str(ast.literal_eval(value))
+    except (ValueError, SyntaxError):
+        return value.strip("\"'")
 
-def parse_list(front_matter: str, key: str) -> list[str]:
-    lines = front_matter.splitlines()
+def values(fm: str, key: str) -> list[str]:
+    lines = fm.splitlines()
     for index, line in enumerate(lines):
         match = re.match(rf"^{re.escape(key)}:\s*(.*?)\s*$", line)
         if not match:
@@ -49,174 +50,128 @@ def parse_list(front_matter: str, key: str) -> list[str]:
             return [str(item).strip() for item in parsed if str(item).strip()]
         if value:
             return [value.strip("\"'")]
-        values: list[str] = []
+        result = []
         for following in lines[index + 1:]:
             if following and not following[0].isspace():
                 break
             item = re.match(r"^\s+-\s+(.+?)\s*$", following)
             if item:
-                values.append(item.group(1).strip("\"'"))
-        return values
+                result.append(item.group(1).strip("\"'"))
+        return result
     return []
 
+def route_file(root: Path, route: str) -> Path:
+    relative = route.strip("/")
+    candidate = root / relative
+    if route.endswith("/") or not candidate.suffix:
+        return candidate / "index.html"
+    return candidate
 
-def parse_scalar(front_matter: str, key: str) -> str:
-    match = re.search(rf"^{re.escape(key)}:\s*(.*?)\s*$", front_matter, re.M)
-    if not match:
-        return ""
-    value = match.group(1).strip()
-    try:
-        parsed = ast.literal_eval(value)
-        return str(parsed)
-    except (ValueError, SyntaxError):
-        return value.strip("\"'")
-
-
-def read_mapping() -> dict[str, str]:
-    content = MAPPING_FILE.read_text(encoding="utf-8")
-    return {
-        match.group(1): match.group(2)
-        for match in re.finditer(r"^\| `([^`]+\.md)` \| (.+) \|$", content, re.M)
-    }
-
-
-def validate_source() -> tuple[Counter[str], list[Path]]:
-    files = sorted(ARTICLE_DIR.glob("*.md"))
-    mapping = read_mapping()
-    names = {path.name for path in files}
-    errors: list[str] = []
-    if names != set(mapping):
-        errors.append(
-            f"Mapping mismatch: missing={sorted(names - set(mapping))}, "
-            f"extra={sorted(set(mapping) - names)}"
-        )
-
+def validate_source() -> tuple[list[Path], Counter[str]]:
+    files = []
     counts: Counter[str] = Counter()
-    for path in files:
-        front_matter = read_front_matter(path)
-        article_type = parse_scalar(front_matter, "type")
-        if article_type != "blog":
-            errors.append(f"{path.name}: expected type 'blog' for a blog article, found {article_type!r}.")
-        categories = parse_list(front_matter, "categories")
-        if len(categories) != 1:
-            errors.append(f"{path.name}: expected exactly one category, found {categories}.")
-            continue
-        category = categories[0]
-        if category not in EXPECTED_CATEGORIES:
-            errors.append(f"{path.name}: unsupported category {category!r}.")
-        if mapping.get(path.name) != category:
-            errors.append(
-                f"{path.name}: Front Matter category {category!r} "
-                f"does not match mapping {mapping.get(path.name)!r}."
-            )
-        counts[category] += 1
+    for section, allowed in SECTION_CATEGORIES.items():
+        directory = ROOT / "content" / section
+        if not (directory / "_index.md").is_file():
+            raise ValueError(f"Missing section landing page: content/{section}/_index.md")
+        for article in sorted(directory.glob("*.md")):
+            if article.name == "_index.md":
+                continue
+            fm = front_matter(article)
+            if scalar(fm, "type") != "blog":
+                raise ValueError(f"{article.relative_to(ROOT)}: expected type=blog")
+            categories = values(fm, "categories")
+            if len(categories) != 1 or categories[0] not in allowed:
+                raise ValueError(f"{article.relative_to(ROOT)}: category {categories!r} is invalid for section {section}")
+            url = scalar(fm, "url")
+            if not url.startswith(f"/{section}/") or not url.endswith("/"):
+                raise ValueError(f"{article.relative_to(ROOT)}: invalid canonical section URL {url!r}")
+            aliases = values(fm, "aliases")
+            legacy_aliases = [alias for alias in aliases if alias.startswith("/blog/articles/")]
+            if not legacy_aliases:
+                raise ValueError(f"{article.relative_to(ROOT)}: missing legacy /blog/articles/ alias")
+            if url in aliases:
+                raise ValueError(f"{article.relative_to(ROOT)}: canonical URL must not alias itself")
+            counts[categories[0]] += 1
+            files.append(article)
+    if len(files) != 203:
+        raise ValueError(f"Expected 203 migrated articles, found {len(files)}")
+    if set(counts) != EXPECTED_CATEGORIES - {"التعلم الرقمي"}:
+        raise ValueError(f"Taxonomy coverage mismatch: {sorted(counts)}")
+    if (ROOT / "content" / "blog" / "articles").exists() and any((ROOT / "content" / "blog" / "articles").glob("*.md")):
+        raise ValueError("Legacy content/blog/articles must be empty after migration")
+    category_indexes = list((ROOT / "content" / "categories").glob("*/_index.md"))
+    titles = {scalar(front_matter(path), "title") for path in category_indexes}
+    missing = EXPECTED_CATEGORIES - titles
+    if missing:
+        raise ValueError(f"Missing category term pages: {sorted(missing)}")
+    if not (ROOT / "content" / "categories" / "_index.md").is_file():
+        raise ValueError("Missing content/categories/_index.md")
+    return files, counts
 
-    if set(counts) != set(EXPECTED_CATEGORIES):
-        errors.append(f"Expected all ten categories; found {sorted(counts)}.")
-
-    term_pages = sorted(path for path in CATEGORY_DIR.glob("*/_index.md"))
-    page_titles = set()
-    for path in term_pages:
-        front_matter = read_front_matter(path)
-        page_titles.add(parse_scalar(front_matter, "title"))
-        url = parse_scalar(front_matter, "url")
-        if not url.startswith("/categories/") or not url.endswith("/"):
-            errors.append(f"{path.relative_to(ROOT)}: invalid explicit category URL {url!r}.")
-    if page_titles != set(EXPECTED_CATEGORIES):
-        errors.append(
-            f"Category term pages mismatch: missing={sorted(set(EXPECTED_CATEGORIES) - page_titles)}, "
-            f"extra={sorted(page_titles - set(EXPECTED_CATEGORIES))}"
-        )
-
-    root_index = CATEGORY_DIR / "_index.md"
-    if not root_index.is_file():
-        errors.append("Missing content/categories/_index.md.")
-    else:
-        read_front_matter(root_index)
-
-    if errors:
-        raise ValueError("\n".join(errors))
-    return counts, files
-
-
-def validate_public_output(public_dir: Path) -> None:
-    category_pages = sorted(path for path in CATEGORY_DIR.glob("*/_index.md"))
-    aliases: list[tuple[str, str]] = []
-    for path in category_pages:
-        front_matter = read_front_matter(path)
-        target = parse_scalar(front_matter, "url")
-        aliases.extend((alias, target) for alias in parse_list(front_matter, "aliases"))
-
-    root_front_matter = read_front_matter(CATEGORY_DIR / "_index.md")
-    aliases.extend(
-        (alias, "/categories/")
-        for alias in parse_list(root_front_matter, "aliases")
-    )
-
-    errors: list[str] = []
-    for path in category_pages:
-        url = parse_scalar(read_front_matter(path), "url")
-        output = public_dir / url.strip("/") / "index.html"
-        if not output.is_file():
-            errors.append(f"Missing generated category page: {url}")
-    for alias, target in aliases:
-        output = public_dir / alias.strip("/") / "index.html"
-        if not output.is_file():
-            errors.append(f"Missing legacy category redirect: {alias}")
-            continue
-        if target.encode("utf-8") not in output.read_bytes():
-            errors.append(f"Legacy redirect {alias} does not point to {target}.")
-
-    archive_paths = [public_dir / "blog" / "index.html"]
-    archive_paths.extend(sorted((public_dir / "blog" / "page").glob("*/index.html")))
-    archive_text = ""
-    for archive_path in archive_paths:
-        if archive_path.is_file():
-            archive_text += archive_path.read_text(encoding="utf-8") + "\\n"
+def validate_output(files: list[Path], counts: Counter[str], public: Path) -> None:
+    errors = []
+    archive_paths = [public / "blog" / "index.html", *sorted((public / "blog" / "page").glob("*/index.html"))]
+    archive_text = "".join(p.read_text(encoding="utf-8") for p in archive_paths if p.is_file())
     if not archive_text:
-        errors.append("Missing generated blog archive pages.")
-    else:
-        published_articles = 0
-        for article_path in sorted(ARTICLE_DIR.glob("*.md")):
-            front_matter = read_front_matter(article_path)
-            if parse_scalar(front_matter, "draft").lower() == "true":
-                continue
-            article_url = parse_scalar(front_matter, "url")
-            if not article_url:
-                errors.append(f"{article_path.name}: missing explicit URL.")
-                continue
-            published_articles += 1
-            if article_url not in archive_text:
-                errors.append(
-                    f"{article_path.name}: published article is not discoverable from the blog archive ({article_url})."
-                )
-        if published_articles:
-            print(f"Verified {published_articles} published article URLs are linked from the blog archive.")
-
+        errors.append("Missing generated blog archive")
+    sitemap_path = public / "sitemap.xml"
+    try:
+        root = ET.parse(sitemap_path).getroot()
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        sitemap_urls = {node.text or "" for node in root.findall(".//sm:loc", namespace)}
+    except (OSError, ET.ParseError) as exc:
+        raise ValueError(f"Invalid sitemap.xml: {exc}") from exc
+    for article in files:
+        fm = front_matter(article)
+        url = scalar(fm, "url")
+        aliases = values(fm, "aliases")
+        output = route_file(public, url)
+        if not output.is_file():
+            errors.append(f"Missing canonical article output: {url}")
+        else:
+            html = output.read_text(encoding="utf-8")
+            if f'<link rel="canonical" href="https://larache.xyz{url}">' not in html:
+                errors.append(f"Canonical mismatch: {url}")
+        if url not in archive_text:
+            errors.append(f"Article not linked from /blog/: {url}")
+        if f"https://larache.xyz{url}" not in sitemap_urls:
+            errors.append(f"Article missing from sitemap.xml: {url}")
+        for alias in aliases:
+            alias_output = route_file(public, alias)
+            if not alias_output.is_file() and alias_output.suffix:
+                alias_output = alias_output / "index.html"
+            if not alias_output.is_file():
+                errors.append(f"Missing legacy alias output: {alias}")
+            elif url not in alias_output.read_text(encoding="utf-8"):
+                errors.append(f"Legacy alias does not redirect to canonical route: {alias}")
+    for section in SECTION_CATEGORIES:
+        page = public / section / "index.html"
+        if not page.is_file():
+            errors.append(f"Missing section landing page: /{section}/")
+    if not (public / "robots.txt").is_file():
+        errors.append("Missing generated robots.txt")
     if errors:
         raise ValueError("\n".join(errors))
-
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--public-dir", type=Path)
     args = parser.parse_args()
     try:
-        counts, files = validate_source()
+        files, counts = validate_source()
         if args.public_dir:
-            public_dir = args.public_dir if args.public_dir.is_absolute() else ROOT / args.public_dir
-            validate_public_output(public_dir)
+            public = args.public_dir if args.public_dir.is_absolute() else ROOT / args.public_dir
+            validate_output(files, counts, public)
     except (OSError, ValueError, SyntaxError) as error:
         print(f"Article taxonomy validation failed: {error}", file=sys.stderr)
         return 1
-
-    print(f"Validated {len(files)} articles across {len(counts)} editorial categories.")
-    for category in EXPECTED_CATEGORIES:
-        print(f"- {category}: {counts[category]}")
+    print(f"Validated {len(files)} articles across {len(counts)} categories and {len(SECTION_CATEGORIES)} native sections.")
+    for category, count in sorted(counts.items()):
+        print(f"- {category}: {count}")
     if args.public_dir:
-        print("Validated all category archives and legacy category redirects.")
+        print("Validated canonical routes, all 203 legacy aliases, blog discovery, sitemap.xml and robots.txt.")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

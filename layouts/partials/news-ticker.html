@@ -1,8 +1,16 @@
 {{- $config := .config -}}
 {{- $section := site.GetPage (printf "/%s" $config.section) -}}
 {{- $items := slice -}}
-{{- with $section -}}
-  {{- $items = first ($config.limit | default 8) (.RegularPagesRecursive.ByDate.Reverse) -}}
+{{- if eq $config.section "articles" -}}
+  {{- $allArticles := slice -}}
+  {{- range site.RegularPages -}}
+    {{- if eq .Type "blog" -}}{{- $allArticles = $allArticles | append . -}}{{- end -}}
+  {{- end -}}
+  {{- $items = first ($config.limit | default 8) (sort $allArticles "Date" "desc") -}}
+{{- else -}}
+  {{- with $section -}}
+    {{- $items = first ($config.limit | default 8) (.RegularPagesRecursive.ByDate.Reverse) -}}
+  {{- end -}}
 {{- end -}}
 <section class="home-news-ticker" aria-label="{{ $config.ariaLabel | default $config.title }}">
   <div class="home-news-ticker__heading">

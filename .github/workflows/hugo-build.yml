@@ -54,7 +54,7 @@ jobs:
         run: python generate_article_images.py
 
       - name: Build site
-        run: hugo --minify --destination public
+        run: hugo --gc --minify --destination public
 
       - name: Validate article taxonomy archives and legacy aliases
         run: python3 .github/scripts/validate_article_taxonomy.py --public-dir public
@@ -203,22 +203,22 @@ jobs:
           set -euo pipefail
           mkdir -p lighthouse-reports/articles
           routes=(
-            "/blog/articles/2026-12-21-ai-prompt-injection-defense.html"
-            "/blog/articles/2026-12-21-ai-observability-monitoring.html"
-            "/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html"
-            "/blog/articles/2026-12-21-paid-advertising-roas-guide.html"
-            "/blog/articles/2026-12-21-influencer-marketing-campaigns.html"
-            "/blog/articles/2026-12-21-marketing-automation-workflows.html"
-            "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html"
-            "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html"
-            "/blog/articles/2026-12-21-retail-media-incrementality-measurement.html"
-            "/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html"
-            "/blog/articles/2026-12-21-llm-model-routing-fallback-architecture.html"
-            "/blog/articles/2026-12-21-llm-structured-outputs-json-schema.html"
-            "/blog/articles/2026-12-21-ai-red-teaming-continuous-security-testing.html"
-            "/blog/articles/2026-12-21-account-based-marketing-b2b-abm.html"
-            "/blog/articles/2026-12-21-whatsapp-business-marketing-consent-workflows.html"
-            "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html"
+            "/artificial-intelligence/2026-12-21-ai-prompt-injection-defense/"
+            "/artificial-intelligence/2026-12-21-ai-observability-monitoring/"
+            "/artificial-intelligence/2026-12-21-ai-coding-agents-safe-workflow/"
+            "/digital-marketing/2026-12-21-paid-advertising-roas-guide/"
+            "/digital-marketing/2026-12-21-influencer-marketing-campaigns/"
+            "/digital-marketing/2026-12-21-marketing-automation-workflows/"
+            "/artificial-intelligence/2026-12-21-ai-a2a-agent-interoperability-guide/"
+            "/artificial-intelligence/2026-12-21-ai-agent-control-plane-governance/"
+            "/digital-marketing/2026-12-21-retail-media-incrementality-measurement/"
+            "/digital-marketing/2026-12-21-first-party-data-privacy-first-marketing/"
+            "/artificial-intelligence/2026-12-21-llm-model-routing-fallback-architecture/"
+            "/artificial-intelligence/2026-12-21-llm-structured-outputs-json-schema/"
+            "/artificial-intelligence/2026-12-21-ai-red-teaming-continuous-security-testing/"
+            "/digital-marketing/2026-12-21-account-based-marketing-b2b-abm/"
+            "/digital-marketing/2026-12-21-whatsapp-business-marketing-consent-workflows/"
+            "/digital-marketing/2026-12-21-marketing-mix-modeling-budget-allocation/"
           )
           for route in "${routes[@]}"; do
             slug="${route##*/}"
@@ -337,74 +337,74 @@ jobs:
           check_url "/blog/" "articleSearch"
           check_url "/blog/" "articleSort"
           check_url "/robots.txt" "Sitemap: https://larache.xyz/sitemap.xml"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-http-cache-control-etag-validation.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-19-cls-layout-shift-debugging.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-debugview-event-validation-workflow.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-shipping-zones-rates-free-shipping.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-roles-capabilities-editorial-access.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-coverage-unused-code-audit.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-custom-dimensions-metrics-scope-setup.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-coupon-restrictions-usage-limits.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-google-xml-sitemap-validation-indexing-workflow.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-dnssec-deployment-ds-record-validation.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-caa-dns-record-certificate-issuance-controls.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-multisite-network-architecture-setup.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-data-retention-user-data-deletion.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-product-csv-import-export-workflow.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-consent-mode-v2-implementation-verification.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-google-crawl-budget-server-log-analysis.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-hpos-migration-compatibility-verification.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-http3-quic-enable-verify-performance.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-cron-scheduling-reliable-jobs.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-search-console-regex-filters-query-page-analysis.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-cart-fragments-mini-cart-performance.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-devtools-application-panel-storage-service-workers.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-wordpress-child-themes-template-hierarchy-customization.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-ga4-reporting-identity-blended-observed-device.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-woocommerce-stock-reservations-backorders-management.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-ai-prompt-injection-defense.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-ai-observability-monitoring.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-paid-advertising-roas-guide.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-influencer-marketing-campaigns.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-marketing-automation-workflows.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-ai-agent-control-plane-governance.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-retail-media-incrementality-measurement.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-llm-model-routing-fallback-architecture.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-llm-structured-outputs-json-schema.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-ai-red-teaming-continuous-security-testing.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-account-based-marketing-b2b-abm.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-whatsapp-business-marketing-consent-workflows.html"
-          check_url "/sitemap.xml" "https://larache.xyz/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-chrome-devtools-performance-flame-chart/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-dns-troubleshooting-dig-nslookup/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-tls-certificate-chain-openssl-diagnostics/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-chrome-devtools-source-maps-production-debugging/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-19-ga4-utm-campaign-naming-governance/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-19-woocommerce-webhooks-idempotency-signatures/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-19-hreflang-multilingual-seo-implementation/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-http-cache-control-etag-validation/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-wordpress-responsive-images-webp-media-optimization/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-inp-interaction-responsiveness-diagnostics/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-lcp-image-priority-responsive-loading/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-cls-layout-shift-debugging/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-debugview-event-validation-workflow/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-woocommerce-shipping-zones-rates-free-shipping/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-wordpress-roles-capabilities-editorial-access/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-chrome-devtools-coverage-unused-code-audit/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-custom-dimensions-metrics-scope-setup/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-woocommerce-coupon-restrictions-usage-limits/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-google-xml-sitemap-validation-indexing-workflow/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-dnssec-deployment-ds-record-validation/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-wordpress-rest-api-application-passwords-integration/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-google-seo-pagination-canonical-archive-pages/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-caa-dns-record-certificate-issuance-controls/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-wordpress-multisite-network-architecture-setup/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-chrome-devtools-local-overrides-request-blocking/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-data-retention-user-data-deletion/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-woocommerce-product-csv-import-export-workflow/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-consent-mode-v2-implementation-verification/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-user-id-cross-device-measurement-implementation/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-woocommerce-product-reviews-moderation-verified-owners/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-chrome-devtools-recorder-user-flow-replay/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-attribution-models-key-event-credit/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-wordpress-custom-post-types-taxonomies-development/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-audiences-predictive-triggers-activation/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-google-crawl-budget-server-log-analysis/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-woocommerce-hpos-migration-compatibility-verification/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-http3-quic-enable-verify-performance/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-wordpress-cron-scheduling-reliable-jobs/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-custom-channel-groups-traffic-classification/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-search-console-regex-filters-query-page-analysis/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-woocommerce-cart-fragments-mini-cart-performance/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-chrome-devtools-application-panel-storage-service-workers/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-wordpress-child-themes-template-hierarchy-customization/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-data-api-quotas-report-optimization/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-ga4-reporting-identity-blended-observed-device/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-20-woocommerce-stock-reservations-backorders-management/"
+          check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions/"
+          check_url "/sitemap.xml" "https://larache.xyz/artificial-intelligence/2026-12-21-ai-prompt-injection-defense/"
+          check_url "/sitemap.xml" "https://larache.xyz/artificial-intelligence/2026-12-21-ai-observability-monitoring/"
+          check_url "/sitemap.xml" "https://larache.xyz/artificial-intelligence/2026-12-21-ai-coding-agents-safe-workflow/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-21-paid-advertising-roas-guide/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-21-influencer-marketing-campaigns/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-21-marketing-automation-workflows/"
+          check_url "/sitemap.xml" "https://larache.xyz/artificial-intelligence/2026-12-21-ai-a2a-agent-interoperability-guide/"
+          check_url "/sitemap.xml" "https://larache.xyz/artificial-intelligence/2026-12-21-ai-agent-control-plane-governance/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-21-retail-media-incrementality-measurement/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-21-first-party-data-privacy-first-marketing/"
+          check_url "/sitemap.xml" "https://larache.xyz/artificial-intelligence/2026-12-21-llm-model-routing-fallback-architecture/"
+          check_url "/sitemap.xml" "https://larache.xyz/artificial-intelligence/2026-12-21-llm-structured-outputs-json-schema/"
+          check_url "/sitemap.xml" "https://larache.xyz/artificial-intelligence/2026-12-21-ai-red-teaming-continuous-security-testing/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-21-account-based-marketing-b2b-abm/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-21-whatsapp-business-marketing-consent-workflows/"
+          check_url "/sitemap.xml" "https://larache.xyz/digital-marketing/2026-12-21-marketing-mix-modeling-budget-allocation/"
           for article in \
             "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" \
             "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" \
@@ -476,74 +476,74 @@ jobs:
             "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html"; do
             curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 "${base_url}${article}?deploy=${GITHUB_SHA}" -o /dev/null
           done
-          check_url "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-http-cache-control-etag-validation.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html" "recommended-title"
-          check_url "/blog/articles/2026-12-19-cls-layout-shift-debugging.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-debugview-event-validation-workflow.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-woocommerce-shipping-zones-rates-free-shipping.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-wordpress-roles-capabilities-editorial-access.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-chrome-devtools-coverage-unused-code-audit.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-custom-dimensions-metrics-scope-setup.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-woocommerce-coupon-restrictions-usage-limits.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-google-xml-sitemap-validation-indexing-workflow.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-dnssec-deployment-ds-record-validation.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-caa-dns-record-certificate-issuance-controls.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-wordpress-multisite-network-architecture-setup.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-data-retention-user-data-deletion.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-woocommerce-product-csv-import-export-workflow.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-consent-mode-v2-implementation-verification.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-google-crawl-budget-server-log-analysis.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-woocommerce-hpos-migration-compatibility-verification.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-http3-quic-enable-verify-performance.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-wordpress-cron-scheduling-reliable-jobs.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-search-console-regex-filters-query-page-analysis.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-woocommerce-cart-fragments-mini-cart-performance.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-chrome-devtools-application-panel-storage-service-workers.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-wordpress-child-themes-template-hierarchy-customization.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-ga4-reporting-identity-blended-observed-device.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-woocommerce-stock-reservations-backorders-management.html" "recommended-title"
-          check_url "/blog/articles/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-ai-prompt-injection-defense.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-ai-observability-monitoring.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-paid-advertising-roas-guide.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-influencer-marketing-campaigns.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-marketing-automation-workflows.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-retail-media-incrementality-measurement.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-llm-model-routing-fallback-architecture.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-llm-structured-outputs-json-schema.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-ai-red-teaming-continuous-security-testing.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-account-based-marketing-b2b-abm.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-whatsapp-business-marketing-consent-workflows.html" "recommended-title"
-          check_url "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html" "recommended-title"
+          check_url "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-http-cache-control-etag-validation.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-19-cls-layout-shift-debugging.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-debugview-event-validation-workflow.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-woocommerce-shipping-zones-rates-free-shipping.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-wordpress-roles-capabilities-editorial-access.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-chrome-devtools-coverage-unused-code-audit.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-custom-dimensions-metrics-scope-setup.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-woocommerce-coupon-restrictions-usage-limits.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-google-xml-sitemap-validation-indexing-workflow.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-dnssec-deployment-ds-record-validation.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-caa-dns-record-certificate-issuance-controls.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-wordpress-multisite-network-architecture-setup.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-data-retention-user-data-deletion.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-woocommerce-product-csv-import-export-workflow.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-consent-mode-v2-implementation-verification.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-chrome-devtools-recorder-user-flow-replay.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-google-crawl-budget-server-log-analysis.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-woocommerce-hpos-migration-compatibility-verification.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-http3-quic-enable-verify-performance.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-wordpress-cron-scheduling-reliable-jobs.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-search-console-regex-filters-query-page-analysis.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-woocommerce-cart-fragments-mini-cart-performance.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-chrome-devtools-application-panel-storage-service-workers.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-wordpress-child-themes-template-hierarchy-customization.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-ga4-reporting-identity-blended-observed-device.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-woocommerce-stock-reservations-backorders-management.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-ai-prompt-injection-defense.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-ai-observability-monitoring.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-paid-advertising-roas-guide.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-influencer-marketing-campaigns.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-marketing-automation-workflows.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-retail-media-incrementality-measurement.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-llm-model-routing-fallback-architecture.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-llm-structured-outputs-json-schema.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-ai-red-teaming-continuous-security-testing.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-account-based-marketing-b2b-abm.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-whatsapp-business-marketing-consent-workflows.html" 'http-equiv="refresh"'
+          check_url "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html" 'http-equiv="refresh"'
           check_url "/blog/" "global-category-cloud"
           check_url "/tools/keyword-density-checker/" "toolApp"
           pdf_file="$(mktemp)"
@@ -591,7 +591,7 @@ jobs:
           check_url "/tools/json-csv-converter/" "toolApp"
           check_url "/tools/faq-schema-generator/" "toolApp"
           check_url "/tools/keyword-density-checker/" "toolApp"
-          check_url "/blog/articles/planning-business-website.html" "recommended-title"
+          check_url "/blog/articles/planning-business-website.html" 'http-equiv="refresh"'
           check_url "/blog/articles/planning-business-website.html" "related-title"
           check_url "/blog/articles/planning-business-website.html" "discovery-load-more"
           # Verify stable font stylesheet and grouped navigation after deployment.

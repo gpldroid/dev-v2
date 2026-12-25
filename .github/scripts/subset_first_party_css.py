@@ -297,7 +297,13 @@ def main() -> int:
             "CSS reduction exceeded the conservative safety limit; refusing to publish."
         )
 
-    article_pages = sorted((PUBLIC / "blog" / "articles").rglob("*.html"))
+    article_sections = ("web-development", "artificial-intelligence", "digital-marketing", "productivity")
+    article_pages = sorted(
+        page
+        for section in article_sections
+        for page in (PUBLIC / section).rglob("*.html")
+        if page.parent != PUBLIC / section
+    )
     if not article_pages:
         raise SystemExit("No article pages were found; cannot build the article CSS bundle.")
     build_article_bundle(article_pages)

@@ -9,6 +9,9 @@
   var h = createElement;
   var collectionNames = [
     'blog_articles',
+    'ai_articles',
+    'digital_marketing_articles',
+    'productivity_articles',
     'guides',
     'services',
     'platforms',
