@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/2026-12-21-ai-red-teaming-continuous-security-testing.html"
 url: "/artificial-intelligence/2026-12-21-ai-red-teaming-continuous-security-testing/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["أمن وحوكمة الذكاء الاصطناعي"]
 tags: ["AI Red Teaming", "Adversarial Testing", "LLM Security", "Threat Modeling", "OWASP", "الذكاء الاصطناعي"]
 type: blog
 draft: false
