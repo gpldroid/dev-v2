@@ -1,4 +1,5 @@
 {{ define "main" }}
+  {{ if or (eq .Section "blog") (eq .Type "blog") }}{{ partial "news-tickers.html" . }}{{ end }}
   {{ if .Params.legacyhtml }}
     {{ partial "article-audio.html" . }}
     <div data-audio-content>{{ .Content }}</div>
