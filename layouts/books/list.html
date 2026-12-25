@@ -7,11 +7,15 @@
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
       {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
     </header>
-    <div class="books-toolbar" role="search" aria-label="البحث في الكتب">
+    {{ partial "news-tickers.html" . }}
+    <form class="books-toolbar" id="booksSearchForm" role="search" aria-label="البحث في الكتب">
       <label for="bookSearch">ابحث في عنوان الكتاب أو المؤلف أو الوصف</label>
-      <input id="bookSearch" type="search" placeholder="مثال: البرمجة، HTML، اسم المؤلف..." autocomplete="off">
+      <div class="books-search-control">
+        <input id="bookSearch" type="search" placeholder="مثال: البرمجة، HTML، اسم المؤلف..." autocomplete="off" aria-label="ابحث في الكتب">
+        <button class="books-search-button" type="submit" aria-label="تنفيذ البحث في الكتب"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>بحث</span></button>
+      </div>
       <p id="bookFilterStatus" role="status" aria-live="polite">{{ len $books }} كتاب</p>
-    </div>
+    </form>
     {{ if gt (len $books) 0 }}
       <div class="books-grid" id="booksGrid">
         {{ range $books.ByTitle }}
