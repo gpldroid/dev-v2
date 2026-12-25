@@ -19,8 +19,8 @@
   </div>
   <div class="home-news-ticker__content">
     {{- if gt (len $items) 0 }}
-      <div class="home-news-ticker__viewport" data-ticker-viewport tabindex="0" aria-label="{{ $config.ariaLabel }}">
-        <ul class="home-news-ticker__track" data-ticker-track>
+      <div class="home-news-ticker__viewport" aria-label="{{ $config.ariaLabel }}">
+        <ul class="home-news-ticker__track">
           {{- range $items }}
             <li class="home-news-ticker__item">
               <a href="{{ .RelPermalink }}">
@@ -31,12 +31,17 @@
               </a>
             </li>
           {{- end }}
+          {{- range $items }}
+            <li class="home-news-ticker__item" aria-hidden="true" inert>
+              <span class="home-news-ticker__item-copy">
+                <span class="home-news-ticker__item-title">{{ .LinkTitle | plainify }}</span>
+                {{- with .Date }}
+                  <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
+                {{- end }}
+              </span>
+            </li>
+          {{- end }}
         </ul>
-      </div>
-      <div class="home-news-ticker__controls">
-        <button type="button" data-ticker-prev aria-label="العنصر السابق">‹</button>
-        <button type="button" data-ticker-toggle aria-pressed="false">إيقاف الحركة</button>
-        <button type="button" data-ticker-next aria-label="العنصر التالي">›</button>
       </div>
     {{- else }}
       <p class="home-news-ticker__empty">{{ $config.emptyText | default "لا توجد عناصر منشورة حالياً." }}</p>

@@ -1,8 +1,5 @@
 <script src="{{ "assets/js/app.js" | relURL }}" defer></script>
 <script src="{{ "assets/js/consent.js" | relURL }}" defer></script>
-{{- if .IsHome }}
-<script src="{{ "assets/js/news-tickers.js?v=20261224-1" | relURL }}" defer></script>
-{{- end }}
 {{- if eq .Section "tools" }}
 <script src="{{ "assets/js/tools.js" | relURL }}" defer></script>
 {{- end }}

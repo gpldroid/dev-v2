@@ -5,20 +5,18 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("homepage news ticker is fully removed without stale asset references", () => {
-  const home = read("layouts/home.html");
-  const head = read("layouts/partials/head.html");
+test("homepage news ticker runs automatically without controls or scrollIntoView", () => {
+  const ticker = read("layouts/partials/news-ticker.html");
+  const css = read("assets/css/news-tickers.css");
   const scripts = read("layouts/partials/scripts.html");
-  assert.doesNotMatch(home, /news-stream/);
-  assert.doesNotMatch(head, /news-stream/);
-  assert.doesNotMatch(scripts, /news-stream/);
-  for (const asset of [
-    "layouts/partials/news-stream.html",
-    "assets/css/news-stream.css",
-    "assets/js/news-stream.js"
-  ]) {
-    assert.equal(fs.existsSync(path.join(__dirname, "../..", asset)), false, asset + " should be deleted");
-  }
+  assert.doesNotMatch(ticker, /data-ticker-(?:prev|next|toggle)/);
+  assert.doesNotMatch(ticker, /home-news-ticker__controls/);
+  assert.match(ticker, /aria-hidden="true" inert/);
+  assert.match(css, /@keyframes home-news-ticker-marquee/);
+  assert.match(css, /:hover[\s\S]*?animation-play-state:paused/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.doesNotMatch(scripts, /news-tickers\.js/);
+  assert.equal(fs.existsSync(path.join(__dirname, "../..", "assets/js/news-tickers.js")), false);
 });
 
 test("book pages expose their cover as visible artwork and share metadata", () => {
