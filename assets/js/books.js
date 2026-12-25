@@ -2,6 +2,7 @@
   "use strict";
 
   const search = document.getElementById("bookSearch");
+  const form = document.getElementById("booksSearchForm");
   const grid = document.getElementById("booksGrid");
   if (!(search instanceof HTMLInputElement) || !grid) return;
 
@@ -27,4 +28,9 @@
   };
 
   search.addEventListener("input", filterBooks);
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    filterBooks();
+    search.focus();
+  });
 })();
