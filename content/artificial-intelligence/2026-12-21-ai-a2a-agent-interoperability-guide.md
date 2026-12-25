@@ -6,7 +6,7 @@ aliases:
   - "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html"
 url: "/artificial-intelligence/2026-12-21-ai-a2a-agent-interoperability-guide/"
 authors: ["عماد الدين لمراني"]
-categories: ["هندسة الأوامر"]
+categories: ["وكلاء الذكاء الاصطناعي"]
 tags: ["A2A Protocol", "Agent2Agent", "AI Agents", "Agent Interoperability", "MCP", "الذكاء الاصطناعي"]
 type: blog
 draft: false
