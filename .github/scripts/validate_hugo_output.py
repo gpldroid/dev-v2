@@ -394,12 +394,18 @@ if homepage_path.is_file():
     if not desktop_nav_match or not mobile_nav_match:
         fail("homepage is missing desktop or mobile navigation")
     else:
-        for section in ARTICLE_SECTIONS:
+        # Productivity remains a published content section, but is intentionally
+        # omitted from the desktop and mobile navigation by the homepage design.
+        NAV_SECTIONS = tuple(section for section in ARTICLE_SECTIONS if section != "productivity")
+        for section in NAV_SECTIONS:
             route = f'href="/{section}/"'
             if route not in desktop_nav_match.group(1):
                 fail(f"desktop navigation is missing section link /{section}/")
             if route not in mobile_nav_match.group(1):
                 fail(f"mobile navigation is missing section link /{section}/")
+        productivity_route = 'href="/productivity/"'
+        if productivity_route in desktop_nav_match.group(1) or productivity_route in mobile_nav_match.group(1):
+            fail("productivity section must not appear in desktop or mobile navigation")
     # Scope discovery-card counts to the chronological grid. The sidebar also
     # intentionally renders four article-card components under "مواضيع مميزة".
     grid_match = re.search(
