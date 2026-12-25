@@ -2,10 +2,10 @@
   <div class="home-shell">
     <div class="home-intro">{{ .Content }}</div>
 
-    {{ partial "news-tickers.html" . }}
-
     <div class="home-content-layout">
       <div class="home-main">
+        {{ partial "news-tickers.html" . }}
+
         {{ $featuredArticles := slice }}
         {{ range site.RegularPages }}
           {{ if eq .Type "blog" }}{{ $featuredArticles = $featuredArticles | append . }}{{ end }}
@@ -45,6 +45,7 @@
                 <h2 id="home-category-grid-title">مختارات متنوعة</h2>
                 <p>مختارات متنوعة؛ مقال واحد من كل تصنيف لتجد موضوعك التالي بسهولة.</p>
               </div>
+              {{ $categoryArticleCount := 0 }}
               <div class="home-category-grid home-featured-grid homepage-article-grid">
                 {{ range $category := $categories }}
                   {{ $categoryTitle := lower $category.Page.Title }}
@@ -52,12 +53,23 @@
                   {{ if and (gt (len $blogCategoryPages) 0) (not (or (strings.Contains $categoryTitle "seo") (strings.Contains $categoryTitle "geo"))) }}
                     {{ with first 1 $blogCategoryPages.ByDate.Reverse }}
                       {{ range . }}
-                        {{ partial "article-card.html" . }}
+                        {{ if lt $categoryArticleCount 4 }}
+                          {{ partial "article-card.html" . }}
+                        {{ else }}
+                          <div class="discovery-card is-hidden" aria-hidden="true"><template data-discovery-card-template>{{ partial "article-card.html" . }}</template></div>
+                        {{ end }}
+                        {{ $categoryArticleCount = add $categoryArticleCount 1 }}
                       {{ end }}
                     {{ end }}
                   {{ end }}
                 {{ end }}
               </div>
+              {{ if gt $categoryArticleCount 4 }}
+                <div class="home-featured-actions home-category-actions">
+                  <button class="discovery-load-more" type="button"><span>عرض المزيد</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                  <p class="discovery-status" role="status" aria-live="polite"></p>
+                </div>
+              {{ end }}
             </section>
           {{ end }}
         {{ end }}
