@@ -1,0 +1,41 @@
+name: Publish v2.0.1 release after deployment
+
+on:
+  workflow_run:
+    workflows: ["Hugo build and GitHub Pages deployment"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-v2.0.1
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish v2.0.1 if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TARGET: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          version="$(gh api "repos/$REPO/contents/package.json?ref=$TARGET" --jq '.content' | base64 -d | jq -r '.version')"
+          if [ "$version" != "2.0.1" ]; then
+            echo "Not version 2.0.1; skipping."
+            exit 0
+          fi
+          if gh release view v2.0.1 --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release already exists."
+            exit 0
+          fi
+          if gh api "repos/$REPO/git/ref/tags/v2.0.1" >/dev/null 2>&1; then
+            echo "Tag already exists; refusing to overwrite." >&2
+            exit 1
+          fi
+          gh release create v2.0.1 --repo "$REPO" --target "$TARGET" --title "Larache Web Dev v2.0.1" --generate-notes
