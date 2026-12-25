@@ -265,3 +265,9 @@
   .home-category-grid-section .home-category-grid .article-card-excerpt { font-size:.76rem; line-height:1.65; }
   .home-category-grid-section .home-category-grid .article-card-categories { flex-wrap:wrap; }
 }
+
+@media(max-width:560px) {
+  .home-shell .home-category-grid-section .home-category-grid.home-featured-grid.homepage-article-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
