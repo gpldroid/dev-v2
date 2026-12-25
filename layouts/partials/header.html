@@ -3,6 +3,14 @@
     <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}"><img src="{{ "assets/brand/larache-logo-source.png" | relURL }}" width="92" height="46" alt="شعار Larache Web Dev"></a>
     <nav class="navlinks" aria-label="التنقل الرئيسي">
       <a href="{{ "/" | relURL }}"><i class="fa-solid fa-house nav-link-icon" aria-hidden="true"></i><span>الرئيسية</span></a>
+<a href="{{ "/web-development/" | relURL }}"><i class="fa-solid fa-code nav-link-icon" aria-hidden="true"></i><span>تطوير الويب</span></a>
+<a href="{{ "/artificial-intelligence/" | relURL }}"><i class="fa-solid fa-brain nav-link-icon" aria-hidden="true"></i><span>الذكاء الاصطناعي</span></a>
+<a href="{{ "/digital-marketing/" | relURL }}"><i class="fa-solid fa-bullhorn nav-link-icon" aria-hidden="true"></i><span>التسويق الرقمي</span></a>
+<a href="{{ "/productivity/" | relURL }}"><i class="fa-solid fa-list-check nav-link-icon" aria-hidden="true"></i><span>الإنتاجية</span></a>
+<a href="{{ "/web-development/" | relURL }}"><i class="fa-solid fa-code nav-link-icon" aria-hidden="true"></i><span>تطوير الويب</span></a>
+<a href="{{ "/artificial-intelligence/" | relURL }}"><i class="fa-solid fa-brain nav-link-icon" aria-hidden="true"></i><span>الذكاء الاصطناعي</span></a>
+<a href="{{ "/digital-marketing/" | relURL }}"><i class="fa-solid fa-bullhorn nav-link-icon" aria-hidden="true"></i><span>التسويق الرقمي</span></a>
+<a href="{{ "/productivity/" | relURL }}"><i class="fa-solid fa-list-check nav-link-icon" aria-hidden="true"></i><span>الإنتاجية</span></a>
       {{ $toolPages := where site.RegularPages "Section" "tools" }}
       {{ $categoryTerms := site.Taxonomies.categories.Alphabetical }}
       <details class="nav-dropdown nav-categories">
