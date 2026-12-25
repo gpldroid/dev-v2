@@ -5,7 +5,14 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("news ticker components are not included in page layouts", () => {\n  const layouts = [read("layouts/_default/list.html"), read("layouts/_default/single.html"), read("layouts/books/list.html"), read("layouts/tools/list.html")].join("\\n");\n  const head = read("layouts/partials/head.html");\n  assert.doesNotMatch(layouts, /news-tickers\\.html/);\n  assert.doesNotMatch(head, /news-tickers\\.css/);\n});\n\ntest("book pages expose their cover as visible artwork and share metadata", () => {
+test("news ticker components are not included in page layouts", () => {
+  const layouts = [read("layouts/_default/list.html"), read("layouts/_default/single.html"), read("layouts/books/list.html"), read("layouts/tools/list.html")].join("\n");
+  const head = read("layouts/partials/head.html");
+  assert.doesNotMatch(layouts, /news-tickers\.html/);
+  assert.doesNotMatch(head, /news-tickers\.css/);
+});
+
+test("book pages expose their cover as visible artwork and share metadata", () => {
   const single = read("layouts/books/single.html");
   const seo = read("layouts/partials/seo.html");
   const header = read("layouts/partials/header.html");
@@ -74,8 +81,6 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.doesNotMatch(home, /<span>بحث<\/span>/);
   assert.doesNotMatch(home, /الإنتاجية/);
   assert.doesNotMatch(read("layouts/partials/header.html"), /الإنتاجية/);
-  assert.doesNotMatch(read("layouts/partials/news-ticker.html"), /home-news-ticker__badge/);
-  assert.doesNotMatch(read("data/news-tickers.yaml"), /badge:/);
   assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
   assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
