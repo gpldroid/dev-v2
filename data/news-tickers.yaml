@@ -1,0 +1,18 @@
+books:
+  title: "آخر الكتب"
+  section: "books"
+  ariaLabel: "أحدث الكتب المنشورة"
+  emptyText: "ستظهر الكتب الجديدة هنا فور نشرها."
+  limit: 8
+tools:
+  title: "آخر الأدوات"
+  section: "tools"
+  ariaLabel: "أحدث الأدوات المنشورة"
+  emptyText: "ستظهر الأدوات الجديدة هنا فور نشرها."
+  limit: 8
+articles:
+  title: "آخر المقالات"
+  section: "articles"
+  ariaLabel: "أحدث المقالات المنشورة"
+  emptyText: "ستظهر المقالات الجديدة هنا فور نشرها."
+  limit: 8
