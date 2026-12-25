@@ -1,5 +1,4 @@
 {{ define "main" }}
-  {{ partial "news-tickers.html" . }}
   {{ if .Params.legacyhtml }}
     {{ partial "article-audio.html" . }}
     <div data-audio-content>{{ .Content }}</div>

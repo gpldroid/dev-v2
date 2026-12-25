@@ -5,18 +5,11 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("homepage news ticker runs automatically without controls or scrollIntoView", () => {
-  const ticker = read("layouts/partials/news-ticker.html");
-  const css = read("assets/css/news-tickers.css");
-  const scripts = read("layouts/partials/scripts.html");
-  assert.doesNotMatch(ticker, /data-ticker-(?:prev|next|toggle)/);
-  assert.doesNotMatch(ticker, /home-news-ticker__controls/);
-  assert.match(ticker, /aria-hidden="true" inert/);
-  assert.match(css, /@keyframes home-news-ticker-marquee/);
-  assert.match(css, /:hover[\s\S]*?animation-play-state:paused/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.doesNotMatch(scripts, /news-tickers\.js/);
-  assert.equal(fs.existsSync(path.join(__dirname, "../..", "assets/js/news-tickers.js")), false);
+test("news ticker components are not included in page layouts", () => {
+  const layouts = [read("layouts/_default/list.html"), read("layouts/_default/single.html"), read("layouts/books/list.html"), read("layouts/tools/list.html")].join("\n");
+  const head = read("layouts/partials/head.html");
+  assert.doesNotMatch(layouts, /news-tickers\.html/);
+  assert.doesNotMatch(head, /news-tickers\.css/);
 });
 
 test("book pages expose their cover as visible artwork and share metadata", () => {
@@ -88,8 +81,6 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.doesNotMatch(home, /<span>بحث<\/span>/);
   assert.doesNotMatch(home, /الإنتاجية/);
   assert.doesNotMatch(read("layouts/partials/header.html"), /الإنتاجية/);
-  assert.doesNotMatch(read("layouts/partials/news-ticker.html"), /home-news-ticker__badge/);
-  assert.doesNotMatch(read("data/news-tickers.yaml"), /badge:/);
   assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
   assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
