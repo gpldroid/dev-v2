@@ -7,6 +7,12 @@
 
 # Changelog
 
+## [2026-12-26] — توحيد توثيق المقالات والأغلفة
+
+- تصحيح مسارات المقالات وآلية توليد أغلفة WebP وفق سكربت البناء الفعلي، وتوضيح الفرق بين الغلاف والصور التعليمية.
+- تحديث السياق التقني وخريطة المستودع وإزالة وصف البنية القديمة من أدلة التشغيل.
+- الملفات: `docs/ARTICLE_IMAGE_GUIDELINES.md`، `docs/PROJECT_CONTEXT.md`، `docs/REPOSITORY_STRUCTURE.md`.
+
 All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use a version identifier with a corresponding Git tag.
