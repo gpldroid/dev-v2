@@ -206,8 +206,6 @@ for source in source_html:
         fail(f"{relative.as_posix()}: published route is marked noindex")
     if parser.missing_image_alt:
         fail(f"{relative.as_posix()}: {parser.missing_image_alt} image(s) missing alt text")
-    if "global-category-cloud" not in output.read_text(encoding="utf-8"):
-        fail(f"{relative.as_posix()}: global category cloud is missing")
     for raw in parser.refs:
         parts = urlsplit(raw)
         if parts.scheme or raw.startswith("//") or not parts.path:
@@ -293,7 +291,6 @@ if error_page_path.is_file():
         ('class="navlinks"', "desktop navigation"),
         ('id="mobileNav"', "mobile navigation"),
         ('class="nav-dropdown-panel', "shared dropdown navigation"),
-        ('class="tab-bar"', "mobile tab bar"),
         ('<footer class="footer">', "shared footer"),
         ('/assets/css/style.css', "shared stylesheet"),
         ('/assets/js/app.js', "shared site JavaScript"),
@@ -423,18 +420,14 @@ if homepage_path.is_file():
     if not desktop_nav_match or not mobile_nav_match:
         fail("homepage is missing desktop or mobile navigation")
     else:
-        # Productivity remains a published content section, but is intentionally
-        # omitted from the desktop and mobile navigation by the homepage design.
-        NAV_SECTIONS = tuple(section for section in ARTICLE_SECTIONS if section != "productivity")
+        # All editorial sections are available from the consolidated category menu.
+        NAV_SECTIONS = ARTICLE_SECTIONS
         for section in NAV_SECTIONS:
             route = f'href="/{section}/"'
             if route not in desktop_nav_match.group(1):
                 fail(f"desktop navigation is missing section link /{section}/")
             if route not in mobile_nav_match.group(1):
                 fail(f"mobile navigation is missing section link /{section}/")
-        productivity_route = 'href="/productivity/"'
-        if productivity_route in desktop_nav_match.group(1) or productivity_route in mobile_nav_match.group(1):
-            fail("productivity section must not appear in desktop or mobile navigation")
     # Scope discovery-card counts to the chronological grid. The sidebar also
     # intentionally renders four article-card components under "مواضيع مميزة".
     grid_match = re.search(
@@ -460,8 +453,6 @@ if homepage_path.is_file():
         fail("homepage: obsolete featured-section heading is still present")
     if "assets/css/article-covers.css" not in homepage_html:
         fail("homepage: topic-card cover stylesheet is missing")
-    if "global-category-cloud" not in homepage_html or "cloud-tag" not in homepage_html:
-        fail("homepage: global category cloud is missing")
     if "استكشف مكتبة المقالات وابحث حسب التصنيف" in homepage_html:
         fail("homepage: replaced generic article-library button is still present")
     if 'class="ad-container"' in homepage_html or 'class="adsbygoogle"' in homepage_html:
@@ -585,8 +576,6 @@ for article_path in generated_articles:
         for toc_id in toc_ids:
             if toc_id not in heading_ids:
                 fail(f"{article_path.name}: TOC link target #{toc_id} does not match a heading ID")
-    if "global-category-cloud" not in article_html:
-        fail(f"{article_path.name}: global category cloud is missing")
     if "recommended-title" in article_html and "related-title" in article_html:
         sections = re.findall(
             r'<section\b[^>]*class="[^"]*article-discovery[^"]*"[^>]*>(.*?)</section>',
@@ -674,8 +663,6 @@ if tools_index.is_file():
             fail(f"missing generated tool route: /tools/{slug}/")
         else:
             page = route.read_text(encoding="utf-8")
-            if "global-category-cloud" not in page:
-                fail(f"tools/{slug}/: global category cloud is missing")
             if not ('id="toolApp"' in page or "id=toolApp" in page) or not (f'data-tool="{slug}"' in page or f"data-tool={slug}" in page):
                 fail(f"tools/{slug}/: tool application mount point is missing")
 

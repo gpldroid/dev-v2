@@ -106,7 +106,10 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.match(home, /class="discovery-card is-hidden"/);
   assert.doesNotMatch(home, /<span>بحث<\/span>/);
   assert.doesNotMatch(home, /الإنتاجية/);
-  assert.doesNotMatch(read("layouts/partials/header.html"), /الإنتاجية/);
+  const header = read("layouts/partials/header.html");
+  for (const category of ["تطوير الويب", "الذكاء الاصطناعي", "التسويق الرقمي", "الإنتاجية"]) {
+    assert.ok(header.includes(category), "missing navigation category " + category);
+  }
   assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
   assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
@@ -155,8 +158,21 @@ test("homepage sidebar and footer reuse the same accessible social links", () =>
   }
 });
 
-test("mobile tab bar links to the Books section instead of Guides", () => {
+test("primary navigation exposes Books without a duplicate mobile tab bar", () => {
+  const header = read("layouts/partials/header.html");
   const footer = read("layouts/partials/footer.html");
-  assert.match(footer, /href=.*books.*data-page="books\/index\.html".*الكتب/);
-  assert.doesNotMatch(footer, /data-page="guides\.html"/);
+  assert.match(header, /href=.*books.*الكتب/);
+  assert.doesNotMatch(footer, /class="tab-bar"|data-page=/);
+});
+
+test("video library uses a responsive grid and only lists videos from the manifest", () => {
+  const videos = read("layouts/videos/list.html");
+  const css = read("assets/css/videos.css");
+  const base = read("layouts/_default/baseof.html");
+  assert.match(videos, /index site\.Data\.article_videos \$article\.RelPermalink/);
+  assert.match(videos, /class="video-library-grid"/);
+  assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 980px\)/);
+  assert.match(css, /@media \(max-width: 640px\)/);
+  assert.doesNotMatch(base, /partial "category-cloud\.html"/);
 });
