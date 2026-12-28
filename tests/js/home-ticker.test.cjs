@@ -106,7 +106,10 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.match(home, /class="discovery-card is-hidden"/);
   assert.doesNotMatch(home, /<span>بحث<\/span>/);
   assert.doesNotMatch(home, /الإنتاجية/);
-  assert.doesNotMatch(read("layouts/partials/header.html"), /الإنتاجية/);
+  const header = read("layouts/partials/header.html");
+  for (const category of ["تطوير الويب", "الذكاء الاصطناعي", "التسويق الرقمي", "الإنتاجية"]) {
+    assert.ok(header.includes(category), "missing navigation category " + category);
+  }
   assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
   assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
