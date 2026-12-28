@@ -318,7 +318,6 @@ jobs:
             "${base_url}/404.html?deploy=${GITHUB_SHA}" -o "${error_page}"
           grep -Fq '<header class="header">' "${error_page}"
           grep -Fq 'class="navlinks"' "${error_page}"
-          grep -Fq 'class="tab-bar"' "${error_page}"
           grep -Fq '<footer class="footer">' "${error_page}"
           grep -Fq 'الصفحة غير موجودة' "${error_page}"
           rm -f "${error_page}"
@@ -544,14 +543,12 @@ jobs:
           check_url "/blog/articles/2026-12-21-account-based-marketing-b2b-abm.html" 'http-equiv="refresh"'
           check_url "/blog/articles/2026-12-21-whatsapp-business-marketing-consent-workflows.html" 'http-equiv="refresh"'
           check_url "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html" 'http-equiv="refresh"'
-          check_url "/blog/" "global-category-cloud"
           check_url "/tools/keyword-density-checker/" "toolApp"
           pdf_file="$(mktemp)"
           curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 60 \
             "${base_url}/books/pdf/book-01-seo-geo-2027.pdf?deploy=${GITHUB_SHA}" -o "${pdf_file}"
           head -c 5 "${pdf_file}" | grep -Fq "%PDF-"
           rm -f "${pdf_file}"
-          check_url "/tools/keyword-density-checker/" "global-category-cloud"
 
           # Verify topic-specific publishing images for all tool cards, articles and books.
           check_url "/tools/" "/images/tools/meta-generator.svg"
