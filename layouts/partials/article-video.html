@@ -1,7 +1,7 @@
 {{- $page := . -}}
 {{- $video := index site.Data.article_videos $page.RelPermalink -}}
 {{- with $video -}}
-<section class="article-video" dir="rtl" aria-labelledby="article-video-title">
+<section class="article-video" dir="rtl" aria-labelledby="article-video-title" data-article-video data-article-title="{{ $page.Title | plainify | htmlEscape }}" data-article-path="{{ $page.RelPermalink | htmlEscape }}">
   <div class="article-video__heading">
     <span class="article-video__eyebrow">شرح مرئي</span>
     <h2 id="article-video-title">شرح المقال بالفيديو</h2>
