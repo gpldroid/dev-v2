@@ -20,11 +20,17 @@ function trimWords(s,n){const a=s.split(/\s+/).filter(Boolean);return a.length>n
 function paragraph(block){for(const p of block.split(/\r?\n\s*\r?\n/)){const t=clean(p);if(t.length>=45)return t;}return"";}
 function extract(source,file){
  const m=frontMatter(source,file);if(!m.title||!m.url||m.draft==="true")return null;
- const blocks=m.body.replace(/\r/g,"").split(/(?=^#{2,4}\s+)/m),scenes=[];
+ const conclusionPattern=/(?:^|\n)\s*(?:#{1,6}\s*)?(?:\*\*|__)?(?:الخلاصة|الخاتمة|conclusion|summary)(?:\s*[:：])?(?:\*\*|__)?\s*/im;
+ const conclusion=m.body.match(conclusionPattern);if(!conclusion)return null;
+ const articleBody=m.body.slice(0,conclusion.index===undefined?m.body.length:conclusion.index);
+ const blocks=articleBody.replace(/\r/g,"").split(/(?=^#{2,4}\s+)/m),scenes=[];
  const intro=paragraph(blocks[0]||"");if(intro)scenes.push({title:"الفكرة الأساسية",body:trimWords(intro,32)});
- let conclusion=false;
- for(const b of blocks.slice(1)){const lines=b.split("\n"),h=(lines.shift()||"").match(/^#{2,4}\s+(.+)$/);if(!h)continue;const heading=clean(h[1]);if(/(الخلاصة|الخاتمة|conclusion|summary)/i.test(heading)){conclusion=true;continue;}const p=paragraph(lines.join("\n"));if(!p)continue;scenes.push({title:trimWords(heading,9),body:trimWords(p,32)});if(scenes.length===6)break;}
- if(!conclusion||scenes.length<2)return null;
+ for(const b of blocks.slice(1)){
+  const lines=b.split("\n"),h=(lines.shift()||"").match(/^#{2,4}\s+(.+)$/);if(!h)continue;
+  const heading=clean(h[1]),p=paragraph(lines.join("\n"));if(!p)continue;
+  scenes.push({title:trimWords(heading,9),body:trimWords(p,32)});if(scenes.length===6)break;
+ }
+ if(scenes.length<2)return null;
  const narration=trimWords([m.title,m.description,...scenes.map(s=>s.title+". "+s.body)].filter(Boolean).join(". "),165);
  if(narration.split(/\s+/).length<45)return null;
  return {title:m.title,url:m.url.startsWith("/")?m.url:"/"+m.url,date:m.date||path.basename(file).slice(0,10),slug:path.basename(file,".md"),hash:crypto.createHash("sha256").update(source).digest("hex"),scenes,narration,file};
