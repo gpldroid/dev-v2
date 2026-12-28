@@ -10,3 +10,6 @@
 {{- if .IsPage }}
 <script src="{{ "assets/js/article-audio.js" | relURL }}" defer></script>
 {{- end }}
+{{- if and .IsPage (index site.Data.article_videos .RelPermalink) }}
+<script src="{{ "assets/js/article-video-tracking.js" | relURL }}" defer></script>
+{{- end }}
