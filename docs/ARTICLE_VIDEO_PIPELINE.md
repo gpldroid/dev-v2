@@ -1,50 +1,39 @@
-# Article explainer videos
+# Article explainer video pipeline
 
-This document describes the first integration layer between Larache Web Dev (Hugo) and the Explainer Video engine.
+## What happens
 
-## What is integrated
+Published Hugo articles are processed automatically without editing their Markdown or front matter.
 
-- Hugo article pages render a native, responsive HTML5 video player when the article has a `video_url` front-matter value.
-- An optional poster, Arabic WebVTT captions, and a transcript link can be supplied.
-- Articles without video metadata remain unchanged.
-- Legacy HTML pages are not modified by the player integration.
-- The video binary is not committed to this repository.
+1. The GitHub Actions worker discovers published articles in the four article sections.
+2. It extracts the title, description, introduction, and key section summaries while excluding the conclusion.
+3. It creates an Arabic narration script and a deterministic animated scene from those article-specific points.
+4. Explainer Video generates a neural Arabic voice track, aligned subtitles, a poster, and a 1080p MP4.
+5. The worker runs the engine's visual readcheck before rendering.
+6. MP4, poster, captions, and narration are uploaded as assets to a versioned GitHub Release. The generated metadata is written to \`data/article_videos.json\`.
+7. Hugo reads that manifest and inserts the video immediately before the article's conclusion heading.
 
-## Article front matter
+No article Markdown, front matter, or Decap CMS fields are modified.
 
-The four article collections in Decap CMS now expose these optional fields. Fill them in only after the MP4 and supporting assets have been produced and hosted; the same keys are stored in the article's YAML front matter:
+## Initial batch and ongoing processing
 
-```yaml
-video_url: "https://media.example.com/articles/example-slug/video.mp4"
-video_poster: "https://media.example.com/articles/example-slug/poster.webp"
-video_captions: "https://media.example.com/articles/example-slug/captions.ar.vtt"
-video_transcript: "https://media.example.com/articles/example-slug/transcript.txt"
-```
+The first successful run processes up to three most recently dated published articles. Later runs process up to three articles whose source content hash is new or changed. A daily scheduled run drains the backlog gradually; a content push starts a new batch. The workflow can also be started manually with a configurable batch size.
 
-Only `video_url` is required. The other fields are optional. Captions must be WebVTT (`.vtt`), not raw SRT. Use a stable HTTPS media URL. Do not place large MP4 files in Git or `static/uploads/`.
+## Hosting and access
 
-## Explainer Video engine
+Video binaries are not committed to the Git repository or placed in the Hugo static directory. They are stored as downloadable assets in versioned GitHub Releases, while the small JSON manifest remains in the repository. This avoids requiring public-site secrets or a separate object-storage account. The repository must allow the workflow token to create releases and push the manifest commit.
 
-Engine repository: https://github.com/gpldroid/explainer-video
+## Runtime requirements
 
-The engine currently exposes a Node.js CLI and local rendering server. Its renderer accepts a style ID or a local HTML scene as its target and produces MP4 output; it is not a hosted REST API. For article-specific explainers, the article must first be transformed into a deterministic scene/storyboard using the engine's `skills/explainer-video/SKILL.md` workflow. The CLI's `render` command is for a style or local scene, not a Markdown-to-video endpoint.
+The worker checks out the public Explainer Video engine, installs Node.js dependencies, Chromium, FFmpeg, Python imaging libraries, and Edge TTS. Arabic narration uses the Microsoft Edge neural voice configured in the workflow. A generation is rejected if the engine's visual readcheck or rendering step fails.
 
-The engine runtime requires Node.js, Playwright/Chromium, FFmpeg, and Python imaging/audio dependencies for the full production workflow. Follow the engine repository's current installation instructions and verify its dual-aspect visual QA before publishing a video.
+## Failure and retry behavior
 
-## Current phase boundary
+The manifest is updated only after a video has rendered successfully and the release assets have been uploaded. Failed or pending renders are not shown on the site. Re-running the workflow safely skips articles whose content hash already matches the manifest; changed content is regenerated.
 
-This phase adds the display contract to Hugo only. It does not yet:
-- automatically convert Markdown articles into scripts or scenes;
-- run the renderer from GitHub Actions;
-- upload MP4/poster/caption files to object storage;
-- write video metadata back to article front matter;
-- configure external storage credentials or a renderer host.
+## Placement
 
-Those tasks belong to the next production-automation phase. The recommended design is a separate, authenticated rendering worker plus S3-compatible object storage (for example Cloudflare R2), with GitHub Actions acting only as a trigger. No renderer secrets or storage credentials should be placed in the public Hugo site or Decap CMS frontend.
+Hugo injects the player into the rendered article body immediately before a heading matching \`الخلاصة\`, \`الخاتمة\`, \`Conclusion\`, or \`Summary\`. Articles without a matching conclusion heading are not given a misplaced player. The generated player includes native controls, an Arabic captions track, and a transcript link.
 
-## Accessibility and publishing checks
+## Engine
 
-- Provide a meaningful poster image and Arabic WebVTT captions whenever available.
-- Keep native controls enabled and test keyboard operation on desktop and mobile.
-- Verify the media URL is publicly reachable over HTTPS before setting `video_url`.
-- Publish only reviewed, article-specific videos. Do not expose a video while its render is pending or failed.
+The renderer is based on [Explainer Video](https://github.com/doorlessai/explainer-video). The engine is a local Node.js rendering toolkit, not a hosted Markdown-to-video API. This repository supplies the article extraction, Arabic narration, scene generation, batch orchestration, and Hugo integration around that renderer.
