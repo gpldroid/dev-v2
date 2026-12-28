@@ -52,5 +52,32 @@
     "sourceHash": "dd03e9af23cddf2793dd1c6d18e04aa7c6002abd42c40b13a0180bc247c19cc8",
     "releaseTag": "article-videos-52241992835",
     "generatedAt": "2026-12-28T06:56:41Z"
+  },
+  "/web-development/2026-12-21-view-transitions-api-progressive-enhancement/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-view-transitions-api-progressive-enhancement.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-view-transitions-api-progressive-enhancement.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-view-transitions-api-progressive-enhancement.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-view-transitions-api-progressive-enhancement.txt",
+    "sourceHash": "87e67a07efc2b5f318e75c0a040a4948a519fe56162268890831f87903345ffb",
+    "releaseTag": "article-videos-52272817626",
+    "generatedAt": "2026-12-28T10:13:50.956Z"
+  },
+  "/web-development/2026-12-21-github-actions-oidc-keyless-deployments/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-github-actions-oidc-keyless-deployments.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-github-actions-oidc-keyless-deployments.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-github-actions-oidc-keyless-deployments.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-github-actions-oidc-keyless-deployments.txt",
+    "sourceHash": "b50891f86be5f9ccbde517952d17d1a1a0a886bbc32ff57d27919e0a3c7e8c5a",
+    "releaseTag": "article-videos-52272817626",
+    "generatedAt": "2026-12-28T10:17:14.923Z"
+  },
+  "/web-development/2026-12-21-passkeys-webauthn-website-authentication/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-passkeys-webauthn-website-authentication.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-passkeys-webauthn-website-authentication.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-passkeys-webauthn-website-authentication.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52272817626/2026-12-21-passkeys-webauthn-website-authentication.txt",
+    "sourceHash": "04b2782435b3282f14a53b2c8af45cc7868d637e87cbc6acc07abc1ef6aa6293",
+    "releaseTag": "article-videos-52272817626",
+    "generatedAt": "2026-12-28T10:20:53.128Z"
   }
 }
