@@ -5,8 +5,8 @@
 ```text
 .
 ├── .github/
-│   ├── scripts/             # فحوص Hugo وجودة الموقع
-│   └── workflows/           # بناء الموقع وفحوص الجودة ونشر GitHub Pages
+│   ├── scripts/             # فحوص Hugo وجودة الموقع وتوليد فيديوهات المقالات
+│   └── workflows/           # بناء الموقع وفحوص الجودة ونشر GitHub Pages وتوليد فيديوهات المقالات
 ├── archetypes/              # قوالب إنشاء محتوى Hugo
 ├── assets/
 │   ├── brand/               # شعارات وأصول الهوية
@@ -20,6 +20,7 @@
 │   ├── platforms/           # صفحات المنصات
 │   ├── services/            # صفحات الخدمات
 │   └── tools/               # صفحات الأدوات المستقلة
+├── data/                    # manifest ربط فيديوهات المقالات المنشورة
 ├── docs/
 │   ├── archive/             # ملفات إعداد تاريخية غير نشطة
 │   └── demos/               # تجارب وتصاميم غير منشورة
@@ -37,6 +38,15 @@
 ├── CHANGELOG.md             # سجل التغييرات
 └── CONTRIBUTING.md          # إرشادات التطوير والمساهمة
 ```
+
+## إنتاج فيديوهات المقالات
+
+- خطة الإنتاج: `docs/ARTICLE_VIDEO_PIPELINE.md`.
+- Workflow: `.github/workflows/article-video-batch.yml`.
+- مولّد السيناريو والرندر: `.github/scripts/article-video-batch.mjs`.
+- Manifest: `data/article_videos.json`؛ لا يحتوي ملفات الفيديو نفسها.
+- الأصول الثنائية (MP4 وWebP وVTT والنص) تحفظ في GitHub Releases، ولا تضاف إلى Git أو `static/uploads/`.
+- يدرج Hugo المشغل قبل الخلاصة للمقالات التي لها سجل في Manifest.
 
 ## صفحة الكتب وقارئ PDF
 
