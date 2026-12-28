@@ -368,6 +368,35 @@ for section in ARTICLE_SECTIONS:
         if "noindex" not in section_parser.robots.lower():
             expected_urls.add(expected_section)
 
+# The explainer-video library is a first-class, indexable section page.
+videos_path = PUBLIC / "videos" / "index.html"
+if not videos_path.is_file():
+    fail("missing generated video library page: /videos/")
+else:
+    videos_html = videos_path.read_text(encoding="utf-8")
+    videos_parser = OutputParser()
+    videos_parser.feed(videos_html)
+    videos_parser.close()
+    expected_videos = f"{BASE}/videos/"
+    if videos_parser.canonicals != [expected_videos]:
+        fail("videos/index.html: canonical URL must be /videos/")
+    if videos_parser.h1 != 1 or videos_parser.h2 < 1:
+        fail("videos/index.html: expected one H1 and at least one H2")
+    if 'class="video-library-grid"' not in videos_html or "<video" not in videos_html:
+        fail("videos/index.html: responsive video grid or playable video cards are missing")
+    manifest_path = ROOT / "data" / "article_videos.json"
+    try:
+        video_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        published_video_count = videos_html.count("<video ")
+        if published_video_count != len(video_manifest):
+            fail(
+                f"videos/index.html: expected {len(video_manifest)} video cards, "
+                f"found {published_video_count}"
+            )
+    except (OSError, json.JSONDecodeError) as exc:
+        fail(f"videos/index.html: cannot validate the video manifest ({exc})")
+    expected_urls.add(expected_videos)
+
 # Hugo's configured tag taxonomy is intentionally published. Include its
 # generated term pages in the canonical sitemap inventory rather than treating
 # every tag URL as an unexpected route.
