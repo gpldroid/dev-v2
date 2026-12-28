@@ -12,7 +12,7 @@ This document describes the first integration layer between Larache Web Dev (Hug
 
 ## Article front matter
 
-Add these optional fields to a published article's YAML front matter after its MP4 and supporting assets have been produced and hosted:
+The four article collections in Decap CMS now expose these optional fields. Fill them in only after the MP4 and supporting assets have been produced and hosted; the same keys are stored in the article's YAML front matter:
 
 ```yaml
 video_url: "https://media.example.com/articles/example-slug/video.mp4"
