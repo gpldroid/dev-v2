@@ -106,9 +106,9 @@ test("homepage popular sidebar is oldest-first and category picks reuse standard
   assert.match(home, /class="discovery-card is-hidden"/);
   assert.doesNotMatch(home, /<span>بحث<\/span>/);
   assert.doesNotMatch(home, /الإنتاجية/);
-  const header = read("layouts/partials/header.html");
+  const navigation = read("layouts/partials/navigation-links.html");
   for (const category of ["تطوير الويب", "الذكاء الاصطناعي", "التسويق الرقمي", "الإنتاجية"]) {
-    assert.ok(header.includes(category), "missing navigation category " + category);
+    assert.ok(navigation.includes(category), "missing navigation category " + category);
   }
   assert.match(home, /partial "article-card\.html" \./);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
@@ -158,19 +158,29 @@ test("homepage sidebar and footer reuse the same accessible social links", () =>
   }
 });
 
-test("primary navigation exposes Books without a duplicate mobile tab bar", () => {
+test("primary navigation shares one compact menu across desktop and mobile", () => {
   const header = read("layouts/partials/header.html");
+  const navigation = read("layouts/partials/navigation-links.html");
   const footer = read("layouts/partials/footer.html");
-  assert.match(header, /href=.*books.*الكتب/);
+  assert.equal((header.match(/partial "navigation-links\.html"/g) || []).length, 2);
+  assert.match(navigation, /href=.*books.*الكتب/);
+  assert.match(navigation, /استكشف/);
+  assert.doesNotMatch(header, /nav-categories|nav-tools/);
   assert.doesNotMatch(footer, /class="tab-bar"|data-page=/);
 });
 
-test("video library uses a responsive grid and only lists videos from the manifest", () => {
+test("video library uses a responsive searchable grid backed by the manifest", () => {
   const videos = read("layouts/videos/list.html");
   const css = read("assets/css/videos.css");
+  const scripts = read("layouts/partials/scripts.html");
+  const videoScript = read("assets/js/videos.js");
   const base = read("layouts/_default/baseof.html");
   assert.match(videos, /index site\.Data\.article_videos \$article\.RelPermalink/);
   assert.match(videos, /class="video-library-grid"/);
+  assert.match(videos, /id="videoSearch"/);
+  assert.match(videos, /id="videoCategory"/);
+  assert.match(videoScript, /filterVideos/);
+  assert.match(scripts, /if eq \.Section "videos"/);
   assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 980px\)/);
   assert.match(css, /@media \(max-width: 640px\)/);
