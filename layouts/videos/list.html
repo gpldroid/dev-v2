@@ -34,7 +34,6 @@
             {{ with $article.Description }}<p class="video-library-description">{{ . }}</p>{{ else }}<p class="video-library-description">{{ $article.Summary | plainify | htmlUnescape | truncate 150 }}</p>{{ end }}
             <div class="video-library-actions">
               <a class="btn btn-primary" href="{{ $article.RelPermalink }}">قراءة المقال</a>
-              {{ with $video.transcript }}<a class="video-transcript-link" href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">النص المكتوب</a>{{ end }}
             </div>
           </div>
         </article>
