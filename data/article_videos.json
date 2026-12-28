@@ -25,5 +25,32 @@
     "sourceHash": "e004f14fd7a4730d8903f5e93c91f2ef15efa22833331af30d2941110f800821",
     "releaseTag": "article-videos-52200369257",
     "generatedAt": "2026-12-28T01:21:29.242Z"
+  },
+  "/digital-marketing/2026-12-21-multimodal-search-content-optimization/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-multimodal-search-content-optimization.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-multimodal-search-content-optimization.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-multimodal-search-content-optimization.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-multimodal-search-content-optimization.txt",
+    "sourceHash": "5e93371c6a5fb3e7a71c2bb8077f578c240ae370707ca56d3f4a358449321da0",
+    "releaseTag": "article-videos-52241992835",
+    "generatedAt": "2026-12-28T06:49:48Z"
+  },
+  "/web-development/2026-12-21-wordpress-interactivity-api-block-themes/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-wordpress-interactivity-api-block-themes.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-wordpress-interactivity-api-block-themes.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-wordpress-interactivity-api-block-themes.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-wordpress-interactivity-api-block-themes.txt",
+    "sourceHash": "e55a063cf85af75dfb18173ee5897c20b16c7d512ec50552375436bd5d22461c",
+    "releaseTag": "article-videos-52241992835",
+    "generatedAt": "2026-12-28T06:53:18Z"
+  },
+  "/web-development/2026-12-21-nodejs-heap-profiling-production-memory/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-nodejs-heap-profiling-production-memory.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-nodejs-heap-profiling-production-memory.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-nodejs-heap-profiling-production-memory.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52241992835/2026-12-21-nodejs-heap-profiling-production-memory.txt",
+    "sourceHash": "dd03e9af23cddf2793dd1c6d18e04aa7c6002abd42c40b13a0180bc247c19cc8",
+    "releaseTag": "article-videos-52241992835",
+    "generatedAt": "2026-12-28T06:56:41Z"
   }
 }
