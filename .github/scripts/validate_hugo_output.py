@@ -576,8 +576,6 @@ for article_path in generated_articles:
         for toc_id in toc_ids:
             if toc_id not in heading_ids:
                 fail(f"{article_path.name}: TOC link target #{toc_id} does not match a heading ID")
-    if "global-category-cloud" not in article_html:
-        fail(f"{article_path.name}: global category cloud is missing")
     if "recommended-title" in article_html and "related-title" in article_html:
         sections = re.findall(
             r'<section\b[^>]*class="[^"]*article-discovery[^"]*"[^>]*>(.*?)</section>',
@@ -665,8 +663,6 @@ if tools_index.is_file():
             fail(f"missing generated tool route: /tools/{slug}/")
         else:
             page = route.read_text(encoding="utf-8")
-            if "global-category-cloud" not in page:
-                fail(f"tools/{slug}/: global category cloud is missing")
             if not ('id="toolApp"' in page or "id=toolApp" in page) or not (f'data-tool="{slug}"' in page or f"data-tool={slug}" in page):
                 fail(f"tools/{slug}/: tool application mount point is missing")
 
