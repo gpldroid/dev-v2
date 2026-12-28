@@ -37,6 +37,14 @@ to headings that do not have one. Fall back to Hugo's native Markdown TOC.
     {{- $items = $items | append (dict "id" $id "label" $label "level" $level) -}}
   {{- end -}}
 {{- end -}}
+{{- $videoHTML := partial "article-video.html" $page -}}
+{{- if $videoHTML -}}
+  {{- $conclusionHeadings := findRE "(?is)<h[2-4][^>]*>.*?(الخلاصة|الخاتمة|الخلاصة النهائية|conclusion|summary).*?</h[2-4]>" $content 1 -}}
+  {{- with $conclusionHeadings -}}
+    {{- $conclusionHeading := index . 0 -}}
+    {{- $content = replace $content $conclusionHeading (printf "%s%s" ($videoHTML | safeHTML) $conclusionHeading) -}}
+  {{- end -}}
+{{- end -}}
 {{- if gt (len $items) 0 -}}
   {{- $links := slice -}}
   {{- range $items -}}
