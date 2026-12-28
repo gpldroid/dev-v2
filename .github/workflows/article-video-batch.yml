@@ -65,6 +65,8 @@ jobs:
           python -m venv "$RUNNER_TEMP/article-video-venv"
           "$RUNNER_TEMP/article-video-venv/bin/python" -m pip install --upgrade pip
           "$RUNNER_TEMP/article-video-venv/bin/python" -m pip install edge-tts numpy Pillow
+      - name: Validate article video generator syntax
+        run: node --check .github/scripts/article-video-batch.mjs
       - name: Generate, release, and publish the manifest
         env:
           EXPLAINER_ROOT: ${{ runner.temp }}/explainer-video
