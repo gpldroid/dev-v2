@@ -5,24 +5,44 @@
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="archive-lead">{{ . }}</p>{{ end }}
   </header>
-  {{ $videoPages := slice }}
-  {{ range sort site.RegularPages "Date" "desc" }}
-    {{ $article := . }}
-    {{ with index site.Data.article_videos $article.RelPermalink }}
-      {{ $videoPages = $videoPages | append (dict "article" $article "video" .) }}
-    {{ end }}
-  {{ end }}
-  {{ if gt (len $videoPages) 0 }}
-    <p class="video-library-count">{{ len $videoPages }} فيديو تعليمي</p>
-    <div class="video-library-grid">
-      {{ range $videoPages }}
-        {{ $article := .article }}
-        {{ $video := .video }}
-        <article class="video-library-card">
+
+  {{- $videoPages := slice -}}
+  {{- range sort site.RegularPages "Date" "desc" -}}
+    {{- $article := . -}}
+    {{- with index site.Data.article_videos $article.RelPermalink -}}
+      {{- $videoPages = $videoPages | append (dict "article" $article "video" .) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if gt (len $videoPages) 0 }}
+    <div class="video-library-toolbar" role="search" aria-label="البحث في الفيديوهات">
+      <label class="video-library-search" for="videoSearch">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="visually-hidden">ابحث في الفيديوهات</span>
+        <input id="videoSearch" type="search" placeholder="ابحث بعنوان الفيديو أو موضوعه..." autocomplete="off">
+      </label>
+      <label class="video-library-filter" for="videoCategory">
+        <span>التصنيف</span>
+        <select id="videoCategory">
+          <option value="">جميع التصنيفات</option>
+          <option value="web-development">تطوير الويب</option>
+          <option value="artificial-intelligence">الذكاء الاصطناعي</option>
+          <option value="digital-marketing">التسويق الرقمي</option>
+          <option value="productivity">الإنتاجية</option>
+        </select>
+      </label>
+    </div>
+    <p class="video-library-count" id="videoLibraryCount" role="status" aria-live="polite">{{ len $videoPages }} فيديو تعليمي</p>
+    <div class="video-library-grid" id="videoLibraryGrid">
+      {{- range $videoPages }}
+        {{- $article := .article -}}
+        {{- $video := .video -}}
+        <article class="video-library-card" data-video-card data-video-section="{{ $article.Section }}" data-video-search="{{ printf "%s %s" $article.Title $article.Description | plainify | htmlEscape }}">
           <div class="video-library-player">
             <video controls preload="none" playsinline poster="{{ $video.poster | safeURL }}" aria-label="{{ printf "فيديو: %s" $article.Title }}">
               <source src="{{ $video.video | safeURL }}" type="video/mp4">
-              {{ with $video.captions }}<track kind="captions" src="{{ . | safeURL }}" srclang="ar" label="العربية" default>{{ end }}
+              {{- with $video.captions }}<track kind="captions" src="{{ . | safeURL }}" srclang="ar" label="العربية" default>{{ end }}
+              عذراً، متصفحك لا يدعم تشغيل الفيديو.
             </video>
           </div>
           <div class="video-library-card-body">
@@ -31,21 +51,23 @@
               <time datetime="{{ $article.Date.Format "2006-01-02" }}">{{ $article.Date | time.Format ":date_long" }}</time>
             </p>
             <h2><a href="{{ $article.RelPermalink }}">{{ $article.Title }}</a></h2>
-            {{ with $article.Description }}<p class="video-library-description">{{ . }}</p>{{ else }}<p class="video-library-description">{{ $article.Summary | plainify | htmlUnescape | truncate 150 }}</p>{{ end }}
+            {{- with $article.Description }}<p class="video-library-description">{{ . }}</p>{{ else }}<p class="video-library-description">{{ $article.Summary | plainify | htmlUnescape | truncate 150 }}</p>{{ end }}
             <div class="video-library-actions">
               <a class="btn btn-primary" href="{{ $article.RelPermalink }}">قراءة المقال</a>
-              {{ with $video.transcript }}<a class="video-transcript-link" href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">النص المكتوب</a>{{ end }}
+              {{- with $video.transcript }}<a class="video-transcript-link" href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">النص المكتوب</a>{{ end }}
             </div>
           </div>
         </article>
-      {{ end }}
+      {{- end }}
     </div>
-  {{ else }}
+    <p class="video-library-no-results" id="videoLibraryNoResults" role="status" hidden>لا توجد فيديوهات تطابق البحث أو التصنيف المحدد.</p>
+  {{- else }}
     <div class="video-library-empty" role="status">
       <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
       <h2>لا توجد فيديوهات منشورة حالياً</h2>
-      <a class="btn btn-primary" href="{{ "/blog/" | relURL }}">المقالات</a>
+      <p>ستظهر الشروحات الجديدة هنا فور نشرها.</p>
+      <a class="btn btn-primary" href="{{ "/blog/" | relURL }}">تصفح المقالات</a>
     </div>
-  {{ end }}
+  {{- end }}
 </section>
 {{ end }}
