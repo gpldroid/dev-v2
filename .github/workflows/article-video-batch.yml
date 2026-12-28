@@ -49,7 +49,7 @@ jobs:
           sudo apt-get install --yes ffmpeg fonts-noto-core
       - name: Install Explainer Video engine
         run: |
-          git clone --depth 1 https://github.com/doorlessai/explainer-video.git "$RUNNER_TEMP/explainer-video"
+          git clone --depth 1 https://github.com/gpldroid/explainer-video.git "$RUNNER_TEMP/explainer-video"
           cd "$RUNNER_TEMP/explainer-video"
           npm install --no-audit --no-fund
           npm install --no-save --no-audit --no-fund playwright@1.50.0
