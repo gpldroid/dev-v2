@@ -1,0 +1,32 @@
+{{- $mobile := .mobile -}}
+{{- $toolPages := where site.RegularPages "Section" "tools" -}}
+<a href="{{ "/" | relURL }}"><i class="fa-solid fa-house nav-link-icon" aria-hidden="true"></i><span>الرئيسية</span></a>
+<a href="{{ "/blog/" | relURL }}"><i class="fa-solid fa-newspaper nav-link-icon" aria-hidden="true"></i><span>المقالات</span></a>
+<a href="{{ "/videos/" | relURL }}"><i class="fa-solid fa-circle-play nav-link-icon" aria-hidden="true"></i><span>الفيديوهات</span></a>
+<a href="{{ "/books/" | relURL }}"><i class="fa-solid fa-book-open nav-link-icon" aria-hidden="true"></i><span>الكتب</span></a>
+<details class="nav-dropdown nav-explore{{ if $mobile }} nav-mobile-dropdown{{ end }}">
+  <summary><i class="fa-solid fa-compass nav-link-icon" aria-hidden="true"></i><span>استكشف</span><i class="fa-solid fa-chevron-down nav-dropdown-chevron" aria-hidden="true"></i></summary>
+  <div class="nav-dropdown-panel explore-dropdown-panel">
+    <section class="nav-dropdown-group" aria-labelledby="{{ if $mobile }}mobile-{{ end }}nav-categories-heading">
+      <h2 class="nav-dropdown-heading" id="{{ if $mobile }}mobile-{{ end }}nav-categories-heading">التصنيفات</h2>
+      <a href="{{ "/web-development/" | relURL }}"><i class="fa-solid fa-code nav-link-icon" aria-hidden="true"></i><span>تطوير الويب</span></a>
+      <a href="{{ "/artificial-intelligence/" | relURL }}"><i class="fa-solid fa-brain nav-link-icon" aria-hidden="true"></i><span>الذكاء الاصطناعي</span></a>
+      <a href="{{ "/digital-marketing/" | relURL }}"><i class="fa-solid fa-bullhorn nav-link-icon" aria-hidden="true"></i><span>التسويق الرقمي</span></a>
+      <a href="{{ "/productivity/" | relURL }}"><i class="fa-solid fa-bolt nav-link-icon" aria-hidden="true"></i><span>الإنتاجية</span></a>
+    </section>
+    <section class="nav-dropdown-group" aria-labelledby="{{ if $mobile }}mobile-{{ end }}nav-tools-heading">
+      <h2 class="nav-dropdown-heading" id="{{ if $mobile }}mobile-{{ end }}nav-tools-heading">الأدوات</h2>
+      <a href="{{ "/tools/" | relURL }}"><i class="fa-solid fa-grip nav-link-icon" aria-hidden="true"></i><span>كل الأدوات</span></a>
+      {{- range sort $toolPages "Weight" "asc" }}
+      <a href="{{ .RelPermalink }}"><i class="fa-solid {{ .Params.icon | default "fa-puzzle-piece" }} nav-link-icon" aria-hidden="true"></i><span>{{ .Title }}</span></a>
+      {{- end }}
+    </section>
+    <section class="nav-dropdown-group" aria-labelledby="{{ if $mobile }}mobile-{{ end }}nav-services-heading">
+      <h2 class="nav-dropdown-heading" id="{{ if $mobile }}mobile-{{ end }}nav-services-heading">الخدمات</h2>
+      <a href="{{ "/services.html" | relURL }}"><i class="fa-solid fa-list-check nav-link-icon" aria-hidden="true"></i><span>الخدمات المتاحة</span></a>
+      <a href="{{ "/platforms.html" | relURL }}"><i class="fa-solid fa-layer-group nav-link-icon" aria-hidden="true"></i><span>المنصات</span></a>
+      <a href="{{ "/process.html" | relURL }}"><i class="fa-solid fa-diagram-project nav-link-icon" aria-hidden="true"></i><span>طريقة العمل</span></a>
+      <a href="{{ "/pricing.html" | relURL }}"><i class="fa-solid fa-tags nav-link-icon" aria-hidden="true"></i><span>الأسعار</span></a>
+    </section>
+  </div>
+</details>
