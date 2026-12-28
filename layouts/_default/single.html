@@ -12,7 +12,6 @@
         {{ $authors := .Params.authors | default (slice "عماد الدين لمراني") }}<p class="meta">بقلم: <a href="{{ "/" | relURL }}" aria-label="الانتقال إلى الصفحة الرئيسية">{{ index $authors 0 }}</a>{{ with .Params.categories }} · {{ delimit . "، " }}{{ end }}</p>
       </header>
       {{ partial "article-cover.html" (dict "page" . "class" "article-hero-cover") }}
-      {{ partial "article-video.html" . }}
       {{ $article := partial "article-content.html" . }}
       {{ partial "table-of-contents.html" (dict "page" . "toc" $article.toc) }}
       {{ partial "article-audio.html" . }}
