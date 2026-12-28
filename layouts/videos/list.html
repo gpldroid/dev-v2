@@ -1,0 +1,47 @@
+{{ define "main" }}
+<section class="container section video-library-page">
+  <header class="section-head video-library-head">
+    <span class="kicker">مكتبة المعرفة</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="archive-lead">{{ . }}</p>{{ end }}
+  </header>
+  {{ $videoCount := 0 }}
+  {{ range site.RegularPages }}
+    {{ if index site.Data.article_videos .RelPermalink }}{{ $videoCount = add $videoCount 1 }}{{ end }}
+  {{ end }}
+  {{ if gt $videoCount 0 }}
+    <p class="video-library-count">{{ $videoCount }} فيديو تعليمي</p>
+    <div class="video-library-grid">
+      {{ range sort site.RegularPages "Date" "desc" }}
+        {{ $article := . }}
+        {{ with index site.Data.article_videos $article.RelPermalink }}
+          <article class="video-library-card">
+            <div class="video-library-player">
+              <video controls preload="none" playsinline poster="{{ .poster }}" aria-label="{{ printf "فيديو: %s" $article.Title }}">
+                <source src="{{ .video }}" type="video/mp4">
+                {{ with .captions }}<track kind="captions" src="{{ . }}" srclang="ar" label="العربية" default>{{ end }}
+              </video>
+            </div>
+            <div class="video-library-card-body">
+              <p class="video-library-date"><time datetime="{{ $article.Date.Format "2006-01-02" }}">{{ $article.Date | time.Format ":date_long" }}</time></p>
+              <h2><a href="{{ $article.RelPermalink }}">{{ $article.Title }}</a></h2>
+              {{ with $article.Description }}<p class="video-library-description">{{ . }}</p>{{ else }}<p class="video-library-description">{{ $article.Summary | plainify | htmlUnescape | truncate 150 }}</p>{{ end }}
+              <div class="video-library-actions">
+                <a class="btn btn-primary" href="{{ $article.RelPermalink }}">قراءة المقال</a>
+                {{ with .transcript }}<a class="video-transcript-link" href="{{ . }}" target="_blank" rel="noopener">النص المكتوب</a>{{ end }}
+              </div>
+            </div>
+          </article>
+        {{ end }}
+      {{ end }}
+    </div>
+  {{ else }}
+    <div class="video-library-empty">
+      <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+      <h2>ستجد هنا الفيديوهات التعليمية الجديدة</h2>
+      <p>تصفح المقالات المنشورة إلى أن تضاف فيديوهات جديدة إلى المكتبة.</p>
+      <a class="btn btn-primary" href="{{ "/blog/" | relURL }}">تصفح المقالات</a>
+    </div>
+  {{ end }}
+</section>
+{{ end }}
