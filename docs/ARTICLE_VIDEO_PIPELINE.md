@@ -9,8 +9,8 @@ Published Hugo articles are processed automatically without editing their Markdo
 3. It creates an Arabic narration script and a deterministic animated scene from those article-specific points.
 4. Explainer Video generates a neural Arabic voice track, aligned subtitles, a poster, and a 1080p MP4.
 5. The worker runs the engine's visual readcheck before rendering.
-6. MP4, poster, captions, and narration are uploaded as assets to a versioned GitHub Release. The generated metadata is written to \`data/article_videos.json\`.
-7. Hugo reads that manifest and inserts the video immediately before the article's conclusion heading.
+6. MP4, poster, captions, and narration are uploaded as assets to a versioned GitHub Release. The generated metadata is written to data/article_videos.json.
+7. Hugo reads that manifest and inserts the video immediately before the article's conclusion heading or highlighted conclusion paragraph.
 
 No article Markdown, front matter, or Decap CMS fields are modified.
 
@@ -32,8 +32,8 @@ The manifest is updated only after a video has rendered successfully and the rel
 
 ## Placement
 
-Hugo injects the player into the rendered article body immediately before a heading matching \`الخلاصة\`, \`الخاتمة\`, \`Conclusion\`, or \`Summary\`. Articles without a matching conclusion heading are not given a misplaced player. The generated player includes native controls, an Arabic captions track, and a transcript link.
+Hugo injects the player immediately before a conclusion heading or a highlighted conclusion paragraph beginning with الخلاصة, الخاتمة, Conclusion, or Summary. Articles without a recognizable conclusion marker are not given a misplaced player. The generated player includes native controls, an Arabic captions track, and a transcript link.
 
 ## Engine
 
-The renderer is based on [Explainer Video](https://github.com/doorlessai/explainer-video). The engine is a local Node.js rendering toolkit, not a hosted Markdown-to-video API. This repository supplies the article extraction, Arabic narration, scene generation, batch orchestration, and Hugo integration around that renderer.
+The renderer is based on https://github.com/doorlessai/explainer-video. The engine is a local Node.js rendering toolkit, not a hosted Markdown-to-video API. This repository supplies the article extraction, Arabic narration, scene generation, batch orchestration, and Hugo integration around that renderer.
