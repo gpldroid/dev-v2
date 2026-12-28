@@ -13,6 +13,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Content and video production workflow
+
+- توحيد دورة إنتاج المقال والفيديو في خطة تشغيلية واحدة، وربطها بدليل المحتوى وسير GitHub Actions.
+- توثيق بوابات التخطيط والبحث والتحرير والمراجعة والنشر ثم إنتاج الفيديو العربي، مع حد الدفعة وآلية الجدولة والتخزين والتحقق.
+- تحديث README وإرشادات المساهمة والسياق وحالة المشروع وسجل العمل وخريطة المستودع لتوضيح المسار المعتمد.
+- الملفات: `docs/ARTICLE_VIDEO_PIPELINE.md`، `README.md`، `CONTRIBUTING.md`، `docs/CONTENT_GUIDELINES.md`، وملفات حالة المشروع.
+
 ### Maintenance — repository cleanup
 
 - Remove the empty stray `pages/1` file outside Hugo source directories.
