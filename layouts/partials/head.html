@@ -46,3 +46,6 @@
 {{- if .IsPage }}
 <link rel="stylesheet" href="{{ "assets/css/article-audio.css" | relURL }}">
 {{- end }}
+{{- if and .IsPage (index site.Data.article_videos .RelPermalink) }}
+<link rel="stylesheet" href="{{ "assets/css/article-video.css" | relURL }}">
+{{- end }}

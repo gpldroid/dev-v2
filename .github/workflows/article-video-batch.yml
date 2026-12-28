@@ -1,0 +1,94 @@
+name: Generate article explainer videos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/web-development/**"
+      - "content/artificial-intelligence/**"
+      - "content/digital-marketing/**"
+      - "content/productivity/**"
+      - ".github/scripts/article-video-batch.mjs"
+      - ".github/workflows/article-video-batch.yml"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum number of articles to render in this batch"
+        required: false
+        default: "3"
+        type: string
+  schedule:
+    - cron: "35 2 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: article-video-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Render and publish article videos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.8"
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg fonts-noto-core
+      - name: Install Explainer Video engine
+        run: |
+          git clone --depth 1 https://github.com/doorlessai/explainer-video.git "$RUNNER_TEMP/explainer-video"
+          cd "$RUNNER_TEMP/explainer-video"
+          npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1.50.0
+      - name: Install Chromium
+        run: |
+          cd "$RUNNER_TEMP/explainer-video"
+          npx playwright install --with-deps chromium
+          CHROME_BIN="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -print -quit)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Install Python dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/article-video-venv"
+          "$RUNNER_TEMP/article-video-venv/bin/python" -m pip install --upgrade pip
+          "$RUNNER_TEMP/article-video-venv/bin/python" -m pip install edge-tts numpy Pillow
+      - name: Validate article video generator syntax
+        run: node --check .github/scripts/article-video-batch.mjs
+      - name: Generate, release, and publish the manifest
+        env:
+          EXPLAINER_ROOT: ${{ runner.temp }}/explainer-video
+          EXPLAINER_PYTHON: ${{ runner.temp }}/article-video-venv/bin/python
+          ARTICLE_VIDEO_VOICE: ar-SA-HamedNeural
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LIMIT="${{ github.event.inputs.limit || '3' }}"
+          TAG="article-videos-${GITHUB_RUN_ID}"
+          node .github/scripts/article-video-batch.mjs --limit "$LIMIT" --release-tag "$TAG"
+          if [ -z "$(find dist/article-videos -type f -name '*.mp4' -print -quit)" ]; then
+            echo "No new videos; nothing to publish."
+            exit 0
+          fi
+          gh release create "$TAG" dist/article-videos/* --title "Article explainer videos batch ${GITHUB_RUN_NUMBER}" --notes "Arabic explainers generated and rendered from published Larache Web Dev articles." --target main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/article_videos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish generated article video manifest"
+            git push origin HEAD:main
+            gh workflow run hugo-build.yml --ref main
+          fi

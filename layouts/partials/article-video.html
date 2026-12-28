@@ -1,0 +1,20 @@
+{{- $page := . -}}
+{{- $video := index site.Data.article_videos $page.RelPermalink -}}
+{{- with $video -}}
+<section class="article-video" dir="rtl" aria-labelledby="article-video-title">
+  <div class="article-video__heading">
+    <span class="article-video__eyebrow">شرح مرئي</span>
+    <h2 id="article-video-title">شرح المقال بالفيديو</h2>
+    <p>فيديو تعليمي مولّد من محتوى هذا المقال.</p>
+  </div>
+  <div class="article-video__frame">
+    <video class="article-video__player" controls playsinline preload="metadata" poster="{{ .poster | safeURL }}" aria-label="الفيديو التعليمي: {{ $page.Title | plainify | htmlEscape }}">
+      <source src="{{ .video | safeURL }}" type="video/mp4">
+      {{ with .captions }}<track kind="captions" src="{{ . | safeURL }}" srclang="ar" label="العربية" default>{{ end }}
+      عذراً، متصفحك لا يدعم تشغيل الفيديو.
+      <a href="{{ .video | safeURL }}">مشاهدة الفيديو التعليمي</a>.
+    </video>
+  </div>
+  {{ with .transcript }}<p class="article-video__transcript"><a href="{{ . | safeURL }}">قراءة نص التعليق الصوتي</a></p>{{ end }}
+</section>
+{{- end -}}
