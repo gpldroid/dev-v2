@@ -1,39 +1,64 @@
-# Article explainer video pipeline
+# Article explainer video production plan
 
-## What happens
+This document is the operational source of truth for producing and publishing explainer videos alongside the editorial article pipeline.
 
-Published Hugo articles are processed automatically without editing their Markdown or front matter.
+## Editorial-to-video lifecycle
 
-1. The GitHub Actions worker discovers published articles in the four article sections.
-2. It extracts the title, description, introduction, and key section summaries while excluding the conclusion.
-3. It creates an Arabic narration script and a deterministic animated scene from those article-specific points.
-4. Explainer Video generates a neural Arabic voice track, aligned subtitles, a poster, and a 1080p MP4.
-5. The worker runs the engine's visual readcheck before rendering.
-6. MP4, poster, captions, and narration are uploaded as assets to a versioned GitHub Release. The generated metadata is written to data/article_videos.json.
-7. Hugo reads that manifest and inserts the video immediately before the article's conclusion heading or highlighted conclusion paragraph.
+Every new or materially updated published article in the supported sections enters the same lifecycle. Video production is automatic and does not require Markdown edits, front-matter fields, or manual CMS metadata.
 
-No article Markdown, front matter, or Decap CMS fields are modified.
+1. **Topic planning:** choose a distinct search intent after reviewing the article inventory and roadmap; define the reader problem, target audience, primary query, and supporting concepts.
+2. **Research and outline:** validate current facts against primary documentation and authoritative sources; prepare a practical outline that supports a clear introduction, several explanatory sections, and a recognizable conclusion.
+3. **Article production:** write and review the Markdown article using `docs/CONTENT_GUIDELINES.md`. Include valid front matter, useful examples or tables where appropriate, contextual internal links, reliable references, and an educational diagram or a reasoned exception.
+4. **Editorial acceptance:** confirm accuracy, originality, readability, links, accessibility, image rights, and the conclusion marker. Add the article change to `CHANGELOG.md` in the same PR.
+5. **Publish the article:** merge the reviewed content and wait for the Hugo build and GitHub Pages deployment to complete successfully.
+6. **Video queue discovery:** the video workflow scans published Markdown articles in `content/web-development/`, `content/artificial-intelligence/`, `content/digital-marketing/`, and `content/productivity/`. It skips drafts, unsupported/incomplete articles, and entries whose source hash already matches `data/article_videos.json`.
+7. **Script and storyboard:** extract the article title, description, introduction, and up to five key section summaries before the conclusion. Generate an Arabic narration and deterministic scene layout from those article-specific points.
+8. **Render and quality gate:** synthesize Arabic speech and aligned captions, generate a poster and MP4, then run the Explainer Video visual readcheck. A failed readcheck or render must not be published.
+9. **Release and manifest:** publish the MP4, WebP poster, Arabic VTT captions, and transcript as assets in a unique GitHub Release. Update `data/article_videos.json` only for successfully rendered assets.
+10. **Site integration and verification:** Hugo places the native video player immediately before the conclusion heading or recognized highlighted conclusion paragraph. Verify the manifest entry, release asset URLs, captions, transcript, and rendered article page after deployment.
 
-## Initial batch and ongoing processing
+## Batch policy and cadence
 
-The first successful run processes up to three most recently dated published articles. Later runs process up to three articles whose source content hash is new or changed. A daily scheduled run drains the backlog gradually; a content push starts a new batch. The workflow can also be started manually with a configurable batch size.
+- Standard batch size: **up to three articles per run**. The workflow accepts a manual `limit` input from 1 to 10; the normal scheduled and push-triggered default is three.
+- Scheduled run: daily at **02:35 UTC** (`35 2 * * *`).
+- Content trigger: a push to `main` that changes Markdown under one of the four supported article sections, or changes the video generator/workflow itself.
+- Manual trigger: GitHub Actions → **Generate article explainer videos** → Run workflow; leave `limit` at 3 for the standard batch.
+- Selection: newest eligible article dates first, then stable file-path order. The manifest source hash prevents unchanged articles from being regenerated.
+- Backlog policy: each successful run processes the next eligible articles, up to the batch limit. A scheduled run drains the backlog gradually; it is not a promise that every article will have a video immediately after publication.
+- Updated article policy: a changed source hash makes the article eligible for a replacement video. The previous manifest entry remains in place until the new render and release upload succeed.
 
-## Hosting and access
+## Assets, storage, and privacy
 
-Video binaries are not committed to the Git repository or placed in the Hugo static directory. They are stored as downloadable assets in versioned GitHub Releases, while the small JSON manifest remains in the repository. This avoids requiring public-site secrets or a separate object-storage account. The repository must allow the workflow token to create releases and push the manifest commit.
+- Video binaries are not committed to Git and are not stored under `static/uploads/` or the Hugo output tree.
+- Versioned GitHub Releases hold the MP4, poster, Arabic captions, and narration transcript. The repository stores only the compact manifest.
+- The workflow needs repository contents write permission to create the release and commit the manifest.
+- The generator reads article source locally in the GitHub Actions runner. Do not place secrets, private data, or copyrighted third-party media into narration or rendered scenes.
+- The renderer is a local Node.js toolkit based on [Explainer Video](https://github.com/doorlessai/explainer-video), not a hosted Markdown-to-video REST API.
 
-## Runtime requirements
+## Production quality checklist
 
-The worker checks out the public Explainer Video engine, installs Node.js dependencies, Chromium, FFmpeg, Python imaging libraries, and Edge TTS. Arabic narration uses the Microsoft Edge neural voice configured in the workflow. A generation is rejected if the engine's visual readcheck or rendering step fails.
+- [ ] The source article is published, original, fact-checked, and has a recognizable conclusion.
+- [ ] Narration accurately reflects the article and excludes the conclusion section.
+- [ ] Arabic voice, pacing, spelling, and technical terminology are reviewed.
+- [ ] Scene text is readable in landscape and portrait readcheck outputs.
+- [ ] MP4 renders successfully and has a valid duration.
+- [ ] Poster, VTT captions, and transcript exist and match the narration.
+- [ ] All four release asset URLs are publicly reachable.
+- [ ] Manifest source hash and article URL are correct; no duplicate/stale entry is introduced.
+- [ ] The article page displays the player before the conclusion, with native controls and captions.
+- [ ] The published page works on mobile and desktop; no article permalink or SEO metadata changes are introduced by video generation.
 
-## Failure and retry behavior
+## Current production baseline — 2026-12-28
 
-The manifest is updated only after a video has rendered successfully and the release assets have been uploaded. Failed or pending renders are not shown on the site. Re-running the workflow safely skips articles whose content hash already matches the manifest; changed content is regenerated.
+- Confirmed published video assets: **3** (first successful batch).
+- Confirmed article entries in `data/article_videos.json`: **3**.
+- Confirmed standard batch capacity: **3 articles per run**.
+- The next batch is pending until a subsequent workflow run completes and its release plus manifest are verified. Do not count queued or in-progress renders as published videos.
 
-## Placement
+## Implementation references
 
-Hugo injects the player immediately before a conclusion heading or a highlighted conclusion paragraph beginning with الخلاصة, الخاتمة, Conclusion, or Summary. Articles without a recognizable conclusion marker are not given a misplaced player. The generated player includes native controls, an Arabic captions track, and a transcript link.
-
-## Engine
-
-The renderer is based on https://github.com/doorlessai/explainer-video. The engine is a local Node.js rendering toolkit, not a hosted Markdown-to-video API. This repository supplies the article extraction, Arabic narration, scene generation, batch orchestration, and Hugo integration around that renderer.
+- Workflow: `.github/workflows/article-video-batch.yml`
+- Generator: `.github/scripts/article-video-batch.mjs`
+- Published video manifest: `data/article_videos.json`
+- Player and placement: `layouts/partials/article-video.html`, `layouts/_default/single.html`
+- Analytics events and consent: `assets/js/article-video-tracking.js`, `docs/GA4_GTM_SETUP.md`
