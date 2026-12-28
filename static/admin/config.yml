@@ -37,6 +37,10 @@ collections:
       - { label: الوسوم, name: tags, widget: list, required: false }
       - { label: الصورة, name: image, widget: image, required: false }
       - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
+      - { label: رابط الفيديو التعليمي (MP4), name: video_url, widget: string, required: false }
+      - { label: صورة غلاف الفيديو (Poster), name: video_poster, widget: string, required: false }
+      - { label: ترجمة الفيديو العربية (WebVTT), name: video_captions, widget: string, required: false }
+      - { label: نص الفيديو, name: video_transcript, widget: string, required: false }
       - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: نوع المحتوى, name: type, widget: hidden, default: blog }
       - { label: المحتوى, name: body, widget: markdown }
@@ -61,6 +65,10 @@ collections:
       - { label: الوسوم, name: tags, widget: list, required: false }
       - { label: الصورة, name: image, widget: image, required: false }
       - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
+      - { label: رابط الفيديو التعليمي (MP4), name: video_url, widget: string, required: false }
+      - { label: صورة غلاف الفيديو (Poster), name: video_poster, widget: string, required: false }
+      - { label: ترجمة الفيديو العربية (WebVTT), name: video_captions, widget: string, required: false }
+      - { label: نص الفيديو, name: video_transcript, widget: string, required: false }
       - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: نوع المحتوى, name: type, widget: hidden, default: blog }
       - { label: المحتوى, name: body, widget: markdown }
@@ -85,6 +93,10 @@ collections:
       - { label: الوسوم, name: tags, widget: list, required: false }
       - { label: الصورة, name: image, widget: image, required: false }
       - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
+      - { label: رابط الفيديو التعليمي (MP4), name: video_url, widget: string, required: false }
+      - { label: صورة غلاف الفيديو (Poster), name: video_poster, widget: string, required: false }
+      - { label: ترجمة الفيديو العربية (WebVTT), name: video_captions, widget: string, required: false }
+      - { label: نص الفيديو, name: video_transcript, widget: string, required: false }
       - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: نوع المحتوى, name: type, widget: hidden, default: blog }
       - { label: المحتوى, name: body, widget: markdown }
@@ -109,6 +121,10 @@ collections:
       - { label: الوسوم, name: tags, widget: list, required: false }
       - { label: الصورة, name: image, widget: image, required: false }
       - { label: النص البديل للصورة, name: image_alt, widget: string, required: false }
+      - { label: رابط الفيديو التعليمي (MP4), name: video_url, widget: string, required: false }
+      - { label: صورة غلاف الفيديو (Poster), name: video_poster, widget: string, required: false }
+      - { label: ترجمة الفيديو العربية (WebVTT), name: video_captions, widget: string, required: false }
+      - { label: نص الفيديو, name: video_transcript, widget: string, required: false }
       - { label: مسودة, name: draft, widget: boolean, default: true }
       - { label: نوع المحتوى, name: type, widget: hidden, default: blog }
       - { label: المحتوى, name: body, widget: markdown }
