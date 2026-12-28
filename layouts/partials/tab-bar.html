@@ -1,0 +1,16 @@
+{{- $items := slice
+  (dict "href" "/" "page" "index.html" "icon" "fa-house" "label" "الرئيسية")
+  (dict "href" "/blog/" "page" "blog/index.html" "icon" "fa-newspaper" "label" "المقالات")
+  (dict "href" "/videos/" "page" "videos" "icon" "fa-circle-play" "label" "الفيديوهات")
+  (dict "href" "/books/" "page" "books" "icon" "fa-book-open" "label" "الكتب")
+  (dict "href" "/tools/" "page" "tools" "icon" "fa-screwdriver-wrench" "label" "الأدوات")
+  (dict "href" "/services.html" "page" "services.html" "icon" "fa-briefcase" "label" "الخدمات")
+-}}
+<nav class="tab-bar" aria-label="التنقل السريع">
+  {{- range $items }}
+    <a href="{{ .href | relURL }}" data-page="{{ .page }}">
+      <i class="fa-solid {{ .icon }}" aria-hidden="true"></i>
+      <span>{{ .label }}</span>
+    </a>
+  {{- end }}
+</nav>
