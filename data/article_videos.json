@@ -1,1 +1,29 @@
-{}
+{
+  "/digital-marketing/2026-12-21-woocommerce-checkout-blocks-customization/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-woocommerce-checkout-blocks-customization.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-woocommerce-checkout-blocks-customization.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-woocommerce-checkout-blocks-customization.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-woocommerce-checkout-blocks-customization.txt",
+    "sourceHash": "8aa40d303ab4b2b41ea5feb54527aacbfb5b1d4a6a4163393dca4bdf6d821dab",
+    "releaseTag": "article-videos-52200369257",
+    "generatedAt": "2026-12-28T01:15:42.005Z"
+  },
+  "/web-development/2026-12-21-browser-extension-security-review/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-browser-extension-security-review.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-browser-extension-security-review.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-browser-extension-security-review.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-browser-extension-security-review.txt",
+    "sourceHash": "306bbdadfdce9418e9159ddabc55bd4104982c7d2ea998f8840f868b69a8e739",
+    "releaseTag": "article-videos-52200369257",
+    "generatedAt": "2026-12-28T01:18:42.230Z"
+  },
+  "/web-development/2026-12-21-dmarc-bimi-email-domain-authentication/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-dmarc-bimi-email-domain-authentication.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-dmarc-bimi-email-domain-authentication.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-dmarc-bimi-email-domain-authentication.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52200369257/2026-12-21-dmarc-bimi-email-domain-authentication.txt",
+    "sourceHash": "e004f14fd7a4730d8903f5e93c91f2ef15efa22833331af30d2941110f800821",
+    "releaseTag": "article-videos-52200369257",
+    "generatedAt": "2026-12-28T01:21:29.242Z"
+  }
+}
