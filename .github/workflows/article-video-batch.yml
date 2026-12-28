@@ -9,7 +9,6 @@ on:
       - "content/digital-marketing/**"
       - "content/productivity/**"
       - ".github/scripts/article-video-batch.mjs"
-      - ".github/workflows/article-video-batch.yml"
   workflow_dispatch:
     inputs:
       limit:
@@ -89,6 +88,8 @@ jobs:
           git add data/article_videos.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish generated article video manifest"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
             gh workflow run hugo-build.yml --ref main
           fi
