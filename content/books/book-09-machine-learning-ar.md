@@ -4,7 +4,7 @@ description: "مدخل مبسط إلى تعلم الآلة، وأدواته، و
 date: 2026-12-29
 slug: "machine-learning-for-beginners-ar"
 draft: true
-author: "تأليف الأصل: John Paul Mueller وLuca Massaron؛ إعداد الإصدار العربي: عماد لمراني"
+author: "عماد لمراني"
 language: "العربية"
 edition: "الإصدار العربي قيد الإعداد · الأصل 2016"
 pages: 435
