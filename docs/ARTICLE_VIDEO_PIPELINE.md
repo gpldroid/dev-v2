@@ -12,7 +12,7 @@ Every new or materially updated published article in the supported sections ente
 4. **Editorial acceptance:** confirm accuracy, originality, readability, links, accessibility, image rights, and the conclusion marker. Add the article change to `CHANGELOG.md` in the same PR.
 5. **Publish the article:** merge the reviewed content and wait for the Hugo build and GitHub Pages deployment to complete successfully.
 6. **Video queue discovery:** the video workflow scans published Markdown articles in `content/web-development/`, `content/artificial-intelligence/`, `content/digital-marketing/`, and `content/productivity/`. It skips drafts, unsupported/incomplete articles, and entries whose source hash already matches `data/article_videos.json`.
-7. **Script and storyboard:** extract the article title, description, introduction, and up to five key section summaries before the conclusion. Generate an Arabic narration and deterministic scene layout from those article-specific points.
+7. **Script and storyboard:** extract the article title, description, introduction, and up to five key section summaries before the conclusion. Generate an Arabic narration and deterministic scene layout from those article-specific points. The renderer supports `classic` and `animated_characters`; the latter displays the supplied teacher portrait with subtle speaking animation while preserving the same article-derived narration.
 8. **Render and quality gate:** synthesize Arabic speech and aligned captions, generate a poster and MP4, then run the Explainer Video visual readcheck. A failed readcheck or render must not be published.
 9. **Release and manifest:** publish the MP4, WebP poster, Arabic VTT captions, and transcript as assets in a unique GitHub Release. Update `data/article_videos.json` only for successfully rendered assets.
 10. **Site integration and verification:** Hugo places the native video player immediately before the conclusion heading or recognized highlighted conclusion paragraph. Verify the manifest entry, release asset URLs, captions, transcript, and rendered article page after deployment.
@@ -26,6 +26,14 @@ Every new or materially updated published article in the supported sections ente
 - Selection: newest eligible article dates first, then stable file-path order. The manifest source hash prevents unchanged articles from being regenerated.
 - Backlog policy: each successful run processes the next eligible articles, up to the batch limit. A scheduled run drains the backlog gradually; it is not a promise that every article will have a video immediately after publication.
 - Updated article policy: a changed source hash makes the article eligible for a replacement video. The previous manifest entry remains in place until the new render and release upload succeed.
+
+## Animated characters mode
+
+- `animated_characters` is the default for scheduled, push-triggered, and manual runs. Manual runs can select `classic` to retain the previous text-led layout.
+- Teacher portrait: `static/images/article-video-teacher.svg`, an SVG wrapper embedding the supplied WebP portrait. The generator reads this local asset and embeds it into the rendered HTML; it is not fetched from an external service.
+- The teacher remains visually consistent between scenes, with gentle vertical movement, a speaking-mouth visual cue, and a speech ring. Mouth movement is an animation cue, not phoneme-level lip synchronization.
+- Arabic narration, captions, transcript, Readcheck, MP4/poster rendering, release upload, and manifest fields remain unchanged.
+- Manual selection: GitHub Actions → Generate article explainer videos → Run workflow → choose `animated_characters` or `classic`.
 
 ## Assets, storage, and privacy
 
