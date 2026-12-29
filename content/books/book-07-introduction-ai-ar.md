@@ -38,7 +38,9 @@ allow_embed: false
 7. الاستدلال في ظل عدم اليقين.
 8. التعلم الآلي والشبكات العصبية، إلى جانب موضوعات أخرى في فصول الكتاب.
 
-## الفصول المترجمة
+## فهرس الكتاب والفصول المترجمة
+
+- [فهرس الكتاب الكامل](/book-chapters/book-07-introduction-ai-ar/contents/)
 
 - [الفصل الأول: ما الذكاء الاصطناعي؟](/book-chapters/book-07-introduction-ai-ar/chapter-01/)
 - [مقدمة الطبعة الثانية والأولى](/book-chapters/book-07-introduction-ai-ar/front-matter/)
