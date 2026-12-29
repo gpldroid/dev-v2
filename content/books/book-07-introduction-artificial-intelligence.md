@@ -13,7 +13,7 @@ cover_alt: "Introduction to Artificial Intelligence by Wolfgang Ertel — origin
 categories: ["Artificial Intelligence", "Computer Science", "Machine Learning"]
 license: "Original English edition; see rights notice in the source PDF."
 pdf_pending: false
-pdf_file: "/books/2017_Book_IntroductionToArtificialIntell.pdf"
+pdf_file: "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf"
 allow_download: true
 allow_embed: true
 ---
