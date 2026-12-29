@@ -159,6 +159,7 @@ def build_homepage_bundle(
     public_dir: Path = PUBLIC,
     css_root: Path = CSS_ROOT,
     homepage: Path = HOMEPAGE,
+    minimum_bundle_bytes: int = 5_000,
 ) -> tuple[int, int, int]:
     if not homepage.is_file():
         raise SystemExit(f"Generated homepage is missing: {homepage}")
@@ -185,7 +186,7 @@ def build_homepage_bundle(
 
     bundle = "\n".join(part for part in bundle_parts if part.strip())
     bundle_bytes = len(bundle.encode("utf-8"))
-    if bundle_bytes < 5_000 or bundle_bytes >= source_bytes:
+    if bundle_bytes < minimum_bundle_bytes or bundle_bytes >= source_bytes:
         raise SystemExit(
             f"Unsafe homepage CSS bundle size: {bundle_bytes:,} bytes from {source_bytes:,} source bytes."
         )
