@@ -35,7 +35,17 @@
               {{ with $book.Params.author }}<p class="book-author">{{ . }}</p>{{ end }}
               {{ with $book.Description }}<p class="book-description">{{ . }}</p>{{ end }}
               {{ with $book.Params.categories }}<div class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
-              <a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب والتفاصيل</a>
+              <div class="book-card-actions">
+                <a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب والتفاصيل</a>
+                {{ with $book.Params.pdf_file }}
+                  {{ if $book.Params.allow_download }}
+                    <a class="btn btn-primary book-download-link" href="{{ . | relURL }}" download aria-label="تنزيل كتاب {{ $book.Title }} بصيغة PDF">
+                      <i class="fa-solid fa-download" aria-hidden="true"></i>
+                      تنزيل PDF
+                    </a>
+                  {{ end }}
+                {{ end }}
+              </div>
             </div>
           </article>
         {{ end }}
