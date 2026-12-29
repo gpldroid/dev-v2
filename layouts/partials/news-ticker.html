@@ -19,28 +19,22 @@
   <div class="home-news-ticker__content">
     {{- if gt (len $items) 0 }}
       <div class="home-news-ticker__viewport" aria-label="{{ $config.ariaLabel }}">
-        <ul class="home-news-ticker__track">
-          {{- range $items }}
-            <li class="home-news-ticker__item">
-              <a href="{{ .RelPermalink }}">
-                <span class="home-news-ticker__item-title">{{ .LinkTitle | plainify }}</span>
-                {{- with .Date }}
-                  <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
-                {{- end }}
-              </a>
-            </li>
+        <div class="home-news-ticker__track">
+          {{- range (slice 1 2) }}
+            <ul class="home-news-ticker__group"{{ if eq . 2 }} aria-hidden="true" inert{{ end }}>
+              {{- range $items }}
+                <li class="home-news-ticker__item">
+                  {{- if eq $ . }}
+                    <a href="{{ .RelPermalink }}">
+                      <span class="home-news-ticker__item-title">{{ .LinkTitle | plainify }}</span>
+                      {{- with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{- end }}
+                    </a>
+                  {{- end }}
+                </li>
+              {{- end }}
+            </ul>
           {{- end }}
-          {{- range $items }}
-            <li class="home-news-ticker__item" aria-hidden="true" inert>
-              <span class="home-news-ticker__item-copy">
-                <span class="home-news-ticker__item-title">{{ .LinkTitle | plainify }}</span>
-                {{- with .Date }}
-                  <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
-                {{- end }}
-              </span>
-            </li>
-          {{- end }}
-        </ul>
+        </div>
       </div>
     {{- else }}
       <p class="home-news-ticker__empty">{{ $config.emptyText | default "لا توجد عناصر منشورة حالياً." }}</p>
