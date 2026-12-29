@@ -3,7 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 import tempfile
 import unittest
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".github" / "scripts"))
 from subset_homepage_css import BUNDLE_HREF, build_homepage_bundle, collect_homepage_classes
 
 
