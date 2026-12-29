@@ -4077,3 +4077,10 @@ table {
   .article-page .article-hero-cover { width: calc(100% - 1.25rem); }
   .article-page .content { padding: 20px 16px; }
 }
+
+/* Scrollable article, service and tools dropdowns. */
+.header .nav-dropdown-panel.nav-scroll-list { max-height: min(62vh, 520px); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--brand-gold) rgba(255,255,255,.08); }
+.header .nav-dropdown-panel.nav-scroll-list::-webkit-scrollbar { width: 7px; }
+.header .nav-dropdown-panel.nav-scroll-list::-webkit-scrollbar-track { background: rgba(255,255,255,.06); border-radius: 8px; }
+.header .nav-dropdown-panel.nav-scroll-list::-webkit-scrollbar-thumb { background: var(--brand-gold); border-radius: 8px; }
+.header .mobile-nav .nav-dropdown-panel.nav-scroll-list { max-height: min(48vh, 360px); overflow-y: auto; }
