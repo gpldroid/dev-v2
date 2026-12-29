@@ -1,0 +1,380 @@
+[PAGE 97]
+84                                                5 Logic Programming with PROLOG
+
+
+      1 start :- action(state(left,left,left,left),
+      2                 state(right,right,right,right)).
+      3
+      4 action(Start,Goal):-
+      5         plan(Start,Goal,[Start],Path),
+      6         nl,write(’Solution:’),nl,
+      7         write_path(Path).
+      8 %         write_path(Path), fail.    % all solutions output
+      9
+     10 plan(Start,Goal,Visited,Path):-
+     11       go(Start,Next),
+     12       safe(Next),
+     13       \+ member(Next,Visited),       % not(member(...))
+     14       plan(Next,Goal,[Next|Visited],Path).
+     15 plan(Goal,Goal,Path,Path).
+     16
+     17 go(state(X,X,Z,K),state(Y,Y,Z,K)):-across(X,Y). % farmer, wolf
+     18 go(state(X,W,X,K),state(Y,W,Y,K)):-across(X,Y). % farmer, goat
+     19 go(state(X,W,Z,X),state(Y,W,Z,Y)):-across(X,Y). % farmer, cabbage
+     20 go(state(X,W,Z,K),state(Y,W,Z,K)):-across(X,Y). % farmer
+     21
+     22 across(left,right).
+     23 across(right,left).
+     24
+     25 safe(state(B,W,Z,K)):- across(W,Z), across(Z,K).
+     26 safe(state(B,B,B,K)).
+     27 safe(state(B,W,B,B)).
+
+
+
+
+Fig. 5.4 PROLOG program for the farmer–wolf–goat–cabbage problem
+
+
+
+recursive predicate plan ﬁrst creates a successor state Next using go, tests its
+safety with safe, and repeats this recursively until the start and goal states are
+the same (in program line 15). The states which have already been visited are
+stored in the third argument of plan. With the built-in predicate member it
+is tested whether the state Next has already been visited. If yes, it is not
+attempted.
+    The deﬁnition of the predicate write_path for the task of outputting the plan
+found is missing here. It is suggested as an exercise for the reader (Exercise 5.2 on
+page 88). For initial program tests the literal write_path(Path) can be
+replaced with write(Path). For the query “?- start.” we get the answer
+
+Solution:
+Farmer and goat from left to right
+Farmer from right to left
+Farmer and wolf from left to right
+Farmer and goat from right to left
+Farmer and cabbage from left to right
+Farmer from right to left
+Farmer and goat from left to right
+
+Yes
+
+
+[PAGE 98]
+5.6 A Planning Example                                                               85
+
+
+   For better understanding we describe the deﬁnition of plan in logic:
+      8z planðz; zÞ ^ 8s 8z 8n ½goðs; nÞ ^ safeðnÞ ^ planðn; zÞ ) planðs; zÞ
+
+This deﬁnition comes out signiﬁcantly more concise than in PROLOG. There are
+two reasons for this. For one thing, the output of the discovered plan is unimportant
+for logic. Furthermore, it is not really necessary to check whether the next state
+was already visited if unnecessary trips do not bother the farmer. If, however,
+\+ member(...) is left out of the PROLOG program, then there is an inﬁnite
+loop and PROLOG might not ﬁnd a schedule even if there is one. The cause of this
+is PROLOG’s backward chaining search strategy, which, according to the
+depth-ﬁrst search (Sect. 6.2.2) principle, always works on subgoals one at a time
+without restricting recursion depth, and is therefore incomplete. This would not
+happen to a theorem prover with a complete calculus.
+   As in all planning tasks, the state of the world changes as actions are carried out
+from one step to the next. This suggests sending the state as a variable to all
+predicates that depend on the state of the world, such as in the predicate safe. The
+state transitions occur in the predicate go. This approach is called situation cal-
+culus [RN10]. We will become familiar with an interesting extension to learning
+action sequences in partially observable, non-deterministic worlds in Chap. 10.
+   Predicate logic and simpler sub-languages for the description and solution of
+planning tasks play an increasingly important role for intelligent robots. To solve
+complex tasks, robots often work on symbolic relational descriptions of the world. The
+classic application for a service robot is recognizing an audible command linguisti-
+cally and then converting it into a logical formula. Then a planner has the task of
+ﬁnding a plan which eventually reaches a state in which the formula becomes true.
+Even more interesting is when the robot learns to meet the goals of its trainer by
+observing them and then use the symbolic planner to achieve the goals [CEP15b]. One
+very exciting thing about this is that the robot is able to take numerical sensor values
+such as pixel images and turn them into a symbolic description of situations. This
+generally very difﬁcult task is known in AI as symbol grounding. Robotics developers
+have found interesting solutions to this problem for certain tasks [CEP15a].
+
+
+
+5.7    Constraint Logic Programming
+
+The programming of scheduling systems, in which many (sometimes complex)
+logical and numerical conditions must be fulﬁlled, can be very expensive and
+difﬁcult with conventional programming languages. This is precisely where logic
+could be useful. One simply writes all logical conditions in PL1 and then enters a
+query. Usually this approach fails miserably. The reason is the penguin problem
+discussed in Sect. 4.3. The fact penguin(tweety) does ensure that penguin
+(tweety) is true. However, it does not rule out that raven(tweety) is also
+true. To rule this out with additional axioms is very inconvenient (Sect. 4.3).
+
+
+[PAGE 99]
+86                                                         5 Logic Programming with PROLOG
+
+   Constraint Logic Programming (CLP), which allows the explicit formulation of
+constraints for variables, offers an elegant and very efﬁcient mechanism for solving
+this problem. The interpreter constantly monitors the execution of the program for
+adherence to all of its constraints. The programmer is fully relieved of the task of
+controlling the constraints, which in many cases can greatly simplify programming.
+This is expressed in the following quotation by Eugene C. Freuder from [Fre97]:
+     Constraint programming represents one of the closest approaches computer science has yet
+     made to the Holy Grail of programming: the user states the problem, the computer solves it.
+
+Without going into the theory of the constraint satisfaction problem (CSP), we will
+apply the CLP mechanism of GNU-PROLOG to the following example.
+
+Example 5.2 The secretary of Albert Einstein High School has to come up with a
+plan for allocating rooms for ﬁnal exams. He has the following information: the
+four teachers Mayer, Hoover, Miller and Smith give tests for the subjects German,
+English, Math, and Physics in the ascendingly numbered rooms 1, 2, 3 and 4. Every
+teacher gives a test for exactly one subject in exactly one room. Besides that, he
+knows the following about the teachers and their subjects.
+1. Mr. Mayer never tests in room 4.
+2. Mr. Miller always tests German.
+3. Mr. Smith and Mr. Miller do not give tests in neighboring rooms.
+4. Mrs. Hoover tests Mathematics.
+5. Physics is always tested in room number 4.
+6. German and English are not tested in room 1.
+Who gives a test in which room?
+   A GNU-PROLOG program for solving this problem is given in Fig. 5.5. This
+program works with the variables Mayer,Hoover,Miller,Smith as well as
+
+
+
+      1 start :-
+      2   fd_domain([Mayer, Hoover, Miller, Smith],1,4),
+      3   fd_all_different([Mayer, Miller, Hoover, Smith]),
+      4
+      5   fd_domain([German, English, Math, Physics],1,4),
+      6   fd_all_different([German, English, Math, Physics]),
+      7
+      8   fd_labeling([Mayer, Hoover, Miller, Smith]),
+      9
+     10   Mayer #\=4,                 % Mayer not in room 4
+     11   Miller #= German,           % Miller tests German
+     12   dist(Miller,Smith) #>= 2,   % Distance Miller/Smith >= 2
+     13   Hoover #= Math,             % Hoover tests mathematics
+     14   Physics #= 4,               % Physics in room 4
+     15   German #\=1,                % German not in room 1
+     16   English #\=1,               % English not in room 1
+     17   nl,
+     18   write([Mayer, Hoover, Miller, Smith]), nl,
+     19   write([German, English, Math, Physics]), nl.
+
+
+
+
+Fig. 5.5 CLP program for the room scheduling problem
+
+
+[PAGE 100]
+5.7 Constraint Logic Programming                                                   87
+
+German,English,Math,Physics, which can each take on an integer value
+from 1 to 4 as the room number (program lines 2 and 5). A binding Mayer = 1
+and German = 1 means that Mr. Mayer gives the German test in room 1. Lines 3
+and 6 ensure that the four particular variables take on different values. Line 8
+ensures that all variables are assigned a concrete value in the case of a solution.
+This line is not absolutely necessary here. If there were multiple solutions,
+however, only intervals would be output. In lines 10 to 16 the constraints are
+given, and the remaining lines output the room numbers for all teachers and all
+subjects in a simple format.
+   The program is loaded into GNU-PROLOG with “[′raumplan.pl′].”, and
+with “start.” we obtain the output
+
+[3,1,2,4]
+[2,3,1,4]
+
+Represented somewhat more conveniently, we have the following room schedule:
+
+
+             Room num.       1          2            3           4
+             Teacher         Hoover     Miller       Mayer       Smith
+             Subject         Math       German       English     Physics
+
+
+   GNU-PROLOG has, like most other CLP languages, a so-called ﬁnite domain
+constraint solver, with which variables can be assigned a ﬁnite range of integers.
+This need not necessarily be an interval as in the example. We can also input a list
+of values. As an exercise the user is invited, in Exercise 5.9 on page 89, to create a
+CLP program, for example with GNU-PROLOG, for a not-so-simple logic puzzle.
+This puzzle, supposedly created by Einstein, can very easily be solved with a CLP
+system. If we tried using PROLOG without constraints, on the other hand, we could
+easily grind our teeth out. Anyone who ﬁnds an elegant solution with PROLOG or a
+prover, please let it ﬁnd its way to the author.
+
+
+
+5.8   Summary
+
+Uniﬁcation, lists, declarative programming, and the relational view of procedures,
+in which an argument of a predicate can act as both input and output, allow the
+development of short, elegant programs for many problems. Many programs would
+be signiﬁcantly longer and thus more difﬁcult to understand if written in a proce-
+dural language. Furthermore, these language features save the programmer time.
+Therefore PROLOG is also an interesting tool for rapid prototyping, particularly for
+AI applications. The CLP extension of PROLOG is helpful not only for logic
+puzzles, but also for many optimization and scheduling tasks.
+
+
+[PAGE 101]
+88                                               5 Logic Programming with PROLOG
+
+   Since its invention in 1972, in Europe PROLOG has developed into one of
+Europe’s leading programming languages in AI, along with procedural languages.
+In the U.S., on the other hand, the natively invented language LISP dominates the
+AI market.
+   PROLOG is not a theorem prover. This is intentional, because a programmer
+must be able to easily and flexibly control processing, and would not get very far
+with a theorem prover. On the other hand, PROLOG is not very helpful on its own
+for proving mathematical theorems. However, there are certainly interesting theo-
+rem provers which are programmed in PROLOG.
+   Recommended as advanced literature are [Bra11] and [CM94], as well as the
+handbooks [Wie04, Dia04] and, on the topic of CLP, [Bar98].
+
+
+
+5.9   Exercises
+
+Exercise 5.1 Try to prove the theorem from Sect. 3.7 about the equality of left- and
+right-neutral elements of semi-groups with PROLOG. Which problems come up?
+What is the cause of this?
+
+Exercise 5.2
+(a) Write a predicate write_move(+State1, +State2), that outputs a
+    sentence like “Farmer and wolf cross from left to right” for each boat crossing.
+    State1 and State2 are terms of the form state(Farmer, Wolf,
+    Goat, Cabbage).
+(b) Write a recursive predicate write_path(+Path), which calls the predi-
+    cate write_move(+State1, +State2) and outputs all of the farmer’s
+    actions.
+
+Exercise 5.3
+(a) At ﬁrst glance the variable Path in the predicate plan of the PROLOG
+    program from Example 5.1 on page 83 is unnecessary because it is apparently
+    not changed anywhere. What is it needed for?
+(b) If we add a fail to the end of action in the example, then all solutions will
+    be given as output. Why is every solution now printed twice? How can you
+    prevent this?
+
+Exercise 5.4
+(a) Show by testing out that the theorem prover E (in contrast to PROLOG),
+    given the knowledge base from Fig. 5.1 on page 76, answers the query
+    “?- descendant(clyde, karen).” correctly. Why is that?
+(b) Compare the answers of PROLOG and E for the query “?- descendant
+    (X, Y).”.
+
+Exercise 5.5 Write as short a PROLOG program as possible that outputs 1024 ones.
+
+
+[PAGE 102]
+  5.9 Exercises                                                                   89
+
+
+❄ Exercise 5.6 Investigate the runtime behavior of the naive reverse predicate.
+  (a) Run PROLOG with the trace option and observe the recursive calls of nrev,
+      append, and accrev.
+  (b) Compute the asymptotic time complexity of append(L1,L2,L3), that is,
+      the dependency of the running time on the length of the list for large lists.
+      Assume that access to the head of an arbitrary list takes constant time.
+  (c) Compute the time complexity of nrev(L,R).
+  (d) Compute the time complexity of accrev(L,R).
+  (e) Experimentally determine the time complexity of the predicates nrev,
+      append, and accrev, for example by carrying out time measurements
+      (time(+Goal) gives inferences and CPU time.).
+
+  Exercise 5.7 Use function symbols instead of lists to represent the trees given in
+  Sect. 5.4 on page 81.
+
+❄ Exercise 5.8 The Fibonacci sequence is deﬁned recursively by ﬁb(0) = 1, ﬁb(1) = 1
+  and ﬁb(n) = ﬁb(n − 1) + ﬁb(n − 2).
+   (a) Deﬁne a recursive PROLOG predicate fib(N,R) which calculates ﬁb(N) and
+       returns it in R.
+  (b) Determine the runtime complexity of the predicate fib theoretically and by
+       measurement.
+   (c) Change your program by using asserta such that unnecessary inferences
+       are no longer carried out.
+  (d) Determine the runtime complexity of the modiﬁed predicate theoretically and
+       by measurement (notice that this depends on whether fib was previously
+       called).
+   (e) Why is fib with asserta also faster when it is started for the ﬁrst time right
+       after PROLOG is started?
+
+❄ Exercise 5.9 The following typical logic puzzle was supposedly written by Albert
+  Einstein. Furthermore, he supposedly claimed that only 2% of the world’s
+  population is capable of solving it. The following statements are given.
+  • There are ﬁve houses, each painted a different color.
+  • Every house is occupied by a person with a different nationality.
+  • Every resident prefers a speciﬁc drink, smokes a speciﬁc brand of cigarette, and
+     has a speciﬁc pet.
+  • None of the ﬁve people drinks the same thing, smokes the same thing, or has the
+     same pet.
+  • Hints:
+     – The Briton lives in the red house.
+     – The Swede has a dog.
+     – The Dane likes to drink tea.
+     – The green house is to the left of the white house.
+
+
+[PAGE 103]
+90                                           5 Logic Programming with PROLOG
+
+   – The owner of the green house drinks coffee.
+   – The person who smokes Pall Mall has a bird.
+   – The man who lives in the middle house drinks milk.
+   – The owner of the yellow house smokes Dunhill.
+   – The Norwegian lives in the ﬁrst house.
+   – The Marlboro smoker lives next to the one who has a cat.
+   – The man with the horse lives next to the one who smokes Dunhill.
+   – The Winﬁeld smoker likes to drink beer.
+   – The Norwegian lives next to the blue house.
+   – The German smokes Rothmanns.
+   – The Marlboro smoker has a neighbor who drinks water.
+Question: To whom does the ﬁsh belong?
+(a) First solve the puzzle manually.
+(b) Write a CLP program (for example with GNU-PROLOG) to solve the puzzle.
+    Orient yourself with the room scheduling problem in Fig. 5.5 on page 86.
+
+
+[PAGE 104]
+Search, Games and Problem Solving
+                                                                                             6
+
+
+6.1    Introduction
+
+The search for a solution in an extremely large search tree presents a problem for
+nearly all inference systems. From the starting state there are many possibilities for
+the ﬁrst inference step. For each of these possibilities there are again many possi-
+bilities in the next step, and so on. Even in the proof of a very simple formula from
+[Ert93] with three Horn clauses, each with at most three literals, the search tree for
+SLD resolution has the following shape:
+
+
+
+
+The tree was cut off at a depth of 14 and has a solution in the leaf node marked
+by . It is only possible to represent it at all because of the small branching factor of
+at most two and a cutoff at depth 14. For realistic problems, the branching factor
+and depth of the ﬁrst solution may become signiﬁcantly bigger.
+   Assume the branching factor is a constant equal to 30 and the ﬁrst solution is at
+depth 50. The search tree has 3050  7.2  1073 leaf nodes. But the number of
+inference steps is even bigger because not only every leaf node, but also every inner
+node of the tree corresponds to an inference step. Therefore we must add up the
+nodes over all levels and obtain the total number of nodes of the search tree
+
+                            50
+                            X              1 3051
+                                   30d ¼          ¼ 7:4  1073 ;
+                             d¼0
+                                            1 30
+
+which does not change the node count by much. Evidently, nearly all of the nodes
+of this search tree are on the last level. As we will see, this is generally the case. But
+now back to the search tree with the 7.4  1073 nodes. Assume we had 10,000
+
+© Springer International Publishing AG 2017                                            91
+W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
+in Computer Science, DOI 10.1007/978-3-319-58487-4_6

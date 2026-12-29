@@ -1,0 +1,330 @@
+[PAGE 25]
+1.2. ASKING INTERESTING QUESTIONS FROM DATA                                     7
+
+ers have taken the field over the past 150 years, providing a large, extensively-
+documented cohort of men who can serve as a proxy for even larger, less well-
+documented populations. Indeed, we can use this baseball player data to answer
+questions like:
+
+   • Do left-handed people have shorter lifespans than right-handers? Handed-
+     ness is not captured in most demographic data sets, but has been diligently
+     assembled here. Indeed, analysis of this data set has been used to show
+     that right-handed people live longer than lefties [HC88]!
+
+   • How often do people return to live in the same place where they were
+     born? Locations of birth and death have been extensively recorded in this
+     data set. Further, almost all of these people played at least part of their
+     career far from home, thus exposing them to the wider world at a critical
+     time in their youth.
+
+   • Do player salaries generally reflect past, present, or future performance?
+
+   • To what extent have heights and weights been increasing in the population
+     at large?
+
+    There are two particular themes to be aware of here. First, the identifiers
+and reference tags (i.e. the metadata) often prove more interesting in a data set
+than the stuff we are supposed to care about, here the statistical record of play.
+    Second is the idea of a statistical proxy, where you use the data set you have
+to substitute for the one you really want. The data set of your dreams likely
+does not exist, or may be locked away behind a corporate wall even if it does.
+A good data scientist is a pragmatist, seeing what they can do with what they
+have instead of bemoaning what they cannot get their hands on.
+
+1.2.2    The Internet Movie Database (IMDb)
+Everybody loves the movies. The Internet Movie Database (IMDb) provides
+crowdsourced and curated data about all aspects of the motion picture industry,
+at www.imdb.com. IMDb currently contains data on over 3.3 million movies and
+TV programs. For each film, IMDb includes its title, running time, genres, date
+of release, and a full list of cast and crew. There is financial data about each
+production, including the budget for making the film and how well it did at the
+box office.
+    Finally, there are extensive ratings for each film from viewers and critics.
+This rating data consists of scores on a zero to ten stars scale, cross-tabulated
+into averages by age and gender. Written reviews are often included, explaining
+why a particular critic awarded a given number of stars. There are also links
+between films: for example, identifying which other films have been watched
+most often by viewers of It’s a Wonderful Life.
+    Every actor, director, producer, and crew member associated with a film
+merits an entry in IMDb, which now contains records on 6.5 million people.
+
+
+[PAGE 26]
+8                                 CHAPTER 1. WHAT IS DATA SCIENCE?
+
+
+
+
+    Figure 1.3: Representative film data from the Internet Movie Database.
+
+
+
+
+    Figure 1.4: Representative actor data from the Internet Movie Database.
+
+
+[PAGE 27]
+1.2. ASKING INTERESTING QUESTIONS FROM DATA                                    9
+
+These happen to include my brother, cousin, and sister-in-law. Each actor
+is linked to every film they appeared in, with a description of their role and
+their ordering in the credits. Available data about each personality includes
+birth/death dates, height, awards, and family relations.
+    So what kind of questions can you answer with this movie data?
+
+
+
+   Perhaps the most natural questions to ask IMDb involve identifying the
+extremes of movies and actors:
+   • Which actors appeared in the most films? Earned the most money? Ap-
+     peared in the lowest rated films? Had the longest career or the shortest
+     lifespan?
+   • What was the highest rated film each year, or the best in each genre?
+     Which movies lost the most money, had the highest-powered casts, or got
+     the least favorable reviews.
+  Then there are larger-scale questions one can ask about the nature of the
+motion picture business itself:
+   • How well does movie gross correlate with viewer ratings or awards? Do
+     customers instinctively flock to trash, or is virtue on the part of the cre-
+     ative team properly rewarded?
+   • How do Hollywood movies compare to Bollywood movies, in terms of rat-
+     ings, budget, and gross? Are American movies better received than foreign
+     films, and how does this differ between U.S. and non-U.S. reviewers?
+   • What is the age distribution of actors and actresses in films? How much
+     younger is the actress playing the wife, on average, than the actor playing
+     the husband? Has this disparity been increasing or decreasing with time?
+   • Live fast, die young, and leave a good-looking corpse? Do movie stars live
+     longer or shorter lives than bit players, or compared to the general public?
+    Assuming that people working together on a film get to know each other,
+the cast and crew data can be used to build a social network of the movie
+business. What does the social network of actors look like? The Oracle of
+Bacon (https://oracleofbacon.org/) posits Kevin Bacon as the center of
+the Hollywood universe and generates the shortest path to Bacon from any
+other actor. Other actors, like Samuel L. Jackson, prove even more central.
+    More critically, can we analyze this data to determine the probability that
+someone will like a given movie? The technique of collaborative filtering finds
+people who liked films that I also liked, and recommends other films that they
+liked as good candidates for me. The 2007 Netflix Prize was a $1,000,000 com-
+petition to produce a ratings engine 10% better than the proprietary Netflix
+system. The ultimate winner of this prize (BellKor) used a variety of data
+sources and techniques, including the analysis of links [BK07].
+
+
+[PAGE 28]
+10                                 CHAPTER 1. WHAT IS DATA SCIENCE?
+
+
+
+
+Figure 1.5: The rise and fall of data processing, as witnessed by Google Ngrams.
+
+
+
+1.2.3    Google Ngrams
+Printed books have been the primary repository of human knowledge since
+Gutenberg’s invention of movable type in 1439. Physical objects live somewhat
+uneasily in today’s digital world, but technology has a way of reducing every-
+thing to data. As part of its mission to organize the world’s information, Google
+undertook an effort to scan all of the world’s published books. They haven’t
+quite gotten there yet, but the 30 million books thus far digitized represent over
+20% of all books ever published.
+    Google uses this data to improve search results, and provide fresh access
+to out-of-print books. But perhaps the coolest product is Google Ngrams, an
+amazing resource for monitoring changes in the cultural zeitgeist. It provides
+the frequency with which short phrases occur in books published each year.
+Each phrase must occur at least forty times in their scanned book corpus. This
+eliminates obscure words and phrases, but leaves over two billion time series
+available for analysis.
+    This rich data set shows how language use has changed over the past 200
+years, and has been widely applied to cultural trend analysis [MAV+ 11]. Figure
+1.5 uses this data to show how the word data fell out of favor when thinking
+about computing. Data processing was the popular term associated with the
+computing field during the punched card and spinning magnetic tape era of the
+1950s. The Ngrams data shows that the rapid rise of Computer Science did not
+eclipse Data Processing until 1980. Even today, Data Science remains almost
+invisible on this scale.
+    Check out Google Ngrams at http://books.google.com/ngrams. I promise
+you will enjoy playing with it. Compare hot dog to tofu, science against religion,
+freedom to justice, and sex vs. marriage, to better understand this fantastic
+telescope for looking into the past.
+    But once you are done playing, think of bigger things you could do if you
+got your hands on this data. Assume you have access to the annual number
+of references for all words/phrases published in books over the past 200 years.
+
+
+[PAGE 29]
+1.2. ASKING INTERESTING QUESTIONS FROM DATA                                   11
+
+Google makes this data freely available. So what are you going to do with it?
+
+
+
+   Observing the time series associated with particular words using the Ngrams
+Viewer is fun. But more sophisticated historical trends can be captured by
+aggregating multiple time series together. The following types of questions
+seem particularly interesting to me:
+
+   • How has the amount of cursing changed over time? Use of the four-
+     letter words I am most familiar with seem to have exploded since 1960,
+     although it is perhaps less clear whether this reflects increased cussing or
+     lower publication standards.
+
+   • How often do new words emerge and get popular? Do these words tend
+     to stay in common usage, or rapidly fade away? Can we detect when
+     words change meaning over time, like the transition of gay from happy to
+     homosexual?
+
+   • Have standards of spelling been improving or deteriorating with time,
+     especially now that we have entered the era of automated spell check-
+     ing? Rarely-occurring words that are only one character removed from a
+     commonly-used word are likely candidates to be spelling errors (e.g. al-
+     gorithm vs. algorthm). Aggregated over many different misspellings, are
+     such errors increasing or decreasing?
+
+   You can also use this Ngrams corpus to build a language model that captures
+the meaning and usage of the words in a given language. We will discuss word
+embeddings in Section 11.6.3, which are powerful tools for building language
+models. Frequency counts reveal which words are most popular. The frequency
+of word pairs appearing next to each other can be used to improve speech
+recognition systems, helping to distinguish whether the speaker said that’s too
+bad or that’s to bad. These millions of books provide an ample data set to build
+representative models from.
+
+1.2.4    New York Taxi Records
+Every financial transaction today leaves a data trail behind it. Following these
+paths can lead to interesting insights.
+    Taxi cabs form an important part of the urban transportation network. They
+roam the streets of the city looking for customers, and then drive them to their
+destination for a fare proportional to the length of the trip. Each cab contains
+a metering device to calculate the cost of the trip as a function of time. This
+meter serves as a record keeping device, and a mechanism to ensure that the
+driver charges the proper amount for each trip.
+    The taxi meters currently employed in New York cabs can do many things
+beyond calculating fares. They act as credit card terminals, providing a way
+
+
+[PAGE 30]
+12                                  CHAPTER 1. WHAT IS DATA SCIENCE?
+
+
+
+
+Figure 1.6: Representative fields from the New York city taxi cab data: pick up
+and dropoff points, distances, and fares.
+
+
+for customers to pay for rides without cash. They are integrated with global
+positioning systems (GPS), recording the exact location of every pickup and
+drop off. And finally, since they are on a wireless network, these boxes can
+communicate all of this data back to a central server.
+    The result is a database documenting every single trip by all taxi cabs in
+one of the world’s greatest cities, a small portion of which is shown in Figure
+1.6. Because the New York Taxi and Limousine Commission is a public agency,
+its non-confidential data is available to all under the Freedom of Information
+Act (FOA).
+    Every ride generates two records: one with data on the trip, the other with
+details of the fare. Each trip is keyed to the medallion (license) of each car
+coupled with the identifier of each driver. For each trip, we get the time/date
+of pickup and drop-off, as well as the GPS coordinates (longitude and latitude)
+of the starting location and destination. We do not get GPS data of the route
+they traveled between these points, but to some extent that can be inferred by
+the shortest path between them.
+    As for fare data, we get the metered cost of each trip, including tax, surcharge
+and tolls. It is traditional to pay the driver a tip for service, the amount of which
+is also recorded in the data.
+    So I’m talking to you. This taxi data is readily available, with records of
+over 80 million trips over the past several years. What are you going to do with
+it?
+
+
+
+    Any interesting data set can be used to answer questions on many different
+scales. This taxi fare data can help us better understand the transportation
+industry, but also how the city works and how we could make it work even
+better. Natural questions with respect to the taxi industry include:
+
+
+[PAGE 31]
+1.2. ASKING INTERESTING QUESTIONS FROM DATA                                   13
+
+
+
+
+Figure 1.7: Which neighborhoods in New York city tip most generously? The
+relatively remote outer boroughs of Brooklyn and Queens, where trips are
+longest and supply is relatively scarce.
+
+
+   • How much money do drivers make each night, on average? What is the
+     distribution? Do drivers make more on sunny days or rainy days?
+
+   • Where are the best spots in the city for drivers to cruise, in order to pick
+     up profitable fares? How does this vary at different times of the day?
+
+   • How far do drivers travel over the course of a night’s work? We can’t
+     answer this exactly using this data set, because it does not provide GPS
+     data of the route traveled between fares. But we do know the last place
+     of drop off, the next place of pickup, and how long it took to get between
+     them. Together, this should provide enough information to make a sound
+     estimate.
+
+   • Which drivers take their unsuspecting out-of-town passengers for a “ride,”
+     running up the meter on what should be a much shorter, cheaper trip?
+
+   • How much are drivers tipped, and why? Do faster drivers get tipped
+     better? How do tipping rates vary by neighborhood, and is it the rich
+     neighborhoods or poor neighborhoods which prove more generous?
+     I will confess we did an analysis of this, which I will further describe in
+     the war story of Section 9.3. We found a variety of interesting patterns
+     [SS15]. Figure 1.7 shows that Manhattanites are generally cheapskates
+     relative to large swaths of Brooklyn, Queens, and Staten Island, where
+     trips are longer and street cabs a rare but welcome sight.
+
+
+[PAGE 32]
+14                                 CHAPTER 1. WHAT IS DATA SCIENCE?
+
+    But the bigger questions have to do with understanding transportation in
+the city. We can use the taxi travel times as a sensor to measure the level of
+traffic in the city at a fine level. How much slower is traffic during rush hour
+than other times, and where are delays the worst? Identifying problem areas is
+the first step to proposing solutions, by changing the timing patterns of traffic
+lights, running more buses, or creating high-occupancy only lanes.
+    Similarly we can use the taxi data to measure transportation flows across
+the city. Where are people traveling to, at different times of the day? This tells
+us much more than just congestion. By looking at the taxi data, we should
+be able to see tourists going from hotels to attractions, executives from fancy
+neighborhoods to Wall Street, and drunks returning home from nightclubs after
+a bender.
+    Data like this is essential to designing better transportation systems. It is
+wasteful for a single rider to travel from point a to point b when there is another
+rider at point a+ who also wants to get there. Analysis of the taxi data enables
+accurate simulation of a ride sharing system, so we can accurately evaluate the
+demands and cost reductions of such a service.
+
+
+
+1.3     Properties of Data
+This book is about techniques for analyzing data. But what is the underlying
+stuff that we will be studying? This section provides a brief taxonomy of the
+properties of data, so we can better appreciate and understand what we will be
+working on.
+
+
+1.3.1    Structured vs. Unstructured Data
+Certain data sets are nicely structured, like the tables in a database or spread-
+sheet program. Others record information about the state of the world, but in
+a more heterogeneous way. Perhaps it is a large text corpus with images and
+links like Wikipedia, or the complicated mix of notes and test results appearing
+in personal medical records.
+    Generally speaking, this book will focus on dealing with structured data.
+Data is often represented by a matrix, where the rows of the matrix represent
+distinct items or records, and the columns represent distinct properties of these
+items. For example, a data set about U.S. cities might contain one row for each
+city, with columns representing features like state, population, and area.
+    When confronted with an unstructured data source, such as a collection of
+tweets from Twitter, our first step is generally to build a matrix to structure
+it. A bag of words model will construct a matrix with a row for each tweet, and
+a column for each frequently used vocabulary word. Matrix entry M [i, j] then
+denotes the number of times tweet i contains word j. Such matrix formulations
+will motivate our discussion of linear algebra, in Chapter 8.

@@ -1,0 +1,387 @@
+[PAGE 297]
+282                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+      Figure 9.8: The tangent line approximates the derivative at a point.
+
+
+
+where there is no way down: the global minima itself. And it is this point that
+defines the parameters of the best fitting regression line.
+
+    But how can we find a direction that leads us down the hill? Again, let’s
+consider the single variable case first, so we seek the slope w1 of the best-fitting
+line where w0 = 0. Suppose our current slope candidate is x0 . In this restrictive
+one-dimensional setting, we can only move to the left or to the right. Try a
+small step in each direction, i.e. the values x0 −  and x0 + . If the value
+of J(0, x0 − ) < J(0, x0 ), then we should move to the left to go down. If
+J(0, x0 + ) < J(0, x0 ), then we should move to the right. If neither is true,
+it means that we have no place to go to reduce J, so we must have found the
+minima.
+
+    The direction down at f (x0 ) is defined by the slope of the tangent line at
+this point. A positive slope means that the minima must lie on the left, while
+a negative slope puts it on the right. The magnitude of this slope describes the
+steepness of this drop: by how much will J(0, x0 − ) differ from J(0, x0 )?
+
+    This slope can be approximated by finding the unique line which passes
+through points (x0 , J(0, x0 )) and (x0 , J(0, x0 − )), as shown in Figure 9.8. This
+is exactly what is done in computing the derivative, which at each point specifies
+the tangent to the curve.
+
+    As we move beyond one dimension, we gain the freedom to move in a greater
+range of directions. Diagonal moves let us cut across multiple dimensions at
+once. But in principle, we can get the same effect by taking multiple steps, along
+each distinct dimension in an axis-oriented direction. Think of the Manhattan
+street grid, where we can get anywhere we want by moving in a combination of
+north–south and east–west steps. Finding these directions requires computing
+the partial derivative of the objective function along each dimension, namely:
+
+
+[PAGE 298]
+9.4. REGRESSION AS PARAMETER FITTING                                            283
+
+
+   Gradient descent search in two dimensions
+
+   Repeat until convergence {
+                                              ∂
+                          w0t+1 := w0t − α       J w0t , w1t
+                                                             
+                                             ∂w0
+
+
+                                              ∂
+                          w1t+1 := w1t − α       J w0t , w1t
+                                                             
+                                             ∂w1
+
+   }
+
+
+Figure 9.9: Pseudocode for regression by gradient descent search. The variable
+t denotes the iteration number of the computation.
+
+
+
+                                       n
+                     ∂          2 1 X
+                           =              (f (xi ) − bi )2
+                    ∂wj        ∂wj 2n i=1
+                                       n
+                                2 1 X
+                           =              (w0 + (w1 xi ) − bi )2
+                               ∂wj 2n i=1
+
+    But zig-zagging along dimensions seems slow and clumsy. Like Superman,
+we want to leap buildings in a single bound. The magnitude of the partial
+derivatives defines the steepness in each direction, and the resulting vector (say
+three steps west for every one step north) defines the fastest way down from
+this point.
+
+9.4.3     What is the Right Learning Rate?
+The derivative of the loss function points us in the right direction to walk towards
+the minima, which specifies the parameters to solve our regression problem. But
+it doesn’t tell us how far to walk. The value of this direction decreases with
+distance. It is indeed true that the fastest way to drive to Miami from New York
+is to head south, but at some point you will need more detailed instructions.
+    Gradient descent search operates in rounds: find the best direction, take a
+step, and then repeat until we hit the target. The size of our step is called the
+learning rate, and it defines the speed with which we find the minima. Taking
+tiny baby steps and repeatedly consulting the map (i.e. partial derivatives) will
+indeed get us there, but only very slowly.
+    However, bigger isn’t always better. If the learning rate is too high, we might
+jump past the minima, as shown in Figure 9.10 (right). This might mean slow
+
+
+[PAGE 299]
+284                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+  I(θ1 )                                    I(θ1 )
+
+
+
+                      θ1                                        θ1
+
+Figure 9.10: The effect of learning rate/step size. Taking too small a step size
+requires many iterations to converge, while too large a step size causes us to
+overshoot the minima.
+
+
+progress towards the hole as we bounce past it on each step, or even negative
+progress as we end up at a value of J(w) higher than where we were before.
+    In principle, we want a large learning rate at the beginning of our search, but
+one which decreases as we get closer to our goal. We need to monitor the value
+of our loss function over the course of the optimization. If progress becomes
+too slow, we can increase the step size by a multiplicative factor (say 3) or give
+up: accepting the current parameter values for our fitting line as good enough.
+But if the value of J(w) increases, it means that we have overshot our goal.
+Thus our step size was too large, so we should decrease the learning rate by a
+multiplicative factor: say by 1/3.
+    The details of this are messy, heuristic, and ad hoc. But fortunately library
+functions for gradient descent search have built-in algorithms for adjusting the
+learning rate. Presumably these algorithms have been highly tuned, and should
+generally do what they are supposed to do.
+    But the shape of the surface makes a big difference as to how successfully
+gradient descent search finds the global minimum. If our bowl-shaped surface
+was relatively flat, like a plate, the truly lowest point might be obscured by a
+cloud of noise and numerical error. Even if we do eventually find the minima,
+it might take us a very long time to get there.
+   However, even worse things happen when our loss function is not convex,
+meaning there can be many local minima, as in Figure 9.11. Now this can’t
+be the case for linear regression, but does happen for many other interesting
+machine learning problems we will encounter.
+    Local optimization can easily get stuck in local minima for non-convex func-
+tions. Suppose we want to reach the top of a ski slope from our lodge in the
+valley. If we start by walking up to the second floor of the lodge, we will get
+trapped forever, unless there is some mechanism for taking steps backwards to
+free us from the local optima. This is the value of search heuristics like sim-
+ulated annealing, which provides a way out of small local optima to keep us
+advancing towards the global goal.
+
+
+[PAGE 300]
+9.4. REGRESSION AS PARAMETER FITTING                                               285
+
+
+
+
+Figure 9.11: Gradient descent search finds local minima for non-convex surfaces,
+but does not guarantee a globally optimum solution.
+
+
+ Take-Home Lesson: Gradient descent search remains useful in practice for non-
+ convex optimization, although it no longer guarantees an optimal solution.
+ Instead, we should start repeatedly from different initialization points, and use
+ the best local minima we find to define our solution.
+
+
+
+9.4.4      Stochastic Gradient Descent
+The algebraic definition of our loss function hides something very expensive
+going on:
+                         n                             n
+      ∂           2 1 X                         2 1 X
+            =               (f (xi ) − bi )2 =            (w0 + (w1 xi ) − bi )2
+     ∂wj         ∂wj 2n i=1                    ∂wj 2n i=1
+
+    It’s that summation. To compute the best direction and rate of change for
+each dimension j, we must cycle through all n of our training points. Evaluating
+each partial derivative takes time linear in the number of examples, for each
+step! For linear regression on our lavish taxicab data set, this means 80 million
+squared-difference computations just to identify the absolute best direction to
+advance one step towards the goal.
+    This is madness. Instead, we can try an approximation that uses only a small
+number of examples to estimate the derivative, and hopes that the resulting
+direction indeed points down. On average it should, since every point will
+eventually get to vote on direction.
+    Stochastic gradient descent is an optimization approach based on sampling
+a small batch of training points, ideally at random, and using them to estimate
+the derivative at our current position. The smaller the batch size we use, the
+faster the evaluation is, although we should be more skeptical that the estimated
+direction is correct. Optimizing the learning rate and the batch size for gradient
+
+
+[PAGE 301]
+286                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+descent leads to very fast optimization for convex functions, with the details
+blessedly concealed by a call to a library function.
+    It can be expensive to make random choices at every step of the search. Bet-
+ter is to randomize the order of the training examples once, to avoid systematic
+artifacts in how they are presented, and then build our batches by simply march-
+ing down the list. This way we can insure that all n of our training instances
+eventually do contribute to the search, ideally several times as we repeatedly
+sweep through all examples over the course of optimization.
+
+
+
+9.5     Simplifying Models through Regularization
+Linear regression is happy to determine the best possible linear fit to any collec-
+tion of n data points, each specified by m − 1 independent variables and a given
+target value. But the “best” fit may not be what we really want.
+    The problem is this. Most of the m−1 possible features may be uncorrelated
+with the target, and thus have no real predictive power. Typically, these will
+show as variables with small coefficients. However, the regression algorithm
+will use these values to nudge the line so as to reduce least square error on the
+given training examples. Using noise (the uncorrelated variables) to fit noise
+(the residual left from a simple model on the genuinely correlated variables) is
+asking for trouble.
+    Representative here is our experience with the taxi tipping model, as detailed
+in the war story. The full regression model using ten variables had a mean
+squared error of 1.5448. The single-variable regression model operating only
+on fare did slightly worse, with an error of 1.5487. But this difference is just
+noise. The single variable model is obviously better, by Occam’s or anybody
+else’s razor.
+    Other problems arise when using unconstrained regression. We have seen
+how strongly correlated features introduce ambiguity into the model. If features
+A and B are perfectly correlated, using both yields the same accuracy as using
+either one, resulting in more complicated and less interpretable models.
+    Providing a rich set of features to regression is good, but remember that “the
+simplest explanation is best.” The simplest explanation relies on the smallest
+number of variables that do a good job of modeling the data. Ideally our regres-
+sion would select the most important variables and fit them, but the objective
+function we have discussed only tries to minimize sum of squares error. We need
+to change our objective function, through the magic of regularization.
+
+
+9.5.1    Ridge Regression
+Regularization is the trick of adding secondary terms to the objective function
+to favor models that keep coefficients small. Suppose we generalize our loss
+function with a second set of terms that are a function of the coefficients, not
+
+
+[PAGE 302]
+9.5. SIMPLIFYING MODELS THROUGH REGULARIZATION                                287
+
+the training data:
+                                  n                       m
+                               1 X                       X
+                     J(w) =          (yi − f (xi ))2 + λ     wj2
+                              2n i=1                     j=1
+
+
+    In this formulation, we pay a penalty proportional to the sum of squares
+of the coefficients used in the model. By squaring the coefficients, we ignore
+sign and focus on magnitude. The constant λ modulates the relative strength
+of the regularization constraints. The higher λ is, the harder the optimization
+will work to reduce coefficient size, at the expense of increased residuals. It
+eventually becomes more worthwhile to set the coefficient of an uncorrelated
+variable to zero, rather than use it to overfit the training set.
+    Penalizing the sum of squared coefficients, as in the loss function above, is
+called ridge regression or Tikhonov regularization. Assuming that the depen-
+dent variables have all been properly normalized to mean zero, their coefficient
+magnitude is a measure of their value to the objective function.
+    How can we optimize the parameters for ridge regression? A natural exten-
+sion to the least squares formulation does the job. Let Γ be our n×n “coefficient
+weight penalty” matrix. For simplicity, let Γ = I, the identity matrix. The sum-
+of-squares loss function we seek to minimize then becomes
+
+                              ||Aw − b||2 + ||λΓw||2
+
+The notation ||v|| denotes the norm of v, a distance function on a vector or
+matrix. The norm of ||Γw||2 is exactly the sum of squares of the coefficients
+when Γ = I. Seen this way, the closed form to optimize for w is believable as
+
+                          w = (AT A + λΓT Γ)−1 AT b.
+
+    Thus the normal form equation can be generalized to deal with regular-
+ization. But, alternately, we can compute the partial derivatives of this loss
+function and use gradient descent search to do the job faster on large matri-
+ces. In any case, library functions for ridge regression and its cousin LASSO
+regression will be readily available to use on your problem.
+
+9.5.2    LASSO Regression
+Ridge regression optimizes to select small coefficients. Because of sum-of-squares
+cost function, it particularly punishes the largest coefficients. This makes it
+great to avoid models of the form y = w0 + w1 x1 , where w0 is a large positive
+number and w1 an offsetting large negative number.
+     Although ridge regression is effective at reducing the magnitude of the co-
+efficients, this criteria does not really push them to zero and totally eliminate
+the variable from the model. An alternate choice here is to try to minimize the
+sum of the absolute values of the coefficients, which is just as happy to drive
+down the smallest coefficients as the big ones.
+
+
+[PAGE 303]
+288                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+    LASSO regression (for “Least Absolute Shrinkage and Selection Operator”)
+meets this criteria: minimizing the L1 metric on the coefficients instead of the
+L2 metric of ridge regression. With LASSO, we specify an explicit constraint t
+as to what the sum of the coefficients can be, and the optimization minimizes
+the sum of squares error under this constraint:
+                           n                             m
+                        1 X                 2
+                                                        X
+             J(w, t) =        (yi − f (xi )) subject to     |wj | ≤ t.
+                       2n i=1                           j=1
+
+Specifying a smaller value of t tightens the LASSO, further constraining the
+magnitudes of the coefficients w.
+   As an example of how LASSO zeros out small coefficients, observe what it
+did to the taxi tipping model for a particular value of t:
+                    variable        LR coefficient       LASSO
+                  (intercept)         0.08370835     0.079601141
+                    duration          0.00000035      0.00000035
+                    distance          0.00000004      0.00000004
+                      fare            0.17503086      0.17804921
+                      tolls           0.06267343      0.00000000
+                   surcharge          0.01924337      0.00000000
+                   weekends          −0.02823731      0.00000000
+                 business day         0.06977724      0.00000000
+                   rush hour          0.01281997      0.00000000
+                   late night         0.04967453      0.00000000
+                # of passengers      −0.00657358      0.00000000
+    As you can see, LASSO zeroed out most of the coefficients, resulting in
+a simpler and more robust model, which fits the data almost as well as the
+unconstrained linear regression.
+    But why does LASSO actively drive coefficients to zero? It has to do with
+the shape of the circle of the L1 metric. As we will see in Figure 10.2, the
+shape of the L1 circle (the collection of points equidistant from the origin) is
+not round, but has vertices and lower-dimensional features like edges and faces.
+Constraining our coefficients w to lie on the surface of a radius-t L1 circle means
+it is likely to hit one of these lower-dimensional features, meaning the unused
+dimensions get zero coefficients.
+    Which works better, LASSO or ridge regression? The answer is that it de-
+pends. Both methods should be supported in your favorite optimization library,
+so try each of them and see what happens.
+
+9.5.3    Trade-Offs between Fit and Complexity
+How do we set the right value for our regularization parameter, be it λ or
+t? Using a small-enough λ or a large-enough t provides little penalty against
+selecting the coefficients to minimize training error. By contrast, using a very
+large λ or very small t ensures small coefficients, even at the cost of substantial
+
+
+[PAGE 304]
+9.6. CLASSIFICATION AND LOGISTIC REGRESSION                                    289
+
+modeling error. Tuning these parameters enables us to seek the sweet spot
+between over and under-fitting.
+    By optimizing these models over a large range of values for the appropriate
+regularization parameter t, we get a graph of the evaluation error as a function
+of t. A good fit to the training data with few/small parameters is more robust
+than a slightly better fit with many parameters.
+    Managing this trade-off is largely a question of taste. However, several met-
+rics have been developed to help with model selection. Most prominent are
+the Akaike Information Criteria (AIC) and the Baysian Information Criteria
+(BIC). We will not delve deeper than their names, so it is fair for you to think of
+these metrics as voodoo at this point. But your optimization/evaluation system
+may well output them for the fitted models they produce, providing a way to
+compare models with different numbers of parameters.
+    Even though LASSO/ridge regression punishes coefficients based on magni-
+tude, they do not explicitly set them to zero if you want exactly k parameters.
+You must be the one to remove useless variables from your model. Automatic
+feature-selection methods might decide to zero-out small coefficients, but ex-
+plicitly constructing models from all possible subsets of features is generally
+computationally infeasible.
+    The features to be removed first should be those with (a) small coefficients,
+(b) low correlation with the objective function, (c) high correlation with another
+feature in the model, and (d) no obvious justifiable relationship with the target.
+For example, a famous study once showed a strong correlation between the
+U.S. gross national product and the annual volume of butter production in
+Bangladesh. The sage modeler can reject this variable as ridiculous, in ways
+that automated methods cannot.
+
+
+9.6     Classification and Logistic Regression
+We are often faced with the challenge of assigning items the right label according
+to a predefined set of classes:
+   • Is the vehicle in the image a car or a truck? Is a given tissue sample
+     indicative of cancer, or is it benign?
+   • Is a particular piece of email spam, or personalized content of interest to
+     the user?
+   • Social media analysis seeks to identify properties of people from associated
+     data. Is a given person male or female? Will they tend to vote Democrat
+     or Republican?
+    Classification is the problem of predicting the right label for a given input
+record. The task differs from regression in that labels are discrete entities, not
+continuous function values. Trying to pick the right answer from two possibilities
+might seem easier than forecasting open-ended quantities, but it is also a lot
+easier to get dinged for being wrong.

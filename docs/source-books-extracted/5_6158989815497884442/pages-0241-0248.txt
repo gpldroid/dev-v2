@@ -1,0 +1,403 @@
+[PAGE 241]
+        »» Using the min-max transformation (or normalization): Remove the
+            minimum value of the feature and then divide by the range (maximum value
+            minus minimum value). This act rescales all the values from 0 to 1. It’s
+            preferred to standardization when the original standard deviation is too small
+            (original values are too near, as if they all stick together around the mean) or
+            when you want to preserve the zero values in a sparse matrix (a concept
+            discussed in Chapter 9, which explores the math of machine learning).
+
+
+       Both R and Python provide functions for distribution transformation. Apart from
+       the mathematical functions log and exp, which are immediately available in R and
+       require the import of the NumPy package in Python, standardization and min-
+       max normalization require a little more work.
+
+       In R, you achieve standardization using the scale function (try help(scale) on R),
+       but min-max normalization requires you to define your own function:
+
+         min_max <- function(x)
+           {return ((x - min(x, na.rm=TRUE)) /
+                      (max(x, na.rm=TRUE) - min(x, na.rm=TRUE)))}
+
+       In Python, you use functions and classes from Scikit-learn module preprocessing,
+       such as: sklearn.preprocessing.scale, sklearn.preprocessing.Standard-
+       Scaler, and sklearn.preprocessing.MinMaxScaler (you can find more on the
+       subject at http://scikit-learn.org/stable/modules/preprocessing.html).
+
+       Part 5 of the book provides some examples of standardization and normalization.
+       These examples show how to apply machine learning to real data problems and
+       thus deal with data preprocessing as well.
+
+
+
+
+Creating Your Own Features
+       Sometimes the raw data you obtain from various sources won’t have the features
+       needed to perform machine learning tasks. When this happens, you must create
+       your own features in order to obtain the desired result. Creating a feature doesn’t
+       mean creating data from thin air, as you find in the sections that follow. You cre-
+       ate new features from existing data.
+
+
+
+       Understanding the need to create features
+       One great limitation of machine learning algorithms is that it can be impossible to
+       guess a formula that could link your response to the features you’re using. Some-
+       times this inability to guess happens because you can’t map the response using
+
+
+                                                 CHAPTER 13 Preprocessing Data             227
+
+
+[PAGE 242]
+              the information you have available (meaning that you don’t have the right infor-
+              mation). In other cases, the information you provided doesn’t help the algorithm
+              learn properly. For instance, if you’re modeling the price of real estate properties,
+              the surface of the land is quite predictive because larger properties tend to cost
+              more. But if instead of the surface, you provide your machine learning algorithm
+              with the length of the sides of the land (the latitude and longitude coordinates of
+              its corners), your algorithm may not figure out what to do with the information
+              you provided. Some algorithms will manage to find the relationship between the
+              features, but most algorithms won’t.
+
+              The answer to this problem is feature creation. Feature creation is that part of
+              machine learning that is considered more an art than a science because it implies
+              human intervention in creatively mixing the existing features. You perform this
+              task by means of addition, subtraction, multiplication, and ratio to generate new
+              derived features with more predictive power than the originals.
+
+              Knowing the problem well and figuring out how a human being would solve it is
+              part of feature creation. So, connecting to the previous example, the fact that land
+              surface connects to the property price is common knowledge. If surface is missing
+              from your features when trying to guess the value of a property, you can recover
+              such information from the existing data — and doing so increases the perfor-
+              mance of the predictions. Regardless of whether you rely on common sense, com-
+              mon knowledge, or specialized expertise, you can do a lot for your machine
+              algorithm if you first figure out what information should work the best for the
+              problem and then try to have it available or derive it from among your features.
+
+
+
+              Creating features automatically
+              You can create some new features automatically. One way to achieve automatic
+              feature creation is to use polynomial expansion. Specific ways are available to
+              achieve polynomial expansion so that you create features automatically in both R
+              and Python. You see some detailed examples when working with regression mod-
+              els and support vector machines later in the book. For the time being, you need to
+              grasp the concepts behind polynomial expansion.
+
+              In polynomial expansion, you automatically create interactions between features
+              as well as create powers (for instance, computing the square of a feature). Interac-
+              tions rely on multiplication of the features. Creating a new feature using multipli-
+              cation helps to keep track of how features tend to behave as a whole. Therefore, it
+              helps to map complex relationships between your features that can hint at special
+              situations.
+
+              A great example of an interaction is the noise emitted from a car and the price of
+              the car. Consumers don’t appreciate noisy cars unless they buy a sports car, in
+
+
+
+228   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 243]
+which case the engine noise is a plus that reminds the owner of the car’s power. It
+also makes bystanders notice the cool car, so noise plays a great role in showing
+off because noise will certainly attract others’ attention. On the other hand, noise
+when driving a family car is not all that cool.
+
+In a machine learning application, in trying to predict the rate of preference for a
+certain car, features such as noise and the price of the car are predictive by them-
+selves. However, multiplying the two values and adding them to the set of features
+can unequivocally hint to a learning algorithm that the target is a sports car (when
+you multiply high noise levels by a high price).
+
+Powers help by creating nonlinear relations between the response and the fea-
+tures, hinting at specific situations. As another example, imagine that you have to
+predict a person’s yearly expenses. Age is a good predictor because as people grow
+old and mature, their life and family situation change, too. Students start out poor
+but then find work and can build a family. From a general point of view, expenses
+tend to grow as does age until a certain point. Retirement usually marks a point at
+which expenses tend to diminish. Age contains such information, but it’s a feature
+that tends to grow, and relating expenses to its growth doesn’t help to describe
+the inversion that occurs at a certain age. Adding the squared feature helps create
+a counter effect to age itself, which is small at the beginning but grows quickly
+with age. The final effect is a parabola, with an initial growth characterized by a
+peak in expenses at a certain age, and then a decrease.
+
+As mentioned initially, knowing in advance such dynamics (noise and sports car,
+consumption and elder age) can help you create the right features. But if you don’t
+know these dynamics in advance, polynomial expansion will automatically create
+them for you because, given a certain order, it will create interactions and powers
+of that order. The order will point out the number of multiplications and the max-
+imum power to apply to the existing features. So a polynomial expansion of order
+2 raises all the features to the second power and multiplies every single feature by
+all the others. (You get the multiplication of all the combinations of two features.)
+Clearly, the higher the number, the more new features will be created, but many
+of them will be redundant and just contribute to making your machine learning
+algorithm overfit the data.
+
+When using polynomial expansion, you have to pay attention to the explosion of
+features you are creating. Powers increase linearly, so if you have five features and
+you need an expansion of order 2, each feature is raised by up to the second power.
+Increasing the order of one just adds a new power feature for each original feature.
+Instead, interactions increase based on combinations of the features up to that
+order. In fact, with five features and a polynomial expansion of order 2, all ten
+unique combinations of the coupling of the features are created. Increasing the
+order to 3 will require the creation of all the unique combinations of two variables,
+plus the unique combinations of three variables, that is, 20 features.
+
+
+                                        CHAPTER 13 Preprocessing Data           229
+
+
+[PAGE 244]
+Compressing Data
+              Ideally, in machine learning you can get the best results when your features don’t
+              completely correlate with each other and each one has some predictive power with
+              respect to the response you’re modeling. In reality, your features often do corre-
+              late with each other, displaying a high degree of redundancy in the information
+              available to the dataset.
+
+              Having redundant data means that the same information is spread across multiple
+              features. If it’s exactly the same information, it represents a perfect collinearity.
+              If, instead, it’s not exactly the same information but varies in some way, you have
+              collinearity between two variables or multicollinearity between more than two
+              variables.
+
+              Redundant data is a problem that statistical theory created solutions to address
+              long ago (because statistical computations can suffer a lot from multicollinearity).
+              This chapter presents the topic under a statistical point of view, illustrating using
+              the concepts of variance, covariance, and correlation. You can imagine each feature
+              as bearing different informative components, mixed in different proportions:
+
+
+                »» Unique variance: The redundancy is unique to a particular feature, and when
+                   correlated or associated with the response, it can add a direct contribution in
+                   the prediction of the response itself.
+
+                »» Shared variance: The redundancy is common with other features because of
+                   a causality relationship between them (as discussed in Chapter 9). In this case,
+                   if the shared information is relevant to the response, the learning algorithm
+                   will have a difficult time choosing which feature to pick up. And when a
+                   feature is picked up for its shared variance, it also brings along its specific
+                   random noise.
+
+                »» Random noise component: Information due to measurement problems or
+                   randomness that isn’t helpful in mapping the response but that sometimes,
+                   by mere chance (yes, luck or misfortune is part of being random), can appear
+                   related to the response itself.
+
+
+              Unique variance, shared variance, and random noise fuse together and can’t be
+              separated easily. Using feature selection, you reduce the impact of noise by select-
+              ing the minimum set of features that work best with your machine learning algo-
+              rithm. Another possible approach is based on the idea that you can fuse that
+              redundant information together using a weighted average, thus creating a new
+              feature whose main component is the shared variance of multiple features, and its
+              noise is an average of previous noise and unique variance.
+
+
+
+
+230   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 245]
+For instance, if A, B, and C share the same variance, by employing compression you
+can obtain a component (so it is called a new feature) made up of the weighted
+summation of the three features such as 0.5*A+0.3*B+0.2*C. You decide the weights
+on the basis of a particular technique called singular value decomposition (SVD).
+
+SVD has various applications, not just in compressing data but also in finding
+latent factors (hidden features in our data) and in recommender systems, which
+are systems for discovering what someone might like in terms of products or films
+based on previous selections. Chapter 21 presents a detailed explanation of the
+nuts and bolts of SVD for recommender systems. For compression purposes, the
+chapter instead illustrates a technique called principal components analysis (PCA),
+which uses parts of the SVD outputs.
+
+PCA works simply and straightforwardly: It takes as an input a dataset and returns
+a new, reconstructed dataset of the same shape. In this new dataset, all the fea-
+tures, called components, are uncorrelated, and the most informative components
+appear at the beginning of the dataset.
+
+PCA also offers a report of how each component equates to the initial dataset. By
+summing the informative value of the new components, you may find that a few
+components express 90 percent or even 95 percent of the original information.
+Taking just those few components is equivalent to using the original data, thus
+achieving a compression of your data by removing redundancies and reducing the
+number of features.
+
+As an example, the following example refers to the Boston dataset and uses
+Python’s Scikit implementation of PCA. R has many equivalent functions, the
+most popular being princomp, which you can learn about by using the
+help(princomp) command to obtain more information and some examples of its
+usage. Here is the Python code snippet for testing the effectiveness of a PCA:
+
+  from sklearn.datasets import load_boston
+  from sklearn.decomposition import PCA
+  from sklearn.preprocessing import scale
+  import numpy as np
+  boston = load_boston()
+  X, y = boston.data, boston.target
+  pca = PCA().fit(X)
+
+After calculating the PCA, the example proceeds to print the informative power of
+this new, reconstructed dataset:
+
+  print (' '.join(['%5i'%(k+1) for k in range(13)]))
+  print (' '.join(['-----']*13))
+  print (' '.join(["%0.3f" % (variance) for variance
+
+
+                                        CHAPTER 13 Preprocessing Data         231
+
+
+[PAGE 246]
+                            in pca.explained_variance_ratio_]))
+                print (' '.join(["%0.3f" % (variance) for variance
+                            in np.cumsum(pca.explained_variance_ratio_)]))
+
+                    1     2     3     4     5     6     7     8     9 ...
+                ----- ----- ----- ----- ----- ----- ----- ----- ----- ...
+                0.806 0.163 0.021 0.007 0.001 0.001 0.000 0.000 0.000 ...
+                0.806 0.969 0.990 0.997 0.998 0.999 1.000 1.000 1.000 ...
+
+              In the printed report, the thirteen components (only nine of which appear in the
+              book) account for a cumulative dataset that exceeds 85 percent of the original
+              when taking into account six components out of 13 and 95 percent with nine com-
+              ponents. Using a reconstructed dataset with fewer components than the number
+              of the original features often proves beneficial to the machine learning processes
+              by reducing memory usage and computation time and by containing the variance
+              of the estimates, thus assuring the stability of the results.
+
+
+
+
+Delimiting Anomalous Data
+              Sometimes while exploring your data, you may stumble upon values that differ
+              from the values you expected in the sense that they are too high or too low, or
+              simply that they’re unusual and highly improbable. These are outliers, also called
+              anomalies, when you’re certain that they are so because something went wrong
+              with them. Instead, if they are just unusual because it’s the first time that you’ve
+              seen such values, but they are legitimate information, they’re novelties, a new kind
+              of example.
+
+              In some cases, an example is an outlier because it possesses a unique and unusual
+              combination of values. Sometimes it’s an association with an impossible or highly
+              unlikely value (for example, you find an infant who has a university degree in a
+              dataset). Sometimes a subtle mix of many values makes the example rare (so rare
+              that it can’t be true).
+
+              Outliers are a problem when learning from data. Because machines learn by
+              observing examples and extracting rules and patterns from them, a weird case can
+              prove difficult to understand and force the algorithm to reconsider what it has
+              learned so far. In particular, many cost functions work based on the difference
+              between the observed value and the expected one. A value that exists far outside
+              the expected range will have a huge deviance from the expected value, leading the
+              learning process to adapt to the anomaly abruptly by undervaluing the regular
+              values (which instead produce comparatively slight deviations).
+
+
+
+
+232   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 247]
+Not all machine learning algorithms are sensitive to outliers, though, and there
+are some cautionary steps that you can take when an algorithm is learning. For
+example, you can slowly update the parameters that the algorithm is learning so
+that it doesn’t immediately take for granted every encountered value, but instead
+only the most encountered values. It’s a good practice to deal with the unexpected
+before the learning training starts by adopting a good data audit style, even if you
+have provided remedies on the learning side.
+
+Manifest outliers skew data distributions and deeply affect your descriptive sta-
+tistics. The mean figure is usually so deviated in the presence of outliers that
+you’ll notice a large difference between the mean and the median values. In addi-
+tion, outliers affect relationships between variables and could weaken or
+strengthen an association between two variables, thus causing further confusion
+in your learning algorithm.
+
+You also have subtle outliers, those that don’t clearly affect your distributions but
+populate otherwise empty parts of the data space, forcing the learning algorithm
+to adapt to their presence. In reality, adaptation to such cases is equal to learning
+noisy information, thus increasing the variance of estimates.
+
+A good strategy for finding manifest outliers is to observe some key descriptive
+statistics and practice some exploratory data analysis (EDA), a term coined by John
+Tukey, an American statistician who wrote about the need for more integration
+between graphical analysis and descriptive measures in his 1977 book Exploratory
+Data Analysis. This is the univariate approach. For instance, as previous sections in
+this chapter discuss, a large difference between the mean and the median is a good
+signal that something is wrong with your data. You build the mean by summing
+all the numeric values in a feature, so high or low values enter directly into its
+computation. You build the median by ordering the feature’s values and then
+picking the middle one. (If you have a pair number of examples, you just take the
+average of the two middle observations.) Order is actually unaffected by high or
+low values at the extremities. Many other statistics rely on ordering and are called
+robust because of their resistance to anomalies.
+
+With regard to the problem of measuring the association between variables, the
+chapters that follow explain the correlation measure in detail. This measure is
+based on the mean and is affected by outlying observations. With respect to mea-
+sures of association, you also have a choice of robust association measures, such
+as Spearman’s ranking correlation, a good choice when you want to check whether
+the rankings of two measures correspond to one another.
+
+Another measure is the InterQuartile Range (IQR), which is based on the ordering
+of examples because it derives from the difference between the value of the fea-
+tures at the 75 percent of the ordering minus the value at the 25 percent. By cal-
+culating IQR, you get the value range that comprised the central 50 percent of your
+
+
+                                         CHAPTER 13 Preprocessing Data          233
+
+
+[PAGE 248]
+                     examples. Empirically, adding to the upper boundary and removing from the
+                     lower boundary of the IQR, its value multiplied by 1.5 should give you a rough
+                     estimate of how far you can extend the feature’s range before figuring out that the
+                     values you are really dealing with are too high or too low. Such extension of the
+                     IQR measure is the basis of the boxplot, a visual representation devised by John
+                     Tukey (which is why some sources call it the Tukey boxplot). In a boxplot, you can
+                     find the median and then the IQR boundaries described as a box, followed by the
+                     extension of IQR*1.5 in both directions as a kind of whiskers. Finally, all examples
+                     outside the whiskers are plotted, which hints to you about suspected outliers. As
+                     an example, in Python you can use the method boxplot from a Pandas dataframe,
+                     but R has an analogous function called boxplot (see Figure 13-1 for the output
+                     from this example):
+
+                       from sklearn.datasets import load_boston
+                       import pandas as pd
+                       %matplotlib inline
+                       boston = load_boston()
+                       X, y = boston.data, boston.target
+                       X = pd.DataFrame(X, columns=boston.feature_names)
+                       X.boxplot('LSTAT',return_type='axes')
+
+
+
+
+      FIGURE 13-1:
+ A boxplot of the
+   LSTAT feature
+from the Boston
+        dataset.
+
+
+
+                     Plotting a boxplot of the LSTAT feature reveals how some values beyond the value
+                     of 30 are actually suspected of being outliers. Using IQR and boxplots, you can dis-
+                     cover most of the outliers, but unfortunately not all of them. Some can hide really
+                     well in your data. Another strategy based on visual discovery is to use scatterplots,
+                     which plot data in a bidimensional chart using your variables two at a time.
+
+
+
+
+234       PART 4 Learning from Smart and Big Data

@@ -1,0 +1,377 @@
+[PAGE 249]
+                     Plotting all combinations of your features can be very time consuming, though.
+                     A solution can be to create a matrix of scatterplots, but if you have too many vari-
+                     ables, the problem of the complexity of the representation won’t go away. In such
+                     a case, restructuring and compressing your data might provide an efficient way to
+                     reduce the complexity. Principal component analysis combines variables and in
+                     doing so removes redundancies and emphasis problems that touch more variables
+                     at one time.
+
+                     The first two or three components of a PCA contain the most information from
+                     your data. You can easily plot them (using just a few charts) and use the output to
+                     discover outliers. In addition, you shouldn’t neglect the last two components
+                     because they store the unique, residual information available in the data, and they
+                     surprisingly can reveal less evident outliers. For instance, in the following example
+                     using Python and the Boston dataset, you can spot only two outlying groups by
+                     observing the last two components. Figure 13-2 shows the output from the first
+                     two components and Figure 13-3 shows the output from the last two components.
+
+                       from sklearn.decomposition import PCA
+                       from sklearn.preprocessing import scale
+                       pca = PCA()
+                       pca.fit(scale(X))
+                       C = pca.transform(scale(X))
+
+                       import matplotlib.pyplot as plt
+                       plt.scatter(C[:,0],C[:,1], s=2**7, edgecolors='white',
+                                   alpha=0.85, cmap='autumn')
+                       plt.grid() # adds a grid
+                       plt.xlabel('Component 1') # adds label to x axis
+                       plt.ylabel('Component 2') # adds label to y axis
+
+
+
+
+     FIGURE 13-2:
+  A scatterplot of
+     the first two
+ components of a
+PCA of the Boston
+          dataset.
+
+
+
+                                                             CHAPTER 13 Preprocessing Data           235
+
+
+[PAGE 250]
+                       plt.scatter(C[:,11],C[:,12], s=2**7, edgecolors='white',
+                                   alpha=0.85, cmap='autumn')
+                       plt.grid() # adds a grid
+                       plt.xlabel('Component 12') # adds label to x axis
+                       plt.ylabel('Component 13') # adds label to y axis
+
+
+
+
+      FIGURE 13-3:
+  A scatterplot of
+      the last two
+ components of a
+PCA of the Boston
+          dataset.
+
+
+
+                     An alternative solution to PCA is to use clustering techniques, such as K-means.
+                     You find this technique discussed in the next chapter.
+
+
+
+
+236       PART 4 Learning from Smart and Big Data
+
+
+[PAGE 251]
+                                            IN THIS CHAPTER
+
+                                            Understanding differences between
+                                            examples
+
+                                            Clustering data into meaningful
+                                            groups
+
+                                            Classifying and regressing after
+                                            looking for data neighbors
+
+                                            Grasping the difficulties of working
+                                            in a high-dimensional data space
+
+
+
+
+Chapter 14
+Leveraging Similarity
+     A
+             rose is a rose. A tree is a tree. A car is a car. Even though you can make
+             simple statements like this, one example of each kind of item doesn’t suf-
+             fice to identify all the items that fit into that classification. After all, many
+     species of trees and many kinds of roses exist. If you evaluate the problem under
+     a machine learning framework in the examples, you find features whose values
+     change frequently and features that somehow systematically persist (a tree is
+     always made of wood and has a trunk and roots, for instance). When you look
+     closely for the features’ values that repeat constantly, you can guess that certain
+     observed objects are of much the same kind.
+
+     So, children can figure out by themselves what cars are by looking at the features.
+     After all, cars all have four wheels and run on roads. But what happens when a
+     child sees a bus or a truck? Luckily, someone is there to explain the big cars and
+     open the child’s world to larger definitions. In this chapter, you explore how
+     machines can learn by exploiting similarity in
+
+
+      »» A supervised way: Learning from previous examples. For example, a car has
+          four wheels, therefore if a new object has four wheels, it could be a car.
+
+      »» An unsupervised way: Inferring a grouping without any label to learn from.
+          For example, a list of items all have roots and are made of wood, so they
+          should go into the same group even though they lack a name.
+
+
+
+
+                                              CHAPTER 14 Leveraging Similarity           237
+
+
+[PAGE 252]
+                     Both our topic algorithms, K-means, an unsupervised clustering algorithm, and
+                     K-Nearest Neighbors, a supervised regression and classification algorithm, work by
+                     leveraging similarities among examples. They offer a good glance at the advantages
+                     and disadvantages of ordering the world in items that are more or less similar.
+
+
+
+
+Measuring Similarity between Vectors
+                     You can easily compare examples from your data using calculations if you think of
+                     each of them as a vector. The following sections describe how to measure similar-
+                     ity between vectors to perform tasks such as computing the distance between
+                     vectors for learning purposes.
+
+
+
+                     Understanding similarity
+                     In a vector form, you can see each variable in your examples as a series of coordi-
+                     nates, with each one pointing to a position in a different space dimension, as
+                     shown in Figure 14-1. If a vector has two elements, that is, it has just two vari-
+                     ables, working with it is just like checking an item’s position on a map by using
+                     the first number for the position in the East-West axis and the second on the
+                     North-South axis.
+
+
+
+
+      FIGURE 14-1:
+     Examples of
+values plotted as
+points on a chart.
+
+
+
+                     For instance, the numbers between parentheses (1,2) (3,2), and (3,3) are all exam-
+                     ples of points. Each example is an ordered list of values (called a tuple) that can be
+                     easily located and printed on a map using the first value of the list for x (the hori-
+                     zontal axis) and the second for y (the vertical axis). The result is a scatterplot, and
+                     you find examples of them in this chapter and the entire book.
+
+
+238       PART 4 Learning from Smart and Big Data
+
+
+[PAGE 253]
+If your dataset, in matrix form, has many numeric features (the columns), ideally
+the number of the features represents the dimensions of the data space, while the
+rows (the examples) represent each point, which mathematically is a vector. When
+your vector has more than two elements, visualization becomes troublesome
+because representing dimensionalities above the third isn’t easy (after all, we live
+in a three-dimensional world). However, you can strive to convey more dimen-
+sionalities by some expedient, such as by using size, shape, or color for other
+dimensions. Clearly, that’s not an easy task, and often the result is far from being
+intuitive. However, you can grasp the idea of where the points would be in your
+data space by systematically printing many graphs while considering the dimen-
+sions two by two. Such plots are called matrices of scatterplots.
+
+Don’t worry about multidimensionality. You extend the rules you learned in two
+or three dimensions to multiple dimensions, so if a rule works in a bidimensional
+space, it also works in a multiple one. Therefore, all the examples first refer to
+bidimensional examples.
+
+
+
+Computing distances for learning
+An algorithm can learn by using vectors of numbers that use distance measure-
+ments. Often the space implied by your vectors is a metric one that is a space
+whose distances respect certain specific conditions:
+
+
+ »» No negative distances exist, and your distance is zero only when the starting
+     point and ending point coincide (called nonnegativity)
+
+ »» The distance is the same going from a point to another and vice versa (called
+     symmetry)
+
+ »» The distance between an initial point and a final one is always greater than, or
+     at worse the same as, the distance going from the initial to a third point and
+     from there to the final one (called triangle inequality — which means that there
+     are no shortcuts)
+
+
+Distances that measure a metric space are the Euclidean distance, the Manhattan
+distance, and the Chebyshev distance. These are all distances that can apply to
+numeric vectors.
+
+
+Euclidean distance
+The most common is the Euclidean distance, also described as the l2 norm of two
+vectors (you can find a discussion of l1, l2, and linf norms at https://rorasa.
+wordpress.com/2012/05/13/l0-norm-l1-norm-l2-norm-l-infinity-norm/).
+In a bidimensional plane, the Euclidean distance refigures as the straight line
+
+
+
+
+                                        CHAPTER 14 Leveraging Similarity            239
+
+
+[PAGE 254]
+              connecting two points, and you calculate it as the square root of the sum of the
+              squared difference between the elements of two vectors. In the previous plot,
+              the Euclidean distance between points (1,2) and (3,3) can be computed in R as
+              sqrt((1-3)^2+(2-3)^2), which results in a distance of about 2.236.
+
+
+              Manhattan distance
+              Another useful measure is the Manhattan distance (also described as the l1 norm
+              of two vectors). You calculate the Manhattan distance by summing the absolute
+              value of the difference between the elements of the vectors. If the Euclidean dis-
+              tance marks the shortest route, the Manhattan distance marks the longest route,
+              resembling the directions of a taxi moving in a city. (The distance is also known
+              as taxicab or city-block distance.) For instance, the Manhattan distance between
+              points (1,2) and (3,3) is abs(1–3) and abs(2–3), which results in 3.
+
+
+              Chebyshev distance
+              The Chebyshev distance or maximum metric takes the maximum of the absolute
+              difference between the elements of the vectors. It is a distance measure that can
+              represent how a king moves in the game of chess or, in warehouse logistics, the
+              operations required by an overhead crane to move a crate from one place to
+              another. In machine learning, the Chebyshev distance can prove useful when you
+              have many dimensions to consider and most of them are just irrelevant or redun-
+              dant (in Chebyshev, you just pick the one whose absolute difference is the largest).
+              In the example used in previous sections, the distance is simply 2, the max
+              between (1–3) and abs(2–3).
+
+
+
+
+Using Distances to Locate Clusters
+              Working with a well-ordered space, you naturally find similar items next to each
+              other, such as books about the same topic in a library. In a library, similar books
+              stand in the same bookshelf, in the same bookcase, and in the same section.
+              Imagine, for instance, being a librarian who is tasked with gathering all the books
+              on the same topic without any helpful indication of a preexisting index or label.
+              Grouping similar objects or examples in this case is clustering. In machine learn-
+              ing, it is an unsupervised task. It allows you to create labels when no labeling is
+              available, or when creating new labeling empirically is helpful.
+
+              With the library example, a good solution to the lack of an index or labels would
+              be picking books here and there at random, each one located in a different book-
+              case and bookshelf, and then looking for similar books in all directions. You could
+              go as far from the original book as makes sense. In a short time, based on the
+
+
+
+240   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 255]
+books’ locations, you could partition your library into homogeneous areas of
+books around similar topics. After reading a single representative book from each
+area, you could easily and confidently label all the books located there by topic.
+
+Based on this same idea (starting from an example and looking in all directions
+within a given range), an entire series of statistical algorithms, called partition
+algorithms, help you explore data dimensions around starting examples by aggre-
+gating the ones that are similar. Among partition algorithms, K-means is the
+most well known and popular. It usually works out good solutions by leveraging
+the nearness of similar examples in a data space, drawing the boundaries of
+classes, and ultimately recovering any unknown group structure. K means allows
+labeling, summarization, and sometimes a deeper understanding of hidden
+dynamics of data. K-means can help you achieve the following:
+
+
+ »» Labeling examples into separated groups
+ »» Creating new features (the labels of the groups) for use in supervised learning
+     tasks (labels from a cluster analysis are very helpful as new features when
+     learning from text and images)
+
+ »» Grouping anomalous examples into groups of their own, thus helping you to
+     locate them easily
+
+
+K-means is not the only algorithm capable of performing clustering tasks. Clus-
+tering (also known as cluster analysis) has a long history, and algorithms of dif-
+ferent kinds exist for performing it. There are clustering methods that arrange the
+examples into tree-like structures (hierarchical clustering) and others that look
+for parts of the data space where examples are denser (DBScan). Others figure out
+whether any cluster is derivable from certain statistical distributions, such as a
+Gaussian. Among so many choices, K-means has become a very successful algo-
+rithm in machine learning for good reasons:
+
+
+ »» It’s easy and intuitive to understand.
+ »» It can be fast and scales nicely to large amounts of data.
+ »» It does not require keeping too much information in memory.
+ »» Its output is useful as an input to other machine learning algorithms.
+
+
+Checking assumptions and expectations
+K-means relies on assumptions that some people dispute and that you need to
+know about. First, the algorithm assumes that your data has groups called clusters.
+It also assumes that the groups are made of similar examples, with the starting
+example, called the prototype or the centroid, in the center of the cluster. Finally, it
+
+
+                                        CHAPTER 14 Leveraging Similarity           241
+
+
+[PAGE 256]
+              assumes that, in the data space, groups have a rigorously spherical-like shape.
+              Therefore, regretfully, K-means doesn’t allow strange shapes, which can be a
+              weakness of the technique because the real world isn’t always geometrically
+              shaped. These are all theoretical assumptions. (The algorithm can work well when
+              the data meets the conditions; otherwise, you must check the result closely.)
+
+              K-means works with a numeric measure, the Euclidean distance. All your data has
+              to be in the form of a number representing a measure (technically called a metric
+              measure; for instance, everyday metrics measures are meters and kilos). You can’t
+              use variables whose values are assigned arbitrarily; the measure should have some
+              relation to reality. However, even though it’s not ideal, you can use ordinal num-
+              bers (like 1st, 2nd, 3rd, and so on, because they have a measure-like order). You can
+              also use binary variables (1/0), as described in the previous chapter.
+
+              The Euclidean distance is the root of a big sum, so your variables have to be all of
+              the same scale or the variables with the larger range will dominate the distance
+              (and you’ll create clusters on just those variables). The same domination also
+              occurs if some variables are correlated, that is, they share a part of their informa-
+              tive content (variance). Again, you have some variables influencing the result
+              more than others do. One solution is to transform your data before the K-means
+              by statistically standardizing all the variables and transforming them into com-
+              ponents by a dimensionality reduction algorithm such as principal component
+              analysis (PCA), as described in the previous chapter.
+
+              K-means also expects you to already know how many clusters your data contains.
+              However, it isn’t a big problem if you don’t know, because you can guess or try
+              many solutions, starting from the desirable ones. Because the algorithm makes so
+              many theoretical and practical assumptions, it always comes up with a solution
+              (which is why everyone loves it so much). When you work with data with no clusters
+              or ask for the wrong number of clusters, it can provide you with some misleading
+              results. You can distinguish good results from bad ones based on the following:
+
+
+                »» Heuristics: You can measure the quality of the clustering.
+                »» Reproducibility: Random results cannot be replicated.
+                »» Understandability: Absurd solutions are seldom real solutions.
+                »» Usability: You care about how machine learning practically solves problems
+                   and aren’t concerned about its correctness in terms of assumptions.
+
+
+              The K-means algorithm is an unsupervised algorithm, so unless you know the
+              cluster solution beforehand, you don’t have any error to measure in terms of devi-
+              ance or accuracy. After getting a solution, always do a reality check with the clus-
+              tering quality measures to see whether the result is reproducible under different
+              conditions, makes sense, and can help with your problem.
+
+
+
+242   PART 4 Learning from Smart and Big Data

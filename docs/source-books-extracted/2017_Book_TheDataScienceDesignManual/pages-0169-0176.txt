@@ -1,0 +1,353 @@
+[PAGE 169]
+5.8. EXERCISES                                                                        153
+
+       (b) Basketball shots.
+       (c) Party success rates in presidential elections.
+ 5-7. [5] The 2010 American Community Survey estimates that 47.1% of women aged
+      15 years and over are married.
+       (a) Randomly select three women between these ages. What is the probability
+           that the third woman selected is the only one that is married?
+       (b) What is the probability that all three women are married?
+       (c) On average, how many women would you expect to sample before selecting
+           a married woman? What is the standard deviation?
+       (d) If the proportion of married women was actually 30%, how many women
+           would you expect to sample before selecting a married woman? What is
+           the standard deviation?
+       (e) Based on your answers to parts (c) and (d), how does decreasing the prob-
+           ability of an event affect the mean and standard deviation of the wait time
+           until success?
+
+Permutation Tests and P-values
+ 5-8. [5] Prove that the permutation generation algorithm of page 147 generates per-
+      mutations correctly, meaning uniformly at random.
+ 5-9. [5] Obtain data on the heights of m men and w women.
+       (a) Use a t-test to establish the significance of whether the men are on average
+           taller than the women.
+       (b) Perform a permutation test to establish the same thing: whether the men
+           are on average taller than the women.
+
+Implementation Projects
+5-10. [5] In sporting events, good teams tend to come back and win. But is this
+      because they know how to win, or just because after a long-enough game the
+      better team will generally prevail? Experiment with a random coin flip model,
+      where the better team has a probability of p > 0.5 of outplaying the other over
+      a single period.
+      For games of n periods, how often does the better team win, and how often
+      does it come from behind, for a given probability p? How does this compare to
+      statistics from real sports?
+5-11. [8] February 2 is Groundhog Day in the United States, when it is said that six
+      more weeks of winter follows if the groundhog sees its shadow. Taking whether
+      it is sunny on February 2 as a proxy for the groundhog’s input, is there any
+      predictive power to this tradition? Do a study based on weather records, and
+      report the accuracy of the beast’s forecasts along with its statistical significance
+
+Interview Questions
+5-12. [3] What is conditional probability?
+5-13. [3] What is Bayes Theorem? And why is it useful in practice?
+
+
+[PAGE 170]
+154                                     CHAPTER 5. STATISTICAL ANALYSIS
+
+5-14. [8] How would you improve a spam detection algorithm that uses a naive Bayes
+      classifier?
+5-15. [5] A coin is tossed ten times and the results are two tails and eight heads. How
+      can you tell whether the coin is fair? What is the p-value for this result?
+5-16. [8] Now suppose that ten coins are each tossed ten times, for a total of 100
+      tosses. How would you test whether the coins are fair?
+5-17. [8] An ant is placed on an infinitely long twig. The ant can move one step
+      backward or one step forward with the same probability, during discrete time
+      steps. What is the probability that the ant will return to its starting point after
+      2n steps?
+5-18. [5] You are about to get on a plane to Seattle. Should you bring an umbrella?
+      You call three random friends of yours who live there and ask each independently
+      whether it is raining. Each of friends has a 2/3 chance of telling you the truth
+      and a 1/3 chance of lying. All three friends tell you that it is raining. What is
+      the probability that it is actually raining in Seattle?
+
+Kaggle Challenges
+5-19. Decide whether a car bought at an auction is a bad buy.
+      https://www.kaggle.com/c/DontGetKicked
+5-20. Forecast the demand of a product in a given week.
+      https://www.kaggle.com/c/grupo-bimbo-inventory-demand
+5-21. How much rain we will get in the next hour?
+      https://www.kaggle.com/c/how-much-did-it-rain
+
+
+[PAGE 171]
+Chapter 6
+
+Visualizing Data
+
+      At their best, graphics are instruments for reasoning.
+                                              – Edward Tufte
+
+
+Effective data visualization is an important aspect of data science, for at least
+three distinct reasons:
+
+    • Exploratory data analysis: What does your data really look like? Getting
+      a handle on what you are dealing with is the first step of any serious
+      analysis. Plots and visualizations are the best way I know of to do this.
+
+    • Error detection: Did you do something stupid in your analysis? Feeding
+      unvisualized data to any machine learning algorithm is asking for trouble.
+      Problems with outlier points, insufficient cleaning, and erroneous assump-
+      tions reveal themselves immediately when properly visualizing your data.
+      Too often a summary statistic (77.8% accurate!) hides what your model
+      is really doing. Taking a good hard look what you are getting right vs.
+      wrong is the first step to performing better.
+
+    • Communication: Can you present what you have learned effectively to
+      others? Meaningful results become actionable only after they are shared.
+      Your success as a data scientist rests on convincing other people that
+      you know what you are talking about. A picture is worth 1,000 words,
+      especially when you are giving a presentation to a skeptical audience.
+
+    You have probably been making graphs and charts since grade school. Ubiq-
+uitous software makes it easy to create professional-looking images. So what is
+so hard about data visualization?
+    To answer, I offer a parable. A terrible incident during my youth concerned
+an attack on an ice skating champion. A thug hit her on the knee with a stick,
+hoping to knock her out of the upcoming Olympic games. Fortunately, he missed
+the knee, and the skater went on to win the silver medal.
+
+                                             155
+© The Author(s) 2017
+S.S. Skiena, The Data Science Design Manual,
+Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_6
+
+
+[PAGE 172]
+156                                       CHAPTER 6. VISUALIZING DATA
+
+    But upon getting to know his client, the thug’s lawyer came up with an
+interesting defense. This crime, he said, was clearly too complex for his client
+to have conceived on his own. This left an impression on me, for it meant that
+I had underestimated the cognitive capacity necessary to rap someone on the
+leg with a stick.
+    My intended moral here is that many things are more complicated than
+they look. In particular, I speak of the problem of plotting data on a graph to
+capture what it is saying. An amazingly high fraction of the charts I have seen
+in presentations are terrible, either conveying no message or misconveying what
+the data actually showed. Bad charts can have negative value, by leading you
+in the wrong direction.
+    In this section, we will come to understand the principles that make standard
+plot designs work, and show how they can be misleading if not properly used.
+From this experience, we will try to develop your sense of when graphs might
+be lying, and how you can construct better ones.
+
+
+6.1       Exploratory Data Analysis
+The advent of massive data sets is changing in the way science is done. The
+traditional scientific method is hypothesis driven. The researcher formulates a
+theory of how the world works, and then seeks to support or reject this hy-
+pothesis based on data. By contrast, data-driven science starts by assembling a
+substantial data set, and then hunts for patterns that ideally will play the role
+of hypotheses for future analysis.
+    Exploratory data analysis is the search for patterns and trends in a given data
+set. Visualization techniques play an important part in this quest. Looking
+carefully at your data is important for several reasons, including identifying
+mistakes in collection/processing, finding violations of statistical assumptions,
+and suggesting interesting hypotheses.
+    In this section, we will discuss how to go about doing exploratory data
+analysis, and what visualization brings to the table as part of the process.
+
+6.1.1      Confronting a New Data Set
+What should you do when encountering a new data set? This depends somewhat
+upon why you are interested in it in the first place, but the initial steps of
+exploration prove almost application-independent.
+   Here are some basic steps that I encourage doing to get acquainted with any
+new data set, which I illustrate in exploring the body measurement data set
+NHANES, available at https://www.statcrunch.com/app/index.php?dataid=
+1406047. This is tabular data, but the general principles here are applicable to
+a broader class of resources:
+
+      • Answer the basic questions: There are several things you should know
+        about your data set before you even open the file. Ask questions like:
+
+
+[PAGE 173]
+6.1. EXPLORATORY DATA ANALYSIS                                              157
+
+      – Who constructed this data set, when, and why? Understanding how
+        your data was obtained provides clues as to how relevant it is likely
+        to be, and whether we should trust it. It also points us to the right
+        people if we need to know more about the data’s origin or provenance.
+        With a little digging, I discovered that it came from the National
+        Health and Nutrition Examination Survey 2009–2010, and who was
+        responsible for posting it.
+
+      – How big is it? How rich is the data set in terms of the number of fields
+        or columns? How large is it as measured by the number of records or
+        rows? If it is too big to explore easily with interactive tools, extract
+        a small sample and do your initial explorations on that. This data
+        set has 4978 records (2452 men and 2526 women), each with seven
+        data fields plus gender.
+
+      – What do the fields mean? Walk through each of the columns in your
+        data set, and be sure you understand what they are. Which fields are
+        numerical or categorical? What units were the quantities measured
+        in? Which fields are IDs or descriptions, instead of data to com-
+        pute with? A quick review shows that the lengths and weights here
+        were measured using the metric system, in centimeters and kilograms
+        respectively.
+
+
+  • Look for familiar or interpretable records: I find it extremely valuable to
+    get familiar with a few records, to the point where I know their names.
+    Records are generally associated with a person, place, or thing that you
+    already have some knowledge about, so you can put it in context and
+    evaluate the soundness of the data you have on it. But if not, find a
+    few records of special interest to get to know, perhaps the ones with the
+    maximum or minimum values of the most important field.
+
+    If familiar records do not exist, it sometimes pays to create them. A
+    clever developer of a medical records database told me that he had used
+    the top 5000 historical names from Who’s Bigger to serve as patient names
+    while developing the product. This was a much more inspired idea than
+    making up artificial names like “Patient F1253.” They were fun enough
+    to encourage playing with the system, and memorable enough that outlier
+    cases could be flagged and reported: e.g. “There is something seriously
+    wrong with Franz Kafka.”
+
+
+  • Summary statistics: Look at the basic statistics of each column. Tukey’s
+    five number summary is a great start for numerical values, consisting of
+    the extreme values (max and min), plus the median and quartile elements.
+
+    Applied to the components of our height/weight data set, we get:
+
+
+[PAGE 174]
+158                                           CHAPTER 6. VISUALIZING DATA
+
+                                       Min     25%    Median    75%      Max
+                     Age               241     418      584      748      959
+                    Weight             32.4    67.2    78.8      92.6    218.2
+                    Height             140     160      167      175      204
+                  Leg Length           23.7    35.7    38.4       41      55.5
+                  Arm Length           29.5    35.5    37.4      39.4     47.7
+               Arm Circumference       19.5    29.7    32.8      36.1    141.1
+                    Waist              59.1    87.5    97.95    108.3     172
+
+        This is very informative. First, what’s the deal that the median age is 584?
+        Going back to the data, we learn that age is measured in months, meaning
+        the median is 48.67 years. Arm and leg length seem to have about the same
+        median, but leg length has much greater variability. I never knew that.
+        But suddenly I realize that people are more often described as long/short
+        legged than long/short armed, so maybe this is why.
+        For categorical fields, like occupation, the analogous summary would be a
+        report on how many different label types appear in the column, and what
+        the three most popular categories are, with associated frequencies.
+      • Pairwise correlations: A matrix of correlation coefficients between all
+        pairs of columns (or at least the columns against the dependent variables
+        of interest) gives you an inkling of how easy it will be to build a successful
+        model. Ideally, we will have several features which strongly correlate with
+        the outcome, while not strongly correlating with each other. Only one
+        column from a set of perfectly correlated features has any value, because
+        all the other features are completely defined from any single column.
+
+
+                                                         Leg     Arm         Arm
+                        Age      Weight    Height     Length   Length     Circum    Waist
+           Age         1.000
+          Weight       0.017       1.000
+          Height      −0.105       0.443      1.000
+         Leg Len      −0.268       0.238      0.745    1.000
+         Arm Len       0.053       0.583      0.801    0.614     1.000
+         Arm Circ      0.007       0.890      0.226    0.088     0.444      1.000
+          Waist        0.227       0.892      0.181   −0.029     0.402      0.820    1.000
+
+        These pairwise correlations are quite interesting. Why is height negatively
+        correlated with age? The people here are all adults (241 months = 20.1
+        years), so they are all fully grown. But the previous generation was shorter
+        than the people of today. Further, people shrink when they get older, so
+        together this probably explains it. The strong correlation between weight
+        and waist size (0.89) reflects an unfortunate truth about nature.
+      • Class breakdowns: Are there interesting ways to break things down by
+        major categorical variables, like gender or location? Through summary
+
+
+[PAGE 175]
+6.1. EXPLORATORY DATA ANALYSIS                                               159
+
+
+
+
+Figure 6.1: The array of dot plots of variable pairs provides quick insight into
+the distributions of data values and their correlations.
+
+     statistics, you can gauge whether there is a difference among the distribu-
+     tions when conditioned on the category. Look especially where you think
+     there should be differences, based on your understanding of the data and
+     application.
+     The correlations were generally similar by gender, but there were some
+     interesting differences. For example, the correlation between height and
+     weight is stronger for men (0.443) than women (0.297).
+   • Plots of distributions: This chapter focuses on visualization techniques
+     for data. Use the chart types we will discuss in Section 6.3 to eyeball the
+     distributions, looking for patterns and outliers. What is the general shape
+     of each distribution? Should the data be cleaned or transformed to make
+     it more bell-shaped?
+     Figure 6.1 shows the power of a grid of dot plots of different variables. At
+     a glance we see that there are no wild outliers, which pairs are correlated,
+     and the nature of any trend lines. Armed with this single graphic, we are
+     now ready to apply this data set to whatever is the challenge at hand.
+
+6.1.2    Summary Statistics and Anscombe’s Quartet
+There are profound limits to how well you can understand data without visu-
+alization techniques. This is best depicted by Anscombe’s quartet: four two-
+dimensional data sets, each with eleven points and shown in Figure 6.2. All four
+
+
+[PAGE 176]
+160                                           CHAPTER 6. VISUALIZING DATA
+
+                          I              II              III             IV
+                     x        y      x        y      x        y      x        y
+                   10.0     8.04   10.0 9.14       10.0     7.46    8.0     6.58
+                    8.0     6.95    8.0     8.14    8.0     6.77    8.0     5.76
+                   13.0     7.58   13.0 8.74       13.0 12.74       8.0     7.71
+                    9.0     8.81    9.0     8.77    9.0     7.11    8.0     8.84
+                   11.0     8.33   11.0 9.26       11.0     7.81    8.0     8.47
+                   14.0     9.96   14.0 8.10       14.0     8.84    8.0     7.04
+                    6.0     7.24    6.0     6.13    6.0     6.08    8.0     5.25
+                    4.0     4.26    4.0     3.10    4.0     5.39   19.0 12.50
+                   12.0 10.84      12.0 9.31       12.0     8.15    8.0     5.56
+                    7.0     4.82    7.0     7.26    7.0     6.42    8.0     7.91
+                    5.0     5.68    5.0     4.74    5.0     5.73    8.0     6.89
+           Mean     9.0      7.5    9.0      7.5    9.0      7.5    9.0      7.5
+           Var.    10.0     3.75   10.0 3.75       10.0     3.75   10.0     3.75
+           Corr.        0.816          0.816            0.816           0.816
+
+
+Figure 6.2: Four data sets with identical statistical properties. What do they
+look like?
+
+
+data sets have identical means for the x and y values, identical variances for the
+x and y values, and the exact same correlation between the x and y values.
+     These data sets must all be pretty similar, right? Study the numbers for a
+little while so you can get an idea of what they look like.
+     Got it? Now peak at the dot plots of these data sets in Figure 6.3. They all
+look different, and tell substantially different stories. One trends linear, while a
+second looks almost parabolic. Two others are almost perfectly linear modulo
+outliers, but with wildly different slopes.
+     The point here is that you can instantly appreciate these differences with
+a glance at the scatter plot. Even simple visualizations are powerful tools for
+understanding what is going on in a data set. Any sensible data scientist strives
+to take full advantage of visualization techniques.
+
+
+6.1.3       Visualization Tools
+An extensive collection of software tools are available to support visualization.
+Generally speaking, visualization tasks fall into three categories, and the right
+choice of tools depends upon what your mission really is:
+
+      • Exploratory data analysis: Here we seek to perform quick, interactive
+        explorations of a given data set. Spreadsheet programs like Excel and
+        notebook-based programming environments like iPython, R, and Mathe-
+        matica are effective at building the standard plot types. The key here is
+        hiding the complexity, so the plotting routines default to doing something
+        reasonable but can be customized if necessary.

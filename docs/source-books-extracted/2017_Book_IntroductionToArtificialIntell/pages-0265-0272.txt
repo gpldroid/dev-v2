@@ -1,0 +1,415 @@
+[PAGE 265]
+9.2 Hopfield Networks                                                                     253
+
+
+
+
+Fig. 9.7 For ten learned states the network shows chaotic behavior. Even with little noise the
+network converges to the wrong patterns or to artifacts
+
+
+
+
+Fig. 9.8 Comparison between the neural and physical interpretation of the Hopﬁeld model
+
+
+mutually influence each other over their magnetic ﬁelds (see Fig. 9.8). If we
+observe two such spins i and j, they interact over a constant wij and the total energy
+of the system is then
+
+                                           1X
+                                   E¼            wij xi xj :
+                                           2 i;j
+
+By the way, wii ¼ 0 in physics too, because particles have no self-interaction.
+Because physical interactions are symmetric, wij ¼ wji .
+    A physical system in equilibrium takes on a (stable) state of minimal energy and
+thus minimizes E(x, y). If such a system is brought into an arbitrary state, then it
+moves toward a state of minimal energy. The Hopﬁeld dynamics deﬁned in (9.2) on
+page 251 correspond exactly to this principle because it updates the state in each
+iteration such that, of the two states −1 and 1, the one with smaller total energy is
+taken on. The contribution of the neuron i to total energy is
+                                            n
+                                        1 X
+                                         xi    wij xj :
+                                        2 j6¼i
+
+
+[PAGE 266]
+254                                                                   9 Neural Networks
+
+
+If now
+
+                                     n
+                                     X
+                                             wij xj \ 0;
+                                      j6¼i
+
+
+
+then xi ¼ 1 results in a negative contribution to the total energy, and xi ¼ 1 results
+in a positive contribution. For xi ¼ 1, the network takes on a state of lower energy
+than it does for xi ¼ 1. Analogously, we can assert that in the case of
+
+                                     n
+                                     X
+                                             wij xj  0;
+                                      j6¼i
+
+
+
+it must be true that xi ¼ 1.
+    If each individual iteration of the neural dynamics results in a reduction of the
+energy function, then the total energy of the system decreases monotonically with
+time. Because there are only ﬁnitely many states, the network moves in time to a
+state of minimal energy. Now we have the exciting question: what do these minima
+of the energy function mean?
+    As we saw in the pattern recognition experiment, in the case of few learned patterns
+the system converges to one of the learned patterns. The learned patterns represent
+minima of the energy function in the state space. If however too many patterns are
+learned, then the system converges to minima which do not correspond to learned
+patterns. Here we have a transition from an ordered dynamics into a chaotic one.
+    Hopﬁeld and other physicists have investigated exactly this process and have
+shown that there is in fact a phase transition at a critical number of learned patterns.
+If the number of learned patterns exceeds this value, then the system changes from
+the ordered phase into the chaotic.
+    In magnetic physics there is such a transition from the ferromagnetic mode, in
+which all elementary magnets try to orient themselves parallel, to a so-called spin
+glass, in which the spins interact chaotically. A more visualizable example of such a
+physical phase transition is the melting of an ice crystal. The crystal is in a high state
+of order because the H2O molecules are strictly ordered. In liquid water, by contrast,
+the structure of the molecules is dissolved and their positions are more random.
+    In a neural network there is then a phase transition from ordered learning and
+recognition of patterns to chaotic learning in the case of too many patterns, which
+can no longer be recognized for certain. Here we deﬁnitely see parallels to effects
+which we occasionally experienced ourselves.
+    We can understand this phase transition [RMS92] if we bring all neurons into a
+                                 1
+                         Pn q , and insert the learned weights from (9.1) on
+pattern state, for example
+page 250 into the term j¼1; j6¼i wij qj , which is relevant for updating neuron i. This
+results in
+
+
+[PAGE 267]
+9.2 Hopfield Networks                                                                                  255
+
+                                                                                                   !
+          n                    n X
+                                 N                           n                     N
+          X                1   X                         1   X               1 2 X
+                 wij q1j ¼                 qki qkj q1j ¼              q1j    qj þ    qki qkj q1j
+          j¼1
+                          n j¼1 k¼1                     n j¼1                         k¼2
+          j6¼i                 j6¼i                          j6¼i
+                                         n X N
+                                      1X
+                       ¼ q1i þ                 qk qk q1 :
+                                      n j¼1 k¼2 i j j
+                                        j6¼i
+
+
+Here we see the ith component of the input pattern plus a sum with (n − 1)(N −1)
+terms. If these summands are all statistically independent, then we can describe the
+sum by a normally distributed random variable with standard deviation
+                                                                    rﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                1 pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ    N 1
+                                   ðn 1ÞðN 1Þ                                    :
+                                n                                         n
+
+Statistical independence can be achieved, for example, with uncorrelated random
+patterns. The sum then generates noise which is not disruptive as long as N  n,
+which means that the number of learned patterns stays much smaller than the
+number of neurons. If, however, N  n, then the influence of the noise becomes as
+large as the pattern and the network reacts chaotically. A more exact calculation of
+the phase transition gives N ¼ 0:146 n as the critical point. Applied to our example,
+this means that for 100 neurons, up to 14 patterns can be saved. Since the patterns
+in the example however are strongly correlated, the critical value is much lower,
+evidently between 0.04 and 0.1. Even a value of 0.146 is much lower than the
+storage capacity of a traditional memory list (Exercise 9.3 on page 286).
+    Hopﬁeld networks in the presented form only work well when patterns with
+roughly 50% 1-bits are learned. If the bits are very asymmetrically distributed, then
+the neurons must be equipped with a threshold [Roj96]. In physics this is analogous
+to the application of an outer magnetic ﬁeld, which also brings about an asymmetry
+of the spin 1/2 and the spin −1/2 states.
+
+
+9.2.3 Summary and Outlook
+
+Through its biological plausibility, the well understood mathematical model, and
+above all through the impressive simulations in pattern recognition, the Hopﬁeld
+model contributed to a wave of excitement about neural networks and to the rise of
+neuroinformatics as an important branch of AI.2 Subsequently many further net-
+work models were developed. On one hand, networks without back-couplings were
+investigated because their dynamics is signiﬁcantly easier to understand than
+recurrent Hopﬁeld networks. On the other hand, attempts were made to improve the
+storage capacity of the networks, which we will go into in the next section.
+
+
+2
+Even the author was taken up by this wave, which carried him from physics into AI in 1987.
+
+
+[PAGE 268]
+256                                                                 9 Neural Networks
+
+   A special problem of many neural models was already evident in the Hopﬁeld
+model. Even if there is a guarantee of convergence, it is not certain whether the
+network will converge to a learned state or get stuck at a local minimum. The
+Boltzmann machine, with continuous activation values and a probabilistic update
+rule for its network dynamics, was developed as an attempt to solve this problem.
+Using a “temperature” parameter, we can vary the amount of random state
+changes and thus attempt to escape local minima, with the goal of ﬁnding a stable
+global minimum. This algorithm is called “simulated annealing”. Annealing is a
+process of heat treating metals with the goal of making the metal stronger and
+more “stable”.
+   The Hopﬁeld model carries out a search for a minimum of the energy function in
+the space of activation values. It thereby ﬁnds the pattern saved in the weights, and
+which is thus represented in the energy function. The Hopﬁeld dynamics can also
+be applied to other energy functions, as long as the weight matrix is symmetric and
+the diagonal elements are zero. This was successfully demonstrated by Hopﬁeld
+and Tank on the traveling salesman problem [HT85, Zel94]. The task here is, given
+n cities and their distance matrix, to ﬁnd the shortest round trip that visits each city
+exactly once.
+
+
+
+
+9.3    Neural Associative Memory
+
+A traditional list memory can in the simplest case be a text ﬁle in which strings of
+digits are saved line by line. If the ﬁle is sorted by line, then the search for an
+element can be done very quickly in logarithmic time, even for very large ﬁles.
+    List memory can also be used to create mappings, however. For example, a
+telephone book is a mapping from the set of all entered names to the set of all
+telephone numbers. This mapping is implemented as a simple table, typically saved
+in a database.
+    Access control to a building using facial recognition is a similar task. Here we
+could also use a database in which a photo of every person is saved together with
+the person’s name and possibly other data. The camera at the entrance then takes a
+picture of the person and searches the database for an identical photo. If the photo is
+found, then the person is identiﬁed and gets access to the building. However, a
+building with such a control system would not get many visitors because the
+probability that the current photo matches the saved photo exactly is very small.
+    In this case it is not enough to just save the photo in a table. Rather, what we
+want is associative memory, which is capable of not only assigning the right name
+to the photo, but also to any of a potentially inﬁnite set of “similar” photos.
+A function for ﬁnding similarity should be generated from a ﬁnite set of training
+data, namely the saved photos labeled with the names. A simple approach for this is
+the nearest neighbor method introduced in Sect. 8.3. During learning, all of the
+photos are simply saved.
+
+
+[PAGE 269]
+9.3 Neural Associative Memory                                                                257
+
+   To apply this function, the photo most similar to the current one must be found
+in the database. For a database with many high-resolution photos, this process,
+depending on the distance metric used, can require very long computation times and
+thus cannot be implemented in this simple form. Therefore, instead of such a lazy
+algorithm, we will prefer one which transfers the data into a function which then
+creates a very fast association when it is applied.
+   Finding a suitable distance metric presents a further problem. We would like a
+person to be recognized even if the person’s face appears in another place on the
+photo (translation), or if it is smaller, larger, or even rotated. The viewing angle and
+lighting might also vary.
+   This is where neural networks show their strengths. Without requiring the
+developer to think about a suitable similarity metric, they still deliver good results.
+We will introduce two of the simplest associative memory models and begin with a
+model by Teuvo Kohonen, one of the pioneers in this area.
+   The Hopﬁeld model presented in the previous chapter would be too difﬁcult to
+use for two reasons. First, it is only an auto-associative memory, that is, an
+approximately identical mapping which maps similar objects to the learned original.
+Second, the complex recurrent dynamics is often difﬁcult to manage in practice.
+Therefore we will now look at simple two-layer feedforward networks.
+
+
+
+9.3.1 Correlation Matrix Memory
+
+In [Koh72] Kohonen introduced an associative memory model based on elementary
+linear algebra. This maps query vectors x 2 ℝn to result vectors y 2 ℝm. We are
+looking for a matrix W which correctly maps out of a set of training data
+
+
+                                T ¼ fðq1 ; t1 Þ; . . . ; ðqN ; t N Þg
+
+with N query-response pairs all query vectors to their responses.3 That is, for p ¼ 1,
+… , N it must be the case that
+
+                                          t p ¼ W  q p;                                   ð9:3Þ
+
+or
+
+                                                 n
+                                                 X
+                                        t pi ¼         wij q pj :                          ð9:4Þ
+                                                 j¼1
+
+
+
+
+3
+ For a clear differentiation between training data and other values of a neuron, in the following
+discussion we will refer to the query vector as q and the desired response as t (target).
+
+
+[PAGE 270]
+258                                                                                       9 Neural Networks
+
+Fig. 9.9 Representation of
+the Kohonen associative
+memory as a two-layer neural
+network
+
+
+
+
+To calculate the matrix elements wij , the rule
+
+                                                    N
+                                                    X
+                                            wij ¼           q pj t pi                                      ð9:5Þ
+                                                     p¼1
+
+
+is used. These two linear equations can be simply understood as a neural network if
+we deﬁne, as in Fig. 9.9, a two-layer network with q as the input layer and t as the
+output layer. The neurons of the output layer have a linear activation function, and
+(9.5) is used as the learning rule, which corresponds exactly to the Hebb rule.
+    Before we show that the network recognizes the training data, we need the
+following deﬁnition:
+
+   Deﬁnition 9.1 Two vectors x and y are called orthonormal if
+                                                   (
+                                                       1     if x ¼ y;
+                                        xT  y ¼
+                                                       0     else.
+
+
+
+Thus
+
+
+   Theorem 9.1 If all N query vectors q p in the training data are orthonormal,
+   then every vector q p is mapped to the target vector t p by multiplication with
+   the matrix W from (9.5).
+
+
+Proof: We substitute (9.5) into (9.4) on page 257 and obtain
+
+                      n
+                      X                   n X
+                                          X N                           n 
+                                                                        X                N
+                                                                                         X             
+       ðW  qp Þi ¼         wij q pj ¼              qrj tir qpj ¼          qpj qpj tip þ   qrj qpj tir
+                      j¼1                 j¼1 r¼1                       j¼1               r¼1
+                                                                                          r6¼p
+                         n
+                         X           N
+                                     X     n
+                                           X
+                  ¼tip     qpj qpj þ   tir   qrj qpj ¼ tip
+                         j¼1               r¼1      j¼1
+                         |ﬄﬄﬄﬄ{zﬄﬄﬄﬄ}      r6¼p    |ﬄﬄﬄﬄ{zﬄﬄﬄﬄ}
+                             ¼1                        ¼0                                          h
+
+
+[PAGE 271]
+9.3 Neural Associative Memory                                                          259
+
+
+    Thus, if the query vectors are orthonormal, all patterns will be correctly
+mapped to the respective targets. However, orthonormality is too strong a
+restriction. In Sect. 9.4 we will present an approach that overcomes this
+limitation.
+    Since linear mappings are continuous and injective, we know that the mapping
+from query vectors to target vectors preserves similarity. Similar queries are thus
+mapped to similar targets due to the continuity. At the same time we know,
+however, that different queries are mapped to different targets. If the network was
+trained to map faces to names and if the name Henry is assigned to a face, then we
+are sure that for the input of a similar face, an output similar to “Henry” will be
+produced, but “Henry” itself is guaranteed not to be calculated. If the output can be
+interpreted as a string, then, for example, it could be “Genry” or “Gfnry”. To arrive
+at the most similar learned case, Kohonen uses a binary coding for the output
+neuron. The calculated result of a query is rounded if its value is not zero or one.
+Even then we have no guarantee that we will hit the target vector. Alternatively, we
+could add a subsequent mapping of the calculated answer to the learned target
+vector with the smallest distance.
+
+
+9.3.2 The Binary Hebb Rule
+
+In the context of associative memory, the so-called binary Hebb rule was suggested.
+It requires that the pattern is binary-encoded. This means that for all patterns qp 2
+{0, 1}n and tp 2 {0, 1}m. Furthermore, the summation from (9.5) on page 258 is
+replaced by a simple logical OR and we obtain the binary Hebb rule
+
+                                             N
+                                             _
+                                     wij ¼         q pj t pi :                      ð9:10Þ
+                                             p¼1
+
+
+The weight matrix is thus also binary, and a matrix element wij is equal to one if and
+only if at least one of the entries q1j ti1 ; . . . ; qNj tiN is not zero. All other matrix
+elements are zero. We are tempted to believe that a lot of information is lost here
+during learning because, when a matrix element takes on the value 1 once, it cannot
+be changed by additional patterns. Figure 9.10 on page 260 shows how the matrix
+is ﬁlled with ones for an example with n ¼ 10; m ¼ 6 after learning three pairs.
+   To retrieve the saved patterns we simply multiply a query vector q by the matrix
+and look at the result Wq. We test this on the example and get Fig. 9.11 on page 260.
+   We see that in the target vector on the right side there is the value 3 in the place
+where the learned target vector had a one. The correct results would be obtained by
+setting a threshold value of 3. In the general case we choose the number of ones in
+the query vector as the threshold. Each output neuron thus works like a perceptron,
+albeit with a variable threshold.
+   As long as the weight matrix is sparse, this algorithm performs well. However, if
+many different patterns are saved, the matrix becomes more and more dense. In the
+
+
+[PAGE 272]
+260                                                                  9 Neural Networks
+
+Fig. 9.10 The matrix
+W after saving three pairs
+(q1, t1), (q2, t2), (q3, t3).
+Empty ﬁelds correspond to
+the value 0
+
+
+
+
+Fig. 9.11 Calculation of the
+product Wq1, Wq2, Wq3
+
+
+
+
+extreme case it contains only ones. Then, after setting the threshold, all answers
+would consist of just ones and would no longer contain any information.
+   This case rarely occurs as long as the number of bits saved in the matrix does not
+become too large. The matrix has a size of m n elements. A pair to be saved has
+m + n bits. One can show [Pal80] that the number of memorizable patterns Nmax is
+determined by the following condition:
+
+                                       number of storable bits
+                            a¼
+                                  number of binary matrix elements
+                                                                                ð9:11Þ
+                                  ðm þ nÞNmax
+                                ¼              ln 2  0:69:
+                                      mn
+   For a list memory we have a ¼ 1. Associative memory with the binary Hebb rule
+has a maximum memory efﬁciency of a ¼ 0:69 compared to a ¼ 0:72 for Kohonen
+associative memory and a ¼ 0:292 for Hopﬁeld networks [Pal80, Pal91]. The
+memory capacity of the binary Hebb rule is thus surprisingly high in comparison to
+the Kohonen model with continuous neurons.
+   It is obvious that such memory becomes “full” less quickly when the query and
+target vectors are sparsely populated with ones. This is not the only reason why the
+encoding of input and output for associative memories—as also for other neural
+networks—is very important for good performance. We will now demonstrate this
+on an application of this memory with suitably chosen encodings of input and
+output.

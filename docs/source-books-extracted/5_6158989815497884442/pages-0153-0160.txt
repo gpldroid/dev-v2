@@ -1,0 +1,298 @@
+[PAGE 153]
+Characteristic           SAS                           Stata                           SPSS
+
+Statistical Analysis     Support for most major        Support for many major          Support for most major
+                         forms of statistical          forms of statistical analysis   forms of statistical analysis
+                         analysis including:           including: regression,          including: regression,
+                         regression, logistic          logistic regression, survival   logistic regression, survival
+                         regression, survival          analysis, analysis of           analysis, analysis of
+                         analysis, analysis of         variance, factor analysis,      variance, factor analysis,
+                         variance, factor analysis,    and some                        and multivariate analysis
+                         and multivariate analysis     multivariate analysis
+
+Graphics                 Considered one of the         Considered one of the           Moderately powerful
+                         most powerful but             most powerful and               graphics using a
+                         difficult-to-learn graphics   easiest-to-learn graphic        point-and-click interface,
+                         environments                  environments, but lacks         but the command syntax
+                                                       some graphics editing           language is incomplete
+                                                       functionality                   and hard to learn
+
+Target Audience          Power users                   A combination of power          Novice and
+                                                       and intermediate users          intermediate users
+
+
+
+
+                       REDUCING WORKLOAD WITH
+                       FRAMEWORKS AND TOOLS
+                       A framework is a kind of environment. Using a framework means using a general-­
+                       purpose software environment to produce specific results by modifying the framework
+                       in some way. A framework lets you focus more on the problem domain rather than the
+                       underlying code. Machine learning frameworks address specific problems without
+                       having to know as much about programming.
+
+                       Tools enable you to work more quickly by performing common tasks for you. Some
+                       tools work inside frameworks to boost the ability of developers to make modifications
+                       using a common programming paradigm. Here are some machine learning frame-
+                       works and tools you need to know about:
+
+
+                       • Apache Singa: This is a deep learning framework used extensively for natural lan-
+                          guage processing and image recognition. The main benefits of this framework are
+                          that it provides a simple programming model and can work across a cluster of
+                          machines. The main problem with this product is that it can work slowly and may
+                          be overkill for some problems.
+
+                       • Apache Spark MLlib: This is the Apache Spark’s scalable machine learning library
+                          and is now part of the Spark ecosystem of products; however, it was originally an
+                          independent contribution from AMPLab, U.C. Berkeley. The main benefit of this
+                          framework is that it learns extremely fast from data. The main issue is that R and
+
+                                                                                                          (continued)
+
+
+                                              CHAPTER 8 Exploring Other Machine Learning Tools                  139
+
+
+[PAGE 154]
+(continued)
+
+                    Python provide a larger list of implemented algorithms, yet it’s steadily growing.
+                    This framework offers a relatively large library of premade solutions.
+
+                  • Caffe: You use Caffe when expression, speed, and modularity are the prime consid-
+                    erations for a deep learning framework to use for vision tasks and generally learn-
+                    ing from images, thanks to its pretrained CaffeNet neural network. The developers
+                    used C++ for the underlying code, which means that if you don’t understand C++,
+                    making modifications is nearly impossible, but at least it has Python and MATLAB
+                    interfaces. However, you can perform deep learning tasks incredibly fast using this
+                    framework. (You can process 600 million images a day using a single GPU.)
+
+                  • Google TensorFlow: This framework relies on data flow graphs that define how a
+                    series of deep learning algorithms process data batches (tensors). The graphs trace
+                    the flows (movements) of data through the system. You use this framework for
+                    complex data processing using C++ or Python on CPUs or GPUs. The main disad-
+                    vantages of this framework are that it requires a lot of processing power and a
+                    strong knowledge of neural networks. The advantages are that it can handle even
+                    complex machine learning problems, and modifying the flows to test different
+                    ­solutions is relatively easy.
+
+                  • Oxdata H2O: These libraries offer prepackaged routines that you use to perform
+                    machine learning tasks. The H2O library provides algorithms specifically geared to
+                    meet business needs. It can directly access any Hadoop Distributed File Store
+                    (HDFS) using Java, Python, R, and Scala.
+
+                  • Nervana Neon: One of the directions that machine learning is taking is the use of
+                    custom hardware and software to perform learning tasks. Neon is an example of a
+                    framework that can use CPUs, GPUs, or the custom Nervana hardware to perform
+                    machine learning tasks. This framework relies mostly on Python code with a few
+                    pieces in C++ to help improve processing speed. The main advantage is that you
+                    have access to a broader range of processing hardware than any other open source
+                    offering at the time of this writing. The main disadvantage is that it does have a
+                    higher-than-usual learning curve.
+
+                  • Shogun: One of the oldest and most common libraries is Shogun. You can use it
+                    with all sorts of languages: C++, Java, Python, C#, Ruby, R, Lua, Octave, and Matlab.
+
+
+
+
+Learning in Academia with Weka
+                  Weka (http://www.cs.waikato.ac.nz/ml/weka/ and https://sourceforge.
+                  net/projects/weka/) is a collection of machine learning algorithms written in
+                  Java and developed at the University of Waikato, New Zealand. The main purpose
+                  of Weka is to perform data-mining tasks, and initially, schools used it as a
+
+
+
+
+140      PART 2 Preparing Your Learning Tools
+
+
+[PAGE 155]
+       learning tool. Now the tool is included as part of the Pentaho business intelligence
+       suite where Weka is used for business intelligence. You can use it for
+
+
+        »» Association rules
+        »» Attribute selection
+        »» Clustering
+        »» Data preprocessing
+        »» Data classification
+        »» Data visualization
+        »» Regression analysis
+        »» Workflow analysis
+       The reasons that Weka works especially well in schools is that the Java code runs
+       on nearly any platform and you can download Weka free. You can apply Weka
+       algorithms directly to a dataset or use Weka within your own Java code, making
+       the environment extremely flexible. The one downside of Weka is that it tends not
+       to work well on really large datasets. To use Weka, you must also install an
+       ­appropriate version of Java on your system (see http://www.cs.waikato.ac.nz/
+        ml/weka/requirements.html). You can use Weka with any DBMS that Java or a
+        third-party Java add-on product supports through Java Database Connectivity
+        (JDBC), so you have a wide selection of data sources from which to choose.
+
+
+
+
+Accessing Complex Algorithms
+Easily Using LIBSVM
+       Chapter 17 helps you discover the wonders of support vector machines (SVMs).
+       LIBSVM (https://www.csie.ntu.edu.tw/~cjlin/libsvm/) is a library of SVMs
+       that you can use to perform tasks such as the following:
+
+
+        »» Cross-validation for model selection
+        »» Probability estimates
+        »» Modeling unbalanced data
+        »» Multiclass classification
+
+
+
+                           CHAPTER 8 Exploring Other Machine Learning Tools            141
+
+
+[PAGE 156]
+               An advantage of LIBSVM is that it relies on extensions to provide various types of
+               support. Consequently, you have access to LIBSVM through a huge number of
+               languages: Python, R, MATLAB, Perl, Ruby, Weka, Common LISP, CLISP, Haskell,
+               OCaml, LabVIEW, PHP, C# .NET, and CUDA. Supporters have also created a wealth
+               of tools for the library, including an easy script interface for users who know
+               nothing about SVM. (You need Python and gnuplot installed to obtain easy script
+               support.)
+
+               If you scroll halfway down the support page, you can find the Graphic Interface
+               section, where you can see LIBSVM in action. The example program is a Java
+               applet that lets you create data points and then use LIBSVM to interact with them.
+               The demonstration lets you try many LIBSVM features visually without actually
+               spending time to write code. This applet makes LIBSVM one of the easiest prod-
+               ucts to try.
+
+
+
+
+Running As Fast As Light with
+Vowpal Wabbit
+               Chapter 12 discusses simple learners, which can be effective, but also quite slow.
+               You then work with increasingly complex learners as the book progresses until
+               Chapter 18, where you work with ensembles of learners. The point is that machine
+               learning can be quite computationally intensive, so finding ways to speed up
+               the analysis is important. That’s where Vowpal Wabbit (https://github.com/
+               JohnLangford/vowpal_wabbit/wiki) comes into play. This open source software
+               is all about building fast learners so that you can obtain answers quickly, by
+               accessing data directly, example by example (online learning). Initially developed
+               at Yahoo Labs, it is currently a Microsoft Research project.
+
+               Vowpal Wabbit relies on sparse gradient descent (initially discussed in Chapter 10,
+               but in more depth in Chapters 15 and 18) to perform its work. This is a C++ lan-
+               guage product and you must install the Boost library (http://www.boost.org/) to
+               use it. However, it does support a Python interface (http://nbviewer.jupyter.
+               org/github/hal3/vowpal_wabbit/blob/master/python/Learning_to_Search.
+               ipynb). Among the other things, this product helps you perform tasks such as
+               feature hashing, multiclass/multilabel classification, matrix factorization, and
+               active learning. Active learning is a kind of interactive learning from data in which
+               the algorithm requires certain kinds of examples to approximate the target
+               function.
+
+
+
+
+142   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 157]
+Visualizing with Knime and RapidMiner
+       Humans have a terrible time visualizing abstract data, and sometimes machine
+       learning output becomes extremely abstract. That’s why many of the examples in
+       this book feature graphic output so that you can visualize how the data actually
+       appears. Most of the products described in this chapter provide some sort of
+       graphic output. However, Knime (https://www.knime.org/) and RapidMiner
+       (https://rapidminer.com/) excel at the task by helping you to easily produce
+       high-quality graphics. Their use for various kinds of data mining tasks also dis-
+       tinguishes both of these products from other products.
+
+       The pharmaceutical industry relies heavily on Knime to perform both machine
+       learning and data-mining tasks by relying on data flows (pipelines) similar in
+       function to the ensembles of learners discussed in Chapter 18. The use of a GUI
+       makes Knime relatively easy to learn. In fact, Knime relies on one of the most
+       popular GUIs available today, Eclipse (https://eclipse.org/), which is also used
+       to support a large number of programming languages, such as Java, C/C++,
+       J­avaScript, and PHP (among many others available through plug-ins). It also
+        integrates well with both Weka and LIBSVM (both of which appear in earlier sec-
+        tions of the chapter), so ease of use doesn’t come at the loss of functionality.
+
+       RapidMiner caters more to the needs of business, which uses it for machine learn-
+       ing, data mining, text mining, predictive analytics, and business analytics needs. In
+       contrast to many products described in this chapter, RapidMiner relies on a client/
+       server model, in which the server appears as a cloud-based Software-as-a-Service
+       (SAAS) option. This means that a business can test the environment without mak-
+       ing a huge initial investment in either software or hardware. RapidMiner works
+       with both R and Python. Companies such as eBay, Intel, PepsiCo, and Kraft Foods
+       currently use RapidMiner for various needs.
+
+       A distinguishing characteristic of both these products is that they rely on the
+       Extract, Transform, Load (ETL) model. In this model, the process first extracts all
+       the data needed from various sources, transforms that data into a common ­format,
+       and then loads the transformed data into a database for analysis. This process
+       appears in Chapter 13 as part of the data preprocessing requirement. However, you
+       can find a succinct overview of the process at https://docs.oracle.com/cd/
+       B19306_01/server.102/b14223/ettover.htm.
+
+
+
+
+                           CHAPTER 8 Exploring Other Machine Learning Tools            143
+
+
+[PAGE 158]
+Dealing with Massive Data by Using Spark
+               Even though most of the examples in this book rely on small datasets (simply to
+               avoid hiding techniques by using too much data), the real world relies heavily on
+               huge datasets. Imagine trying to wend your way through the enormous data gen-
+               erated just by the sales made by Amazon.com every day. The point is that you need
+               products that help you manage these huge datasets in a manner that makes them
+               easier to work with and faster to process. This is where Spark (http://spark.
+               apache.org/) comes in. It relies on a clustering technique initially mentioned in
+               Chapter 10 and explained more fully in Chapter 14.
+
+               The emphasis of Spark is speed. When you visit the site, you’re greeted by statistics,
+               such as Spark’s capability to process data a hundred times faster than other prod-
+               ucts, such as Hadoop (http://hadoop.apache.org/) MapReduce (see the tutorial at
+               https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/
+               hadoop-mapreduce-client-core/MapReduceTutorial.html) in memory. However,
+               Spark also offers flexibility in that it works with Java, Scala, Python, and R, and it
+               runs on any platform that supports Apache. You can even run Spark in the cloud if
+               you want.
+
+               Spark works with huge datasets, which means that you need to know program-
+               ming languages, database management, and other developer techniques to use it.
+               This means that the Spark learning curve can be quite high, and you need to
+               ­provide time for developers on your team to learn it. The simple examples at
+                http://spark.apache.org/examples.html give you some ideas of just what is
+                involved. Notice that all the examples include some level of coding, so you really
+                do need to have programming skills to use this option.
+
+
+
+
+144   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 159]
+3
+Getting Started
+with the
+Math Basics
+
+
+[PAGE 160]
+IN THIS PART . . .
+
+Understanding the math used in machine learning
+
+Considering the essentials of machine learning
+functionality
+
+Ensuring that you get the right results
+
+Performing tasks with simple learners

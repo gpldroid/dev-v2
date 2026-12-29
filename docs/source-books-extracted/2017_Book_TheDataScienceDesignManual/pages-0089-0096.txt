@@ -1,0 +1,400 @@
+[PAGE 89]
+72                                           CHAPTER 3. DATA MUNGING
+
+in either single period. Thus we had to match all the names in the full before
+identifying who were the top 100,000 scientists.
+    Figure 3.3 shows our final distribution of authors, which matches the pla-
+tonic ideal of what we expected the distribution to be. Don’t be too quick to
+rationalize away how your data looks coming out of the computer. My collabo-
+rators were at one point ready to write off the 2002 bump as due to increases in
+research funding or the creation of new scientific journals. Always be suspicious
+of whether your data is clean enough to trust.
+
+3.3.2     Data Compatibility
+We say that a comparison of two items is “apples to apples” when it is fair com-
+parison, that the items involved are similar enough that they can be meaning-
+fully stood up against each other. In contrast, “apples to oranges” comparisons
+are ultimately meaningless. For example:
+
+     • It makes no sense to compare weights of 123.5 against 78.9, when one is
+       in pounds and the other is in kilograms.
+
+     • It makes no sense to directly compare the movie gross of Gone with the
+       Wind against that of Avatar, because 1939 dollars are 15.43 times more
+       valuable than 2009 dollars.
+
+     • It makes no sense to compare the price of gold at noon today in New York
+       and London, because the time zones are five hours off, and the prices
+       affected by intervening events.
+
+     • It makes no sense to compare the stock price of Microsoft on February 17,
+       2003 to that of February 18, 2003, because the intervening 2-for-1 stock
+       split cut the price in half, but reflects no change in real value.
+
+   These types of data comparability issues arise whenever data sets are merged.
+Here I hope to show you how insidious such comparability issues can be, to
+sensitize you as to why you need to be aware of them. Further, for certain
+important classes of conversions I point to ways to deal with them.
+
+ Take-Home Lesson: Review the meaning of each of the fields in any data set
+ you work with. If you do not understand what’s in there down to the units of
+ measurement, there is no sensible way you can use it.
+
+
+
+Unit Conversions
+Quantifying observations in physical systems requires standard units of measure-
+ment. Unfortunately there exist many functionally equivalent but incompatible
+systems of measurement. My 12-year old daughter and I both weigh about 70,
+but one of us is in pounds and the other in kilograms.
+
+
+[PAGE 90]
+3.3. CLEANING DATA                                                             73
+
+    Disastrous things like rocket explosions happen when measurements are en-
+tered into computer systems using the wrong units of measurement. In par-
+ticular, NASA lost the $125 million Mars Climate Orbiter space mission on
+September 23, 1999 due to a metric-to-English conversion issue.
+    Such problems are best addressed by selecting a single system of measure-
+ments and sticking to it. The metric system offers several advantages over the
+traditional English system. In particular, individual measurements are naturally
+expressed as single decimal quantities (like 3.28 meters) instead of incomparable
+pairs of quantities (5 feet, 8 inches). This same issue arises in measuring angles
+(radians vs. degrees/seconds) and weight (kilograms vs. pounds/oz).
+    Sticking to the metric system does not by itself solve all comparability is-
+sues, since there is nothing to prevent you from mixing heights in meters and
+centimeters. But it is a good start.
+    How can you defend yourself against incompatible units when merging data
+sets? Vigilance has to be your main weapon. Make sure that you know the
+intended units for each numerical column in your data set, and verify compat-
+ibility when merging. Any column which does not have an associated unit or
+object type should immediately be suspect.
+    When merging records from diverse sources, it is an excellent practice to
+create a new “origin” or “source” field to identify where each record came from.
+This provides at least the hope that unit conversion mistakes can be corrected
+later, by systematically operating on the records from the problematic source.
+    A partially-automated procedure to detect such problems can be devised
+from statistical significance testing, to be discussed in Section 5.3. Suppose we
+were to plot the frequencies of human heights in a merged data set of English
+(feet) and metric (meter) measurements. We would see one peak in the distri-
+bution around 1.8 and a second around 5.5. The existence of multiple peaks in a
+distribution should make us suspicious. The p-value resulting from significance
+testing on the two input populations provides a rigorous measurement of the
+degree to which our suspicions are validated.
+
+Numerical Representation Conversions
+Numerical features are the easiest to incorporate into mathematical models.
+Indeed, certain machine learning algorithms such as linear regression and sup-
+port vector machines work only with numerically-coded data. But even turning
+numbers into numbers can be a subtle problem. Numerical fields might be rep-
+resented in different ways: as integers (123), as decimals (123.5), or even as
+fractions (123 1/2). Numbers can even be represented as text, requiring the
+conversion from “ten million” to 10000000 for numerical processing.
+    Numerical representation issues can take credit for destroying another rocket
+ship. An Ariane 5 rocket launched at a cost of $500 million on June 4, 1996
+exploded forty seconds after lift-off, with the cause ultimately ascribed to an
+unsuccessful conversion of a 64-bit floating point number to a 16-bit integer.
+    The distinction between integers and floating point (real) numbers is impor-
+tant to maintain. Integers are counting numbers: quantities which are really
+
+
+[PAGE 91]
+74                                            CHAPTER 3. DATA MUNGING
+
+discrete should be represented as integers. Physically measured quantities are
+never precisely quantified, because we live in a continuous world. Thus all mea-
+surements should be reported as real numbers. Integer approximations of real
+numbers are sometimes used in a misbegotten attempt to save space. Don’t do
+this: the quantification effects of rounding or truncation introduces artifacts.
+    In one particularly clumsy data set we encountered, baby weights were rep-
+resented as two integer fields (pounds and the remaining ounces). Much better
+would have been to combine them into a single decimal quantity.
+
+Name Unification
+Integrating records from two distinct data sets requires them to share a common
+key field. Names are frequently used as key fields, but they are often reported
+inconsistently. Is José the same fellow as Jose? Such diacritic marks are banned
+from the official birth records of several U.S. states, in an aggressive attempt to
+force them to be consistent.
+    As another case in point, databases show my publications as authored by the
+Cartesian product of my first (Steve, Steven, or S.), middle (Sol, S., or blank),
+and last (Skiena) names, allowing for nine different variations. And things get
+worse if we include misspellings. I can find myself on Google with a first name
+of Stephen and last names of Skienna and Skeina.
+    Unifying records by key is a very ugly problem, which doesn’t have a magic
+bullet. This is exactly why ID numbers were invented, so use them as keys if
+you possibly can.
+    The best general technique is unification: doing simple text transformations
+to reduce each name to a single canonical version. Converting all strings to
+lower case increases the number of (usually correct) collisions. Eliminating
+middle names or at least reducing them to an abbreviation creates even more
+name matches/collisions, as does mapping first names to canonical versions (like
+turning all Steves into Stevens).
+    Any such transformation runs the risk of creating Frankenstein-people, single
+records assembled from multiple bodies. Applications differ in whether the
+greater danger lies in merging too aggressively or too timidly. Figure out where
+your task sits on this spectrum and act accordingly.
+    An important concern in merging data sets is character code unification.
+Characters in text strings are assigned numerical representations, with the map-
+ping between symbols and number governed by the character code standard.
+Unfortunately, there are several different character code standards in common
+usage, meaning that what you scrape from a webpage might not be in the same
+character code as assumed by the system which will process it.
+    Historically, the good old 7-bit ASCII code standard was expanded to the
+8-bit IS0 8859-1 Latin alphabet code, which adds characters and punctuation
+marks from several European languages. UTF-8 is an encoding of all Unicode
+characters using variable numbers of 8-bit blocks, which is backwards compatible
+with ASCII. It is the dominant encoding for web-pages, although other systems
+remain in use.
+
+
+[PAGE 92]
+3.3. CLEANING DATA                                                               75
+
+    Correctly unifying character codes after merging is pretty much impossible.
+You must have the discipline to pick a single code as a standard, and check the
+encoding of each input file on preprocessing, converting it to the target before
+further work.
+
+
+Time/Date Unification
+
+Data/time stamps are used to infer the relative order of events, and group events
+by relative simultaneity. Integrating event data from multiple sources requires
+careful cleaning to ensure meaningful results.
+    First let us consider issues in measuring time. The clocks from two computers
+never exactly agree, so precisely aligning logs from different systems requires a
+mix of work and guesswork. There are also time zone issues when dealing with
+data from different regions, as well as diversities in local rules governing changes
+in daylight saving time.
+    The right answer here is to align all time measurements to Coordinated Uni-
+versal Time (UTC), a modern standard subsuming the traditional Greenwich
+Mean Time (GMT). A related standard is UNIX time, which reports an event’s
+precise time in terms of the number of elapsed seconds since 00:00:00 UTC on
+Thursday, January 1, 1970.
+    The Gregorian calendar is common throughout the technology world, al-
+though many other calendar systems are in use in different countries. Subtle
+algorithms must be used to convert between calendar systems, as described in
+[RD01]. A bigger problem for date alignment concerns the proper interpretation
+of time zones and the international date line.
+    Time series unification is often complicated by the nature of the business
+calendar. Financial markets are closed on weekends and holidays, making for
+questions of interpretation when you are correlating, say, stock prices to local
+temperature. What is the right moment over the weekend to measure tempera-
+ture, so as to be consistent with other days of the week? Languages like Python
+contain extensive libraries to deal with financial time series data to get issues
+like this correct. Similar issues arise with monthly data, because months (and
+even years) have different lengths.
+
+
+Financial Unification
+
+Money makes the world go round, which is why so many data science projects
+revolve around financial time series. But money can be dirty, so this data
+requires cleaning.
+    One issue here is currency conversion, representing international prices using
+a standardized financial unit. Currency exchange rates can vary by a few percent
+within a given day, so certain applications require time-sensitive conversions.
+Conversion rates are not truly standardized. Different markets will each have
+different rates and spreads, the gap between buying and selling prices that cover
+the cost of conversion.
+
+
+[PAGE 93]
+76                                            CHAPTER 3. DATA MUNGING
+
+    The other important correction is for inflation. The time value of money
+implies that a dollar today is (generally) more valuable than a dollar a year
+from now, with interest rates providing the right way to discount future dollars.
+Inflation rates are estimated by tracking price changes over baskets of items,
+and provide a way to standardize the purchasing power of a dollar over time.
+    Using unadjusted prices in a model over non-trivial periods of time is just
+begging for trouble. A group of my students once got very excited by the
+strong correlation observed between stock prices and oil prices over a thirty-
+year period, and so tried to use stock prices in a commodity prediction model.
+But both goods were priced in dollars, without any adjustment as they inflated.
+The time series of prices of essentially any pair of items will correlate strongly
+over time when you do not correct for inflation.
+    In fact, the most meaningful way to represent price changes over time is
+probably not differences but returns, which normalize the difference by the initial
+price:
+                                       pi+1 − pi
+                                 ri =
+                                           pi
+This is more analogous to a percentage change, with the advantage here that
+taking the logarithm of this ratio becomes symmetric to gains and losses.
+    Financial time series contain many other subtleties which require cleaning.
+Many stocks give scheduled dividends to the shareholder on a particular date
+every year. Say, for example, that Microsoft will pay a $2.50 dividend on Jan-
+uary 16. If you own a share of Microsoft at the start of business that day, you
+receive this check, so the value of the share then immediately drops by $2.50
+the moment after the dividend is issued. This price decline reflects no real loss
+to the shareholder, but properly cleaned data needs to factor the dividend into
+the price of the stock. It is easy to imagine a model trained on uncorrected
+price data learning to sell stocks just prior to its issuing dividends, and feeling
+unjustly proud of itself for doing so.
+
+3.3.3      Dealing with Missing Values
+Not all data sets are complete. An important aspect of data cleaning is iden-
+tifying fields for which data isn’t there, and then properly compensating for
+them:
+
+     • What is the year of death of a living person?
+     • What should you do with a survey question left blank, or filled with an
+       obviously outlandish value?
+     • What is the relative frequency of events too rare to see in a limited-size
+       sample?
+
+   Numerical data sets expect a value for every element in a matrix. Setting
+missing values to zero is tempting, but generally wrong, because there is always
+some ambiguity as to whether these values should be interpreted as data or not.
+
+
+[PAGE 94]
+3.3. CLEANING DATA                                                                77
+
+Is someone’s salary zero because he is unemployed, or did he just not answer
+the question?
+    The danger with using nonsense values as not-data symbols is that they
+can get misinterpreted as data when it comes time to build models. A linear
+regression model trained to predict salaries from age, education, and gender will
+have trouble with people who refused to answer the question.
+    Using a value like −1 as a no-data symbol has exactly the same deficiencies
+as zero. Indeed, be like the mathematician who is afraid of negative numbers:
+stop at nothing to avoid them.
+
+ Take-Home Lesson: Separately maintain both the raw data and its cleaned
+ version. The raw data is the ground truth, and must be preserved intact for
+ future analysis. The cleaned data may be improved using imputation to fill in
+ missing values. But keep raw data distinct from cleaned, so we can investigate
+ different approaches to guessing.
+
+   So how should we deal with missing values? The simplest approach is to
+drop all records containing missing values. This works just fine when it leaves
+enough training data, provided the missing values are absent for non-systematic
+reasons. If the people refusing to state their salary were generally those above
+the mean, dropping these records will lead to biased results.
+   But typically we want to make use of records with missing fields. It can be
+better to estimate or impute missing values, instead of leaving them blank. We
+need general methods for filling in missing values. Candidates include:
+   • Heuristic-based imputation: Given sufficient knowledge of the underlying
+     domain, we should be able to make a reasonable guess for the value of
+     certain fields. If I need to fill in a value for the year you will die, guessing
+     birth year+80 will prove about right on average, and a lot faster than
+     waiting for the final answer.
+   • Mean value imputation: Using the mean value of a variable as a proxy
+     for missing values is generally sensible. First, adding more values with
+     the mean leaves the mean unchanged, so we do not bias our statistics by
+     such imputation. Second, fields with mean values add a vanilla flavor to
+     most models, so they have a muted impact on any forecast made using
+     the data.
+     But the mean might not be appropriate if there is a systematic reason
+     for missing data. Suppose we used the mean death-year in Wikipedia to
+     impute the missing value for all living people. This would prove disastrous,
+     with many people recorded as dying before they were actually born.
+   • Random value imputation: Another approach is to select a random value
+     from the column to replace the missing value. This would seem to set us up
+     for potentially lousy guesses, but that is actually the point. Repeatedly
+     selecting random values permits statistical evaluation of the impact of
+     imputation. If we run the model ten times with ten different imputed
+
+
+[PAGE 95]
+78                                             CHAPTER 3. DATA MUNGING
+
+       values and get widely varying results, then we probably shouldn’t have
+       much confidence in the model. This accuracy check is particularly valuable
+       when there is a substantial fraction of values missing from the data set.
+
+     • Imputation by nearest neighbor: What if we identify the complete record
+       which matches most closely on all fields present, and use this nearest
+       neighbor to infer the values of what is missing? Such predictions should
+       be more accurate than the mean, when there are systematic reasons to
+       explain variance among records.
+       This approach requires a distance function to identify the most similar
+       records. Nearest neighbor methods are an important technique in data
+       science, and will be presented in greater detail in Section 10.2.
+
+     • Imputation by interpolation: More generally, we can use a method like
+       linear regression (see Section 9.1) to predict the values of the target col-
+       umn, given the other fields in the record. Such models can be trained over
+       full records and then applied to those with missing values.
+       Using linear regression to predict missing values works best when there is
+       only one field missing per record. The potential danger here is creating
+       significant outliers through lousy predictions. Regression models can easily
+       turn an incomplete record into an outlier, by filling the missing fields in
+       with unusually high or low values. This would lead downstream analysis
+       to focus more attention on the records with missing values, exactly the
+       opposite of what we want to do.
+
+    Such concerns emphasize the importance of outlier detection, the final step
+in the cleaning process that will be considered here.
+
+
+3.3.4      Outlier Detection
+Mistakes in data collection can easily produce outliers that can interfere with
+proper analysis. An interesting example concerns the largest dinosaur vertebra
+ever discovered. Measured at 1500 millimeters, it implies an individual that was
+188 feet long. This is amazing, particularly because the second largest specimen
+ever discovered comes in at only 122 feet.
+    The most likely explanation here (see [Gol16]) is that this giant fossil never
+actually existed: it has been missing from the American Museum of Natural
+History for over a hundred years. Perhaps the original measurement was taken
+on a conventionally-sized bone and the center two digits accidentally transposed,
+reducing the vertebra down to 1050 millimeters.
+    Outlier elements are often created by data entry mistakes, as apparently was
+the case here. They can also result from errors in scraping, say an irregularity
+in formatting causing a footnote number to be interpreted as a numerical value.
+Just because something is written down doesn’t make it correct. As with the
+dinosaur example, a single outlier element can lead to major misinterpretations.
+
+
+[PAGE 96]
+3.4. WAR STORY: BEATING THE MARKET                                                79
+
+    General sanity checking requires looking at the largest and smallest values
+in each variable/column to see whether they are too far out of line. This can
+best be done by plotting the frequency histogram and looking at the location of
+the extreme elements. Visual inspection can also confirm that the distribution
+looks the way it should, typically bell-shaped.
+    In normally distributed data, the probability that a value is k standard de-
+viations from the mean decreases exponentially with k. This explains why there
+are no 10-foot basketball players, and provides a sound threshold to identify
+outliers. Power law distributions are less easy to detect outliers in: there really
+is a Bill Gates worth over 10,000 times as much as the average individual.
+    It is too simple to just delete the rows containing outlier fields and move
+on. Outliers often point to more systematic problems that one must deal with.
+Consider a data set of historical figures by lifespan. It is easy to finger the
+biblical Methuselah (at 969 years) as an outlier, and remove him.
+    But it is better to figure out whether he is indicative of other figures that we
+should consider removing. Observe that Methuselah had no firmly established
+birth and death dates. Perhaps the published ages of anybody without dates
+should be considered suspicious enough to prune. By contrast, the person with
+the shortest lifespan in Wikipedia (John I, King of France) lived only five days.
+But his birth (November 15) and death (November 20) dates in 1316 convinces
+me that his lifespan was accurate.
+
+
+3.4      War Story: Beating the Market
+Every time we met, my graduate student Wenbin told me we were making
+money. But he sounded less and less confident every time I asked.
+    Our Lydia sentiment analysis system took in massive text feeds of news and
+social media, reducing them to daily time series of frequency and sentiment
+for the millions of different people, places, and organizations mentioned within.
+When somebody wins a sports championship, many articles get written describ-
+ing how great an athlete they are. But when this player then gets busted on drug
+charges, the tone of the articles about them immediately changes. By keeping
+count of the relative frequency of association with positive words (“victorious”)
+vs. negative words (“arrested”) in the text stream, we can construct sentiment
+signals for any news-worthy entity.
+    Wenbin studied how sentiment signals could be used to predict future events
+like the gross for a given movie, in response to the quality of published reviews
+or buzz. But he particularly wanted to use this data to play the stock market.
+Stocks move up and down according to news. A missed earnings report is bad
+news for a company, so the price goes down. Food and Drug Administration
+(FDA) approval of a new drug is great news for the company which owns it, so
+the price goes up. If Wenbin could use our sentiment signal to predict future
+stock prices, well, let’s just say I wouldn’t have to pay him as a research assistant
+anymore.
+    So he simulated a strategy of buying the stocks that showed the highest

@@ -1,0 +1,334 @@
+[PAGE 161]
+148                                                             7   Reasoning with Uncertainty
+
+
+
+
+Fig. 7.5 Probabilistic rules are generated from data and expert knowledge, which are integrated
+in a rule base (knowledge base) and ﬁnally made complete using the MaxEnt method
+
+
+   LEXMED calculates the probabilities of various diagnoses using the probability
+distribution of all relevant variables (see Table 7.2 on page 147). Because all 14
+symptoms used in LEXMED and the diagnoses are modeled as discrete variables
+(even continuous variables like the leukocyte value are divided into ranges), the size
+of the distribution (that is, the size of the event space) can be determined using
+Table 7.2 on page 147 as the product of the number of values of all symptoms, or
+
+                           210  10  3  4  6  7  4 ¼ 20643840
+
+elements. Due to the normalization condition from Theorem 7.1 on page 129, it thus
+has 20643839 independent values. Every rule set with fewer than 20643839 proba-
+bility values potentially does not completely describe this event space. To be able to
+answer any arbitrary query, the expert system needs a complete distribution. The
+construction of such an extensive, consistent distribution using statistical methods is
+very difﬁcult.10 To require from a human expert all 20643839 values for the distri-
+bution (instead of the aforementioned 100 rules) would essentially be impossible.
+    Here the MaxEnt method comes into play. The generalization of about 500 rules
+to a complete probability model is done in LEXMED by maximizing the entropy with
+the 500 rules as constraints. An efﬁcient encoding of the resulting MaxEnt distri-
+bution leads to response times for the diagnosis of around one second.
+
+
+10
+  The task of generating a function from a set of data is known as machine learning. We will cover
+this thoroughly in Chap. 8.
+
+
+[PAGE 162]
+7.3 LEXMED, an Expert System for Diagnosing Appendicitis                                149
+
+
+
+
+Fig. 7.6 The LEXMED input mask for input of the examined symptoms and below it the output of
+the resulting diagnosis probabilities
+
+
+
+7.3.3 Application of LEXMED
+
+The usage of LEXMED is simple and self-explanatory. The doctor visits the LEXMED
+home page at www.lexmed.de.11 For an automatic diagnosis, the doctor inputs the
+results of his examination into the input form in Fig. 7.6. After one or two seconds
+he receives the probabilities for the four different diagnoses as well as a suggestion
+for a treatment (Sect. 7.3.5). If certain examination results are missing as input
+(for example the sonogram results), then the doctor chooses the entry not examined.
+Naturally the certainty of the diagnosis is higher when more symptom values
+are input.
+
+
+11
+ A version with limited functionality is accessible without a password.
+
+
+[PAGE 163]
+150                                                                7   Reasoning with Uncertainty
+
+
+
+
+Fig. 7.7 Rules are generated from the database as well as from expert knowledge. From these,
+MaxEnt creates a complete probability distribution. For a user query, the probability of every
+possible diagnosis is calculated. Using the cost matrix (see Sect. 7.3.5) a decision is then suggested
+
+
+   Each registered user has access to a private patient database, in which input data
+can be archived. Thus data and diagnoses from earlier patients can be easily
+compared with those of a new patient. An overview of the processes in LEXMED is
+given in Fig. 7.7.
+
+
+7.3.4 Function of LEXMED
+
+Knowledge is formalized using probabilistic propositions. For example, the
+proposition
+
+                     PðLeuko7 [ 20000jDiag4 ¼ inflamedÞ ¼ 0:09
+
+gives a frequency of 9% for a leukocyte value of more than 20,000 in case of an
+inflamed appendix.12
+
+Learning of Rules by Statistical Induction
+The raw data in LEXMED’s database contain 54 different (anonymized) values for
+14,646 patients. As previously mentioned, only patients whose appendixes were
+surgically removed are included in this database. Of the 54 attributes used in the
+
+12
+ Instead of individual numerical values, intervals can also be used here (for example [0.06, 0.12]).
+
+
+[PAGE 164]
+7.3 LEXMED, an Expert System for Diagnosing Appendicitis                             151
+
+
+
+
+Fig. 7.8 Dependency graph computed from the database
+
+
+
+database, after a statistical analysis the 14 symptoms shown in Table 7.2 on
+page 147 were used. Now the rules are created from this database in two steps. The
+ﬁrst step determines the dependency structure of the symptoms. The second step
+ﬁlls this structure with the respective probability rules.13
+
+Determining the Dependency Graph The graph in Fig. 7.8 contains for each
+variable (the symptom and the diagnosis) a node and directed edges which connect
+various nodes. The thickness of the edges between the variables represents a
+measure of the statistical dependency or correlation of the variables. The correlation
+of two independent variables is equal to zero. The pair correlation for each of the 14
+symptoms with Diag4 was computed and listed in the graph. Furthermore, all triple
+correlations between the diagnosis and two symptoms were calculated. Of these,
+only the strongest values have been drawn as additional edges between the two
+participating symptoms.
+
+13
+ For a systematic introduction to machine learning we refer the reader to Chap. 8.
+
+
+[PAGE 165]
+152                                                             7   Reasoning with Uncertainty
+
+
+       1 P([Leuco7=0-6k]   | [Diag4=negativ] * [Age10=16-20]) = [0.132,0.156];
+       2 P([Leuco7=6-8k]   | [Diag4=negativ] * [Age10=16-20]) = [0.257,0.281];
+       3 P([Leuco7=8-10k] | [Diag4=negativ] * [Age10=16-20]) = [0.250,0.274];
+       4 P([Leuco7=10-12k] | [Diag4=negativ] * [Age10=16-20]) = [0.159,0.183];
+       5 P([Leuco7=12-15k] | [Diag4=negativ] * [Age10=16-20]) = [0.087,0.112];
+       6 P([Leuco7=15-20k] | [Diag4=negativ] * [Age10=16-20]) = [0.032,0.056];
+       7 P([Leuco7=20k-]   | [Diag4=negativ] * [Age10=16-20]) = [0.000,0.023];
+       8 P([Leuco7=0-6k]   | [Diag4=negativ] * [Age10=21-25]) = [0.132,0.172];
+       9 P([Leuco7=6-8k]   | [Diag4=negativ] * [Age10=21-25]) = [0.227,0.266];
+      10 P([Leuco7=8-10k] | [Diag4=negativ] * [Age10=21-25]) = [0.211,0.250];
+      11 P([Leuco7=10-12k] | [Diag4=negativ] * [Age10=21-25]) = [0.166,0.205];
+      12 P([Leuco7=12-15k] | [Diag4=negativ] * [Age10=21-25]) = [0.081,0.120];
+      13 P([Leuco7=15-20k] | [Diag4=negativ] * [Age10=21-25]) = [0.041,0.081];
+      14 P([Leuco7=20k-]   | [Diag4=negativ] * [Age10=21-25]) = [0.004,0.043];
+
+
+
+
+Fig. 7.9 Some of the LEXMED rules with probability intervals. “*” stands for “∧” here
+
+
+Estimating the Rule Probabilities The structure of the dependency graph describes
+the structure of the learned rules.14 The rules here have different complexities: there
+are rules which only describe the distribution of the possible diagnoses (a priori rules,
+for example (7.13)), rules which describe the dependency between the diagnosis and
+a symptom (rules with simple conditions, for example (7.14)), and ﬁnally rules which
+describe the dependency between the diagnosis and two symptoms, as given in
+Fig. 7.9 in PIT syntax.
+
+                                              PðDiag4 ¼ inflamedÞ ¼ 0:40;                ð7:13Þ
+                              PðSono2 ¼ yesjDiag4 ¼ inflamedÞ ¼ 0:43;                    ð7:14Þ
+             PðP4Q2 ¼ yesjDiag4 ¼ inflamed ^ P2Q2 ¼ yesÞ ¼ 0:61:                         ð7:15Þ
+
+   To keep the context dependency of the saved knowledge as small as possible, all
+rules contain the diagnosis in their conditions and not as conclusions. This is quite
+similar to the construction of many medical books with formulations of the kind
+“With appendicitis we usually see …”. As previously shown in Example 7.6 on
+page 133, however, this does not present a problem because, using the Bayesian
+formula, LEXMED automatically puts these rules into the right form.
+   The numerical values for these rules are estimated by counting their frequency in
+the database. For example, the value in (7.14) is given by counting and calculating
+
+                      jDiag4 ¼ inflamed ^ Sono2 ¼ yesj
+                                                       ¼ 0:43:
+                             jDiag4 ¼ inflamedj
+
+
+14
+  The difference between this and a Bayesian network is, for example, that the rules are equipped
+with probability intervals and that only after applying the principle of maximum entropy is a
+unique probability model produced.
+
+
+[PAGE 166]
+7.3 LEXMED, an Expert System for Diagnosing Appendicitis                                153
+
+
+Expert Rules
+Because the appendicitis database only contains patients who have undergone the
+operation, rules for non-speciﬁc abdominal pain (NSAP) receive their values from
+propositions of medical experts. The experiences in LEXMED conﬁrm that the
+probabilistic rules are easy to read and can be directly translated into natural lan-
+guage. Statements by medical experts about frequency relationships of speciﬁc
+symptoms and the diagnosis, whether from the literature or as the result of an
+interview, can therefore be incorporated into the rule base with little expense. To
+model the uncertainty of expert knowledge, the use of probability intervals has
+proven effective. The expert knowledge was primarily acquired from the partici-
+pating surgeons, Dr. Rampf and Dr. Hontschik, and their publications [Hon94].
+   Once the expert rules have been created, the rule base is ﬁnished. Then the
+complete probability model is calculated with the method of maximum entropy by
+the PIT-system.
+Diagnosis Queries
+Using its efﬁciently stored probability model, LEXMED calculates the probabilities
+for the four possible diagnoses within a few seconds. For example, we assume the
+following output:
+
+                 Results of the PIT diagnosis
+Diagnosis        Appendix inflamed        Appendix perforated        Negative   Other
+Probability      0.24                     0.16                       0.57       0.03
+
+
+A decision must be made based on these four probability values to pursue one of
+the four treatments: operation, emergency operation, stationary observation, or
+ambulant observation.15 While the probability for a negative diagnosis in this case
+outweighs the others, sending the patient home as healthy is not a good decision.
+We can clearly see that, even when the probabilities of the diagnoses have been
+calculated, the diagnosis is not yet ﬁnished.
+   Rather, the task is now to derive an optimal decision from these probabilities.
+To this end, the user can have LEXMED calculate a recommended decision.
+
+
+7.3.5 Risk Management Using the Cost Matrix
+
+How can the computed probabilities now be translated optimally into decisions?
+A naive algorithm would assign a decision to each diagnosis and ultimately select
+the decision that corresponds to the highest probability. Assume that the computed
+probabilities are 0.40 for the diagnosis appendicitis (inflamed or perforated), 0.55
+for the diagnosis negative, and 0.05 for the diagnosis other. A naive algorithm
+would now choose the (too risky) decision “no operation” because it corresponds to
+the diagnosis with the higher probability. A better method consists of comparing
+15
+ Ambulant observation means that the patient is released to stay at home.
+
+
+[PAGE 167]
+154                                                              7   Reasoning with Uncertainty
+
+Table 7.3 The cost matrix of LEXMED together with a patient’s computed diagnosis probabilities
+Therapy                    Probability of various diagnoses
+                           Inflamed       Perforated      Negative        Other
+                           0.25          0.15             0.55            0.05
+Operation                      0            500           5800             6000        3565
+Emergency operation          500              0           6300             6500        3915
+Ambulant observ.           12000         150000              0            16500       26325
+Other                       3000           5000           1300                0        2215
+Stationary observ.          3500           7000            400              600        2175
+
+
+the costs of the possible errors that can occur for each decision. The error is
+quantiﬁed in the form of “(hypothetical) additional cost of the current decision
+compared to the optimum”. The given values contain the costs to the hospital, to the
+insurance company, the patient (for example risk of post-operative complications),
+and to other parties (for example absence from work), taking into account long term
+consequences. These costs are given in Table 7.3.
+   The entries are ﬁnally averaged for each decision, that is, summed while taking
+into account their frequencies. These are listed in the last column in Table 7.3.
+Finally, the decision with the smallest average cost of error is suggested. In
+Table 7.3 the matrix is given together with the probability vector calculated for a
+patient (in this case: (0.25, 0.15, 0.55, 0.05)). The last column of the table contains
+the result of the calculations of the average expected costs of the errors. The value of
+Operation in the ﬁrst row is thus calculated as 0.25 ⋅ 0 + 0.15 ⋅ 500 + 0.55 ⋅ 5800 +
+0.05 ⋅ 6000 = 3565, a weighted average of all costs. The optimal decisions are
+entered with (additional) costs of 0. The system decides on the treatment with the
+minimal average cost. It thus is an example of a cost-oriented agent.
+Cost Matrix in the Binary Case
+To better understand the cost matrix and risk management we will now restrict the
+LEXMED system to the two-value decision between the diagnosis appendicitis with
+probability
+
+      p1 ¼ PðappendicitisÞ ¼ PðDiag4 ¼ inflamedÞ þ PðDiag4 ¼ perforatedÞ
+
+and NSAP with the probability
+
+            p2 ¼ PðNSAPÞ ¼ PðDiag4 ¼ negativeÞ þ PðDiag4 ¼ otherÞ
+
+The only available treatments are operation and ambulant observation.
+  The cost matrix is thus a 2 × 2 matrix of the form
+                                                   
+                                            0    k2
+                                                     :
+                                            k1   0
+
+
+[PAGE 168]
+7.3 LEXMED, an Expert System for Diagnosing Appendicitis                         155
+
+The two zeroes in the diagonal stand for the correct decision operation in the case
+of appendicitis and ambulant observation for NSAP. The parameter k2 stands for
+the expected costs which occur when a patient without an inflamed appendix is
+operated on. This error is called a false positive. On the other hand, the decision
+ambulant observation in the case of appendicitis is a false negative. The probability
+vector (p1, p2)T is now multiplied by this matrix and we obtain the vector
+
+                                    ðk2 p2 ; k1 p1 ÞT
+
+with the average additional cost for the two possible treatments. Because the
+decision only takes into account the relationship of the two components, the vector
+can be multiplied by any scalar factor. We choose 1/k1 and obtain ((k2/k1) p2, p1).
+Thus only the relationship k = k2/k1 is relevant here. The same result is obtained by
+the simpler cost matrix
+                                             
+                                        0 k
+                                                ;
+                                        1 0
+
+which only contains the variable k. This parameter is very important because it
+determines risk management. By changing k we can ﬁt the “working point” of the
+diagnosis system. For k → ∞ the system is put in an extremely risky setting
+because no patient will ever be operated on, with the consequence that it gives no
+false positive classiﬁcations, but many False negatives. In the case of k = 0 the
+conditions are in exact reverse and all patients are operated upon.
+
+
+7.3.6 Performance
+
+LEXMED is intended for use in a medical practice or ambulance. Prerequisites for the
+use of LEXMED are acute abdominal pain for several hours (but less than ﬁve days).
+Furthermore, LEXMED is (currently) specialized for appendicitis, which means that
+for other illnesses the system contains very little information.
+    In the scope of a prospective study, a representative database with 185 cases was
+created in the 14 Nothelfer Hospital. It contains the hospital’s patients who came to
+the clinic after several hours of acute abdominal pain and suspected appendicitis.
+From these patients, the symptoms and the diagnosis (veriﬁed from a tissue sample
+in the case of an operation) is noted.
+    If the patients were released to go home (without operation) after a stay of
+several hours or 1–2 days with little or no complaint, it was afterwards inquired by
+telephone whether the patient remained free of symptoms or whether a positive
+diagnosis was found in subsequent treatment.
+    To simplify the representation and make for a better comparison to similar
+studies, LEXMED was restricted to the two-value distinction between appendicitis
+and NSAP, as described in Sect. 7.3.5. Now k is varied between zero and inﬁnity

@@ -1,0 +1,22 @@
+Title:           
+Subject:         
+Keywords:        
+Author:          
+Creator:         LaTeX with hyperref package
+Producer:        Acrobat Distiller 10.1.1 (Windows)
+CreationDate:    Tue May  2 01:56:01 2017 UTC
+ModDate:         Sat Sep 30 14:59:15 2017 UTC
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            AcroForm
+JavaScript:      no
+Pages:           456
+Encrypted:       no
+Page size:       518.74 x 737.008 pts
+Page rot:        0
+File size:       18292388 bytes
+Optimized:       yes
+PDF version:     1.4

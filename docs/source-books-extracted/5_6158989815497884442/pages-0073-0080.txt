@@ -1,0 +1,367 @@
+[PAGE 73]
+            filename refers to version 0.99.491, which is the version used for this book. If
+            you use some other version, you may experience problems with the down-
+            loadable source code and need to make adjustments when working with it.
+
+       2. Drag the installation file to your Applications folder.
+            The installer starts. You see an installer window where you can choose options,
+            such as the language to use.
+
+       3. Click Install.
+            The installer displays status information. You may see requests for additional
+            information and may need to provide authentication information during the
+            installation process. The installer eventually completes the installation process.
+
+       4. Click Continue.
+            You’re ready to begin using RStudio.
+
+
+
+
+Downloading the Datasets and
+Example Code
+       This book is about using R and Python to perform machine science tasks. Of
+       course, you can spend all your time creating the example code from scratch,
+       debugging it, and only then discovering how it relates to machine learning, or you
+       can take the easy way and download the prewritten code so that you can get right
+       to work. Likewise, creating datasets large enough for machine learning purposes
+       would take quite a while. Fortunately, you can access standardized, precreated
+       data sets quite easily using features provided in some of the machine learning
+       libraries. The following sections help you download and use the example code and
+       datasets so that you can save time and get right to work with machine learning–
+       specific tasks.
+
+
+
+       Understanding the datasets
+       used in this book
+       Most of the datasets used in this book come directly from the R datasets package.
+       You can find a listing of these datasets at https://stat.ethz.ch/R-manual/
+       R-devel/library/datasets/html/00Index.html. If you want to see these data-
+       sets in RStudio, simply type data() in a blank file, and the IDE shows it to you.
+       Figure 4-11 shows typical output from typing data().
+
+
+
+
+                                             CHAPTER 4 Installing an R Distribution              59
+
+
+[PAGE 74]
+     FIGURE 4-11:
+      The data()
+ function shows a
+   list of datasets
+      found in the
+datasets package.
+
+
+
+                      In addition to these standard datasets, the book uses supplemental datasets. In
+                      many cases, these supplemental datasets are the same as those used for Python
+                      examples and let you compare the output of R to Python. These supplemental
+                      datasets are
+
+
+                       »» Boston: https://stat.ethz.ch/R-manual/R-devel/library/MASS/
+                           html/Boston.html
+
+                       »» Air Quality (airquality): https://stat.ethz.ch/R-manual/R-devel/
+                           library/datasets/html/airquality.html
+
+                       »» Titanic: https://stat.ethz.ch/R-manual/R-devel/library/datasets/
+                           html/Titanic.html
+
+                       »» Iris: https://stat.ethz.ch/R-manual/R-devel/library/datasets/
+                           html/iris.html
+
+                       »» SMS Spam Collection (sms_data): http://www.dt.fee.unicamp.
+                           br/~tiago/smsspamcollection/
+
+
+                      In most cases, you download and use a special dataset by using a permutation of
+                      the data() function that includes the name of the dataset and the package in
+                      which it resides. For example, to use the Boston dataset, you use the data(Boston,
+                      package=“MASS”) function call. The book explores the use of datasets as needed.
+
+
+
+                      Defining the code repository
+                      The code you create and use in this book will reside in a repository on your hard
+                      drive. Think of a repository as a kind of filing cabinet where you put your code.
+                      RStudio makes working with a repository easy. You essentially use the same
+                      structure that you always use to store files on your system. The following sections
+                      describe how to set up RStudio for use with this book.
+
+
+                      Defining the book’s folder
+                      It pays to organize your files so that you can access them more easily later. This
+                      book’s files are in a folder called ML4D (Machine Learning For Dummies). Use
+                      these steps within RStudio to create a new folder.
+
+60      PART 2 Preparing Your Learning Tools
+
+
+[PAGE 75]
+                      1. Click New Folder in the Files tab.
+                           You see a New Folder dialog box, where you can type the name of the folder
+                           you want to use.
+
+                      2. Type ML4D and click OK.
+                           RStudio creates a new folder named ML4D and places it in the folders list.
+
+                      3. Click the new ML4D entry in the list.
+                           RStudio changes the location to the ML4D folder where you perform tasks
+                           related to the exercises in this book, as shown in the lower-right corner of
+                           Figure 4-12.
+
+
+
+
+     FIGURE 4-12:
+    Use the ML4D
+folder to hold the
+files you create in
+         the book.
+
+
+
+                      Creating a new file
+                      This book doesn’t do anything too fancy with R. In most cases, you create new
+                      files as needed to hold scripts. To create a new script file, choose File ➪ New File ➪ R
+                      Script or press Ctrl+Shift+N. When you need to create other kinds of files, the book
+                      gives instructions for doing so, but for now, all you need to know how to do is
+                      ­create script files.
+
+
+
+
+                                                           CHAPTER 4 Installing an R Distribution         61
+
+
+[PAGE 76]
+               Saving a file
+               After you create some code, you want to save it to disk. Choose File ➪ Save or press
+               Ctrl+S to perform this task. R files normally have a .r file extension.
+
+
+               Removing a file
+               In some cases, you might want to remove an old file. The file might contain mis-
+               takes or simply old information. The easiest way to remove an old file is to select
+               the check box next to its entry in the Files tab and click Delete. RStudio then
+               removes the file from your drive for you.
+
+
+               Opening a file
+               To use the source code from this book, you must open the downloaded files. The
+               following steps provide you with a quick method for changing the working folder
+               location and then opening the files in RStudio.
+
+               1. Click the ellipses (the three dots) next to Home in the Files tab.
+                    You see a file-browsing dialog box consistent with your platform.
+
+               2. Select the folder you used to store the downloaded source code and click OK.
+                    RStudio displays the folder you selected in the Files tab.
+
+               3. Choose More ➪ Set As Working Directory in the Files tab.
+                    RStudio sets the downloaded source code folder as your working directory.
+
+               4. Click any of the .r files that you see in the folder.
+                    You see the script loaded in RStudio.
+
+
+
+
+62   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 77]
+                                         IN THIS CHAPTER
+
+                                         Discovering the basic R data types
+
+                                         Using vectors in R
+
+                                         Creating and using data lists
+
+                                         Using matrices in R
+
+                                         Defining multiple dimensions using
+                                         arrays
+
+                                         Working with data frames
+
+                                         Using R to perform statistical tasks
+
+
+
+
+Chapter 5
+Coding in R Using
+RStudio
+     B
+           efore you can work effectively with R, you need to know something about it.
+           People have written entire books, dedicated websites, and created training
+           courses on the subject of working with R and most likely haven’t exhausted
+     the topic yet. This chapter serves as a simple overview of R. The purpose of this
+     chapter is to give you enough information to understand the examples throughout
+     the rest of the book. It’s designed around the needs of someone who already
+     knows how to perform basic coding and just needs some information about R to
+     get more out of the material that appears in the chapters that follow.
+
+     One thing that this chapter does that you won’t find in other books, websites, and
+     so on is a slant toward machine learning. You aren’t just getting an overview, but
+     an overview that helps you understand R from a machine learning perspective. For
+     this reason, you might want to scan the chapter even if you already know some-
+     thing about R. This chapter doesn’t make you an R genius, but it does help prepare
+     you for using R in a machine learning environment.
+
+
+
+
+                                        CHAPTER 5 Coding in R Using RStudio        63
+
+
+[PAGE 78]
+Understanding the Basic Data Types
+               In contrast to most programming languages, R doesn’t require you to declare a
+               variable of a specific type. R stores data in R-objects. These objects automatically
+               assign a type to the data based on the manner used to store it and the data char-
+               acteristics. You use the following R-objects to store data:
+
+
+                »» Vectors
+                »» Lists
+                »» Matrices
+                »» Arrays
+                »» Factors
+                »» Data frames
+               R can support other R-object types, but these are the most common. This chapter
+               discusses the R-object types used most often in the book. The easiest R-object to
+               understand and use is the vector. A vector can contain the following basic data types:
+
+
+                »» Logical: Contains a Boolean value such as TRUE or FALSE that indicates a
+                    truth value.
+
+                »» Numeric: Contains any number such as 12.3 or 45. A numeric value can
+                    include an integer (a whole number without a decimal point) or a real number
+                    (one that contains a decimal point).
+
+                »» Integer: Holds an integer value — a number without a decimal point, such as
+                    2L or 34L. The number must not contain a decimal and you must append the
+                    letter L to the number to indicate that you want it to appear as an integer.
+
+                »» Complex: Specifies a numeric value that contains both a real and imaginary
+                    value, such as 3 + 2i.
+
+                »» Character: Defines a single character or a string, such as 'a', "Hello",
+                    "TRUE", or '12.3'. A character data type can use either single or double
+                    quotation marks as a delimiter.
+
+
+               It’s also possible to store strings in raw format using the Raw data type. To create
+               a Raw data type, you use the charToRaw() function. The resulting R-object con-
+               tains the numeric values of each character in the original string. For example, the
+               following code:
+
+                 MyVar <- charToRaw('Hello!')
+                 print(MyVar)
+
+
+64   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 79]
+produces the following output:
+
+  [1] 48 65 6c 6c 6f 21
+
+You can determine the type of a variable using the class() function. For example,
+if you use the class() function with the previous code, as in print(class(MyVar)),
+you get the following output:
+
+  [1] "raw"
+
+
+
+
+OBTAINING ADDITIONAL INFORMATION
+ABOUT R
+When you start delving into R, you might find that you absolutely can’t go on without
+some additional information. Fortunately, the R community is prepared to help you in
+all sorts of ways. You may want to visit these sites after reading this chapter if you learn
+best simply by reading material (each of these sites documents R in some way):
+
+• https://www.r-project.org/other-docs.html
+• https://cran.r-project.org/manuals.html
+• http://www.rdocumentation.org/
+Some people learn better with tutorials. You can find many tutorials of various types
+online. In many cases, you use them to discover specific techniques by viewing practical
+examples and then practicing the technique yourself. These sites offer various kinds of
+tutorials that may help you in your journey to become more experienced with R:
+
+• http://www.tutorialspoint.com/r/
+• http://www.r-tutor.com/
+• https://www.rstudio.com/resources/training/online-learning/
+Another way to work with R is to view videos. More and more people are turning to
+videos as a means for learning new techniques without actually reading anything or
+participating in a tutorial environment. Seeing someone else perform the task does
+have advantages in that you can focus on the technique rather than how to implement
+it. Here are a few places to find videos (some of them are multipart — the links point to
+Part 1) that can help you gain experience with R:
+
+• https://www.youtube.com/watch?v=TGo9F0QyBuE
+• https://www.youtube.com/watch?v=ZmtkqaRVTDc
+• https://www.youtube.com/watch?v=HKjSKtVV6GU
+
+                                          CHAPTER 5 Coding in R Using RStudio                  65
+
+
+[PAGE 80]
+Working with Vectors
+               Vectors can store single values, as described in the "Understanding the Basic Data
+               Types” section of the chapter, or they can store a group of values. When working
+               with a group of values, you use the c() function to combine them. All the mem-
+               bers of a vector are the same type. Consequently, when you create a vector using
+               code such as MyNumbers <- c(1, 2, 3), you get a vector of numbers. The
+               print(MyNumbers) function shows three distinct values:
+
+                 [1] 1 2 3
+
+               When you use the class(MyNumbers) function, you see an output of:
+
+                 [1] "numeric"
+
+               All the values in a vector must be the same type. Consequently, when you mix types
+               in a vector, such as by calling MyVector <- c(1, "Hello", TRUE), you still get
+               three distinct values. However, the print(MyVector) function shows this output:
+
+                 [1] "1"        "Hello" "TRUE"
+
+               Calling class(MyVector) tells you that all the entries are now of type character.
+               When working with vectors, R automatically performs any data type conversions
+               required to maintain the integrity of the R-object. Consequently, you can encoun-
+               ter unwanted changes when using the wrong R-object type.
+
+
+
+
+Organizing Data Using Lists
+               Unlike vectors, lists can contain multiple data types. In fact, lists can contain
+               ­vectors, other lists, and functions (a topic discussed in the “Working with func-
+                tions” section, later in the chapter). Consequently, lists can be more versatile than
+                ­vectors in storing data precisely as you intend to store it.
+
+               To create a list, you must use the list() function. Otherwise, R assumes that you
+               want to create a vector. For example, MyList <- list(1, "Hello", TRUE) creates
+               a list with three separate entries of the type you expect. Using the print(MyList)
+               function displays the following output:
+
+                 [[1]]
+                 [1] 1
+
+
+
+
+66   PART 2 Preparing Your Learning Tools

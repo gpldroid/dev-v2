@@ -1,0 +1,375 @@
+[PAGE 161]
+5.5. PERMUTATION TESTS AND P-VALUES                                             145
+
+
+
+
+Figure 5.15: Permutation tests reveal the significance of the correlation between
+gender and the height (left). A random assignment of gender to height (center)
+results in a substantially different distribution of outcomes when sorted (right),
+validating the significance of the original relationship.
+
+
+c = 65 single cousins (or 32.5 married pairs) suffice, once the children have been
+excluded (f = 0.672).
+    The moral here is that it is important to compute the probability of any
+interesting observation before declaring it to be a miracle. Never stop with a
+partial explanation, if it does not reduce the surprise to plausible levels. There
+likely is a genuine phenomenon underlying any sufficiently rare event, and fer-
+reting out what it is makes data science exciting.
+
+
+5.5     Permutation Tests and P-values
+Traditional statistical significance tests prove quite effective at deciding whether
+two samples are in fact drawn from the same distribution. However, these tests
+must be properly performed in order to do their job. Many standard tests have
+subtleties like the issues of one- vs. two-sided tests, distributional assumptions,
+and more. Performing these tests correctly requires care and training.
+   Permutation tests allow a more general and computationally idiot-proof way
+to establish significance. If your hypothesis is supported by the data, then
+
+
+[PAGE 162]
+146                                                         CHAPTER 5. STATISTICAL ANALYSIS
+
+
+40                                                                40
+
+
+
+35                                                                35
+
+
+
+30                                                                30
+
+
+
+25                                                                25
+
+
+
+20                                                                20
+
+
+
+15                                                                15
+
+
+
+10                                                                10
+
+
+
+ 5                                                                 5
+
+
+
+ 0                                                                 0
+ 9.2   9.4   9.6   9.8   10.0   10.2   10.4   10.6   10.8          9.2   9.4   9.6   9.8   10.0   10.2   10.4   10.6   10.8
+
+
+
+
+Figure 5.16: Permutation tests score significance by the position of the score on
+actual data against a distribution of scores produced by random permutations.
+A position on the extreme tail (left) is highly significant, but one within the
+body of the distribution (left) is uninteresting.
+
+
+randomly shuffled data sets should be less likely to support it. By conducting
+many trials against randomized data, we can establish exactly how unusual the
+phenomenon is that you are testing for.
+    Consider Figure 5.15, where we denote the independent variable (gender:
+male or female) and dependent variable (say, height) using colors. The orig-
+inal outcome color distribution (left) looks starkly different between men and
+women, reflective of the genuine differences in height. But how unusual is this
+difference? We can construct a new data set by randomly assigning gender
+to the original outcome variables (center). Sorting within each group makes
+clear that the pseudo-male/female distribution of outcomes is now much more
+balanced than in the original data (right). This demonstrates that gender was
+indeed a significant factor in determining height, a conclusion we would come
+to believe even more strongly after it happens again and again over 1,000 or
+1,000,000 trials.
+    The rank of the test statistic on the real data among the distribution of
+statistic values from random permutations determines the significance level or
+p-value. Figure 5.16 (left) shows what we are looking for. The real value lies
+on the very right of the distribution, attesting to significant. In the figure on
+right, the real value lies in the squishy middle of the distribution, suggesting no
+effect.
+    Permutation tests require that you develop a statistic which reflects your
+hypothesis about the data. The correlation coefficient is a reasonable choice
+if you want to establish an important relationship between a specific pair of
+variables. Ideally the observed correlation in the real data will be stronger than
+in any random permutation of it. To validate the gender–height connection,
+perhaps our statistic could be the difference in the average heights of men and
+women. Again, we hope this proves larger in the real data than in most random
+permutations of it.
+    Be creative in your choice of statistic: the power of permutation tests is
+
+
+[PAGE 163]
+5.5. PERMUTATION TESTS AND P-VALUES                                             147
+
+that they can work with pretty much anything you can come up with to prove
+your case. It is best if your statistic minimizes the chance of ties, since you are
+honor-bound to count all ties against your hypothesis.
+
+ Take-Home Lesson: Permutation tests give you the probability of your data
+ given your hypothesis, namely that the statistic will be an outlier compared to
+ the random sample distribution. This is not quite the same as proving your
+ hypothesis given the data, which is the traditional goal of statistical significance
+ testing. But it is much better than nothing.
+
+    The significance score or p-value of a permutation test depends upon how
+many random tries are run. Always try to do at least 1,000 random trials, and
+more if it is feasible. The more permutations you try, the more impressive your
+significance p-value can be, at least up to a point. If the given input is in fact
+the best of all k! permutations, the most extreme p-value you can get is 1/k!,
+no matter how many random permutations you try. Oversampling will inflate
+your denominator without increasing your true confidence one bit.
+
+ Take-Home Lesson: P-values are computed to increase your confidence that an
+ observation is real and interesting. This only works when you do the permuta-
+ tion test honestly, by performing experiments that can provide a fair measure
+ of surprise.
+
+
+
+5.5.1     Generating Random Permutations
+Generating random permutations is another important sampling problem that
+people often botch up. The two algorithms below both use sequences of random
+swaps to scramble up the initial permutation {1, 2, . . . , n}.
+    But ensuring that all n! permutations are generated uniformly at random is
+a tricky business. Indeed only one of these algorithms gets it right. Is it this
+one,
+                    for i = 1 to n do a[i] = i;
+                    for i = 1 to n − 1 do swap[a[i], a[Random[i, n]];
+   or is it this:
+                    for i = 1 to n do a[i] = i;
+                    for i = 1 to n − 1 do swap[a[i], a[Random[1, n]];
+    Think about this carefully: the difference here is very subtle. It is so subtle
+you might not even notice it in the code. The critical difference is the 1 or i in
+the call to Random. One of these algorithms is right and one of these algorithms
+is wrong. If you think you can tell, convincingly explain why one works and the
+other one doesn’t.
+    If you really must know, the first algorithm is the correct one. It picks
+a random element from 1 to n for the first position, then leaves it alone and
+
+
+[PAGE 164]
+148                                 CHAPTER 5. STATISTICAL ANALYSIS
+
+
+
+
+Figure 5.17: The generation frequency of all 4! = 24 permutations using two
+different algorithms. Algorithm 1 generates them with uniform frequency, while
+algorithm 2 is substantially biased.
+
+
+recurs on the rest. It generates permutations uniformly at random. The second
+algorithm gives certain elements a better chance to end up first, showing that
+the distribution is not uniform.
+    But if you can’t prove this theoretically, you can use the idea of a permu-
+tation test. Implement both of the algorithms, and perform 1,000,000 runs of
+each, constructing random permutations of, say, n = 4 elements. Count how
+often each algorithm generates each one of the 4! = 24 distinct permutations.
+The results of such an experiment are shown in Figure 5.17. Algorithm 1 proves
+incredibly steady, with a standard deviation of 166.1 occurrences. In contrast,
+there is an eight-fold difference between the most and least frequent permuta-
+tions under algorithm 2, with σ = 20, 923.9.
+    The moral here is that random generation can be very subtle. And that
+Monte Carlo-type experiments like permutation tests can eliminate the need for
+subtle reasoning. Verify, then trust.
+
+5.5.2    DiMaggio’s Hitting Streak
+One of baseball’s most amazing records is Joe DiMaggio’s 56-game hitting
+streak. The job of a batter is to get hits, and they receive perhaps four chances
+every game to get one. Even very good hitters often fail.
+    But back in 1941, Joe DiMaggio succeeded in getting hits in 56 straight
+games, a truly amazing accomplishment. No player in the seventy-five years
+since then has come close to this record, nor any one before him.
+    But how unusual was such a long streak in the context of his career? DiMag-
+
+
+[PAGE 165]
+5.5. PERMUTATION TESTS AND P-VALUES                                          149
+
+
+
+
+Figure 5.18: The distribution of longest hitting streaks, over 100,000 simulated
+careers. DiMaggio’s actual 56-game hitting streak stands at the very tail of this
+distribution, thus demonstrating the difficulty of this feat.
+
+
+gio played 1736 games, with 2214 hits in 6821 at bats. Thus he should get hits
+in roughly 1 − (1 − (2214/6821))4 = 79.2% of his games with four at bats.
+What is the probability that someone with his skill level could manage such a
+consecutive game streak in the course of their career?
+    For those of you tired of my baseball analogies, let’s put this in another
+context. Suppose you are a student who averages a grade of 90 on tests. You
+are a very good student to be sure, but not perfect. What are the chances you
+could have a hot streak where you scored above 90 on ten straight tests? What
+about twenty straight? Could you possibly ace 56 tests in a row?5 If such a long
+streak happened, would that mean that you had taken your studies to another
+level, or did you just get lucky?
+    So when DiMaggio had his hitting streak, was it just an expected conse-
+quence of his undisputed skills and consistency, or did he just get lucky? He
+was one of the very best hitters of his or any time, an all-star every season of
+his thirteen-year career. But we also know that DiMaggio got lucky from time
+to time. After all, he was married to the movie star Marilyn Monroe.
+    To resolve this question, we used random numbers to simulate when he
+got hits over a synthetic “career” of 1736 games. Each game, the simulated
+Joe received four chances to hit, and succeeded with a probability of p =
+(2214/6821) = 0.325. We could then identify the longest hitting streak over
+the course of this simulated career. By simulating 100,000 DiMaggio careers,
+we get a frequency distribution of streaks that can put the rarity of his accom-
+plishment in context, getting a p-value in the process.
+    The results are shown in Figure 5.18. In only 44 of 100,000 simulated careers
+(p = 0.00044) did DiMaggio manage a streak of at least 56 games. Thus the
+length is quite out of line with what would be expected from him. The second
+  5 Not if you are taking one of my classes, I tell you.
+
+
+[PAGE 166]
+150                                 CHAPTER 5. STATISTICAL ANALYSIS
+
+
+
+
+                   Figure 5.19: Bayes’ Theorem in action.
+
+
+longest streak of any major league hitter is only 44 games, so it is out of line
+with everyone else as well. But he also once hit in 61 straight games at a lower
+level of competition, so he seems to have had an extraordinary capacity for
+consistency.
+    Hitting streaks can be thought of as runs between games without hits, and so
+can be modeled using a Poisson distribution. But Monte Carlo simulations pro-
+vide answers without detailed mathematics. Permutation tests give us insight
+with minimal knowledge and intellectual effort.
+
+
+
+5.6     Bayesian Reasoning
+The conditional probability P (A|B) measures the likelihood of event A given
+knowledge that event B has occurred. We will rely on conditional probability
+throughout this book, because it lets us update our confidence in an event in
+response to fresh evidence, like observed data.
+    Bayes’ Theorem is an important tool for working with conditional probabil-
+ities, because it lets us turn the conditionals around:
+
+                                       P (B|A)P (A)
+                           P (A|B) =
+                                           P (B)
+
+    With Bayes theorem, we can convert the question of P (outcome|data) to
+P (data|outcome), which is often much easier to compute. In some sense, Bayes’
+theorem is just a consequence of algebra, but it leads to a different way of
+thinking about probability.
+    Figure 5.19 illustrates Bayes’ theorem in action. The event space consists of
+picking one of four blocks. The complex events A and B represent sub-ranges
+of blocks, where P (A) = 3/4 and P (B) = 2/4 = 1/2. By counting blocks from
+the figure, we can see that P (A|B) = 1/2 and P (B|A) = 1/3. These also follow
+
+
+[PAGE 167]
+5.7. CHAPTER NOTES                                                             151
+
+directly from Bayes’ theorem:
+
+                              P (B|A)P (A)   (1/3) · (3/4)
+                  P (A|B) =                =               = 1/2
+                                  P (B)         (1/2)
+
+                              P (A|B)P (B)   (1/2) · (1/2)
+                  P (B|A) =                =               = 1/3
+                                  P (A)         (3/4)
+    Bayesian reasoning reflects how a prior probability P (A) is updated to give
+the posterior probability P (A|B) in the face of a new observation B, according
+to the ratio of the likelihood P (B|A) and the marginal probability P (B). The
+prior probability P (A) reflects our initial assumption about the world, to be
+revised based on the additional evidence B.
+    Bayesian reasoning is an important way to look at the world. Walking into
+Rachel and David’s wedding, my prior assumption was that the age distribution
+would reflect that of the world at large. But my confidence weakened with every
+elderly cousin I encountered, until it finally crumbled.
+    We will use Bayesian reasoning to build classifiers in Section 11.1. But keep
+this philosophy in mind as you analyze data. You should come to each task with
+a prior conception of what the answers should be, and then revise in accordance
+with statistical evidence.
+
+
+5.7      Chapter Notes
+Every data scientist should take a good elementary statistics course. Represen-
+tative texts include Freedman [FPP07] and James et al. [JWHT13]. Wheelan
+[Whe13] is a gentler introduction, with Huff [Huf10] the classic treatise on how
+best to lie with statistics.
+    Donoho [Don15] presents a fascinating history of data science from the van-
+tage point of a statistician. It makes an effective case that most of the major
+principles of today’s data science were originally developed by statisticians, al-
+though they were not quickly embraced by the discipline at large. Modern
+statisticians have begun having much more satisfying conversations with com-
+puter scientists on these matters as interests have mutually converged.
+    Vigen [Vig15] presents an amusing collection of spurious correlations drawn
+from a large number of interesting time series. Figure 5.10 is representative,
+and is reprinted with permission.
+    It has been demonstrated that the size of American families is reasonably well
+fit by a Poisson distribution. In fact, an analysis of household size distributions
+from 104 countries suggests that the “I’ve had enough” model works around the
+world [JLSI99].
+
+
+5.8      Exercises
+Statistical Distributions
+
+
+[PAGE 168]
+152                                   CHAPTER 5. STATISTICAL ANALYSIS
+
+ 5-1. [5] Explain which distribution seems most appropriate for the following phe-
+      nomenon: binomial, normal, Poisson, or power law?
+
+       (a) The number of leaves on a fully grown oak tree.
+       (b) The age at which people’s hair turns grey.
+       (c) The number of hairs on the heads of 20-year olds.
+       (d) The number of people who have been hit by lightning x times.
+       (e) The number of miles driven before your car needs a new transmission.
+       (f) The number of runs a batter will get, per cricket over.
+       (g) The number of leopard spots per square foot of leopard skin.
+       (h) The number of people with exactly x pennies sitting in drawers.
+       (i) The number of apps on people’s cell phones.
+       (j) The daily attendance in Skiena’s data science course.
+
+ 5-2. [5] Explain which distribution seems most appropriate for the following The
+      Quant Shop phenomenon: binomial, normal, Poisson, or power law?
+
+       (a) The beauty of contestants at the Miss Universe contest.
+       (b) The gross of movies produced by Hollywood studios.
+       (c) The birth weight of babies.
+       (d) The price of art works at auction.
+       (e) The amount of snow New York will receive on Christmas.
+       (f) The number of teams that will win x games in a given football season.
+       (g) The lifespans of famous people.
+       (h) The daily price of gold over a given year.
+
+ 5-3. [5] Assuming that the relevant distribution is normal, estimate the probability
+      of the following events:
+
+       (a) That there will be 70 or more heads in the next hundred flips of a fair
+           coin?
+       (b) That a randomly selected person will weight over 300 lbs?
+
+ 5-4. [3] The average on a history exam was 85 out of 100 points, with a standard
+      deviation of 15. Was the distribution of the scores on this exam symmetric?
+      If not, what shape would you expect this distribution to have? Explain your
+      reasoning.
+ 5-5. [5] Facebook data shows that 50% of Facebook users have a hundred or more
+      friends. Further, the average user’s friend count is 190. What do these findings
+      say about the shape of the distribution of number of friends of Facebook users?
+
+Significance Testing
+ 5-6. [3] Which of the following events are likely independent and which are not?
+       (a) Coin tosses.

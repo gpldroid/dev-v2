@@ -1,0 +1,373 @@
+[PAGE 65]
+3.5 Resolution                                                                      51
+
+
+3.5    Resolution
+
+Indeed, the correct and complete resolution calculus triggered a logic euphoria
+during the 1970s. Many scientists believed that one could formulate almost every
+task of knowledge representation and reasoning in PL1 and then solve it with an
+automated prover. Predicate logic, a powerful, expressive language, together with a
+complete proof calculus seemed to be the universal intelligent machine for repre-
+senting knowledge and solving many difﬁcult problems (Fig. 3.3).
+    If one feeds a set of axioms (that is, a knowledge base) and a query into such a
+logic machine as input, the machine searches for a proof and returns it—for one
+exists and will be found—as output. With Gödel’s completeness theorem and the
+work of Herbrand as a foundation, much was invested into the mechanization of
+logic. The vision of a machine that could, with an arbitrary non-contradictory PL1
+knowledge base, prove any true query was very enticing. Accordingly, until now
+many proof calculi for PL1 are being developed and realized in the form of theorem
+provers. As an example, here we describe the historically important and widely
+used resolution calculus and show its capabilities. The reason for selecting reso-
+lution as an example of a proof calculus in this book is, as stated, its historical and
+
+
+
+
+Fig. 3.3 The universal logic machine
+
+
+[PAGE 66]
+52                                                      3   First-order Predicate Logic
+
+didactic importance. Today, resolution represents just one of many calculi used in
+high-performance provers.
+   We begin by trying to compile the proof in Table 3.2 on page 50 with the
+knowledge base of Example 3.2 on page 43 into a resolution proof. First the
+formulas are transformed into conjunctive normal form and the negated query
+
+                          :Q  :childðeve; oscar; anneÞ
+
+is added to the knowledge base, which gives
+
+                KB ^ :Q  ðchildðeve; anne; oscarÞÞ1 ^
+                          ð:childðx; y; zÞ _ childðx; z; yÞÞ2 ^
+                              ð:childðeve; oscar; anneÞÞ3 :
+
+The proof could then look something like
+
+            ð2Þ x=eve; y=anne; z=oscar : ð:childðeve; anne; oscarÞ _
+                                           childðeve; oscar; anneÞÞ4
+                               Resð3; 4Þ : ð:childðeve; anne; oscarÞÞ5
+                               Resð1; 5Þ : ðÞ6 ;
+
+where, in the ﬁrst step, the variables x, y, z are replaced by constants. Then two
+resolution steps follow under application of the general resolution rule from (2.2),
+which was taken unchanged from propositional logic.
+   The circumstances in the following example are somewhat more complex. We
+assume that everyone knows his own mother and ask whether Henry knows anyone.
+With the function symbol “mother” and the predicate “knows”, we have to derive a
+contradiction from
+
+                 ðknowsðx; motherðxÞÞÞ1 ^ ð:knowsðhenry; yÞÞ2 :
+
+By the replacement x/henry, y/mother(henry) we obtain the contradictory clause
+pair
+
+      ðknowsðhenry; motherðhenryÞÞÞ1 ^ ð:knowsðhenry; motherðhenryÞÞÞ2 :
+
+This replacement step is called uniﬁcation. The two literals are complementary,
+which means that they are the same other than their signs. The empty clause is now
+derivable with a resolution step, by which it has been shown that Henry does know
+someone (his mother). We deﬁne
+
+
+[PAGE 67]
+3.5 Resolution                                                                           53
+
+
+
+   Deﬁnition 3.7 Two literals are called uniﬁable if there is a substitution r for
+   all variables which makes the literals equal. Such a r is called a uniﬁer.
+   A uniﬁer is called the most general uniﬁer (MGU) if all other uniﬁers can be
+   obtained from it by substitution of variables.
+
+
+Example 3.6 We want to unify the literals p(f(g(x)), y, z) and p(u, u, f(u)). Several
+uniﬁers are
+
+  r1 :                  y=f ðgðxÞÞ;          z=f ðf ðgðxÞÞÞ;          u=f ðgðxÞÞ;
+  r2 :    x=hðvÞ;       y=f ðgðhðvÞÞÞ;    z=f ðf ðgðhðvÞÞÞÞ;          u=f ðgðhðvÞÞÞ
+  r3 :    x=hðhðvÞÞ;    y=f ðgðhðhðvÞÞÞÞ; z=f ðf ðgðhðhðvÞÞÞÞÞ;       u=f ðgðhðhðvÞÞÞÞ
+  r4 :    x=hðaÞ;       y=f ðgðhðaÞÞÞ;       z=f ðf ðgðhðaÞÞÞÞ;       u=f ðgðhðaÞÞÞ
+  r5 :    x=a;          y=f ðgðaÞÞ;          z=f ðf ðgðaÞÞÞ;          u=f ðgðaÞÞ
+
+where r1 is the most general uniﬁer. The other uniﬁers result from r1 through the
+substitutions x=hðvÞ; x=hðhðvÞÞ; x=hðaÞ; x=a.
+
+   We can see in this example that during uniﬁcation of literals, the predicate
+symbols can be treated like function symbols. That is, the literal is treated like a term.
+Implementations of uniﬁcation algorithms process the arguments of functions
+sequentially. Terms are uniﬁed recursively over the term structure. The simplest
+uniﬁcation algorithms are very fast in most cases. In the worst case, however, the
+computation time can grow exponentially with the size of the terms. Because for
+automated provers the overwhelming number of uniﬁcation attempts fail or are very
+simple, in most cases the worst case complexity has no dramatic effect. The fastest
+uniﬁcation algorithms have nearly linear complexity even in the worst case [Bib82].
+   We can now give the general resolution rule for predicate logic:
+
+
+   Deﬁnition 3.8 The resolution rule for two clauses in conjunctive normal
+   form reads
+
+         ðA1 _    _ Am _ BÞ; ð:B0 _ C1 _    _ Cn Þ rðBÞ ¼ rðB0 Þ
+                                                                       ;         ð3:6Þ
+                  ðrðA1 Þ _    _ rðAm Þ _ rðC1 Þ _    _ rðCn ÞÞ
+
+    where r is the MGU of B and B′.
+
+
+
+   Theorem 3.5 The resolution rule is correct. That is, the resolvent is a
+   semantic consequence of the two parent clauses.
+
+
+[PAGE 68]
+54                                                        3   First-order Predicate Logic
+
+
+   For Completeness, however, we still need a small addition, as is shown in the
+following example.
+
+Example 3.7 The famous Russell paradox reads “There is a barber who shaves
+everyone who does not shave himself.” This statement is contradictory, meaning it
+is unsatisﬁable. We wish to show this with resolution. Formalized in PL1, the
+paradox reads
+
+                       8x shavesðbarber; xÞ , :shavesðx; xÞ
+
+and transformation into clause form yields (see Exercise 3.6 on page 64)
+
+ð:shavesðbarbier; xÞ _ :shavesðx; xÞÞ1 ^ ðshavesðbarbier; xÞ _ shavesðx; xÞÞ2 :
+                                                                                   ð3:7Þ
+
+From these two clauses we can derive several tautologies, but no contradiction.
+Thus resolution is not complete. We need yet a further inference rule.
+
+
+     Deﬁnition 3.9 Factorization of a clause is accomplished by
+
+                       ðA1 _ A2 _    _ An Þ rðA1 Þ ¼ rðA2 Þ
+                                                               ;
+                              ðrðA2 Þ _    _ rðAn ÞÞ
+
+     where r is the MGU of A1 and A2.
+
+
+
+     Now a contradiction can be derived from (3.7)
+
+
+                 Fakð1; r : x=barberÞ :   ð:shavesðbarber; barberÞÞ3
+                 Fakð2; r : x=barberÞ :   ðshavesðbarber; barberÞÞ4
+                           Resð3; 4Þ :    ðÞ5
+
+
+and we assert:
+
+
+     Theorem 3.6 The resolution rule (3.6) together with the factorization rule
+     (3.9) is refutation complete. That is, by application of factorization and
+     resolution steps, the empty clause can be derived from any unsatisﬁable
+     formula in conjunctive normal form.
+
+
+[PAGE 69]
+3.5 Resolution                                                                          55
+
+
+3.5.1 Resolution Strategies
+
+While completeness of resolution is important for the user, the search for a proof
+can be very frustrating in practice. The reason for this is the immense combinatorial
+search space. Even if there are only very few pairs of clauses in KB ^ ¬Q in the
+beginning, the prover generates a new clause with every resolution step, which
+increases the number of possible resolution steps in the next iteration. Thus it has
+long been attempted to reduce the search space using special strategies, preferably
+without losing completeness. The most important strategies are the following.
+   Unit resolution prioritizes resolution steps in which one of the two clauses
+consists of only one literal, called a unit clause. This strategy preserves com-
+pleteness and leads in many cases, but not always, to a reduction of the search
+space. It therefore is a heuristic process (see Sect. 6.3).
+   One obtains a guaranteed reduction of the search space by application of the set
+of support strategy. Here a subset of KB ^ ¬Q is deﬁned as the set of support
+(SOS). Every resolution step must involve a clause from the SOS, and the resolvent
+is added to the SOS. This strategy is incomplete. It becomes complete when it is
+ensured that the set of clauses is satisﬁable without the SOS (see Exercise 3.7 on
+page 64). The negated query ¬Q is often used as the initial SOS.
+   In input resolution, a clause from the input set KB ^ ¬Q must be involved in
+every resolution step. This strategy also reduces the search space, but at the cost of
+completeness.
+   With the pure literal rule all clauses that contain literals for which there are no
+complementary literals in other clauses can be deleted. This rule reduces the search
+space and is complete, and therefore it is used by practically all resolution provers.
+   If the literals of a clause K1 represent a subset of the literals of the clause K2, then
+K2 can be deleted. For example, the clause
+
+                        ðrainingðtodayÞ ) street wetðtodayÞÞ
+
+is redundant if street_wet(today) is already valid. This important reduction step is
+called subsumption. Subsumption, too, is complete.
+
+
+
+3.5.2 Equality
+
+Equality is an especially inconvenient cause of explosive growth of the search
+space. If we add (3.1) on page 45 and the equality axioms formulated in (3.2) on
+page 45 to the knowledge base, then the symmetry clause ¬x = y _ y = x can be
+uniﬁed with every positive or negated equation, for example. This leads to the
+derivation of new clauses and equations upon which equality axioms can again be
+applied, and so on. The transitivity and substitution axioms have similar conse-
+quences. Because of this, special inference rules for equality have been developed
+which get by without explicit equality axioms and, in particular, reduce the search
+
+
+[PAGE 70]
+56                                                                     3     First-order Predicate Logic
+
+space. Demodulation, for example, allows substitution of a term t2 for t1, if the
+equation t1 = t2 exists. An equation t1 = t2 is applied by means of uniﬁcation to a
+term t as follows:
+
+                              t1 ¼ t2 ;    ð. . . t. . .Þ; rðt1 Þ ¼ rðtÞ
+                                                                         :
+                                          ð. . . rðt2 Þ. . .Þ
+
+Somewhat more general is paramodulation, which works with conditional equa-
+tions [Bib82, Lov78].
+   The equation t1 = t2 allows the substitution of the term t1 by t2 as well as the
+substitution t2 by t1. It is usually pointless to reverse a substitution that has already
+been carried out. On the contrary, equations are frequently used to simplify terms.
+They are thus often used in one direction only. Equations which are only used in
+one direction are called directed equations. Efﬁcient processing of directed equa-
+tions is accomplished by so-called term rewriting systems. For formulas with many
+equations there exist special equality provers.
+
+
+
+3.6      Automated Theorem Provers
+
+Implementations of proof calculi on computers are called theorem provers. Along
+with specialized provers for subsets of PL1 or special applications, there exist today
+a whole line of automated provers for the full predicate logic and higher-order
+logics, of which only a few will be discussed here. An overview of the most
+important systems can be found in [McC].
+   One of the oldest resolution provers was developed at the Argonne National
+Laboratory in Chicago. Based on early developments starting in 1963, Otter
+[Kal01], was created in 1984. Above all, Otter was successfully applied in
+specialized areas of mathematics, as one can learn from its home page:
+     “Currently, the main application of Otter is research in abstract algebra and formal logic.
+     Otter and its predecessors have been used to answer many open questions in the areas of
+     ﬁnite semigroups, ternary Boolean algebra, logic calculi, combinatory logic, group theory,
+     lattice theory, and algebraic geometry.”
+
+   Several years later the University of Technology, Munich, created the high-
+performance prover SETHEO [LSBB92] based on fast PROLOG technology. With
+the goal of reaching even higher performance, an implementation for parallel
+computers was developed under the name PARTHEO. It turned out that it was not
+worthwhile to use special hardware in theorem provers, as is also the case in other
+areas of AI, because these computers are very quickly overtaken by faster pro-
+cessors and more intelligent algorithms. Munich is also the birthplace of E [Sch02],
+an award-winning modern equation prover, which we will become familiar with in
+the next example. On E’s homepage one can read the following compact, ironic
+characterization, whose second part incidentally applies to all automated provers in
+existence today.
+
+
+[PAGE 71]
+3.6 Automated Theorem Provers                                                                     57
+
+    “E is a purely equational theorem prover for clausal logic. That means it is a program that
+    you can stuff a mathematical speciﬁcation (in clausal logic with equality) and a hypothesis
+    into, and which will then run forever, using up all of your machines resources. Very
+    occasionally it will ﬁnd a proof for the hypothesis and tell you so ;-).”
+
+Finding proofs for true propositions is apparently so difﬁcult that the search suc-
+ceeds only extremely rarely, or only after a very long time—if at all. We will go
+into this in more detail in Chap. 4. Here it should be mentioned, though, that not
+only computers, but also most people have trouble ﬁnding strict formal proofs.
+   Though evidently computers by themselves are in many cases incapable of
+ﬁnding a proof, the next best thing is to build systems that work semi-automatically
+and allow close cooperation with the user. Thereby the human can better apply his
+knowledge of special application domains and perhaps limit the search for the
+proof. One of the most successful interactive provers for higher-order predicate
+logic is Isabelle [NPW02], a common product of Cambridge University and the
+University of Technology, Munich.
+   Anyone searching for a high-performance prover should look at the current
+results of the CASC (CADE ATP System Competition) [SS06].1 Here we ﬁnd that
+the winner from 2001 to 2006 in the PL1 and clause normal form categories was
+Manchester’s prover Vampire, which works with a resolution variant and a special
+approach to equality. The system Waldmeister of the Max Planck Institute in
+Saarbrücken has been leading for years in equality proving.
+   The many top positions of German systems at CASC show that German research
+groups in the area of automated theorem proving are playing a leading role, today as
+well as in the past.
+
+
+3.7     Mathematical Examples
+
+We now wish to demonstrate the application of an automated prover with the
+aforementioned prover E [Sch02]. E is a specialized equality prover which greatly
+shrinks the search space through an optimized treatment of equality.
+   We want to prove that left- and right-neutral elements in a semigroup are equal.
+First we formalize the claim step by step.
+
+
+    Deﬁnition 3.10 A structure (M,⋅) consisting of a set M with a two-place inner
+    operation “⋅” is called a semigroup if the law of associativity
+                               8x 8y 8z ðx  yÞ  z ¼ x  ðy  zÞ
+    holds. An element e2 M                is   called    left-neutral    (right-neutral)     if
+    8x e  x ¼ x ð8x x  e ¼ xÞ.
+
+
+1
+ CADE is the annual “Conference on Automated Deduction” [CAD] and ATP stands for
+“Automated Theorem Prover”.
+
+
+[PAGE 72]
+58                                                               3   First-order Predicate Logic
+
+     It remains to be shown that
+
+
+     Theorem 3.7 If a semigroup has a left-neutral element el and a right-neutral
+     element er, then el = er.
+
+
+   First we prove the theorem semi-formally by intuitive mathematical reasoning.
+Clearly it holds for all x 2 M that
+
+                                          el  x ¼ x                                      ð3:8Þ
+
+and
+
+                                         x  er ¼ x:                                      ð3:9Þ
+
+If we set x = er in (3.8) and x = el in (3.9), we obtain the two equations el ⋅ er = er
+and el ⋅ er = el. Joining these two equations yields
+
+                                      el ¼ el  e r ¼ er ;
+
+which we want to prove. In the last step, incidentally, we used the fact that equality
+is symmetric and transitive.
+    Before we apply the automated prover, we carry out the resolution proof man-
+ually. First we formalize the negated query and the knowledge base KB, consisting
+of the axioms as clauses in conjunctive normal form:
+
+                   ð:el ¼ er Þ1                              negated query
+                   ðmðmðx; yÞ; zÞ ¼ mðx; mðy; zÞÞÞ2
+                   ðmðel ; xÞ ¼ xÞ3
+                   ðmðx; er Þ ¼ xÞ4
+
+                  equality axioms:
+                  ðx ¼ xÞ5                                    (reflexivity)
+                  ð:x ¼ y _ y ¼ xÞ6                           (symmetry)
+                  ð:x ¼ y _ :y ¼ z _ x ¼ zÞ7                  (transitivity)
+                  ð:x ¼ y _ mðx; zÞ ¼ mðy; zÞÞ8               substitution in m
+                  ð:x ¼ y _ mðz; xÞ ¼ mðz; yÞÞ9               substitution in m;
+
+where multiplication is represented by the two-place function symbol m. The
+equality axioms were formulated analogously to (3.1) on page 45 and (3.2) on
+page 45. A simple resolution proof has the form

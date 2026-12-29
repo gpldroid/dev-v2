@@ -1,0 +1,379 @@
+[PAGE 401]
+        provides specific support for NVidia’s CUDA (http://www.nvidia.com/object/
+        cuda_home_new.html) GPU processor, which means that it can provide faster pro-
+        cessing at the cost of platform flexibility (you must have a CUDA processor in your
+        system). For the most part, this library sees use in neural-network applications.
+
+
+
+
+ConvNetJS
+        https://github.com/karpathy/convnetjs
+
+        As described for CUDA-Convnet, being able to recognize objects in images is an
+        important machine learning task, but getting the job done without a good library
+        can prove difficult or impossible. While CUDA-Convnet provides support for
+        heavy-duty desktop applications, ConvNetJS provides image-processing support
+        for JavaScript applications. The important feature of this library is that it works
+        asynchronously. When you make a call, the application continues to work. An
+        asynchronous response lets the application know when tasks, such as training,
+        complete so that the user doesn’t feel as if the browser has frozen (become unre-
+        sponsive in some way). Given that these tasks can take a long time to complete,
+        the asynchronous call support is essential.
+
+
+
+
+e1071
+        https://cran.r-project.org/web/packages/e1071/index.html
+
+        You saw e1071 at work in Chapters 12 and 17. This R library, developed by the TU
+        Wien E1071 group on probability theory, provides support for support vector
+        machines (SVMs). Behind its R command interface runs an external C++ library
+        (with a C API to interface with other languages) developed at the National Taiwan
+        University. You can find more on LIBSVM for SVM classification and regression at
+        http://www.csie.ntu.edu.tw/~cjlin/libsvm/, together with plenty of data­
+        sets, tutorials, and even a practical guide for getting more from SVMs.
+
+        In addition, you get support functions for latent class analysis, short-time Fourier
+        transform, fuzzy clustering, shortest-path computation, bagged clustering, and
+        Naïve Bayes classifiers. None of these uses of e1071 is directly demonstrated in the
+        book, but you can find information on the basics for many of them, such as Naïve
+        Bayes (Chapters 9 and 12).
+
+
+
+
+                        CHAPTER 22 Ten Machine Learning Packages to Master             387
+
+
+[PAGE 402]
+gbm
+              https://cran.r-project.org/web/packages/gbm/index.html
+
+              As described in Chapter 18, the gradient boosting machines (GBM) algorithm uses
+              gradient descent optimization to determine the right weights for learning in the
+              ensemble. The resulting performance increase is impressive, making GBM one of
+              the most powerful predictive tools that you can learn to use in machine learning.
+              The gbm package adds GBM support to R. This package also includes regression
+              methods for least squares, absolute loss, t-distribution loss, quantile regression,
+              logistic, multinomial logistic, Poisson, Cox proportional hazards partial likeli-
+              hood, AdaBoost exponential loss, Huberized hinge loss, and Learning to Rank
+              measures (LambdaMart).
+
+              The package also provides convenient functions to cross-validate and to find out
+              how to tune without overfitting the number of trees, a crucial hyper-parameter of
+              the algorithm. The book just barely touches on the incredible potential of this
+              addition to your toolbox.
+
+
+
+
+Gensim
+              https://radimrehurek.com/gensim/
+
+              Gensim is a Python library that can perform natural language processing (NLP)
+              and unsupervised learning on textual data. It offers a wide range of algorithms to
+              choose from: TF-IDF, random projections, latent Dirichlet allocation, latent
+              semantic analysis, and two semantic algorithms: word2vec and document2vec
+              (https://code.google.com/archive/p/word2vec/).
+
+              Word2vec is based on neural networks (shallow, not deep learning, networks) and
+              it allows meaningful transformations of words into vectors of coordinates that
+              you can operate in a semantic way. For instance, operating on the vector repre-
+              senting Paris, subtracting the vector France, and then adding the vector Italy
+              results in the vector Rome, demonstrating how you can use mathematics and the
+              right Word2vec model to operate semantic operations on text.
+
+
+
+
+glmnet
+              https://web.stanford.edu/~hastie/glmnet/glmnet_alpha.html
+
+
+
+388   PART 6 The Part of Tens
+
+
+[PAGE 403]
+        The “Guessing the Right Features” section of Chapter 15 discusses regularization
+        as an effective, fast, and easy solution to use when you have many features and
+        want to reduce the variance of the estimates due to multicollinearity between your
+        predictors. One form of regularization discussed in that chapter is Lasso, which is
+        one of the forms of support you get from glmnet (with the other being elastic-
+        net). This package fits the linear, logistic and multinomial, Poisson, and Cox
+        regression models. You can also use this package to perform prediction, plotting,
+        and K-fold cross-validation. Professor Rob Tibshirani, the creator of the L1 (also
+        known as Lasso) regularization also helped develop this package. The easiest way
+        to get this package is by downloading it from https://cran.r-project.org/
+        web/packages/glmnet/index.html. In addition, Gensim provides multiprocess-
+        ing and out-of-core capabilities, allowing you to speed up the processing of algo-
+        rithms and handle textual data larger than available RAM memory.
+
+
+
+
+randomForest
+        https://cran.r-project.org/web/packages/randomForest/index.html
+
+        As described in Chapter 18, you can improve a decision tree by replicating it many
+        times and averaging results to get a more general solution. The R open source
+        package for performing this task is randomForest. You can use it to perform clas-
+        sification and regression tasks based on a forest of trees using random inputs. The
+        Python version of this package appears as RandomForestClassifier and Random-
+        ForestRegressor, both of which are found in Scikit-learn, a package used for most
+        of the Python examples in the book.
+
+
+
+
+SciPy
+        http://www.scipy.org/
+
+        The SciPy stack contains a host of other libraries that you can also download sepa-
+        rately. These libraries provide support for mathematics, science, and engineering.
+        When you obtain SciPy, you get a set of libraries designed to work together to cre-
+        ate applications of various sorts. These libraries are
+
+
+         »» NumPy
+         »» SciPy
+         »» matplotlib
+
+
+                         CHAPTER 22 Ten Machine Learning Packages to Master           389
+
+
+[PAGE 404]
+                »» IPython
+                »» Sympy
+                »» pandas
+              The SciPy library itself focuses on numerical routines, such as routines for numer-
+              ical integration and optimization. SciPy is a general-purpose library that provides
+              functionality for multiple problem domains. It also provides support for domain-
+              specific libraries, such as Scikit-learn, Scikit-image, and statsmodels. To make
+              your SciPy experience even better, try the resources at http://www.scipy-
+              lectures.org/. The site contains many lectures and tutorials on SciPy’s functions.
+
+
+
+
+XGBoost
+              https://github.com/dmlc/xgboost
+
+              Even though the book specifically covers GBM in Chapter 18, other types of gradi-
+              ent boosting machines exist that are based on a slightly different set of optimiza-
+              tion approaches and cost functions. The XGBoost package enables you to apply
+              GBM to any problem, thanks to its wide choice of objective functions and evalua-
+              tion metrics. It operates with a variety of languages, including Python, R, Java,
+              and C++.
+
+              In spite of the fact that GBM is a sequential algorithm (and thus slower than oth-
+              ers that can take advantage of modern multicore computers), XGBoost leverages
+              multithread processing in order to search in parallel for the best splits among the
+              features. The use of multithreading helps XGBoost turn in an unbeatable perfor-
+              mance when compared to other GBM implementations, both in R and Python.
+              Because of all that it contains, the full package name is eXtreme Gradient Boosting
+              (or XGBoost for short). You can find complete documentation for this package at
+              https://xgboost.readthedocs.org/en/latest/.
+
+
+
+
+390   PART 6 The Part of Tens
+
+
+[PAGE 405]
+                                     IN THIS CHAPTER
+
+                                     Understanding the best ways to
+                                     improve your model
+
+                                     Avoiding snooping and other self-
+                                     deceptions
+
+                                     Figuring out the best ways to optimize
+                                     your problem
+
+                                     Getting the right parameters for the
+                                     best result
+
+                                     Exploring solutions from simplest to
+                                     most complex
+
+                                     Putting different solutions together
+
+                                     Using one solution to predict another
+
+                                     Creating and engineering new features
+
+                                     Setting less useful features and
+                                     variables apart
+
+                                     Offering algorithms more chances to
+                                     learn
+
+
+
+
+Chapter 23
+Ten Ways to Improve
+Your Machine
+Learning Models
+     N
+         ow that your algorithm has finished learning from the data obtained using
+         Python or R, you’re pondering the results from your test set and wonder-
+         ing whether you can improve them or have really reached the best possible
+
+      CHAPTER 23 Ten Ways to Improve Your Machine Learning Models            391
+
+
+[PAGE 406]
+              outcome. This chapter introduces you to a number of checks and actions that hint
+              at methods you can use to improve machine learning performance and achieve a
+              more general predictor that’s able to work equally well with your test set or new
+              data. This list of ten techniques offers you opportunities to improve the outcome
+              achieved using machine learning algorithms.
+
+              Monitoring learning performance using a training set helps you keep an eye on
+              how the algorithm is doing. Training results are always too optimistic because, as
+              learning occurs, some data memorization happens as well. The following advice
+              helps you achieve a better result when using a test set. Only a k-folds cross-­
+              validation estimate or out-of-sample results are predictive of how well your
+              ­solution will work when using new data.
+
+
+
+
+Studying Learning Curves
+              As a first step to improving your results, you need to determine the problems with
+              your model. Learning curves require you to verify against a test set as you vary the
+              number of training instances. (A cross-validation estimate will suffice when you
+              don’t have an out-of-sample set available.) You’ll immediately notice whether
+              you find much difference between your in-sample and out-of-sample errors. A
+              wide initial difference (low in-sample error and high out-of-sample error) is a
+              sign of estimate variance; conversely, having errors that are both high and similar
+              is a sign that you’re working with a biased model.
+
+              You also need to understand how the model behaves when the sample size
+              increases. When variance is the problem, the in-sample error should increase as
+              the number of training examples grows because the model will find it harder to
+              memorize all the new instances you are feeding to it. On the other hand, the out-
+              of-sample error should decrease as the model learns more rules in light of the
+              increased evidence provided by a larger sample.
+
+              When bias is the problem, you should observe a pattern similar to the one described
+              previously, but on a smaller scale. More data benefits a biased model only up to a
+              certain number of training examples. At a certain point, no matter how much
+              additional data you provide, the model’s out-of-sample performance won’t
+              improve. The earlier the lack of improvement happens, the more biased your
+              model is. When you notice bias, more data provides little benefit to your results,
+              and you should change models or try to make the present model more complex.
+              For instance, when using a linear model, you can rely on interactions or complete
+              polynomial expansion to reduce bias.
+
+
+
+
+392   PART 6 The Part of Tens
+
+
+[PAGE 407]
+       Variance problems react well when you supply more data. To correct this problem,
+       determine the training set size where the out-of-sample and in-sample error
+       curves converge, and check whether you can obtain enough data. When getting
+       enough data isn’t viable (because, for instance, the curves are too far away), you
+       have to introduce model corrections based on variable selection or hyper-parameter
+       tuning.
+
+       Python helps you easily draw learning curves using the Scikit-learn() function.
+       You can also easily achieve the same result using R with custom functions, as
+       described by the Revolution analytics blog at http://blog.revolutionanalytics.
+       com/2015/09/why-big-data-learning-curves.html.
+
+
+
+
+Using Cross-Validation Correctly
+       Seeing a large difference between the cross-validation (CV) estimates and the
+       result is a common problem that appears with a test set or fresh data. Having this
+       problem means that something went wrong with the cross-validation. Beyond the
+       fact that CV isn’t a good performance predictor, this problem also means that a
+       misleading indicator has induced you to model the problem incorrectly and
+       achieve unsatisfactory results.
+
+       Cross-validation provides you with hints when the steps you take (data prepara-
+       tion, data and feature selection, hyper-parameter fixing, or model selection) are
+       correct. It’s important, but not critical, that CV estimates precisely replicate out-
+       of-sample error measurements. However, it is crucial that CV estimates correctly
+       reflect improvement or worsening in the test phase due to your modeling deci-
+       sions. Generally, there are two reasons that the cross-validation estimates can
+       vary from the true error results:
+
+
+        »» Snooping: Information is leaking from the response to the model. The
+            problem will also affect your test set when leaking is generalized, but it won’t
+            affect any new data you use out-of-sample. This problem often happens when
+            you apply preprocessing on pooled training and test data. (When pooling, you
+            vertically stack training and test matrices so that you can work on only a single
+            matrix without having to replicate twice the same operations on data.)
+
+            You can actually pool training and test sets together to more easily preprocess
+            them. However, you have to keep in mind that you shouldn’t use the test data
+            for computing missing data inputs, parameter normalization, or dimensional-
+            ity reduction. When you use the pooled data for any of these three purposes,
+            information from the test set easily and unnoticeably leaks to your training
+            process, making your work unreliable.
+
+
+
+
+            CHAPTER 23 Ten Ways to Improve Your Machine Learning Models                     393
+
+
+[PAGE 408]
+                »» Incorrect sampling: When you convert classes into data, a simple random
+                   sampling may prove inadequate. You should test stratified sampling, a
+                   statistical sampling method (https://en.wikipedia.org/wiki/
+                   Stratified_sampling) that assures that you draw the sample response
+                   classes in the same proportion as the training set.
+
+                   Python offers a stratified-k-folds CV sampler that you can read about at
+                   http://scikit-learn.org/stable/modules/cross_validation.
+                   html#stratified-k-fold. R can stratify samples using the createFolds
+                   method of the caret library described at http://www.inside-r.org/
+                   packages/cran/caret/docs/createDataPartition when you provide the
+                   y parameter as a factor. (The caret library uses levels as strata for sampling.)
+
+
+
+
+Choosing the Right Error or Score Metric
+              Trying to optimize an error metric based on the median error by using a learning
+              algorithm based on the mean error won’t provide you with the best results unless
+              you manage the optimization process in a fashion that works in favor of your
+              chosen metric. When solving a problem using data and machine learning, you
+              need to analyze the problem and determine the ideal metric to optimize. Examples
+              can help a lot. You can get many of them from academic papers and from public
+              machine learning contests that carefully define specific problems in terms of data
+              and error/score metric. Look for a contest whose objective and data are similar to
+              yours, and then check the requested metric.
+
+              Contests can provide great inspiration on more than just error metrics. You can
+              easily learn how to manage data applications, use machine learning tricks, and
+              perform smart feature creation. For example, look at the knowledge base offered
+              by websites such as Kaggle (https://www.kaggle.com/competitions) that offer
+              hundreds of available contests, all with data, best metrics, and plenty of hints
+              from experts to help you learn from data in an optimal way.
+
+              Check whether the machine learning algorithm that you want to use supports
+              your chosen metric. If the algorithm uses another metric, try to influence it by
+              searching for the best combination of hyper-parameters that can maximize your
+              metric. You can achieve that goal by doing a grid search for the best cross-validate
+              result using your own metric as a target.
+
+
+
+
+394   PART 6 The Part of Tens

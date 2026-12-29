@@ -1,0 +1,384 @@
+[PAGE 169]
+156                                                          7   Reasoning with Uncertainty
+
+and for every value of k the sensitivity and speciﬁcity are measured against the test
+data. Sensitivity measures
+
+                                           jpositive and classified positivej
+       Pðclassified positivejpositiveÞ ¼                                      ;     ð7:16Þ
+                                                       jpositivej
+
+that is, the relative portion of positive cases which are correctly identiﬁed. It indi-
+cates how sensitive the diagnostic system is. Speciﬁcity, on the other hand, measures
+
+                                           jnegative and classified negativej
+      Pðclassified negativejnegativeÞ ¼                                       ;     ð7:17Þ
+                                                       jnegativej
+
+that is, the relative portion of negative cases which are correctly identiﬁed.
+    We give the results of the sensitivity and speciﬁcity in Fig. 7.10 for 0 ≤ k < ∞.
+This curve is denoted the ROC curve, or receiver operating characteristic. Before
+we come to the analysis of the quality of LEXMED, a few words about the meaning of
+the ROC curve. The line bisecting the diagram diagonally is drawn in for orien-
+tation. All points on this line correspond to a random decision. For example, the
+point (0.2, 0.2) corresponds to a speciﬁcity of 0.8 with a sensitivity of 0.2. We can
+arrive at this quite easily by classifying a new case, without looking at it, with
+probabilities 0.2 for positive and 0.8 for negative. Every knowledge-based diag-
+nosis system must therefore generate a ROC which clearly lies above the diagonal.
+
+
+
+
+                                               Specificity
+
+Fig. 7.10 ROC curve from LEXMED compared with the Ohmann score and two additional models
+
+
+[PAGE 170]
+7.3 LEXMED, an Expert System for Diagnosing Appendicitis                            157
+
+    The extreme values in the ROC curve are also interesting. At point (0, 0) all
+three curves intersect. The corresponding diagnosis system would classify all cases
+as negative. The other extreme value (1, 1) corresponds to a system which would
+decide to do the operation for every patient and thus has a sensitivity of 1. We could
+call the ROC curve the characteristic curve for two-value diagnostic systems. The
+ideal diagnostic system would have a characteristic curve which consists only of the
+point (0, 1), and thus has 100% speciﬁcity and 100% sensitivity.
+    Now let us analyse the ROC curve. At a sensitivity of 88%, LEXMED attains a
+speciﬁcity of 87% (k = 0.6). For comparison, the Ohmann score, an established,
+well-known score for appendicitis is given [OMYL96, ZSR+99]. Because LEXMED
+is above or to the left of the Ohmann score almost everywhere, its average quality of
+diagnosis is clearly better. This is not surprising because scores are simply too weak
+to model interesting propositions. In Sect. 8.7 and in Exercise 8.17 on page 242 we
+will show that scores are equivalent to the special case of naive Bayes, that is, to the
+assumption that all symptoms are pairwise independent when the diagnosis is
+known. When comparing LEXMED with scores it should, however, be mentioned that
+a statistically representative database was used for the Ohmann score, but a
+non-representative database enhanced with expert knowledge was used for LEXMED.
+To get an idea of the quality of the LEXMED data in comparison to the Ohmann data, a
+linear score was calculated using the least squares method (see Sect. 9.4.1), which is
+also drawn for comparison. Furthermore, a neural network was trained on the
+LEXMED data with the RProp algorithm (see Sect. 9.5). The strength of combining
+data and expert knowledge is displayed clearly in the difference between the LEXMED
+curve and the curves of the score system and the RProp algorithm.
+
+
+7.3.7 Application Areas and Experiences
+
+LEXMED should not replace the judgment of an experienced surgeon. However,
+because a specialist is not always available in a clinical setting, a LEXMED query
+offers a substantive second opinion. Especially interesting and worthwhile is the
+application of the system in a clinical ambulance and for general practitioners.
+    The learning capability of LEXMED, which makes it possible to take into account
+further symptoms, further patient data, and further rules, also presents new possi-
+bilities in the clinic. For especially rare groups which are difﬁcult to diagnose, for
+example children under six years of age, LEXMED can use data from pediatricians or
+other special databases, to support even experienced surgeons.
+    Aside from direct use in diagnosis, LEXMED also supports quality assurance
+measures. For example, insurance companies can compare the quality of diagnosis
+of hospitals with that of expert systems. By further developing the cost matrix
+created in LEXMED (with the consent of doctors, insurance, and patients), the quality
+of physician diagnoses, computer diagnoses, and other medical institutions will
+become easier to compare.
+    LEXMED has pointed to a new way of constructing automatic diagnostic systems.
+Using the language of probability theory and the MaxEnt algorithm, inductively,
+
+
+[PAGE 171]
+158                                                            7   Reasoning with Uncertainty
+
+statistically derived knowledge is combined with knowledge from experts and from
+the literature. The approach based on probabilistic models is theoretically elegant,
+generally applicable, and has given very good results in a small study.
+   LEXMED has been in practical use in the 14 Nothelfer Hospital in Weingarten since
+1999 and has performed there very well. It is also available at www.lexmed.de,
+without warranty, of course. Its quality of diagnosis is comparable with that of an
+experienced surgeon and is thus better than that of an average general practitioner, or
+that of an inexperienced doctor in the clinic.
+   Despite this success it has become evident that it is very difﬁcult to market such
+a system commercially in the German medical system. One reason for this is that
+there is no free market to promote better quality (here better diagnoses) through its
+selection mechanisms. Furthermore, in medicine the time for broad use of intelli-
+gent techniques is not yet at hand—even in 2010. One cause of this could be
+conservative teachings in this regard in German medical school faculties.
+   A further issue is the desire of many patients for personal advice and care from
+the doctor, together with the fear that, with the introduction of expert systems, the
+patient will only communicate with the machine. This fear, however, is wholly
+unfounded. Even in the long term, medical expert systems cannot replace the
+doctor. They can, however, just like laser surgery and magnetic resonance imaging,
+be used advantageously for all participants. Since the ﬁrst medical computer
+diagnostic system of de Dombal in 1972, almost 40 years have passed. It remains to
+be seen whether medicine will wait another 40 years until computer diagnostics
+becomes an established medical tool.
+
+
+
+7.4    Reasoning with Bayesian Networks
+
+One problem with reasoning using probability in practice was already pointed out in
+Sect. 7.1. If d variables X1, … , Xd with n values each are used, then the associated
+probability distribution has nd total values. This means that in the worst case the
+memory use and computation time for determining the speciﬁed probabilities grows
+exponentially with the number of variables.
+   In practice the applications are usually very structured and the distribution contains
+many redundancies. This means that it can be heavily reduced with the appropriate
+methods. The use of Bayesian networks has proved its power here and is one of the AI
+techniques which have been successfully used in practice. Bayesian networks utilize
+knowledge about the independence of variables to simplify the model.
+
+
+7.4.1 Independent Variables
+
+In the simplest case, all variables are pairwise independent and it is the case that
+
+                    PðX1 ; . . .; Xd Þ ¼ PðX1 Þ  PðX2 Þ      PðXd Þ:
+
+
+[PAGE 172]
+7.4 Reasoning with Bayesian Networks                                                       159
+
+
+All entries in the distribution can thus be calculated from the d values P(X1), … , P(Xd).
+Interesting applications, however, can usually not be modeled because conditional
+probabilities become trivial.16 Because of
+
+                                    PðA; BÞ PðAÞPðBÞ
+                        PðAjBÞ ¼           ¼         ¼ PðAÞ
+                                     PðBÞ     PðBÞ
+
+all conditional probabilities are reduced to the a priori probabilities. The situation
+becomes more interesting when only a portion of the variables are independent or
+independent under certain conditions. For reasoning in AI, the dependencies
+between variables happen to be important and must be utilized.
+    We would like to outline reasoning with Bayesian networks through a simple
+and very illustrative example by J. Pearl [Pea88], which became well known
+through [RN10] and is now basic AI knowledge.
+Example 7.10 (Alarm-Example) Bob, who is single, has had an alarm system
+installed in his house to protect against burglars. Bob cannot hear the alarm when he
+is working at the ofﬁce. Therefore he has asked his two neighbors, John in the house
+next door to the left, and Mary in the house to the right, to call him at his ofﬁce if
+they hear his alarm. After a few years Bob knows how reliable John and Mary are
+and models their calling behavior using conditional probability as follows.17
+
+                        PðJjAlÞ ¼ 0:90            PðMjAlÞ ¼ 0:70;
+                       PðJj:AlÞ ¼ 0:05           PðMj:AlÞ ¼ 0:01:
+
+Because Mary is hard of hearing, she fails to hear the alarm more often than John.
+However, John sometimes mixes up the alarm at Bob’s house with the alarms at
+other houses. The alarm is triggered by a burglary, but can also be triggered by a
+(weak) earthquake, which can lead to a false alarm because Bob only wants to know
+about burglaries while at his ofﬁce. These relationships are modeled by
+
+                                    PðAljBur; EarÞ ¼ 0:95;
+                                  PðAljBur; :EarÞ ¼ 0:94;
+                                 PðAlj:Bur; EarÞ ¼ 0:29;
+                               PðAlj:Bur; :EarÞ ¼ 0:001;
+
+as well as the a priori probabilities P(Bur) = 0.001 and P(Ear) = 0.002. These two
+variables are independent because earthquakes do not make plans based on the
+habits of burglars, and conversely there is no way to predict earthquakes, so
+burglars do not have the opportunity to set their schedule accordingly.
+
+16
+  In the naive Bayes method, the independence of all attributes is assumed, and this method has
+been successfully applied to text classiﬁcation (see Sect. 8.7).
+17
+  The binary variables J and M stand for the two events “John calls”, and “Mary calls”,
+respectively, Al for “alarm siren sounds”, Bur for “burglary” and Ear for “earthquake”.
+
+
+[PAGE 173]
+160                                                      7   Reasoning with Uncertainty
+
+   Queries are now made against this knowledge base. For example, Bob might be
+interested in P(Bur|J ∨ M), P(J|Bur) or P(M|Bur). That is, he wants to know how
+sensitively the variables J and M react to a burglary report.
+
+
+7.4.2 Graphical Representation of Knowledge as a Bayesian
+      Network
+
+We can greatly simplify practical work by graphically representing knowledge that
+is formulated as conditional probability. Figure 7.11 shows the Bayesian network
+for the alarm example. Each node in the network represents a variable and every
+directed edge a statement of conditional probability. The edge from Al to J for
+example represents the two values P(J|Al) and P(J | ¬Al), which is given in the form
+of a table, the so-called CPT (conditional probability table). The CPT of a node lists
+all the conditional probabilities of the node’s variable conditioned on all the nodes
+connected by incoming edges.
+    While studying the network, we might ask ourselves why there are no other
+edges included besides the four that are drawn in. The two nodes Bur and Ear are
+not linked since the variables are independent. All other nodes have a parent node,
+which makes the reasoning a little more complex. We ﬁrst need the concept of
+conditional independence.
+
+
+7.4.3 Conditional Independence
+
+Analogously to independence of random variables, we give
+
+   Deﬁnition 7.6 Two variables A and B are called conditionally independent,
+   given C if
+                             PðA; BjCÞ ¼ PðAjCÞ  PðBjCÞ:
+
+
+
+Fig. 7.11 Bayesian network
+for the alarm example with
+the associated CPTs
+
+
+[PAGE 174]
+7.4 Reasoning with Bayesian Networks                                                 161
+
+   This equation is true for all combinations of values for all three variables (that is,
+for the distribution), which we see in the notation. We now look at nodes J and M in
+the alarm example, which have the common parent node Al. If John and Mary
+independently react to an alarm, then the two variables J and M are independent
+given Al, that is:
+
+                          PðJ; MjAlÞ ¼ PðJjAlÞ  PðMjAlÞ:
+
+If the value of Al is known, for example because an alarm was triggered, then the
+variables J and M are independent (under the condition Al = w). Because of the
+conditional independence of the two variables J and M, no edge between these two
+nodes is added. However, J and M are not independent (see Exercise 7.11 on
+page 173).
+    Quite similar is the relationship between the two variables J and Bur, because
+John does not react to a burglary, rather the alarm. This could be, for example,
+because of a high wall that blocks his view on Bob’s property, but he can still hear
+the alarm. Thus J and Bur are independent given Al and
+
+                         PðJ; BurjAlÞ ¼ PðJjAlÞ  PðBurjAlÞ:
+
+   Given an alarm, the variables J and Ear, M and Bur, as well as M and Ear are
+also independent. For computing with conditional independence, the following
+characterizations, which are equivalent to the above deﬁnition, are helpful:
+
+   Theorem 7.5 The following equations are pairwise equivalent, which means
+   that each individual equation describes the conditional independence for the
+   variables A and B given C.
+
+                            PðA; BjCÞ ¼ PðAjCÞ  PðBjCÞ;                      ð7:18Þ
+
+                            PðAjB; CÞ ¼ PðAjCÞ;                                ð7:19Þ
+
+                            PðBjA; CÞ ¼ PðBjCÞ:                                ð7:20Þ
+
+
+
+Proof On one hand, using conditional independence (7.18) we can conclude that
+
+               PðA; B; CÞ ¼ PðA; BjCÞPðCÞ ¼ PðAjCÞ PðBjCÞ PðCÞ:
+
+On the other hand, the product rule gives us
+
+                        PðA; B; CÞ ¼ PðAjB; CÞPðBjCÞPðCÞ:
+
+Thus P(A|B, C) = P(A|C) is equivalent to (7.18). We obtain (7.20) analogously by
+swapping A and B in this derivation.                                          □
+
+
+[PAGE 175]
+162                                                       7   Reasoning with Uncertainty
+
+7.4.4 Practical Application
+
+Now we turn again to the alarm example and show how the Bayesian network in
+Fig. 7.11 can be used for reasoning. Bob is interested, for example, in the sensi-
+tivity of his two alarm reporters John and Mary, that is, in PðJjBur Þ and PðMjBur Þ.
+However, the values PðBurjJ Þ and PðBurjM Þ, as well as PðBurjJ; M Þ are even
+more important to him. We begin with PðJjBur Þ and calculate
+
+                            PðJ; BurÞ PðJ; Bur; AlÞ þ PðJ; Bur; :AlÞ
+              PðJjBurÞ ¼             ¼                                           ð7:21Þ
+                             PðBurÞ              PðBurÞ
+
+and
+
+      PðJ; Bur; AlÞ ¼ PðJjBur; AlÞPðAljBurÞPðBurÞ ¼ PðJjAlÞPðAljBurÞPðBurÞ;
+                                                                                 ð7:22Þ
+
+where for the last two equations we have used the product rule and the conditional
+independence of J and Bur given Al. Inserted in (7.21) we obtain
+
+                 PðJjAlÞPðAljBurÞPðBurÞ þ PðJj:AlÞPð:AljBurÞPðBurÞ
+      PðJjBurÞ ¼
+                                       PðBurÞ                                    ð7:23Þ
+               ¼ PðJjAlÞPðAljBurÞ þ PðJj:AlÞPð:AljBurÞ:
+
+Here P(Al|Bur) and P(¬Al|Bur) are missing. Therefore we calculate
+
+              PðAl; BurÞ PðAl; Bur; EarÞ þ PðAl; Bur; :EarÞ
+PðAljBurÞ ¼              ¼
+               PðBurÞ                  PðBurÞ
+              PðAljBur; EarÞPðBurÞPðEarÞ þ PðAljBur; :EarÞPðBurÞPð:EarÞ
+            ¼
+                                        PðBurÞ
+            ¼ PðAljBur; EarÞPðEarÞ þ PðAljBur; :EarÞPð:EarÞ
+            ¼ 0:95  0:002 þ 0:94  0:998 ¼ 0:94
+
+as well as P(¬Al|Bur) = 0.06 and insert this into (7.23) which gives the result
+
+                     PðJjBurÞ ¼ 0:9  0:94 þ 0:05  0:06 ¼ 0:849:
+
+Analogously we calculate P(M|Bur) = 0.659. We now know that John calls for
+about 85% of all break-ins and Mary for about 66% of all break-ins. The probability
+that both of them call is calculated, due to conditional independence, as
+
+      PðJ; MjBurÞ ¼ PðJ; MjAlÞPðAljBurÞ þ PðJ; Mj:AlÞPð:AljBurÞ
+                  ¼ PðJjAlÞPðMjAlÞPðAljBurÞ þ PðJj:AlÞPðMj:AlÞPð:AljBurÞ
+                   ¼ 0:9  0:7  0:94 þ 0:05  0:01  0:06 ¼ 0:5922:
+
+
+[PAGE 176]
+7.4 Reasoning with Bayesian Networks                                          163
+
+
+More interesting, however, is the probability of a call from John or Mary
+
+  PðJ _ MjBurÞ ¼ Pð:ð:J; :MÞjBurÞ ¼ 1               Pð:J; :MjBurÞ
+    ¼1     ½Pð:JjAlÞPð:MjAlÞPðAljBurÞ þ Pð:Jj:AlÞPð:Mj:AlÞPð:AljBurÞ
+     ¼1    ½0:1  0:3  0:94 þ 0:95  0:99  0:06 ¼ 1    0:085 ¼ 0:915:
+
+Bob thus receives a notiﬁcation for about 92% of all burglaries. Now to calculate
+PðBurjJ Þ, we apply Bayes’ theorem, which gives us
+
+                          PðJjBurÞPðBurÞ 0:849  0:001
+             PðBurjJÞ ¼                 ¼              ¼ 0:016:
+                               PðJÞ         0:052
+
+Evidently only about 1.6% of all calls from John are actually due to a break-in.
+Because the probability of false alarms is ﬁve times smaller for Mary, with
+PðBurjM Þ ¼ 0:056, we have signiﬁcantly higher conﬁdence given a call from
+Mary. Bob should only be seriously concerned about his home if both of them call,
+because PðBurjJ; M Þ ¼ 0:284 (see Exercise 7.11 on page 173).
+   In (7.23) on page 162 we showed with
+
+              PðJjBurÞ ¼ PðJjAlÞPðAljBurÞ þ PðJj:AlÞPð:AljBurÞ
+
+how we can “slide in” a new variable. This relationship holds in general for two
+variables A and B given the introduction of an additional variable C and is called
+conditioning:
+                               X
+                    PðAjBÞ ¼             PðAjB; C ¼ cÞPðC ¼ cjBÞ:
+                                 c
+
+
+If furthermore A and B are conditionally independent given C, this formula sim-
+pliﬁes to
+                                 X
+                      PðAjBÞ ¼            PðAjC ¼ cÞPðC ¼ cjBÞ:
+                                     c
+
+
+
+
+7.4.5 Software for Bayesian Networks
+
+We will give a brief introduction to two tools using the alarm example. We are
+already familiar with the system PIT. We input the values from the CPTs in PIT
+syntax into the online input window at www.pit-systems.de. After the input shown
+in Fig. 7.12 on page 164 we receive the answer:
+
+P([Einbruch=t] | [John=t] AND [Mary=t]) = 0.2841.

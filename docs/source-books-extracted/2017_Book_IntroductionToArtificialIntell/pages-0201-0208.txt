@@ -1,0 +1,388 @@
+[PAGE 201]
+188                                                      8   Machine Learning and Data Mining
+
+
+
+
+Fig. 8.11 The six patterns used for training. The whole right pattern is one of the 22 test patterns
+for the ﬁrst pattern with a sequence of four inverted bits
+
+
+Fig. 8.12 Relative
+correctness of the perceptron
+as a function of the number of
+inverted bits in the test data
+
+
+
+
+   Theorem 8.2 A function f: ℝn ! {0, 1} can by represented by a perceptron if
+   and only if the two sets of positive and negative input vectors are linearly
+   separable.
+
+
+Example 8.3 We now train a perceptron with a threshold on six simple, graphical
+binary patterns, represented in Fig. 8.11, with 5  5 pixels each.
+
+    The training data can be learned by PERCEPTRONLEARNING in four iterations over
+all patterns. Patterns with a variable number of inverted bits introduced as noise are
+used to test the system’s generalization capability. The inverted bits in the test
+pattern are in each case in sequence one after the other. In Fig. 8.12 the percentage
+of correctly classiﬁed patterns is plotted as a function of the number of false bits.
+    After about ﬁve consecutive inverted bits, the correctness falls off sharply, which
+is not surprising given the simplicity of the model. In the next section we will
+present an algorithm that performs much better in this case.
+
+
+8.2.2 Optimization and Outlook
+
+As one of the simplest neural-network-based learning algorithms, the two-layer
+perceptron can only divide linearly separable classes. In Sect. 9.5 we will see that
+multi-layered networks are signiﬁcantly more powerful. Despite its simple
+
+
+[PAGE 202]
+8.2 The Perceptron, a Linear Classifier                                            189
+
+structure, the perceptron in the form presented converges very slowly. It can
+be accelerated by normalization of the weight-altering vector. The formulas
+w ¼ w  x are replaced by w ¼ w  x=jxj. Thereby every data point has the same
+weight during learning, independent of its value.
+   The speed of convergence heavily depends on the initialization of the vector w.
+Ideally it would not need to be changed at all and the algorithm would converge after
+one iteration. We can get closer to this goal by using the heuristic initialization
+                                          X           X
+                                 w0 ¼             x         x;
+                                          x2M þ       x2M
+
+
+which we will investigate more closely in Exercise 8.5 on page 239.
+    If we compare the perceptron formula with the scoring method presented in
+Sect. 7.3.1, we immediately see their equivalence. Furthermore, the perceptron, as
+the simplest neural network model, is equivalent to naive Bayes, the simplest type
+of Bayesian network (see Exercise 8.17 on page 242). Thus evidently several very
+different classiﬁcation algorithms have a common origin.
+    In Chap. 9 we will become familiar with a generalization of the perceptron in the
+form of the back-propagation algorithm, which can divide non linearly separable
+sets through the use of multiple layers, and which possesses a better learning rule.
+
+
+8.3    The Nearest Neighbor Method
+
+For a perceptron, knowledge available in the training data is extracted and saved in
+a compressed form in the weights wi . Thereby information about the data is lost.
+This is exactly what is desired, however, if the system is supposed to generalize
+from the training data to new data. Generalization in this case is a time-intensive
+process with the goal of ﬁnding a compact representation of data in the form of a
+function which classiﬁes new data as good as possible.
+    Memorization of all data by simply saving them is quite different. Here the
+learning is extremely simple. However, as previously mentioned, the saved
+knowledge is not so easily applicable to new, unknown examples. Such an approach
+is very unﬁt for learning how to ski, for example. A beginner can never become a
+good skier just by watching videos of good skiers. Evidently, when learning
+movements of this type are automatically carried out, something similar happens as
+in the case of the perceptron. After sufﬁciently long practice, the knowledge stored in
+training examples is transformed into an internal representation in the brain.
+    However, there are successful examples of memorization in which generaliza-
+tion is also possible. During the diagnosis of a difﬁcult case, a doctor could try to
+remember similar cases from the past. If his memory is sound, then he might hit
+upon this case, look it up in his ﬁles and ﬁnally come a similar diagnosis. For this
+approach the doctor must have a good feeling for similarity, in order to remember
+the most similar case. If he has found this, then he must ask himself whether it is
+similar enough to justify the same diagnosis.
+
+
+[PAGE 203]
+190                                                      8    Machine Learning and Data Mining
+
+Fig. 8.13 In this example
+with negative and positive
+training examples, the nearest
+neighbor method groups the
+new point marked in black
+into the negative class
+
+
+
+
+   What does similarity mean in the formal context we are constructing? We rep-
+resent the training samples as usual in a multidimensional feature space and deﬁne:
+The smaller their distance in the feature space, the more two examples are similar.
+   We now apply this deﬁnition to the simple two-dimensional example from
+Fig. 8.13. Here the next neighbor to the black point is a negative example. Thus it is
+assigned to the negative class.
+   The distance d(x, y) between two points x 2 ℝn and y 2 ℝn can for example be
+measured by the Euclidean distance
+                                                sﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                                 X  n
+                           dðx; yÞ ¼ jx    yj ¼         ðxi yi Þ2 :
+                                                       i¼1
+
+
+Because there are many other distance metrics besides this one, it makes sense to
+think about alternatives for a concrete application. In many applications, certain
+features are more important than others. Therefore it is often sensible to scale the
+features differently by weights wi . The formula then reads
+                                               sﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                                X  n
+                         dw ðx; yÞ ¼ jx   yj ¼          wi ðxi yi Þ2 :
+                                                     i¼1
+
+
+    The following simple nearest neighbor classiﬁcation program searches the
+training data for the nearest neighbor t to the new example s and then classiﬁes
+s exactly like t.3
+
+
+                             N EAREST N EIGHBOR [M+, M− , s]
+                                t = argminx∈M+ ∪M− {d(s, x)}
+                                If t ∈ M+ Then Return („+”)
+                                           Else Return(„–”)
+
+
+
+3
+ The functionals argmin and argmax determine, similarly to min and max, the minimum or
+maximum of a set or function. However, rather than returning the value of the maximum or
+minimum, they give the position, that is, the argument in which the extremum appears.
+
+
+[PAGE 204]
+8.3 The Nearest Neighbor Method                                                       191
+
+
+
+
+Fig. 8.14 A set of points together with their Voronoi-Diagram (left) and the dividing line
+generated for the two classes M+ and M−
+
+
+
+Fig. 8.15 The nearest
+neighbor method assigns the
+new point marked in black to
+the wrong (positive) class
+because the nearest neighbor
+is most likely classiﬁed wrong
+
+
+
+
+   In contrast to the perceptron, the nearest neighbor method does not generate a
+line that divides the training data points. However, an imaginary line separating the
+two classes certainly exists. We can generate this by ﬁrst generating the so-called
+Voronoi diagram. In the Voronoi diagram, each data point is surrounded by a
+convex polygon, which thus deﬁnes a neighborhood around it. The Voronoi dia-
+gram has the property that for an arbitrary new point, the nearest neighbor among
+the data points is the data point, which lies in the same neighborhood. If the
+Voronoi diagram for a set of training data is determined, then it is simple to ﬁnd the
+nearest neighbor for a new point which is to be classiﬁed. The class membership
+will then be taken from the nearest neighbor.
+   In Fig. 8.14 we see clearly that the nearest neighbor method is signiﬁcantly
+more powerful than the perceptron. It is capable of correctly realizing arbitrarily
+complex dividing lines (in general: hyperplanes). However, there is a danger
+here. A single erroneous point can in certain circumstances lead to very bad
+classiﬁcation results. Such a case occurs in Fig. 8.15 during the classiﬁcation of
+the black point. The nearest neighbor method may classify this wrong. If the
+black point is immediately next to a positive point that is an outlier of the
+positive class, then it will be classiﬁed positive rather than negative as would
+be intended here. An erroneous ﬁtting to random errors (noise) is called
+overﬁtting.
+
+
+[PAGE 205]
+192                                                    8   Machine Learning and Data Mining
+
+
+
+       K -N EAREST N EIGHBOR (M+ , M− , s)
+
+           V = {k nearest neighbors in M+ ∪ M− }
+           If     |M+ ∩ V | > |M− ∩ V | Then     Return(„+”)
+           ElseIf |M+ ∩ V | < |M− ∩ V | Then     Return(„–”)
+           Else                                  Return(Random(„+”, „–”))
+
+
+Fig. 8.16 The K-NEARESTNEIGHBOR ALGORITHM
+
+
+
+Fig. 8.17 Relative
+correctness of nearest
+neighbor classiﬁcation as a
+function of the number of
+inverted bits. The structure of
+the curve with its minimum at
+13 and its maximum at 19 is
+related to the special structure
+of the training data. For
+comparison the values of the
+perceptron from Example 8.3
+on page 188 are shown in
+gray
+
+
+
+   To prevent false classiﬁcations due to single outliers, it is recommended to
+smooth out the division surface somewhat. This can be accomplished by, for
+example, with the K-NEARESTNEIGHBOR algorithm in Fig. 8.16, which makes a
+majority decision among the k nearest neighbors.
+
+Example 8.4 We now apply NEARESTNEIGHBOR to Example 8.3 on page 188.
+Because we are dealing with binary data, we use the Hamming distance as the
+distance metric.4 As a test example, we again use modiﬁed training examples with
+n consecutive inverted bits each. In Fig. 8.17 the percentage of correctly classiﬁed
+test examples is shown as a function of the number of inverted bits b. For up to
+eight inverted bits, all patterns are correctly identiﬁed. Past that point, the number of
+errors quickly increases. This is unsurprising because training pattern number 2
+from Fig. 8.11 on page 188 from class Mþ has a hamming distance of 9 to the two
+training examples, numbers 4 and 5 from the other class. This means that the test
+pattern is very likely close to the patterns of the other class. Quite clearly we see
+that nearest neighbor classiﬁcation is superior to the perceptron in this application
+for up to eight false bits.
+
+
+4
+The Hamming distance between two bit vectors is the number of different bits of the two vectors.
+
+
+[PAGE 206]
+8.3 The Nearest Neighbor Method                                                              193
+
+
+
+
+Fig. 8.18 The learning agent, which is supposed to avoid light (left), represented as a classiﬁer
+(middle), and as an approximation (right)
+
+
+8.3.1 Two Classes, Many Classes, Approximation
+
+Nearest neighbor classiﬁcation can also be applied to more than two classes. Just like
+the case of two classes, the class of the feature vector to be classiﬁed is simply set as
+the class of the nearest neighbor. For the k nearest neighbor method, the class is to be
+determined as the class with the most members among the k nearest neighbors.
+   If the number of classes is large, then it usually no longer makes sense to use
+classiﬁcation algorithms because the size of the necessary training data grows
+quickly with the number of classes. Furthermore, in certain circumstances important
+information is lost during classiﬁcation of many classes. This will become clear in
+the following example.
+Example 8.5 An autonomous robot with simple sensors similar to the Braitenberg
+vehicles presented in Fig. 1.1 on page 2 is supposed to learn to move away from
+light. This means it should learn as optimally as possible to map its sensor values
+onto a steering signal which controls the driving direction. The robot is equipped
+with two simple light sensors on its front side. From the two sensor signals (with sl
+for the left and sr for the right sensor), the relationship x ¼ sr / sl is calculated.
+To control the electric motors of the two wheels from this value x, the difference
+v ¼ Ur − Ul of the two voltages Ur and Ul of the left and right motors, respectively.
+The learning agent’s task is now to avoid a light signal. It must therefore learn a
+mapping f which calculates the “correct” value v ¼ f ðxÞ.5
+   For this we carry out an experiment in which, for a few measured values x, we
+ﬁnd as optimal a value v as we can. These values are plotted as data points in
+Fig. 8.18 and shall serve as training data for the learning agent. During nearest
+neighbor classiﬁcation each point in the feature space (that is, on the x-axis) is
+classiﬁed exactly like its nearest neighbor among the training data. The function for
+steering the motors is then a step function with large jumps (Fig. 8.18 middle). If
+we want ﬁner steps, then we must provide correspondingly more training data. On
+
+5
+ To keep the example simple and readable, the feature vector x was deliberately kept
+one-dimensional.
+
+
+[PAGE 207]
+194                                                8     Machine Learning and Data Mining
+
+the other hand, we can obtain a continuous function if we approximate a smooth
+function to ﬁt the ﬁve points (Fig. 8.18 on page 193 right). Requiring the function
+f to be continuous leads to very good results, even with no additional data points.
+    For the approximation of functions on data points there are many mathematical
+methods, such as polynomial interpolation, spline interpolation, or the method of
+least squares. The application of these methods becomes problematic in higher
+dimensions. The special difﬁculty in AI is that model-free approximation methods
+are needed. That is, a good approximation of the data must be made without
+knowledge about special properties of the data or the application. Very good results
+have been achieved here with neural networks and other nonlinear function
+approximators, which are presented in Chap. 9.
+
+    The k nearest neighbor method can be applied in a simple way to the approximation
+problem. In the algorithm K-NEARESTNEIGHBOR, after the set V = {x1, x2, … , xk}
+is determined, the k nearest neighbors average function value
+                                            k
+                                ^f ðxÞ ¼ 1
+                                           X
+                                               f ðxi Þ                             ð8:2Þ
+                                         k i¼1
+
+is calculated and taken as an approximation ^f for the query vector x. The larger
+k becomes, the smoother the function f^ is.
+
+
+8.3.2 Distance Is Relevant
+
+In practical application of discrete as well as continuous variants of the k nearest
+neighbor method, problems often occur. As k becomes large, there typically exist
+more neighbors with a large distance than those with a small distance. Thereby the
+calculation of f^ is dominated by neighbors that are far away. To prevent this, the
+k neighbors are weighted such that the more distant neighbors have lesser influence
+on the result. During the majority decision in the algorithm K-NEARESTNEIGHBOR, the
+“votes” are weighted with the weight
+                                              1
+                                wi ¼                     ;                         ð8:3Þ
+                                       1 þ adðx; xi Þ2
+
+which decreases with the square of the distance. The constant a determines the
+speed of decrease of the weights. Equation (8.2) is now replaced by
+                                         Pk
+                              ^f ðxÞ ¼    i¼1 wi f ðxi Þ
+                                          Pk             :
+                                             i¼1 wi
+
+For uniformly distributed concentration of points in the feature space, this ensures
+that the influence of points asymptotically approaches zero as distance increases.
+Thereby it becomes possible to use many or even all training data to classify or
+approximate a given input vector.
+
+
+[PAGE 208]
+8.3 The Nearest Neighbor Method                                                               195
+
+
+
+
+Fig. 8.19 Comparison of the k-nearest neighbor method (upper row) with k ¼ 1 (left), k ¼ 2
+(middle) and k ¼ 6 (right), to its distance weighted variant (lower row) with a ¼ 20 (left), a ¼ 4
+(middle) and a ¼ 1 (right) on a one-dimensional dataset
+
+
+
+   To get a feeling for these methods, in Fig. 8.19 the k-nearest neighbor method
+(in the upper row) is compared with its distance weighted optimization. Due to the
+averaging, both methods can generalize, or in other words, cancel out noise, if the
+number of neighbors for k-nearest neighbor or the parameter a is set appropriately.
+The diagrams show nicely that the distance weighted method gives a much
+smoother approximation than k-nearest neighbor. With respect to approximation
+quality, this very simple method can compete well with sophisticated approxima-
+tion algorithms such as nonlinear neural networks, support vector machines, and
+Gaussian processes.
+   There are many alternatives to the weight function (also called kernel) given in
+(8.3) on page 194. For example a Gaussian or similar bell-shaped function can be
+used. For most applications, the results are not very sensible on the selection of the
+kernel. However, the width parameter a which for all these functions has to be set
+manually has great influence on the results, as shown in Fig. 8.19. To avoid such an
+inconvenient manual adaptation, optimization methods have been developed for
+automatically setting this parameter [SA94, SE10].
+
+
+
+8.3.3 Computation Times
+
+As previously mentioned, training is accomplished in all variants of the nearest
+neighbor method by simply saving all training vectors together with their labels
+(class values), or the function value f(x). Thus there is no other learning algorithm
+that learns as quickly. However, answering a query for classiﬁcation or approxi-
+mation of a vector x can become very expensive. Just ﬁnding the k nearest
+neighbors for n training data requires a cost which grows linearly with n. For
+classiﬁcation or approximation, there is additionally a cost which is linear in k. The
+total computation time thus grows as H(n + k). For large amounts of training data,
+this can lead to problems.

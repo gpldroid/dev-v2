@@ -1,0 +1,442 @@
+[PAGE 329]
+11.5   PROLOG                                                                        319
+
+(d) If the facts ﬁb(0,1) to ﬁb(k,f i b(k)) were already calculated, then for the
+    call ﬁb(n,X) it is true that
+
+                                   Hð1Þ                  if n  k;
+                                  
+                         TðnÞ ¼
+                                    H ðn       kÞ        if n [ k:
+
+(e) Because after the ﬁrst n calls to the ﬁb predicate, all further calls have direct
+    access to facts.
+
+
+Exercise 5.9
+(a) The solution is not disclosed here.
+(b) start :-
+       fd_domain([Briton, Swede, Dane, Norwegian, German],1,5),
+       fd_all_different([Briton, Swede, Dane, Norwegian, German]),
+       fd_domain([Tea, Coffee, Water, Beer, Milk],1,5),
+       fd_all_different([Tea, Coffee, Water, Beer, Milk]),
+       fd_domain([Red, White, Green, Yellow, Blue],1,5),
+       fd_all_different([Red, White, Green, Yellow, Blue]),
+       fd_domain([Dog, Bird, Cat, Horse, Fish],1,5),
+       fd_all_different([Dog, Bird, Cat, Horse, Fish]),
+       fd_domain([Pallmall, Dunhill, Marlboro, Winfield, Rothmanns],1,5),
+       fd_all_different([Pallmall, Dunhill, Marlboro, Winfield, Rothmanns]),
+       fd_labeling([Briton, Swede, Dane, Norwegian, German]),
+       Briton #= Red,             % The Briton lives in the red house
+       Swede #= Dog,              % The Swede doesn’t have a dog
+       Dane #= Tea,               % The Dane likes to drink tea
+       Green #= White - 1,        % The green house is to the left of the white house
+       Green #= Coffee,           % The owner of the green house drinks coffee
+       Pallmall #= Bird,          % The person who smokes Pall Mall has a bird
+       Milk #= 3,                 % The man in the middle house drinks milk
+       Yellow #= Dunhill,         % The owner of the yellow house smokes Dunhill
+       Norwegian #= 1,            % The Norwegian lives in the first house
+       dist(Marlboro,Cat)#= 1,    % The Marlboro smoker lives next to the cat
+       dist(Horse,Dunhill) #= 1, % The man with the horse lives next to the Dunhill smoker
+       Winfield #= Beer,          % The Winfield smoker likes to drink beer
+       dist(Norwegian,Blue) #= 1, % The Norwegian lives next to the blue house
+       German #= Rothmanns,       % The German smokes Rothmanns
+       dist(Marlboro,Water)#=1,   % The Marlboro smoker’s neighbor drinks water.
+       write([Briton, Swede, Dane, Norwegian, German]), nl,
+       write([Dog, Bird, Cat, Horse, Fish]), nl.
+
+
+
+
+11.6     Search, Games and Problem Solving
+
+Exercise 6.1
+ (a) On the last level there are bd nodes. All previous levels together have
+                                       d 1
+                                       X            bd    1
+                        Nb ðdmax Þ ¼         bi ¼            bd 1
+                                       i¼0
+                                                    b     1
+
+       nodes, if b becomes large. Because bd /bd−1 = b there are about b times as
+       many nodes on the last level as on all other levels together.
+
+
+[PAGE 330]
+320                                                      11   Solutions for the Exercises
+
+(b)   For a non-constant branching factor this statement is no longer true, as the
+      following counter-example shows: A tree that branches heavily up to the
+      level before last, followed by a level with a constant branching factor of 1,
+      has exactly as many nodes on the last level as on the level before last.
+
+Exercise 6.2
+(a) In Fig. 6.3 on page 94 the structure of the tree at the second level with its eight
+    nodes repeats. Thus we can calculate the average branching factor bm from
+                     pﬃﬃ
+    b2m ¼ 8 to bm ¼ 8.
+(b) Here the calculation is not so simple because the root node of the tree branches
+    more heavily than all others. We can say, however, that in the interior of the
+    tree the branching factor is exactly 1 smaller than it would be without the cycle
+                        pﬃﬃ
+    check. Thus bm  8 1  1:8.
+
+Exercise 6.3
+(a) For the average branching factor the number of leaf nodes is ﬁxed. For the
+    effective branching factor, in contrast, the number of nodes in the whole tree is
+    ﬁxed.
+(b) Because the number of all nodes in the tree is usually a better measurement of
+    the computation time for searching an entire tree than the number of leaf nodes.
+(c) For a large b according to (6.1) on page 96 we have n  bd þ 1 =b ¼ bd ,
+                  pﬃﬃ
+    yielding b ¼ d n.
+
+Exercise 6.4
+(a) 3-puzzle: 4! = 24 states, 8-puzzle: 9! = 362 880 states,
+    15-puzzle: 16! = 20 922 789 888 000 states.
+(b) After moving the empty square 12 times in the clockwise direction we reach
+    the starting state again and thus create a cyclical sub-space with 12 states.
+
+Exercise 6.6 (a) Mathematica program:
+
+
+   0 BreadthFirstSearch[Node_, Goal_, Depth_] := Module[{i, NewNodes={}},
+   1    For[i=1, i<= Length[Node], i++,
+   2          NewNodes = Join[ NewNodes, Successors[ Node[[i]] ] ];
+   3          If[MemberQ[Successors[ Node[[i]] ], Goal],
+   4              Return[{"Solution found", Depth+1}], 0
+   5            ]
+   6       ];
+   7    If[Length[NewNodes] > 0,
+   8        BreadthFirstSearch[NewNodes, Goal, Depth+1],
+   9        Return[{"Fail", Depth}]
+   10     ]
+   11 ]
+
+
+
+
+   (b) Because the depth of the search space is not limited.
+
+
+[PAGE 331]
+11.6   Search, Games and Problem Solving                                            321
+
+Exercise 6.7
+(a) For a constant cost 1 the cost of all paths at depth d are smaller than the costs
+    of all paths at depth d + 1. Since all nodes at depth d are tested before the ﬁrst
+    node at depth d + 1, a solution of length d is guaranteed to be found before a
+    solution of length d + 1.
+(b) For the neighboring search tree, node number 2 and the
+    solution node number 3 of cost 10 are generated ﬁrst. The
+    search terminates. The nodes 4 and 5 with path costs of 2
+    each are not generated. The optimal solution is therefore not
+    found.
+
+Exercise 6.8
+(a) It is appropriate to store the predecessor nodes of the current search path
+    in a linked list. This has the advantage that during expansion only one
+    node must be appended and during backtracking only one node must
+    be deleted.
+(b) A look at Fig. 6.9 on page 100 shows that without the cycle check, and thus
+    without storing the predecessor nodes, we must store Hððb 1Þ  dÞ nodes.
+    When storing all predecessors in the tree structure, Hðb  dÞ storage space is
+    necessary because at each level all nodes must be stored.
+       d                 d
+(c)
+       X             d X           d bd þ 1 b     b
+             k  bk ¼ b     bk ¼ b            ¼        ðdbd þ 1    ðd þ 1Þbd þ 1Þ
+       k¼1
+                     db k¼1        db b 1       ðb 1Þ2
+                               
+                       b
+                  ¼ H 2 dbd þ 1 ¼ Hðdbd Þ
+                       b
+
+
+Exercise 6.11
+(a) Let dH ðx; yÞ be the shortest distance from x to y. Then a path from x over z to
+    y cannot be even shorter. Then d H ðx; yÞ  dH ðx; zÞ þ dH ðz; yÞ.
+(b) If the only direct connection between x and y is a curvy mountain pass,
+    then it can be shorter to drive from x to y through z. Use a sketch to
+    illustrate this.
+
+Exercise 6.13 Depth-ﬁrst search: the new node must have a lower rating than all
+open nodes. Breadth-ﬁrst search: the new node must have a higher rating than all
+open nodes.
+
+
+Exercise 6.14 Just like an admissible heuristic, the wife underestimates the dis-
+tance to the goal. This could result in the two of them ﬁnding the quickest way to
+the goal—though with great effort. This is only true, however, if the lady always
+underestimates the distance.
+
+
+[PAGE 332]
+322                                                           11   Solutions for the Exercises
+
+Exercise 6.16
+(a)
+
+
+
+
+11.7       Reasoning with Uncertainty
+
+Exercise 7.1
+            jXj
+1. PðXÞ ¼ jXj   ¼ 1.
+2. P(;) = 1 − P(X) = 0.
+3. For pairwise exclusive events A and B: PðA _ BÞ ¼ jAjXj    _ Bj
+                                                                   ¼ jAjjXj
+                                                                         þ jBj
+                                                                               ¼
+   PðAÞ þPðBÞ.
+4. For two complementary events A and ¬A: PðAÞ þ Pð:AÞ ¼ PðAÞ þ PðX AÞ ¼
+   jAj   jX Aj   jXj
+   jXj þ jXj ¼ jXj ¼ 1.
+5. PðA _ BÞ ¼ jAjXj
+                 _ Bj
+                      ¼ jAj þ jBjjXj jA ^ Bj ¼ PðAÞ þ PðBÞ     PðA ^ BÞ.
+                        jAj   jBj
+6.    For A  B: PðAÞ ¼ jXj  jXj ¼ PðBÞ.
+7. According to Deﬁnition 7.1 on page 127: A1 _ ⋅⋅⋅ _ An =X and ni¼1 PðAi Þ ¼
+                                                               P
+               Pn
+   Pn jAi j         jAi j
+     i¼1 jXj ¼
+                i¼1
+                jXj       ¼ jA1 _jXj
+                                   _ An j   jXj
+                                             ¼ jXj ¼ 1.
+
+
+Exercise 7.2
+ðaÞ
+      Pðy [ 3 j Class ¼ goodÞ ¼ 7=9 PðClass ¼ goodÞ ¼ 9=13 Pðy [ 3Þ ¼ 7=13;
+
+                                  Pðy [ 3 j Class ¼ goodÞ  PðClass ¼ goodÞ
+      PðClass ¼ good j y [ 3Þ ¼
+                                                   Pðy [ 3Þ
+
+                                  7=9  9=13
+                             ¼               ¼ 1;
+                                    7=13
+
+                                  Pðy  3 j Class ¼ goodÞ  PðClass ¼ goodÞ
+      PðClass ¼ good j y  3Þ ¼
+                                                   Pðy  3Þ
+
+                                  2=9  9=13 1
+                             ¼              ¼ :
+                                    6=13     3
+
+(b) P(y > 3 | Class = good) = 7/9.
+
+
+[PAGE 333]
+11.7   Reasoning with Uncertainty                                                        323
+
+ Exercise 7.3
+(a) eight events.
+
+(b) PðPrec ¼ dryjSky ¼ clear; Bar ¼ risingÞ
+              PðPrec ¼ dry; Sky ¼ clear; Bar ¼ risingÞ   0:4
+          ¼                                            ¼      ¼ 0:85:
+                   PðSky ¼ clear; Bar ¼ risingÞ          0:47
+
+(c) Missing row in the table:                 Cloudy        Falling   Raining    0.12
+
+
+                                                           PðPrec ¼ raining; Sky ¼ cloudyÞ
+           PðPrec ¼ rainingjSky ¼ cloudyÞ ¼
+                                                                  PðSky ¼ cloudyÞ
+
+                                                           0:23
+                                                       ¼        ¼ 0:66:
+                                                           0:35
+
+(d) The missing probability measure is 0.15. The indifference principle (Deﬁni-
+    tion 7.5 on page 140) now requires that both missing rows be symmetrically
+    allocated the value 0.075.
+
+Exercise 7.4
+The candidate ﬁrst chose door number 1. Then the host
+opened door number 3. We introduce the abbreviation Ai
+for “Car is behind door number i (before the experiment
+begins) and Mi for “Host (moderator) opens door
+number i”. Then P(A1) = P(A2) = P(A3) = 1/3 and we
+compute
+
+                           PðM3 jA1 ÞPðA1 Þ
+         Pð A1 j M 3 Þ ¼
+                              Pð M 3 Þ
+
+                                              PðM3 jA1 ÞPðA1 Þ
+                     ¼
+                           PðM3 jA1 ÞPðA1 Þ þ PðM3 jA2 ÞPðA2 Þ þ PðM3 jA3 ÞPðA3 Þ
+
+                                     1=2  1=3             1=2  1=3
+                     ¼                                   ¼           ¼ 1=3;
+                           1=2  1=3 þ 1  1=3 þ 0  1=3     1=2
+
+                           PðM3 jA2 ÞPðA2 Þ 1  1=3
+         PðA2 jM3 Þ ¼                      ¼        ¼ 2=3:
+                              Pð M 3 Þ       1=2
+
+Thus it is clear that it is better to switch to the other door.
+
+
+[PAGE 334]
+324                                                          11     Solutions for the Exercises
+                                                      Pn                 Pn
+Exercise 7.5 The Lagrange function reads L ¼            i¼1 pi ln pi þ kð i¼1 pi           1Þ.
+Setting the partial derivatives with respect to pi and pj equal to zero yields
+
+             @L                                   @L
+                 ¼    ln pi     1þk ¼ 0     and       ¼     ln pj     1 þ k ¼ 0:
+             @pi                                  @pj
+
+Subtraction of these two equations results in pi = pj for all i, j 2 {1, …, n}. Thus
+p1= p2 = ⋅⋅⋅ = pn = 1/n.
+
+Exercise 7.6
+PIT input data:                           PIT output:
+var A{t,f}, B{t,f};                       Reporting State of Queries
+P([A=t]) = 0.5;
+P([B=t] | [A=t]) = 0.94;                  Nr Truthvalue Probability Query
+QP([B=t]);                                1 UNSPECIFIED 7.200e-01 QP([B=t]);
+
+   Because PIT operates numerically, it cannot compute symbolically with the
+parameters a and b, rather only with concrete numbers.
+
+Exercise 7.7
+If: p1 ¼ P(A, B), p2 ¼ P(A, ¬B), p3 ¼ P(¬A, B), p4 ¼ P(¬A, ¬B)
+
+                              The constraints are : p1 þ p2 ¼ a                        ð11:1Þ
+
+                                                          p4 ¼ 1      b                ð11:2Þ
+
+                                       p1 þ p2 þ p3 þ p4 ¼ 1                           ð11:3Þ
+
+It follows that p3 = b − a. From (11.1) we infer, based on indifference, that
+p1 = p2 = a/2. Thus P(B) = p1 + p3 = a/2 + b − a = b − a/2 = P(A _ B) − 1/2P(A).
+The corresponding PIT program reads
+
+var A{t,f}, B{t,f};
+P([A=t]) = 0.6;
+P([B=t] OR [A=t]) = 0.94;
+QP([B=t]).
+
+
+Exercise 7.8 The Lagrange function reads
+
+       4
+       X
+L¼           pi ln pi þ k1 ðp1 þ p2   aÞ þ k2 ðp1 þ p3    cÞ þ k3 ðp1 þ p2 þ p3 þ p4       1Þ:
+       i¼1
+                                                                                       ð11:4Þ
+
+
+[PAGE 335]
+11.7   Reasoning with Uncertainty                                                    325
+
+
+Taking partial derivatives for p1, p2, p3, p4 we obtain
+
+                        @L
+                            ¼       ln p1   1 þ k1 þ k2 þ k3 ¼ 0;                 ð11:5Þ
+                        @p1
+                        @L
+                            ¼       ln p2   1 þ k1 þ k3 ¼ 0;                      ð11:6Þ
+                        @p2
+                        @L
+                            ¼       ln p3   1 þ k2 þ k3 ¼ 0;                      ð11:7Þ
+                        @p3
+                        @L
+                            ¼       ln p4   1 þ k3 ¼ 0                            ð11:8Þ
+                        @p4
+
+and compute
+
+                       ð11:5Þ ð11:6Þ : ln p2        ln p1 þ k2 ¼ 0;               ð11:9Þ
+
+                       ð11:7Þ ð11:8Þ : ln p4        ln p3 þ k2 ¼ 0;              ð11:10Þ
+
+from which it follows that p3 / p4 = p1/p2, which we immediately substitute into
+(7.12) on page 143:
+
+                                p2 p3
+                                      þ p2 þ p3 þ p4 ¼ 1
+                                 p4               
+                                                p3                               ð11:11Þ
+                                   , p2 1 þ          þ p3 þ p4 ¼ 1
+                                                p4
+                            (7.10) (7.11): p2 ¼ p3 þ a c
+
+which, substituted for p2, yields ðp3 þ a       cÞð1 þ pp34 Þ þ p3 þ p4 ¼ 1
+
+                           (7.10) in (7.12): a þ p3 þ p4 ¼ 1:                    ð11:12Þ
+
+Thus we eliminate p4 in (11.8), which results in
+                                                
+                                            p3
+                 ðp3 þ a     cÞ 1 þ                þ1        a¼1                 ð11:13Þ
+                                       1    a p3
+
+                    , ð p3 þ a      cÞð1    a    p3 þ p3 Þ ¼ að1      a   p3 Þ   ð11:14Þ
+
+                    , ð p3 þ a      cÞð 1   aÞ ¼ a ð 1   a   p3 Þ                ð11:15Þ
+
+
+[PAGE 336]
+326                                                                    11    Solutions for the Exercises
+
+
+                  , p3 þ a              c       ap3      a2 þ ac ¼ a    a2     ap3             ð11:16Þ
+
+                  , p3 ¼ cð1                aÞ:                                                ð11:17Þ
+
+With (11.12) on page 325 it follows that p4 = (1 − a)(1 − c) and with (11.11) on
+page 325 we obtain p2 = a(1 − c) and p1 = ac.
+
+
+Exercise 7.9
+(a)                                                           
+                                                    0     1000
+                                    M ¼                         :
+                                                    10      0
+
+(b)                                                               
+                                    p                   1000  ð1 pÞ
+                       M                       ¼                     :
+                                1       p                  10  p
+
+Because the decision between delete or read is found by establishing the minimum
+of the two values, it is sufﬁcient to compare the two values: 1000(1 − p) < 10p,
+which results in p > 0.99. In general, for a matrix M ¼ 01 0k we compute the
+                                                               
+
+
+threshold k/(k + 1).
+Exercise 7.10
+(a) Because A and B are independent, P(A|B) = P(A) = 0.2.
+(b) By applying the conditioning rule (page 176) we obtain
+
+      PðCjAÞ ¼ PðCjA; BÞPðBÞ þ PðCjA; :BÞPð:BÞ ¼ 0:2  0:9 þ 0:1  0:1 ¼ 0:19:
+
+Exercise 7.11
+(a)
+
+         PðAlÞ ¼ PðAl; Bur; Ear Þ þ PðAl; :Bur; Ear Þ
+                  þ PðAl; Bur; :Ear Þ þ PðAl; :Bur; :Ear Þ
+                ¼ PðAljBur; Ear ÞPðBur; Ear Þ þ PðAlj:Bur; Ear ÞPð:Bur; Ear Þ
+                  þ PðAljBur; :Ear ÞPðBur; Ear Þ
+                  þ PðAlj:Bur; :Ear ÞPð:Bur; :Ear Þ
+                ¼ 0:95  0:001  0:002 þ 0:29  0:999  0:002 þ 0:94  0:001  0:998
+                  þ 0:001  0:999  0:998
+                ¼ 0:00252;
+          PðJ Þ ¼ PðJ; AlÞ þ PðJ; :AlÞ ¼ PðJjAlÞPðAlÞ þ PðJj:AlÞPð:AlÞ
+                ¼ 0:9  0:0025 þ 0:05  ð1 0:0025Þ ¼ 0:052;
+         PðM Þ ¼ PðM; AlÞ þ PðM; :AlÞ ¼ PðMjAlÞPðAlÞ þ PðMj:AlÞPð:AlÞ
+                ¼ 0:7  0:0025 þ 0:01  ð1 0:0025Þ ¼ 0:0117:

@@ -1,0 +1,527 @@
+[PAGE 417]
+index, 150                                           knowledge based recommendations, 374–375
+Induction of Decision Trees (Quinlan), 206           knowledge representation, 19
+industrial settings, machine learning in, 38–39      k-parameter, 252–256
+information gain, 205
+
+                                                     L
+informative entropy, 205
+input() function, 126
+                                                     L1 regularization, 272–273
+input layer, 282
+                                                     L2 regularization, 272–274
+installing
+                                                     Labeled Faces in the Wild dataset, 343
+    Python on Linux, 93–94
+                                                     labeling, 338
+    Python on Mac OS X, 94–96
+                                                     Laplace correction, 211
+    Python on Windows, 96–99
+                                                     Lasagne (website), 290
+    R on Linux, 56–57
+                                                     Lasso, 272–273
+    R on Mac OS X, 57–59
+                                                     law of large numbers, 316
+    R on Windows, 49–55
+                                                     leakage traps, 196–198
+install.packages() function, 86
+                                                     learning, process of, 170–172
+Institute of Electrical and Electronics
+      Engineers (IEEE), 20                           learning curves, 189–190, 392–393
+int() function, 117, 126                             learning rate, 202
+integer, 110                                         leave-one-out cross-validation (LOOCV), 193
+integer data types, 64                               Leibniz, Gottfried (philosopher), 12
+International Organization for Standardization/      length() function, 158
+     International Electrotechnical                  levels() function, 74
+     Commission (ISO/IEC), 20
+                                                     library() function, 86
+InterQuartile Range (IQR), 233–234
+                                                     LIBSVM, 141–142
+intersection() function, 129                         linear kernel, 306
+Iris dataset, 60
+                                                     linear models
+iRobot Roomba, 37
+                                                      about, 257–258
+is not operator, 118                                  combining variables, 258–264
+is operator, 118                                      features, 271–274
+iteration, 132–133, 275
+                                                      mixing variables, 264–267
+ITK package (website), 334
+                                                      one-example-at-a-time approach, 274–278
+                                                      probabilities, 267–271
+
+J                                                    link function, 269
+
+Japanese robots (website), 12                        Linux, 56–57, 93–94
+
+Jupyter Notebook, 100–101                            list() function, 66
+                                                     lists, 66–67, 129–131
+                                                     Literary Digest, 183
+K                                                    local variables, 123–124
+Kaggle (website), 394                                Loew, Judah (Rabbi), 12
+kernel trick, 305–306                                logical data types, 64, 110–117
+keyword, sending arguments by, 121–122               logical operators, 115–116, 117
+k-folds, 192–193                                     logistic regression, 298
+K-means algorithm, 241–251                           loop statements, 124–128
+K-Nearest Neighbors (KNN) algorithm, 199, 251, 298   loops, 82–84
+Knime, 143                                           loss function, 173–174
+
+
+                                                                                            Index   403
+
+
+[PAGE 418]
+M                                                     matrix() function, 68–69, 70
+                                                      matrix inversion, 155
+Mac OS X, 57–59, 94–96
+                                                      maximum margin, 300
+machine efficiency, AI and machine learning for, 17
+                                                      mean, 85–87, 164
+machine learning. See also specific topics
+                                                      mean decrease accuracy, 322
+ about, 10, 167–168
+                                                      mean decrease impurity, 322
+ compared to AI, 13
+                                                      mean() function, 85–87
+ compared to statistics, 14
+                                                      meaningful data, 219
+ cost functions, 173–174
+                                                      median, 85–87, 164
+ goals of, 13–14
+                                                      Median filter, 336
+ gradient descent, 174–176
+                                                      median() function, 85–87
+ in health care, 37
+                                                      member operators, 117
+ history of, 12–13
+                                                      membership operators, 117, 118
+ in industrial settings, 38–39
+                                                      Milborrow, Stephen (author), 207
+ limits of, 14–15
+                                                      mini-batch mode, 179, 289
+ new work opportunities with, 39–43
+                                                      min-max transformation, 227
+ process of learning, 170–172
+                                                      missing data, 221–225
+ reinforcement learning, 169
+                                                      mlv() function, 86–87
+ relationship with AI, 19
+                                                      models
+ role of in robots, 36–37
+                                                       averaging, 396
+ role of statistics in, 29
+                                                       complexity of, 186–187
+ specifications of, 20
+                                                       stacking, 396
+ supervised learning, 168
+                                                       testing multiple, 395
+ unsupervised learning, 169
+                                                       tips for improving, 391–398
+ updating, 177–180
+                                                      modules, storing code in, 134–135
+ uses for, 15–18
+                                                      MovieLens, 371–373, 378–382
+ validating, 181–198
+                                                      movies, recommended, 369–382
+machines, how they read, 350–361
+                                                      MSWeb dataset, 373–374
+Macready, William (mathematician), 188
+                                                      Mueller, John (author)
+Mahotas (website), 334
+                                                       Beginning Programming with Python
+Manhattan distance, 240
+                                                          For Dummies, 110
+mapping, 171
+                                                      multiple linear regression, 259
+MapReduce, 144
+                                                      multiplying matrices, 152–155, 201
+margin, 300
+                                                      mutually exclusive, 159
+math
+ about, 147–148
+ basic operations, 152                                N
+ creating matrices, 150–152                           Naïve Bayes algorithm, 161, 209–215
+ probabilities, 158–163                               named entity recognition, 350
+ statistics, 163–165                                  Natural Language Processing (NLP), 19, 349–350
+ of SVMs, 301–302                                     Natural Language Toolkit (NLTK), 355
+ vectorization, 155–158                               natural language understanding, 19
+ working with data, 148–158                           ncol argument, 68
+matnames() function, 73                               Nervana Neon, 140
+matrices, 67–70, 150–152                              nesting, 125–126
+
+
+404       Machine Learning For Dummies
+
+
+[PAGE 419]
+Netflix, 396                              operations, 152, 159–160
+network parallelism, 179                  operator precedence, 116
+neural networks                           operators. See specific operators
+ about, 279–280                           opinions and sentiments
+ backpropagation, 286–289                  about, 349
+ deep learning, 293–295                    how machines read, 350–361
+ neurons, 280–289                          Natural Language Processing (NLP), 349–350
+ overfitting, 289–293                      using scoring and classification, 362–368
+neuralnet (website), 290                  optimal margin hyperplane, 300
+neurons, 280–289                          optimization
+Ng, Andrew (Google employee), 294          machine learning and, 39
+Ngram Viewer, 358                          training and, 33
+no-free-lunch theorem, 188                or operator, 116
+Nolearn (website), 290                    ordinary least squares (OLS), 260
+nonlinearity, applying, 303–308           outcomes, predicting, 204–208
+nonlinearly separable, 202–204            outliers, 232–233, 265
+Non-Negative Matrix Factorization (NMF)   out-of-core learning, 275
+    decomposition class, 362              out-of-sample errors, checking, 182–184
+nonnegativity, 239                        output layer, 282
+nonresponsive bias, 183                   overestimation, 191
+nonseparability, pitfalls of, 302–303     overfitting
+normal distribution, 226                   about, 187, 289–290
+normalization, 227                         building neural networks, 290–293
+not in operator, 118                       solving, 272–274
+not operator, 116                         Oxdata H2O, 140
+notebooks, 103–106
+nrow argument, 68
+numbers, working with, 110–117            P
+numeric data types, 64                    packages, recommended, 385–390. See also specific
+                                              packages
+NumPy package, 156, 157, 223, 227,
+   334, 364, 385, 389                     pasting, 318
+                                          Pep-8 style guide, 111
+                                          perceptron, 200–204
+O                                         placeholder, 129
+objective function, 173–174               planning, 19
+Occam’s razor, 188                        polynomial expansion, 266–267
+On The Web icon, 4                        polynomial kernel, 306
+One Versus All (OVA), 201                 pooling layers, 339
+One Versus One (OVO), 270–271             population, 164
+One Versus Rest (OVR), 270                positional arguments, 121
+one-example-at-a-time approach, 274–278   predicting wait times, AI and machine learning for, 18
+one-hot encoding, 264                     predictors, 259, 329–330
+online learning, 179                      preprocessing data
+online mode, 288–289                       about, 219–220
+OpenCV package (website), 334, 339         compressing data, 230–232
+OpenSUSE (website), 56                     creating features, 227–229
+
+                                                                               Index      405
+
+
+[PAGE 420]
+preprocessing data (continued)                    sets, 128–129
+ delimiting anomalous data, 232–236               strings, 117–118
+ gathering and cleaning data, 220–221             style concerns with, 111–112
+ repairing missing data, 221–225                  tuples, 131–132
+ transforming distributions, 225–227              unary operators, 114, 116
+primal formulation, 305                           versions, 90, 110
+Principal Components Analysis (PCA), 231,     pythonxy Integrated Development
+     242, 253, 362                                Environment (IDE), 93
+print() function, 66, 67, 68–69, 73, 122,
+    123–124, 125
+printStr() function, 123–124                  Q
+private sources, obtaining data from, 26–27   qualitative features, 149, 222
+probability                                   quantitative features, 149, 222
+ about, 158–159                               queues, 130
+ Bayes’ theorem, 160–163                      Quinlan, John Ross (computer scientist), 149, 205, 206
+ multiple classes, 270–271
+ operations and, 159–160
+ specifying binary response, 267–270
+                                              R
+                                              R
+processors, role of updated, 39
+                                                  about, 18, 47–48
+products, recommended, 369–382
+                                                  arrays, 71–74
+pruning decision trees, 208–209
+                                                  basic data types, 64–65
+public sources, obtaining data from, 26
+                                                  choosing, 48–49
+Python
+                                                  coding in, 63–87
+ about, 18, 89
+                                                  creating data frames, 74–80
+ arithmetic operators, 113–114, 116
+                                                  downloading datasets, 59–60
+ assignment operators, 112–113, 116
+                                                  downloading example code, 59, 60–62
+ bitwise operators, 114, 116
+                                                  installing on Linux, 56–57
+ choosing, 90–93
+                                                  installing on Mac OS X, 57–59
+ coding in using Anaconda, 109–135
+                                                  installing on Windows, 49–55
+ conditional and loop statements, 124–128
+                                                  matrices, 67–71
+ dates, 118–119
+                                                  organizing data using lists, 66–67
+ dictionaries, 134
+                                                  resources on, 65
+ functions, 119–124
+                                                  statistical tasks, 80–87
+ identity operators, 117, 118
+                                                  vectors, 66
+ installing on Linux, 93–94
+                                              Radial Basis Function (RBF) kernel, 306–307
+ installing on Mac OS X, 94–96
+                                              Random Forests, 318–323
+ installing on Windows, 96–99
+                                              random noise component, 230
+ iterators, 132–133
+                                              random sampling, 164, 178
+ lists, 129–131
+                                              randomForest package, 389
+ logical operators, 115–116, 117
+                                              RapidMiner, 143
+ membership operators, 117, 118
+                                              Rattle, 49
+ modules, 134–135
+                                              raw text, 360–361
+ numbers and logic, 110–117
+                                              rbind() function, 80
+ operator precedence, 116
+                                              recognizing faces, 340–343
+ relational operators, 115
+                                              recommender systems, 370–371
+
+406      Machine Learning For Dummies
+
+
+[PAGE 421]
+Red Hat (website), 56                                  Scikit-learn package, 190, 195, 215, 244, 248, 313,
+Red-R, 49                                                    340, 397
+regression result, 269                                 SciPy package, 389–390
+regularization, 272–274                                scipy.ndimage package (website), 334
+reinforcement learning, 169                            score metric, 394
+relational operators, 115                              scoring, 362–368
+Remember icon, 4                                       scoring function, 173–174
+remove() function, 130                                 screenshots, 55, 99
+repeat loop, 82–83                                     SecretNumber() function, 126, 127–128
+repetitive tasks, 126–127                              sentiment analysis, 213
+replacement strategy, 222–225                          sentiments. See opinions and sentiments
+representation, training and, 33                       Set class, 128
+representation capability, 286                         sets, 128–129
+reproducibility, 242                                   shared variance, 230
+required arguments, sending, 121                       Shogun, 140
+resource scheduling, AI and machine learning for, 17   show() function, 335
+Restricted Boltzanman Machines (website), 294          shrinkage, 328
+return statement, 121                                  sigmoid kernel, 306
+reusable functions, 119–120                            signal, 396
+Revolution analytics blog (website), 393               similarity
+Richardson, Leonard (developer), 358                    about, 237–238
+Ridge, 272–274                                          k parameter, 252–256
+robotics, 19                                            K-means algorithm, 244–251
+robots, role of machine learning in, 36–37              K-Nearest Neighbors (KNN) algorithm, 251
+Rocket Fuel, 176–177                                    locating clusters using distances, 240–244
+Roomba (iRobot), 37                                     measuring between vectors, 238–240
+Rosenblatt, Frank (psychologist), 201–202              simple linear regression, 259
+Rosie the robot, 36                                    Singular Value Decomposition (SVD), 231, 362,
+                                                           375–382
+rownames() function, 70–71, 73
+                                                       Siri, 9, 38
+rows, 70–74, 79–80
+                                                       The Six Million Dollar Man (TV series), 16
+RStudio
+                                                       SMS Spam Collection (sms_data) dataset, 60
+ about, 49
+                                                       snooping, 198, 393
+ coding in R using, 63–87
+                                                       Spark, 144
+ installing on Linux, 56–57
+                                                       SPSS, 139–140
+ installing on Mac OS X, 58–59
+                                                       stacking models, 396
+ installing on Windows, 49–55
+                                                       stacks, 130
+                                                       standard deviation, 164
+S                                                      Stata, 139–140
+safety systems, AI and machine learning for, 17        StatET, 49
+sample bias, 196–198                                   statistical standardization (z-score
+                                                             normalization), 226
+SAS, 139–140
+                                                       statistical tasks
+SayHello() function, 122
+                                                        about, 80
+scatterplot, 235–236
+                                                        charting data, 87
+Schapire, Robert (Adaboost developer), 324
+                                                        finding mean and median, 85–87
+science, 20, 29
+                                                                                               Index     407
+
+
+[PAGE 422]
+statistical tasks (continued)                            Naïve Bayes, 209–215
+ functions, 85                                           perceptron, 200–204
+ loops, 82–84                                           technologies
+ making decisions, 80–82                                 about, 35–36
+ performing looped tasks without loops, 84               creating for the future, 36–39
+statistics, 14, 29, 163–165                              new work opportunities with machine learning,
+Statistics vs. Machine Learning, fight! (website), 29      39–43
+stemming, 355–357                                        potential pitfalls of future, 43–44
+stochastic gradient, 180                                TensorFlow (website), 290
+stochastic gradient descent (SGD), 275–278              term frequency-inverse document
+                                                            frequency (TF-IDF) transformation,
+stochastic mode, 289                                        353–354, 363
+stop words, removing, 355–357                           testing, 191
+stopping rules, 206                                     text, 352–357, 360–361
+str() function, 77–78, 117, 122                         text-classification, 213
+stratified sampling, 165, 178                           text-processing tasks, 213
+streaming, 179, 275                                     textual datasets, from the Web, 357–360
+strings, creating and using, 117–118                    Theano (website), 290
+Structured Query Language (SQL), 41                     theory, 10
+subsampling, 178, 328                                   time() command, 119
+summary() function, 78                                  Tip icon, 3
+supervised learning, 168                                Titanic dataset, 60
+support vector machines (SVMs)                          token, 351–352
+ about, 297–298                                         tools. See also Python; R
+ algorithm, 299–303                                      about, 137–138
+ applying nonlinearity, 303–308                          Knime, 143
+ classifying and estimating with, 309–313                LIBSVM, 141–142
+ hyper-parameters, 308–309                               RapidMiner, 143
+ separation problem, 298–299                             reducing workload with frameworks and,
+support vectors, 300–301                                    139–140
+survivorship bias, 184                                   SAS, 138–139
+switch statement, 82                                     Spark, 144
+symbolic reasoning, 30–31                                SPSS, 138–139
+Symbolists, 29, 30–31                                    Stata, 138–139
+symmetry, 239                                            Vowpal Wabbit, 142
+                                                         Weka, 140–141
+
+T                                                       Total Variation Denoising filter, 336
+                                                        training, 32–33, 191
+table() function, 75
+                                                        tree-based features selection, 322
+tag soup, 358
+                                                        triangle inequality, 239
+Talos (mechanical man), 12
+                                                        tribes, 29
+target function, 170
+                                                        Tukey, John (author)
+Technical Stuff icon, 3
+                                                         Exploratory Data Analysis, 233
+techniques
+                                                        tuples, 129, 131–132
+ about, 199–200
+                                                        Turing, Alan (author), 12
+ decision trees, 204–209
+
+
+408       Machine Learning For Dummies
+
+
+[PAGE 423]
+U                                                  vectors
+                                                    about, 64
+Ubuntu (website), 56
+                                                    changing arrangement of, 69
+unary operators, 114, 116
+                                                    defined, 151
+uncorrelated, 318
+                                                    measuring similarity between, 238–240
+underestimation, 191
+                                                    working with, 66
+understandability, 242
+                                                   Versicolor, 249
+unigrams, 355
+                                                   versions, Python, 90, 110
+union() function, 129
+                                                   visual features, extracting, 338–340
+unique variance, 230
+                                                   Vowpal Wabbit, 142
+units. See neurons
+universal approximators, 286
+Universal Transformation Format 8-bit (UTF-8),
+    360–361
+                                                   W
+                                                   Warning icon, 3
+unsupervised learning, 169
+                                                   Web scraping, 357–360
+updates, book (website), 4
+                                                   websites
+updating, 177–180
+                                                    Air Quality (airquality) dataset, 60
+upper() function, 127
+                                                    Amelia (robot), 12
+usability, 242
+                                                    AMORE, 290
+                                                    Anaconda, 91
+V                                                   Antikythera mechanism, 12
+validating                                          Autoencoders, 294
+ about, 181–182, 191                                book updates, 4
+ alternatives in, 193–194                           Boston dataset, 60
+ avoiding sample bias and leakage traps, 196–198    caret package, 195, 398
+ balanced solutions, 188–190                        Cheat Sheet, 4
+ bias, 184–186                                      Cloudera Oryx package, 386
+ cross-validation, 191–193                          companion files, 4–5
+ model complexity, 186–187                          Comprehensive R Archive Network (CRAN), 49
+ optimizing cross-validation choices, 194–196       ConvNetJS package, 387
+ out-of-sample errors, 182–184                      CUDA-Convnet package, 386–387
+ testing, 191                                       Debian, 56
+ training, 191                                      Deep Belief Networks, 294
+values() function, 134                              Deep Learning, 44
+Vapnik, Vladimir (mathematician), 299               dictionaries, 365
+variable assignments, performing, 112–113           dual formulation, 305
+variables                                           e1071 package, 387
+ combining, 258–264                                 Eclipse, 143
+ defined, 149                                       encodings, 360
+ global, 123–124                                    Enthought Canopy Express, 92–93
+ local, 123–124                                     FNN, 253
+ mixing, 264–267                                    gain and lift charts, 395
+variance reduction, 205                             gbm package, 329, 388
+vector of coefficients, 151                         Gensim package, 388
+vectorization, 155–158                              glmnet package, 388–389
+
+
+                                                                                           Index   409
+
+
+[PAGE 424]
+websites (continued)                            Scikit-learn package, 190, 195, 215, 244, 248,
+ Google APIs, 398                                  313, 340, 397
+ Graphical Processing Units (GPUs), 15          SciPy package, 389–390
+ Homebrew, 58                                   scipy.ndimage package, 334
+ image classification, 333                      Siri, 9
+ Iris dataset, 60                               The Six Million Dollar Man (TV series), 16
+ iRobot Roomba, 37                              SMS Spam Collection (sms_data) dataset, 60
+ ITK package, 334                               Spark, 144
+ Japanese robots, 12                            SPSS, 139
+ Kaggle, 394                                    Stata, 139
+ Knime, 143                                     StatET, 49
+ Labeled Faces in the Wild dataset, 343         Statistics vs. Machine Learning, fight!, 29
+ languages, 20                                  SVMs, 302
+ Lasagne, 290                                   Talos (mechanical man), 12
+ law of large numbers, 316                      TensorFlow, 290
+ LIBSVM, 141                                    Theano, 290
+ Mahotas, 334                                   Titanic dataset, 60
+ MapReduce, 144                                 Ubuntu, 56
+ MovieLens, 371–373                             universal approximators, 286
+ Natural Language Toolkit (NLTK), 355           Vowpal Wabbit, 142
+ neuralnet, 290                                 Weka, 140–141
+ no-free-lunch theorem, 188                     Wikipedia, 358–359
+ Nolearn, 290                                   WinPython, 93
+ OpenCV package, 334, 339                       XGBoost package, 390
+ OpenSUSE, 56                                  Weks, 140–141
+ Pep-8 style guide, 111                        while loop, 83, 127–128
+ Python, 18                                    Wikipedia, 358–359
+ Python issues, 91                             Wilks, Alan (programmer), 48
+ pythonxy Integrated Development Environment   Windows, 49–55, 96–99
+    (IDE), 93                                  WinPython, 93
+ R language, 48, 65                            Wolpert, David (mathematician), 188
+ Random Forests, 320
+
+                                               X
+ randomForest package, 389
+ RapidMiner, 143
+                                               XGBoost package, 390
+ Rattle, 49
+ recommender systems, 370–371
+ Red Hat, 56                                   Y
+ Red-R, 49                                     Yangqing Jia (Caffe library developer), 339
+ Restricted Boltzanman Machines, 294
+ Revolution analytics blog, 393
+ Rocket Fuel, 176–177                          Z
+ RStudio, 49                                   zip() function, 133
+ SAS, 139                                      z-score normalization (statistical standardization), 226
+
+
+
+
+410      Machine Learning For Dummies

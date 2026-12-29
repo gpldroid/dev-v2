@@ -1,0 +1,396 @@
+[PAGE 329]
+                                          IN THIS CHAPTER
+
+                                          Discovering why many guesses are
+                                          better than one
+
+                                          Making uncorrelated trees work well
+                                          together in Random Forests
+
+                                          Learning to map complex target
+                                          functions piece by piece using boosting
+
+                                          Getting better predictions by averaging
+                                          models
+
+
+
+
+Chapter 18
+Resorting to
+Ensembles of
+Learners
+     A
+             fter discovering so many complex and powerful algorithms, you might be
+             surprised to discover that a summation of simpler machine learning algo-
+             rithms can often outperform the most sophisticated solutions. Such is the
+     power of ensembles, groups of models made to work together to produce better
+     predictions. The amazing thing about ensembles is that they are made up of
+     groups of singularly nonperforming algorithms.
+
+     Ensembles don’t work much differently from the collective intelligence of crowds,
+     through which a set of wrong answers, if averaged, provides the right answer. Sir
+     Francis Galton, the English Victorian age statistician known for having formu-
+     lated the idea of correlation, narrated the anecdote of a crowd in a county fair that
+     could guess correctly the weight of an ox after all the people’s previous answers
+     were averaged. You can find similar examples everywhere and easily recreate the
+     experiment by asking friends to guess the number of sweets in a jar and averaging
+     their answers. The more friends who participate in the game, the more precise the
+     averaged answer.
+
+
+                             CHAPTER 18 Resorting to Ensembles of Learners           315
+
+
+[PAGE 330]
+               Luck isn’t what’s behind the result — it’s simply the law of large numbers in action
+               (see more at https://en.wikipedia.org/wiki/Law_of_large_numbers). Even
+               though an individual has a slim chance of getting the right answer, the guess is
+               better than a random value. By cumulating guesses, the wrong answers tend to
+               distribute themselves around the right one. Opposite wrong answers cancel each
+               other when averaging, leaving the pivotal value around which all answers are
+               distributed, which is the right answer. You can employ such an incredible fact in
+               many practical ways (consensus forecasts in economics and political sciences are
+               examples) and in machine learning.
+
+
+
+
+Leveraging Decision Trees
+               Ensembles are based on a recent idea (formulated around 1990), but they leverage
+               older tools, such as decision trees, which have been part of machine learning since
+               1950. As covered in Chapter 12, decision trees at first looked quite promising and
+               appealing to practitioners because of their ease of use and understanding. After
+               all, a decision tree can easily do the following:
+
+
+                »» Handle mixed types of target variables and predictors, with very little or no
+                    feature preprocessing (missing values are handled almost automatically)
+
+                »» Ignore redundant variables and select only the relevant features
+                »» Work out-of-the box, with no complex hyper-parameters to fix and tune
+                »» Visualize the prediction process as a set of recursive rules arranged in a tree
+                    with branches and leaves, thus offering ease of interpretation
+
+
+               Given the range of positive characteristics, you may wonder why practitioners
+               slowly started distrusting this algorithm after a few years. The main reason is that
+               the resulting models often have high variance in the estimates.
+
+               To grasp the critical problem of decision trees better, you can consider the prob-
+               lem visually. Think of the tricky situation of the bull’s-eye problem that requires
+               a machine learning algorithm to approximate nonlinear functions (as neural
+               ­networks do) or to transform the feature space (as when using linear model with
+                polynomial expansion or kernel functions in support vector machines). Figure 18-1
+                shows the squared decision boundary of a single decision tree (on the left) as
+                compared to an ensemble of decision trees (on the right).
+
+               Decision trees partition the feature space into boxes and then use the boxes for
+               classification or regression purposes. When the decision boundary that separates
+               classes in a bull’s-eye problem is an ellipse, decision trees can approximate it by
+               using a certain number of boxes.
+
+
+316   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 331]
+    FIGURE 18-1:
+    Comparing a
+  single decision
+tree output (left)
+ to an ensemble
+       of decision
+     trees (right).
+
+
+
+                      The visual example seems to make sense and might give you confidence when you
+                      see the examples placed far from the decision boundary. However, in proximity of
+                      the boundary, things are quite different from how they appear. The decision
+                      boundary of the decision tree is very imprecise and its shape is extremely rough
+                      and squared. The issue is visible on bidimensional problems. It decisively worsens
+                      as feature dimensions increase and in the presence of noisy observations (obser-
+                      vations that are somehow randomly scattered around the feature space). You can
+                      improve decision trees using some interesting heuristics that stabilize results
+                      from trees:
+
+
+                       »» Keep only the correctly predicted cases to retrain the algorithm
+                       »» Build separate trees for misclassified examples
+                       »» Simplify trees by pruning the less decisive rules
+                      Apart from these heuristics, the best trick is to build multiple trees using different
+                      samples and then compare and average their results. The example in Figure 18-1,
+                      shown previously, indicates that the benefit is immediately visible. As you build
+                      more trees, the decision boundary gets smoother, slowly resembling the hypo-
+                      thetical target shape.
+
+
+
+                      Growing a forest of trees
+                      Improving a decision tree by replicating it many times and averaging results to get
+                      a more general solution sounded like such a good idea that it spread, and practi-
+                      tioners created various solutions. When the problem is a regression, the technique
+                      averages results from the ensemble. However, when the trees deal with a classifi-
+                      cation task, the technique can use the ensemble as a voting system, choosing the
+                      most frequent response class as an output for all its replications.
+
+                      When using an ensemble for regression, the standard deviation, calculated from
+                      all the ensemble’s estimates for an example, can provide you with an estimate of
+                      how confident you can be about the prediction. The standard deviation shows how
+                      good a mean is. For classification problems, the percentage of trees predicting a
+
+
+                                              CHAPTER 18 Resorting to Ensembles of Learners            317
+
+
+[PAGE 332]
+               certain class is indicative of the level of confidence in the prediction, but you can’t
+               use it as a probability estimate because it’s the outcome of a voting system.
+
+               Deciding on how to compute the solution of an ensemble happened quickly; find-
+               ing the best way to replicate the trees in an ensemble required more research and
+               reflection. The first solution is pasting, that is, sampling a portion of your training
+               set. Initially proposed by Leo Breiman, pasting reduces the number of training
+               examples, which can become a problem for learning from complex data. It shows
+               its usefulness by reducing the learning sample noise (sampling fewer examples
+               reduces the number of outliers and anomalous cases). After pasting, Professor
+               Breiman also tested the effects of bootstrap sampling (sampling with replace-
+               ment), which not only leaves out some noise (when you bootstrap, on average you
+               leave out 37 percent of your initial example set) but, thanks to sampling repeti-
+               tion, also creates more variation in the ensembles, improving the results. This
+               technique is called bagging (also known as bootstrap aggregation).
+
+               Bootstrapping appears in Chapter 11 as part of validation alternatives. In boot-
+               strapping, you sample the examples from a set to create a new set, allowing the
+               code to sample the examples multiple times. Therefore, in a bootstrapped sample,
+               you can find the same example repeated from one to many times.
+
+               Breiman noticed that results of an ensemble of trees improved when the trees dif-
+               fer significantly from each other (statistically, they’re uncorrelated), which leads
+               to the last technique transformation — the creation of mostly uncorrelated
+               ensembles of trees. This approach performs predictions better than bagging. The
+               transformation tweak samples both features and examples. Breiman, in collabo-
+               ration with Adele Cutler, named the new ensemble Random Forests (RF).
+
+               Random Forests is a trademark of Leo Breiman and Adele Cutler. For this reason,
+               open source implementations often have different names, such as randomForest
+               in R or RandomForestClassifier in Python’s Scikit-learn.
+
+               RF is a classification (naturally multiclass) and regression algorithm that uses a
+               large number of decision tree models built on different sets of bootstrapped
+               examples and subsampled features. Its creator strove to make the algorithm easy
+               to use (little preprocessing and few hyper-parameters to try) and understandable
+               (the decision tree basis) that can democratize the access of machine learning to
+               nonexperts. In other words, because of its simplicity and immediate usage, RF can
+               allow anyone to apply machine learning successfully. The algorithm works
+               through a few repeated steps:
+
+               1.   Bootstrap the training set multiple times. The algorithm obtains a new set to
+                    use to build a single tree in the ensemble during each bootstrap.
+
+
+
+
+318   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 333]
+2.   Randomly pick a partial feature selection in the training set to use for finding
+     the best split variable every time you split the sample in a tree.
+
+3.   Create a complete tree using the bootstrapped examples. Evaluate new
+     subsampled features at each split. Don’t limit the full tree expansion to allow
+     the algorithm to work better.
+
+4.   Compute the performance of each tree using examples you didn’t choose in
+     the bootstrap phase (out-of-bag estimates, or OOB). OOB examples provide
+     performance metrics without cross-validation or using a test set (equivalent to
+     out-of-sample).
+
+5.   Produce feature importance statistics and compute how examples associate in
+     the tree’s terminal nodes.
+
+6.   Compute an average or a vote on new examples when you complete all the
+     trees in the ensemble. Declare for each of them the average estimate or the
+     winning class as a prediction.
+
+All these steps reduce both the bias and the variance of the final solution because
+the solution limits the bias. The solution builds each tree to its maximum possible
+extension, thus allowing a fine fitting of even complex target functions, which
+means that each tree is different from the others. It’s not just a matter of building
+on different bootstrapped example sets: Each split taken by a tree is strongly
+­randomized — the solution considers only a random feature selection. Conse-
+ quently, even if an important feature dominates the others in terms of predictive
+ power, the times a tree doesn’t contain the selection allows the tree to find differ-
+ ent ways of developing its branches and terminal leaves.
+
+The main difference with bagging is this opportunity to limit the number of fea-
+tures to consider when splitting the tree branches. If the number of selected fea-
+tures is small, the complete tree will differ from others, thus adding uncorrelated
+trees to the ensemble. On the other hand, if the selection is small, the bias increases
+because the fitting power of the tree is limited. As always, determining the right
+number of features to consider for splitting requires that you use cross-validation
+or OOB estimate results.
+
+No problem arises in growing a high number of trees in the ensemble. You do need
+to consider the cost of the computational effort (completing a large ensemble
+takes a long time). A simple demonstration conveys how a Random Forests algo-
+rithm can solve a simple problem using a growing number of trees. Both R and
+Python offer good implementations of the algorithm. The R implementation has
+more parameters; the Python’s implementation is easier to parallelize.
+
+
+
+
+                         CHAPTER 18 Resorting to Ensembles of Learners                  319
+
+
+[PAGE 334]
+              GETTING MORE RANDOM FORESTS
+              INFORMATION
+              You can find more information on Random Forests in Python at http://scikit-
+              learn.org/stable/modules/ensemble.html#forest. The R version appears at
+              https://cran.r-project.org/web/packages/randomForest/randomForest.
+              pdf. For a general discussion of the algorithm, the best resource is the manual by Leo
+              Breiman and Adele Cutler at www.stat.berkeley.edu/~breiman/RandomForests/
+
+
+
+
+              Because the test is computationally expensive, the example starts with the Python
+              implementation. This example uses the digits dataset that you used when chal-
+              lenging a support vector classifier in the previous chapter.
+
+                import numpy as np
+                from sklearn import datasets
+                from sklearn.learning_curve import validation_curve
+                from sklearn.ensemble import RandomForestClassifier
+
+                digits = datasets.load_digits()
+                X,y = digits.data, digits.target
+                series = [10, 25, 50, 100, 150, 200, 250, 300]
+                RF = RandomForestClassifier(random_state=101)
+                train_scores, test_scores = validation_curve(RF,
+                        X, y, 'n_estimators', param_range=series,
+                            cv=10, scoring='accuracy',n_jobs=-1)
+
+              The example begins by importing functions and classes from Scikit-learn: numpy,
+              datasets module, validation_curve function, and RandomForestClassifier.
+              The last item is Scikit-learn’s implementation of Random Forests for classifica-
+              tion problems. The validation_curve function is particularly useful for the tests
+              because it returns the cross-validated results of multiple tests performed on
+              ensembles made of differing numbers of trees (similar to learning curves).
+
+              The example will build almost 11,000 decision trees. To make the example run
+              faster, the code sets the n_jobs parameter to –1, allowing the algorithm to use all
+              available CPU resources. This setting may not work on some computer configura-
+              tions, which means setting n_jobs to 1. Everything will work, but it takes longer.
+
+              After completing the computations, the code outputs a plot that reveals how the
+              Random Forests algorithm converges to a good accuracy after building a few trees,
+              as shown in Figure 18-2. It also shows that adding more trees isn’t detrimental to
+              the results, although you may see some oscillations in accuracy due to estimate
+              variances that even the ensemble can’t control fully.
+
+
+320   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 335]
+                     import matplotlib.pyplot as plt
+                     %matplotlib inline
+                     plt.figure()
+                     plt.plot(series, np.mean(test_scores,axis=1), '-o')
+                     plt.xlabel('number of trees')
+                     plt.ylabel('accuracy')
+                     plt.grid()
+                     plt.show()
+
+
+
+
+  FIGURE 18-2:
+     Seeing the
+    accuracy of
+ ensembles of
+different sizes.
+
+
+
+                   Understanding the importance measures
+                   Random Forests have these benefits:
+
+
+                    »» Fit complex target functions, but have little risk in overfitting
+                    »» Select the features they need automatically (although the random subsam-
+                        pling of features in branch splitting influences the process)
+
+                    »» Are easy to tune up because they have only one hyper-parameter, the
+                        number of subsampled features
+
+                    »» Offer OOB error estimation, saving you from setting up verification by
+                        cross-validation or test set
+
+
+                   Note that each tree in the ensemble is independent from the others (after all, they
+                   should be uncorrelated), which means that you can build each tree in parallel to
+                   the others. Given that all modern computers have multiprocessor and multithread
+                   functionality, they can perform computations of many trees at the same time,
+                   which is a real advantage of RF over other machine learning algorithms.
+
+
+
+                                            CHAPTER 18 Resorting to Ensembles of Learners         321
+
+
+[PAGE 336]
+              A Random Forests ensemble can also provide additional output that could be help-
+              ful when learning from data. For example, it can tell you which features are more
+              important than others. You can build trees by optimizing a purity measure
+              (entropy or gini index) so that each split chooses the feature that improves the
+              measure the most. When the tree is complete, you check which features the algo-
+              rithm uses at each split and sum the improvement when the algorithm uses a
+              feature more than once. When working with an ensemble of trees, simply average
+              the improvements that each feature provides in all the trees. The result shows you
+              the ranking of the most important predictive features.
+
+              Practitioners call importance evaluation gini importance or mean decrease impurity.
+              You can compute it in both R and Python algorithm implementations. Another
+              way to estimate feature importance is mean decrease accuracy, and you obtain it as
+              an output of the randomForest function in R. In this estimation, after the algo-
+              rithm builds each tree, it replaces each feature with junk data and records the
+              decrease in predictive power after doing so. If the feature is important, crowding
+              it with casual data harms the prediction, but if it’s irrelevant, the predictions are
+              unchanged. Reporting the average performance decrease in all trees due to ran-
+              domly changing the feature is a good indicator of a feature’s importance.
+
+              You can use importance output from Random Forests to select features to use in
+              the Random Forests or in another algorithm, such as a linear regression. The
+              Scikit-learn algorithm version offers a tree-based feature selection, which provides
+              a way to select relevant features using the results from a decision tree or an
+              ensemble of decision trees. You can use this kind of feature selection by employing
+              the SelectFromModel function found in the feature_selection module (see
+              http://scikit-learn.org/stable/modules/generated/sklearn.feature_
+              selection.SelectFromModel.html).
+
+              To provide an interpretation of importance measures derived from Random For-
+              ests, this example tests the R implementation on the air quality dataset, which
+              reports the ozone level in the air of New York from May to September 1973. To
+              make the example work, you must install the randomForest library. The following
+              R example also uses the caret library, so if you haven’t installed it yet, this is the
+              right time to do so.
+
+                install.packages("randomForest")
+                install.packages("caret")
+
+              As a first step, the example uploads the dataset and filters the examples whose
+              ozone level data isn’t missing.
+
+                library(caret)
+                library(randomForest)
+
+
+
+
+322   PART 4 Learning from Smart and Big Data

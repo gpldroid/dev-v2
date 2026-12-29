@@ -1,0 +1,388 @@
+[PAGE 57]
+3.2 Semantics                                                                         43
+
+
+
+   Deﬁnition 3.4
+   • An atomic formula p(t1,…, tn ) is true (or valid) under the interpretation I
+     if, after interpretation and evaluation of all terms t1, … , tn and interpre-
+     tation of the predicate p through the n-place relation r, it holds that
+
+                               ðIðt1 Þ; . . . ; Iðtn ÞÞ 2 r:
+
+   • The truth of quantiﬁerless formulas follows from the truth of atomic
+       formulas—as in propositional calculus—through the semantics of the
+       logical operators deﬁned in Table 2.1 on page 25.
+   • A formula 8x F is true under the interpretation I exactly when it is true
+       given an arbitrary change of the interpretation for the variable x (and only
+       for x)
+   • A formula 9x F is true under the interpretation I exactly when there is an
+       interpretation for x which makes the formula true.
+   The deﬁnitions of semantic equivalence of formulas, for the concepts satis-
+   ﬁable, true, unsatisﬁable, and model, along with semantic entailment (Deﬁ-
+   nitions 2.4, 2.5, 2.6) carry over unchanged from propositional calculus to
+   predicate logic.
+
+
+
+
+   Theorem 3.1 Theorems 2.2 (deduction theorem) and 2.3 (proof by contra-
+   diction) hold analogously for PL1.
+
+
+
+Example 3.2 The family tree given in Fig. 3.1 graphically represents (in the
+semantic level) the relation
+
+
+
+
+Fig. 3.1 A family tree. The edges going from Clyde B. upward to Mary B. and Oscar B.
+represent the element (Clyde B., Mary B., Oscar B.) as a child relationship
+
+
+[PAGE 58]
+44                                                       3   First-order Predicate Logic
+
+ Child ¼ fðOscar A., Karen A., Frank A.Þ;        ðMary B., Karen A., Frank A.Þ;
+          (Henry A., Anne A., Oscar A.),         (Eve A., Anne A., Oscar A.),
+          (Isabelle A., Anne A., Oscar A.),       (Clyde B., Mary B., Oscar B.)g
+
+For example, the triple (Oscar A., Karen A., Frank A.) stands for the proposition
+“Oscar A. is a child of Karen A. and Frank A.”. From the names we read off the
+one-place relation
+
+           Female ¼ fKaren A., Anne A., Mary B., Eve A., Isabelle A.g
+
+of the women. We now want to establish formulas for family relationships. First we
+deﬁne a three-place predicate child(x, y, z) with the semantic
+
+                 Iðchildðx; y; zÞÞ ¼ w  ðIðxÞ; IðyÞ; IðzÞÞ 2 Kind:
+
+Under the interpretation IðoscarÞ ¼ Oscar A., IðeveÞ ¼ Eve A., IðanneÞ ¼ Anne A.,
+it is also true that child(eve, anne, oscar). For child(eve, oscar, anne) to be true,
+we require, with
+
+                     8x 8y 8z childðx; y; zÞ , childðx; z; yÞ;
+
+symmetry of the predicate child in the last two arguments. For further deﬁnitions we
+refer to Exercise 3.1 on page 63 and deﬁne the predicate descendant recursively as
+
+      8x 8y descendantðx; yÞ , 9z childðx; y; zÞ _
+                                  ð9u 9v childðx; u; vÞ ^ descendantðu; yÞÞ:
+
+Now we build a small knowledge base with rules and facts. Let
+
+       KB  femaleðkarenÞ ^ femaleðanneÞ ^ femaleðmaryÞ
+            ^ femaleðeveÞ ^ femaleðisabelleÞ
+              ^ childðoscar; karen; franzÞ ^ childðmary; karen; franzÞ
+              ^ childðeve; anne; oscarÞ ^ childðhenry; anne; oscarÞ
+              ^ childðisabelle; anne; oscarÞ ^ childðclyde; mary; oscarbÞ
+              ^ ð8x 8y 8z childðx; y; zÞ ) childðx; z; yÞÞ
+              ^ ð8x 8y descendantðx; yÞ , 9z childðx; y; zÞ
+              _ ð9u 9v childðx; u; vÞ ^ descendantðu; yÞÞÞ:
+
+We can now ask, for example, whether the propositions child(eve, oscar, anne) or
+descendant(eve, franz) are derivable. To that end we require a calculus.
+
+
+[PAGE 59]
+3.2 Semantics                                                                      45
+
+3.2.1 Equality
+
+To be able to compare terms, equality is a very important relation in predicate logic.
+The equality of terms in mathematics is an equivalence relation, meaning it is
+reflexive, symmetric and transitive. If we want to use equality in formulas, we must
+either incorporate these three attributes as axioms in our knowledge base, or we
+must integrate equality into the calculus. We take the easy way and deﬁne a
+predicate “=” which, deviating from Deﬁnition 3.2 on page 40, is written using
+inﬁx notation as is customary in mathematics. (An equation x = y could of course
+also be written in the form eq(x, y).) Thus, the equality axioms have the form
+
+                   8x       x¼x                           ðreflexivityÞ
+                8x 8y       x¼y)y¼x                       ðsymmetryÞ            ð3:1Þ
+             8x 8y 8z       x¼y^y¼z)x¼z                   ðtransitivityÞ:
+
+To guarantee the uniqueness of functions, we additionally require
+
+                 8x 8y x ¼ y ) f ðxÞ ¼ f ðyÞ ðsubstitution axiomÞ               ð3:2Þ
+
+for every function symbol. Analogously we require for all predicate symbols
+
+                8x 8y x ¼ y ) pðxÞ , pðyÞ       ðsubstitution axiomÞ:           ð3:3Þ
+
+We formulate other mathematical relations, such as the “<” relation, by similar
+means (Exercise 3.4 on page 64).
+   Often a variable must be replaced by a term. To carry this out correctly and
+describe it simply, we give the following deﬁnition.
+
+
+   Deﬁnition 3.5 We write u[x/t] for the formula that results when we replace
+   every free occurrence of the variable x in u with the term t. Thereby we do
+   not allow any variables in the term t that are quantiﬁed in u. In those cases
+   variables must be renamed to ensure this.
+
+
+Example 3.3 If, in the formula 8x x ¼ y, the free variable y is replaced by the term
+x + 1, the result is 8x x ¼ x þ 1. With correct substitution we obtain the formula
+8x x ¼ y þ 1, which has a very different semantic.
+
+
+
+3.3   Quantifiers and Normal Forms
+
+By Deﬁnition 3.4 on page 43, the formula 8x p(x) is true if and only if it is true
+for all interpretations of the variable x. Instead of the quantiﬁer, one could write
+p(a1) ^ ⋅⋅⋅ ^ p(an) for all constants a1 ⋅⋅⋅ an in K. For 9x p(x) one could write
+p(a1) _ ⋅⋅⋅ _ p(an). From this it follows with de Morgan’s law that
+
+
+[PAGE 60]
+46                                                        3   First-order Predicate Logic
+
+                                  8x u  :9x:u:
+
+Through this equivalence, universal, and existential quantiﬁers are mutually
+replaceable.
+
+Example 3.4 The proposition “Everyone wants to be loved” is equivalent to the
+proposition “Nobody does not want to be loved”.
+
+   Quantiﬁers are an important component of predicate logic’s expressive power.
+However, they are disruptive for automatic inference in AI because they make the
+structure of formulas more complex and increase the number of applicable inference
+rules in every step of a proof. Therefore our next goal is to ﬁnd, for every predicate
+logic formula, an equivalent formula in a standardized normal form with as few
+quantiﬁers as possible. As a ﬁrst step we bring universal quantiﬁers to the beginning
+of the formula and thus deﬁne
+
+
+     Deﬁnition 3.6 A predicate logic formula u is in prenex normal form if it
+     holds that
+     • u = Q1x1 ⋅⋅⋅ Qnxn w.
+     • w is a quantiﬁerless formula.
+     • Qi 2{8, 9} for i = 1, … , n.
+
+
+
+
+  Caution is advised if a quantiﬁed variable appears outside the scope of its
+quantiﬁer, as for example x in
+
+                                8x pðxÞ ) 9x qðxÞ:
+
+Here one of the two variables must be renamed, and in
+
+                                 8x pðxÞ ) 9y qðyÞ
+
+
+the quantiﬁer can easily be brought to the front, and we obtain as output the
+equivalent formula
+
+                                8x 9y pðxÞ ) qðyÞ:
+
+If, however, we wish to correctly bring the quantiﬁer to the front of
+
+                                ð8x pðxÞÞ ) 9y qðyÞ                                ð3:4Þ
+
+
+[PAGE 61]
+3.3 Quantifiers and Normal Forms                                                     47
+
+
+we ﬁrst write the formula in the equivalent form
+
+                               :ð8x pðxÞÞ _ 9y qðyÞ:
+
+The ﬁrst universal quantiﬁer now turns into
+
+                               ð9x:pðxÞÞ _ 9y qðyÞ
+
+and now the two quantiﬁers can ﬁnally be pulled forward to
+
+                                9x 9y:pðxÞ _ qðyÞ;
+which is equivalent to
+
+                                   9x 9ypðxÞ ) qðyÞ:
+
+We see then that in (3.4) on page 46 we cannot simply pull both quantiﬁers to the
+front. Rather, we must ﬁrst eliminate the implications so that there are no negations
+on the quantiﬁers. It holds in general that we may only pull quantiﬁers out if
+negations only exist directly on atomic sub-formulas.
+Example 3.5 As is well known in analysis, convergence of a series (an)n2ℕ to a
+limit a is deﬁned by
+
+                      8e [ 0 9n0 2 N 8n [ n0 jan       aj \ e:
+
+With the function abs(x) for |x|, a(n) for an, minus(x, y) for x–y and the predicates
+el(x, y) for x 2 y, gr(x, y) for x > y, the formula reads
+
+  8e ðgrðe; 0Þ ) 9n0 ðelðn0 ; NÞ ) 8n ðgrðn; n0 Þ ) grðe; absðminusðaðnÞ; aÞÞÞÞÞÞ:
+                                                                               ð3:5Þ
+
+This is clearly not in prenex normal form. Because the variables of the inner
+quantiﬁers 9n0 and 8n do not occur to the left of their respective quantiﬁers, no
+variables must be renamed. Next we eliminate the implications and obtain
+
+8e ð:grðe; 0Þ _ 9n0 ð:elðn0 ; NÞ _ 8n ð:grðn; n0 Þ _ grðe; absðminusðaðnÞ; aÞÞÞÞÞÞ:
+
+Because every negation is in front of an atomic formula, we bring the quantiﬁers
+forward, eliminate the redundant parentheses, and with
+
+  8e 9n0 8n ð:grðe; 0Þ _ :elðn0 ; NÞ _ :grðn; n0 Þ _ grðe; absðminusðaðnÞ; aÞÞÞÞ
+
+it becomes a quantiﬁed clause in conjunctive normal form.
+
+
+[PAGE 62]
+48                                                                      3   First-order Predicate Logic
+
+   The transformed formula is equivalent to the output formula. The fact that this
+transformation is always possible is guaranteed by
+
+
+     Theorem 3.2 Every predicate logic formula can be transformed into an
+     equivalent formula in prenex normal form.
+
+
+   In addition, we can eliminate all existential quantiﬁers. However, the formula
+resulting from the so-called Skolemization is no longer equivalent to the output
+formula. Its satisﬁability, however, remains unchanged. In many cases, especially
+when one wants to show the unsatisﬁability of KB ^ ¬Q, this is sufﬁcient. The
+following formula in prenex normal form will now be skolemized:
+
+                  8x1 8x2 9y1 8x3 9y2 pðf ðx1 Þ; x2 ; y1 Þ _ qðy1 ; x3 ; y2 Þ:
+
+Because the variable y1 apparently depends on x1 and x2, every occurrence of y1 is
+replaced by a Skolem function g(x1, x2). It is important that g is a new function
+symbol that has not yet appeared in the formula. We obtain
+
+             8x1 8x2 8x3 9y2 pðf ðx1 Þ; x2 ; gðx1 ; x2 ÞÞ _ qðgðx1 ; x2 Þ; x3 ; y2 Þ
+
+and replace y2 analogously by h(x1, x2, x3), which leads to
+
+          8x1 8x2 8x3 pðf ðx1 Þ; x2 ; gðx1 ; x2 ÞÞ _ qðgðx1 ; x2 Þ; x3 ; hðx1 ; x2 ; x3 ÞÞ:
+
+Because now all the variables are universally quantiﬁed, the universal quantiﬁers
+can be left out, resulting in
+
+                  pðf ðx1 Þ; x2 ; gðx1 ; x2 ÞÞ _ qðgðx1 ; x2 Þ; x3 ; hðx1 ; x2 ; x3 ÞÞ:
+
+   Now we can eliminate the existential quantiﬁer (and thereby also the universal
+quantiﬁer) in (3.5) on page 47 by introducing the Skolem function n0(e). The
+skolemized prenex and conjunctive normal form of (3.5) on page 47 thus reads
+
+       :grðe; 0Þ _ :elðn0 ðeÞ; NÞ _ :grðn; n0 ðeÞÞ _ grðe; absðminusðaðnÞ; aÞÞÞ:
+
+By dropping the variable n0, the Skolem function can receive the name n0.
+   When skolemizing a formula in prenex normal form, all existential quanti-
+ﬁers are eliminated from the outside inward, where a formula of the form
+8x1 … 8xn 9y u is replaced by 8x1 … 8xn u[y/f (x1, … , xn)], during which f may
+not appear in u. If an existential quantiﬁer is on the far outside, such as in 9y p(y),
+then y must be replaced by a constant (that is, by a zero-place function symbol).
+
+
+[PAGE 63]
+3.3 Quantifiers and Normal Forms                                                        49
+
+
+
+            N ORMAL F ORM T RANSFORMATION(Formula):
+            1. Transformation into prenex normal form:
+                Transformation into conjunctive normal form (Theorem 2.1):
+                    Elimination of equivalences.
+                    Elimination of implications.
+                    Repeated application of de Morgan’s law and distributive law.
+                Renaming of variables if necessary.
+                Factoring out universal quantifiers.
+            2. Skolemization:
+                Replacement of existentially quantified variables by new Skolem
+                functions.
+                Deletion of resulting universal quantifiers.
+
+
+Fig. 3.2 Transformation of predicate logic formulas into normal form
+
+
+    The procedure for transforming a formula in conjunctive normal form is sum-
+marized in the pseudocode represented in Fig. 3.2. Skolemization has polynomial
+runtime in the number of literals. When transforming into normal form, the number
+of literals in the normal form can grow exponentially, which can lead to exponential
+computation time and exponential memory usage. The reason for this is the repe-
+ated application of the distributive law. The actual problem, which results from a
+large number of clauses, is the combinatorial explosion of the search space for a
+subsequent resolution proof. However, there is an optimized transformation algo-
+rithm which only spawns polynomially many literals [Ede91].
+
+
+
+3.4        Proof Calculi
+
+For reasoning in predicate logic, various calculi of natural reasoning such as
+Gentzen calculus or sequent calculus, have been developed. As the name suggests,
+these calculi are meant to be applied by humans, since the inference rules are more
+or less intuitive and the calculi work on arbitrary PL1 formulas. In the next section
+we will primarily concentrate on the resolution calculus, which is in practice the
+most important efﬁcient, automatizable calculus for formulas in conjunctive normal
+form. Here, using Example 3.2 on page 43 we will give a very small “natural”
+proof. We use the inference rule
+
+      A;    A)B                                        8x A
+                      ðmodus ponens, MPÞ        and              ð8-elimination; 8EÞ:
+            B                                          A½x=t
+
+The modus ponens is already familiar from propositional logic. When eliminating
+universal quantiﬁers one must keep in mind that the quantiﬁed variable x must be
+
+
+[PAGE 64]
+50                                                            3   First-order Predicate Logic
+
+Table 3.2 Simple proof with modus ponens and quantiﬁer elimination
+WB:                              1      child(eve, anne, oscar)
+WB:                              2      8x 8y 8z child(x, y, z) ) child(x, z, y)
+8E(2): x/eve, y/anne, z/oscar    3      child(eve, anne, oscar) ) child(eve, oscar, anne)
+MP(1, 3)                         4      child(eve, oscar, anne)
+
+
+replaced by a ground term t, meaning a term that contains no variables. The proof of
+child(eve, oscar, anne) from an appropriately reduced knowledge base is presented
+in Table 3.2.
+   The two formulas of the reduced knowledge base are listed in rows 1 and 2. In
+row 3 the universal quantiﬁers from row 2 are eliminated, and in row 4 the claim is
+derived with modus ponens.
+   The calculus consisting of the two given inference rules is not complete.
+However, it can be extended into a complete procedure by addition of further
+inference rules. This nontrivial fact is of fundamental importance for mathematics
+and AI. The Austrian logician Kurt Gödel proved in 1931 that [Göd31a].
+
+
+
+     Theorem 3.3 (Gödel’s completeness theorem) First-order predicate logic
+     is complete. That is, there is a calculus with which every proposition that is a
+     consequence of a knowledge base KB can be proved. If KB  u, then it holds
+     that KB ⊢ u.
+
+
+
+   Every true proposition in ﬁrst-order predicate logic is therefore provable. But is
+the reverse also true? Is everything we can derive syntactically actually true? The
+answer is “yes”:
+
+
+
+     Theorem 3.4 (Correctness) There are calculi with which only true propo-
+     sitions can be proved. That is, if KB ⊢ u holds, then KB  u.
+
+
+
+   In fact, nearly all known calculi are correct. After all, it makes little sense to
+work with incorrect proof methods. Provability and semantic consequence are
+therefore equivalent concepts, as long as correct and complete calculus is being
+used. Thereby ﬁrst-order predicate logic becomes a powerful tool for mathematics
+and AI. The aforementioned calculi of natural deduction are rather unsuited for
+automatization. Only resolution calculus, which was introduced in 1965 and
+essentially works with only one simple inference rule, enabled the construction of
+powerful automated theorem provers, which later were employed as inference
+machines for expert systems.

@@ -1,0 +1,414 @@
+[PAGE 145]
+132                                                                    7   Reasoning with Uncertainty
+
+
+
+   Theorem 7.2 For independent events A and B, it follows from the deﬁnition
+   that
+                                    PðA ^ BÞ ¼ PðAÞ  PðBÞ:
+
+
+
+Example 7.5 For a roll of two dice, the probability of rolling two sixes is 1/36 if the
+two dice are independent because
+
+                                                                               1 1  1
+            PðD1 ¼ 6 ^ D2 ¼ 6Þ ¼ PðD1 ¼ 6Þ  PðD2 ¼ 6Þ ¼                         ¼ ;
+                                                                               6 6 36
+
+where the ﬁrst equation is only true when the two dice are independent. If for
+example by some magic power die 2 is always the same as die 1, then
+
+                                                       1
+                                   PðD1 ¼ 6 ^ D2 ¼ 6Þ ¼ :
+                                                       6
+
+
+Chain Rule
+Solving the deﬁnition of conditional probability for P(A ∧ B) results in the
+so-called product rule
+
+                                    PðA ^ BÞ ¼ PðAjBÞ PðBÞ;
+
+which we immediately generalize for the case of n variables. By repeated appli-
+cation of the above rule we obtain the chain rule
+
+   PðX1 ; . . . ; Xn Þ
+         ¼ PðXn jX1 ; . . . ; Xn 1 Þ  PðX1 ; . . . ; Xn 1 Þ
+          ¼ PðXn jX1 ; . . . ; Xn 1 Þ  PðXn 1 jX1 ; . . . ; Xn 2 Þ  PðX1 ; . . . ; Xn 2 Þ
+          ¼ PðXn jX1 ; . . . ; Xn 1 Þ  PðXn 1 jX1 ; . . . ; Xn 2 Þ  . . .  PðXn jX1 Þ  PðX1 Þ
+            Yn
+          ¼    PðXn jX1 ; . . . ; Xi 1 Þ;                                                           ð7:1Þ
+              i¼1
+
+
+
+with which we can represent a distribution as a product of conditional probabilities.
+Because the chain rule holds for all values of the variables X1 ; . . . ; Xn , it has been
+formulated for the distribution using the symbol P.
+
+Marginalization
+Because A ⇔ (A ∧ B) ∨ (A ∧ ¬B) is true for binary variables A and B
+
+              PðAÞ ¼ PððA ^ BÞ _ ðA ^ :BÞÞ ¼ PðA ^ BÞ þ PðA ^ :BÞ:
+
+
+[PAGE 146]
+7.1 Computing with Probabilities                                                              133
+
+
+By summation over the two values of B, the variable B is eliminated. Analogously,
+for arbitrary variables X1 ; . . . ; Xd , a variable, for example Xd, can be eliminated by
+summation over all of their variables and we get
+                                         X
+   PðX1 ¼ x1 ; . . . ; Xd 1 ¼ xd 1 Þ ¼         PðX1 ¼ x1 ; . . . ; Xd 1 ¼ xd 1 ; Xd ¼ xd Þ:
+                                         xd
+
+
+The application of this formula is called marginalization. This summation can
+continue with the variables X1, … , Xd−1 until just one variable is left. Marginal-
+ization can also be applied to the distribution P(X1, … , Xd). The resulting distri-
+bution P(X1, … , Xd−1) is called the marginal distribution. It is comparable to the
+projection of a rectangular cuboid on a flat surface. Here the three-dimensional
+object is drawn on the edge or “margin” of the cuboid, i.e. on a two-dimensional
+set. In both cases the dimensionality is reduced by one.
+
+Example 7.6 We observe the set of all patients who come to the doctor with acute
+stomach pain. For each patient the leukocyte value is measured, which is a metric
+for the relative abundance of white blood cells in the blood. We deﬁne the variable
+Leuko, which is true if and only if the leukocyte value is greater than 10,000. This
+indicates an infection in the body. Otherwise we deﬁne the variable App, which tells
+us whether the patient has appendicitis, that is, an infected appendix. The distri-
+bution P(App, Leuko) of these two variables is given in the following table:
+
+                P(App, Leuko)         App             ¬App         Total
+                Leuko                 0.23            0.31         0.54
+                ¬Leuko                0.05            0.41         0.46
+                Total                 0.28            0.72         1
+
+
+
+In the last row the sum over the rows is given, and in the last column the sum of the
+columns is given. These sums are arrived at by marginalization. For example, we
+read off
+
+               PðLeukoÞ ¼ PðApp; LeukoÞ þ Pð:App; LeukoÞ ¼ 0:54:
+
+
+The given distribution P(App, Leuko) could come from a survey of German doctors,
+for example. From it we can then calculate the conditional probability
+
+                                              PðLeuko; AppÞ
+                         PðLeukojAppÞ ¼                     ¼ 0:82
+                                                 PðAppÞ
+
+which tells us that about 82% of all appendicitis cases lead to a high leukocyte
+value. Values like this are published in medical literature. However, the conditional
+
+
+[PAGE 147]
+134                                                        7   Reasoning with Uncertainty
+
+probability P(App|Leuko), which would actually be much more helpful for diag-
+nosing appendicitis, is not published. To understand this, we will ﬁrst derive a
+simple, but very important formula.
+
+
+Bayes’ Theorem
+Swapping A and B in Deﬁnition 7.3 yields
+
+                          PðA ^ BÞ                             PðA ^ BÞ
+               PðAjBÞ ¼                  and    PðBjAÞ ¼                :
+                            PðBÞ                                 PðAÞ
+
+By solving both equations for PðA ^ BÞ and equating them we obtain Bayes’
+theorem
+
+                                         PðBjAÞ  PðAÞ
+                              PðAjBÞ ¼                 ;                           ð7:2Þ
+                                             PðBÞ
+
+whose relevance to many applications we will illustrate using three examples. First
+we apply it to the appendicitis example and obtain
+Example 7.7
+
+                          PðLeukojAppÞ  PðAppÞ 0:82  0:28
+       PðAppjLeukoÞ ¼                          ¼            ¼ 0:43:                ð7:3Þ
+                                PðLeukoÞ           0:54
+
+Why then is PðLeukojAppÞ published, but not PðAppjLeukoÞ?
+   Assuming that appendicitis affects the biology of all humans the same, regard-
+less of ethnicity, PðLeukojAppÞ is a universal value that is valid worldwide. In
+Equation 7.3 we see that PðAppjLeukoÞ is not universal, for this value is influenced
+by the a priori probabilities PðAppÞ and PðLeukoÞ. Each of these can vary
+according to one’s life circumstances. For example, PðLeukoÞ is dependent on
+whether a population has a high or low rate of exposure to infectious diseases. In
+the tropics, this value can differ signiﬁcantly from that of cold regions. Bayes’
+theorem, however, makes it easy for us to take the universally valid value
+PðLeukojAppÞ, and compute PðAppjLeukoÞ which is useful for diagnosis.
+   Before we dive deeper into this example and build a medical expert system for
+appendicitis in Sect. 7.3 let us ﬁrst apply Bayes’ theorem to another interesting
+medical example.
+
+Example 7.8 In cancer diagnosis, so-called tumor markers are often measured. One
+example of this is the use of the tumor marker PSA (prostate speciﬁc antigen) for
+the diagnosis of prostate cancer (PCa = prostate cancer) in men. Assuming that no
+further tests for PCa have been conducted, the test is considered positive, that is,
+there is suspected PCa, if the concentration of PSA reaches a level at or above
+4 ng/ml. If this occurs, the probability PðCjposÞ of PCa is of interest to the patient.
+
+
+[PAGE 148]
+7.1 Computing with Probabilities                                                               135
+
+The binary variable C is true if the patient has PCa, and pos represents a PSA value
+  4 ng=ml. Let us now compute the PðCjposÞ. For reasons similar to those men-
+tioned for appendicitis diagnosis, this value is not reported. Instead, researchers
+publish the sensitivity PðposjC Þ and the speciﬁcity Pðnegj:CÞ of the test.2
+According to [HL04], for a sensitivity of 0.95, the speciﬁcity can be at most 0.25,
+which is why we proceed from PðposjCÞ ¼ 0:95 and Pðnegj:CÞ ¼ 0:25 below. We
+apply Bayes’ theorem and obtain
+
+                     PðposjCÞ  PðCÞ                PðposjCÞ  PðCÞ
+       PðCjposÞ ¼                      ¼
+                          PðposÞ         PðposjCÞ  PðCÞ þ Pðposj:CÞ  Pð:CÞ
+                              0:95  0:0021           0:95  0:0021
+                   ¼                                ¼               ¼ 0:0027:
+                     0:95  0:0021 þ 0:75  0:99679       0:75
+
+Here we use Pðposj:CÞ ¼ 1 Pðnegj:CÞ ¼ 1 0:25 ¼ 0:75 and PðCÞ ¼
+0:0021 ¼ 0:21% as the a priori probability of PCa during one year.3 It makes sense
+to assume that the PSA test is done once per year. This result is somewhat sur-
+prising from the patient’s perspective because the probability of PCa after a positive
+test is, at 0:27%, only marginally higher than the probability of 0:21% for PCa for a
+55-year-old man. Thus, a PSA value of just over 4 ng/ml is deﬁnitively no reason
+for the patient to panic. At most it is used as a basis for further examinations, such
+as biopsy or MRI, leading if necessary to radiation and surgery. The situation is
+similar for many other tumor markers such as those for colorectal cancer or breast
+cancer diagnosis by mammography.
+   The cause of this problem is the very low speciﬁcity Pðnegj:CÞ ¼ 0:25, which
+leads to 75% of healthy patients (without PCa) getting a false-positive test result
+and consequently undergoing unnecessary examinations. Because of this, PSA
+testing has been a controversial discussion topic for years.4
+   Assume we had a better test with a speciﬁcity of 99%, which would only deliver
+a false-positive result for one percent of healthy men. Then, in the above calcula-
+tion, we would assign Pðposj:CÞ the value 0.01 and obtain the result
+PðCjposÞ ¼ 0; 17. Plainly, this test would be much more speciﬁc.
+
+Example 7.9 A sales representative who wants to sell an alarm system could make
+the following argument:
+
+    If you buy this very reliable alarm system, it will alert you to any break-in with 99%
+    certainty. Our competitor’s system only offers a certainty of 85%.
+
+  Hearing this, if the buyer concludes that from an alert A he can infer a break-in
+B with high certainty, he is wrong. Bayes’ theorem shows the reason. What the
+
+2
+ For deﬁnitions of sensitivity and speciﬁcity see Eqs. 7.16 and 7.17.
+3
+ See http://www.prostata.de/pca_haeuﬁgkeit.html for a 55-year-old man.
+4
+ The author is not a medical doctor. Therefore these computations should not be used as a basis for
+personal medical decisions by potentially afflicted individuals. If necessary, please consult a
+specialist physician or the relevant specialist literature.
+
+
+[PAGE 149]
+136                                                      7   Reasoning with Uncertainty
+
+representative told us is that PðAjBÞ ¼ 0:99. What he doesn’t say, however, is what
+it means when we hear the alarm go off. To ﬁnd out, we use Bayes’ theorem to
+compute P(B|A) and assume that the buyer lives in a relatively safe area in which
+break-ins are rare, with PðBÞ ¼ 0:001. Additionally, we assume that the alarm
+system is triggered not only by burglars, but also by animals, such as birds or cats in
+the yard, which results in PðAÞ ¼ 0:1. Thus we obtain
+
+                              PðAjBÞPðBÞ 0:99  0:001
+                   PðBjAÞ ¼             ¼             ¼ 0:01;
+                                 PðAÞ        0:1
+
+which means that whoever buys this system will not be happy because they will be
+startled by too many false alarms. When we examine the denominator
+
+  PðAÞ ¼ PðAjBÞ PðBÞ þ PðAj:BÞ Pð:BÞ ¼ 0:00099 þ PðAj:BÞ  0:999 ¼ 0:1
+
+of Bayes’ theorem more closely, we see that PðAj:BÞ  0:1, which means that the
+alarm will be triggered roughly every tenth day that there is not a break-in.
+   From this example we learn, among other things, that it is important to consider
+which probabilities we are really interested in as a buyer, expecially when it
+comes to security. When the arguments of a conditional probability are inter-
+changed, the value can change dramatically when the prior probabilities differ
+signiﬁcantly.
+
+
+
+7.2    The Principle of Maximum Entropy
+
+We will now show, using an inference example, that a calculus for reasoning under
+uncertainty can be realized using probability theory. However, we will soon see that
+the well-worn probabilistic paths quickly come to an end. Speciﬁcally, when too
+little knowledge is available to solve the necessary equations, new ideas are needed.
+The American physicist E.T. Jaynes did pioneering work in this area in the 1950s.
+He claimed that given missing knowledge, one can maximize the entropy of the
+desired probability distribution, and applied this principle to many examples in
+[Jay57, Jay03]. This principle was then further developed [Che83, Nil86, Kan89,
+KK92] and is now mature and can be applied technologically, which we will show
+in the example of the LEXMED project in Sect. 7.3.
+
+
+7.2.1 An Inference Rule for Probabilities
+
+We want to derive an inference rule for uncertain knowledge that is analogous to
+the modus ponens. From the knowledge of a proposition A and a rule A ⇒ B, the
+conclusion B shall be reached. Formulated succinctly, this reads
+
+
+[PAGE 150]
+7.2 The Principle of Maximum Entropy                                           137
+
+                                    A; A ! B
+                                             :
+                                        B
+
+The generalization for probability rules yields
+
+                            PðAÞ ¼ a; PðBjAÞ ¼ b
+                                                 :
+                                  PðBÞ ¼ ?
+
+Let the two probability rules α, β be given and the value P(B) desired. By
+marginalization we obtain the desired marginal distribution
+
+        PðBÞ ¼ PðA; BÞ þ Pð:A; BÞ ¼ PðBjAÞ  PðAÞ þ PðBj:AÞ  Pð:AÞ:
+
+The three values P(A), P(¬A), PðBjAÞ on the right side are known, but the value
+P(B | ¬A) is unknown. We cannot make an exact statement about P(B) with classical
+probability theory, but at the most we can estimate PðBÞ  PðBjAÞ  PðAÞ.
+   We now consider the distribution
+
+             PðA; BÞ ¼ ðPðA; BÞ; PðA; :BÞ; Pð:A; BÞ; Pð:A; :BÞÞ
+
+and introduce for shorthand the four unknowns
+
+                                 p1 ¼ PðA; BÞ;
+                                 p2 ¼ PðA; :BÞ;
+                                 p3 ¼ Pð:A; BÞ;
+                                 p4 ¼ Pð:A; :BÞ:
+
+These four parameters determine the distribution. If they are all known, then every
+probability for the two variables A and B can be calculated. To calculate the four
+unknowns, four equations are needed. One equation is already known in the form of
+the normalization condition
+
+                              p1 þ p2 þ p3 þ p4 ¼ 1:
+
+Therefore, three more equations are needed. In our example, however, only two
+equations are known.
+   From the given values PðAÞ ¼ a and PðBjAÞ ¼ b we calculate
+
+                          PðA; BÞ ¼ PðBjAÞ  PðAÞ ¼ ab
+
+and
+
+                           PðAÞ ¼ PðA; BÞ þ PðA; :BÞ:
+
+
+[PAGE 151]
+138                                                              7     Reasoning with Uncertainty
+
+
+From this we can set up the following system of equations and solve it as far as is
+possible:
+
+                                            p1 ¼ ab;                                       ð7:4Þ
+                                    p1 þ p2 ¼ a;                                           ð7:5Þ
+                       p1 þ p2 þ p3 þ p4 ¼ 1;                                              ð7:6Þ
+                ð7:4Þ in (7.5):             p2 ¼ a      ab ¼ að1         bÞ;               ð7:7Þ
+                ð7:5Þ in ð7:6Þ:     p3 þ p4 ¼ 1         a:                                 ð7:8Þ
+
+The probabilities p1, p2 for the interpretations (A, B) and (A, ¬B) are thus
+known, but for the values p3, p4 only one equation still remains. To come to a
+deﬁnite solution despite this missing knowledge, we change our point of view.
+We use the given equation as a constraint for the solution of an optimization
+problem.
+   We are looking for a distribution p (for the variables p3, p4) which maximizes
+the entropy
+                                  n
+                                  X
+                   Hð pÞ ¼              pi ln pi ¼    p3 ln p3       p4 ln p4              ð7:9Þ
+                                  i¼1
+
+
+under the constraint p3 + p4 = 1 − α (7.8). Why exactly should the entropy
+function be maximized? Because we are missing information about the distribu-
+tion, it must somehow be added in. We could ﬁx an ad hoc value, for example
+p3 = 0.1. Yet it is better to determine the values p3 and p4 such that the infor-
+mation added is minimal. We can show (Sect. 8.4.2 and [SW76]) that entropy
+measures the uncertainty of a distribution up to a constant factor. Negative entropy
+is then a measure of the amount of information a distribution contains. Maxi-
+mization of entropy minimizes the information content of the distribution. To
+visualize this, the entropy function for the two-dimensional case is represented
+graphically in Fig. 7.2 on page 139.
+   To determine the maximum of the entropy under the constraint p3 + p4 − 1 + α = 0
+we use the method of Lagrange multipliers [Ste07]. The Lagrange function reads
+
+                  L¼     p3 ln p3       p4 ln p4 þ kðp3 þ p4          1 þ aÞ:
+
+Taking the partial derivatives with respect to p3 and p4 we obtain
+
+                             @L
+                                 ¼        ln p3      1 þ k ¼ 0;
+                             @p3
+                             @L
+                                 ¼        ln p4      1þk ¼ 0
+                             @p4
+
+
+[PAGE 152]
+7.2 The Principle of Maximum Entropy                                                          139
+
+Fig. 7.2 Contour line
+diagram of the
+two-dimensional entropy
+function. We see that it is
+strictly convex in the whole
+unit square and that it has an
+isolated global maximum.
+Also marked is the constraint
+p3 + p4 = 1 as a special case of
+the condition p3 + p4 −1 + α = 0
+for α = 0 which is relevant here
+
+
+
+
+and calculate
+
+                                                 1       a
+                                    p 3 ¼ p4 ¼               :
+                                                     2
+
+Now we can calculate the desired value
+                                                                                     
+                                                                 1       a          1    1
+      PðBÞ ¼ PðA; BÞ þ Pð:A; BÞ ¼ p1 þ p3 ¼ ab þ                             ¼a b       þ :
+                                                                     2              2    2
+
+Substituting in α and β yields
+                                                              
+                                                             1    1
+                              PðBÞ ¼ PðAÞ PðBjAÞ                 þ :
+                                                             2    2
+
+P(B) is shown in Fig. 7.3 on page 140 for various values of PðBjAÞ. We see that in
+the two-value edge case, that is, when P(B) and PðBjAÞ take on the values 0 or 1,
+probabilistic inference returns the same value for P(B) as the modus ponens. When
+A and B|A are both true, B is also true. An interesting case is P(A) = 0, in which
+¬A is true. Modus ponens cannot be applied here, but our formula results in the
+value 1/2 for P(B) irrespective of PðBjAÞ. When A is false, we know nothing about
+B, which reflects our intuition exactly. The case where P(A) = 1 and PðBjAÞ = 0 is
+also covered by propositional logic. Here A is true and A ⇒ B false, and thus
+A ∧ ¬B true. Then B is false. The horizontal line in the ﬁgure means that we cannot
+make a prediction about B in the case of PðBjAÞ = 1/2. Between these points,
+P(B) changes linearly for changes to P(A) or PðBjAÞ.

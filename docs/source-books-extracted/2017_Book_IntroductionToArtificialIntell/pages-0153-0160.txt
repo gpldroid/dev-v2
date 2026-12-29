@@ -1,0 +1,380 @@
+[PAGE 153]
+140                                                                7   Reasoning with Uncertainty
+
+
+
+
+Fig. 7.3 Curve array for P(B) as a function of P(A) for different values of PðBjAÞ
+
+
+
+    Theorem 7.3 Let there be a consistent5 set of linear probabilistic equations.
+    Then there exists a unique maximum for the entropy function with the given
+    equations as constraints. The MaxEnt distribution thereby deﬁned has min-
+    imum information content under the constraints.
+
+
+   It follows from this theorem that there is no distribution which satisﬁes the
+constraints and has higher entropy than the MaxEnt distribution. A calculus that
+leads to lower entropy puts in additional ad hoc information, which is not justiﬁed.
+   Looking more closely at the above calculation of P(B), we see that the two
+values p3 and p4 always occur symmetrically. This means that swapping the two
+variables does not change the result. Thus the end result is p3 = p4. The so-called
+indifference of these two variables leads to them being set equal by MaxEnt. This
+relationship is valid generally:
+
+
+    Deﬁnition 7.5 If an arbitrary exchange of two or more variables in the
+    Lagrange equations results in equivalent equations, these variables are called
+    indifferent.
+
+
+5
+ A set of probabilistic equations is called consistent if there is at least one solution, that is, one
+distribution which satisﬁes all equations.
+
+
+[PAGE 154]
+7.2 The Principle of Maximum Entropy                                                    141
+
+
+
+    Theorem 7.4 If a set of variables fpi1 ; . . . ; pik g is indifferent, then the
+    maximum of the entropy under the given constraints is at the point where
+    pi1 ¼ pi2 ¼    ¼ pik .
+
+
+   With this knowledge we could have immediately set the two variables p3 and p4
+equal (without solving the Lagrange equations).
+
+
+7.2.2 Maximum Entropy Without Explicit Constraints
+
+We now look at the case in which no knowledge is given. This means that, other
+than the normalization condition
+
+                                p1 þ p2 þ    þ pn ¼ 1;
+
+there are no constraints. All variables are therefore indifferent. Therefore we can set
+them equal and it follows that p1 = p2 = ⋅⋅⋅ = pn = 1/n.6 For reasoning under
+uncertainty, this means that given a complete lack of knowledge, all worlds are
+equally probable. That is, the distribution is uniform. For example, in the case of
+two variables A and B it would be the case that
+
+               PðA; BÞ ¼ PðA; :BÞ ¼ Pð:A; BÞ ¼ Pð:A; :BÞ ¼ 1=4;
+
+from which P(A) = P(B) = 1/2 and P(B|A) = 1/2 follow. The result for the
+two-dimensional case can be seen in Fig. 7.2 on page 139 because the marked
+condition is exactly the normalization condition. We see that the maximum of the
+entropy lies on the line at exactly (1/2, 1/2).
+   As soon as the value of a condition deviates from the one derived from the
+uniform distribution, the probabilities of the worlds shift. We show this in a further
+example. With the same descriptions as used above we assume that only
+
+                                       PðBjAÞ ¼ b
+
+is known. Thus PðA; BÞ ¼ PðBjAÞPðAÞ ¼ bPðAÞ, from which p1 = β(p1 + p2)
+follows and we derive the two constraints
+
+                                  bp2 þ ðb     1Þp1 ¼ 0;
+
+                               p1 þ p2 þ p3 þ p4     1 ¼ 0:
+
+
+6
+ The reader may calculate this result by maximization of the entropy under the normalization
+condition (Exercise 7.5 on page 132).
+
+
+[PAGE 155]
+142                                                               7   Reasoning with Uncertainty
+
+
+
+
+Fig. 7.4 p1, p2, p3, p4 in dependence on β
+
+
+
+Here the Lagrange equations can no longer be solved symbolically so easily.
+A numeric solution of the Lagrange equations yields the picture represented in
+Fig. 7.4, which shows that p3 = p4. We can already see this in the constraints, in which
+p3 and p4 are indifferent. For PðBjAÞ = 1/2 we obtain the uniform distribution, which
+is no surprise. This means that the constraint for this value does not imply a restriction
+on the distribution. Furthermore, we can see that for small P(B|A), P(A, B) is
+also small.
+
+
+
+7.2.3 Conditional Probability Versus Material Implication
+
+We will now show that, for modeling reasoning, conditional probability is better
+than what is known in logic as material implication (to this end, also see [Ada75]).
+First we observe the truth table shown in Table 7.1, in which the conditional
+probability and material implication for the extreme cases of probabilities zero and
+one are compared. In both cases with false premises (which, intuitively, are critical
+cases), PðBjAÞ is undeﬁned, which makes sense.
+
+
+Table 7.1 Truth table for material implication and conditional probability for propositional logic
+limit
+A             B            A⇒B               P(A)             P(B)            PðBjAÞ
+t             t            t                 1                1               1
+t             f            f                 1                0               0
+f             t            t                 0                1               Undeﬁned
+f             f            t                 0                0               Undeﬁned
+
+
+[PAGE 156]
+7.2 The Principle of Maximum Entropy                                                143
+
+  Now we ask ourselves which value is taken on by PðBjAÞ when arbitrary values
+P(A) = α and P(B) = γ are given and no other information is known. Again we
+maximize entropy under the given constraints. As above we set
+
+      p1 ¼ PðA; BÞ;     p2 ¼ PðA; :BÞ;      p3 ¼ Pð:A; BÞ;      p4 ¼ Pð:A; :BÞ
+
+and obtain as constraints
+
+                                      p1 þ p2 ¼ a;                                ð7:10Þ
+
+                                      p1 þ p3 ¼ c;                                ð7:11Þ
+
+                               p1 þ p2 þ p3 þ p4 ¼ 1:                             ð7:12Þ
+
+With this we calculate using entropy maximization (see Exercise 7.8 on page 173)
+
+       p1 ¼ ac;    p2 ¼ að1     cÞ;    p3 ¼ cð1      aÞ;   p4 ¼ ð1   aÞð1   cÞ:
+
+From p1 = αγ it follows that P(A, B) = P(A) ⋅ P(B), which means that A and B are
+independent. Because there are no constraints connecting A and B, the MaxEnt
+principle results in the independence of these variables. The right half of Table 7.1
+on page 142 makes this easier to understand. From the deﬁnition
+
+                                             PðA; BÞ
+                                 PðBjAÞ ¼
+                                              PðAÞ
+
+it follows for the case P(A) ≠ 0, that is, when the premise is not false, because A and
+B are independent, that PðBjAÞ ¼ PðBÞ. For the case P(A) = 0, PðBjAÞ remains
+undeﬁned.
+
+
+7.2.4 MaxEnt-Systems
+
+As previously mentioned, due to the nonlinearity of the entropy function, MaxEnt
+optimization usually cannot be carried out symbolically for non-trivial problems.
+Thus two systems were developed for numerical entropy maximization. The ﬁrst
+system, SPIRIT (Symmetrical Probabilistic Intensional Reasoning in Inference
+Networks in Transition, www.xspirit.de), [RM96] was built at Fernuniversität
+Hagen. The second, PIT (Probability Induction Tool) was developed at the Munich
+Technical University [Sch96, ES99, SE00]. We will now briefly introduce PIT.
+   The PIT system uses the sequential quadratic programming (SQP) method to
+ﬁnd an extremum of the entropy function under the given constraints. As input, PIT
+
+
+[PAGE 157]
+144                                                        7    Reasoning with Uncertainty
+
+expects data containing the constraints. For example, the constraints P(A) = α and
+P(B|A) = β from Sect. 7.2.1 have the form
+
+                                var A{t,f}, B{t,f};
+
+                                P([A=t]) = 0.6;
+                                P([B=t] | [A=t]) = 0.3;
+
+                                QP([B=t]);
+                                QP([B=t] | [A=t]);
+
+
+
+    Because PIT performs a numerical calculation, we have to input explicit proba-
+bility values. The second to last row contains the query QP([B = t]). This means
+that P(B) is the desired value. At www.pit-systems.de under “Examples” we now put
+this input into a blank input page (“Blank Page”) and start PIT. As a result we get
+
+       Nr.        Truth value          Probability      Query
+       1          UNSPECIFIED          3.800e–01        QP([B = t]);
+       2          UNSPECIFIED          3.000e–01        QP([A = t]-|> [B = t]);
+
+and from there read off P(B) = 0.38 and PðBjAÞ ¼ 0:3.
+
+
+7.2.5 The Tweety Example
+
+We now show, using the Tweety example from Sect. 4.3, that probabilistic rea-
+soning and in particular MaxEnt are non-monotonic and model everyday reasoning
+very well. We model the relevant rules with probabilities as follows:
+
+             P(birdjpenguin) = 1              ‘‘penguins are birds’’
+             P( fliesjbird)    2 [0.95, 1]    ‘‘(almost all) birds can fly’’
+             P( fliesjpenguin) = 0            ‘‘penguins cannot fly’’
+
+The ﬁrst and third rules represent ﬁrm predictions, which can also be easily
+formulated in logic. In the second, however, we express our knowledge that almost
+all birds can fly by means of a probability interval. With the PIT input data
+
+
+             var penguin{yes,no}, bird{yes,no}, flies{yes,no};
+
+             P([bird=yes] | [penguin=yes]) = 1;
+             P([flies=yes] | [bird=yes]) IN [0.95,1];
+             P([flies=yes] | [penguin=yes]) = 0;
+
+             QP([flies=yes]| [penguin=yes]);
+
+
+[PAGE 158]
+7.2 The Principle of Maximum Entropy                                                    145
+
+we get back the correct answer
+
+      Nr.     Truthvalue         Probability    Query
+      1       UNSPECIFIED        0.000e+00      QP([penguin = yes]-|> [flies = yes]);
+
+with the proposition that penguins cannot fly.7 The explanation for this is very
+simple. With Pðfliesjbird Þ 2 [0.95, 1] it is possible that there are non-flying birds. If
+this rule were replaced by P(flies|bird) = 1, then PIT would not be able to do
+anything and would output an error message about inconsistent constraints.
+   In this example we can easily see that probability intervals are often very helpful
+for modeling our ignorance about exact probability values. We could have made an
+even fuzzier formulation of the second rule in the spirit of “normally birds fly” with
+P(flies|bird) 2 (0.5, 1]. The use of the half-open interval excludes the value 0.5.
+   It has already been shown in [Pea88] that this example can be solved using
+probabilistic logic, even without MaxEnt. In [Sch96] it is shown for a number of
+demanding benchmarks for non-monotonic reasoning that these can be solved
+elegantly with MaxEnt. In the following section we introduce a successful practical
+application of MaxEnt in the form of a medical expert system.
+
+
+
+7.3       LEXMED, an Expert System for Diagnosing Appendicitis
+
+The medical expert system LEXMED, which uses the MaxEnt method, was developed
+at the Ravensburg-Weingarten University of Applied Sciences by Manfred
+Schramm, Walter Rampf, and the author, in cooperation with the Weingarten
+14-Nothelfer Hospital [SE00, Le999].8 The acronym LEXMED stands for learning
+expert system for medical diagnosis.
+
+
+7.3.1 Appendicitis Diagnosis with Formal Methods
+
+The most common serious cause of acute abdominal pain [dD91] is appendicitis—
+an inflammation of the appendix, a blind-ended tube connected to the cecum. Even
+today, diagnosis can be difﬁcult in many cases [OFY+95]. For example, up to about
+20% of the removed appendices are without pathological ﬁndings, which means
+that the operations were unnecessary. Likewise, there are regularly cases in which
+an inflamed appendix is not recognized as such.
+   Since as early as the beginning of the 1970s, there have been attempts to automate
+the diagnosis of appendicitis, with the goal of reducing the rate of false
+
+7
+ QP([penguin=yes]-|> [ﬂies=yes]) is an alternative form of the PIT syntax for
+QP([ﬂies=yes] | [penguin=yes]).
+8
+ The project was ﬁnanced by the German state of Baden-Württemberg, the health insurance
+company AOK Baden-Württemberg, the Ravensburg-Weingarten University of Applied Sciences,
+and the 14 Nothelfer Hospital in Weingarten.
+
+
+[PAGE 159]
+146                                                        7   Reasoning with Uncertainty
+
+diagnoses [dDLS+72, OPB94, OFY+95]. Especially noteworthy is the expert sys-
+tem for diagnosis of acute abdominal pain, developed by de Dombal in Great Britain.
+It was made public in 1972, thus distinctly earlier than the famous system MYCIN.
+   Nearly all of the formal diagnostic processes used in medicine to date have been
+based on scores. Score systems are extremely easy to apply: For each value of a
+symptom (for example fever or lower right stomach pain) the doctor notes a certain
+number of points. If the sum of the points is over a certain value (threshold), a certain
+decision is recommended (for example operation). For n symptoms S1, … , Sn a
+score for appendicitis can be described formally as
+                          
+                              Appendicitis   if w1 S1 þ    þ wn Sn [ H;
+             Diagnose ¼
+                              negative       else.
+
+With scores, a linear combination of symptom values is thus compared with a
+threshold Θ. The weights of the symptoms are extracted from databases using
+statistical methods. The advantage of scores is their simplicity of application. The
+weighted sum of the points can be computed by hand easily and a computer is not
+needed for the diagnosis.
+   Because of the linearity of this method, scores are too weak to model complex
+relationships. Since the contribution wi Si of a symptom Si to the score is calculated
+independently of the other symptoms, it is clear that score systems cannot take any
+“context” into account. Principally, they cannot distinguish between combinations
+of symptoms, for example they cannot distinguish between the white blood cell
+count of an old patient and that of a young patient.
+   For a ﬁxed given set of symptoms, conditional probability is much more
+powerful than scores for making predictions because the latter cannot describe the
+dependencies between different symptoms. We can show that scores implicitly
+assume that all symptoms are independent.
+   When using scores, yet another problem comes up. To arrive at a good diagnosis
+quality, we must put strict requirements on the databases used to statistically
+determine the weights wi . In particular they must be representative of the set of
+patients in the area in which the diagnosis system is used. This is often difﬁcult, if
+not impossible, to guarantee. In such cases, scores and other statistical methods
+either cannot be used, or will have a high rate of errors.
+
+
+7.3.2 Hybrid Probabilistic Knowledge Base
+
+Complex probabilistic relationships appear frequently in medicine. With LEXMED,
+these relationships can be modeled well and calculated quickly. Here the use of
+probabilistic propositions, with which uncertain and incomplete information can be
+expressed and processed in an intuitive and mathematically grounded way, is
+essential. The following question may serve as a typical query against the expert
+system: “How high is the probability of an inflamed appendix if the patient is a
+23-year-old man with pain in the right lower abdomen and a white blood cell count
+
+
+[PAGE 160]
+7.3 LEXMED, an Expert System for Diagnosing Appendicitis                                             147
+
+Table 7.2 Symptoms used for the query in LEXMED and their values. The number of values for
+the each symptom is given in the column marked #
+Symptom                Values                                                         #       Short
+Gender                 Male, female                                                    2      Sex2
+Age                    0–5, 6–10, 11–15, 16–20, 21–25, 26–35, 36–45, 46–55, 56–65, 65– 10     Age10
+Pain 1st Quad.         Yes, no                                                            2   P1Q2
+Pain 2nd Quad.         Yes, no                                                            2   P2Q2
+Pain 3rd Quad.         Yes, no                                                            2   P3Q2
+Pain 4th Quad.         Yes, no                                                            2   P4Q2
+Guarding               Local, global, none                                                3   Gua3
+Rebound tenderness     Yes, no                                                            2   Reb2
+Pain on tapping        Yes, no                                                            2   Tapp2
+Rectal pain            Yes, no                                                            2   RecP2
+Bowel sounds           Weak, normal, increased, none                                   4      BowS4
+Abnormal ultrasound    Yes, no                                                            2   Sono2
+Abnormal urine sedim. Yes, no                                                             2   Urin2
+Temperature (rectal)   –37.3, 37.4–37.6, 37.7–38.0, 38.1–38.4, 38.5–38.9, 39.0–           6   TRec6
+Leukocytes             0–6k, 6k–8k, 8k–10k, 10k–12k, 12k–15k, 15k–20k, 20k–               7   Leuko7
+Diagnosis              Inflamed, perforated, negative, other                              4   Diag4
+
+
+
+of 13,000?” Formulated as conditional probability, using the names and value
+ranges for the symptoms used in Table 7.2, this reads
+
+                 PðDiag4 ¼ inflamed _ Diag4 ¼ perforated j
+                   Sex2 ¼ male ^ Age10 2 21 25 ^ Leuko7 2 12k 15kÞ:
+
+   By using probabilistic propositions, LEXMED has the ability to use information
+from non-representative databases because this information can be complemented
+appropriately from other sources. Underlying LEXMED is a database which only
+contains data about patients whose appendixes were surgically removed. With
+statistical methods, (about 400) rules are generated which compile the knowledge
+contained in the database into an abstracted form [ES99]. Because there are no
+patients in this database who were suspected of having appendicitis but had neg-
+ative diagnoses (that is, not requiring treatment),9 there is no knowledge about
+negative patients in the database. Thus knowledge from other sources must be
+added in. In LEXMED therefore the rules gathered from the database are comple-
+mented by (about 100) rules from medical experts and the medical literature. This
+results in a hybrid probabilistic database, which contains knowledge extracted from
+data as well as knowledge explicitly formulated by experts. Because both types of
+rules are formulated as conditional probabilities (see for example (7.14) on
+page 152), they can be easily combined, as shown in Fig. 7.5 on page 148 and with
+more details in Fig. 7.7 on page 150.
+9
+These negative diagnoses are denoted “non-speciﬁc abdominal pain” (NSAP).

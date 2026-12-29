@@ -1,0 +1,400 @@
+[PAGE 81]
+         [[2]]
+         [1] "Hello"
+
+         [[3]]
+         [1] TRUE
+
+       Each entry is separate. Consequently, when you call class(MyList), the output is
+       a list.
+
+       Every entry is also a list. To test that each entry is a list, you need to know about
+       indexing. An index provides you with access to a particular list member. For
+       example, call print(MyList[1]) and you see the first member of the MyList list:
+
+         [[1]]
+         [1] 1
+
+       However, what you’re seeing is a list containing the actual data that you want to
+       access. When you use class(MyList[1]) function, you still see an output of a list.
+       To actually access the inner data member, you must access the element within
+       the list. Use the print(MyList[[1]]) function to see the value of 1 and
+       class(MyList[[1]]) function to see a data type of numeric.
+
+       A list can contain vectors. To create a vector within a list, you use the c() function.
+       For example, MyVectorList <- list(c(1, 2, 3)) creates a list that contains a
+       vector. The print(MyVectorList) function shows the following output:
+
+         [[1]]
+         [1] 1 2 3
+
+       To access a particular member of the vector, you again use embedded indexes. For
+       example, if you want to print the second member of the vector, you use the
+       print(MyVectorList[[1]][2]) function. The output is as follows:
+
+         [1] 2
+
+
+
+
+Working with Matrices
+       Vectors and lists are one-dimensional R-objects. However, you often need two
+       dimensions to express data accurately. A matrix provides a two-dimensional
+       method for expressing data. You can create matrices containing any sort of data,
+       but you normally find them used to hold numeric data. The following sections give
+       you an overview of using matrixes.
+
+
+
+                                            CHAPTER 5 Coding in R Using RStudio           67
+
+
+[PAGE 82]
+               Creating a basic matrix
+               The matrix represents a change in R complexity. As with the list, you use a special
+               function, the matrix() function, to create a matrix. However, in contrast to the
+               list, a matrix() function call can contain more than just data. In fact, a matrix()
+               function can include these elements: matrix(data, nrow, ncol, byrow, ­dimnames).
+               Each of the elements is an argument to the function that helps R create precisely
+               the matrix you want. Here is a quick description of each of these arguments:
+
+
+                »» data: Defines the data used to fill the data elements in the matrix. The data
+                    normally appears as part of a vector.
+
+                »» nrow: Specifies the number of rows to create.
+                »» ncol: Specifies the number of columns to create.
+                »» byrow: Defines the arrangement of the vector elements within the matrix.
+                    When set to TRUE, R arranges the vector elements by row.
+
+                »» dimnames: Determines the names assigned to the rows and columns.
+               When creating a basic matrix, you can create an empty matrix by calling matrix()
+               without any arguments, but such a matrix isn’t particularly useful. Normally you
+               provide input data as a minimum. For example, calling MyMatrix <- matrix(c(1:5))
+               creates a matrix that contains the values 1 through 5 arranged in a single column.
+               Note that this example uses a new form of the c() function that specifies a range
+               of values, 1 through 5, by separating the start of the range from the end of the
+               range with a colon. The print(MyMatrix) function call shows that the output from
+               this matrix is
+
+                        [,1]
+                 [1,]      1
+                 [2,]      2
+                 [3,]      3
+                 [4,]      4
+                 [5,]      5
+
+               If you want your matrix to contain more than one column, you must specify the num-
+               ber of rows as a minimum. For example, calling MyMatrix <- matrix(c(1:6), 3)
+               creates a matrix with three rows. The print(MyMatrix) function call shows the
+               following output:
+
+                        [,1] [,2]
+                 [1,]      1    4
+                 [2,]      2    5
+                 [3,]      3    6
+
+
+
+68   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 83]
+Specifying the number of columns defines how many columns you see as well. In
+this case, when the input data doesn’t contain enough information to fill the
+matrix, R simply repeats the data until the matrix is full. For example, calling
+MyMatrix <- matrix(c(1:6), 3, 4) creates a matrix with three rows and four
+columns. However, there isn’t enough data to fill the matrix. Consequently, when
+you call the print(MyMatrix) function, you see the data duplicated as shown here.
+
+         [,1] [,2] [,3] [,4]
+  [1,]      1    4    1    4
+  [2,]      2    5    2    5
+  [3,]      3    6    3    6
+
+
+
+Changing the vector arrangement
+When you use the basic matrix construction techniques, you get a matrix that fills
+the elements in column order. For example, when you call MyMatrix <-
+matrix(c(1:8), 2, 4), you get an output of
+
+         [,1] [,2] [,3] [,4]
+  [1,]      1    3    5    7
+  [2,]      2    4    6    8
+
+Unfortunately, you might not always want to fill the matrix in column order.
+That’s where the byrow argument comes into play. When you set this argument to
+TRUE, the order used to fill the matrix changes to a row order. Calling MyMatrix
+<- matrix(c(1:8), 2, 4, TRUE) produces an output of
+
+         [,1] [,2] [,3] [,4]
+  [1,]      1    2    3    4
+  [2,]      5    6    7    8
+
+
+
+Accessing individual elements
+As with lists, you use indexing to access the individual elements of a matrix. How-
+ever, now you have two dimensions to deal with. Consequently, in order to access an
+individual element, you normally specify both a row and a column index. For exam-
+ple, when using the matrix created by the MyMatrix <- matrix(c(1:8), 2, 4,
+TRUE) function call, a call to print(MyMatrix[2,2]) produces an output of [1] 6.
+
+You always specify the row first, and then the column. For example,
+print(MyMatrix[1, 2]) produces an output of [1] 2, but print(MyMatrix[2,
+1]) produces an output of [1] 5. Specifying the row and column in the wrong
+order causes problems with your scripts.
+
+
+                                   CHAPTER 5 Coding in R Using RStudio         69
+
+
+[PAGE 84]
+               You can also access multiple elements by using ranges. For example, the
+               print(MyMatrix[1:2, 2]) function call produces an output of
+
+                 [1] 2 6
+
+               You can also use ranges for the column. For example, the print(MyMatrix[1:2,
+               2:3]) function call produces an output of
+
+                        [,1] [,2]
+                 [1,]      2    3
+                 [2,]      6    7
+
+
+
+               Naming the rows and columns
+               In some cases, naming the rows and columns makes the data more meaningful.
+               Humans don’t do exceptionally well with numerically named rows and columns
+               because we forget what the numbers signify. To name the rows and columns, you
+               must provide a vector containing the names. The row names appear first, followed
+               by the column names. Here is an example that shows both rows and columns
+               named:
+
+                 RN = c("Row1", "Row2")
+                 CN = c("Col1", "Col2", "Col3", "Col4")
+                 MyMatrix <- matrix(c(1:8), nrow=2, dimnames=list(RN, CN))
+
+               You should notice something new about the matrix() function. Until now, the
+               function relied on positional arguments — those made in order and by position.
+               When using positional arguments, you must include every argument, and the
+               argument must appear in the proper position. This example uses named ­arguments,
+               in which the name of the argument appears with an equals sign, followed by the
+               argument value. When using named arguments, you don’t have to provide every
+               argument, and the arguments don’t have to appear in order. The output from this
+               example is
+
+                        Col1 Col2 Col3 Col4
+                 Row1      1    3    5    7
+                 Row2      2    4    6    8
+
+               Using named rows and columns makes element access clearer. For example, to see
+               the content of Row2, Col2, you use the print(MyMatrix["Row2", "Col2"]) func-
+               tion call. The output is [1] 4.
+
+               Now that you have row and column names, you need to know how to access them
+               outside of creating a new matrix. The rownames() function works with the row
+
+
+70   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 85]
+       names and the colnames() function works with the column names. For example,
+       to retrieve the current set of column names, you use the colnames(MyMatrix)
+       function call. To set the column names to a different value, you simply set
+       the vector using the colnames() function. Using the colnames(MyMatrix)
+       <- c("Column1", "Column2", "Column3", "Column4") function call changes
+       the name of the columns so that the output now appears as
+
+                Column1 Column2 Column3 Column4
+         Row1         1       3       5       7
+         Row2         2       4       6       8
+
+       You may also decide that you no longer want either the rows or the columns
+       named. The built-in value NULL means nothing. It’s what you use when you don’t
+       want an element to have any value at all. Using the rownames(MyMatrix) <- NULL
+       command sets the row names to nothing. Consequently, the output changes to
+
+                Column1 Column2 Column3 Column4
+         [1,]         1       3       5       7
+         [2,]         2       4       6       8
+
+
+
+
+Interacting with Multiple Dimensions
+Using Arrays
+       Data doesn’t always fall neatly into one or two dimensions. Sometimes you need
+       three or more dimensions to express a dataset adequately. In this case, you can
+       use an array to hold the information. An array can contain multiple dimensions of
+       data to express complex relationships. Even though this chapter works with
+       three-dimensional arrays, arrays can contain any number of dimensions.
+
+       An array uses many of the functions that a matrix uses to perform tasks. In fact,
+       an array is a structure of matrices organized in a manner that allows the use of
+       multiple dimensions. The following sections provide you with an overview of
+       arrays and present some simple ways to use them.
+
+
+
+       Creating a basic array
+       You use the array() function to create arrays. The array syntax of array(data,
+       dim, dimnames) provides the means to create reasonably complex arrays.
+
+
+
+
+                                          CHAPTER 5 Coding in R Using RStudio        71
+
+
+[PAGE 86]
+                »» data: Defines the data used to fill the data elements in the matrix. The data
+                    normally appears as part of a vector.
+
+                »» dim: Specifies the number of rows to create.
+                »» dimnames: Determines the names assigned to the rows and columns.
+               As with a matrix, you can create a blank array and add information to it later.
+               In most cases, even a simple array will contain data. For example, MyArray
+               <- array(c(1:8)) creates a one-dimensional array with values from 1 through 8
+               that looks and acts much like a vector.
+
+               A more practical array contains at least two dimensions. You can specify the
+               dimensions at the time you create the array, as you do when creating a matrix, or
+               you can re-dimension the array later. For example, dim(MyArray) <- c(4,2)
+               changes the previous array from a one-dimensional array to a two-dimensional
+               array that looks much like a matrix. After the change, you see the following
+               output:
+
+                        [,1] [,2]
+                 [1,]      1    5
+                 [2,]      2    6
+                 [3,]      3    7
+                 [4,]      4    8
+
+               Of course, you can re-dimension the same array into a three-dimensional array
+               by calling dim(MyArray) <- c(2,2,2). The output now consists of two matrixes,
+               like this:
+
+                 , , 1
+
+                        [,1] [,2]
+                 [1,]      1    3
+                 [2,]      2    4
+
+                 , , 2
+
+                        [,1] [,2]
+                 [1,]      5    7
+                 [2,]      6    8
+
+
+
+               Naming the rows and columns
+               As when working with a matrix, you can name the elements in an array. Using
+               names can make working with the array easier. For example, you can use the
+
+
+72   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 87]
+MyArray <- array(c(1:8), c(2,2,2), list(c("Row1","Row2"),c("Col1",
+"Col2"),c("Mat1","Mat2"))) function call to create an array with named
+­elements. Notice the order: row names, column names, and matrix names. You
+ can also set the names individually, just as you can when working with a matrix.
+ Display the array using print(MyArray). The output of this example is
+
+  , , Mat1
+
+         Col1 Col2
+  Row1      1    3
+  Row2      2    4
+
+  , , Mat2
+
+         Col1 Col2
+  Row1      5    7
+  Row2      6    8
+
+To access a specific array element, you specify its index much as you do with a
+matrix, but you need to provide information for each dimension. For example,
+print(MyArray["Row1", "Col2", "Mat2"]) displays an output of [1] 7. You can
+also provide a partial index or use numbers in place of names. For example,
+print(MyArray[,,2]) displays the following output:
+
+         Col1 Col2
+  Row1      5    7
+  Row2      6    8
+
+Note that even though you’ve named the elements, you can still use numbers to
+access them. Arrays support renaming using the same techniques as a matrix.
+There isn’t a matnames() function, though. You have access to rownames() and
+colnames() as before, but to rename a matrix, you use the generic dimnames()
+function. The dimnames() function works with any of the dimensions, no matter
+how many there are, in an indexed manner. In this case, the matrix names appear
+as the third index, so you use dimnames(MyArray)[[3]] <- c("Matrix1",
+"Matrix2") to rename the matrixes. The output from this change is
+
+  , , Matrix1
+
+         Col1 Col2
+  Row1      1    3
+  Row2      2    4
+
+
+
+
+                                   CHAPTER 5 Coding in R Using RStudio        73
+
+
+[PAGE 88]
+                 , , Matrix2
+
+                        Col1 Col2
+                 Row1      5    7
+                 Row2      6    8
+
+
+
+
+Creating a Data Frame
+               Data frames are tabular structures. In other words, they’re akin to a matrix or a
+               two-dimensional array in that they have rows and columns. However, data frames
+               work more like a database. Each column represents a variable and each row a
+               record. For example, when describing a person, you might include name and height.
+               The names and heights represent two columns — two variables used to describe a
+               person. A combination of an individual name and height is a row — a single record
+               within the data frame. The following sections discuss data frames in more detail.
+
+
+
+               Understanding factors
+               A factor is a special structure that enable you to categorize data. You can create
+               them using either numbers (with or without a decimal point) or strings. What
+               makes factors special is that you see unique values only after creating a factor.
+               Each of these values is a level. To create a factor, you use the factor() function.
+               For example, calling MyFactor <- factor(c("North", "South", "East",
+               "West",      "West")) creates a factor containing strings. The output of
+               print(MyFactor) is
+
+                 [1] North South East West West
+                 Levels: East North South West
+
+               Even though the factor has five entries, it has only four levels because the West
+               value is a repeat. The factor tracks individual data entries, but the levels contain
+               only unique values. Use the levels() function, such as levels(MyFactor), to
+               obtain just the levels. If you want to count the levels instead, you use the nlevels()
+               function, such as nlevels(MyFactor), which produces an output of [1] 4.
+
+               You can also change the order of the levels by modifying the levels entry with a
+               vector of new entries, such as levels(MyFactor) <- c("North", "South",
+               "East", "West"). However, change the entries with caution, because R also
+               renames the individual values. The new output of print(MyFactor) is
+
+                 [1] South East North West West
+                 Levels: North South East West
+
+74   PART 2 Preparing Your Learning Tools

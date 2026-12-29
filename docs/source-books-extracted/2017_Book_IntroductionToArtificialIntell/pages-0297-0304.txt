@@ -1,0 +1,346 @@
+[PAGE 297]
+9.9 Applications of Neural Networks                                                   285
+
+   For quite some time, neural networks, in addition to statistical methods, have
+been used successfully to forecast stock prices and to judge the creditworthiness of
+bank customers. Speed trading of international ﬁnancial transactions would be
+impossible without the help of smart and fast neural networks that autonomously
+decide about buying or selling.
+   Other machine learning algorithms can as well be used for many of these
+applications. Due to the great commercial success of data mining, decision tree
+learning and support vector machines, there are neural algorithms for many
+applications as well as others that are not biologically motivated at all. The ﬁeld of
+neural networks is a subarea of machine learning.
+
+
+
+9.10     Summary and Outlook
+
+With the perceptron, the delta rule, backpropagation, and, built upon them, deep
+learning, we have introduced the most important class of feedforward networks and
+shown their relationship to scores and naive Bayes, and also to the method of least
+squares.
+    Nearest to their biological role models are the fascinating Hopﬁeld networks.
+However, due to their complex dynamics, they are difﬁcult to handle in practice.
+    In all neural models, stored information is distributed over many weights.
+Therefore, the death of a few neurons has little noticeable effect on the function of a
+brain. The network is robust against small disturbances due to the distributed
+storage of the data. Related to this is the ability to recognize noisy patterns, which
+has been shown in several examples.
+    The distributed representation of knowledge has the disadvantage, however, that it
+is difﬁcult for knowledge engineers to localize knowledge. It is practically impossible
+to analyze and understand the many weights in a trained fully connected neural net-
+work. In contrast, it is relatively easy to understand the learned knowledge in a decision
+tree, and even to represent it as a logical formula. Predicate logic, which allows
+formalization of relationships, is especially expressive and elegant. For example, a
+predicate grandmother(katrin, klaus) is easy to understand. This type of
+relationship can also be learned with neural networks. However, it is not possible to
+locate the “grandmother neuron” in the network. Thus, even today there are problems
+when connecting neural networks with symbol processing systems. A very important
+step in this direction is the automatic feature generation of deep learning networks.
+    Of the great number of interesting neural models, many have not been discussed.
+For example, self-organizing maps, introduced by Kohonen, are very interesting.
+A self-organizing map performs biologically inspired mapping from a sensory
+neural layer onto a second layer of neurons with the property that this mapping is
+adaptive and preserves similarities.
+    One problem with the networks presented here is incremental learning. If, for
+example, a fully trained backpropagation network is trained further with new pat-
+terns, many and eventually all of the old patterns will begin to be quickly forgotten.
+
+
+[PAGE 298]
+   286                                                                 9 Neural Networks
+
+   To solve this problem, Carpenter and Grossberg developed adaptive resonance
+   theory (ART), which has lead to a set of neural models.
+      As further reading, we recommend the textbooks [Bis05, Zel94, RMS92, Roj96,
+   GBC16]. The collected volumes [AR88, APR90] are recommended for those
+   interested in studying the history of this exciting area from the older, original works.
+
+
+
+   9.11    Exercises
+
+   9.11.1 From Biology to Simulation
+
+   Exercise 9.1 Show the point symmetry of the sigmoid function to ðh; 12Þ.
+
+
+   9.11.2 Hopfield Networks
+
+   Exercise 9.2 Use the Hopﬁeld network applet at http://www.cbu.edu/*pong/ai/
+   hopﬁeld/hopﬁeldapplet.html and test the memory capacity for correlated and
+   uncorrelated patterns (with randomly set bits) with a 10  10 grid size. Use a
+   pattern with 10% noise for testing.
+   Exercise 9.3 Compare the theoretical limit N ¼ 0:146 n for the maximum number
+   of patterns which can be stored, given in Sect. 9.2.2, with the capacity of classical
+   binary storage of the same size.
+
+
+   9.11.3 Linear Networks with Minimal Errors
+
+➳ Exercise 9.4
+  (a) Write a program for learning a linear mapping with the least mean square
+      method. This is quite simple: one must only set up the normal equations
+      by (9.12) on page 265 and then solve the system of equations.
+  (a) Apply this program to the appendicitis data on this book’s website and
+      determine a linear score. Give the error as a function of the threshold, as in
+      Fig. 9.14 on page 266.
+  (c) Now determine the ROC curve for this score.
+
+
+   9.11.4 Backpropagation
+
+   Exercise 9.5 Using a backpropagation program (for example in JNNS or KNIME),
+   create a network with eight input neurons, eight output neurons, and three hidden
+   neurons. Then train the network with eight training data pairs qp, qp with the
+
+
+[PAGE 299]
+  9.11   Exercises                                                                     287
+
+  property that, in the pth vector qp, the pth bit is one and all other bits are zero. The
+  network thus has the simple task of learning an identical mapping. Such a network
+  is called an 8-3-8 encoder. After the learning process, observe the encoding of the
+  three hidden neurons for the input of all eight learned input vectors. What do you
+  notice? Now repeat the experiment, reduce the number of hidden neurons to two
+  and then one.
+  Exercise 9.6 In order to show that backpropagation networks can divide non lin-
+  early separable sets, train the XOR function. The training data for this is: ((0, 0), 0),
+  ((0, 1), 1), ((1, 0), 1), ((1, 1), 0).
+   (a) Create a network with two neurons each in the input layer and hidden layer,
+       and one neuron in the output layer, and train this network.
+   (b) Now delete the hidden neurons and connect the input layer directly to the
+       output neurons. What do you observe?
+
+  Exercise 9.7
+  (a) Show that any multi-layer backpropagation network with a linear activation
+      function is equally powerful as a two-layer one. For this it is enough to show
+      that successive executions of linear mappings is a linear mapping.
+  (b) Show that a two-layer backpropagation network with any strictly monotonic
+      activation function is not more powerful for classiﬁcation tasks than one
+      without an activation function or with a linear activation function.
+
+
+  9.11.5 Support Vector Machines
+
+❄ Exercise 9.8 Two non linearly separable two-dimensional sets of training data M+
+  and M− are given. All points in M+ are within the unit circle x21 þ x22 ¼ 1 and all
+  points in M− are outside. Give a coordinate transform f : ℝ2 ! ℝ2 which makes the
+  data linearly separable. Give the equation of the dividing line and sketch the two
+  spaces and the data points.
+
+
+[PAGE 300]
+Reinforcement Learning
+                                                                                  10
+
+
+10.1     Introduction
+
+All of the learning algorithms described so far—except the clustering algorithms—
+belong to the class of supervised learning. In supervised learning, the agent is
+supposed to learn a mapping from the input variables to the output variables. Here it
+is important that for each individual training example, all values for both input
+variables and output variables are provided. In other words, we need a teacher or a
+database in which the mapping to be learned is approximately deﬁned for a sufﬁ-
+cient number of input values. The sole task of the machine learning algorithm is to
+ﬁlter out the noise from the data and ﬁnd a function which approximates the
+mapping well, even between the given data points.
+    In reinforcement learning the situation is different and more difﬁcult because no
+training data is available. We begin with a simple illustrative example from
+robotics, which then is used as an application for the various algorithms.
+    Reinforcement learning is very valuable in the ﬁeld of robotics, where the tasks
+to be performed are frequently complex enough to defy encoding as programs and
+no training data is available. The robot’s task consists of ﬁnding out, through trial
+and error (or success), which actions are good in a certain situation and which are
+not. In many cases we humans learn in a very similar way. For example, when a
+child learns to walk, this usually happens without instruction, rather simply through
+reinforcement. Successful attempts at walking are rewarded by forward progress,
+and unsuccessful attempts are penalized by often painful falls. Positive and negative
+reinforcement are also important factors in successful learning in school and in
+many sports (see Fig. 10.1 on page 290).
+    A greatly simpliﬁed movement task is learned in the following example.
+Example 10.1 A robot whose mechanism consists only of a rectangular block and
+an arm with two joints gy and gx is shown in Fig. 10.2 on page 290 (see [KMK97]).
+The robot’s only possible actions are the movement of gy up or down and of gx right
+or left. Furthermore, we only allow movements of ﬁxed discrete units (for example,
+
+© Springer International Publishing AG 2017                                      289
+W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
+in Computer Science, DOI 10.1007/978-3-319-58487-4_10
+
+
+[PAGE 301]
+290                                                               10   Reinforcement Learning
+
+
+
+
+Fig. 10.1 “Maybe next time I should start turning a bit sooner or go slower?”—Learning from
+negative reinforcement
+
+
+
+
+Fig. 10.2 By moving both of its joints, the crawling robot in the left of the image can move
+forward and backward. The walking robot on the right side must correspondingly move the frame
+up and down or left and right. The feedback for the robot’s movement is positive for movement to
+the right and negative for movement to the left
+
+of 10-degree increments). The agent’s task consists of learning a policy which
+allows it to move as quickly as possible to the right. The walking robot in Fig. 10.2
+works analogously within the same two-dimensional state space.
+   A successful action sequence is shown in Table 10.1 on page 291. The action at
+time t ¼ 2 results in the loaded arm moving the body one unit length to the right.
+Nice animations of this example can be found through [KMK97] and [Tok06].
+   Before we go into the learning algorithm, we must suitably model the task
+mathematically. We describe the state of the robot by the two variables gx and gy for
+the position of the joints, each with ﬁnitely many discrete values. The state of the
+robot is thus encoded as a vector (gx, gy). The number of possible joint positions
+is nx, or respectively ny. We use the horizontal position of the robot’s body, which
+can take on real values, to evaluate the robot’s actions. Movements to the right are
+
+
+[PAGE 302]
+10.1   Introduction                                                                               291
+
+Table 10.1 A cycle of a periodic series of movements with systematic forward movement
+
+Crawling robot           Running robot           Time            State           Reward      Action
+                                                 t         gy            gx      x           at
+
+
+                                                 0         Up            Left    0           Right
+
+
+                                                 1         Up            Right   0           Down
+
+
+                                                 2         Down          Right   0           Left
+
+
+                                                 3         Down          Left    1           Up
+
+
+
+
+Fig. 10.3 The state space of the example robot in the case of two possible positions for each of
+the joints (left) and in the case of four horizontal and vertical positions for each (middle). In the
+right image an optimal policy is given
+
+
+rewarded with positive changes to x, and movements to the left are punished with
+negative changes.
+   In Fig. 10.3 the state space for two variants of this is shown in simpliﬁed form.1
+In the left example, both joints have two positions, and in the middle example they
+each have four positions. An optimal policy is given in Fig. 10.3 right.
+
+
+
+10.2      The Task
+
+As shown in Fig. 10.4 on page 292, we distinguish between the agent and its
+environment. At time t the world, which includes the agent and its environment, is
+described by a state st 2 S. The set S is an abstraction of the actual possible states
+
+1
+The arm movement space consisting of arcs is rendered as a right-angled grid.
+
+
+[PAGE 303]
+292                                                                  10      Reinforcement Learning
+
+
+
+
+Fig. 10.4 The agent and its interaction with the environment
+
+of the world because, on one hand, the world cannot be exactly described, and on
+the other hand the agent often only has incomplete information about the actual
+state because of measurement errors. The agent then carries out an action at 2 A at
+time t. This action changes the world and thus results in the state st + 1 at time t þ 1.
+The state transition function d deﬁned by the environment determines the new state
+st + 1 ¼ d(st, at). It cannot be influenced by the agent.
+    After executing action at, the agent obtains immediate reward rt ¼ r(st, at) (see
+Fig. 10.4). The immediate reward rt ¼ r(st, at) is always dependent on the current
+state and the executed action. r(st, at) ¼ 0 means that the agent receives no
+immediate feedback for the action at. During learning, rt > 0 should result in
+positive and rt < 0 in negative reinforcement of the evaluation of the action at
+in state st. In reinforcement learning especially, applications are being studied in
+which no immediate reward happens for a long time. A chess player for example
+learns to improve his game from won or lost matches, even if he gets no immediate
+reward for all individual moves. Here we can see the difﬁculty of assigning the
+reward at the end of a sequence of actions to all the actions in the sequence that led
+to this point (credit assignment problem).
+    In the crawling robot’s case the state consists of the position of the two joints,
+that is, s ¼ (gx, gy). The reward is given by the distance x traveled.
+    A policy p : S ! A is a mapping from states to actions. The goal of reinforcement
+learning is that the agent learns an optimal policy based on its experiences. A policy is
+optimal if it maximizes reward in the long run, that is, over many steps. But what does
+“maximize reward” mean exactly? We deﬁne the value, or the discounted reward
+                                                                    1
+                                                                    X
+                   V p ðst Þ ¼ rt þ crt þ 1 þ c2 rt þ 2 þ    ¼         ci r t þ i        ð10:1Þ
+                                                                    i¼0
+
+
+of a policy p when we start in starting state st. Here 0  c < 1 is a constant, which
+ensures that future feedback is discounted more the farther in the future that it
+happens. The immediate reward rt is weighted the strongest. This reward function is
+the most predominantly used. An alternative which is sometimes interesting is the
+average reward
+
+                                                 1 h
+                                                   X
+                                 V p ðst Þ ¼ lim       rt þ i :                             ð10:2Þ
+                                             h!1 h
+                                                   i¼0
+
+
+[PAGE 304]
+10.2   The Task                                                                              293
+
+
+   A policy p⋆is called optimal, if for all states s
+
+                                       V p ðsÞ  V p ðsÞ:
+                                          H
+                                                                                         ð10:3Þ
+
+That is, it is at least as good as all other policies according to the deﬁned value
+function. For better readability, the optimum value function V p will be denoted V⋆.
+                                                                  H
+
+
+    The agents discussed here, or their policies, only use information about the
+current state st to determine the next state, and not the prior history. This is justiﬁed
+if the reward of an action only depends on the current state and current actions.
+Such processes are called Markov decision processes (MDP). In many applications,
+especially in robotics, the actual state of the agent is not exactly known, which
+makes planning actions even more difﬁcult. The reason for this may be a noisy
+sensor signal. We call such a process a partially observable Markov decision
+process (POMDP).
+
+
+
+10.3     Uninformed Combinatorial Search
+
+The simplest possibility of ﬁnding a successful policy is the combinatorial enu-
+meration of all policies, as described in Chap. 6. However, even in the simple
+Example 10.1 on page 289 there are a very many policies, which causes combi-
+natorial search to be associated with extremely high computational cost. In
+Fig. 10.5 the number of possible actions is given for every state. From that, the
+number of possible policies is calculated as the product of the given values, as
+shown in Table 10.2 on page 294.
+   For arbitrary values of nx and ny there are always four corner nodes with two
+possible actions, 2(nx − 2) + 2(ny − 2) edge nodes with three actions, and (nx − 2)
+(ny − 2) inner nodes with four actions. Thus there are
+
+                               24 32ðnx 2Þ þ 2ðny 2Þ 4ðnx 2Þðny 2Þ
+
+
+
+
+Fig. 10.5 The state space for the example with the values 2, 3, 4, 5 for nx and ny. The number of
+possible actions is given for each state in the respective circles

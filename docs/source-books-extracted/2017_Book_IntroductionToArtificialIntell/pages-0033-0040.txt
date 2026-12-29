@@ -1,0 +1,357 @@
+[PAGE 33]
+18                                                                           1   Introduction
+
+Example 1.1 A spam ﬁlter is an agent that puts incoming emails into wanted or
+unwanted (spam) categories, and deletes any unwanted emails. Its goal as a goal-
+based agent is to put all emails in the right category. In the course of this
+not-so-simple task, the agent can occasionally make mistakes. Because its goal is to
+classify all emails correctly, it will attempt to make as few errors as possible.
+However, that is not always what the user has in mind. Let us compare the fol-
+lowing two agents. Out of 1,000 emails, Agent 1 makes only 12 errors. Agent 2 on
+the other hand makes 38 errors with the same 1,000 emails. Is it therefore worse
+than Agent 1? The errors of both agents are shown in more detail in the following
+table, the so-called “confusion matrix”:
+
+                          Agent 1:                             Agent 2:
+                                 correct class                        correct class
+                                wanted spam                          wanted spam
+            spam filter   wanted 189       1     spam filter   wanted 200       38
+            decides        spam   11      799    decides        spam    0      762
+
+
+   Agent 1 in fact makes fewer errors than Agent 2, but those few errors are severe
+because the user loses 11 potentially important emails. Because there are in this
+case two types of errors of differing severity, each error should be weighted with the
+appropriate cost factor (see Sect. 7.3.5 and Exercise 1.7 on page 21).
+
+   The sum of all weighted errors gives the total cost caused by erroneous
+decisions.The goal of a cost-based agent is to minimize the cost of erroneous
+decisions in the long term, that is, on average. In Sect. 7.3 we will become
+familiar with the medical diagnosis system LEXMED as an example of a
+cost-based agent.
+   Analogously, the goal of a utility-based agent is to maximize the utility derived
+from correct decisions in the long term, that is, on average. The sum of all decisions
+weighted by their respective utility factors gives the total utility.
+   Of particular interest in AI are Learning agents, which are capable of changing
+themselves given training examples or through positive or negative feedback, such
+that the average utility of their actions grows over time (see Chap. 8).
+   As mentioned in Sect. 1.2.5, distributed agents are increasingly coming into use,
+whose intelligence are not localized in one agent, but rather can only be seen
+through cooperation of many agents.
+   The design of an agent is oriented, along with its objective, strongly toward its
+environment, or alternately its picture of the environment, which strongly depends
+on it sensors. The environment is observable if the agent always knows the complete
+state of the world. Otherwise the environment is only partially observable. If an
+action always leads to the same result, then the environment is deterministic.
+Otherwise it is nondeterministic. In a discrete environment only ﬁnitely many
+states and actions occur, whereas a continuous environment boasts inﬁnitely many
+states or actions.
+
+
+[PAGE 34]
+1.5 Knowledge-Based Systems                                                      19
+
+
+1.5    Knowledge-Based Systems
+
+An agent is a program that implements a mapping from perceptions to actions. For
+simple agents this way of looking at the problem is sufﬁcient. For complex
+applications in which the agent must be able to rely on a large amount of infor-
+mation and is meant to do a difﬁcult task, programming the agent can be very costly
+and unclear how to proceed. Here AI provides a clear path to follow that will
+greatly simplify the work.
+   First we separate knowledge from the system or program, which uses the
+knowledge to, for example, reach conclusions, answer queries, or come up with a
+plan. This system is called the inference mechanism. The knowledge is stored in
+a knowledge base (KB). Acquisition of knowledge in the knowledge base is
+denoted Knowledge Engineering and is based on various knowledge sources such
+as human experts, the knowledge engineer, and databases. Active learning
+systems can also acquire knowledge through active exploration of the world (see
+Chap. 10). In Fig. 1.7 the general architecture of knowledge-based systems is
+presented.
+   Moving toward a separation of knowledge and inference has several crucial
+advantages. The separation of knowledge and inference can allow inference
+systems to be implemented in a largely application-independent way. For example,
+application of a medical expert system to other diseases is much easier by replacing
+the knowledge base rather than by programming a whole new system.
+   Through the decoupling of the knowledge base from inference, knowledge can
+be stored declaratively. In the knowledge base there is only a description of the
+knowledge, which is independent from the inference system in use. Without this
+clear separation, knowledge and processing of inference steps would be interwoven,
+and any changes to the knowledge would be very costly.
+
+
+
+
+Fig. 1.7 Structure of a classic knowledge-processing system
+
+
+[PAGE 35]
+    20                                                                           1   Introduction
+
+        Formal language as a convenient interface between man and machine lends itself
+    to the representation of knowledge in the knowledge base. In the following chapters
+    we will get to know a whole series of such languages. First, in Chaps. 2 and 3 there
+    are propositional calculus and ﬁrst-order predicate logic (PL1). But other for-
+    malisms such as probabilistic logic and decision trees are also presented. We start
+    with propositional calculus and the related inference systems. Building on that, we
+    will present predicate logic, a powerful language that is accessible by machines and
+    very important in AI.
+        As an example for a large scale knowledge based system we want to refer to
+    the software agent “Watson”. Developed at IBM together with a number of
+    universities, Watson is a question answering program, that can be fed with clues
+    given in natural language. It works on a knowledge base comprising four terabytes
+    of hard disk storage, including the full text of Wikipedia [FNA+09]. Watson was
+    developed within IBM’s DeepQA project which is characterized in [Dee11] as
+    follows:
+         The DeepQA project at IBM shapes a grand challenge in Computer Science that aims to
+         illustrate how the wide and growing accessibility of natural language content and the
+         integration and advancement of Natural Language Processing, Information Retrieval,
+         Machine Learning, Knowledge Representation and Reasoning, and massively parallel
+         computation can drive open-domain automatic Question Answering technology to a point
+         where it clearly and consistently rivals the best human performance.
+
+       In the U.S. television quiz show “Jeopardy!”, in February 2011, Watson defeated
+    the two human champions Brad Rutter and Ken Jennings in a two-game,
+    combined-point match and won the one million dollar price. One of Watson’s
+    particular strengths was its very fast reaction to the questions with the result that
+    Watson often hit the buzzer (using a solenoid) faster than its human competitors and
+    then was able to give the ﬁrst answer to the question.
+       The high performance and short reaction times of Watson were due to an
+    implementation on 90 IBM Power 750 servers, each of which contains 32
+    processors, resulting in 2880 parallel processors.
+
+
+
+    1.6      Exercises
+
+    Exercise 1.1 Test some of the chatterbots available on the internet. Start for
+    example with www.hs-weingarten.de/*ertel/aibook in the collection of links under
+    Turingtest/Chatterbots, or at www.simonlaven.com or www.alicebot.org. Write
+    down a starting question and measure the time it takes, for each of the various
+    programs, until you know for certain that it is not a human.
+❄ ❄ Exercise 1.2 At www.pandorabots.com you will ﬁnd a server on which you can
+    build a chatterbot with the markup language AIML quite easily. Depending on
+    your interest level, develop a simple or complex chatterbot, or change an
+    existing one.
+
+
+[PAGE 36]
+   1.6 Exercises                                                                        21
+
+   Exercise 1.3 Give reasons for the unsuitability of the Turing test as a deﬁnition of
+   “artiﬁcial intelligence” in practical AI.
+➳ Exercise 1.4 Many well-known inference processes, learning processes, etc. are
+  NP-complete or even undecidable. What does this mean for AI?
+   Exercise 1.5
+   (a) Why is a deterministic agent with memory not a function from the set of all
+       inputs to the set of all outputs, in the mathematical sense?
+   (b) How can one change the agent with memory, or model it, such that it becomes
+       equivalent to a function but does not lose its memory?
+   Exercise 1.6 Let there be an agent with memory that can move within a plane.
+   From its sensors, it receives at clock ticks of a regular interval Dt its exact position
+   (x, y) in Cartesian coordinates.
+    (a) Give a formula with which the agent can calculate its velocity from the current
+         time t and the previous measurement of t − Dt.
+   (b) How must the agent be changed so that it can also calculate its acceleration?
+         Provide a formula here as well.
+❄ Exercise 1.7
+  (a) Determine for both agents in Example 1.1 on page 18 the costs created by the
+      errors and compare the results. Assume here that having to manually delete a
+      spam email costs one cent and retrieving a deleted email, or the loss of an
+      email, costs one dollar.
+  (b) Determine for both agents the proﬁt created by correct classiﬁcations and
+      compare the results. Assume that for every desired email recognized, a proﬁt
+      of one dollar accrues and for every correctly deleted spam email, a proﬁt of
+      one cent.
+
+
+[PAGE 37]
+Propositional Logic
+                                                                                          2
+
+
+In propositional logic, as the name suggests, propositions are connected by logical
+operators. The statement “the street is wet” is a proposition, as is “it is raining”.
+These two propositions can be connected to form the new proposition
+   if it is raining the street is wet.
+
+Written more formally
+   it is raining ) the street is wet.
+
+This notation has the advantage that the elemental propositions appear again in
+unaltered form. So that we can work with propositional logic precisely, we will
+begin with a deﬁnition of the set of all propositional logic formulas.
+
+
+
+2.1    Syntax
+
+
+   Deﬁnition 2.1 Let Op = {¬, ^, _, ),,,(,)} be the set of logical operators
+   and R a set of symbols. The sets Op, R and {t, f} are pairwise disjoint. R is
+   called the signature and its elements are the proposition variables. The set of
+   propositional logic formulas is now recursively deﬁned:
+   • t and f are (atomic) formulas.
+   • All proposition variables, that is all elements from R, are (atomic)
+       formulas.
+   • If A and B are formulas, then ¬A, (A), A ^ B, A _ B, A ) B, A , B are
+       also formulas.
+
+
+
+
+© Springer International Publishing AG 2017                                          23
+W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
+in Computer Science, DOI 10.1007/978-3-319-58487-4_2
+
+
+[PAGE 38]
+24                                                                 2   Propositional Logic
+
+   This elegant recursive deﬁnition of the set of all formulas allows us to generate
+inﬁnitely many formulas. For example, given R = {A, B, C},
+
+      A ^ B;   A ^ B ^ C;    A ^ A ^ A;     C ^ B _ A;     ð:A ^ BÞ ) ð:C _ AÞ
+
+are formulas. (((A)) _ B) is also a syntactically correct formula.
+
+
+     Deﬁnition 2.2 We read the symbols and operators in the following way:
+
+           t: “true”
+          f : “false”
+        ¬A: “not A”              (negation)
+      A ∧ B: “A and B”           (conjunction)
+      A ∨ B: “A or B”            (disjunction)
+     A ⇒ B: “if A then B”        (implication (also called material implication))
+     A ⇔ B: “A if and only if B” (equivalence)
+
+
+
+   The formulas deﬁned in this way are so far purely syntactic constructions
+without meaning. We are still missing the semantics.
+
+
+
+2.2     Semantics
+
+In propositional logic there are two truth values: t for “true” and f for “false”.
+We begin with an example and ask ourselves whether the formula A ^ B is true.
+The answer is: it depends on whether the variables A and B are true. For example, if
+A stands for “It is raining today” and B for “It is cold today” and these are both true,
+then A ^ B is true. If, however, B represents “It is hot today” (and this is false), then
+A ^ B is false.
+   We must obviously assign truth values that reflect the state of the world to
+proposition variables. Therefore we deﬁne
+
+
+     Deﬁnition 2.3 A mapping I : R ! {t, f}, which assigns a truth value to
+     every proposition variable, is called an interpretation.
+
+
+    Because every proposition variable can take on two truth values, every propo-
+sitional logic formula with n different variables has 2n different interpretations.
+We deﬁne the truth values for the basic operations by showing all possible inter-
+pretations in a truth table (see Table 2.1 on page 25).
+
+
+[PAGE 39]
+2.2 Semantics                                                                       25
+
+Table 2.1 Deﬁnition of the   A     B     (A)    ¬A    A ^ B A _ B A ) B A,B
+logical operators by truth
+table                        t     t     t      f     t      t      t       t
+                             t     f     t      f     f      t      f       f
+                             f     t     f      t     f      t      t       f
+                             f     f     f      t     f      f      t       t
+
+
+
+   The empty formula is true for all interpretations. In order to determine the truth
+value for complex formulas, we must also deﬁne the order of operations for logical
+operators. If expressions are parenthesized, the term in the parentheses is evaluated
+ﬁrst. For unparenthesized formulas, the priorities are ordered as follows, beginning
+with the strongest binding: ¬, ^, _, ),,.
+   To clearly differentiate between the equivalence of formulas and syntactic
+equivalence, we deﬁne
+
+
+   Deﬁnition 2.4 Two formulas F and G are called semantically equivalent if
+   they take on the same truth value for all interpretations. We write F  G.
+
+
+    Semantic equivalence serves above all to be able to use the meta-language, that
+is, natural language, to talk about the object language, namely logic. The statement
+“A  B” conveys that the two formulas A and B are semantically equivalent. The
+statement “A, B” on the other hand is a syntactic object of the formal language of
+propositional logic.
+    According to the number of interpretations in which a formula is true, we can
+divide formulas into the following classes:
+
+
+   Deﬁnition 2.5 A formula is called
+   • Satisﬁable if it is true for at least one interpretation.
+   • Logically valid or simply valid if it is true for all interpretations. True
+      formulas are also called tautologies.
+   • Unsatisﬁable if it is not true for any interpretation.
+   Every interpretation that satisﬁes a formula is called a model of the formula.
+
+
+   Clearly the negation of every generally valid formula is unsatisﬁable. The
+negation of a satisﬁable, but not generally valid formula F is satisﬁable.
+   We are now able to create truth tables for complex formulas to ascertain their
+truth values. We put this into action immediately using equivalences of formulas
+which are important in practice.
+
+
+[PAGE 40]
+26                                                               2   Propositional Logic
+
+
+
+     Theorem 2.1 The operations ^, _ are commutative and associative, and the
+     following equivalences are generally valid:
+
+                ¬A ∨ B          ⇔   A⇒B                  (implication)
+                 A⇒B            ⇔   ¬B ⇒ ¬A              (contraposition)
+     (A ⇒ B) ∧ (B ⇒ A)          ⇔   (A ⇔ B)              (equivalence)
+              ¬(A ∧ B)          ⇔   ¬A ∨ ¬B              (De Morgan’s law)
+              ¬(A ∨ B)          ⇔   ¬A ∧ ¬B
+           A ∨ (B ∧ C)          ⇔   (A ∨ B) ∧ (A ∨ C)    (distributive law)
+           A ∧ (B ∨ C)          ⇔   (A ∧ B) ∨ (A ∧ C)
+                A ∨ ¬A          ⇔   w                    (tautology)
+                A ∧ ¬A          ⇔   f                    (contradiction)
+                 A∨f            ⇔   A
+                 A∨w            ⇔   w
+                 A∧f            ⇔   f
+                 A∧w            ⇔   A
+
+
+
+Proof To show the ﬁrst equivalence, we calculate the truth table for ¬A _ B and
+A ) B and see that the truth values for both formulas are the same for all
+interpretations. The formulas are therefore equivalent, and thus all the values of the
+last column are “t”s.
+
+            A     B        ¬A   ¬A _ B    A)B       (¬A _ B) , (A ) B)
+            t     t        f    t         t         t
+            t     f        f    f         f         t
+            f     t        t    t         t         t
+            f     f        t    t         t         t
+
+The proofs for the other equivalences are similar and are recommended as exercises
+for the reader (Exercise 2.2 on page 37).                                       □
+
+
+
+
+2.3     Proof Systems
+
+In AI we are interested in taking existing knowledge and from that deriving new
+knowledge or answering questions. In propositional logic this means showing that a
+knowledge base KB—that is, a (possibly extensive) propositional logic formula—
+a formula Q1 follows. Thus, we ﬁrst deﬁne the term “entailment”.
+
+1
+Here Q stands for query.

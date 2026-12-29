@@ -1,0 +1,376 @@
+[PAGE 193]
+more difficult to subsample because it needs a much larger sample, which may not
+even fit into your core memory.
+
+Beyond subsampling, a second possible solution to fitting data in memory is to
+leverage network parallelism, which splits data into multiple computers that are
+connected in a network. Each computer handles part of the data for optimization.
+After each computer has done its own computations and all the parallel optimiza-
+tion jobs have been reduced into a single elaboration, a solution is achieved.
+
+To understand how this solution works, compare the process of building a car
+piece by piece using a single worker to having many workers working separately
+on car part aggregates — leaving a single worker to perform the final assembly.
+Apart from having a faster assembly execution, you don’t have to keep all the
+parts in the factory at the same time. Similarly, you don’t have to keep all the data
+parts in a single computer, but can take advantage of their being processed sepa-
+rately in different computers, thus overcoming core memory limitations.
+
+This approach is the basis of the map-reduce technology and cluster-computer
+frameworks, Apache Hadoop and Apache Spark, which are focused on mapping a
+problem onto multiple machines and finally reducing their output into the desired
+solution. Unfortunately, you can’t easily split all machine learning algorithms into
+separable processes, and this problem limits the usability of such an approach.
+More important, you encounter significant cost and time overhead in setup and
+maintenance when you keep a network of computers ready for such data process-
+ing, thereby limiting the applicability of this approach to only large organizations.
+
+A third solution is to rely on out-of-core algorithms, which work by keeping data
+on the storage device and feeding it in chunks into computer memory for process-
+ing. The feeding process is called streaming. Because the chunks are smaller than
+core memory, the algorithm can handle them properly and use them for updating
+the machine learning algorithm optimization. After the update, the system dis-
+cards them in favor of new chunks, which the algorithm uses for learning. This
+process goes on repetitively until there are no more chunks. Chunks can be small
+(depending on core memory), and the process is called mini-batch learning, or they
+can even be constituted by just a single example, called online learning.
+
+The previously described gradient descent, as with other iterative algorithms, can
+work fine with such an approach; however, reaching an optimization takes longer
+because the gradient’s path is more erratic and nonlinear with respect to a batch
+approach. The algorithm can reach a solution using fewer computations with
+respect to its in-memory version.
+
+
+
+
+                                CHAPTER 10 Descending the Right Curve           179
+
+
+[PAGE 194]
+               When working with repeated updates of its parameters based on mini-batches
+               and single examples, the gradient descent takes the name stochastic gradient
+               descent. It will reach a proper optimization solution given two prerequisites:
+
+
+                »» The examples streamed are randomly extracted (hence the stochastic,
+                    recalling the idea of a random extraction from a distribution of examples).
+
+                »» A proper learning rate is defined as fixed or flexible according to the number
+                    of observations or other criteria.
+
+
+               Disregarding the first prerequisite implies that you must also consider the order-
+               ing of the examples — a sometimes undesirable effect. The learning rate makes
+               the learning more or less open to updates, rendering the learning itself more or
+               less flexible in dealing with the characteristics of examples, which are seen later
+               in the stream.
+
+               The learning parameter can make a difference in the quality of the optimization
+               because a high learning rate, though faster in the optimization, can constrain the
+               parameters to the effects of noisy or erroneous examples seen at the beginning of
+               the stream. A high learning rate also renders the algorithm insensible to the latter
+               streamed observations, which can prove to be a problem when the algorithm is
+               learning from sources that are naturally evolving and mutable, such as data from
+               the digital advertising sector, where new advertising campaigns often start
+               mutating the level of attention and response of targeted individuals.
+
+
+
+
+180   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 195]
+                                           IN THIS CHAPTER
+
+                                           Explaining how correct sampling is
+                                           critical in machine learning
+
+                                           Highlighting errors dictated by bias
+                                           and variance
+
+                                           Proposing different approaches to
+                                           validation and testing
+
+                                           Warning against biased samples,
+                                           overfitting, underfitting, and snooping
+
+
+
+
+Chapter 11
+Validating Machine
+Learning
+     H
+            aving examples (in the form of datasets) and a machine learning algorithm
+            at hand doesn’t assure that solving a learning problem is possible or that
+            the results will provide the desired solution. For example, if you want your
+     computer to distinguish a photo of a dog from a photo of a cat, you can provide it
+     with good examples of dogs and cats. You then train a dog versus cat classifier
+     based on some machine learning algorithm that could output the probability that
+     a given photo is a dog or a cat. Of course, the output is a probability — not an
+     absolute assurance that the photo is a dog or cat.
+
+     Based on the probability that the classifier reports, you can decide the class (dog or
+     cat) of a photo based on the estimated probability calculated by the algorithm.
+     When the probability is higher for a dog, you can minimize the risk of making a
+     wrong assessment by choosing the higher chances favoring a dog. The greater the
+     probability difference between the likelihood of a dog against that of a cat, the
+     higher the confidence you can have in your choice. A close choice likely occurs
+     because of some ambiguity in the photo (the photo is not clear or the dog is actually
+     a bit cattish). For that matter, it might not even be a dog — and the algorithm
+     doesn’t know anything about the raccoon, which is what the picture actually shows.
+
+
+
+
+                                     CHAPTER 11 Validating Machine Learning           181
+
+
+[PAGE 196]
+               Such is the power of training a classifier: You pose the problem; you offer the
+               examples, with each one carefully marked with the label or class that the algo-
+               rithm should learn; your computer trains the algorithm for a while; and finally
+               you get a resulting model, which provides you with an answer or probability.
+               (Labeling is a challenging activity in itself, as you discover in the chapters that
+               follow.) In the end, a probability is just an opportunity (or a risk, from another
+               perspective) to propose a solution and get a correct answer. At this point, you may
+               seem to have addressed every issue and believe that the work is finished, but you
+               must still validate the results. This chapter helps you discover why machine learn-
+               ing isn’t just a push-the-button-and-forget-it activity.
+
+
+
+
+Checking Out-of-Sample Errors
+               When you first receive the data used to train the algorithm, the data is just a data
+               sample. Unless the circumstances are quite rare, the data you receive won’t be all
+               the data that you could possibly get. For instance, if you receive sales data from
+               your marketing department, the data you receive is not all the possible sales data
+               because unless sales are stopped, there will always be new data representing new
+               sales in the future.
+
+               If your data is not all the data possible, you must call it a sample. A sample is a
+               selection, and as with all selections, the data could reflect different motivations as
+               to why someone selected it in such a way. Therefore, when you receive data, the
+               first question you have to consider is how someone has selected it. If someone
+               selected it randomly, without any specific criteria, you can expect that, if things
+               do not change from the past, future data won’t differ too much from the data you
+               have at hand.
+
+               Statistics expect that the future won’t differ too much from the past. Thus, you
+               can base future predictions on past data by employing random sampling theory. If
+               you select examples randomly without a criterion, you do have a good chance of
+               choosing a selection of examples that won’t differ much from future examples, or,
+               in statistical terms, you can expect that the distribution of your present sample
+               will closely resemble the distribution of future samples.
+
+               However, when the sample you receive is somehow special, it could present a
+               problem when training the algorithm. In fact, the special data could force your
+               algorithm to learn a different mapping to the response than the mapping it might
+               have created by using random data. As an example, if you receive sales data from
+               just one shop or only the shops in a single region (which is actually a specific
+               sample), the algorithm may not learn how to forecast the future sales of all the
+               shops in all the regions. The specific sample causes problems because other shops
+               may be different and follow different rules from the ones you’re observing.
+
+
+182   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 197]
+Ensuring that your algorithm is learning correctly from data is the reason you
+should always check what the algorithm has learned from in-sample data (the data
+used for training) by testing your hypothesis on some out-of-sample data.
+Out-of-sample data is data you didn’t have at learning time, and it should repre-
+sent the kind of data you need to create forecasts.
+
+
+
+Looking for generalization
+Generalization is the capability to learn from data at hand the general rules that
+you can apply to all other data. Out-of-sample data therefore becomes essential to
+figuring out whether learning from data is possible, and to what extent.
+
+No matter how big your in-sample dataset is, bias created by some selection cri-
+teria still makes seeing similar examples frequently and systematically highly
+unlikely in reality. For example, in statistics, there is an anecdote about inferring
+from biased samples. It involves the 1936 U.S. presidential election between Alfred
+Landon and Franklin D. Roosevelt in which the Literary Digest used biased poll
+information to predict the winner.
+
+At that time, the Literary Digest, a respectable and popular magazine, polled its
+readers to determine the next president of the United States, a practice that it had
+performed successfully since 1916. The response of the poll was strikingly in favor
+of Landon, with more than a 57 percent consensus on the candidate. The maga-
+zine also used such a huge sample — more than 10 million people (with only
+2.4 ­million responding) — that the result seemed unassailable: A large sample
+coupled with a large difference between the winner and the loser tends not to raise
+many doubts. Yet the poll was completely unsuccessful. In the end, the margin of
+error was 19 percent, with Landon getting only 38 percent of the vote and Roos-
+evelt getting 62 percent. This margin is the largest error ever for a public opinion
+poll.
+
+What happened? Well, simply put, the magazine questioned people whose names
+were pulled from every telephone directory in United States, as well as from the
+magazine’s subscription list and from rosters of clubs and associations, gathering
+more than ten million names. Impressive, but at the end of the Great Depression,
+having a telephone, subscribing to a magazine, or being part of a club meant that
+you were rich, so the sample was made of only affluent voters and completely
+ignored lower-income voters, who happen to represent the majority (thereby
+resulting in a selection bias). In addition, the poll suffered from a nonresponsive bias
+because only 2.4 million people responded, and people who respond to polls tend
+to differ from those who don’t. (You can read more about the faulty Literary Digest
+poll at https://www.math.upenn.edu/~deturck/m170/wk4/lecture/case1.html.)
+The magnitude of error for this particular incident ushered in the beginning of a
+more scientific approach to sampling.
+
+
+
+                                CHAPTER 11 Validating Machine Learning             183
+
+
+[PAGE 198]
+               Such classical examples of selection bias point out that if the selection process
+               biases a sample, the learning process will have the same bias. However, sometimes
+               bias is unavoidable and difficult to spot. As an example, when you go fishing with
+               a net, you can see only the fish you catch and that didn’t pass through the net itself.
+
+               Another example comes from World War II. At that time, designers constantly
+               improved U.S. war planes by adding extra armor plating to the parts that took the
+               most hits upon returning from bombing runs. It took the reasoning of the math-
+               ematician Abraham Wald to point out that designers actually needed to reinforce
+               the places that didn’t have bullet holes on returning planes. These locations were
+               likely so critical that a plane hit there didn’t return home, and consequently no
+               one could observe its damage (a kind of survivorship bias where the survivors skew
+               the data). Survivorship bias is still a problem today. In fact, you can read about
+               how this story has shaped the design of Facebook at http://www.fastcodesign.
+               com/1671172/how-a-story-from-world-war-ii-shapes-facebook-today.
+
+               Preliminary reasoning on your data and testing results with out-of-sample
+               examples can help you spot or at least have an intuition of possible sampling
+               problems. However, receiving new out-of-sample data is often difficult, costly,
+               and requires investment in terms of timing. In the sales example discussed ear-
+               lier, you have to wait for a long time to test your sales forecasting model — maybe
+               an entire year — in order to find out whether your hypothesis works. In addition,
+               making the data ready for use can consume a great deal of time. For example,
+               when you label photos of dogs and cats, you need to spend time labeling a larger
+               number of photos taken from the web or from a database.
+
+               A possible shortcut to expending additional effort is getting out-of-sample exam-
+               ples from your available data sample. You reserve a part of the data sample based
+               on a separation between training and testing data dictated by time or by random
+               sampling. If time is an important component in your problem (as it is in forecast-
+               ing sales), you look for a time label to use as separator. Data before a certain date
+               appears as in-sample data; data after that date appears as out-of-sample data.
+               The same happens when you choose data randomly: What you extracted as in-
+               sample data is just for training; what is left is devoted to testing purposes and
+               serves as your out-of-sample data.
+
+
+
+
+Getting to Know the Limits of Bias
+               Now that you know more about the in-sample and out-of-sample portions of your
+               data, you also know that learning depends a lot on the in-sample data. This portion
+               of your data is important because you want to discover a point of view of the world,
+               and as with all points of view, it can be wrong, distorted, or just merely partial. You
+               also know that you need an out-of-sample example to check whether the learning
+               process is working. However, these aspects form only part of the picture. When you
+184   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 199]
+make a machine learning algorithm work on data in order to guess a certain
+response, you are effectively taking a gamble, and that gamble is not just because of
+the sample you use for learning. There’s more. For the moment, imagine that you
+freely have access to suitable, unbiased, in-sample data, so data is not the problem.
+Instead you need to concentrate on the method for learning and predicting.
+
+First, you must consider that you’re betting that the algorithm can reasonably
+guess the response. You can’t always make this assumption because figuring out
+certain answers isn’t possible no matter what you know in advance. For instance,
+you can’t fully determine the behavior of human beings by knowing their previous
+history and behavior. Maybe a random effect is involved in the generative process
+of our behavior (the irrational part of us, for instance), or maybe the issue comes
+down to free will (the problem is also a philosophical/religious one, and there are
+many discordant opinions). Consequently, you can guess only some types of
+responses, and for many others, such as when you try to predict people’s behav-
+ior, you have to accept a certain degree of uncertainty (which, with luck, is accept-
+able for your purposes).
+
+Second, you must consider that you’re betting that the relationship between the
+information you have and the response you want to predict can be expressed as a
+mathematical formula of some kind, and that your machine learning algorithm is
+actually capable of guessing that formula. The capacity of your algorithm to guess
+the mathematical formula behind a response is intrinsically embedded in the nuts
+and bolts of the algorithm. Some algorithms can guess almost everything; others
+actually have a limited set of options. The range of possible mathematical formu-
+lations that an algorithm can guess is the set of its possible hypothesis. Conse-
+quently, a hypothesis is a single algorithm, specified in all its parameters and
+therefore capable of a single, specific formulation.
+
+Mathematics is fantastic. It can describe much of the real world by using some
+simple notation, and it’s the core of machine learning because any learning algo-
+rithm has a certain capability to represent a mathematical formulation. Some
+algorithms, such as linear regression, explicitly use a specific mathematical for-
+mulation for representing how a response (for instance, the price of a house)
+relates to a set of predictive information (such as market information, house loca-
+tion, surface of the estate, and so on).
+
+Some formulations are so complex and intricate that even though representing
+them on paper is possible, doing so is too difficult in practical terms. Some other
+sophisticated algorithms, such as decision trees (a topic of the next chapter), don’t
+have an explicit mathematical formulation, but are so adaptable that they can be set
+to approximate a large range of formulations easily. As an example, consider a sim-
+ple and easily explained formulation. The linear regression is just a line in a space
+of coordinates given by the response and all the predictors. In the easiest example,
+you can have a response, y, and a single predictor, x, with a formulation of
+
+     y    x1
+          1     0
+
+                               CHAPTER 11 Validating Machine Learning           185
+
+
+[PAGE 200]
+                     In a simple situation of a response predicted by a single feature, such a model is
+                     perfect when your data arranges itself as a line. However, what happens if it
+                     doesn’t and instead shapes itself like a curve? To represent the situation, just
+                     observe the following bidimensional representations, as shown in Figure 11-1.
+
+
+
+
+      FIGURE 11-1:
+     Example of a
+     linear model
+struggling to map
+ a curve function.
+
+
+
+                     When points resemble a line or a cloud, some error occurs when you’re figuring
+                     out that the result is a straight line; therefore, the mapping provided by the pre-
+                     ceding formulation is somehow imprecise. However, the error doesn’t appear sys-
+                     tematically but rather randomly because some points are above the mapped line
+                     and others are below it. The situation with the curved, shaped cloud of points is
+                     different, because this time, the line is sometimes exact but at other times is sys-
+                     tematically wrong. Sometimes points are always above the line; sometimes they
+                     are below it.
+
+                     Given the simplicity of its mapping of the response, your algorithm tends to sys-
+                     tematically overestimate or underestimate the real rules behind the data, repre-
+                     senting its bias. The bias is characteristic of simpler algorithms that can’t express
+                     complex mathematical formulations.
+
+
+
+
+Keeping Model Complexity in Mind
+                     Just as simplicity of formulations is a problem, automatically resorting to map-
+                     ping very intricate formulations doesn’t always provide a solution. In fact, you
+                     don’t know the true complexity of the required response mapping (such as whether
+
+186      PART 3 Getting Started with the Math Basics

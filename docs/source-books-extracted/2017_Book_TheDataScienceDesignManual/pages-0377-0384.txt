@@ -1,0 +1,376 @@
+[PAGE 377]
+11.3. BOOSTING AND ENSEMBLE LEARNING                                           363
+
+fraction of trees picking class C1 on input vector Xi . Run the entire training
+set through the decision tree ensemble. Now define a logistic regression problem
+where fi is input variable and the class of Xi the output variable. The resulting
+logit function will determine an appropriate confidence level, for any observed
+fraction of agreement.
+
+
+11.3      Boosting and Ensemble Learning
+The idea of aggregating large numbers of noisy “predictors” into one stronger
+classifier applies to algorithms as well as crowds. It is often the case that many
+different features all weakly correlate with the dependent variable. So what is
+the best way we can combine them into one stronger classifier?
+
+11.3.1     Voting with Classifiers
+Ensemble learning is the strategy of combining many different classifiers into one
+predictive unit. The naive Bayes approach of Section 11.1 has a little of this
+flavor, because it uses each feature as a separate relatively weak classifier, then
+multiplies them together. Linear/logistic regression has a similar interpretation,
+in that it assigns a weight to each feature to maximize the predictive power of
+the ensemble.
+    But more generally, ensemble learning revolves on the idea of voting. We saw
+that decision trees can be more powerful in aggregate, by constructing hundreds
+or thousands of them over random subsets of examples. The wisdom of crowds
+comes from the triumph of diversity of thought over the individual with greatest
+expertise.
+    Democracy rests on the principle of one man, one vote. Your educated,
+reasoned judgment of the best course of action counts equally as the vote of
+that loud-mouthed idiot down the hall. Democracy makes sense in terms of the
+dynamics of society: shared decisions generally affect the idiot just as much as
+they do you, so equality dictates that all people deserve an equal say in the
+matter.
+    But the same argument does not apply to classifiers. The most natural way
+to use multiple classifiers gives each a vote, and takes the majority label. But
+why should each classifier get the same vote?
+    Figure 11.5 captures some of the complexity of assigning weights to classi-
+fiers. The example consists of five voters, each classifying five items. All voters
+are pretty good, each getting 60% correct, with the exception of v1 , who batted
+80%. The majority option proves no better than the worst individual classifier,
+however, at 60%. But a perfect classifier results if we drop voters v4 and v5 and
+weigh the remainders equally. What makes v2 and v3 valuable is not their over-
+all accuracy, but their performance on the hardest problems (D and especially
+E).
+    There seem to be three primary ways to assign weights to the classifier/voters.
+The simplest might be to give more weight to the votes of classifiers who have
+
+
+[PAGE 378]
+364                                     CHAPTER 11. MACHINE LEARNING
+
+ Item/voter      V1      V2      V3     V4      V5    Majority     Best weights
+      A          *               *      *       *        *              *
+      B          *               *      *       *        *              *
+      C          *       *              *       *        *              *
+      D          *       *                                              *
+      E                  *       *                                      *
+  % correct     80%     60%     60%    60%     60%       60%          100%
+ best weight    1/3     1/3     1/3     0       0
+
+Figure 11.5: Uniform weighting of votes does not always produce the best pos-
+sible classifier, even when voters are equally accurate, because some problem
+instances are harder than others (here, D and E). The “*” denotes that the
+given voter classified the given item correctly.
+
+
+proven accurate in the past, perhaps assigning vi the multiplicative
+                                                                   Pweight  ti /T ,
+                                                                     c
+where ti is the number of times vi classified correctly and T = i=1 ti . Note
+that this weighting scheme would do no better than majority rule on the example
+of Figure 11.5.
+    A second approach could be to use linear/logistic regression to find the best
+possible weights. In a binary classification problem, the two classes would be
+denoted as 0 and 1, respectively. The 0-1 results from each classifier can be
+used as a feature to predict the actual class value. This formulation would find
+non-uniform weights that favor classifiers correlated with the correct answers,
+but do not explicitly seek to maximize the number of correct classifications.
+
+
+
+11.3.2     Boosting Algorithms
+The third idea is boosting. The key point is to weigh the examples according
+to how hard they are to get right, and reward classifiers based on the weight of
+the examples they get right, not just the count.
+     To set the weights of the classifier, we will adjust the weights of the training
+examples. Easy training examples will be properly classified by most classifiers:
+we reward classifiers more for getting the hard cases right.
+     A representative boosting algorithm is AdaBoost, presented in Figure 11.6.
+We will not stress the details here, particularly the specifics of the weight ad-
+justments in each round. We presume our classifier will be constructed as the
+union of non-linear classifiers of the form “is (vi ≥ ti )?”, i.e. using thresholded
+features as classifiers.
+     The algorithm proceeds in T rounds, for t = {0, . . . , T }. Initially all train-
+ing examples (points) should be of equal weight, so wi,0 = 1/n for all points
+x1 , . . . , xn . We consider all possible feature/threshold classifiers, and identify
+the fi (x) which minimizes t , the sum of the weights of the misclassified points.
+The weight αt of the new classifier depends upon how accurate it is on the
+
+
+[PAGE 379]
+11.3. BOOSTING AND ENSEMBLE LEARNING                                                             365
+
+
+    AdaBoost
+
+    For t in 1 . . . T :
+         • Choose ft (x):
+               • Find weak learner ht (x) that minimizes
+                                                    P     t , the weighted sum
+                 error for misclassified points t = i wi,t
+                                           
+               • Choose αt = 12 ln 1− t
+                                          t
+
+
+
+
+         • Add to ensemble:
+
+               • Ft (x) = Ft−1 (x) + αt ht (x)
+         • Update weights:
+               • wi,t+1 = (wi,t )e−yi αt ht (xi ) for all i
+                                                      P
+               • Renormalize wi,t+1 such that i wi,t+1 = 1
+
+
+                Figure 11.6: Pseudocode for the AdaBoost algorithm.
+
+
+current point set, as measured by
+                                       1     1 − t
+                                         αt =
+                                         ln(         )
+                                       2       t
+                                         Pn
+The point weights are normalized so i=1 wi = 1, so there must always be a
+classifier with error t ≤ 0.5.3
+    In the next round, the weights of the misclassified points are boosted to
+make them more important. Let ht (xi ) be the class (−1 or 1) predicted for xi ,
+and yi the correct class or that point. The sign of ht (xi ) · y reflects whether
+the classes agree (positive) or disagree (negative). We then adjust the weights
+according to
+                                0
+                              wi,t+1 = wi,t e−yi αt ht (xi )
+before re-normalizing all of them so they continue to sum to 1, i.e.
+                                n
+                                X
+                                       0                     0
+                           C=         wi,t+1 , and wi,t+1 = wi,t+1 /C.
+                                i=1
+
+   The example in Figure 11.7 shows a final classifier as the linear sum of three
+thresholded single-variable classifiers. Think of them as the simplest possible
+   3 Consider two classifiers, one which calls class C
+                                                         0 if xi ≥ ti , the other of which calls class
+C1 if xi ≥ ti . The first classifier is right exactly when the second one is wrong, so one of these
+two must be at least 50%.
+
+
+[PAGE 380]
+  366                                     CHAPTER 11. MACHINE LEARNING
+
+
+
+
+0.42                  + 0.65               + 0.92
+
+
+
+
+  Figure 11.7: The final classifier is a weighted ensemble that correctly classifies
+  all points, despite errors in each component classifier which are highlighted in
+  red.
+
+
+  decision trees, each with exactly one node. The weights assigned by AdaBoost
+  are not uniform, but not so crazily skewed in this particular instance that they
+  behave different than a majority classifier. Observe the non-linear decision
+  boundary, resulting from the discrete nature of thresholded tests/decision trees.
+      Boosting is particularly valuable when applied to decision trees as the el-
+  ementary classifiers. The popular gradient boosted decision trees (GBDT) ap-
+  proach typically starts with a universe of small trees, with perhaps four to ten
+  nodes each. Such trees each encode a simple-enough logic that they do not
+  overfit the data. The relative weights assigned to each of these trees follows
+  from a training procedure, which tries to fit the errors from the previous rounds
+  (residuals) and increases the weights of the trees that correctly classified the
+  harder examples.
+      Boosting works hard to classify every training instance correctly, meaning
+  it works particularly hard to classify the most difficult instances. There is an
+  adage that “hard cases make bad law,” suggesting that difficult-to-decide cases
+  make poor precedents for subsequent analysis. This is an important argument
+  against boosting, because the method would seem prone to overfitting, although
+  it generally performs well in practice.
+      The danger of overfitting is particularly severe when the training data is
+  not a perfect gold standard. Human class annotations are often subjective and
+  inconsistent, leading boosting to amplify the noise at the expense of the signal.
+  The best boosting algorithms will deal with overfitting though regularization.
+  The goal will be to minimize the number of non-zero coefficients, and avoid
+  large coefficients that place too much faith in any one classifier in the ensemble.
+
+       Take-Home Lesson: Boosting can take advantage of weak classifiers in an ef-
+       fective way. However, it can behave in particularly pathological ways when a
+       fraction of your training examples are incorrectly annotated.
+
+
+
+
+  11.4         Support Vector Machines
+  Support vector machines (SVMs) are an important way of building non-linear
+  classifiers. They can be viewed as a relative of logistic regression, which sought
+
+
+[PAGE 381]
+11.4. SUPPORT VECTOR MACHINES                                                 367
+
+
+
+
+Figure 11.8: SVMs seek to separate the two classes by the largest margin,
+creating a channel around the separating line.
+
+
+the line/plane l best separating points with two classes of labels. Logistic re-
+gression assigned a query point q its class label depending upon whether q lay
+above or below this line l. Further, it used the logit function to transform the
+distance from q to l into the probability that q belongs in the identified class.
+    The optimization consideration in logistic regression involved minimizing
+the sum of the misclassification probabilities over all the points. By contrast,
+support vector machines work by seeking maximum margin linear separators
+between the two classes. Figure 11.8(left) shows red and blue points separated
+by a line. This line seeks to maximize the distance d to the nearest training
+point, the maximum margin of separation between red and blue. This a natural
+objective in building a decision boundary between two classes, since the larger
+the margin, the farther any of our training points are from being misclassified.
+The maximum margin classifier should be the most robust separator between
+the two classes.
+    There are several properties that help define the maximum margin separator
+between sets of red and blue points:
+
+   • The optimal line must be in the midpoint of the channel, a distance d
+     away from both the nearest red point and the nearest blue point. If this
+     were not so, we could shift the line over until it did bisect this channel,
+     thus enlarging the margin in the process.
+   • The actual separating channel is defined by its contact with a small num-
+     ber of the red and blue points, where “a small number” means at most
+     twice the number of dimensions of the points, for well-behaved point sets
+     avoiding d + 1 points lying on any d-dimensional face. This is different
+     than with logistic regression, where all the points contribute to fitting the
+
+
+[PAGE 382]
+368                                       CHAPTER 11. MACHINE LEARNING
+
+
+
+
+Figure 11.9: Both logistic regression and SVMs produce separating lines between
+point sets, but optimized for different criteria.
+
+
+
+        best position of the line. These contact points are the support vectors
+        defining the channel.
+
+
+      • Points inside the convex hull of either the red or blue points have absolutely
+        no effect on the maximum margin separator, since we need all same-colored
+        points to be on the same side of the boundary. We could delete these
+        interior points or move them around, but the maximum margin separator
+        will not change until one of the points leaves the hull and enters the
+        separating strip.
+
+
+      • It is not always possible to perfectly separate red from blue by using a
+        straight line. Imagine a blue point sitting somewhere within the convex
+        hull of the red points. There is no way to carve this blue point away from
+        the red using only a line.
+
+
+    Logistic regression and support vector machines both produce separating
+lines between point sets. These are optimized for different criteria, and hence
+can be different, as shown in Figure 11.9. Logistic regression seeks the separator
+which maximizes the total confidence in our classification summed over all the
+points, while the wide margin separator of SVM does the best it can with
+the closest points between the sets. Both methods generally produce similar
+classifiers.
+
+
+[PAGE 383]
+11.4. SUPPORT VECTOR MACHINES                                                   369
+
+11.4.1     Linear SVMs
+These properties define the optimization of linear support vector machines. The
+separating line/plane, like any other line/plane, can be written as
+
+                                   w·x−b=0
+
+for a vector of coefficients w dotted with a vector of input variables x. The
+channel separating the two classes will be defined by two lines parallel to this
+and equidistant on both sides, namely w · x − b = 1 and w · x − b = 1.
+    The actual geometric separation between the lines depends upon w, namely
+2/||w||. For intuition, think about the slope in two dimensions: these lines will
+be distance 2 apart for horizontal lines but negligibly far apart if they are nearly
+vertical. This separating channel must be devoid of points, and indeed separate
+red from blue points. Thus we must add constraints. For every red (class 1)
+point xi , we insist that
+                                  w · x − b ≥ 1,
+while every blue (class −1) point xi must satisfy
+
+                                 w · x − b ≤ −1,
+
+If we let yi ∈ [−1, 1] denote the class of xi , then these can be combined to yield
+the optimization problem
+
+            max ||w||, where yi (w · xi − b) ≥ 1 for all 1 ≤ i ≤ n.
+
+    This can be solved using techniques akin to linear programming. Note that
+the channel must be defined by the points making contact with its boundaries.
+These vectors “support” the channel, which is where the provocative name sup-
+port vector machines comes from. The optimization algorithm of efficient solvers
+like LibLinear and LibSVM search through the relevant small subsets of support
+vectors which potentially define separating channels to find the widest one.
+    Note that there are more general optimization criteria for SVMs, which
+seek the line that defines a wide channel and penalizes (but does not forbid)
+points that are misclassified. This sort of dual-objective function (make the
+channel wide while misclassifying few points) can be thought of as a form of
+regularization, with a constant to trade off between the two objectives. Gradient
+descent search can be used to solve these general problems.
+
+11.4.2     Non-linear SVMs
+SVMs define a hyperplane which separates the points from the two classes.
+Planes are lines in higher dimensions, readily defined using linear algebra. So
+how can this linear method produce a non-linear decision boundary?
+   For a given point set to have a maximum margin separator, the two colors
+must first be linearly separable. But as we have seen this is not always the case.
+Consider the pathological case of Figure 11.10 (left), where the cluster of red
+
+
+[PAGE 384]
+370                                   CHAPTER 11. MACHINE LEARNING
+
+
+
+
+Figure 11.10: Projecting points to higher dimensions can make them linearly
+separable.
+
+
+points is surrounded by a ring-shaped cluster of black points. How might such
+a thing arise? Suppose we partition travel destinations into day trips or long
+trips, depending upon whether they are close enough to our given location. The
+longitude and latitudes of each possible destination will yield data with exactly
+the same structure as Figure 11.10 (left).
+    The key idea is that we can project our d-dimensional points into a higher-
+dimensional space, where there will be more possibilities to separate them. For
+n red/blue points along a line in one dimension, there are only n − 1 potentially
+interesting ways to separate them, specifically with a cut between the ith
+                                                                           and
+(i + 1)st points for 1 ≤ i < n. But this blows up to approximately n2 ways
+as we move to two dimensions, because there is more freedom to partition as
+we increase dimensionality. Figure 11.10 (right) demonstrates how lifting points
+through the transformation (x, y) → (x, y, x2 + y 2 ) puts them on a paraboloid,
+and makes it possible to linearly separate classes which were inseparable in the
+original space.
+    If we jack the dimensionality of any two-class point set high enough, there
+will always be a separating line between the red and black points. Indeed, if
+we put the n points in n dimensions through a reasonable transform, they will
+always be linearly separable in a very simple way. For intuition, think about the
+special case of two points (one red and one blue) in two dimensions: obviously
+there must be a line separating them. Projecting this separating plane down to
+the original space results in some form of curved decision boundary, and hence
+the non-linearity of SVMs depends upon exactly how the input was projected
+to a higher-dimensional space.
+    One nice way to turn n points in d dimensions into n points in n dimensions

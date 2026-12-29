@@ -1,0 +1,401 @@
+[PAGE 89]
+In this case, R renames all North values to South because South now appears
+where North originally appeared. Likewise, all East entries now appear as North
+entries. In fact, the only entry that hasn’t changed is West. The best way to change
+factor level order is to place the entries in a new variable. The following code shows
+an example. Calling SecondFactor <- factor(MyFactor, levels=c("North",
+"South", "East", "West")) produces an output of
+
+  [1] North South East West West
+  Levels: North South East West
+
+The entries are still the same, but the order of the levels has changed. When mak-
+ing changes to original data, make sure that you test any changes to determine
+whether they have unforeseen consequences. If you have doubts as to whether a
+change will work properly, place the modified data into a new variable.
+
+Understand that R provides for all sorts of data manipulations, and one manipula-
+tion can affect factors in particular. Say that you create a numeric factor, such as
+NumFactor <- factor(c(1, 2, 3, 4, 1, 2, 1, 3)). When you print NumFactor,
+you get the expected result:
+
+   [1] 1 2 3 4 1 2 1 3
+  Levels: 1 2 3 4
+
+The numeric values might have seemed like a good idea at first, but now you find
+that string labels would work better. Use the labels argument to make the change
+and place the values in a new variable like this: StrFactor <- factor(NumFactor,
+labels=c("North", "South", "East", "West")). R converts the numeric data
+to string data and places it in StrFactor so that the result appears like this:
+
+  [1] North South East West North South North East
+  Levels: North South East West
+
+So far, you’ve seen how to count and list the levels, but sometimes you need
+to know how many times each entry actually appears in the factor. In this
+case, you rely on the table() function. For example, using Appearances <-
+table(StrFactor) tallies the number of times each string appears in the
+StrFactor factor. Printing the output shows the following result:
+
+  StrFactor
+  North South     East    West
+      3     2        2       1
+
+In this case, North appears three times in the factor, but West appears only once.
+You may want to know how many times just one of the values appears. In this
+
+
+
+
+                                     CHAPTER 5 Coding in R Using RStudio          75
+
+
+[PAGE 90]
+               case, you can rely on an index, such as Appearances["North"], which produces
+               an output of
+
+                 North
+                     3
+
+
+
+               Creating a basic data frame
+               Data frames provide the means to mix data types within a single structure. When
+               working with R, you can use columns of the numeric, character (strings), and fac-
+               tor data types. Each of the columns contains the same number of entries and form
+               rows when put together. To give you some idea of how this all works, you could
+               create some columns using the following code:
+
+                 Names <- c("Jane", "Sam", "Jose", "Amy")
+                 Ages <- c(42, 33, 39, 25)
+                 Locations <- factor(c("West", "West", "South", "South"))
+
+               Note that the columns are all the same length and each will contribute toward the
+               records in the data frame. To create the data frame, you use the data.frame()
+               function. Be sure to include the period between data and frame.
+
+               You can assign a name to each column in the data frame simply by including it as
+               part of the call. To create the example data frame you call EmpData <- data.
+               frame(Name=Names, Age=Ages, Location=Locations). When you print EmpData,
+               you get this output:
+
+                   Name Age Location
+                 1 Jane 42      West
+                 2 Sam 33       West
+                 3 Jose 39     South
+                 4 Amy 25      South
+
+               As you can see, the data entries now appear in a tabular format, and you can
+               access the information by either row or column. The access technique is a little
+               odd. You can use an index just as you normally do, but the indexing method is dif-
+               ferent from other R-objects. To access the first column, you call EmpData[1] to
+               obtain the following output:
+
+                   Name
+                 1 Jane
+                 2 Sam
+                 3 Jose
+                 4 Amy
+
+
+76   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 91]
+To access the first row, you must append a comma to the index number. This
+means that you call EmpData[1,] to see the following output:
+
+    Name Age Location
+  1 Jane 42      West
+
+ When working with columns, you can also use a string index. For example,
+ EmpData["Age"] accesses the ages in the Age column. If you want to access a
+­particular row and column, you use the same indexing approach of row, and then
+ column, value as you normally do. For example, EmpData[1, 2] provides an out-
+ put of [1] 42.
+
+A final method of access is to interact with the vectors containing the column
+values directly. This method relies on the $ operator. For example, to access the
+Age vector, you call EmpData$Age, which produces the following:
+
+   [1] 42 33 39 25
+
+Normally, R converts all strings to factors. Using this approach enables you to use
+your string data as a method for categorizing the data. However, you might not
+want to see the string data as factors. In this case, you set the stringsAsFactors
+argument to FALSE. For example, calling EmpData <- data.frame(Name=Names,
+Age=Ages, Location=Locations, stringsAsFactors=FALSE) would create the
+Name column as the character type rather than as a factor.
+
+
+
+Interacting with data frames
+As the book progresses, you see all sorts of ways to interact with data frames.
+However, you need to know a few basic interactions before getting into some of
+the material that follows. The following sections describe these basic interactions
+using the EmpData data frame created in the previous section of the chapter.
+
+
+Querying the data frame structure
+At times, you need to know the data structure of a data frame. The str() function
+helps you perform this task. For example, str(EmpData) produces the following
+output (assuming that you set stringsAsFactors to FALSE):
+
+  'data.frame':   4 obs. of 3 variables:
+   $ Name    : chr "Jane" "Sam" "Jose" "Amy"
+   $ Age     : num 42 33 39 25
+   $ Location: Factor w/ 2 levels "South","West": 2 2 1 1
+
+
+
+
+                                    CHAPTER 5 Coding in R Using RStudio        77
+
+
+[PAGE 92]
+               By knowing the structure of the data frame, you can determine how best to work
+               with the data. For example, you can use Location to help categorize and organize
+               the data in this case.
+
+
+               Summarizing data frame data
+               Obtaining a statistical summary of the data in a data frame can often provide you
+               with ideas on how you might perform some types of analysis or whether the data
+               frame requires additional manipulation before it becomes suitable for machine
+               learning. The summary() function helps you perform this task. For example, if you
+               call summary(EmpData), you obtain the following output, which tells you about
+               each of the columns in the data frame.
+
+                      Name                    Age             Location
+                  Length:4               Min.   :25.00       South:2
+                  Class :character       1st Qu.:31.00       West :2
+                  Mode :character        Median :36.00
+                                         Mean   :34.75
+                                         3rd Qu.:39.75
+                                         Max.   :42.00
+
+
+               Extracting the data in a data frame
+               The data frame you have might contain more information than you really need
+               for your analysis (or perhaps you want to split the data frame into training and
+               testing parts). The technique you use to extract data depends on the result you
+               want to obtain. For example, you might not need the Location column for your
+               analysis. You can create a subset of the data frame by extracting just the Name
+               and Age columns by calling SubFrame <- data.frame(Name=EmpData$Name,
+               Age=EmpData$Age). The resulting data frame looks like this:
+
+                   Name Age
+                 1 Jane 42
+                 2 Sam 33
+                 3 Jose 39
+                 4 Amy 25
+
+               Alternatively, you might need specific rows. In this case, you can use indexing. For
+               example, you could create a data frame containing just rows 2 and 3 by calling
+               SubFrame <- EmpData[2:3,]. In this case, you see the following output:
+
+                   Name Age Location
+                 2 Sam 33       West
+                 3 Jose 39     South
+
+
+
+78   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 93]
+Expanding a data frame
+In some cases, you need to expand a data frame to include more information. For
+example, you may find that you need to combine data sources to create a data set
+that’s suitable for analysis, which means adding columns. You may also obtain
+additional information from another source, which means adding rows. The
+­following sections describe how to perform these two tasks.
+
+
+Adding a column
+When adding a column, you provide enough entries to add the new variable to all
+the existing records. The data appears as part of a vector. For example, you might
+need to add a hire date to the EmpData data frame used for previous examples. The
+following code shows how to perform this task:
+
+  HireDates <- as.Date(c("2001/10/15", "2012/05/30",
+      "2010/06/28", "2014/04/02"))
+  EmpData$HireDate <- HireDates
+
+This example shows how to create a vector of dates. The as.Date() function lets
+you tell R to treat the strings as dates rather than strings. The example uses the $
+operator to define a new column, HireDate, and assign the HireDates vector to it.
+The new version of EmpData looks like this:
+
+    Name Age Location   HireDate
+  1 Jane 42      West 2001-10-15
+  2 Sam 33       West 2012-05-30
+  3 Jose 39     South 2010-06-28
+  4 Amy 25      South 2014-04-02
+
+Note that the code for creating HireDates appears on two lines. You can use mul-
+tiple lines in R to make the code more readable. You don’t have to indent the sec-
+ond and subsequent lines, but most developers do so by convention to make the
+code easier to understand. The computer doesn’t need the indentation, but human
+viewers do in order to see which lines belong together as a single call.
+
+
+Adding a row
+When adding a row, you create a new record that contains all the columns found
+in the existing rows. The data appears as part of a data frame, so you use the same
+technique that you use with any other data frame to create it. To add the new row
+
+
+
+
+                                    CHAPTER 5 Coding in R Using RStudio         79
+
+
+[PAGE 94]
+               to the existing data frame, you use the rbind() function, as shown in the follow-
+               ing example:
+
+                 NewEmp <- data.frame(
+                     Name = "Kerry",
+                     Age = 51,
+                     Location = "West",
+                     HireDate = as.Date("2016/06/28"),
+                     stringsAsFactors = FALSE)
+
+                 EmpData <- rbind(EmpData, NewEmp)
+
+               The new record, NewEmp, contains all the columns currently found in EmpData
+               (assuming that you’ve made the other changes listed in the chapter). When using
+               the rbind() function, put the data frames in the order in which you want to see
+               them in the result. With the addition of this row, EmpData now looks like this:
+
+                    Name Age Location   HireDate
+                 1 Jane 42       West 2001-10-15
+                 2   Sam 33      West 2012-05-30
+                 3 Jose 39      South 2010-06-28
+                 4   Amy 25     South 2014-04-02
+                 5 Kerry 51      West 2016-06-28
+
+
+
+
+Performing Basic Statistical Tasks
+               So far, the chapter demonstrates various data structures and techniques for work-
+               ing with them. However, just creating a data structure isn’t enough in many cases.
+               The following sections provide an overview of some basic tasks you can use to
+               perform statistical analysis. These sections help you understand some of the
+               examples later in the book.
+
+
+
+               Making decisions
+               To perform useful work, computer languages provide the means for making deci-
+               sions. R provides three decision-making structures: if, if...else, and switch.
+               Use the if forms when you make decisions with a limited number of outcomes. The
+               switch form works best when you make a decision with multiple outcomes. The
+               following sections describe these decision-making structures in more detail.
+
+
+
+
+80   PART 2 Preparing Your Learning Tools
+
+
+[PAGE 95]
+Using the if statement
+The if statement lets you make a simple decision. When something is true, R
+executes the code in the associated code block. Here is an example of the if state-
+ment in action:
+
+  A <- 3
+  B <- 4
+  if (A < B)
+  {
+      print("Less than!")
+  }
+
+The code begins with if, as you might expect. The part within the parentheses is
+an expression and must evaluate to TRUE or FALSE. The two variables, A and B,
+appear between the < (less than) operator. R supports all the usual operators,
+including <, <=, ==, !=, >=, and >. You can find a full list of the R operators at
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html.
+
+Placing all code blocks within curly brackets is good practice, as shown in the
+example. This particular example would have worked without the curly brackets,
+but not using the curly brackets leads to errors and makes the code harder to read.
+The output of this example is [1] "Less than!".
+
+
+Using the if . . . else statement
+The if...else statement works similarly to the if statement, except that it pro-
+vides a response when the expression isn’t TRUE. When the expression evaluates
+to FALSE, the else portion of the if...else statement executes. Here is an exam-
+ple of the if...else statement at work.
+
+  MyStrings <- c("This", "is", "a", "string.")
+
+  if ("This" %in% MyStrings)
+  {
+      print("Found!")
+  } else
+  {
+      Print("Not Found.")
+  }
+
+This example uses a special operator, %in%. These special operators perform unusual
+comparisons not commonly found in other languages. In this case, the %in% opera-
+tor determines whether "This" appears somewhere within the MyStrings vector.
+Later chapters show how to use other special operators. The output for this example
+is [1] "Found!".
+
+
+                                    CHAPTER 5 Coding in R Using RStudio         81
+
+
+[PAGE 96]
+               Using the switch statement
+               A switch statement can provide one of several outputs, depending on the input
+               value. There are several forms of this statement, but the most common reacts to
+               numeric input, as shown in the following example:
+
+                 Num <- as.integer(readline(
+                     "Enter a number between 1 and 5: "))
+
+                 Result <- switch(
+                     Num,
+                     "One",
+                     "2",
+                     "It's Three!",
+                     "Almost There!",
+                     "Done!")
+
+                 print(Result)
+
+               The code begins by asking the user to provide an input value. Even though you
+               don’t use this feature very often in the book, knowing how to get input from the
+               keyboard is helpful when you experiment. R provides input as a string, unless you
+               convert the value to some other type, such as using the as.integer() function
+               shown in this example.
+
+               The variable Num now contains a number from 1 through 5. The switch() function
+               creates a variable to hold the evaluation and output of Num. For example, when a
+               user types 1, Result outputs "One".
+
+
+
+               Working with loops
+               Loop statements help you perform tasks more than once. R supports three kinds
+               of loop statements: repeat, while, and for. Each loop statement has certain
+               properties. For example, the for loop always executes a specific number of times.
+
+
+               Using the repeat loop
+               The repeat loop continues to execute until you break out of it. The other two
+               statements optionally support the break statement, but when working with the
+               repeat loop, you must break out of it by checking for a condition. The following
+               example shows the repeat loop in action.
+
+
+
+
+82   PART 2 Preparing Your Learning Tools

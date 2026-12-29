@@ -1,0 +1,19 @@
+Title:           Machine Learning For Dummies
+Author:          John Paul Mueller
+Producer:        iTextSharp™ 5.5.0 ©2000-2013 iText Group NV (AGPL-version); modified using iTextSharp™ 5.5.0 ©2000-2013 iText Group NV (AGPL-version)
+CreationDate:    Mon May  9 15:43:11 2016 UTC
+ModDate:         Mon May  9 17:51:37 2016 UTC
+Custom Metadata: no
+Metadata Stream: yes
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           435
+Encrypted:       no
+Page size:       531 x 666 pts
+Page rot:        0
+File size:       12383253 bytes
+Optimized:       no
+PDF version:     1.6

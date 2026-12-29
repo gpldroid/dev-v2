@@ -1,0 +1,396 @@
+[PAGE 337]
+322                 CHAPTER 10. DISTANCE AND NETWORK METHODS
+
+                                                                                                  5
+                                                                         7
+                                                                                                          2
+                                                                                        3
+                                                                             9                3
+
+                                                                     5                        4       7
+
+                                                                                 12
+
+  undirected                 directed            unweighted                   weighted
+
+
+
+
+      simple                non−simple           sparse                               dense
+                                                                                 B                        D
+
+
+                                                                 A                                    E
+                                                                                        C
+
+
+
+                                                                 G                                F
+
+  embedded                  topological         unlabeled                    labeled
+
+
+
+               Figure 10.9: Important properties/flavors of graphs
+
+
+        always directed, because there are at least a few one-way streets lurking
+        somewhere. Webpage graphs are typically directed, because the link from
+        page x to page y need not be reciprocated.
+
+      • Weighted vs. Unweighted: As discussed in Section 10.3.1, each edge (or
+        vertex) in a weighted graph G is assigned a numerical value, or weight.
+        The edges of a road network graph might be weighted with their length,
+        drive-time, or speed limit, depending upon the application. In unweighted
+        graphs, there is no cost distinction between various edges and vertices.
+        Distance graphs are inherently weighted, while social/web networks are
+        generally unweighted. The difference determines whether the feature vec-
+        tors associated with vertices are 0/1 or numerical values of importance,
+        which may have to be normalized.
+
+      • Simple vs. Non-simple: Certain types of edges complicate the task of
+        working with graphs. A self-loop is an edge (x, x), involving only one
+        vertex. An edge (x, y) is a multiedge if it occurs more than once in the
+        graph.
+        Both of these structures require special care in preprocessing for feature
+        generation. Hence any graph that avoids them is called simple. We often
+        seek to remove both self-loops and multiedges at the beginning of analysis.
+
+      • Sparse vs. Dense:      Graphs are sparse when only a small fraction of
+        the total possible vertex pairs ( n2 for a simple, undirected graph on n
+        vertices) actually have edges defined between them. Graphs where a large
+        fraction of the vertex pairs define edges are called dense. There is no
+        official boundary between what is called sparse and what is called dense,
+
+
+[PAGE 338]
+10.3. GRAPHS, NETWORKS, AND DISTANCES                                        323
+
+     but typically dense graphs have a quadratic number of edges, while sparse
+     graphs are linear in size.
+     Sparse graphs are usually sparse for application-specific reasons. Road
+     networks must be sparse graphs because of road junctions. The most
+     ghastly intersection I’ve ever heard of was the endpoint of only nine dif-
+     ferent roads. k-nearest neighbor graphs have vertex degrees of exactly
+     k. Sparse graphs make possible much more space efficient representations
+     than adjacency matrices, allowing the representation of much larger net-
+     works.
+
+   • Embedded vs. Topological – A graph is embedded if the vertices and edges
+     are assigned geometric positions. Thus, any drawing of a graph is an
+     embedding, which may or may not have algorithmic significance.
+     Occasionally, the structure of a graph is completely defined by the geom-
+     etry of its embedding, as we have seen in the definition of the distance
+     graph where the weights are defined by the Euclidean distance between
+     each pair of points. Low-dimensional representations of adjacency matri-
+     ces by SVD also qualify as embeddings, point representations that capture
+     much of the connectivity information of the graph.
+
+   • Labeled vs. Unlabeled – Each vertex is assigned a unique name or identifier
+     in a labeled graph to distinguish it from all other vertices. In unlabeled
+     graphs no such distinctions are made.
+     Graphs arising in data science applications are often naturally and mean-
+     ingfully labeled, such as city names in a transportation network. These
+     are useful as identifiers for representative examples, and also to provide
+     linkages to external data sources where appropriate.
+
+
+10.3.3     Graph Theory
+Graph theory is an important area of mathematics which deals with the fun-
+damental properties of networks and how to compute them. Most computer
+science students get exposed to graph theory through their courses in discrete
+structures or algorithms.
+    The classical algorithms for finding shortest paths, connected components,
+spanning trees, cuts, matchings and topological sorting can be applied to any
+reasonable graph. However, I have not seen these tools applied as generally in
+data science as I think they should be. One reason is that the graphs in data
+science tend to be very large, limiting the complexity of what can be done with
+them. But a lot is simply myopia: people do not see that a distance or similarity
+matrix is really just a graph than can take advantage of other tools.
+    I take the opportunity here to review the connections of these fundamental
+problems to data science, and encourage the interested reader to deepen their
+understanding through my algorithm book [Ski08].
+
+
+[PAGE 339]
+324                  CHAPTER 10. DISTANCE AND NETWORK METHODS
+
+      • Shortest paths: For a distance “matrix” m, the value of m[i, j] should
+        reflect the minimum length path between vertices i and j. Note that
+        independent estimates of pairwise distance are often inconsistent, and do
+        not necessarily satisfy the triangle inequality. But when m0 [i, j] reflects
+        the shortest path distance from i to j in any matrix m it must satisfy the
+        metric properties. This may well present a better matrix for analysis than
+        the original.
+
+      • Connected components: Each disjoint piece of a graph is called a con-
+        nected component. Identifying whether your graph consists of a single
+        component or multiple pieces is important. First, any algorithms you run
+        will achieve better performance if you deal with the components indepen-
+        dently. Separate components can be independent for sound reasons, e.g.
+        there is no road crossing between the United States and Europe because
+        of an ocean. But separate components might indicate trouble, such as
+        processing artifacts or insufficient connectivity to work with.
+
+      • Minimum spanning trees: A spanning tree is the minimal set of edges
+        linking all the vertices in a graph, essentially a proof that the graph is
+        connected. The minimum weight spanning tree serves as the sparsest
+        possible representation of the structure of the graph, making it useful for
+        visualization. Indeed, we will show that minimum spanning trees have an
+        important role in clustering algorithms in Section 10.5.
+
+      • Edge cuts: A cluster in a graph is defined by a subset of vertices c,
+        with the property that (a) there is considerable similarity between pairs
+        of vertices within c, and (b) there is weak connectivity between vertices
+        in c and out of c. The edges (x, y) where x ∈ c and y 6∈ c define a cut
+        separating the cluster from the rest of the graph, making finding such cuts
+        an important aspect of cluster analysis.
+
+      • Matchings: Marrying off each vertex with a similar, loyal partner can be
+        useful in many ways. Interesting types of comparisons become possible
+        after such a matching. For example, looking at all close pairs that differ in
+        one attribute (say gender) might shed light on how that variable impacts
+        a particular outcome variable (think income or lifespan). Matchings also
+        provide ways to reduce the effective size of a network. By replacing each
+        matched pair with a vertex representing its centroid, we can construct a
+        graph with half the vertices, but still representative of the whole.
+
+      • Topological sorting: Ranking problems (recall Chapter 4) impose a peck-
+        ing order on a collection of items according to some merit criteria. Topo-
+        logical sorting ranks the vertices of a directed acyclic graph (DAG) so edge
+        (i, j) implies that i ranks above j in the pecking order. Given a collection
+        of observed constraints of the form “i should rank above j,” topological
+        sorting defines an item-order consistent with these observations.
+
+
+[PAGE 340]
+10.4. PAGERANK                                                                  325
+
+10.4      PageRank
+It is often valuable to categorize the relative importance of vertices in a graph.
+Perhaps the simplest notion is based on vertex degree, the number of edges
+connecting vertex v to the rest of the graph. The more connected a vertex is,
+the more important it probably is.
+    The degree of vertex v makes a good feature to represent the item associated
+with v. But even better is PageRank [BP98], the original secret sauce behind
+Google’s search engine. PageRank ignores the textual content of webpages,
+to focus only on the structure of the hyperlinks between pages. The more
+important pages (vertices) should have higher in-degree than lesser pages, for
+sure. But the importance of the pages that link to you also matter. Having a
+large stable of contacts recommending you for a job is great, but it is even better
+when one of them is currently serving as the President of the United States.
+    PageRank is best understood in the context of random walks along a net-
+work. Suppose we start from an arbitrary vertex and then randomly select an
+outgoing link uniformly from the set of possibilities. Now repeat the process
+from here, jumping to a random neighbor of our current location at each step.
+The PageRank of vertex v is a measure of probability that, starting from a ran-
+dom vertex, you will arrive at v after a long series of such random steps. The
+basic formula for the PageRank of v (P R(v)) is:
+                                      X          P Rj−1 (u)
+                       P Rj (v) =
+                                              out − degree(u)
+                                    (u,v)∈E
+
+    This is a recursive formula, with j as the iteration number. We initialize
+P R0 (vi ) = 1/n for each vertex vi in the network, where 1 ≤ i ≤ n. The
+PageRank values will change in each iteration, but converge surprisingly quickly
+to stable values. For undirected graphs, this probability is essentially the same as
+each vertex’s in-degree, but much more interesting things happen with directed
+graphs.
+    In essence, PageRank relies on the idea that if all roads lead to Rome, Rome
+must be a pretty important place. It is the paths to your page that counts.
+This is what makes PageRank hard to game: other people must link to your
+webpage, and whatever shouting you do about yourself is irrelevant.
+    There are several tweaks one can make to this basic PageRank formula to
+make the results more interesting. We can allow the walk to jump to an arbitrary
+vertex (instead of a linked neighbor) to allow faster diffusion in the network.
+Let p be the probability of following a link in the next step, also known as the
+damping factor. Then
+                                 X        (1 − p)      P Rj−1 (u)
+                   P Rj (v) =                     +p
+                                             n       out-degree(u)
+                                (u,v)∈E
+
+where n is the number of vertices in the graph. Other enhancements involve
+making changes to the network itself. By adding edges from every vertex to a
+
+
+[PAGE 341]
+326                CHAPTER 10. DISTANCE AND NETWORK METHODS
+
+          PageRank PR1 (all pages)         PageRank PR2 (only people)
+           1   Napoleon                     1   George W. Bush
+           2   George W. Bush               2   Bill Clinton
+           3   Carl Linnaeus                3   William Shakespeare
+           4   Jesus                        4   Ronald Reagan
+           5   Barack Obama                 5   Adolf Hitler
+           6   Aristotle                    6   Barack Obama
+           7   William Shakespeare          7   Napoleon
+           8   Elizabeth II                 8   Richard Nixon
+           9   Adolf Hitler                 9   Franklin D. Roosevelt
+          10   Bill Clinton                10   Elizabeth II
+
+
+Table 10.1: Historical individuals with the highest PageRank in the 2010 English
+Wikipedia, drawn over the full Wikipedia graph (left) and when restricted to
+links to other people (right).
+
+
+single super-vertex, we ensure that random walks cannot get trapped in some
+small corner of the network. Self-loops and parallel edges (multiedges) can be
+deleted to avoid biases from repetition.
+    There is also a linear algebraic interpretation of PageRank. Let M be a
+matrix of vertex-vertex transition probabilities, so Mij is the probability that
+our next step from i will be to j. Clearly Mij = 1/out-degree(i) if there is a
+directed edge from i to j, and zero if otherwise. The jth round estimate for the
+PageRank vector P Rj can be computed as
+
+                                P Rj = M · P Rj−1
+
+    After this estimate converges, P R = M · P R, or λU = M U where λ =
+1 and U represents the PageRank vector. This is the defining equation for
+eigenvalues, so the n × 1 vector of PageRank values turns out to be the principle
+eigenvector of the transition probability matrix defined by the links. Thus
+iterative methods for computing eigenvectors and fast matrix multiplication
+leads to efficient PageRank computations.
+    How well does PageRank work at smoking out the most central vertices? To
+provide some intuition, we ran PageRank on the link network from the English
+edition of Wikipedia, focusing on the pages associated with people. Table 10.1
+(left) lists the ten historical figures with the highest PageRank.
+    These high-PageRank figures are all readily recognized as very significant
+people. The least familiar among them is probably Carl Linnaeus (1707–1778)
+[46], biology’s “father of taxonomy” whose Linnaean system (Genus species;
+e.g., Homo sapiens) is used to classify all life on earth. He was a great scientist,
+but why is he so very highly regarded by PageRank? The Wikipedia pages of
+all the plant and animal species he first classified link back to him, so thousands
+of life forms contribute prominent paths to his page.
+    The Linnaeus example points out a possible weakness of PageRank: do we
+really want plants and other inanimate objects voting on who the most promi-
+
+
+[PAGE 342]
+10.5. CLUSTERING                                                              327
+
+
+
+
+Figure 10.10: PageRank graphs for Barack Obama, over all Wikipedia pages
+(left) and when restricted only to people (right)
+
+
+nent people are? Figure 10.10 (left) shows a subset of the full PageRank graph
+for Barack Obama [91]. Note, for example, that although the links associated
+with Obama seem very reasonable, we can still reach Obama in only two clicks
+from the Wikipedia page for Dinosaurs. Should extinct beasts contribute to the
+President’s centrality?
+    Adding and deleting sets of edges from a given network gives rise to different
+networks, some of which better reveal underlying significance using PageRank.
+Suppose we compute PageRank (denoted PR2) using only the Wikipedia edges
+linking people. This computation would ignore any contribution from places,
+organizations, and lower organisms. Figure 10.10 (right) shows a sample of the
+PageRank graph for Barack Obama [91] when we restrict it to only people.
+    PageRank on this graph favors a slightly different cohort of people, shown in
+Table 10.1 (right). Jesus, Linnaeus and Aristotle (384–322 B.C.) [8] are now gone,
+replaced by three recent U.S. presidents – who clearly have direct connections
+from many important people. So which version of PageRank is better, PR1 or
+PR2? Both seem to capture reasonable notions of centrality with a substan-
+tial but not overwhelming correlation (0.68), so both make sense as potential
+features in a data set.
+
+
+10.5      Clustering
+Clustering is the problem of grouping points by similarity. Often items come
+from a small number of logical “sources” or “explanations”, and clustering is
+a good way to reveal these origins. Consider what would happen if an alien
+species were to come across height and weight data for a large number of hu-
+mans. They would presumably figure out that there seem to be two clusters
+representing distinct populations, one consistently bigger than the other. If
+the aliens were really on the ball, they might call these populations ‘men” and
+“women”. Indeed, the two height-weight clusters in Figure 10.11 are both highly
+
+
+[PAGE 343]
+328                  CHAPTER 10. DISTANCE AND NETWORK METHODS
+
+
+
+
+Figure 10.11: Clustering people in weight-height space, using 2-means cluster-
+ing. The left cluster contains 240 women and 112 men, while the right cluster
+contains 174 men to 54 women. Compare this to the logistic regression classifier
+trained on this same data set, in Figure 9.17.
+
+
+concentrated in one particular gender.
+    Patterns on a two-dimensional dot plot are generally fairly easy to see, but we
+often deal with higher-dimensional data that humans cannot effectively visual-
+ize. Now we need algorithms to find these patterns for us. Clustering is perhaps
+the first thing to do with any interesting data set. Applications include:
+
+      • Hypothesis development: Learning that there appear to be (say) four dis-
+        tinct populations represented in your data set should spark the question
+        as to why they are there. If these clusters are compact and well-separated
+        enough, there has to be a reason and it is your business to find it. Once
+        you have assigned each element a cluster label, you can study multiple
+        representatives of the same cluster to figure out what they have in com-
+        mon, or look at pairs of items from different clusters and identify why they
+        are different.
+      • Modeling over smaller subsets of data: Data sets often contain a very
+        large number of rows (n) relative to the number of feature columns (m):
+        think the taxi cab data of 80 million trips with ten recorded fields per
+        trip. Clustering provides a logical way to partition a large single set of
+        records in a (say) a hundred distinct subsets each ordered by similarity.
+        Each of these clusters still contains more than enough records to fit a
+        forecasting model on, and the resulting model may be more accurate on
+        this restricted class of items then a general model trained over all items.
+        Making a forecast now involves identifying the appropriate cluster your
+
+
+[PAGE 344]
+10.5. CLUSTERING                                                               329
+
+     query item q belongs to, via a nearest neighbor search, and then using the
+     appropriate model for that cluster to make the call on q.
+
+   • Data reduction: Dealing with millions or billions of records can be over-
+     whelming, for processing or visualization. Consider the computational
+     cost of identifying the nearest neighbor to a given query point, or trying
+     to understand a dot plot with a million points. One technique is to cluster
+     the points by similarity, and then appoint the centroid of each cluster to
+     represent the entire cluster. Such nearest neighbor models can be quite
+     robust because you are reporting the consensus label of the cluster, and it
+     comes with a natural measure of confidence: the accuracy of this consensus
+     over the full cluster.
+
+   • Outlier detection: Certain items resulting from any data collection pro-
+     cedure will be unlike all the others. Perhaps they reflect data entry errors
+     or bad measurements. Perhaps they signal lies or other misconduct. Or
+     maybe they result from the unexpected mixture of populations, a few
+     strange apples potentially spoiling the entire basket.
+     Outlier detection is the problem of ridding a data set of discordant items,
+     so the remainder better reflects the desired population. Clustering is a
+     useful first step to find outliers. The cluster elements furthest from their
+     assigned cluster center don’t really fit well there, but also don’t fit better
+     anywhere else. This makes them candidates to be outliers. Since invaders
+     from another population would tend to cluster themselves together, we
+     may well cast suspicions on small clusters whose centers lie unusually far
+     from all the other cluster centers.
+
+    Clustering is an inherently ill-defined problem, since proper clusters depend
+upon context and the eye of the beholder. Look at Figure 10.12. How many
+different clusters do you see there? Some see three, other see nine, and others
+vote for pretty much any number in between.
+    How many clusters you see depends somewhat upon how many clusters you
+want to see. People can be clustered into two groups, the lumpers and the
+splitters, depending upon their inclination to make fine distinctions. Splitters
+look at dogs, and see poodles, terriers, and cocker spaniels. Lumpers look at
+dogs, and see mammals. Splitters draw more exciting conclusions, while lumpers
+are less likely to overfit their data. Which mindset is most appropriate depends
+upon your task.
+    Many different clustering algorithms have been developed, and we will review
+the most prominent methods (k-means, agglomerative clustering, and spectral
+clustering) in the sections below. But it is easy to get too caught up in the
+differences between methods. If your data exhibits strong-enough clusters, any
+method is going to find something like it. But when an algorithm returns
+clusters with very poor coherence, usually your data set is more to blame than
+the algorithm itself.

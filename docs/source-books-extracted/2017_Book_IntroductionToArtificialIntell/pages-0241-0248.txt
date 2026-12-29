@@ -1,0 +1,326 @@
+[PAGE 241]
+228                                                8   Machine Learning and Data Mining
+
+the total number of points, d the dimensionality of the feature space, and t the
+number of iteration steps.
+    In many cases, the necessity of giving the number of classes in advance poses an
+inconvenient limitation. Therefore we will next introduce an algorithm which is
+more flexible.
+    Before that, however, we will mention the EM algorithm, which is a continuous
+variant of k-means, for it does not make a ﬁrm assignment of the data to classes,
+rather, for each point it returns the probability of it belonging to the various classes.
+Here we must assume that the type of probability distribution is known. Often the
+normal distribution is used. The task of the EM algorithm is to determine the
+parameters (mean li and covariance matrix Ri of the k multi-dimensional normal
+distributions) for each cluster. Similarly to k-means, the two following steps are
+repeatedly executed:
+Expectation: For each data point the probability P(Cj | xi) that it belongs to each
+ cluster is calculated.
+Maximization: Using the newly calculated probabilities, the parameters of the
+  distribution are recalculated.
+Thereby a softer clustering is achieved, which in many cases leads to better results.
+This alternation between expectation and maximization gives the algorithm its
+name. In addition to clustering, for example, the EM algorithm is used to learn
+Bayesian networks [DHS01].
+
+
+8.9.3 Hierarchical Clustering
+
+In hierarchical clustering we begin with n clusters consisting of one point each.
+Then the nearest neighbor clusters are combined until all points have been com-
+bined into a single cluster, or until a termination criterion has been reached. We
+obtain the scheme
+
+
+
+             H IERARCHICAL C LUSTERING (x 1 , . . . , x n , k)
+             initialize C1 = {x 1 }, . . . , Cn = {x n }
+             Repeat
+                 Find two clusters Ci and Cj with the smallest distance
+                 Combine Ci and Cj
+             Until Termination condition reached
+             Return(tree with clusters)
+
+
+
+   The termination condition could be chosen as, for example, a desired number of
+clusters or a maximum distance between clusters. In Fig. 8.35 on page 229 this
+algorithm is represented schematically as a binary tree, in which from bottom to top
+
+
+[PAGE 242]
+8.9 Clustering                                                                               229
+
+
+
+
+Fig. 8.35 In hierarchical clustering, the two clusters with the smallest distance are combined in
+each step
+
+
+
+
+Fig. 8.36 The nearest neighbor algorithm applied to the data from Fig. 8.34 on page 227 at
+different levels with 12, 6, 3, 1 clusters
+
+
+in each step, that is, at each level, two subtrees are connected. At the top level all
+points are uniﬁed into one large cluster.
+   It is so far unclear how the distances between the clusters are calculated. Indeed,
+in the previous section we deﬁned various distance metrics for points, but these
+cannot be used on clusters. A convenient and often used metric is the distance
+between the two closest points in the two clusters Ci and Cj:
+
+                              dmin ðCi ; Cj Þ ¼     min         dðx; yÞ:
+                                                  x2Ci ; y2Cj
+
+
+ Thus we obtain the nearest neighbor algorithm, whose application is shown in
+Fig. 8.36.10 We see that this algorithm generates a minimum spanning tree.11 The
+example furthermore shows that the two described algorithms generate quite different
+clusters. This tells us that for graphs with clusters which are not clearly separated, the
+result depends heavily on the algorithm or the chosen distance metric.
+   For an efﬁcient implementation of this algorithm, we ﬁrst create an adjacency
+matrix in which the distances between all points is saved, which requires O(n2) time
+
+10
+  The nearest neighbor algorithm is not to be confused with the nearest neighbor method for
+classiﬁcation from Sect. 8.3.
+11
+  A minimum spanning tree is an acyclic, undirected graph with the minimum sum of edge
+lengths.
+
+
+[PAGE 243]
+230                                                       8     Machine Learning and Data Mining
+
+and memory. If the number of clusters does not have an upper limit, the loop will
+iterate n − 1 times and the asymptotic computation time becomes O(n3).
+    To calculate the distance between two clusters, we can also use the distance
+between the two farthest points
+
+                            dmax ðCi ; Cj Þ ¼      max dðx; yÞ
+                                                x2C i ; y2C j
+
+
+and obtain the farthest neighbor algorithm. Alternatively, the distance of the cluster’s
+midpoint dl (Ci, Cj) = d(li, lj) is used. Besides the clustering algorithm presented
+here, there are many others, for which we direct the reader to [DHS01] for further
+study.
+
+8.9.4 How is the Number of Clusters Determined?
+
+In all of the clustering algorithms discussed so far, the user must specify the number of
+clusters. In many cases, users have no idea what a sensible number of clusters would
+be, rather they simply want a “good” partitioning, i.e. separation of their n data points
+into clusters. Because there is, unfortunately, no absolute and generally accepted
+standard for the quality of a partition, we present a approved heuristic method for
+evaluating a clustering using the silhouette width criterion presented in [Rou87].
+    Before we discuss this criterion, let us ﬁrst show how it can be applied. Assume
+that we had a program that could combinatorially enumerate all possible partitions
+for a set of n data points. Then we could simply apply the silhouette width criterion
+to each partition and use the maximum to determine the best partition. But because
+the number of partitions grows quickly with the number of data points, this method
+is not practical. We could, however, simply apply one of the presented clustering
+algorithms (for example k-means), let it run for k from 1 to n, and then use the
+silhouette width criterion to determine the best k and its respective partition.
+    What we are still missing is such a criterion that measures the quality of a
+partition. The idea, very roughly, is as follows: the mean distance between two
+arbitrary points within the same cluster should be smaller than the distance between
+two arbitrary points that are in different neighboring clusters. The ratio of the mean
+distance between points in neighboring clusters and the mean distance between
+points within the cluster should be maximized.
+    Let the data points ðx1 ; . . .; xn Þ be given, as well as a clustering function
+
+                                     c : xi 7! cðxi Þ;
+
+which assigns each point to a cluster. Let   dði; ‘Þ be the mean distance from xi to all
+points (6¼ xi ) in cluster ‘. Then aðiÞ ¼ dði; cðxi ÞÞ is the mean distance from xi to all
+other points in its own cluster. If xi is the only point in the cluster, we set aðiÞ ¼ 0.
+
+                                  bðiÞ ¼ min f 
+                                              dði; jÞg
+                                          j6¼cðxi Þ
+
+
+is the smallest mean distance from point xi to a cluster to which xi does not belong.
+
+
+[PAGE 244]
+8.9 Clustering                                                                     231
+
+   We now deﬁne the function
+                                   8
+                                   <      0            if aðiÞ ¼ 0
+                          sðiÞ ¼      bðiÞ aðiÞ
+                                                       otherwise
+                                     maxfaðiÞ; bðiÞg
+                                   :
+
+which measures how well the point xi ﬁts into a cluster. Then we have
+ 1  sðiÞ  1 and
+              8
+              <1         if xi is in the middle of a clearly delineated cluster.
+        sðiÞ ¼ 0         if xi lies on the border of two clusters.
+                       1 if xi is in the “wrong” cluster.
+              :
+
+Reflecting the idea formulated above, we now seek a partition that maximizes the
+mean
+                                         n
+                                      1X
+                                  S¼        sðiÞ
+                                      n i¼1
+
+of s(i) over all points, called silhouette width criterion. For k-means clustering,
+this can be done with the OMRk algorithm presented in [BJCdC14]:
+
+
+   OMRk(x 1 , . . . , x n , p, kmax )
+   S ∗ = −∞
+   For k = 2 To kmax
+       For i=1 To p
+          Generate a random partition with k clusters (initialization)
+          Obtain a partition P with k-means
+          Determine S for P
+          If S > S ∗ Then
+              S ∗ = S; k ∗ = k; P ∗ = P
+   Return (k ∗ , P ∗ )
+
+
+   This algorithm repeatedly applies k-means for different values of k. Because the
+result of k-means depends heavily on its initialization, for every k, p different
+random initializations are tried in the inner loop, and then the function returns the
+optimal k and the corresponding best partition P . The OMRk algorithm can also
+be used with other clustering algorithms such as the EM algorithm and hierarchical
+clustering.
+Example 4 The top left diagram in Fig. 8.37 on page 232 shows a set of
+two-dimensional data points with four obvious clusters. The OMRk algorithm was
+run on this data with p ¼ 30 and kmax ¼ 9. In the following eight diagrams, the
+ﬁgure shows the best partition together with its quality S for each k. The algorithm
+ﬁnds the maximum value S ¼ 0:786 at k ¼ 5. This does not reflect the natural (to
+
+
+[PAGE 245]
+232                                                  8   Machine Learning and Data Mining
+
+
+
+
+Fig. 8.37 Results of the OMRk algorithm for k ¼ 2 to 9. The best value of S ¼ 0:786 was found
+with k ¼ 5
+
+
+
+the human eye) grouping of the points into four clusters. In the partition found for
+k ¼ 4, several points which should belong to the blue cluster are assigned to the red
+cluster. This is because k-means minimizes the distance to the cluster center point,
+and the points are closer to the center of the red cluster. The higher density of points
+in the red cluster is not taken into account.
+   The EM algorithm, which can approximate the difference in point density by
+using a normal distribution, performs signiﬁcantly better. As shown in Fig. 8.38 on
+page 233, the EM algorithm ﬁnds almost exactly the same aforementioned natural
+distribution for k ¼ 4.
+   Finally we should reiterate that all of the methods we have described are only
+heuristic greedy search algorithms which do not explore the entire space of all
+partitions. The silhouette width criterion described is only a heuristic estimation of a
+partition’s “quality”. There can be no absolute measure of quality for partitions
+because, as we have shown in even such a simple two-dimensional example, dif-
+ferent people can in certain cases prefer very different groupings. We should also
+mention that there are many other interesting clustering algorithms such as the
+density-based DBSCAN algorithm.
+
+
+[PAGE 246]
+8.10   Data Mining in Practice                                                     233
+
+Fig. 8.38 A partition
+generated by the EM
+algorithm with k ¼ 4
+
+
+
+
+8.10     Data Mining in Practice
+
+All the learning algorithms presented so far can be used as tools for data mining.
+For the user it is, however, sometimes quite troublesome to get used to new soft-
+ware tools for each application and furthermore to put the data to be analyzed into
+the appropriate format for each particular case.
+   A number of data mining systems address these problems. Most of these systems
+offer a convenient graphical user interface with diverse tools for visualization of the
+data, for preprocessing such as manipulation of missing values, and for analysis.
+For analysis, the learning algorithms presented here are used, among others.
+   The comprehensive open-source Java library WEKA deserves a special mention. It
+offers a large number of algorithms and simpliﬁes the development of new algorithms.
+   The freely available system KNIME, which we will briefly introduce in the
+following section, offers a convenient user interface and all the types of tools
+mentioned above. KNIME also uses WEKA modules. Furthermore it offers a simple
+way of controlling the data flow of the chosen visualization, preprocessing, and
+analysis tools with a graphical editor. A large number of other systems meanwhile
+offer quite similar functionality, such as the open-source project RapidMiner (www.
+rapidminer.com), the system Clementine (www.spss.com/clementine) sold by SPSS,
+and the KXEN analytic framework (www.kxen.com).
+
+
+8.10.1 The Data Mining Tool KNIME
+
+Using the LEXMED data, we will now show how to extract knowledge from data using
+KNIME (Konstanz Information Miner, www.knime.org). First we generate a deci-
+sion tree as shown in Fig. 8.39 on page 234. After creating a new project, a
+workflow is built graphically. To do this, the appropriate tools are simply taken out
+of the node repository with the mouse and dragged into the main workflow window.
+
+
+[PAGE 247]
+234                                                 8   Machine Learning and Data Mining
+
+   The training and test data from the C4.5 ﬁle can be read in with the two ﬁle
+reader nodes without any trouble. These nodes can, however, also be quite easily
+conﬁgured for other ﬁle formats. The sideways trafﬁc light under the node shows its
+status (not ready, conﬁgured, executed). Then node J48 is selected from the WEKA
+library [WF01], which contains a Java implementation of C4.5. The conﬁguration
+for this is quite simple. Now a predictor node is chosen, which applies the generated
+tree to the test data. It inserts a new column into the test data table “Prediction” with
+the classiﬁcation generated by the tree. From there the scorer node calculates the
+confusion matrix shown in the ﬁgure, which gives the number of correctly classiﬁed
+cases for both classes in the diagonal, and additionally the number of false positive
+and false negative data points.
+    Once the flow is completely built and all nodes conﬁgured, then an arbitrary
+node can be executed. It automatically ensures that predecessor nodes are executed,
+if necessary. The J48 node generates the view of the decision tree, shown in the
+right of the ﬁgure. This tree is identical with the one generated by C4.5 in
+Sect. 8.4.5, although here the node TRekt<=378 is shown collapsed.
+    For comparison, a project for learning a multilayer perceptron (see Sect. 9.5) is
+shown in Fig. 8.40 on page 235. This works similarly to the previously introduced
+
+
+
+
+Fig. 8.39 The KNIME user interface with two additional views, which show the decision tree
+and the confusion matrix
+
+
+[PAGE 248]
+8.10   Data Mining in Practice                                                      235
+
+
+
+
+Fig. 8.40 The KNIME user interface with the workflow window, the learning curve, and the
+confusion matrix
+
+
+linear perceptron, but it can also divide non linearly separable classes. Here the
+flow is somewhat more complex. An extra node is needed for error handling
+missing values when preprocessing each of the two ﬁles. We set it so that those
+lines will be deleted. Because neural networks cannot deal with arbitrary values,
+the values of all variables are scaled linearly into the interval [0, 1] using the
+“normalizer” node.
+   After applying the RProp learner, an improvement on backpropagation (see
+Sect. 9.5), we can analyze the progression in time of the approximation error in
+the learning curve shown. In the confusion matrix, the scorer outputs the analysis
+of the test data. The “CSV Writer” node at the bottom right serves to export
+the result ﬁles, which can then be used externally to generate the ROC curve
+shown in Fig. 7.10 on page 156, for which there is unfortunately no KNIME
+tool (yet).

@@ -1,0 +1,332 @@
+[PAGE 105]
+92                                                       6   Search, Games and Problem Solving
+
+computers which can each perform a billion inferences per second, and that we
+could distribute the work over all of the computers with no cost. The total com-
+putation time for all 7.4  1073 inferences would be approximately equal to
+
+             7:4  1073 inferences
+                                     ¼ 7:4  1060 sec  2:3  1053 years;
+          10000  109 inferences=sec
+
+which is about 1043 times as much time as the age of our universe. By this simple
+thought exercise, we can quickly recognize that there is no realistic chance of
+searching this kind of search space completely with the means available to us in this
+world. Moreover, the assumptions related to the size of the search space were
+completely realistic. In chess for example, there are over 30 possible moves for a
+typical situation, and a game lasting 50 half-turns is relatively short.
+    How can it be then, that there are good chess players—and these days also good
+chess computers? How can it be that mathematicians ﬁnd proofs for theorems in
+which the search space is even much bigger? Evidently we humans use intelligent
+strategies which dramatically reduce the search space. The experienced chess player,
+just like the experienced mathematician, will, by mere observation of the situation,
+immediately rule out many actions as senseless. Through his experience, he has the
+ability to evaluate various actions for their utility in reaching the goal. Often a person
+will go by feel. If one asks a mathematician how he found a proof, he may answer that
+the intuition came to him in a dream. In difﬁcult cases, many doctors ﬁnd a diagnosis
+purely by feel, based on all known symptoms. Especially in difﬁcult situations, there
+is often no formal theory for solution-ﬁnding that guarantees an optimal solution. In
+everyday problems, such as the search for a runaway cat in Fig. 6.1 on page 93,
+intuition plays a big role. We will deal with this kind of heuristic search method in
+Sect. 6.3 and additionally describe processes with which computers can, similarly to
+humans, improve their heuristic search strategies by learning.
+    First, however, we must understand how uninformed search, that is, blindly
+trying out all possibilities, works. We begin with a few examples.
+Example 6.1 With the 8-puzzle, a classic example for search algorithms [Nil98,
+RN10], the various algorithms can be very visibly illustrated. Squares with the
+numbers 1 to 8 are distributed in a 3  3 matrix like the one in Fig. 6.2 on page 93.
+The goal is to reach a certain ordering of the squares, for example in ascending
+order by rows as represented in Fig. 6.2 on page 93. In each step a square can be
+moved left, right, up, or down into the empty space. The empty space therefore
+moves in the corresponding opposite direction. For analysis of the search space, it is
+convenient to always look at the possible movements of the empty ﬁeld.
+   The search tree for a starting state is represented in Fig. 6.3 on page 94. We can
+see that the branching factor alternates between two, three, and four. Averaged over
+                                                                   pﬃﬃ
+two levels at a time, we obtain an average branching factor1 of 8  2:83. We see
+
+1
+ The average branching factor of a tree is the branching factor that a tree with a constant branching
+factor, equal depth, and an equal amount of leaf nodes would have.
+
+
+[PAGE 106]
+6.1 Introduction                                                93
+
+
+
+
+Fig. 6.1 A heavily trimmed search tree—or: “Where is my cat?”
+
+
+
+
+Fig. 6.2 Possible starting
+and goal states of the 8-puzzle
+
+
+[PAGE 107]
+94                                                      6   Search, Games and Problem Solving
+
+
+
+
+Fig. 6.3 Search tree for the 8-puzzle. Bottom right a goal state in depth 3 is represented. To save
+space the other nodes at this level have been omitted
+
+
+
+
+Fig. 6.4 Search tree for an 8-puzzle without cycles of length 2
+
+
+that each state is repeated multiple times two levels deeper because in a simple
+uninformed search, every action can be reversed in the next step.
+   If we disallow cycles of length 2, then for the same starting state we obtain the
+search tree represented in Fig. 6.4. The average branching factor is reduced by
+about 1 and becomes 1.8.2
+   Before we begin describing the search algorithms, a few new terms are needed.
+We are dealing with discrete search problems here. Being in state s, an action a1
+leads to a new state s′. Thus s′ = a1(s). A different action may lead to state s″, in
+
+
+
+2
+ For an 8-puzzle the average branching factor depends on the starting state (see Exercise 6.2 on
+page 122).
+
+
+[PAGE 108]
+6.1 Introduction                                                                      95
+
+other words: s″ = a2(s). Recursive application of all possible actions to all states,
+beginning with the starting state, yields the search tree.
+
+
+   Deﬁnition 6.1 A search problem is deﬁned by the following values
+   State: Description of the state of the world in which the search agent ﬁnds
+      itself.
+   Starting state: The initial state in which the search agent is started.
+   Goal state: If the agent reaches a goal state, then it terminates and outputs a
+       solution (if desired).
+   Actions: All of the agents allowed actions.
+   Solution: The path in the search tree from the starting state to the goal state.
+   Cost function: Assigns a cost value to every action. Necessary for ﬁnding a
+        cost-optimal solution.
+   State space: Set of all states.
+
+
+   Applied to the 8-puzzle, we get
+State: 3  3 matrix S with the values 1, 2, 3, 4, 5, 6, 7, 8 (once each) and one
+     empty square.
+Starting state: An arbitrary state.
+Goal state: An arbitrary state, e.g. the state given to the right in Fig. 6.2 on page 93.
+Actions: Movement of the empty square Sij to the left (if j 6¼ 1), right (if j 6¼ 3),
+    up (if i 6¼ 1), down (if i 6¼ 3).
+Cost function: The constant function 1, since all actions have equal cost.
+State space: The state space is degenerate in domains that are mutually unreachable
+   (Exercise 6.4 on page 122). Thus there are unsolvable 8-puzzle problems.
+For analysis of the search algorithms, the following terms are needed:
+
+
+   Deﬁnition 6.2
+   • The number of successor states of a state s is called the branching factor
+     b(s), or b if the branching factor is constant.
+   • The effective branching factor of a tree of depth d with n total nodes is
+     deﬁned as the branching factor that a tree with constant branching factor,
+     equal depth, and equal n would have (see Exercise 6.3 on page 122).
+   • A search algorithm is called complete if it ﬁnds a solution for every
+     solvable problem. If a complete search algorithm terminates without
+     ﬁnding a solution, then the problem is unsolvable.
+
+
+   For a given depth d and node count n, the effective branching factor can be
+calculated by solving the equation
+
+
+[PAGE 109]
+96                                                    6   Search, Games and Problem Solving
+
+
+                                            bd þ 1 1
+                                      n¼                                              ð6:1Þ
+                                              b 1
+
+for b because a tree with constant branching factor and depth d has a total of
+
+                                      d
+                                      X            bd þ 1 1
+                                 n¼         bi ¼                                      ð6:2Þ
+                                      i¼0
+                                                     b 1
+
+nodes.
+   For the practical application of search algorithms for ﬁnite search trees, the last
+level is especially important because
+
+
+     Theorem 6.1 For heavily branching ﬁnite search trees with a large constant
+     branching factor, almost all nodes are on the last level.
+
+
+   The simple proof of this theorem is recommended to the reader as an exercise
+(Exercise 6.1 on page 122).
+Example 6.2 We are given a map, such as the one represented in Fig. 6.5, as a
+graph with cities as nodes and highway connections between the cities as weighted
+edges with distances. We are looking for an optimal route from city A to city B. The
+description of the corresponding schema reads
+State: A city as the current location of the traveler.
+Starting state: An arbitrary city.
+Goal state: An arbitrary city.
+Actions: Travel from the current city to a neighboring city.
+Cost function: The distance between the cities. Each action corresponds to an edge
+   in the graph with the distance as the weight.
+
+
+
+
+Fig. 6.5 The graph of southern Germany as an example of a search task with a cost function
+
+
+[PAGE 110]
+6.1 Introduction                                                                     97
+
+State space: All cities, that is, nodes of the graph.
+To ﬁnd the route with minimal length, the costs must be taken into account because
+they are not constant as they were in the 8-puzzle.
+
+
+   Deﬁnition 6.3 A search algorithm is called optimal if it, if a solution exists,
+   always ﬁnds the solution with the lowest cost.
+
+
+   The 8-puzzle problem is deterministic, which means that every action leads from
+a state to a unique successor state. It is furthermore observable, that is, the agent
+always knows which state it is in. In route planning in real applications both
+characteristics are not always given. The action “Drive from Munich to
+Ulm” may—for example because of an accident—lead to the successor state
+“Munich”. It can also occur that the traveler no longer knows where he is because
+he got lost. We want to ignore these kinds of complications at ﬁrst. Therefore in this
+chapter we will only look at problems that are deterministic and observable.
+   Problems like the 8-puzzle, which are deterministic and observable, make action
+planning relatively simple because, due to having an abstract model, it is possible to
+ﬁnd action sequences for the solution of the problem without actually carrying out
+the actions in the real world. In the case of the 8-puzzle, it is not necessary to
+actually move the squares in the real world to ﬁnd the solution. We can ﬁnd optimal
+solutions with so-called offline algorithms. One faces much different challenges
+when, for example, building robots that are supposed to play soccer. Here there will
+never be an exact abstract model of the actions. For example, a robot that kicks the
+ball in a speciﬁc direction cannot predict with certainty where the ball will move
+because, among other things, it does not know whether an opponent will catch or
+deflect the ball. Here online algorithms are then needed, which make decisions
+based on sensor signals in every situation. Reinforcement learning, described in
+Chap. 10, works toward optimization of these decisions based on experience.
+
+
+
+6.2   Uninformed Search
+
+6.2.1 Breadth-First Search
+
+In breadth-ﬁrst search, the search tree is explored from top to bottom according to
+the algorithm given in Fig. 6.6 on page 98 until a solution is found. First every
+node in the node list is tested for whether it is a goal node, and in the case of
+success, the program is stopped. Otherwise all successors of the node are generated.
+The search is then continued recursively on the list of all newly generated nodes.
+The whole thing repeats until no more successors are generated.
+   This algorithm is generic. That is, it works for arbitrary applications if the two
+application-speciﬁc functions “GoalReached” and “Successors” are provided.
+
+
+[PAGE 111]
+98                                                     6   Search, Games and Problem Solving
+
+
+
+            B READTHFIRSTSEARCH(NodeList, Goal)
+            NewNodes H ;
+            For all Node 2 NodeList
+                If GoalReached(Node, Goal)
+                    Return(“Solution found”, Node)
+                NewNodes H Append(NewNodes, Successors(Node))
+            If NewNodes
+                Return(B READTH - FIRST- SEARCH(NewNodes, Goal))
+            Else
+                Return(“No solution”)
+
+
+Fig. 6.6 The algorithm for breadth-ﬁrst search
+
+
+
+
+Fig. 6.7 Breadth-ﬁrst search during the expansion of the third-level nodes. The nodes are
+numbered according to the order they were generated. The successors of nodes 11 and 12 have not
+yet been generated
+
+“GoalReached” calculates whether the argument is a goal node, and “Successors”
+calculates the list of all successor nodes of its argument. Figure 6.7 shows a
+snapshot of breadth-ﬁrst search.
+Analysis Since breadth-ﬁrst search completely searches through every depth and
+reaches every depth in ﬁnite time, it is complete if the branching factor b is ﬁnite.
+The optimal (that is, the shortest) solution is found if the costs of all actions are the
+same (see Exercise 6.7 on page 123). Computation time and memory space grow
+exponentially with the depth of the tree. For a tree with constant branching factor
+b and depth d, the total compute time is thus given by
+                                  d
+                                  X            bd þ 1 1
+                             c         bi ¼            ¼ Oðbd Þ:
+                                  i¼0
+                                                 b 1
+
+Although only the last level is saved in memory, the memory space requirement is
+also O(bd).
+
+
+[PAGE 112]
+6.2 Uninformed Search                                                                        99
+
+   With the speed of today’s computers, which can generate billions of nodes
+within minutes, main memory quickly ﬁlls up and the search ends. The problem of
+the shortest solution not always being found can be solved by the so-called Uniform
+Cost Search, in which the node with the lowest cost from the list of nodes (which is
+sorted ascendingly by cost) is always expanded, and the new nodes sorted in. Thus
+we ﬁnd the optimal solution. The memory problem is not yet solved, however.
+A solution for this problem is provided by depth-ﬁrst search.
+
+
+6.2.2 Depth-First Search
+
+In depth-ﬁrst search only a few nodes are stored in memory at one time. After the
+expansion of a node only its successors are saved, and the ﬁrst successor node is
+immediately expanded. Thus the search quickly becomes very deep. Only when a
+node has no successors and the search fails at that depth is the next open node
+expanded via backtracking to the last branch, and so on. We can best perceive this
+in the elegant recursive algorithm in Fig. 6.8 and in the search tree in Fig. 6.9 on
+page 100.
+Analysis Depth-ﬁrst search requires much less memory than breadth-ﬁrst search
+because at most b nodes are saved at each depth. Thus we need at most b ⋅ d memory
+cells.
+   However, depth-ﬁrst search is not complete for inﬁnitely deep trees because
+depth-ﬁrst search runs into an inﬁnite loop when there is no solution in the far left
+branch. Therefore the question of ﬁnding the optimal solution is obsolete. Because of
+the inﬁnite loop, no bound on the computation time can be given. In the case of a
+ﬁnitely deep search tree with depth d, a total of about bd nodes are generated. Thus
+the computation time grows, just as in breadth-ﬁrst search, exponentially with depth.
+   We can make the search tree ﬁnite by setting a depth limit. Now if no solution is
+found in the pruned search tree, there can nonetheless be solutions outside the limit.
+
+
+
+          DEPTHFIRSTSEARCH(Node, Goal)
+          If GoalReached(Node, Goal) Return(“Solution found”)
+          NewNodes D Successors(Node)
+          While NewNodes
+              Result = D EPTH - FIRST- SEARCH(First(NewNodes), Goal)
+              If Result = “Solution found” Return(“Solution found”)
+              NewNodes = Rest(NewNodes)
+          Return(“No solution”)
+
+
+Fig. 6.8 The algorithm for depth-ﬁrst search. The function “First” returns the ﬁrst element of a
+list, and “Rest” the rest of the list

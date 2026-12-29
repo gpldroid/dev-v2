@@ -1,0 +1,366 @@
+[PAGE 305]
+294                                                                        10    Reinforcement Learning
+
+Table 10.2 Number of                n x, n y          Number of states          Number of policies
+policies for differently sized
+state spaces in the example         2                  4                        24 = 16
+                                    3                  9                        24344 = 5184
+                                    4                 16                        243844  2.7  107
+                                    5                 25                        2431249  2.2  1012
+
+
+
+different policies for ﬁxed nx and ny. The number of policies thus grows expo-
+nentially with the number of states. This is true in general if there is more than one
+possible action per state. For practical applications this algorithm is therefore
+useless. Even heuristic search, described in Chap. 6, cannot be used here. Since the
+direct reward for almost all actions is zero, it cannot be used as a heuristic evalu-
+ation function.
+    The computational cost rises even higher when we consider that (in addition to
+enumerating all policies), the value V p (s) must be calculated for every generated
+policy p and every starting state s. The inﬁnite sum in V p (s) must be cut off for use
+in a practical calculation; however, due to the exponential reduction of the ci factors
+in (10.1) on page 292, this does not present a problem.
+    In Example 10.1 on page 289 the difference xt+1 − xt can be used as an
+immediate reward for an action at, which means that every movement of the robot’s
+body to the right is rewarded with 1 and every movement of the robot’s body to the
+left is penalized with −1. In Fig. 10.6, two policies are shown. Here the immediate
+reward is zero everywhere other than in the bottom row of the state space. The left
+policy p1 is better in the long term because, for long action sequences, the average
+progress per action is 3/8 ¼ 0.375 for p1 and 2/6  0.333 for p2. If we use (10.1) on
+page 292 for V p (s), the result is the following table with starting state s0 at the top
+left and various c values:
+
+                            c                  0.9         0.8375    0.8
+                            V p1 ðs0 Þ         2.52        1.156     0.77
+                            V p2 ðs0 Þ         2.39        1.156     0.80
+
+Here we see that policy p1 is superior to policy p2 when gamma ¼ 0.9, and the
+reverse is true when gamma ¼ 0.8. For c  0.8375 both policies are equally good.
+We can clearly see that a larger c results in a larger time horizon for the evaluation
+of policies.
+
+
+Fig. 10.6 Two different
+policies for the example
+
+
+[PAGE 306]
+10.4   Value Iteration and Dynamic Programming                                                                        295
+
+
+10.4      Value Iteration and Dynamic Programming
+
+In the naive approach of enumerating all policies, much redundant work is per-
+formed, because many policies are for the most part identical. They may only differ
+slightly. Nevertheless every policy is completely newly generated and evaluated.
+This suggests saving intermediate results for parts of policies and reusing them.
+This approach to solving optimization problems was introduced as dynamic pro-
+gramming by Richard Bellman already in 1957 [Bel57]. Bellman recognized that
+for an optimal policy it is the case that:
+
+   Independent of the starting state st and the ﬁrst action at, all subsequent decisions pro-
+   ceeding from every possible successor state st+1 must be optimal.
+
+
+Based on the so-called Bellman principle, it becomes possible to ﬁnd a globally
+optimal policy through local optimization of individual actions. We will derive this
+principle for MDPs together with a suitable iteration algorithm.
+   Desired is an optimal policy p⋆ which fulﬁlls (10.3) on page 293 and (10.1) on
+page 292. We rewrite the two equations and obtain
+
+
+  V H ðst Þ ¼          max                ðrðst ; at Þ þ crðst þ 1 ; at þ 1 Þ þ c2 rðst þ 2 ; at þ 2 Þ þ   Þ: ð10:4Þ
+                at ;at þ 1 ;at þ 2 ;...
+
+
+
+Since the immediate reward r(st, at) only depends on st and at, but not on the
+successor states and actions, the maximization can be distributed, which ultimately
+results in the following recursive characterization of V⋆:
+
+  V H ðst Þ ¼ max½r ðst ; at Þ þ c                   max ðr ðst þ 1 ; at þ 1 Þ þ c r ðst þ 2 ; at þ 2 Þ þ   Þ
+                 at                             at þ 1 ;at þ 2 ;...
+
+          ¼ max½r ðst ; at Þ þ cV H ðst þ 1 Þ:                                                                     ð10:5Þ
+                 at
+
+
+Equation (10.5) results from the substitution t ! t + 1 in (10.4). Written somewhat
+simpler:
+
+
+                                      V H ðsÞ ¼ max½rðs; aÞ þ cV H ðdðs; aÞÞ:                                      ð10:6Þ
+                                                             a
+
+
+This equation implies, as does (10.1) on page 292, that, to calculate V⋆(s), the
+immediate reward is added to the reward of all successor states, discounted by the
+factor c. If V⋆(d(s, a)) is known, then V⋆(s) clearly results by simple local opti-
+mization over all possible actions a in state s. This corresponds to the Bellman
+principle, because of which (10.6) is also called the Bellman equation.
+
+
+[PAGE 307]
+296                                                         10      Reinforcement Learning
+
+  The optimal policy p⋆(s) carries out an action in state s which results in the
+maximum value V⋆. Thus,
+
+                       pH ðsÞ ¼ argmax½rðs; aÞ þ cV H ðdðs; aÞÞ:                  ð10:7Þ
+                                   a
+
+
+From the recursion equation (10.6) on page 295 an iteration rule for approximat-
+ing V⋆: follows in a straightforward manner:
+
+                          ^
+                          VðsÞ ¼ max½rðs; aÞ þ c ^
+                                                Vðdðs; aÞÞ:                       ð10:8Þ
+                                   a
+
+
+
+To begin the approximate values VðsÞ^ for all states are initialized, for example with
+the value zero. Now ^ VðsÞ is repeatedly updated for each state by recursively falling
+                    ^
+back on the value Vðdðs; aÞÞ of the best successor state. This process of calculating
+V⋆ is called value iteration and is shown schematically in Fig. 10.7. It can be
+shown that value iteration converges to V⋆ [SB98]. An excellent analysis of
+dynamic programming algorithms can be found in [Sze10], where, based on con-
+traction properties of the particular algorithms (for example value iteration), con-
+vergence can be proven using Banach’s ﬁxed-point theorem.
+   In Fig. 10.8 on page 297 this algorithm is applied to Example 10.1 on page 289
+with c ¼ 0.9. In each iteration the states are processed row-wise from bottom left to
+top right. Shown are several beginning iterations and in the second image in the
+bottom row the stable limit values for V⋆.
+   We clearly see the progression of the learning in this sequence. The agent
+repeatedly explores all states, carries out value iteration for each state and saves the
+policy in the form of a tabulated function V⋆, which then can be further compiled
+into an efﬁciently usable table p⋆.
+   Incidentally, to ﬁnd an optimal policy from V⋆ it would be wrong to choose the
+action in state st which results in the state with the maximum V⋆ value. Corre-
+sponding to (10.7), the immediate reward r(st, at) must also be added because we
+
+Fig. 10.7 The algorithm for
+value iteration
+                                  VALUE I TERATION()
+                                  For all s ∈ S
+                                     V̂ (s) = 0
+                                  Repeat
+                                     For all s ∈ S
+                                          V̂ (s) = maxa [r(s, a) + γ V̂ (δ(s, a))]
+                                  Until V̂ (s) does not change
+
+
+[PAGE 308]
+10.4   Value Iteration and Dynamic Programming                                              297
+
+
+
+
+Fig. 10.8 Value iteration in the example with 3  3 states. The last two images show two optimal
+policies. The numbers next to the arrows give the immediate reward r(s, a) of each action
+
+
+are searching for V⋆(st) and not V⋆(st+1). Applied to state s ¼ (2, 3) in Fig. 10.8, this
+means
+
+        pH ð2; 3Þ ¼      argmax ½rðs; aÞ þ cV H ðdðs; aÞÞ
+                      a2fleft;right;upg
+
+                  ¼ argmax f1 þ 0:9  2:66; 1 þ 0:9  4:05; 0 þ 0:9  3:28g
+                      fleft;right;upg
+
+                  ¼ argmax f3:39; 2:65; 2:95g ¼ left.
+                      fleft;right;upg
+
+
+
+   In (10.7) on page 296 we see that the agent in state st must know the immediate
+reward rt and the successor state st+1 ¼ d(st, at) to choose the optimal action at. It
+must also have a model of the functions r and d. Since this is not the case for many
+practical applications, algorithms are needed which can also work without
+knowledge of r and d. Section 10.6 is dedicated to such an algorithm.
+
+
+[PAGE 309]
+298                                                               10   Reinforcement Learning
+
+
+10.5     A Learning Walking Robot and Its Simulation
+
+A graphical user interface for simple experiments with reinforcement learning is
+shown in Fig. 10.9 [TEF09]. The user can observe reinforcement learning for
+differently sized two-dimensional state spaces. For better generalization, back-
+propagation networks are used to save the state (see Sect. 10.8). The feedback
+editor shown at the bottom right, with which the user can manually supply feedback
+about the environment, is especially interesting for experiments. Not shown is the
+menu for setting up the parameters for value iteration and backpropagation learning.
+
+
+
+
+Fig. 10.9 Four different windows of the walking robot simulator
+
+
+[PAGE 310]
+10.5   A Learning Walking Robot and Its Simulation                                   299
+
+    Besides the simulation, two small, real crawling robots with the same
+two-dimensional discrete state space were developed speciﬁcally for teach-
+ing [TEF09].2 The two robots are shown in Fig. 10.10. Each moves with a servo
+actuator. The servos are controlled by a microcontroller or through a wireless
+interface directly from a PC. Using simulation software, the feedback matrix of the
+robot can be visualized on the PC. With this saved feedback, a policy can be trained
+on the PC (which computes faster), then loaded again into the robot and executed.
+However, the robot can also learn autonomously. For a state space of size 5  5 this
+takes about 30 seconds.
+    It is interesting to observe the difference between the simulation and the “real”
+robot. In contrast to the simulation, the crawler learns policies in which it never lifts
+its arm from the ground, but nonetheless moves forward very efﬁciently. The reason
+for this is that, depending on the surface of the underground, the tip of the “un-
+derarm” can grip the ground during backward movement, but slides through during
+forward movement. This effect is very sensibly perceived through the distance
+measuring sensors and evaluated accordingly during learning.
+    The robot’s adaptivity results in surprising effects. For example, we can observe
+how the crawler, despite a defective servo which slips at a certain angle,
+nonetheless learns to walk (more like hobbling). It is even capable of adapting to
+changed situations by changing policies. A thoroughly desirable effect is the ability,
+given differently smooth surfaces (for example, different rough carpets) to learn an
+optimal policy for each. It also turns out that the real robot is indeed very adaptable
+given a small state space of size 5  5.
+    The reader may (lacking a real robot) model various surfaces or servo defects by
+varying feedback values and then observing the resulting policies (Exercise 10.3 on
+page 311).
+
+
+
+
+Fig. 10.10 Two versions of the crawling robot
+
+
+
+
+2
+ Further information and related sources about crawling robots are available through
+www.hs-weingarten.de/*ertel/kibuch.
+
+
+[PAGE 311]
+300                                                                                     10   Reinforcement Learning
+
+
+10.6     Q-Learning
+
+A policy based on evaluation of possible successor states is clearly not useable if
+the agent does not have a model of the world, that is, when it does not know which
+state a possible action leads to. In most realistic applications the agent cannot resort
+to such a model of the world. For example, a robot which is supposed to grasp
+complex objects cannot predict whether the object will be securely held in its grip
+after a gripping action, or whether it will remain in place.
+    If there is no model of the world, an evaluation of an action at carried out in state
+st is needed even if it is still unknown where this action leads to. Thus we now work
+with an evaluation function Q(st, at) for states with their associated actions. With
+this function, the choice of the optimal action is made by the rule
+
+                                                pH ðsÞ ¼ argmax Qðs; aÞ:                                         ð10:9Þ
+                                                                      a
+
+To deﬁne the evaluation function we again use stepwise discounting of the eval-
+uation for state-action pairs which occur further into the future, just as in (10.1) on
+page 292. We thus want to maximize rt + crt+1+ c2rt+2+ ⋅ ⋅ ⋅. Therefore, to evaluate
+action at in state st we deﬁne in analogy to (10.4) on page 295:
+
+ Qðst ; at Þ ¼        max ðrðst ; at Þ þ crðst þ 1 ; at þ 1 Þ þ c2 rðst þ 2 ; at þ 2 Þ þ   Þ: ð10:10Þ
+                 at þ 1 ;at þ 2 ;...
+
+
+Analogously to the approach for value iteration, we bring this equation into a
+simple recursive form by
+                                                                                             
+      Qðst ; at Þ ¼ max r ðst ; at Þ þ crðst þ 1 ; at þ 1 Þ þ c2 r ðst þ 2 ; at þ 2 Þ þ   
+                          at þ 1 ;at þ 2 ;...
+
+                    ¼ r ðst ; at Þ þ c               max ðrðst þ 1 ; at þ 1 Þ þ cr ðst þ 2 ; at þ 2 Þ þ   Þ
+                                                at þ 1 ;at þ 2 ;...
+
+                    ¼ r ðst ; at Þ þ c maxðr ðst þ 1 ; at þ 1 Þ þ c maxðr ðst þ 2 ; at þ 2 Þ þ   ÞÞ
+                                                at þ 1                         at þ 2
+
+                    ¼ r ðst ; at Þ þ c max Qðst þ 1 ; at þ 1 Þ
+                                                at þ 1
+
+                    ¼ r ðst ; at Þ þ c max Qðdðst ; at Þ; at þ 1 Þ
+                                                at þ 1
+
+                    ¼ r ðs; aÞ þ c max
+                                    0
+                                       Qðdðs; aÞ; a0 Þ:                                                      ð10:11Þ
+                                                a
+
+
+    What then is the advantage compared to value iteration? The old equation is only
+slightly rewritten, but this turns out to be exactly the right approach to a new algo-
+rithm. Instead of saving V⋆, now the function Q is saved, and the agent can choose its
+actions from the functions d and r without a model of the world. We still do not have
+a process, however, which can learn Q directly, that is, without knowledge of V H .
+    From the recursive formulation of Q(s, a), an iteration algorithm for determining
+                                                                             ^ aÞ for
+Q(s, a) can be derived in a straightforward manner. We initialize a table Qðs;
+all states arbitrarily, for example with zeroes, and iteratively carry out
+
+
+[PAGE 312]
+10.6   Q-Learning                                                                   301
+
+
+
+                    Q-L EARNING()
+                    For all s ∈ S, a ∈ A
+                       Q̂(s, a) = 0 (or randomly)
+                    Repeat
+                       Select (e.g. randomly) a state s
+                       Repeat
+                            Select an action a and carry it out
+                            Obtain reward r and new state s
+                            Q̂(s, a) := r(s, a) + γ maxa Q̂(s , a )
+                            s := s
+                       Until s is an ending state Or time limit reached
+                    Until Q̂ converges
+
+
+Fig. 10.11 The algorithm for Q-learning
+
+                         ^ aÞ ¼ rðs; aÞ þ c max Qðdðs;
+                         Qðs;                0
+                                                ^      aÞ; a0 Þ:                ð10:12Þ
+                                                a
+
+
+It remains to note that we do not know the functions r and d. We solve this problem
+quite pragmatically by letting the agent in its environment in state s carry out
+action a. The successor state is then clearly d(s, a) and the agent receives its reward
+from the environment. The algorithm shown in Fig. 10.11 implements this algo-
+rithm for Q-learning.
+    The application of the algorithm to Example 10.1 on page 289 with c ¼ 0.9 and
+nx ¼ 3, ny ¼ 2 (that is, in a 2  3 grid) is shown in Fig. 10.12 on page 302 as an
+example. In the ﬁrst picture, all Q values are initialized to zero. In the second
+picture, after the ﬁrst action sequence, the four r values which are not equal to zero
+become visible as Q values. In the last picture, the learned optimal policy is given.
+The following theorem, whose proof is found in [Mit97], shows that this algorithm
+converges not just in the example, but in general.
+
+   Theorem 10.1 Let a deterministic MDP with limited immediate reward
+   r(s, a) be given. Equation (10.12) with 0  c < 1 is used for learning. Let
+   Q                           ^ aÞ after n updates. If each state-action pair is
+   ^ n ðs; aÞ be the value for Qðs;
+   visited inﬁnitely often, then ^
+                                 Qn ðs; aÞ converges to Q(s, a) for all valuess and a
+   for n ! ∞.
+
+Proof Since each state-action transition occurs inﬁnitely often, we look at suc-
+cessive time intervals with the property that, in every interval, all state-action
+transitions occur at least once. We now show that the maximum error for all
+entries in the Q^ table is reduced by at least the factor c in each of these
+intervals. Let

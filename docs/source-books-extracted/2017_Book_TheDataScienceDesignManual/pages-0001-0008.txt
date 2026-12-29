@@ -1,0 +1,224 @@
+[PAGE 1]
+ TEXTS IN COMPUTER SCIENCE
+
+
+          THE
+Data Science Design
+     MANUAL
+
+
+
+
+   Steven S. Skiena
+
+        123
+
+
+[PAGE 2]
+Texts in Computer Science
+
+Series editors
+David Gries
+Orit Hazzan
+Fred B. Schneider
+
+
+[PAGE 3]
+More information about this series at http://www.springer.com/series/3191
+
+
+[PAGE 4]
+Steven S. Skiena
+
+
+
+
+The Data Science Design
+Manual
+
+
+
+
+123
+
+
+[PAGE 5]
+Steven S. Skiena
+Computer Science Department
+Stony Brook University
+Stony Brook, NY
+USA
+
+
+
+
+ISSN 1868-0941                      ISSN 1868-095X (electronic)
+Texts in Computer Science
+ISBN 978-3-319-55443-3              ISBN 978-3-319-55444-0 (eBook)
+https://doi.org/10.1007/978-3-319-55444-0
+
+Library of Congress Control Number: 2017943201
+
+This book was advertised with a copyright holder in the name of the publisher in error, whereas
+the author(s) holds the copyright.
+
+© The Author(s) 2017
+This work is subject to copyright. All rights are reserved by the Publisher, whether the whole or
+part of the material is concerned, speciﬁcally the rights of translation, reprinting, reuse of
+illustrations, recitation, broadcasting, reproduction on microﬁlms or in any other physical way,
+and transmission or information storage and retrieval, electronic adaptation, computer software,
+or by similar or dissimilar methodology now known or hereafter developed.
+The use of general descriptive names, registered names, trademarks, service marks, etc. in this
+publication does not imply, even in the absence of a speciﬁc statement, that such names are
+exempt from the relevant protective laws and regulations and therefore free for general use.
+The publisher, the authors and the editors are safe to assume that the advice and information in
+this book are believed to be true and accurate at the date of publication. Neither the publisher nor
+the authors or the editors give a warranty, express or implied, with respect to the material
+contained herein or for any errors or omissions that may have been made. The publisher remains
+neutral with regard to jurisdictional claims in published maps and institutional afﬁliations.
+
+Printed on acid-free paper
+
+This Springer imprint is published by Springer Nature
+The registered company is Springer International Publishing AG
+The registered company address is: Gewerbestrasse 11, 6330 Cham, Switzerland
+
+
+[PAGE 6]
+Preface
+
+Making sense of the world around us requires obtaining and analyzing data from
+our environment. Several technology trends have recently collided, providing
+new opportunities to apply our data analysis savvy to greater challenges than
+ever before.
+    Computer storage capacity has increased exponentially; indeed remembering
+has become so cheap that it is almost impossible to get computer systems to for-
+get. Sensing devices increasingly monitor everything that can be observed: video
+streams, social media interactions, and the position of anything that moves.
+Cloud computing enables us to harness the power of massive numbers of ma-
+chines to manipulate this data. Indeed, hundreds of computers are summoned
+each time you do a Google search, scrutinizing all of your previous activity just
+to decide which is the best ad to show you next.
+    The result of all this has been the birth of data science, a new field devoted
+to maximizing value from vast collections of information. As a discipline, data
+science sits somewhere at the intersection of statistics, computer science, and
+machine learning, but it is building a distinct heft and character of its own.
+This book serves as an introduction to data science, focusing on the skills and
+principles needed to build systems for collecting, analyzing, and interpreting
+data.
+    My professional experience as a researcher and instructor convinces me that
+one major challenge of data science is that it is considerably more subtle than it
+looks. Any student who has ever computed their grade point average (GPA) can
+be said to have done rudimentary statistics, just as drawing a simple scatter plot
+lets you add experience in data visualization to your resume. But meaningfully
+analyzing and interpreting data requires both technical expertise and wisdom.
+That so many people do these basics so badly provides my inspiration for writing
+this book.
+
+To the Reader
+I have been gratified by the warm reception that my book The Algorithm Design
+Manual [Ski08] has received since its initial publication in 1997. It has been
+recognized as a unique guide to using algorithmic techniques to solve problems
+that often arise in practice. The book you are holding covers very different
+material, but with the same motivation.
+
+                                        v
+
+
+[PAGE 7]
+vi
+
+   In particular, here I stress the following basic principles as fundamental to
+becoming a good data scientist:
+     • Valuing doing the simple things right: Data science isn’t rocket science.
+       Students and practitioners often get lost in technological space, pursuing
+       the most advanced machine learning methods, the newest open source
+       software libraries, or the glitziest visualization techniques. However, the
+       heart of data science lies in doing the simple things right: understanding
+       the application domain, cleaning and integrating relevant data sources,
+       and presenting your results clearly to others.
+       Simple doesn’t mean easy, however. Indeed it takes considerable insight
+       and experience to ask the right questions, and sense whether you are mov-
+       ing toward correct answers and actionable insights. I resist the temptation
+       to drill deeply into clean, technical material here just because it is teach-
+       able. There are plenty of other books which will cover the intricacies of
+       machine learning algorithms or statistical hypothesis testing. My mission
+       here is to lay the groundwork of what really matters in analyzing data.
+     • Developing mathematical intuition: Data science rests on a foundation of
+       mathematics, particularly statistics and linear algebra. It is important to
+       understand this material on an intuitive level: why these concepts were
+       developed, how they are useful, and when they work best. I illustrate
+       operations in linear algebra by presenting pictures of what happens to
+       matrices when you manipulate them, and statistical concepts by exam-
+       ples and reducto ad absurdum arguments. My goal here is transplanting
+       intuition into the reader.
+       But I strive to minimize the amount of formal mathematics used in pre-
+       senting this material. Indeed, I will present exactly one formal proof in
+       this book, an incorrect proof where the associated theorem is obviously
+       false. The moral here is not that mathematical rigor doesn’t matter, be-
+       cause of course it does, but that genuine rigor is impossible until after
+       there is comprehension.
+     • Think like a computer scientist, but act like a statistician: Data science
+       provides an umbrella linking computer scientists, statisticians, and domain
+       specialists. But each community has its own distinct styles of thinking and
+       action, which gets stamped into the souls of its members.
+       In this book, I emphasize approaches which come most naturally to com-
+       puter scientists, particularly the algorithmic manipulation of data, the use
+       of machine learning, and the mastery of scale. But I also seek to transmit
+       the core values of statistical reasoning: the need to understand the appli-
+       cation domain, proper appreciation of the small, the quest for significance,
+       and a hunger for exploration.
+       No discipline has a monopoly on the truth. The best data scientists incor-
+       porate tools from multiple areas, and this book strives to be a relatively
+       neutral ground where rival philosophies can come to reason together.
+
+
+[PAGE 8]
+                                                                                   vii
+
+   Equally important is what you will not find in this book. I do not emphasize
+any particular language or suite of data analysis tools. Instead, this book pro-
+vides a high-level discussion of important design principles. I seek to operate at
+a conceptual level more than a technical one. The goal of this manual is to get
+you going in the right direction as quickly as possible, with whatever software
+tools you find most accessible.
+
+
+To the Instructor
+This book covers enough material for an “Introduction to Data Science” course
+at the undergraduate or early graduate student levels. I hope that the reader
+has completed the equivalent of at least one programming course and has a bit
+of prior exposure to probability and statistics, but more is always better than
+less.
+    I have made a full set of lecture slides for teaching this course available online
+at http://www.data-manual.com. Data resources for projects and assignments
+are also available there to aid the instructor. Further, I make available online
+video lectures using these slides to teach a full-semester data science course. Let
+me help teach your class, through the magic of the web!
+    Pedagogical features of this book include:
+
+   • War Stories: To provide a better perspective on how data science tech-
+     niques apply to the real world, I include a collection of “war stories,” or
+     tales from our experience with real problems. The moral of these stories is
+     that these methods are not just theory, but important tools to be pulled
+     out and used as needed.
+
+   • False Starts: Most textbooks present methods as a fait accompli, ob-
+     scuring the ideas involved in designing them, and the subtle reasons why
+     other approaches fail. The war stories illustrate my reasoning process on
+     certain applied problems, but I weave such coverage into the core material
+     as well.
+
+   • Take-Home Lessons: Highlighted “take-home” lesson boxes scattered
+     through each chapter emphasize the big-picture concepts to learn from
+     each chapter.
+
+   • Homework Problems:        I provide a wide range of exercises for home-
+     work and self-study. Many are traditional exam-style problems, but there
+     are also larger-scale implementation challenges and smaller-scale inter-
+     view questions, reflecting the questions students might encounter when
+     searching for a job. Degree of difficulty ratings have been assigned to all
+     problems.
+      In lieu of an answer key, a Solution Wiki has been set up, where solutions to
+      all even numbered problems will be solicited by crowdsourcing. A similar
+      system with my Algorithm Design Manual produced coherent solutions,

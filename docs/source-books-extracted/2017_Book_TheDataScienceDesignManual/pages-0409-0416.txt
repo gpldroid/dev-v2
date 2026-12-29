@@ -1,0 +1,398 @@
+[PAGE 409]
+12.2. WAR STORY: INFRASTRUCTURE MATTERS                                       395
+
+   • Velocity: Collecting data from ambient sources implies that the system is
+     live, meaning it is always on, always collecting data. In contrast, the data
+     sets we have studied to date have generally been dead, meaning collected
+     once and stuffed into a file for later analysis.
+     Live data means that infrastructures must be built for collecting, index-
+     ing, accessing, and visualizing the results, typically through a dashboard
+     system. Live data means that consumers want real-time access to the
+     latest results, through graphs, charts, and APIs.
+     Depending upon the industry, real-time access may involve updating the
+     state of the database within seconds or even milliseconds of actual events.
+     In particular, the financial systems associated with high-frequency trading
+     demand immediate access to the latest information. You are in a race
+     against the other guy, and you profit only if you win.
+     Data velocity is perhaps the place where data science differs most substan-
+     tially from classical statistics. It is what stokes the demand for advanced
+     system architectures, which require engineers who build for scale using the
+     latest technologies.
+
+    The management set sometimes defines a fourth V: veracity, a measure for
+how much we trust the underlying data. Here we are faced with the problem
+of eliminating spam and other artifacts resulting from the collection process,
+beyond the level of normal cleaning.
+
+
+12.2      War Story: Infrastructure Matters
+I should have recognized the depth of Mikhail’s distress the instant he lifted his
+eyebrow at me.
+    My Ph.D. student Mikhail Bautin is perhaps the best programmer I have
+ever seen. Or you have ever seen, probably. Indeed, he finished in 1st place at
+the 12th International Olympiad in Informatics with a perfect score, marking
+him as the best high school-level programmer in the world that year.
+    At this point, our Lydia news analysis project had a substantial infrastruc-
+ture, running on a bunch of machines. Text spidered from news sources around
+the world was normalized and passed through a natural language processing
+(NLP) pipeline we had written for English, and the extracted entities and their
+sentiment were identified from the text and stored in a big database. With a
+series of SQL commands this data could be extracted to a format where you
+could display it on a webpage, or run it in a spreadsheet.
+    I wanted us to study the degree to which machine translation preserved
+detectable sentiment. If so, it provided an easy way to generalize our sentiment
+analysis to languages beyond English. It would be low-hanging fruit to stick
+some third-party language translator into our pipeline and see what happened.
+    I thought this was a timely and important study, and indeed, our subsequent
+paper [BVS08] has been cited 155 times as of this writing. So I gave the project
+
+
+[PAGE 410]
+396                        CHAPTER 12. BIG DATA: ACHIEVING SCALE
+
+to my best Ph.D. student, and even offered him the services of a very able mas-
+ters student to help with some of the technical issues. Quietly and obediently,
+he accepted the task. But he did raise his eyebrow at me.
+    Three weeks later he stepped into my office. The infrastructure my lab had
+developed for maintaining the news analysis in our database was old-fashioned
+and crufty. It would not scale. It offended his sense of being. Unless I let him
+rewrite the entire thing from scratch using modern technology, he was leaving
+graduate school immediately. He had used his spare time during these three
+weeks to secure a very lucrative job offer from a world-class hedge fund, and
+was stopping by to say farewell.
+    I can be a very reasonable man, once things are stated plainly enough. Yes,
+his dissertation could be on such an infrastructure. He turned around and
+immediately got down to work.
+    The first thing that had to go was the central MYSQL database where all
+our news and sentiment references were stored. It was a bottleneck. It could not
+be distributed across a cluster of machines. He was going to store everything in
+a distributed file system (HDFS) so that there was no single bottleneck: reads
+and writes could happen all over our cluster.
+    The second thing that had to go was our jury-rigged approach to coordinat-
+ing the machines in our cluster on their various tasks. It was unreliable. There
+was no error-recovery mechanism. He was going to rewrite all our backend
+processing as MapReduce jobs using Hadoop.
+    The third thing that had to go was the ad hoc file format we used to repre-
+sent news articles and their annotations. It was buggy. There were exceptions
+everywhere. Our parsers often broke on them for stupid reasons. This is why
+G-d had invented XML, to provide a way to rigorously express structured data,
+and efficient off-the-shelf tools to parse it. Any text that passed through his
+code was going to pass an XML validator first. He refused to touch the disease-
+ridden Perl scripts that did our NLP analysis, but isolated this code completely
+enough that the infection could be contained.
+    With so many moving parts, even Mikhail took some time to get his infras-
+tructure right. Replacing our infrastructure meant that we couldn’t advance on
+any other project until it was complete. Whenever I fretted that we couldn’t
+get any experimental analysis done until he was ready, he quietly reminded me
+about the standing offer he had from the hedge fund, and continued right on
+with what he was doing.
+    And of course, Mikhail was right. The scale of what we could do in the lab
+increased ten-fold with the new infrastructure. There was much less downtime,
+and scrambling to restore the database after a power-glitch became a thing of
+the past. The APIs he developed to regulate access to the data powered all our
+application analysis in a convenient and logical way. His infrastructure cleanly
+survived a porting to the Amazon Cloud environment, running every night to
+keep up with the world’s news.
+    The take-home lesson here is that infrastructure matters. Most of this book
+talks about higher-level concepts: statistics, machine learning, visualization –
+and it is easy to get hoity-toity about what is science and what is plumbing.
+
+
+[PAGE 411]
+12.3. ALGORITHMICS FOR BIG DATA                                                 397
+
+But civilization does not run right without effective plumbing. Infrastructures
+that are clean, efficient, scalable, and maintainable, built using modern software
+technologies, are essential to effective data science. Operations that reduce tech-
+nical debt like refactoring, and upgrading libraries/tools to currently supported
+versions are not no-ops or procrastinating, but the key to making it easier to do
+the stuff you really want to do.
+
+
+12.3      Algorithmics for Big Data
+Big data requires efficient algorithms to work on it. In this section, we will delve
+briefly into the basic algorithmic issues associated with big data: asymptotic
+complexity, hashing, and streaming models to optimize I/O performance in large
+data files.
+    I do not have the time or space here to provide a comprehensive introduction
+to the design and analysis of combinatorial algorithms. However, I can confi-
+dently recommend The Algorithm Design Manual [Ski08] as an excellent book
+on these matters, if you happen to be looking for one.
+
+12.3.1     Big Oh Analysis
+Traditional algorithm analysis is based on an abstract computer called the Ran-
+dom Access Machine or RAM. On such a model:
+
+   • Each simple operation takes exactly one step.
+   • Each memory operation takes exactly one step.
+
+Hence counting up the operations performed over the course of the algorithm
+gives its running time.
+    Generally speaking, the number of operations performed by any algorithm
+is a function of the size of the input n: a matrix with n rows, a text with n
+words, a point set with n points. Algorithm analysis is the process of estimating
+or bounding the number of steps the algorithm takes as a function of n.
+    For algorithms defined by for-loops, such analysis is fairly straightforward.
+The depth of the nesting of these loops defines the complexity of the algorithm.
+A single loop from 1 to n defines a linear-time or O(n) algorithm, while two
+nested loops defines a quadratic-time or O(n2 ) algorithm. Two sequential for-
+loops that do not nest are still linear, because n + n = 2n steps are used instead
+of n × n = n2 such operations.
+    Examples of basic loop-structure algorithms include:
+
+   • Find the nearest neighbor of point p: We need to compare p against
+     all n points in a given array a. The distance computation between p
+     and point a[i] requires subtracting and squaring d terms, where d is the
+     dimensionality of p. Looping through all n points and keeping track of
+     the closest point takes O(d · n) time. Since d is typically small enough to
+     be thought of as a constant, this is considered a linear-time algorithm.
+
+
+[PAGE 412]
+398                           CHAPTER 12. BIG DATA: ACHIEVING SCALE
+
+      • The closest pair of points in a set: We need to compare every point a[i]
+        against every other point a[j], where 1 ≤ i 6= j ≤ n. By the reasoning
+        above, this takes O(d · n2 ) time, and would be considered a quadratic-time
+        algorithm.
+
+      • Matrix multiplication: Multiplying an x × y matrix times a y × z matrix
+        results in an x × z matrix, where each of the x · z terms is the dot product
+        of two y-length vectors:
+
+                      C = numpy.zeros((x, z))
+
+                      for i in range(0,x-1):
+                          for j in range(0, z-1):
+                              for k in range(0, y-1):
+                                  C[i][j] += A[i][k] * B[k][j]
+
+        This algorithm takes x · y · z steps. If n = max(x, y, z), then this takes at
+        most O(n3 ) steps, and would be considered a cubic-time algorithm.
+
+   For algorithms which are defined by conditional while loops or recursion,
+the analysis often requires more sophistication. Examples, with very concise
+explanations, include:
+
+      • Adding two numbers: Very simple operations might have no conditionals,
+        like adding two numbers together. There is no real value of n here, only
+        two, so this takes constant time or O(1).
+
+      • Binary search: We seek to locate a given search key k in a sorted ar-
+        ray A, containing n items. Think about searching for a name in the
+        telephone book. We compare k against the middle element A[n/2], and
+        decide whether what we are looking for lies in the top half or the bottom
+        half. The number of halvings until we get down to 1 is log 2 (n), as we
+        discussed in Section 2.4. Thus binary search runs in O(log n) time.
+
+      • Mergesort: Two sorted lists with a total of n items can be merged into
+        a single sorted list in linear time: take out the smaller of the two head
+        elements as first in sorted order, and repeat. Mergesort splits the n ele-
+        ments into two halves, sorts each, and then merges them. The number of
+        halvings until we get down to 1 is again log2 (n) (do see Section 2.4), and
+        merging all elements at all levels yields an O(n log n) sorting algorithm.
+
+    This was a very fast algorithmic review, perhaps too quick for comprehen-
+sion, but it did manage to provide representatives of six different algorithm
+complexity classes. These complexity functions define a spectrum from fastest
+to slowest, defined by the following ordering:
+
+             O(1)  O(log n)  O(n)  O(n log n)  O(n2 )  O(n3 ).
+
+
+[PAGE 413]
+12.3. ALGORITHMICS FOR BIG DATA                                               399
+
+ Take-Home Lesson: Algorithms running on big data sets must be linear or
+ near-linear, perhaps O(n log n). Quadratic algorithms become impossible to
+ contemplate for n > 10, 000.
+
+
+
+12.3.2     Hashing
+Hashing is a technique which can often turn quadratic algorithms into linear-
+time algorithms, making them tractable for dealing with the scale of data we
+hope to work with.
+    We first discussed hash functions in the context of locality-sensitive hashing
+(LSH) in Section 10.2.4. A hash function h takes an object x and maps it to a
+specific integer h(x). The key idea is that whenever x = y, then h(x) = h(y).
+Thus we can use h(x) as an integer to index an array, and collect all similar
+objects in the same place. Different items are usually mapped to different places,
+assuming a well-designed hash function, but there are no guarantees.
+    Objects that we seek to hash are often sequences of simpler elements. For
+example, files or text strings are just sequences of elementary characters. These
+elementary components usually have a natural mapping to numbers: character
+codes like Unicode by definition map symbols to numbers, for example. The
+first step to hash x is to represent it as a sequence of such numbers, with no
+loss of information. Let us assume each of the n = |S| character numbers of x
+are integers between 0 and α − 1.
+    Turning the vector of numbers into a single representative number is the job
+of the hash function h(x). A good way to do this is to think of the vector as a
+base-α number, so
+                                 n−1
+                                 X
+                         h(x) =      αn−(i+1) xi (mod m).
+                                i=0
+
+The mod function (x mod m) returns the remainder of x divided by m, and so
+yields a number between 0 and m − 1. This n-digit, base-α number is doomed
+to be huge, so taking the remainder gives us a way to get a representative code
+of modest size. The principle here is the same as a roulette wheel for gambling:
+the ball’s long path around the wheel ultimately ends in one of m = 38 slots, as
+determined by the remainder of the path length divided by the circumference
+of the wheel.
+    Such hash functions are amazingly useful things. Major applications include:
+
+   • Dictionary maintenance: A hash table is an array-based data structure
+     using h(x) to define the position of object x, coupled with an appropriate
+     collision-resolution method. Properly implemented, such hash tables yield
+     constant time (or O(1)) search times in practice.
+     This is much better than binary search, and hence hash tables are widely
+     used in practice. Indeed, Python uses hashing below the hood to link
+     variable names to the values they store. Hashing is also the fundamental
+
+
+[PAGE 414]
+400                            CHAPTER 12. BIG DATA: ACHIEVING SCALE
+
+        idea behind distributed computing systems like MapReduce, which will be
+        discussed in Section 12.6.
+      • Frequency counting:     A common task in analyzing logs is tabulating
+        the frequencies of given events, such as word counts or page hits. The
+        fastest/easiest approach is to set up a hash table with event types as the
+        key, and increment the associated counter for each new event. Properly
+        implemented, this algorithm is linear in the total number of events being
+        analyzed.
+      • Duplicate removal: An important data cleaning chore is identifying du-
+        plicate records in a data stream and removing them. Perhaps these are
+        all the email addresses we have of our customers, and want to make sure
+        we only spam each of them once. Alternately, we may seek to construct
+        the complete vocabulary of a given language from large volumes of text.
+        The basic algorithm is simple. For each item in the stream, check whether
+        it is already in the hash table. If not insert it, if so ignore it. Properly im-
+        plemented, this algorithm takes time linear in the total number of records
+        being analyzed.
+      • Canonization: Often the same object can be referred to by multiple differ-
+        ent names. Vocabulary words are generally case-insensitive, meaning that
+        “The” is equivalent to “the.” Determining the vocabulary of a language
+        requires unifying alternate forms, mapping them to a single key.
+        This process of constructing a canonical representation can be interpreted
+        as hashing. Generally speaking, this requires a domain-specific simplifi-
+        cation function doing such things as reduction to lower case, white space
+        removal, stop word elimination, and abbreviation expansion. These canon-
+        ical keys can then be hashed, using conventional hash functions.
+      • Cryptographic hashing: By constructing concise and uninvertible repre-
+        sentations, hashing can be used to monitor and constrain human behavior.
+        How can you prove that an input file remains unchanged since you last
+        analyzed it? Construct a hash code or checksum for the file when you
+        worked on it, and save this code for comparison with the file hash at any
+        point in the future. They will be the same if the file is unchanged, and
+        almost surely differ if any alterations have occurred.
+        Suppose you want to commit to a bid on a specific item, but not reveal
+        the actual price you will pay until all bids are in. Hash your bid us-
+        ing a given cryptographic hash function, and submit the resulting hash
+        code. After the deadline, send your bid in again, this time without en-
+        cryption. Any suspicious mind can hash your now open bid, and confirm
+        the value matches your previously submitted hash code. The key is that
+        it be difficult to produce collisions with the given hash function, meaning
+        you cannot readily construct another message which will hash to the same
+        code. Otherwise you could submit the second message instead of the first,
+        changing your bid after the deadline.
+
+
+[PAGE 415]
+12.3. ALGORITHMICS FOR BIG DATA                                              401
+
+12.3.3     Exploiting the Storage Hierarchy
+Big data algorithms are often storage-bound or bandwidth-bound rather than
+compute-bound. This means that the cost of waiting around for data to arrive
+where it is needed exceeds that of algorithmically manipulating it to get the
+desired results. It still takes half an hour to just to read 1 terabyte of data
+from a modern disk. Achieving good performance can rest more on smart data
+management than sophisticated algorithmics.
+    To be available for analysis, data must be stored somewhere in a computing
+system. There are several possible types of devices to put it on, which differ
+greatly in speed, capacity, and latency. The performance differences between
+different levels of the storage hierarchy is so enormous that we cannot ignore it
+in our abstraction of the RAM machine. Indeed, the ratio of the access speed
+from disk to cache memory is roughly the same (106 ) as the speed of a tortoise
+to the exit velocity of the earth!
+    The major levels of the storage hierarchy are:
+   • Cache memory: Modern computer architectures feature a complex sys-
+     tem of registers and caches to store working copies of the data actively
+     being used. Some of this is used for prefetching: grabbing larger blocks of
+     data around memory locations which have been recently accessed, in antic-
+     ipation of them being needed later. Cache sizes are typically measured in
+     megabytes, with access times between five and one hundred times faster
+     than main memory. This performance makes it very advantageous for
+     computations to exploit locality, to use particular data items intensively
+     in concentrated bursts, rather than intermittently over a long computa-
+     tion.
+   • Main memory: This is what holds the general state of the computation,
+     and where large data structures are hosted and maintained. Main memory
+     is generally measured in gigabytes, and runs hundreds to thousands of
+     times faster than disk storage. To the greatest extent possible, we need
+     data structures that fit into main memory and avoid the paging behavior
+     of virtual memory.
+   • Main memory on another machine: Latency times on a local area net-
+     work run into the low-order milliseconds, making it generally faster than
+     secondary storage devices like disks. This means that distributed data
+     structures like hash tables can be meaningfully maintained across net-
+     works of machines, but with access times that can be hundreds of times
+     slower than main memory.
+   • Disk storage: Secondary storage devices can be measured in terabytes,
+     providing the capacity that enables big data to get big. Physical devices
+     like spinning disks take considerable time to move the read head to the
+     position where the data is. Once there, it is relatively quick to read a
+     large block of data. This motivates pre-fetching, copying large chunks of
+     files into memory under the assumption that they will be needed later.
+
+
+[PAGE 416]
+402                           CHAPTER 12. BIG DATA: ACHIEVING SCALE
+
+   Latency issues generally act like a volume discount: we pay a lot for the first
+item we access, but then get a bunch more very cheaply. We need to organize
+our computations to take advantage of this, using techniques like:
+
+      • Process files and data structures in streams: It is important to access
+        files and data structures sequentially whenever possible, to exploit pre-
+        fetching. This means arrays are better than linked structures, because
+        logically-neighboring elements sit near each other on the storage device.
+        It means making entire passes over data files that read each item once, and
+        then perform all necessary computations with it before moving on. Much
+        of the advantage of sorting data is that we can jump to the appropriate
+        location in question. Realize that such random access is expensive: think
+        sweeping instead of searching.
+
+      • Think big files instead of directories: One can organize a corpus of doc-
+        uments such that each is in its own file. This is logical for humans but
+        slow for machines, when there are millions of tiny files. Much better is to
+        organize them in one large file to efficiently sweep through all examples,
+        instead of requiring a separate disk access for each one.
+
+      • Packing data concisely: The cost of decompressing data being held in
+        main memory is generally much smaller than the extra transfer costs for
+        larger files. This is an argument that it pays to represent large data files
+        concisely whenever you can. This might mean explicit file compression
+        schemes, with small enough file sizes so that they can be expanded in
+        memory.
+        It does mean designing file formats and data structures to be concisely
+        encoded. Consider representing DNA sequences, which are long strings
+        on a four-letter alphabet. Each letter/base can be represented in 2 bits,
+        meaning that four bases can be represented in a single 8-bit byte and
+        thirty-two bases in a 64-bit word. Such data-size reductions can greatly
+        reduce transfer times, and are worth the computational effort to pack and
+        unpack.
+        We have previously touted the importance of readability in file formats
+        in Section 3.1.2, and hold to that opinion here. Minor size reductions are
+        likely not worth the loss of readability or ease of parsing. But cutting a
+        file size in half is equivalent to doubling your transfer rate, which may
+        matter in a big data environment.
+
+12.3.4       Streaming and Single-Pass Algorithms
+Data is not necessarily stored forever. Or even at all. In applications with a
+very high volume of updates and activity, it may pay to compute statistics on
+the fly as the data emerges so we can then throw the original away.
+   In a streaming or single-pass algorithm, we get only one chance to view each
+element of the input. We can assume some memory, but not enough to store the

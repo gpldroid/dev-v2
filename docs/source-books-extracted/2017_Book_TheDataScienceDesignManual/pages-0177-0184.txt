@@ -1,0 +1,402 @@
+[PAGE 177]
+6.1. EXPLORATORY DATA ANALYSIS                                                161
+
+
+
+
+Figure 6.3: Plots of the Ascombe quartet. These data sets are all dramatically
+different, even though they have identical summary statistics.
+
+
+   • Publication/presentation quality charts: Just because Excel is very pop-
+     ular does not mean it produces the best possible graphs/plots. The best
+     visualizations are an interaction between scientist and software, taking full
+     advantage of the flexibility of a tool to maximize the information content
+     of the graphic.
+     Plotting libraries like MatPlotLib or Gnuplot support a host of options
+     enabling your graph to look exactly like you want it to. The statistical lan-
+     guage R has a very extensive library of data visualizations. Look through
+     catalogs of the plot types supported by your favorite library, to help you
+     find the best representation for your data.
+
+   • Interactive visualization for external applications: Building dashboards
+     that facilitate user interaction with proprietary data sets is a typical task
+     for data science-oriented software engineers. The typical mission here is
+     to build tools that support exploratory data analysis for less technically-
+     skilled, more application-oriented personnel.
+     Such systems can be readily built in programming languages like Python,
+     using standard plotting libraries. There is also a class of third-party
+     systems for building dashboards, like Tableau. These systems are pro-
+     grammable at a higher-level than other tools, supporting particular inter-
+     action paradigms and linked-views across distinct views of the data.
+
+
+[PAGE 178]
+162                                          CHAPTER 6. VISUALIZING DATA
+
+
+
+
+Figure 6.4: Which painting do you like better? Forming intelligent preferences
+in art or visualizations depend upon having a distinctive visual aesthetic.
+
+
+6.2        Developing a Visualization Aesthetic
+Sensible appreciation of art or wine requires developing a particular taste or
+aesthetic. It isn’t so much about whether you like something, but figuring out
+why you like it. Art experts talk about the range of a painter’s palate, use of
+light, or the energy/tension of a composition. Wine connoisseurs testify to the
+fragrance, body, acidity, and clarity of their favorite plonk, and how much oak
+or tannin it contains. They always have something better to say than “that
+tastes good.”
+    Distinguishing good/bad visualizations requires developing a design aes-
+thetic, and a vocabulary to talk about data representations. Figure 6.4 presents
+two famous landmarks in Western painting. Which one is better? This question
+is meaningless without a sense of aesthetics and a vocabulary to describe it.
+    My visual aesthetic and vocabulary is largely derived from the books of
+Edward Tufte [Tuf83, Tuf90, Tuf97]. He is an artist: indeed I once got to meet
+him at his former art gallery across from Chelsea Piers in Manhattan. He has
+thought long and hard about what makes a chart or graph informative and
+beautiful, basing a design aesthetic on the following principles:
+
+      • Maximize data-ink ratio: Your visualization is supposed to show off your
+        data. So why is so much of what you see in charts the background grids,
+        shading, and tic-marks?
+      • Minimize the lie factor: As a scientist, your data should reveal the truth,
+        ideally the truth you want to see revealed. But are you being honest with
+        your audience, or using graphical devices that mislead them into seeing
+        something that isn’t really there?
+      • Minimize chartjunk: Modern visualization software often adds cool visual
+        effects that have little to do with your data set. Is your graphic interesting
+        because of your data, or in spite of it?
+      • Use proper scales and clear labeling: Accurate interpretation of data de-
+        pends upon non-data elements like scale and labeling. Are your descriptive
+
+
+[PAGE 179]
+6.2. DEVELOPING A VISUALIZATION AESTHETIC                                      163
+
+
+
+
+Figure 6.5: Three-dimensional monoliths casting rendered shadows (l) may look
+impressive. But they really are just chartjunk, which serves to reduce the clarity
+and data-ink ratio from just showing the data (r).
+
+
+      materials optimized for clarity and precision?
+
+   • Make effective use of color: The human eye has the power to discriminate
+     between small gradations in hue and color saturation. Are you using color
+     to highlight important properties of your data, or just to make an artistic
+     statement?
+
+   • Exploit the power of repetition: Arrays of similar graphics with different
+     but related data elements provide a concise and powerful way to enable
+     visual comparisons. Are your chart multiples facilitating comparisons, or
+     merely redundant?
+
+   Each of these principles will be detailed in the subsections below.
+
+6.2.1    Maximizing Data-Ink Ratio
+In any graphic, some of the ink is used to represent the actual underlying data,
+while the rest is employed on graphic effects. Generally speaking, visualizations
+should focus on showing the data itself. We define the data-ink ratio to be:
+
+                                             Data-Ink
+                  Data-Ink Ratio =
+                                     Total ink used in graphic
+
+    Figure 6.5 presents average salary by gender (Bureau of Labor Statistics,
+2015), and helps clarify this notion. Which data representation do you pre-
+fer? The image on the left says “Cool, how did you make those shadows and
+that three-dimensional perspective effect?” The image on the right says “Wow,
+women really are underpaid at all points on the income spectrum. But why is
+the gap smallest for counselors?”
+    Maximizing the data-ink ratio lets the data talk, which is the entire point
+of the visualization exercise in the first place. The flat perspective on the right
+permits a fairer comparison of the heights of the bars, so the males do not look
+
+
+[PAGE 180]
+164                                           CHAPTER 6. VISUALIZING DATA
+
+like pipsqueaks to the women. The colors do a nice job enabling us to compare
+apples-to-apples.
+    There are more extreme ways to increase the data-ink ratio. Why do we
+need bars at all? The same information could be conveyed by plotting a point
+of the appropriate height, and would clearly be an improvement were we plotting
+much more than the eight points shown here. Be aware that less can be more
+in visualizing data.
+
+
+6.2.2       Minimizing the Lie Factor
+A visualization seeks to tell a true story about what the data is saying. The
+baldest form of lie is to fudge your data, but it remains quite possible to report
+your data accurately, yet deliberately mislead your audience about what it is
+saying. Tufte defines the lie factor of a chart as:
+
+                                   (size of an effect in the graphic)
+                    lie factor =
+                                    (size of the effect in the data)
+
+   Graphical integrity requires minimizing this lie factor, by avoiding the tech-
+niques which tend to mislead. Bad practices include:
+
+      • Presenting means without variance: The data values {100, 100, 100, 100, 100}
+        and {200, 0, 100, 200, 0} tell different stories, even though both means are
+        100. If you cannot plot the actual points with the mean, at least show
+        the variance, to make clear the degree to which the mean reflects the
+        distribution.
+
+      • Presenting interpolations without the actual data: Regression lines and
+        fitted curves are effective at communicating trends and simplifying large
+        data sets. But without showing the data points it is based on, it is im-
+        possible to ascertain the quality of the fit.
+
+      • Distortions of scale: The aspect ratio of a figure can have a huge effect on
+        how we interpret what we are seeing. Figure 6.6 presents three renderings
+        of a given financial time series, identical except for the aspect ratio of the
+        chart.
+        In the bottom rendering, the series looks flat: there is nothing to worry
+        about here. On the right, profits have fallen off a cliff: the sky is falling!
+        The left corner plot presents a serious decline, but with signs of an autumn
+        rebound.
+        Which plot is right? People are generally used to seeing plots presented
+        according to the Golden ratio, implying that the width should be about 1.6
+        times the height. Give this shape to them, unless you have well-developed
+        reasons why it is inappropriate. Psychologists inform us that 45 degree
+        lines are the most readily interpretable, so avoid shapes that substantially
+        amplify or mute lines from this objective.
+
+
+[PAGE 181]
+6.2. DEVELOPING A VISUALIZATION AESTHETIC                                                                        165
+
+
+
+        $12k                                                                  $12k
+
+
+        $11k                                                                  $11k
+
+
+        $10k                                                                  $10k
+
+
+         $9k                                                                   $9k
+
+                     Feb         Apr    Jun     Aug         Oct                       Feb         Jun     Oct
+
+        $12k
+
+        $10k
+
+               Jan         Feb    Mar   Apr   May     Jun         Jul   Aug     Sep         Oct     Nov    Dec
+
+
+
+Figure 6.6: Three renderings of the same financial time series. Which most
+accurately represents the situation?
+
+
+   • Eliminating tick labels from numerical axes: Even the worst scale dis-
+     tortions can be completely concealed by not printing numerical reference
+     labels on axes. Only with the numerical scale markings can the actual
+     data values be reconstructed from the plot.
+
+   • Hide the origin point from the plot: The implicit assumption in most
+     graphs is that the range of values on the y-axis goes from zero to ymax . We
+     lose the ability to visually compare magnitudes if the y-range instead goes
+     from ymin −  to ymax . The largest value suddenly looks many times larger
+     than the smallest value, instead of being scaled to the proper proportion.
+     If Figure 6.5 (right) were drawn with a tight y-range [900, 2500], the mes-
+     sage would be that counselors were starving, instead of earning salaries as
+     close to teachers as software developers are to pharmacists. Such decep-
+     tions can be recognized provided the scales are marked on the axis, but
+     are hard to catch.
+
+   Despite Tufte’s formula, the lie factor cannot be computed mechanically,
+because it requires understanding the agenda that is behind the distortion. In
+reading any graph, it is important to know who produced it and why. Under-
+standing their agenda should sensitize you to potentially misleading messages
+encoded in the graphic.
+
+
+6.2.3     Minimizing Chartjunk
+Extraneous visual elements distract from the message the data is trying to tell.
+In an exciting graphic, the data tells the story, not the chartjunk.
+
+
+[PAGE 182]
+166                                                CHAPTER 6. VISUALIZING DATA
+
+
+                   14000
+
+                   12000
+
+                   10000
+
+                    8000
+
+                    6000
+
+                    4000
+
+                    2000
+
+                       0
+                           Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+
+
+
+Figure 6.7: A monthly time series of sales. How can we improve/simplify this
+bar chart time series?
+
+
+    Figure 6.7 presents a monthly time series of sales at a company beginning
+to encounter bad times. The graphic in question is a bar plot, a perfectly sound
+way to represent time series data, and is drawn using conventional, perhaps
+default, options using a reasonable plotting package.
+    But can we simplify this plot by removing elements to make the data stand
+out better? Think about this for a minute before peeking at Figure 6.8, which
+presents a series of four successive simplifications to this chart. The critical
+operations are:
+
+      • Jailbreak your data (upper left): Heavy grids imprison your data, by visu-
+        ally dominating the contents. Often graphs can be improved by removing
+        the grid, or at least lightening it.
+        The potential value of the data grid is that it facilitates more precise
+        interpretation of numerical quantities. Thus grids tend to be most useful
+        on plots with large numbers of values which may need to be accurately
+        quoted. Light grids can adequately manage such tasks.
+
+      • Stop throwing shade (upper right): The colored background here con-
+        tributes nothing to the interpretation of the graphic. Removing it in-
+        creases the data-ink ratio, and makes it less obtrusive.
+
+      • Think outside the box (lower left): The bounding box does not really
+        contribute information, particularly the upper and rightmost boundaries
+        which do not define axes. Take them out, and let more air into your plots.
+
+      • Make missing ink work for you (lower right): The effect of the reference
+        grid can be recovered by removing lines from the bars instead of adding
+        elements. This makes it easier to compare the magnitude of biggest num-
+        bers, by focusing attention on big changes in the relatively small top piece,
+        instead of small changes in the long bar.
+
+
+[PAGE 183]
+6.2. DEVELOPING A VISUALIZATION AESTHETIC                                                                              167
+
+   14000                                                     14000
+
+   12000                                                     12000
+
+   10000                                                     10000
+
+   8000                                                      8000
+
+   6000                                                      6000
+
+   4000                                                      4000
+
+   2000                                                      2000
+
+      0                                                         0
+           Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec           Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+
+
+
+   14000                                                     14000
+
+   12000                                                     12000
+
+   10000                                                     10000
+
+   8000                                                      8000
+
+   6000                                                      6000
+
+   4000                                                      4000
+
+   2000                                                      2000
+
+      0                                                         0
+           Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec           Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+
+
+
+
+Figure 6.8: Four successive simplifications of Figure 6.7, by removing extraneous
+non-data elements.
+
+
+    The architect Mies van der Rohe famously said that “less is more.” Remov-
+ing elements from plots often improves them far more than adding things. Make
+this part of your graphical design philosophy.
+
+6.2.4         Proper Scaling and Labeling
+Deficiencies in scaling and labeling are the primary source of intentional or ac-
+cidental misinformation in graphs. Labels need to report the proper magnitude
+of numbers, and scale needs to show these numbers to the right resolution, in a
+way to facilitate comparison. Generally speaking, data should be scaled so as
+to fill the space allotted to it on the chart.
+    Reasonable people can differ as to whether to scale the axes over the full
+theoretical range of the variable, or cut it down to reflect only the observed
+values. But certain decisions are clearly unreasonable.
+    Figure 6.9 (left) was produced by a student of mine, presenting the cor-
+relation between two variables for almost a hundred languages. Because the
+correlation ranges between [−1, 1], he forced the plot to respect this interval.
+The vast sea of white in this plot captures only the notion that we might have
+done better, by getting the correlation closer to 1.0. But the chart is otherwise
+unreadable.
+    Figure 6.9 (right) presents exactly the same data, but with a truncated scale.
+Now we can see where there are increases in performance as we move from left
+to right, and read off the score for any given language. Previously, the bars
+
+
+[PAGE 184]
+168                                       CHAPTER 6. VISUALIZING DATA
+
+
+
+
+Figure 6.9: Scaling over the maximum possible range (left) is silly when all
+it shows is white space. Better scaling permits more meaningful comparisons
+(right).
+
+
+were so far removed from the labels that it was difficult to make the name–bar
+correspondence at all.
+    The biggest sin of truncated scales comes when you do not show the whole
+of each bar, so the length of the bar no longer reflects the relative value of the
+variable. We show the y = 0 line here, helping the reader to know that each bar
+must be whole. Getting the data out of its prison grid would also have helped.
+
+
+6.2.5    Effective Use of Color and Shading
+Colors are increasingly assumed as part of any graphical communication. In-
+deed, I was pleased to learn that my publisher’s printing costs are now identical
+for color and black-and-white, so you the reader are not paying any more to see
+my color graphics here.
+    Colors play two major roles in charts, namely marking class distinctions and
+encoding numerical values. Representing points of different types, clusters, or
+classes with different colors encodes another layer of information on a conven-
+tional dot plot. This is a great idea when we are trying to establish the extent
+of differences in the data distribution across classes. The most critical thing is
+that the classes be easily distinguishable from each other, by using bold primary
+colors.
+    It is best when the colors are selected to have mnemonic values to link nat-
+urally to the class at hand. Losses should be printed in red ink, environmental
+causes associated with green, nations with their flag colors, and sports teams
+with their jersey colors. Coloring points to represent males as blue and females
+as red offers a subtle clue to help the viewer interpret a scatter plot, as shown
+in Figure 9.17.
+    Selecting colors to represent a numerical scale is a more difficult problem.
+Rainbow color maps are perceptually non-linear, meaning it is not obvious to
+anyone whether purple lies before or after green. Thus while plotting numbers in
+rainbow colors groups similar numbers in similar colors, the relative magnitudes
+are imperceptible without explicitly referencing the color scale. Figure 6.10
+presents several color scales from Python’s MatPlotLib, for comparison.

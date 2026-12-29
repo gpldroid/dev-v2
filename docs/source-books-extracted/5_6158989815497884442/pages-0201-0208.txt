@@ -1,0 +1,400 @@
+[PAGE 201]
+                  it fits in a straight line or in a curved one). Therefore, just as simplicity may create
+                  an unsuitable response (refer to Figure 11-1), it’s also possible to represent the
+                  complexity in data with an overly complex mapping. In such case, the ­problem
+                  with a complex mapping is that it has many terms and parameters — and in some
+                  extreme cases, your algorithm may have more parameters than your data has
+                  examples. Because you must specify all the parameters, the algorithm then starts
+                  memorizing everything in the data — not just the signals but also the ­random
+                  noise, the errors, and all the slightly specific characteristics of your sample.
+
+                  In some cases, it can even just memorize the examples as they are. However,
+                  unless you’re working on a problem with a limited number of simple features with
+                  few distinct values (basically a toy dataset, that is, a dataset with few examples
+                  and features, thus simple to deal with and ideal for examples), you’re highly
+                  unlikely to encounter the same example twice, given the enormous number of
+                  possible combinations of all the available features in the dataset.
+
+                  When memorization happens, you may have the illusion that everything is work-
+                  ing well because your machine learning algorithm seems to have fitted the in-
+                  sample data so well. Instead, problems can quickly become evident when you start
+                  having it work with out-of-sample data and you notice that it produces errors in
+                  its predictions as well as errors that actually change a lot when you relearn from
+                  the same data with a slightly different approach. Overfitting occurs when your
+                  algorithm has learned too much from your data, up to the point of mapping curve
+                  shapes and rules that do not exist, as shown in Figure 11-2. Any slight change in
+                  the procedure or in the training data produces erratic predictions.
+
+
+
+
+  FIGURE 11-2:
+   Example of a
+   linear model
+going right and
+  becoming too
+ complex while
+trying to map a
+curve function.
+
+
+
+
+                                                  CHAPTER 11 Validating Machine Learning             187
+
+
+[PAGE 202]
+Keeping Solutions Balanced
+               To create great solutions, machine learning models trade off between simplicity
+               (implying a higher bias) and complexity (generating a higher variance of esti-
+               mates). If you intend to achieve the best predictive performance, you do need to
+               find a solution in the middle by understanding what works better, which you do
+               by using trial and error on your data. Because data is what dictates the most suit-
+               able solution for the prediction problem, you have neither a panacea nor an easy
+               recurrent solution for solving all your machine learning dilemmas.
+
+               A commonly referred theorem in the mathematical folklore is the no-free-lunch
+               theorem by David Wolpert and William Macready, which states that “any two
+               optimization algorithms are equivalent when their performance is averaged across
+               all possible problems” (see https://en.wikipedia.org/wiki/No_free_lunch_
+               theorem for details). If the algorithms are equivalent in the abstract, no one is
+               superior to the other unless proved in a specific, practical problem. (See the dis-
+               cussion at http://www.no-free-lunch.org/ for more details about no-free-
+               lunch theorems; two of them are actually used for machine learning.)
+
+               In particular, in his article “The Lack of A Priori Distinctions between Learning
+               Algorithms,” Wolpert discussed the fact that there are no a priori distinctions
+               between algorithms, no matter how simple or complex they are (you can obtain
+               the article at http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.51.
+               9734). Data dictates what works and how well it works. In the end, you cannot
+               always rely on a single machine learning algorithm, but you have to test many and
+               find the best one for your problem.
+
+               Besides being led into machine learning experimentation by the try-everything
+               principle of the no-free-lunch theorem, you have another rule of thumb to con-
+               sider: Occam’s razor, which is attributed to William of Occam, a scholastic philoso-
+               pher and theologian who lived in the fourteenth century (see http://math.ucr.
+               edu/home/baez/physics/General/occam.html for details). The Occam’s razor
+               principle states that theories should be cut down to the minimum in order to plau-
+               sibly represent the truth (hence the razor). The principle doesn’t state that simpler
+               solutions are better, but that, between a simple solution and a more complex solu-
+               tion offering the same result, the simpler solution is always preferred. The princi-
+               ple is at the very foundations of our modern scientific methodology, and even
+               Albert Einstein seems to have often referred to it, stating that “everything should
+               be as simple as it can be, but not simpler” (see http://quoteinvestigator.
+               com/2011/05/13/einstein-simple/ for details). Summarizing the evidence so far:
+
+
+                »» To get the best machine learning solution, try everything you can on your data
+                    and represent your data’s performance with learning curves.
+
+
+
+
+188   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 203]
+ »» Start with simpler models, such as linear models, and always prefer a simpler
+     solution when it performs nearly as well as a complex solution. You benefit
+     from the choice when working on out-of-sample data from the real world.
+
+ »» Always check the performance of your solution using out-of-sample examples,
+     as discussed in the preceding sections.
+
+
+
+
+Depicting learning curves
+To visualize the degree to which a machine learning algorithm is suffering from
+bias or variance with respect to a data problem, you can take advantage of a chart
+type named learning curve. Learning curves are displays in which you plot the per-
+formance of one or more machine learning algorithms with respect to the quan-
+tity of data they use for training. The plotted values are the prediction error
+measurements, and the metric is measured both as in-sample and cross-­validated
+or out-of-sample performance.
+
+If the chart depicts performance with respect to the quantity of data, it’s a learn-
+ing curve chart. When it depicts performance with respect to different hyper-
+parameters or a set of learned features picked by the model, it’s a validation curve
+chart instead. To create a learning curve chart, you must do the following:
+
+
+ »» Divide your data into in-sample and out-of-sample sets (a train/test split of
+     70/30 works fine, or you can use cross-validation).
+
+ »» Create portions of your training data of growing size. Depending on the size of
+     the data that you have available for training, you can use 10 percent portions
+     or, if you have a lot of data, grow the number of examples on a power scale
+     such as 103, 104, 105 and so on.
+
+ »» Train models on the different subsets of the data. Test and record their
+     performance on the same training data and on the out-of-sample set.
+
+ »» Plot the recorded results on two curves, one for the in-sample results and the
+     other for the out-of-sample results (see Figure 11-3). If instead of a train/test
+     split you used cross-validation, you can also draw boundaries expressing the
+     stability of the result across multiple validations (confidence intervals) based
+     on the standard deviation of the results themselves.
+
+
+Ideally, you should obtain two curves with different starting error points: higher
+for the out-of-sample; lower for the in-sample. As the size of the training set
+increases, the difference in space between the two should reduce until, at a certain
+number of observations, they become close to a common error value.
+
+
+
+
+                                 CHAPTER 11 Validating Machine Learning                  189
+
+
+[PAGE 204]
+      FIGURE 11-3:
+    Examples of
+ learning curves
+      affected by
+   bias (left) and
+ variance (right).
+
+
+
+                     Noticeably, after you print your chart, problems arise when
+
+
+                      »» The two curves tend to converge, but you can’t see on the chart that
+                          they get near each other because you have too few examples. This
+                          situation gives you a strong hint to increase the size of your dataset if you
+                          want to successfully learn with the tested machine learning algorithm.
+
+                      »» The final convergence point between the two curves has a high error, so
+                          consequently your algorithm has too much bias. Adding more examples
+                          here does not help because you have a convergence with the amount of data
+                          you have. You should increase the number of features or use a more complex
+                          learning algorithm as a solution.
+
+                      »» The two curves do not tend to converge because the out-of-sample curve
+                          starts to behave erratically. Such a situation is clearly a sign of high variance
+                          of the estimates, which you can reduce by increasing the number of examples
+                          (at a certain number, the out-of-sample error will start to decrease again),
+                          reducing the number of features, or, sometimes, just fixing some key param-
+                          eters of the learning algorithm.
+
+
+                     R doesn’t provide an implementation of learning curves (so you need to program
+                     one of your own). Python provides learning curves as part of the Scikit-learn
+                     package using the learning_curve function that prepares all the computations for
+                     you (see the details at http://scikit-learn.org/stable/modules/generated/
+                     sklearn.learning_curve.learning_curve.html). The example in the book con-
+                     veniently wraps the function to perform the plot of the results as well because the
+                     function outputs just a sequence of vectors of results.
+
+
+
+
+190       PART 3 Getting Started with the Math Basics
+
+
+[PAGE 205]
+Training, Validating, and Testing
+        In a perfect world, you could perform a test on data that your machine learning
+        algorithm has never learned from before. However, waiting for fresh data isn’t
+        always feasible in terms of time and costs. As a first simple remedy, you can ran-
+        domly split your data into training and test sets. The common split is from 25 to
+        30 percent for testing and the remaining 75 to 70 percent for training. You split
+        your data consisting of your response and features at the same time, keeping cor-
+        respondence between each response and its features.
+
+        The second remedy occurs when you need to tune your learning algorithm. In this
+        case, the test split data isn’t a good practice because it causes another kind of
+        overfitting called snooping (see more on this topic later in the chapter). To over-
+        come snooping, you need a third split, called a validation set. A suggested split is
+        to have your examples partitioned in thirds: 70 percent for training, 20 percent for
+        validation, and 10 percent for testing.
+
+        You should perform the split randomly, that is, regardless of the initial ordering
+        of the data. Otherwise, your test won’t be reliable, because ordering could cause
+        overestimation (when there is some meaningful ordering) or underestimation (when
+        distribution differs by too much). As a solution, you must ensure that the test set
+        distribution isn’t very different from the training distribution, and that sequential
+        ordering occurs in the split data. For example, check whether identification num-
+        bers, when available, are continuous in your sets. Sometimes, even if you strictly
+        abide by random sampling, you can’t always obtain similar distributions among
+        sets, especially when your number of examples is small.
+
+        When your number of examples n is high, such as n>10,000, you can quite confi-
+        dently create a randomly split dataset. When the dataset is smaller, comparing
+        basic statistics such as mean, mode, median, and variance across the response and
+        features in the training and test sets will help you understand whether the test set
+        is unsuitable. When you aren’t sure that the split is right, just recalculate a new one.
+
+
+
+
+Resorting to Cross-Validation
+        A noticeable problem with the train/test set split is that you’re actually introduc-
+        ing bias into your testing because you’re reducing the size of your in-sample
+        training data. When you split your data, you may be actually keeping some useful
+        examples out of training. Moreover, sometimes your data is so complex that a test
+        set, though apparently similar to the training set, is not really similar because
+        combinations of values are different (which is typical of highly dimensional data-
+        sets). These issues add to the instability of sampling results when you don’t have
+
+
+                                        CHAPTER 11 Validating Machine Learning             191
+
+
+[PAGE 206]
+                     many examples. The risk of splitting your data in an unfavorable way also explains
+                     why the train/test split isn’t the favored solution by machine learning practitio-
+                     ners when you have to evaluate and tune a machine learning solution.
+
+                     Cross-validation based on k-folds is actually the answer. It relies on random split-
+                     ting, but this time it splits your data into a number k of folds (portions of your data)
+                     of equal size. Then, each fold is held out in turn as a test set and the others are used
+                     for training. Each iteration uses a different fold as a test, which produces an error
+                     estimate. In fact, after completing the test on one fold against the others used as
+                     training, a successive fold, different from the previous, is held out and the procedure
+                     is repeated in order to produce another error estimate. The process continues until
+                     all the k-folds are used once as a test set and you have a k number of error estimates
+                     that you can compute into a mean error estimate (the cross-validation score) and a
+                     standard error of the estimates. Figure 11-4 shows how this process works.
+
+
+
+
+      FIGURE 11-4:
+     A graphical
+  representation
+          of how
+ cross-validation
+           works.
+
+
+
+                     This procedure provides the following advantages:
+
+
+                      »» It works well regardless of the number of examples, because by increasing the
+                          number of used folds, you are actually increasing the size of your training set
+                          (larger k, larger training set, reduced bias) and decreasing the size of the test set.
+
+                      »» Differences in distribution for individual folds don’t matter as much. When a fold
+                          has a different distribution compared to the others, it’s used just once as a test set
+                          and is blended with others as part of the training set during the remaining tests.
+
+                      »» You are actually testing all the observations, so you are fully testing your
+                          machine learning hypothesis using all the data you have.
+
+                      »» By taking the mean of the results, you can expect a predictive performance. In
+                          addition, the standard deviation of the results can tell you how much variation
+                          you can expect in real out-of-sample data. Higher variation in the cross-validated­
+                          performances informs you of extremely variegated data that the algorithm is
+                          incapable of properly catching.
+
+
+
+
+192      PART 3 Getting Started with the Math Basics
+
+
+[PAGE 207]
+       Using k-fold cross-validation is always the optimal choice unless the data you’re
+       using has some kind of order that matters. For instance, it could involve a time
+       series, such as sales. In that case, you shouldn’t use a random sampling method
+       but instead rely on a train/test split based on the original sequence so that the
+       order is preserved and you can test on the last examples of that ordered series.
+
+
+
+
+Looking for Alternatives in Validation
+       You have a few alternatives to cross-validation, all of which are derived from sta-
+       tistics. The first one to consider — but only if you have an in-sample made of few
+       examples — is the leave-one-out cross-validation (LOOCV). It is analogous to
+       k-folds cross-validation, with the only difference being that k, the number of
+       folds, is exactly n, the number of examples. Therefore, in LOOCV, you build n mod-
+       els (which may turn into a huge number when you have many observations) and
+       test each one on a single out-of-sample observation. Apart from being computa-
+       tional intensive and requiring that you build many models to test your hypothesis,
+       the problem with LOOCV is that it tends to be pessimistic (making your error esti-
+       mate higher). It’s also unstable for a small number of n, and the variance of the
+       error is much higher. All these drawbacks make comparing models difficult.
+
+       Another alternative from statistics is bootstrapping, a method long used to esti-
+       mate the sampling distribution of statistics, which are presumed not to follow a
+       previously assumed distribution. Bootstrapping works by building a number (the
+       more the better) of samples of size n (the original in-sample size) drawn with
+       repetition. To draw with repetition means that the process could draw an example
+       multiple times to use it as part of the bootstrapping resampling. Bootstrapping
+       has the advantage of offering a simple and effective way to estimate the true error
+       measure. In fact, bootstrapped error measurements usually have much less vari-
+       ance than cross-validation ones. On the other hand, validation becomes more
+       complicated due to the sampling with replacement, so your validation sample
+       comes from the out-of-bootstrap examples. Moreover, using some training sam-
+       ples repeatedly can lead to a certain bias in the models built with bootstrapping.
+
+       If you are using out-of-bootstrapping examples for your test, you’ll notice that
+       the test sample can be of various sizes, depending on the number of unique exam-
+       ples in the in-sample, likely accounting for about a third of your original in-
+       sample size. This simple Python code snippet demonstrates randomly simulating
+       a certain number of bootstraps:
+
+         from random import randint
+         import numpy as np
+         n = 1000 # number of examples
+
+
+
+                                     CHAPTER 11 Validating Machine Learning          193
+
+
+[PAGE 208]
+                 # your original set of examples
+                 examples = set(range(n))
+                 results = list()
+                 for j in range(10000):
+                     # your boostrapped sample
+                     chosen = [randint(0,n) for k in range(n)]
+                     # out-of-sample
+                     results.append((1000-len(set(choosen)&examples))
+                                     /float(n))
+                 print ("Out-of-boostrap: %0.1f %%" %
+                        (np.mean(results)*100))
+
+                 Out-of-boostrap: 36.8 %
+
+               Running the experiment may require some time, and your results may be differ-
+               ent due to the random nature of the experiment. However, you should see an
+               output of around 36.8 percent.
+
+
+
+
+Optimizing Cross-Validation Choices
+               Being able to validate a machine learning hypothesis effectively allows further
+               optimization of your chosen algorithm. As discussed in the previous sections, the
+               algorithm provides most of the predictive performance on your data, given its abil-
+               ity to detect signals from data and fit the true functional form of the predictive
+               function without overfitting and generating much variance of the estimates. Not
+               every machine learning algorithm is a best fit for your data, and no single algorithm
+               can suit every problem. It’s up to you to find the right one for a specific problem.
+
+               A second source of predictive performance is the data itself when appropriately
+               transformed and selected to enhance the learning capabilities of the chosen algo-
+               rithm. Chapter 13, on data preprocessing, discusses this issue of transforming and
+               selecting data.
+
+               The final source of performance derives from fine-tuning the algorithm’s hyper-
+               parameters, which are the parameters that you decide before learning happens and
+               that aren’t learned from data. Their role is in defining a priori a hypothesis,
+               whereas other parameters specify it a posteriori, after the algorithm interacts with
+               the data and, by using an optimization process, finds that certain parameter val-
+               ues work better in obtaining good predictions. Not all machine learning algo-
+               rithms require much hyper-parameter tuning, but some of the most complex
+               ones do, and though such algorithms still work out of the box, pulling the right
+               levers may make a large difference in the correctness of the predictions. Even
+               when the hyper-parameters aren’t learned from data, you should consider the
+
+
+194   PART 3 Getting Started with the Math Basics

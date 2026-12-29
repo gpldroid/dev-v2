@@ -1,0 +1,373 @@
+[PAGE 73]
+3.7 Mathematical Examples                                                               59
+
+           Resð3; 6; x6 =mðel ; x3 Þ; y6 =x3 Þ :       ðx ¼ mðel ; xÞÞ10
+           Resð7; 10; x7 =x10 ; y7 =mðel ; x10 ÞÞ :    ð:mðel ; xÞ ¼ z _ x ¼ zÞ11
+           Resð4; 11; x4 =el ; x11 =er ; z11 =el Þ :   ðer ¼ el Þ12
+           Resð1; 12; ;Þ :                             ðÞ:
+
+Here, for example, Res(3, 6, x6/m(el , x3), y6/x3) means that in the resolution of clause 3
+with clause 6, the variable x from clause 6 is replaced by m(el, x3) with variable x from
+clause 3. Analogously, y from clause 6 is replaced by x from clause 3.
+   Now we want to apply the prover E to the problem. The clauses are transformed
+into the clause normal form language LOP through the mapping
+
+   (¬A1 _  _ ¬Am _ B1 _  _ Bn)        7! B1;  ; Bn < –A1,  , Am.
+
+The syntax of LOP represents an extension of the PROLOG syntax (see Chap. 5)
+for non Horn clauses. Thus we obtain as an input ﬁle for E
+
+
+
+        <- eq(el,er).                              # query
+        eq( m(m(X,Y),Z), m(X,m(Y,Z)) ).            # associativity of m
+        eq( m(el,X), X ).                          # left-neutral element of m
+        eq( m(X,er), X ).                          # right-neutral element of m
+        eq(X,X).                                   # equality: reflexivity
+        eq(Y,X) <- eq(X,Y).                        # equality: symmetry
+        eq(X,Z) <- eq(X,Y), eq(Y,Z).               # equality: transitivity
+        eq( m(X,Z), m(Y,Z) ) <- eq(X,Y).           # equality: substitution in m
+        eq( m(Z,X), m(Z,Y) ) <- eq(X,Y).           # equality: substitution in m
+
+
+
+
+where equality is modeled by the predicate symbol eq. Calling the prover delivers
+
+
+
+        unixprompt> eproof halbgr1.lop
+        # Problem status determined, constructing proof object
+        # Evidence for problem status starts
+             0 : [--eq(el,er)] : initial
+             1 : [++eq(X1,X2),--eq(X2,X1)] : initial
+             2 : [++eq(m(el,X1),X1)] : initial
+             3 : [++eq(m(X1,er),X1)] : initial
+             4 : [++eq(X1,X2),--eq(X1,X3),--eq(X3,X2)] : initial
+             5 : [++eq(X1,m(X1,er))] : pm(3,1)
+             6 : [++eq(X2,X1),--eq(X2,m(el,X1))] : pm(2,4)
+             7 : [++eq(el,er)] : pm(5,6)
+             8 : [] : sr(7,0)
+             9 : [] : 8 : {proof}
+        # Evidence for problem status ends
+
+
+[PAGE 74]
+60                                                      3   First-order Predicate Logic
+
+Positive literals are identiﬁed by ++ and negative literals by – –. In lines 0 to 4,
+marked with initial, the clauses from the input data are listed again. pm(a, b)
+stands for a resolution step between clause a and clause b. We see that the proof
+found by E is very similar to the manually created proof. Because we explicitly
+model the equality by the predicate eq, the particular strengths of E do not come
+into play. Now we omit the equality axioms and obtain
+
+
+
+        <- el = er.                      % query
+        m(m(X,Y),Z) = m(X,m(Y,Z)) .      % associativity of m
+        m(el,X) = X .                    % left-neutral element of m
+        m(X,er) = X .                    % right-neutral element of m
+
+
+
+
+as input for the prover.
+   The proof also becomes more compact. We see in the following output of the
+prover that the proof consists essentially of a single inference step on the two
+relevant clauses 1 and 2.
+
+
+
+        unixprompt> eproof halbgr1a.lop
+        # Problem status determined, constructing proof object
+        # Evidence for problem status starts
+             0 : [--equal(el, er)] : initial
+             1 : [++equal(m(el,X1), X1)] : initial
+             2 : [++equal(m(X1,er), X1)] : initial
+             3 : [++equal(el, er)] : pm(2,1)
+             4 : [--equal(el, el)] : rw(0,3)
+             5 : [] : cn(4)
+             6 : [] : 5 : {proof}
+        # Evidence for problem status ends
+
+
+
+
+The reader might now take a closer look at the capabilities of E (Exercise 3.9 on
+page 64).
+
+
+
+3.8   Applications
+
+In mathematics automated theorem provers are used for certain specialized tasks.
+For example, the important four color theorem of graph theory was ﬁrst proved in
+1976 with the help of a special prover. However, automated provers still play a
+minor role in mathematics.
+
+
+[PAGE 75]
+3.8 Applications                                                                     61
+
+   On the other hand, in the beginning of AI, predicate logic was of great impor-
+tance for the development of expert systems in practical applications. Due to its
+problems modeling uncertainty (see Sect. 4.4), expert systems today are most often
+developed using other formalisms.
+   Today logic plays an ever more important role in veriﬁcation tasks. Automatic
+program veriﬁcation is currently an important research area between AI and soft-
+ware engineering. Increasingly complex software systems are now taking over tasks
+of more and more responsibility and security relevance. Here a proof of certain
+safety characteristics of a program is desirable. Such a proof cannot be brought
+about through testing of a ﬁnished program, for in general it is impossible to apply a
+program to all possible inputs. This is therefore an ideal domain for general or even
+specialized inference systems. Among other things, cryptographic protocols are in
+use today whose security characteristics have been automatically veriﬁed [FS97,
+Sch01]. A further challenge for the use of automated provers is the synthesis of
+software and hardware. To this end, for example, provers should support the
+software engineer in the generation of programs from speciﬁcations.
+   Software reuse is also of great importance for many programmers today. The
+programmer looks for a program that takes input data with certain properties and
+calculates a result with desired properties. A sorting algorithm accepts input data
+with entries of a certain data type and from these creates a permutation of these
+entries with the property that every element is less than or equal to the next element.
+The programmer ﬁrst formulates a speciﬁcation of the query in PL1 consisting of
+two parts. The ﬁrst part PREQ comprises the preconditions, which must hold before
+the desired program is applied. The second part POSTQ contains the postconditions,
+which must hold after the desired program is applied.
+   In the next step a software database must be searched for modules which fulﬁll
+these requirements. To check this formally, the database must store a formal
+description of the preconditions PREM and postconditions POSTM for every mod-
+ule M. An assumption about the capabilities of the modules is that the preconditions
+of the module follow from the preconditions of the query. It must hold that
+
+                                   PREQ ) PREM :
+
+   All conditions that are required as a prerequisite for the application of module
+M must appear as preconditions in the query. If, for example, a module in the
+database only accepts lists of integers, then lists of integers as input must also
+appear as preconditions in the query. An additional requirement in the query that,
+for example, only even numbers appear, does not cause a problem.
+   Furthermore, it must hold for the postconditions that
+
+                                 POST M ) POST Q :
+
+That is, after application of the module, all attributes that the query requires must be
+fulﬁlled. We now show the application of a theorem prover to this task in an
+example from [Sch01].
+
+
+[PAGE 76]
+62                                                              3   First-order Predicate Logic
+
+Example 3.8 VDM-SL, the Vienna Development Method Speciﬁcation Language,
+is often used as a language for the speciﬁcation of pre- and postconditions. Assume
+that in the software database the description of a module ROTATE is available, which
+moves the ﬁrst list element to the end of the list. We are looking for a module SHUFFLE,
+which creates an arbitrary permutation of the list. The two speciﬁcations read
+
+
+     ROTATE (l : List) l : List                  S HUFFLE (x : List) x : List
+     pre true                                    pre true
+     post                                        post ∀i : Item·
+       (l = [] ⇒ l = [])∧                           (∃x1 , x2 : List · x = x1ˆ[i]ˆx2 ⇔
+       (l        l = (tail l)ˆ[head l])              ∃y1 , y2 : List · x = y1ˆ[i]ˆy2 )
+
+
+
+Here “^” stands for the concatenation of lists, and “⋅” separates quantiﬁers with their
+variables from the rest of the formula. The functions “head l” and “tail l” choose the
+ﬁrst element and the rest from the list, respectively. The speciﬁcation of SHUFFLE
+indicates that every list element i that was in the list (x) before the application of
+SHUFFLE must be in the result (x′) after the application, and vice versa. It must now be
+shown that the formula (PREQ ) PREM) ^ (POSTM ) POSTQ) is a consequence of
+the knowledge base containing a description of the data type List. The two VDM-SL
+speciﬁcations yield the proof task
+
+     ∀l, l , x, x : List · (l = x ∧ l = x ∧ (w ⇒ w)) ∧
+       (l = x ∧ l = x ∧ ((l = [] ⇒ l = []) ∧ (l             l = (tl l)ˆ[hd l])
+       ⇒ ∀i : Item · (∃x1 , x2 : List · x = x1ˆ[i]ˆx2 ⇔ ∃y1 , y2 : List · x = y1ˆ[i]ˆy2 ))),
+
+
+which can then be proven with the prover SETHEO.
+
+   In the coming years the semantic web will likely represent an important appli-
+cation of PL1. The content of the World Wide Web is supposed to become inter-
+pretable not only for people, but for machines. To this end web sites are being
+furnished with a description of their semantics in a formal description language.
+The search for information in the web will thereby become signiﬁcantly more
+effective than today, where essentially only text building blocks are searchable.
+   Decidable subsets of predicate logic are used as description languages. The
+development of efﬁcient calculi for reasoning is very important and closely con-
+nected to the description languages. A query for a future semantically operating
+search engine could (informally) read: Where in Switzerland next Sunday at ele-
+vations under 2000 meters will there be good weather and optimally prepared ski
+slopes? To answer such a question, a calculus is required that is capable of working
+very quickly on large sets of facts and rules. Here, complex nested function terms
+are less important.
+
+
+[PAGE 77]
+3.8 Applications                                                                   63
+
+   As a basic description framework, the World Wide Web Consortium developed
+the language RDF (Resource Description Framework). Building on RDF, the sig-
+niﬁcantly more powerful language OWL (Web Ontology Language) allows the
+description of relations between objects and classes of objects, similarly to PL1
+[SET09]. Ontologies are descriptions of relationships between possible objects.
+   A difﬁculty when building a description of the innumerable websites is the
+expenditure of work and also checking the correctness of the semantic descriptions.
+Here machine learning systems for the automatic generation of descriptions can be
+very helpful. An interesting use of “automatic” generation of semantics in the web
+was introduced by Luis von Ahn of Carnegie Mellon University [vA06]. He
+developed computer games in which the players, distributed over the network, are
+supposed to collaboratively describe pictures with key words. Thus the pictures are
+assigned semantics in a fun way at no cost.
+
+
+3.9    Summary
+
+We have provided the most important foundations, terms, and procedures of
+predicate logic and we have shown that even one of the most difﬁcult intellectual
+tasks, namely the proof of mathematical theorems, can be automated. Automated
+provers can be employed not only in mathematics, but rather, in particular, in
+veriﬁcation tasks in computer science. For everyday reasoning, however, predicate
+logic in most cases is ill-suited. In the next and the following chapters we show its
+weak points and some interesting modern alternatives. Furthermore, we will show
+in Chap. 5 that one can program elegantly with logic and its procedural
+extensions.
+   Anyone interested in ﬁrst-order logic, resolution and other calculi for automated
+provers will ﬁnd good advanced instruction in [New00, Fit96, Bib82, Lov78,
+CL73]. References to Internet resources can be found on this book’s web site.
+
+
+3.10    Exercises
+
+Exercise 3.1 Let the three-place predicate “child” and the one-place predicate
+“female” from Example 3.2 on page 43 be given. Deﬁne:
+ (a) A one-place predicate “male”.
+(b) A two-place predicate “father” and “mother”.
+ (c) A two-place predicate “siblings”.
+(d) A predicate “parents (x, y, z)”, which is true if and only if x is the father and
+     y is the mother of z.
+ (e) A predicate “uncle (x, y)”, which is true if and only if x is the uncle of y (use
+     the predicates that have already been deﬁned).
+ (f) A two-place predicate “ancestor” with the meaning: ancestors are parents,
+     grandparents, etc. of arbitrarily many generations.
+
+
+[PAGE 78]
+  64                                                         3   First-order Predicate Logic
+
+  Exercise 3.2 Formalize the following statements in predicate logic:
+  (a) Every person has a father and a mother.
+  (b) Some people have children.
+  (c) All birds fly.
+  (d) There is an animal that eats (some) grain-eating animals.
+  (e) Every animal eats plants or plant-eating animals which are much smaller than
+      itself.
+
+  Exercise 3.3 Adapt Exercise 3.1 on page 63 by using one-place function symbols
+  and equality instead of “father” and “mother”.
+
+  Exercise 3.4 Give predicate logic axioms for the two-place relation “<” as a total
+  order. For a total order we must have (1) Any two elements are comparable. (2) It is
+  symmetric. (3) It is transitive.
+
+  Exercise 3.5 Unify (if possible) the following terms and give the MGU and the
+  resulting terms.
+   (a) p(x, f(y)), p(f(z), u)
+  (b) p(x, f(x)), p(y, y)
+   (c) x = 4 − 7  x, cos y = z
+  (d) x < 2  x, 3 < 6
+   (e) q(f(x, y, z), f (gðw; wÞ, g(x, x), g(y, y))), q(u, u)
+
+  Exercise 3.6
+  (a) Transform Russell’s Paradox from Example 3.7 on page 54 into CNF.
+  (b) Show that the empty clause cannot be derived using resolution without
+      factorization from (3.7) on page 54. Try to understand this intuitively.
+
+  Exercise 3.7
+  (a) Why is resolution with the set of support strategy incomplete?
+  (b) Justify (without proving) why the set of support strategy becomes complete if
+      (KB ^ ¬Q)\SOS is satisﬁable.
+  (c) Why is resolution with the pure literal rule complete?
+
+❄ Exercise 3.8 Formalize and prove with resolution that in a semigroup with at least
+  two different elements a, b, a left-neutral element e, and a left null element n, these
+  two elements have to be different, that is, that n 6¼ e. Use demodulation, which
+  allows replacement of “like with like”.
+
+  Exercise 3.9 Obtain the theorem prover E [Sch02] or another prover and prove the
+  following statements. Compare these proofs with those in the text.
+   (a) The claim from Example 2.3 on page 33.
+  (b) Russell’s paradox from Example 3.7 on page 54.
+   (c) The claim from Exercise 3.8.
+
+
+[PAGE 79]
+Limitations of Logic
+                                                                                         4
+
+
+4.1    The Search Space Problem
+
+As already mentioned in several places, in the search for a proof there are almost
+always many (depending on the calculus, potentially inﬁnitely many) possibilities
+for the application of inference rules at every step. The result is the aforementioned
+explosive growth of the search space (Fig. 4.1 on page 66). In the worst case, all of
+these possibilities must be tried in order to ﬁnd the proof, which is usually not
+possible in a reasonable amount of time.
+   If we compare automated provers or inference systems with mathematicians or
+human experts who have experience in special domains, we make interesting
+observations. For one thing, experienced mathematicians can prove theorems which
+are far out of reach for automated provers. On the other hand, automated provers
+perform tens of thousands of inferences per second. A human in contrast performs
+maybe one inference per second. Although human experts are much slower on the
+object level (that is, in carrying out inferences), they apparently solve difﬁcult
+problems much faster.
+   There are several reasons for this. We humans use intuitive calculi that work on a
+higher level and often carry out many of the simple inferences of an automated
+prover in one step. Furthermore, we use lemmas, that is, derived true formulas that
+we already know and therefore do not need to re-prove them each time. Meanwhile
+there are also machine provers that work with such methods. But even they cannot
+yet compete with human experts.
+   A further, much more important advantage of us humans is intuition, without
+which we could not solve any difﬁcult problems [PS09]. The attempt to formalize
+intuition causes problems. Experience in applied AI projects shows that in complex
+domains such as medicine (see Sect. 7.3) or mathematics, most experts are unable
+to formulate this intuitive meta-knowledge verbally, much less to formalize it.
+Therefore we cannot program this knowledge or integrate it into calculi in the form
+of heuristics. Heuristics are methods that in many cases can greatly simplify or
+shorten the way to the goal, but in some cases (usually rarely) can greatly lengthen
+© Springer International Publishing AG 2017                                        65
+W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
+in Computer Science, DOI 10.1007/978-3-319-58487-4_4
+
+
+[PAGE 80]
+66                                                                  4   Limitations of Logic
+
+
+
+
+Fig. 4.1 Possible consequences of the explosion of a search space
+
+
+the way to the goal. Heuristic search is important not only to logic, but generally to
+problem solving in AI and will therefore be thoroughly handled in Chap. 6.
+    An interesting approach, which has been pursued since about 1990, is the
+application of machine learning techniques to the learning of heuristics for directing
+the search of inference systems, which we will briefly sketch now. A resolution
+prover has, during the search for a proof, hundreds or more possibilities for reso-
+lution steps at each step, but only a few lead to the goal. It would be ideal if the
+prover could ask an oracle which two clauses it should use in the next step to
+quickly ﬁnd the proof. There are attempts to build such proof-directing modules,
+which evaluate the various alternatives for the next step and then choose the
+alternative with the best rating. In the case of resolution, the rating of the available
+clauses could be computed by a function that calculates a value based on the
+number of positive literals, the complexity of the terms, etc., for every pair of
+resolvable clauses.
+    How can this function be implemented? Because this knowledge is “intuitive”,
+the programmer is not familiar with it. Instead, one tries to copy nature and uses
+machine learning algorithms to learn from successful proofs [ESS89, SE90].

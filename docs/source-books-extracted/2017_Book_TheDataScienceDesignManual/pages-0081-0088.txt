@@ -1,0 +1,410 @@
+[PAGE 81]
+64                                            CHAPTER 3. DATA MUNGING
+
+3.2       Collecting Data
+The most critical issue in any data science or modeling project is finding the
+right data set. Identifying viable data sources is an art, one that revolves around
+three basic questions:
+
+     • Who might actually have the data I need?
+
+     • Why might they decide to make it available to me?
+
+     • How can I get my hands on it?
+
+    In this section, we will explore the answers to these questions. We look at
+common sources of data, and what you are likely to be able to find and why.
+We then review the primary mechanisms for getting access, including APIs,
+scraping, and logging.
+
+3.2.1      Hunting
+Who has the data, and how can you get it? Some of the likely suspects are
+reviewed below.
+
+Companies and Proprietary Data Sources
+Large companies like Facebook, Google, Amazon, American Express, and Blue
+Cross have amazing amounts of exciting data about users and transactions,
+data which could be used to improve how the world works. The problem is that
+getting outside access is usually impossible. Companies are reluctant to share
+data for two good reasons:
+
+     • Business issues, and the fear of helping their competition.
+
+     • Privacy issues, and the fear of offending their customers.
+
+    A heartwarming tale of what can happen with corporate data release oc-
+curred when AOL provided academics with a data set of millions of queries to
+its search engine, carefully stripped of identifying information. The first thing
+the academics discovered was that the most frequently-entered queries were des-
+perate attempts to escape to other search engines like Google. This did nothing
+to increase public confidence in the quality of AOL search.
+    Their second discovery was that it proved much harder to anonymize search
+queries than had previously been suspected. Sure you can replace user names
+with id numbers, but it is not that hard to figure out who the guy on Long Island
+repeatedly querying Steven Skiena, Stony Brook, and https://twitter.com/
+search?q=Skiena&src=sprv is. Indeed, as soon as it became publicized that
+people’s identities had been revealed by this data release, the responsible party
+was fired and the data set disappeared. User privacy is important, and ethical
+issues around data science will be discussed in Section 12.7.
+
+
+[PAGE 82]
+3.2. COLLECTING DATA                                                             65
+
+    So don’t think you are going to sweet talk companies into releasing confiden-
+tial user data. However, many responsible companies like The New York Times,
+Twitter, Facebook, and Google do release certain data, typically by rate-limited
+application program interfaces (APIs). They generally have two motives:
+
+   • Providing customers and third parties with data that can increase sales.
+     For example, releasing data about query frequency and ad pricing can
+     encourage more people to place ads on a given platform.
+
+   • It is generally better for the company to provide well-behaved APIs than
+     having cowboys repeatedly hammer and scrape their site.
+
+    So hunt for a public API before reading Section 3.2.2 on scraping. You won’t
+find exactly the content or volume that you dream of, but probably something
+that will suffice to get started. Be aware of limits and terms of use.
+    Other organizations do provide bulk downloads of interesting data for off-
+line analysis, as with the Google Ngrams, IMDb, and the taxi fare data sets
+discussed in Chapter 1. Large data sets often come with valuable metadata,
+such as book titles, image captions, and edit history, which can be re-purposed
+with proper imagination.
+    Finally, most organizations have internal data sets of relevance to their busi-
+ness. As an employee, you should be able to get privileged access while you
+work there. Be aware that companies have internal data access policies, so you
+will still be subject to certain restrictions. Violating the terms of these policies
+is an excellent way to become an ex-employee.
+
+Government Data Sources
+Collecting data is one of the important things that governments do. Indeed,
+the requirement that the United States conduct a census of its population is
+mandated by our constitution, and has been running on schedule every ten
+years since 1790.
+    City, state, and federal governments have become increasingly committed
+to open data, to facilitate novel applications and improve how government can
+fulfill its mission. The website http://Data.gov is an initiative by the federal
+government to centrally collect its data sources, and at last count points to over
+100,000 data sets!
+    Government data differs from industrial data in that, in principle, it belongs
+to the People. The Freedom of Information Act (FOI) enables any citizen to
+make a formal request for any government document or data set. Such a request
+triggers a process to determine what can be released without compromising the
+national interest or violating privacy.
+    State governments operate under fifty different sets of laws, so data that is
+tightly held in one jurisdiction may be freely available in others. Major cities
+like New York have larger data processing operations than many states, again
+with restrictions that vary by location.
+
+
+[PAGE 83]
+66                                           CHAPTER 3. DATA MUNGING
+
+   I recommend the following way of thinking about government records. If
+you cannot find what you need online after some snooping around, figure out
+which agency is likely to have it. Make a friendly call to them to see if they
+can help you find what you want. But if they stonewall you, feel free to try for
+a FOI act request. Preserving privacy is typically the biggest issue in deciding
+whether a particular government data set can be released.
+
+
+Academic Data Sets
+
+There is a vast world of academic scholarship, covering all that humanity has
+deemed worth knowing. An increasing fraction of academic research involves
+the creation of large data sets. Many journals now require making source data
+available to other researchers prior to publication. Expect to be able to find
+vast amounts of economic, medical, demographic, historical, and scientific data
+if you look hard enough.
+    The key to finding these data sets is to track down the relevant papers.
+There is an academic literature on just about any topic of interest. Google
+Scholar is the most accessible source of research publications. Search by topic,
+and perhaps “Open Science” or “data.” Research publications will typically
+provide pointers to where its associated data can be found. If not, contacting
+the author directly with a request should quickly yield the desired result.
+    The biggest catch with using published data sets is that someone else has
+worked hard to analyze them before you got to them, so these previously mined
+sources may have been sucked dry of interesting new results. But bringing fresh
+questions to old data generally opens new possibilities.
+    Often interesting data science projects involve collaborations between re-
+searchers from different disciplines, such as the social and natural sciences.
+These people speak different languages than you do, and may seem intimidating
+at first. But they often welcome collaboration, and once you get past the jargon
+it is usually possible to understand their issues on a reasonable level without
+specialized study. Be assured that people from other disciplines are generally
+not any smarter than you are.
+
+
+Sweat Equity
+
+Sometimes you will have to work for your data, instead of just taking it from
+others. Much historical data still exists only in books or other paper documents,
+thus requiring manual entry and curation. A graph or table might contain
+information that we need, but it can be hard to get numbers from a graphic
+locked in a PDF (portable document format) file.
+    I have observed that computationally-oriented people vastly over-estimate
+the amount of effort it takes to do manual data entry. At one record per minute,
+you can easily enter 1,000 records in only two work days. Instead, computational
+people tend to devote massive efforts trying to avoid such grunt work, like
+hunting in vain for optical character recognition (OCR) systems that don’t make
+
+
+[PAGE 84]
+3.2. COLLECTING DATA                                                            67
+
+a mess of the file, or spending more time cleaning up a noisy scan than it would
+take to just type it in again fresh.
+    A middle ground here comes in paying someone else to do the dirty work for
+you. Crowdsourcing platforms like Amazon Turk and CrowdFlower enable you
+to pay for armies of people to help you extract data, or even collect it in the
+first place. Tasks requiring human annotation like labeling images or answering
+surveys are particularly good use of remote workers. Crowdsourcing will be
+discussed in greater detail in Section 3.5.
+    Many amazing open data resources have been built up by teams of contrib-
+utors, like Wikipedia, Freebase, and IMDb. But there is an important concept
+to remember: people generally work better when you pay them.
+
+3.2.2    Scraping
+Webpages often contain valuable text and numerical data, which we would like
+to get our hands on. For example, in our project to build a gambling system
+for the sport of jai-alai, we needed to feed our system the results of yesterday’s
+matches and the schedule of what games were going on today. Our solution
+was to scrape the websites of jai-alai betting establishments, which posted this
+information for their fans.
+    There are two distinct steps to make this happen, spidering and scraping:
+
+   • Spidering is the process of downloading the right set of pages for analysis.
+
+   • Scraping is the fine art of stripping this content from each page to prepare
+     it for computational analysis.
+
+    The first thing to realize is that webpages are generally written in simple-to-
+understand formatting languages like HTML and/or JavaScript. Your browser
+knows these languages, and interprets the text of the webpage as a program
+to specify what to display. By calling a function that emulates/pretends to
+be a web browser, your program can download any webpage and interpret the
+contents for analysis.
+    Traditionally, scraping programs were site-specific scripts hacked up to look
+for particular HTML patterns flanking the content of interest. This exploited the
+fact that large numbers of pages on specific websites are generated by programs
+themselves, and hence highly predictable in their format. But such scripts tend
+to be ugly and brittle, breaking whenever the target website tinkers with the
+internal structure of its pages.
+    Today, libraries in languages like Python (see BeautifulSoup) make it easier
+to write robust spiders and scrapers. Indeed, someone else probably has already
+written a spider/scraper for every popular website and made it available on
+SourceForge or Github, so search before you code.
+    Certain spidering missions may be trivial, for example, hitting a single URL
+(uniform resource locator) at regular time intervals. Such patterns occur in mon-
+itoring, say, the sales rank of this book from its Amazon page. Somewhat more
+sophisticated approaches to spidering are based on the name regularity of the
+
+
+[PAGE 85]
+68                                            CHAPTER 3. DATA MUNGING
+
+underlying URLs. If all the pages on a site are specified by the date or product
+ID number, for example http://www.amazon.com/gp/product/1107041376/,
+iterating through the entire range of interesting values becomes just a matter
+of counting.
+    The most advanced form of spidering is web crawling, where you systemat-
+ically traverse all outgoing links from a given root page, continuing recursively
+until you have visited every page on the target website. This is what Google does
+in indexing the web. You can do it too, with enough patience and easy-to-find
+web crawling libraries in Python.
+    Please understand that politeness limits how rapidly you should spider/crawl
+a given website. It is considered bad form to hit a site more than once a second,
+and indeed best practices dictate that providers block access to the people who
+are hammering them.
+    Every major website contains a terms of service document that restricts what
+you can legally do with any associated data. Generally speaking, most sites will
+leave you alone provided you don’t hammer them, and do not redistribute any
+data you scrape. Understand that this is an observation, not a legal opinion.
+Indeed, read about the Aaron Schwartz case, where a well-known Internet fig-
+ure was brought up on serious criminal charges for violating terms of services
+in spidering/scraping journal articles, and literally hounded to death. If you
+are attempting a web-scraping project professionally, be sure that management
+understands the terms of service before you get too creative with someone else’s
+property.
+
+3.2.3    Logging
+If you own a potential data source, treat it like you own it. Internal access to
+a web service, communications device, or laboratory instrument grants you the
+right and responsibility to log all activity for downstream analysis.
+    Amazing things can be done with ambient data collection from weblogs
+and sensing devices, soon destined to explode with the coming “Internet of
+Things.” The accelerometers in cell phones can be used to measure the strength
+of earthquakes, with the correlation of events within a region sufficient to filter
+out people driving on bumpy roads or leaving their phones in a clothes dryer.
+Monitoring the GPS data of a fleet of taxi cabs tracks traffic congestion on
+city streets. Computational analysis of image and video streams opens the
+door to countless applications. Another cool idea is to use cameras as weather
+instruments, by looking at the color of the sky in the background of the millions
+of photographs uploaded to photo sites daily.
+    The primary reason to instrument your system to collect data is because
+you can. You might not know exactly what to do with it now, but any well-
+constructed data set is likely to become of value once it hits a certain critical
+mass of size.
+    Current storage costs make clear just how low a barrier it is to instrument a
+system. My local Costco is currently selling three terabyte disk drive for under
+$100, which is Big O of nothing. If each transaction record takes 1 kilobyte (one
+
+
+[PAGE 86]
+3.3. CLEANING DATA                                                             69
+
+thousand characters), this device in principle has room for 3 billion records,
+roughly one for every two people on earth.
+   The important considerations in designing any logging system are:
+
+   • Build it to endure with limited maintenance. Set it and forget it, by
+     provisioning it with enough storage for unlimited expansion, and a backup.
+
+   • Store all fields of possible value, without going crazy.
+
+   • Use a human-readable format or transactions database, so you can un-
+     derstand exactly what is in there when the time comes, months or years
+     later, to sit down and analyze your data.
+
+
+3.3     Cleaning Data
+“Garbage in, garbage out” is the fundamental principle of data analysis. The
+road from raw data to a clean, analyzable data set can be a long one.
+   Many potential issues can arise in cleaning data for analysis. In this section,
+we discuss identifying processing artifacts and integrating diverse data sets. Our
+focus here is the processing before we do our real analysis, to make sure that
+the garbage never gets in in the first place.
+
+ Take-Home Lesson: Savvy painting restorers only do things to the original that
+ are reversible. They never do harm. Similarly, data cleaning is always done
+ on a copy of the original data, ideally by a pipeline that makes changes in a
+ systematic and repeatable way.
+
+
+
+3.3.1    Errors vs. Artifacts
+Under ancient Jewish law, if a suspect on trial was unanimously found guilty
+by all judges, then this suspect would be acquitted. The judges had noticed
+that unanimous agreement often indicates the presence of a systemic error in
+the judicial process. They reasoned that when something seems too good to be
+true, a mistake has likely been made somewhere.
+    If we view data items as measurements about some aspect of the world,
+data errors represent information that is fundamentally lost in acquisition. The
+Gaussian noise blurring the resolution of our sensors represents error, precision
+which has been permanently lost. The two hours of missing logs because the
+server crashed represents data error: it is information which cannot be recon-
+structed again.
+    By contrast, artifacts are generally systematic problems arising from pro-
+cessing done to the raw information it was constructed from. The good news is
+that processing artifacts can be corrected, so long as the original raw data set
+remains available. The bad news is that these artifacts must be detected before
+they can be corrected.
+
+
+[PAGE 87]
+70                                                      CHAPTER 3. DATA MUNGING
+
+
+                          6000
+
+                          5000
+
+                          4000
+
+
+             #(Authors)
+                          3000
+
+                          2000
+
+                          1000
+
+                            0
+                            1960   1970   1980   1990   2000   2010   2020
+                                                 Year
+
+Figure 3.2: What artifacts can you find in this time series, counting the number
+of author’s names first appearing in the scientific literature each year?
+
+
+    The key to detecting processing artifacts is the “sniff test,” examining the
+product closely enough to get a whiff of something bad. Something bad is usually
+something unexpected or surprising, because people are naturally optimists.
+Surprising observations are what data scientists live for. Indeed, such insights
+are the primary reason we do what we do. But in my experience, most surprises
+turn out to be artifacts, so we must look at them skeptically.
+    Figure 3.2 presents computational results from a project where we investi-
+gated the process of scientific publication. It shows a time series of the 100,000
+most prolific authors, binned according to the year of their first paper appearing
+in Pubmed, an essentially complete bibliography of the biomedical literature.
+    Study this figure closely, and see if you can discover any artifacts worth
+commenting on. I see at least two of them. Extra credit will be awarded if you
+can figure out what caused the problem.
+    The key to finding artifacts is to look for anomalies in the data, that con-
+tradict what you expect to see. What should the distribution in the number of
+virgin authors look like, and how should it change over time? First, construct
+a prior distribution of what you expect to see, so that you can then properly
+evaluate potential anomalies against it.
+    My intuition says that the distribution of new top scientists should be pretty
+flat, because new stars are born with every successive class of graduate students.
+I would also guess that there may be a gradual drift upward as population
+expands, and more people enter the scientific community. But that’s not what
+I see in Figure 3.2. So try to enumerate what the anomalies/potential artifacts
+are. . .
+
+
+
+     I see two big bumps when I look at Figure 3.2: a left bump starting around
+
+
+[PAGE 88]
+3.3. CLEANING DATA                                                             71
+
+
+                         10000
+
+                         8000
+
+                         6000
+
+            #(Authors)   4000
+
+                         2000
+
+                            0
+                            1960   1970   1980   1990   2000   2010   2020
+                                                 Year
+
+Figure 3.3: The cleaned data removes these artifacts, and the resulting distri-
+bution looks correct.
+
+
+1965, and a peak which explodes in 2002. On reflection, the leftmost bump
+makes sense. This left peak occurs the year when Pubmed first started to
+systematically collect bibliographic records. Although there is some very in-
+complete data from 1960–1964, most older scientists who had been publishing
+papers for several years would “emerge” only with the start of systematic records
+in 1965. So this explains the left peak, which then settles down by 1970 to what
+looks like the flat distribution we expected.
+    But what about that giant 2002 peak? And the decline in new authors to
+almost zero in the years which precede it? A similar decline is also visible to
+the right of the big peak. Were all the world’s major scientists destined to be
+born in 2002?
+    A careful inspection of the records in the big peak revealed the source of
+the anomaly: first names. In the early days of Pubmed, authors were identified
+by their initials and last names. But late in 2001, SS Skiena became Steven S.
+Skiena, so it looked like a new author emerging from the heavens.
+    But why the declines to nothingness to the left and right of this peak? Recall
+that we limited this study to the 100,000 most prolific scientists. A scientific
+rock star emerging in 1998 would be unlikely to appear in this ranking because
+their name was doomed to change a few years later, not leaving enough time
+to accumulate a full career of papers. Similar things happen at the very right
+of the distribution: newly created scientists in 2010 would never be able to
+achieve a full career’s work in only a couple of years. Both phenomena are
+neatly explained by this first name basis.
+    Cleaning this data to unify name references took us a few iterations to get
+right. Even after eliminating the 2002 peak, we still saw a substantial dip in
+prominent scientists starting their careers in the mid 1990s. This was because
+many people who had a great half career pre-first names and a second great
+half career post-first names did not rise to the threshold of a great full career

@@ -1,0 +1,402 @@
+[PAGE 281]
+         X_train, X_test, y_train, y_test =
+            train_test_split(poly_X,
+                             y, test_size=0.33, random_state=42)
+
+         from sklearn.linear_model import Ridge
+         reg_regression = Ridge(alpha=0.1, normalize=True)
+         reg_regression.fit(X_train,y_train)
+         print ('R2: %0.3f'
+            % r2_score(y_test,reg_regression.predict(X_test)))
+
+         R2: 0.819
+
+       Because feature scales are enlarged by power expansion, standardizing the data
+       after a polynomial expansion is a good practice.
+
+       Polynomial expansion doesn’t always provide the advantages demonstrated by
+       the previous example. By expanding the number of features, you reduce the bias
+       of the predictions at the expense of increasing their variance. Expanding too much
+       may hinder the capability of the model to represent general rules, making it
+       unable to perform predictions using new data. This chapter provides evidence of
+       this issue and a working solution in the section “Solving overfitting by using
+       selection,” which discusses variable selection.
+
+
+
+
+Switching to Probabilities
+       Up to now, the chapter has considered only regression models, which express
+       numeric values as outputs from data learning. Most problems, however, also
+       require classification. The following sections discuss how you can address both
+       numeric and classification output.
+
+
+
+       Specifying a binary response
+       A solution to a problem involving a binary response (the model has to choose from
+       between two possible classes) would be to code a response vector as a sequence of
+       ones and zeros (or positive and negative values, just as the perceptron does). The
+       following Python code proves both the feasibility and limits of using a binary
+       response.
+
+         a = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+         b = np.array([1, 2, 3, 4, 5, 6, 7, 8]).reshape(8,1)
+         from sklearn.linear_model import LinearRegression
+
+
+
+                       CHAPTER 15 Working with Linear Models the Easy Way           267
+
+
+[PAGE 282]
+                      regression = LinearRegression()
+                      regression.fit(b,a)
+                      print (regression.predict(b)>0.5)
+
+                      [False False False False        True    True   True   True]
+
+                    In statistics, linear regression can’t solve classification problems because doing so
+                    would create a series of violated statistical assumptions. So, for statistics, using
+                    regression models for classification purposes is mainly a theoretical problem, not
+                    a practical one. In machine learning, the problem with linear regression is that it
+                    serves as a linear function that’s trying to minimize prediction errors; therefore,
+                    depending on the slope of the computed line, it may not be able to solve the data
+                    problem.
+
+                    When a linear regression is given the task of predicting two values, such as 0
+                    and +1, which are representing two classes, it will try to compute a line that pro-
+                    vides results close to the target values. In some cases, even though the results are
+                    precise, the output is too far from the target values, which forces the regression
+                    line to adjust in order to minimize the summed errors. The change results in fewer
+                    summed deviance errors but more misclassified cases.
+
+                    Contrary to the perceptron example in Chapter 12, linear regression doesn’t pro-
+                    duce acceptable results when the priority is classification accuracy, as shown in
+                    Figure 15-2. Therefore, it won’t work satisfactorily in many classification tasks.
+                    Linear regression works best on a continuum of numeric estimates. However, for
+                    classification tasks, you need a more suitable measure, such as the probability of
+                    class ownership.
+
+
+
+
+   FIGURE 15-2:
+Probabilities do
+not work as well
+ with a straight
+ line as they do
+ with a sigmoid
+           curve.
+
+
+
+                    Thanks to the following formula, you can transform linear regression numeric
+                    estimates into probabilities that are more apt to describe how a class fits an
+                    observation:
+
+                                     exp( r )
+                         p( y 1)
+                                   (1 exp( r ))
+
+
+
+268     PART 4 Learning from Smart and Big Data
+
+
+[PAGE 283]
+In this formula, the target is the probability that the response y will correspond to
+the class 1. The letter r is the regression result, the sum of the variables weighted by
+their coefficients. The exponential function, exp(r), corresponds to Euler’s num-
+ber e elevated to the power of r. A linear regression using this transformation
+formula (also called a link function) for changing its results into probabilities is a
+logistic regression.
+
+Logistic regression is the same as a linear regression except that the y data contains
+integer numbers indicating the class relative to the observation. So, using the
+Boston dataset from the Scikit-learn datasets module, you can try to guess what
+makes houses in an area overly expensive (median values >= 40):
+
+  from sklearn.linear_model import LogisticRegression
+  from sklearn.cross_validation import train_test_split
+  binary_y = np.array(y >= 40).astype(int)
+  X_train, X_test, y_train, y_test = train_test_split(X,
+              binary_y, test_size=0.33, random_state=5)
+  logistic = LogisticRegression()
+  logistic.fit(X_train,y_train)
+  from sklearn.metrics import accuracy_score
+  print('In-sample accuracy: %0.3f' %
+        accuracy_score(y_train, logistic.predict(X_train)))
+  print('Out-of-sample accuracy: %0.3f' %
+        accuracy_score(y_test, logistic.predict(X_test)))
+
+  In-sample accuracy: 0.973
+  Out-of-sample accuracy: 0.958
+
+The example splits the data into training and testing sets, enabling you to check
+the efficacy of the logistic regression model on data that the model hasn’t used for
+learning. The resulting coefficients tell you the probability of a particular class’s
+being in the target class (which is any class encoded using a value of 1). If a coef-
+ficient increases the likelihood, it will have a positive coefficient; otherwise, the
+coefficient is negative.
+
+  for var,coef in zip(boston.feature_names,
+                      logistic.coef_[0]):
+          print ("%7s : %7.3f" %(var, coef))
+
+Reading the results on your screen, you can see that in Boston, criminality (CRIM)
+has some effect on prices. However, the level of poverty (LSTAT), distance from
+work (DIS), and pollution (NOX) all have much greater effects. Moreover, contrary
+to linear regression, logistic regression doesn’t simply output the resulting class
+
+
+
+
+                 CHAPTER 15 Working with Linear Models the Easy Way               269
+
+
+[PAGE 284]
+              (in this case a 1 or a 0) but also estimates the probability of the observation’s being
+              part of one of the two classes.
+
+                print('\nclasses:',logistic.classes_)
+                print('\nProbs:\n',logistic.predict_proba(X_test)[:3,:])
+
+                classes: [0 1]
+
+                Probs:
+                 [[ 0.39022779 0.60977221]
+                 [ 0.93856655 0.06143345]
+                 [ 0.98425623 0.01574377]]
+
+              In this small sample, only the first case has a 61 percent probability of being an
+              expensive housing area. When you perform predictions using this approach, you
+              also know the probability that your forecast is accurate and act accordingly,
+              choosing only predictions with the right level of accuracy. (For instance, you
+              might pick only predictions that exceed an 80 percent likelihood.)
+
+              Using probabilities, you can guess a class (the most probable one), but you can
+              also order all your predictions with respect to being part of that class. This is
+              especially useful for medical purposes, ranking a prediction in terms of likelihood
+              with respect to other cases.
+
+
+
+              Handling multiple classes
+              In a previous problem, K-Nearest Neighbors automatically determined how to
+              handle a multiple class problem. (Chapter 14 presents an example showing how to
+              guess a single solution from three iris species.) Most algorithms that predict
+              probabilities or a score for class automatically handle multiclass problems using
+              two different strategies:
+
+
+                »» One Versus Rest (OvR): The algorithm compares every class with the
+                   remaining classes, building a model for every class. The class with the highest
+                   probability is the chosen one. So if a problem has three classes to guess, the
+                   algorithm also uses three models. This book uses the OneVsRestClassifier
+                   class from Scikit-learn to demonstrate this strategy.
+
+                »» One Versus One (OvO): The algorithm compares every class against every
+                   remaining class, building a number of models equivalent to n * (n-1) / 2,
+                   where n is the number of classes. So if a problem has five classes to guess, the
+
+
+
+
+270   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 285]
+            algorithm uses ten models. This book uses the OneVsOneClassifier class
+            from Scikit-learn to demonstrate this strategy. The class that wins the most is
+            the chosen one.
+
+
+       In the case of logistic regression, the default multiclass strategy is the One
+       Versus Rest.
+
+
+
+
+Guessing the Right Features
+       Having many features to work with may seem to address the need for machine
+       learning to understand a problem fully. However, just having features doesn’t
+       solve anything; you need the right features to solve problems. The following sec-
+       tions discuss how to ensure that you have the right features when performing
+       machine learning tasks.
+
+
+
+       Defining the outcome of features
+       that don’t work together
+       As previously mentioned, having many features and making them work together
+       may incorrectly indicate that your model is working well when it really isn’t.
+       Unless you use cross-validation, error measures such as R2 can be misleading
+       because the number of features can easily inflate it, even if the feature doesn’t
+       contain relevant information. The following example shows what happens to R2
+       when you add just random features.
+
+         from sklearn.cross_validation import train_test_split
+         from sklearn.metrics import r2_score
+         X_train, X_test, y_train, y_test = train_test_split(X,
+                         y, test_size=0.33, random_state=42)
+         check = [2**i for i in range(8)]
+         for i in range(2**7+1):
+             X_train = np.column_stack((X_train,np.random.random(
+                 X_train.shape[0])))
+             X_test = np.column_stack((X_test,np.random.random(
+                 X_test.shape[0])))
+             regression.fit(X_train, y_train)
+             if i in check:
+                 print ("Random features: %i -> R2: %0.3f" %
+                        (i,
+                   r2_score(y_train,regression.predict(X_train))))
+
+
+
+
+                        CHAPTER 15 Working with Linear Models the Easy Way                    271
+
+
+[PAGE 286]
+              What seems like an increased predictive capability is really just an illusion. You
+              can reveal what happened by checking the test set and discovering that the model
+              performance has decreased.
+
+                regression.fit(X_train, y_train)
+                print ('R2 %0.3f'
+                   % r2_score(y_test,regression.predict(X_test)))
+                # Please notice that the R2 result may change from run to
+                # run due to the random nature of the experiment
+
+                R2 0.474
+
+
+
+              Solving overfitting by using selection
+              Regularization is an effective, fast, and easy solution to implement when you have
+              many features and want to reduce the variance of the estimates due to multicol-
+              linearity between your predictors. Regularization works by adding a penalty to the
+              cost function. The penalization is a summation of the coefficients. If the coeffi-
+              cients are squared (so that positive and negative values can’t cancel each other),
+              it’s an L2 regularization (also called the Ridge). When you use the coefficient abso-
+              lute value, it’s an L1 regularization (also called the Lasso).
+
+              However, regularization doesn’t always work perfectly. L2 regularization keeps all
+              the features in the model and balances the contribution of each of them. In an L2
+              solution, if two variables correlate well, each one contributes equally to the solu-
+              tion for a portion, whereas without regularization, their shared contribution
+              would have been unequally distributed.
+
+              Alternatively, L1 brings highly correlated features out of the model by making
+              their coefficient zero, thus proposing a real selection among features. In fact, set-
+              ting the coefficient to zero is just like excluding the feature from the model. When
+              multicollinearity is high, the choice of which predictor to set to zero becomes a bit
+              random, and you can get various solutions characterized by differently excluded
+              features. Such solution instability may prove a nuisance, making the L1 solution
+              less than ideal.
+
+              Scholars have found a fix by creating various solutions based on L1 regularization
+              and then looking at how the coefficients behave across solutions. In this case, the
+              algorithm picks only the stable coefficients (the ones that are seldom set to zero).
+              You can read more about this technique on the Scikit-learn website at http://
+              scikit-learn.org/stable/auto_examples/linear_model/
+
+
+
+
+272   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 287]
+plot_sparse_recovery.html. The following example modifies the polynomial
+expansions example using L2 regularization (Ridge regression) and reduces the
+influence of redundant coefficients created by the expansion procedure:
+
+  from sklearn.preprocessing import PolynomialFeatures
+  from sklearn.cross_validation import train_test_split
+
+  pf = PolynomialFeatures(degree=2)
+  poly_X = pf.fit_transform(X)
+  X_train, X_test, y_train, y_test =
+     train_test_split(poly_X,
+                      y, test_size=0.33, random_state=42)
+
+  from sklearn.linear_model import Ridge
+  reg_regression = Ridge(alpha=0.1, normalize=True)
+  reg_regression.fit(X_train,y_train)
+  print ('R2: %0.3f'
+     % r2_score(y_test,reg_regression.predict(X_test)))
+
+  R2: 0.819
+
+The next example uses L1 regularization. In this case, the example relies on R
+because it provides an effective library for penalized regression called glmnet. You
+can install the required support using the following command:
+
+  install.packages("glmnet")
+
+Stanford professors and scholars Friedman, Hastie, Tibshirani, and Simon created
+this package. Prof. Trevor Hastie actually maintains the R package. You can find a
+complete vignette explaining the library’s functionality at: http://web.stanford.
+edu/~hastie/glmnet/glmnet_alpha.html. The example shown in Figure 15-3
+tries to visualize the coefficient path, representing how the coefficient value
+changes according to regularization strength. The lambda parameter decides the
+regularization strength. As before, the following R example relies on the Boston
+dataset, which is obtained from the MASS package.
+
+  data(Boston, package="MASS")
+  library(glmnet)
+  X <- as.matrix(scale(Boston[,1:ncol(Boston)-1]))
+  y <- as.numeric(Boston[,ncol(Boston)])
+  fit = glmnet(X, y, family="gaussian", alpha=1,
+               standardize=FALSE)
+  plot(fit, xvar="lambda", label=TRUE, lwd=2)
+
+
+
+
+                CHAPTER 15 Working with Linear Models the Easy Way             273
+
+
+[PAGE 288]
+      FIGURE 15-3:
+     Visualizing
+    the path of
+    coefficients
+  using various
+  degrees of L1
+ regularization.
+
+
+
+                     The chart represents all the coefficients by placing their standardized values on
+                     the ordinate, the vertical axis. As for as the abscissa, the scale uses a log function
+                     of lambda so that you get an idea of the small value of lambda at the leftmost side
+                     of the chart (where it’s just like a standard regression). The abscissa also shows
+                     another scale, placed in the uppermost part of the chart, that tells you how many
+                     coefficients are nonzero at that lambda value. Running from left to right, you can
+                     observe how coefficients decrease in absolute value until they become zero, telling
+                     you the story of how regularization affects a model. Naturally, if you just need to
+                     estimate a model and the coefficients for the best predictions, you need to find the
+                     correct lambda value using cross-validation:
+
+                       cv <- cv.glmnet(X, y, family="gaussian",
+                                       alpha=1, standardize=FALSE)
+                       coef(cv, s="lambda.min")
+
+
+
+
+Learning One Example at a Time
+                     Finding the right coefficients for a linear model is just a matter of time and mem-
+                     ory. However, sometimes a system won’t have enough memory to store a huge
+                     dataset. In this case, you must resort to other means, such as learning from one
+                     example at a time rather than having all of them loaded into memory. The follow-
+                     ing sections help you understand the one-example-at-a-time approach to
+                     learning.
+
+
+
+
+274       PART 4 Learning from Smart and Big Data

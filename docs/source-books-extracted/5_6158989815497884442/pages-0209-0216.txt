@@ -1,0 +1,390 @@
+[PAGE 209]
+data you’re working on when deciding hyper-parameters, and you should make
+the choice based on cross-validation and careful evaluation of possibilities.
+
+Complex machine learning algorithms, the ones most exposed to variance of
+estimates, present many choices expressed in a large number of parameters.
+­
+Twiddling with them makes them adapt more or less to the data they are learning
+from. Sometimes too much hyper-parameter twiddling may even make the algo-
+rithm detect false signals from the data. That makes hyper-parameters them-
+selves an undetected source of variance if you start manipulating them too much
+based on some fixed reference like a test set or a repeated cross-validation schema.
+
+Both R and Python offer slicing functionalities that slice your input matrix into
+train, test, and validation parts. In particular, for more complex testing proce-
+dures, such as cross-validation or bootstrapping, the Scikit-learn package offers
+an entire module (http://scikit-learn.org/stable/modules/classes.html#
+module-sklearn.cross_validation), and R has a specialized package, offering
+functions for data splitting, preprocessing, and testing. This package is called
+caret (http://topepo.github.io/caret/index.html). In Part 5 of the book, you
+discover how to apply machine learning to real problems, including some practi-
+cal examples using both these packages.
+
+
+
+Exploring the space of hyper-parameters
+The possible combinations of values that hyper-parameters may form make
+deciding where to look for optimizations hard. As described when discussing gra-
+dient descent, an optimization space may contain value combinations that per-
+form better or worse. Even after you find a good combination, you’re not assured
+that it’s the best option. (This is the problem of getting stuck in local minima
+when minimizing the error, an issue described in Chapter 10 when talking about
+gradient descent’s problems.)
+
+As a practical way of solving this problem, the best way to verify hyper-­parameters
+for an algorithm applied to specific data is to test them all by cross-validation,
+and to pick the best combination. This simple approach, called grid-search, offers
+indisputable advantages by allowing you to sample the range of possible values to
+input into the algorithm systematically and to spot when the general minimum
+happens. On the other hand, grid-search also has serious drawbacks because it’s
+computationally intensive (you can easily perform this task in parallel on modern
+multicore computers) and quite time consuming. Moreover, systematic and inten-
+sive tests enhance the possibility of incurring error because some good but fake
+validation results can be caused by noise present in the dataset.
+
+Some alternatives to grid-search are available. Instead of testing everything, you
+can try exploring the space of possible hyper-parameter values guided by compu-
+tationally heavy and mathematically complex nonlinear optimization techniques
+
+                              CHAPTER 11 Validating Machine Learning           195
+
+
+[PAGE 210]
+                     (like the Nelder-Mead method), using a Bayesian approach (where the number of
+                     tests is minimized by taking advantage of previous results) or using random
+                     search.
+
+                     Surprisingly, random search works incredibly well, is simple to understand, and
+                     isn’t just based on blind luck, though it may initially appear to be. In fact, the
+                     main point of the technique is that if you pick enough random tests, you actually
+                     have enough possibilities to spot the right parameters without wasting energy on
+                     testing slightly different combinations of similarly performing combinations.
+
+                     The graphical representation shown in Figure 11-5 explains why random search
+                     works fine. A systematic exploration, though useful, tends to test every combina-
+                     tion, which turns into a waste of energy if some parameters don’t influence the
+                     result. A random search actually tests fewer combinations but more in the range
+                     of each hyper-parameter, a strategy that proves winning if, as often happens,
+                     certain parameters are more important than others.
+
+
+
+
+      FIGURE 11-5:
+      Comparing
+   grid-search to
+ random search.
+
+
+
+                     For randomized search to perform well, you should make from 15 to a maximum
+                     of 60 tests. It does make sense to resort to random search if a grid-search requires
+                     a larger number of experiments.
+
+
+
+
+Avoiding Sample Bias and Leakage Traps
+                     One final aspect to include in this chapter’s overview of the validation approach to
+                     machine learning is an examination of a possible remedy to in-sampling bias. In-
+                     sampling bias can happen to your data before machine learning is put into action,
+                     and it causes high variance of the following estimates. In addition, this section
+
+
+
+
+196       PART 3 Getting Started with the Math Basics
+
+
+[PAGE 211]
+provides a warning about leakage traps that can occur when some information
+from the out-of-sample passes to in-sample data. This issue can arise when you
+prepare the data or after your machine learning model is ready and working.
+
+The remedy, which is called ensembling of predictors, works perfectly when your
+training sample is not completely distorted and its distribution is different from
+the out-of-sample, but not in an irremediable way, such as when all your classes
+are present but not in the right proportion (as an example). In such cases, your
+results are affected by a certain variance of the estimates that you can possibly
+stabilize in one of several ways: by resampling, as in bootstrapping; by subsam-
+pling (taking a sample of the sample); or by using smaller samples (which
+increases bias).
+
+To understand how ensembling works so effectively, visualize the image of a
+bull’s eye. If your sample is affecting the predictions, some predictions will be
+exact and others will be wrong in a random way. If you change your sample, the
+right predictions will keep on being right, but the wrong ones will start being
+variations between different values. Some values will be the exact prediction you
+are looking for; others will just oscillate around the right one.
+
+By comparing the results, you can guess that what is recurring is the right answer.
+You can also take an average of the answers and guess that the right answer
+should be in the middle of the values. With the bull’s-eye game, you can visualize
+superimposing photos of different games: If the problem is variance, ultimately
+you will guess that the target is in the most frequently hit area or at least at the
+center of all the shots.
+
+In most cases, such an approach proves to be correct and improves your machine
+learning predictions a lot. When your problem is bias and not variance, using
+ensembling really doesn’t cause harm unless you subsample too few samples. A
+good rule of thumb for subsampling is to take a sample from 70 to 90 percent
+compared to the original in-sample data. If you want to make ensembling work,
+you should do the following:
+
+1. Iterate a large number of times through your data and models (from just a
+     minimum of three iterations to ideally hundreds of times of them).
+
+2. Every time you iterate, subsample (or else bootstrap) your in-sample data.
+3. Use machine learning for the model on the resampled data, and predict the
+     out-of-sample results. Store those results away for later use.
+
+4. At the end of the iterations, for every out-of-sample case you want to predict,
+     take all its predictions and average them if you are doing a regression. Take the
+     most frequent class if you are doing a classification.
+
+
+
+
+                                CHAPTER 11 Validating Machine Learning               197
+
+
+[PAGE 212]
+               Watching out for snooping
+               Leakage traps can surprise you because they can prove to be an unknown and
+               undetected source of problems with your machine learning processes. The prob-
+               lem is snooping, or otherwise observing the out-of-sample data too much and
+               adapting to it too often. In short, snooping is a kind of overfitting — and not just
+               on the training data but also on the test data, making the overfitting problem
+               itself harder to detect until you get fresh data. Usually you realize that the problem
+               is snooping when you already have applied the machine learning algorithm to
+               your business or to a service for the public, making the problem an issue that
+               everyone can see.
+
+               You can avoid snooping in two ways. First, when operating on the data, take care
+               to neatly separate training, validation, and test data. Also, when processing, never
+               take any information from validation or test, even the most simple and innocent-
+               looking examples. Worse still is to apply a complex transformation using all the
+               data. In finance, for instance, it is well known that calculating the mean and the
+               standard deviation (which can actually tell you a lot about market conditions and
+               risk) from all training and testing data can leak precious information about your
+               models. When leakage happens, machine learning algorithms perform predictions
+               on the test set rather than the out-of-sample data from the markets, which means
+               that they didn’t work at all, thereby causing a loss of money.
+
+               Check the performance of your out-of-sample examples. In fact, you may bring
+               back some information from your snooping on the test results to help you deter-
+               mine that certain parameters are better than others, or lead you to choose one
+               machine learning algorithm instead of another. For every model or parameter,
+               apply your choice based on cross-validation results or from the validation
+               ­sample. Never fall for getting takeaways from your out-of-sample data or you’ll
+                regret it later.
+
+
+
+
+198   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 213]
+                                          IN THIS CHAPTER
+
+                                          Trying a perceptron to separate
+                                          classes by a line
+
+                                          Partitioning recursively training data
+                                          by decision trees
+
+                                          Discovering the rules behind playing
+                                          tennis and surviving the Titanic
+
+                                          Leveraging Bayesian probability to
+                                          analyze textual data
+
+
+
+
+Chapter 12
+Starting with Simple
+Learners
+     B
+            eginning with this chapter, the examples start illustrating the basics of how
+            to learn from data. The plan is to touch some of the simplest learning strat-
+            egies first — providing some formulas (just those that are essential), intu-
+     itions about their functioning, and examples in R and Python for experimenting
+     with some of their most typical characteristics. The chapter begins by reviewing
+     the use of the perceptron to separate classes.
+
+     At the root of all principal machine learning techniques presented in the book,
+     there is always an algorithm based on somewhat interrelated linear combinations,
+     variations of the sample splitting of decision trees, or some kind of Bayesian
+     probabilistic reasoning. This chapter uses classification trees to demonstrate the
+     technique. The only exception is the K-Nearest Neighbors (KNN) algorithm,
+     which, based on analogical reasoning, is treated apart in a special chapter devoted
+     to detection of similarity in data (Chapter 14).
+
+     Getting a grasp on these basic techniques means being able to deal with more
+     complex learning techniques later and being able to understand (and use) them
+     better. It may appear incredible now, but you can create some of the most effective
+     algorithms using ensembles of the simplest algorithms — those viewed as weak
+
+
+
+                                  CHAPTER 12 Starting with Simple Learners          199
+
+
+[PAGE 214]
+              learners. In this chapter, you see how to use various techniques to predict when
+              playing tennis is appropriate based on weather conditions.
+
+              At the end of the journey, no algorithm will appear as a black box anymore.
+              Machine learning has a strong intuitive and human component because it is a
+              human creation (at least for the moment, unless any singularity appears), and it
+              is based on analogies of how we learn from the world or on the imitation of nature
+              (for instance, on how we know the brain works). If core ideas of the discipline are
+              conveyed, no algorithm is really too difficult to understand. The chapter demon-
+              strates this approach using Bayesian probability to analyze text samples.
+
+
+
+
+Discovering the Incredible Perceptron
+              You can start the journey toward discovering how machine learning algorithms
+              work by looking at models that figure out their answers using lines and surfaces
+              to divide examples into classes or to estimate value predictions. These are linear
+              models, and this chapter presents one of the earliest linear algorithms used in
+              machine learning: the perceptron. Later chapters complete the overview of linear
+              models. Chapter 15 introduces linear regression and its family of statistically
+              derived algorithms; Chapter 16 helps you discover neural networks; and Chapter 17
+              talks about support vector machines. However, before you can advance to these
+              other topics, you should understand the interesting history of the perceptron.
+
+
+
+              Falling short of a miracle
+              Frank Rosenblatt at the Cornell Aeronautical Laboratory devised the perceptron in
+              1957 under the sponsorship of the United States Naval Research. Rosenblatt was a
+              psychologist and pioneer in the field of artificial intelligence. Proficient in cogni-
+              tive science, it was his idea to create a computer that could learn by trial and error,
+              just as a human does.
+
+              The idea was successfully developed, and at the beginning, the perceptron wasn’t
+              conceived as just a piece of software; it was created as software running on dedi-
+              cated hardware. The use of the combination allowed faster and more precise
+              ­recognition of complex images than any other computer could do at the time. The
+               new technology raised great expectations and caused a huge controversy when
+               Rosenblatt affirmed that the perceptron was the embryo of a new kind of ­computer
+               that would be able to walk, talk, see, write, and even reproduce itself and be
+               ­conscious of its existence. If true, it would have been a powerful tool, and it
+                ­introduced the world to AI.
+
+
+
+
+200   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 215]
+Needless to say, perceptron didn’t realize the expectations of its creator. It soon
+displayed a limited capacity, even in its image-recognition specialization. The
+general disappointment ignited the first AI Winter and the temporary abandon-
+ment of connectionism until the 1980s.
+
+Connectionism is the approach to machine learning that is based on neuroscience
+as well as the example of biologically interconnected networks. You can retrace
+the root of connectionism to the perceptron. (See the “Specifying the Role of Sta-
+tistics in Machine Learning” section of Chapter 2 for a discussion of the five tribes
+of machine learning.)
+
+The perceptron is an iterative algorithm that strives to determine, by successive
+and reiterative approximations, the best set of values for a vector, w, which is also
+called the coefficient vector. Vector w can help predict the class of an example when
+you multiply it by the matrix of features, X (containing the information in numeric
+values) and then add it to a constant term, called the bias. The output is a predic-
+tion in the sense that the previously described operations output a number whose
+sign should be able to predict the class of each example exactly.
+
+The natural specialty of the perceptron is binary classification. However, you can
+use it to predict multiple classes using more models (one for each class guess, a
+training strategy called one-versus-all or OVA). Apart from classification, the
+perceptron can’t provide much more information. For instance, you can’t use it to
+estimate the probability of being exact in predictions. In mathematical terms, the
+perceptron tries to minimize the following cost function formulation, but it does
+so only for the examples that are misclassified (in other words, whose sign doesn’t
+correspond to the right class):
+
+     Error      i M   y i x iT w b
+
+The formula, which is an example of a cost function as defined in Chapter 10,
+involves only the examples of the matrix X, which, under the current set of w,
+have been assigned a misclassified sign. To understand the function of the
+­formula, you have to consider that there are only two classes. The examples from
+ the first class are expressed as a +1 value in response to vector y, whereas the
+ examples from the other class are consequently coded as –1. The misclassified
+ examples are deemed part of the set M (summations consider just the i-th exam-
+ ple as being part of M). The formula picks up each of the misclassified examples
+ and, in turn, multiplies their features by the vector w, and then adds the bias.
+
+Because the multiplication of misclassified examples, X, by the weight vector, w,
+within the parenthesis is a multiplication of vectors, you should transpose the x
+vector of features of an example so that the result of the multiplication with w is
+a number. This is an aspect of matrix multiplication covered in Chapter 9.
+
+
+
+
+                                 CHAPTER 12 Starting with Simple Learners       201
+
+
+[PAGE 216]
+               Multiplying two vectors is the same as creating a weighted sum of the values of the
+               first vector using the values in the second vector as the weights. Therefore, if xi
+               has five features and the vector w has five coefficients, the result of their multipli-
+               cation is the sum of all five features, each one first multiplied by its respective
+               coefficient. Matrix multiplication makes the procedure compact to express in for-
+               mula, but in the end, the operation doesn’t differ from a weighted average.
+
+               After getting the result of the multiplication of vectors, you sum the values to the
+               bias and multiply everything to the value that you should have predicted (which is
+               +1 for the first class and –1 for the second one). Because you’re working only with
+               misclassified examples, the result of the operation is always negative because the
+               multiplication of two sign-mismatched values is always negative.
+
+               Finally, after running the same computation for all the misclassified examples,
+               you pool all the results together and sum them. The result is a negative number
+               that becomes positive because of the negative sign at the head of the formulation
+               (which is like multiplying everything by –1). The size of the result increases as the
+               number of perceptron errors becomes larger.
+
+               By observing the results carefully, you realize that the formula is devised in a
+               smart way (although far from being a miracle). The output is smaller when the
+               number of errors is smaller. When you have no misclassification, the summation
+               (result) turns to zero. By putting the formula in this form, you tell the computer
+               to try to achieve perfect classification and never give up. The idea is that when it
+               finds the right values of the vector w, and there aren’t any prediction errors, all
+               that’s left to do is to apply the following formula:
+
+                    yˆ   sign( Xw q )
+
+               Running the formula outputs a vector of predictions (y-hat) containing a sequence
+               of +1 and –1 values that correspond to the expected classes.
+
+
+
+               Touching the nonseparability limit
+               The secret to perceptron calculations is in how the algorithm updates the vector w
+               values. Such updates happen by randomly picking one of the misclassified exam-
+               ples (call it xt) and changing the w vector using a simple weighted addition:
+
+                    w    w    (x t   yt )
+
+               The Greek letter eta (η) is the learning rate. It’s a floating number between 0 and 1.
+               When you set this value near zero, it can limit the ability of the formula to update
+               the vector w too much, whereas setting the value near one makes the update pro-
+               cess fully impact the w vector values. Setting different learning rates can speed up
+               or slow down the learning process. Many other algorithms use this strategy, and
+
+
+
+
+202   PART 3 Getting Started with the Math Basics

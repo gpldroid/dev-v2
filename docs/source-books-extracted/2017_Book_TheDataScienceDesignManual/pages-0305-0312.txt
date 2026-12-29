@@ -1,0 +1,355 @@
+[PAGE 305]
+290                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+Figure 9.12: The optimal regression line cuts through the classes, even though
+a perfect separator line (x = 0) exists.
+
+
+   In this section, approaches to building classification systems using linear
+regression will be developed, but this is just the beginning. Classification is
+a bread-and-butter problem in data science, and we will see several other ap-
+proaches over the next two chapters.
+
+9.6.1      Regression for Classification
+We can apply linear regression to classification problems by converting the class
+names of training examples to numbers. For now, let’s restrict our attention to
+two class problems, or binary classification. We will generalize this to multi-class
+problems in Section 9.7.2.
+    Numbering these classes as 0/1 works fine for binary classifiers. By conven-
+tion, the “positive” class gets 0 and the “negative” one 1:
+
+      • male=0 / female=1
+      • democrat=0 / republican=1
+      • spam=1 / non-spam=0
+      • cancer=1 / benign=0
+
+    The negative/1 class generally denotes the rarer or more special case. There
+is no value judgment intended here by positive/negative: indeed, when the
+classes are of equal size the choice is made arbitrarily.
+    We might consider training a regression line f (x) for our feature vector x
+where the target values are these 0/1 labels, as shown in Figure 9.12. There
+is some logic here. Instances similar to positive training examples should get
+lower scores than those closer to negative instances. We can threshold the value
+returned by f (x) to interpret it as a label: f (x) ≤ 0.5 means that x is positive.
+When f (x) > 0.5 we instead assign the negative label.
+
+
+[PAGE 306]
+9.6. CLASSIFICATION AND LOGISTIC REGRESSION                                    291
+
+
+                                                           X2
+    X2
+
+
+
+                                                                          X1
+
+
+
+
+                                      X1
+Figure 9.13: A separating line partitions two classes in feature space (left).
+However, non-linear separators are better at fitting certain training sets (right).
+
+
+
+    But there are problems with this formulation. Suppose we add a number
+of “very negative” examples to the training data. The regression line will tilt
+towards these examples, putting the correct classification of more marginal ex-
+amples at risk. This is unfortunate, because we would have already properly
+classified these very negative points, anyway. We really want the line to cut
+between the classes and serve as a border, instead of through these classes as a
+scorer.
+
+9.6.2    Decision Boundaries
+The right way to think about classification is as carving feature space into
+regions, so that all the points within any given region are destined to be assigned
+the same label. Regions are defined by their boundaries, so we want regression
+to find separating lines instead of a fit.
+    Figure 9.13 (left) shows how training examples for binary classification can be
+viewed as colored points in feature space. Our hopes for accurate classification
+rest on regional coherence among the points. This means that nearby points
+tend to have similar labels, and that boundaries between regions tend to be
+sharp instead of fuzzy.
+    Ideally, our two classes will be well-separated in feature space, so a line can
+easily partition them. But more generally, there will be outliers. We need to
+judge our classifier by the “purity” of the resulting separation, penalizing the
+misclassification of points which lie on the wrong side of the line.
+    Any set of points can be perfectly partitioned, if we design a complicated-
+enough boundary that swerves in and out to capture all instances with a given
+label. See Figure 9.14. Such complicated separators usually reflect overfitting
+the training set. Linear separators offer the virtue of simplicity and robustness
+and, as we will see, can be effectively constructed using logistic regression.
+    More generally, we may be interested in non-linear but low-complexity de-
+cision boundaries, if they better separate the class boundaries. The ideal sep-
+
+
+[PAGE 307]
+292                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+Figure 9.14: Linear classifiers cannot always separate two classes (left). How-
+ever, perfect separation achieved using complex boundaries usually reflects over-
+fitting more than insight (right).
+
+
+
+
+        Figure 9.15: The logit function maps a score to a probability.
+
+
+arating curve in Figure 9.13 (right) is not a line, but a circle. However, it can
+be found as a linear function of quadratic features like x21 and x1 x2 . We can
+use logistic regression to find non-linear boundaries if the data matrix is seeded
+with non-linear features, as discussed in Section 9.2.2.
+
+9.6.3    Logistic Regression
+Recall the logit function f (x), which we introduced back in Section 4.4.1:
+
+                                             1
+                                f (x) =
+                                          1 + e−cx
+This function takes as input a real value −∞ ≤ x ≤ ∞, and produces a value
+ranging over [0,1], i.e. a probability. Figure 9.15 plots the logit function f (x),
+which is a sigmoidal curve: flat at both sides but a steep rise in the middle.
+
+
+[PAGE 308]
+9.6. CLASSIFICATION AND LOGISTIC REGRESSION                                          293
+
+    The shape of the logit function makes it particularly suited to the interpre-
+tation of classification boundaries. In particular, let x be a score that reflects
+the distance that a particular point p lies above/below or left/right of a line l
+separating two classes. We want f (x) to measure the probability that p deserves
+a negative label.
+    The logit function maps scores into probabilities using only one parameter.
+The important cases are those at the midpoint and endpoints. Logit says that
+f (0) = 1/2, meaning that the label of a point on the boundary is essentially a
+coin toss between the two possibilities. This is as it should be. More unam-
+biguous decisions can be made the greater our distance from this boundary, so
+f (∞) = 1 and f (−∞) = 0.
+    Our confidence as a function of distance is modulated by the scaling constant
+c. A value of c near zero makes for a very gradual transition from positive to
+negative. In contrast, we can turn the logit into a staircase by assigning a large
+enough value to c, meaning that small distances from the boundary translate
+into large increases in confidence of classification.
+    We need three things to use the logit function effectively for classification:
+
+   • Extending f (x) beyond a single variable, to a full (m − 1)-dimensional
+     input vector x.
+
+   • The threshold value t setting the midpoint of our score distribution (here
+     zero).
+
+   • The value of the scaling constant c regulating the steepness of the transi-
+     tion.
+
+   We can achieve all three by fitting a linear function h(x, w) to the data,
+where
+                                         m−1
+                                         X
+                         h(x, w) = w0 +      w i · xi
+                                                i=1
+
+which can then be plugged into the logistic function to yield the classifier:
+                                                1
+                                 f (x) =
+                                           1 + e−h(x,w)
+Note that the coefficients of h(x, w) are rich enough to encode the threshold (t =
+w0 ) and steepness (c is essentially the average of w1 through wn−1 ) parameters.
+    The only remaining question is how to fit the coefficient vector w to the
+training data. Recall that we are given a zero/one class label yi for each input
+vector xi , where 1 ≤ i ≤ n. We need a penalty function that ascribes appropriate
+costs to returning f (xi ) as the probability that the class yi is positive, i.e. yi = 1.
+    Let us first consider the case where yi really is 1. Ideally f (xi ) = 1 in this
+case, so we want to penalize it for being smaller than 1. Indeed, we want to
+punish it aggressively when f (yi ) → 0, because that means that the classifier is
+stating that element i has little chance of being in class-1, when that actually
+is the case.
+
+
+[PAGE 309]
+294                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+Figure 9.16: Cost penalties for positive (blue) and negative (right) elements.
+The penalty is zero if the correct label is assigned with probability 1, but in-
+creasing as a function of misplaced confidence.
+
+
+   The logarithmic function cost(xi , 1) = − log(f (xi )) turns out to be a good
+penalty function when yi = 1. Recall the definition of the logarithm (or inverse
+exponential function) from Section 2.4, namely that
+
+                                 y = logb x → by = x.
+
+As shown in Figure 9.16, log(1) = 0 for any reasonable base, so zero penalty is
+charged when f (xi ) = 1, which is as it should be for correctly identifying yi = 1.
+Since blogb x = x, log(x) → −∞ as x → 0. This makes cost(xi , 1) = − log(f (xi ))
+an increasingly severe penalty the more we misclassify yi .
+     Now consider the case where yi = 0. We want to punish the classifier for
+high values of f (xi ), i.e. more as f (xi ) → 1. A little reflection should convince
+you that the right penalty is now cost(xi , 0) = − log(1 − f (xi )).
+     To tie these together, note what happens when we multiply cost(xi , 1) times
+yi . There are only two possible values, namely yi = 0 or yi = 1. This has the
+desired effect, because the penalty is zeroed out in the case where it does not
+apply. Similarly, multiplying by (1 − yi ) has the opposite effect: zeroing out the
+penalty when yi = 1, and applying it when yi = 0. Multiplying the costs by the
+appropriate indicator variables enables us to define the loss function for logistic
+regression as an algebraic formula:
+
+                         n
+                      1X
+         J(w)    =          cost(f (xi , w), yi )
+                      n i=1
+                             n
+                      1 X
+                 =   − [    yi log f (xi , w) + (1 − yi ) log(1 − f (xi , w))]
+                      n i=1
+
+
+[PAGE 310]
+9.7. ISSUES IN LOGISTIC CLASSIFICATION                                          295
+
+
+
+
+Figure 9.17: The logistic regression classifier best separating men and women
+in weight–height space. The red region contains 229 women and only 63 men,
+while the blue region contains 223 men to 65 women.
+
+
+    The wonderful thing about this loss function is that it is convex, meaning
+that we can find the parameters w which best fit the training examples using
+gradient descent. Thus we can use logistic regression to find the best linear
+separator between two classes, providing a natural approach to binary classifi-
+cation.
+
+
+9.7     Issues in Logistic Classification
+There are several nuances to building effective classifiers, issues which are rel-
+evant both to logistic regression and the other machine learning methods that
+we will explore over the next two chapters. These include managing unbalanced
+class sizes, multi-class classification, and constructing true probability distribu-
+tions from independent classifiers.
+
+
+9.7.1     Balanced Training Classes
+Consider the following classification problem, which is of great interest to law
+enforcement agencies in any country. Given the data you have on a particular
+person p, decide whether p is a terrorist or is no particular threat.
+   The quality of the data available to you will ultimately determine the ac-
+curacy of your classifier, but regardless, there is something about this problem
+that makes it very hard. It is the fact that there are not enough terrorists
+available in the general population.
+
+
+[PAGE 311]
+296                    CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+    In the United States, we have been blessed with general peace and security.
+It would not surprise me if there were only 300 or so genuine terrorists in the
+entire country. In a country of 300 million people, this means that only one out
+of every million people are active terrorists.
+    There are two major consequences of this imbalance. The first is that any
+meaningful classifier is doomed to have a lot of false positives. Even if our
+classifier proved correct an unheard of 99.999% of the time, it would classify
+3,000 innocent people as terrorists, ten times the number of bad guys we will
+catch. Similar issues were discussed in Section 7.4.1, concerning precision and
+recall.
+    But the second consequence of this imbalance is that there cannot be many
+examples of actual terrorists to train on. We might have tens of thousands
+of innocent people to serve as positive/class-0 examples, but only a few dozen
+known terrorists to be negative/class-1 training instances.
+    Consider what the logistic classifier is going to do in such an instance. Even
+misclassifying all of the terrorists as clean cannot contribute too much to the
+loss function, compared with the cost of how we treat the bigger class. It is
+more likely to draw a separating line to clear everybody than go hunting for
+terrorists. The moral here is that it is generally best to use equal numbers of
+positive and negative examples.
+    But one class may be hard to find examples for. So what are our options to
+produce a better classifier?
+      • Force balanced classes by discarding members of the bigger class: This
+        is the simplest way to realize balanced training classes. It is perfectly
+        justified if you have enough rare-class elements to build a respectable
+        classifier. By discarding the excess instances we don’t need, we create a
+        harder problem that does not favor the majority class.
+      • Replicate elements of the smaller class, ideally with perturbation: A sim-
+        ple way to get more training examples is to clone the terrorists, inserting
+        perfect replicas of them into the training set under different names. These
+        repeated examples do look like terrorists, after all, and adding enough of
+        them will make the classes balanced.
+        This formulation is brittle, however. These identical data records might
+        create numerical instabilities, and certainly have a tendency towards over-
+        fitting, since moving one extra real terrorist to the right side of the bound-
+        ary moves all her clones as well. It might be better to add a certain amount
+        of random noise to each cloned example, consistent with variance in the
+        general population. This makes the classifier work harder to find them,
+        and thus minimizes overfitting.
+      • Weigh the rare training examples more heavily than instances of the bigger
+        class: The loss function for parameter optimization contains a separate
+        term for the error of each training instance. Adding a coefficient to ascribe
+        more weight to the most important instances leaves a convex optimization
+        problem, so it can still be optimized by stochastic gradient descent.
+
+
+[PAGE 312]
+9.7. ISSUES IN LOGISTIC CLASSIFICATION                                          297
+
+
+
+
+               X2                             X2
+
+
+
+
+                              X1                              X1
+
+                      Binary classification        Multi-class classification
+
+
+Figure 9.18: Multi-class classification problems are a generalization of binary
+classification.
+
+
+   The problem with all three of these solutions is that we bias the classifier, by
+changing the underlying probability distribution. It is important for a classifier
+to know that terrorists are extremely rare in the general population, perhaps
+by specifying a Baysian prior distribution.
+   Of course the best solution would be to round up more training examples
+from the rarer class, but that isn’t always possible. These three techniques are
+about the best we can muster as an alternative.
+
+
+9.7.2    Multi-Class Classification
+Often classification tasks involve picking from more than two distinct labels.
+Consider the problem of identifying the genre of a given movie. Logical possi-
+bilities include drama, comedy, animation, action, documentary, and musical.
+    A natural but misguided approach to represent k-distinct classes would add
+class numbers beyond 0/1. In a hair-color classification problem, perhaps we
+could assign blond = 0, brown = 1, red = 2, black = 4, and so on until we
+exhaust human variation. Then we could perform a linear regression to predict
+class number.
+    But this is generally a bad idea. Ordinal scales are defined by either increas-
+ing or decreasing values. Unless the ordering of your classes reflects an ordinal
+scale, the class numbering will be a meaningless target to regress against.
+    Consider the hair-color numbering above. Should red hair lie between brown
+and black (as currently defined), or between blond and brown? Is grey hair a
+lighter shade of blond, say class −1, or is it an incomparable condition due
+principally to aging? Presumably the features that contribute to grey hair (age
+and the number of teen-age children) are completely orthogonal to those of
+blond hair (hair salon exposure and Northern European ancestry). If so, there
+is no way a linear regression system fitting hair color as a continuous variable
+would be destined to separate these colors out from darker hair.
+    Certain sets of classes are properly defined by ordinal scales. For example,
+consider classes formed when people grade themselves on survey questions like
+“Skiena’s class is too much work” or “How many stars do you give this movie?”

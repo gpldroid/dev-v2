@@ -1,0 +1,378 @@
+[PAGE 249]
+7.9. CHAPTER NOTES                                                            233
+
+Even though we have established that post position is a major factor in deter-
+mining the outcome of jai-alai matches, perhaps the dominant one, we still had
+several hurdles to overcome before we could bet responsibly:
+
+   • The impact of player skills: Obviously, a good player is more likely to win
+     than a bad one, regardless of their post positions. It is clear that a better
+     model for predicting the outcome of jai-alai matches would factor relative
+     skills into the queuing model.
+   • The sophistication of the betting public: Many people had noticed the
+     impact of post-position bias before I did. Indeed, data analysis revealed
+     the jai-alai betting public had largely factored the effect of post position
+     in the odds. Fortunately for us, however, largely did not mean completely.
+   • The house cut – Frontons keep about 20% of the betting pool as the house
+     percentage, and thus we had to do much better then the average bettor
+     just to break even.
+
+   My simulation provided information on which outcomes were most likely. It
+did not by itself identify which are the best bets. A good bet depends both upon
+the likelihood of the event occurring and the payoff when it occurs. Payoffs are
+decided by the rest of the betting public. To find the best bets to make, we had
+to work a lot harder:
+
+   • We had to analyze past match data to determine who were the better play-
+     ers. Once we knew who was better, we could bias the simulated coin tosses
+     in their favor, to make our simulation more accurate for each individual
+     match.
+   • We had to analyze payoff data to build a model of other bettor’s prefer-
+     ences. In jai-alai, you are betting against the public, so you need to be
+     able to model their thinking in order to predict the payoffs for a particular
+     bet.
+   • We had to model the impact of the house’s cut on the betting pool. Certain
+     bets, which otherwise might have been profitable, go into the red when
+     you factor in these costs.
+
+    The bottom line is that we did it, with 544% returns on our initial stake.
+The full story of our gambling system is reported in my book Calculated Bets
+[Ski01]. Check it out: I bet you will like it. It is fun reading about successful
+models, but even more fun to build them.
+
+
+7.9     Chapter Notes
+Silver [Sil12] is an excellent introduction to the complexities of models and
+forecasting in a variety of domains. Textbooks on mathematical modeling issues
+include Bender [Ben12] and Giordano [GFH13].
+
+
+[PAGE 250]
+234                                  CHAPTER 7. MATHEMATICAL MODELS
+
+    The Google Flu Trends project is an excellent case study in both the power
+and limitation of big data analysis. See Ginsberg et al. [GMP+ 09] for the
+original description, and Lazer et al. [LKKV14] for a fascinating post-mortem
+on how it all went wrong.
+    Technical aspects of the OCR system presented in Section 7.6 is reported in
+Sazaklis et. al. [SAMS97]. The work on year of authorship detection (and as-
+sociated evaluation environment example) is from my students Vivek Kulkarni,
+Parth Dandiwala, and Yingtao Tian [KTDS17].
+
+
+7.10       Exercises
+Properties of Models
+ 7-1. [3] Quantum physics is much more complicated than Newtonian physics. Which
+      model passes the Occam’s Razor test, and why?
+ 7-2. [5] Identify a set of models of interest. For each of these, decide which properties
+      these models have:
+
+       (a) Are they discrete or continuous?
+       (b) Are they linear or non-linear?
+       (c) Are they blackbox or descriptive?
+       (d) Are they general or ad hoc?
+       (e) Are they data driven or first principle?
+
+ 7-3. [3] Give examples of first-principle and data-driven models used in practice.
+ 7-4. [5] For one or more of the following The Quant Shop challenges, discuss whether
+      principled or data-driven models seem to be the more promising approach:
+
+         • Miss Universe.
+         • Movie gross.
+         • Baby weight.
+         • Art auction price.
+         • Snow on Christmas.
+         • Super Bowl/college champion.
+         • Ghoul pool.
+         • Future gold/oil price.
+
+ 7-5. [5] For one or more of the following The Quant Shop challenges, partition the
+      full problem into subproblems that can be independently modeled:
+
+         • Miss Universe.
+         • Movie gross.
+         • Baby weight.
+         • Art auction price.
+
+
+[PAGE 251]
+7.10. EXERCISES                                                                     235
+
+         • Snow on Christmas.
+         • Super Bowl/college champion.
+         • Ghoul pool.
+         • Future gold/oil price.
+
+Evaluation Environments
+ 7-6. [3] Suppose you build a classifier that answers yes on every possible input. What
+      precision and recall will this classifier achieve?
+ 7-7. [3] Explain what precision and recall are. How do they relate to the ROC curve?
+ 7-8. [5] Is it better to have too many false positives, or too many false negatives?
+      Explain.
+ 7-9. [5] Explain what overfitting is, and how you would control for it.
+7-10. [5] Suppose f ≤ 1/2 is the fraction of positive elements in a classification. What
+      is the probability p that the monkey should guess positive, as a function of f ,
+      in order to maximize the specific evaluation metric below? Report both p and
+      the expected evaluation score the monkey achieves.
+
+       (a) Accuracy.
+       (b) Precision.
+       (c) Recall.
+       (d) F-score.
+
+7-11. [5] What is cross-validation? How might we pick the right value of k for k-fold
+      cross validation?
+7-12. [8] How might we know whether we have collected enough data to train a model?
+7-13. [5] Explain why we have training, test, and validation data sets and how they
+      are used effectively?
+7-14. [5] Suppose we want to train a binary classifier where one class is very rare.
+      Give an example of such a problem. How should we train this model? What
+      metrics should we use to measure performance?
+7-15. [5] Propose baseline models for one or more of the following The Quant Shop
+      challenges:
+
+         • Miss Universe.
+         • Movie gross.
+         • Baby weight.
+         • Art auction price.
+         • Snow on Christmas.
+         • Super Bowl/college champion.
+         • Ghoul pool.
+         • Future gold/oil price.
+
+Implementation Projects
+
+
+[PAGE 252]
+236                                  CHAPTER 7. MATHEMATICAL MODELS
+
+7-16. [5] Build a model to forecast the outcomes of one of the following types of betable
+      events, and rigorously analyze it through back testing:
+       (a) Sports like football, basketball, and horse racing.
+       (b) Pooled bets involving multiple events, like soccer pools or the NCAA bas-
+           ketball tournament.
+       (c) Games of chance like particular lotteries, fantasy sports, and poker.
+       (d) Election forecasts for local and congressional elections.
+       (e) Stock or commodity price prediction/trading.
+      Rigorous testing will probably confirm that your models are not strong enough
+      for profitable wagering, and this is 100% ok. Be honest: make sure that you
+      are using fresh enough prices/odds to reflect betting opportunities which would
+      still be available at the time you place your simulated bet. To convince me that
+      your model is in fact genuinely profitable, send me a cut of the money and then
+      I will believe you.
+7-17. [5] Build a general model evaluation system in your favorite programming lan-
+      guage, and set it up with the right data to assess models for a particular prob-
+      lem. Your environment should report performance statistics, error distributions
+      and/or confusion matrices as appropriate.
+
+Interview Questions
+7-18. [3] Estimate prior probabilities for the following events:
+       (a) The sun will come up tomorrow.
+       (b) A major war involving your country will start over the next year.
+       (c) A newborn kid will live to be 100 years old.
+       (d) Today you will meet the person whom you will marry.
+       (e) The Chicago Cubs will win the World Series this year.
+7-19. [5] What do we mean when we talk about the bias–variance trade-off?
+7-20. [5] A test has a true positive rate of 100% and false positive rate of 5%. In this
+      population 1 out of 1000 people have the condition the test identifies. Given a
+      positive test, what is the probability this person actually has the condition?
+7-21. [5] Which is better: having good data or good models? And how do you define
+      good?
+7-22. [3] What do you think about the idea of injecting noise into your data set to
+      test the sensitivity of your models?
+7-23. [5] How would you define and measure the predictive power of a metric?
+
+Kaggle Challenges
+7-24. Will a particular grant application be funded?
+      https://www.kaggle.com/c/unimelb
+7-25. Who will win the NCAA basketball tournament?
+      https://www.kaggle.com/c/march-machine-learning-mania-2016
+7-26. Predict the annual sales in a given restaurant.
+      https://www.kaggle.com/c/restaurant-revenue-prediction
+
+
+[PAGE 253]
+Chapter 8
+
+Linear Algebra
+
+      We often hear that mathematics consists mainly of “proving theo-
+      rems.” Is a writer’s job mainly that of “writing sentences?”
+                                              – Gian-Carlo Rota
+
+
+The data part of your data science project involves reducing all of the relevant
+information you can find into one or more data matrices, ideally as large as pos-
+sible. The rows of each matrix represent items or examples, while the columns
+represent distinct features or attributes.
+    Linear algebra is the mathematics of matrices: the properties of arrange-
+ments of numbers and the operations that act on them. This makes it the lan-
+guage of data science. Many machine learning algorithms are best understood
+through linear algebra. Indeed algorithms for problems like linear regression
+can be reduced to a single formula, multiplying the right chain of matrix prod-
+ucts to yield the desired results. Such algorithms can simultaneously be both
+simple and intimidating, trivial to implement and yet hard to make efficient and
+robust.
+    You presumably took a course in linear algebra at some point, but perhaps
+have forgotten much of it. Here I will review most of what you need to know:
+the basic operations on matrices, why they are useful, and how to build an
+intuition for what they do.
+
+
+8.1       The Power of Linear Algebra
+Why is linear algebra so powerful? It regulates how matrices work, and matrices
+are everywhere. Matrix representations of important objects include:
+
+    • Data: The most generally useful representation of numerical data sets
+      are as n × m matrices. The n rows represent objects, items, or instances,
+      while the m columns each represent distinct features or dimensions.
+
+                                             237
+© The Author(s) 2017
+S.S. Skiena, The Data Science Design Manual,
+Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_8
+
+
+[PAGE 254]
+238                                           CHAPTER 8. LINEAR ALGEBRA
+
+      • Geometric point sets: An n × m matrix can represent a cloud of points in
+        space. The n rows each represent a geometric point, while the m columns
+        define the dimensions. Certain matrix operations have distinct geometric
+        interpretations, enabling us to generalize the two-dimensional geometry
+        we can actually visualize into higher-dimensional spaces.
+
+      • Systems of equations: A linear equation is defined by the sum of variables
+        weighted by constant coefficients, like:
+
+                          y = c0 + c1 x1 + c2 x2 + . . . cm−1 xm−1 .
+
+        A system of n linear equations can be represented as an n × m matrix,
+        where each row represents an equation, and each of the m columns is
+        associated with the coefficients of a particular variable (or the constant
+        “variable” 1 in the case of c0 ). Often it is necessary to represent the y
+        value for each equation as well. This is typically done using a separate
+        n × 1 array or vector of solution values.
+
+      • Graphs and networks: Graphs are made up of vertices and edges, where
+        edges are defined as ordered pairs of vertices, like (i, j). A graph with n
+        vertices and m edges can be represented as an n × n matrix M , where
+        M [i, j] denotes the number (or weight) of edges from vertex i to vertex
+        j. There are surprising connections between combinatorial properties and
+        linear algebra, such as the relationship between paths in graphs and matrix
+        multiplication, and how vertex clusters relate to the eigenvalues/vectors
+        of appropriate matrices.
+
+      • Rearrangement operations: Matrices can do things. Carefully designed
+        matrices can perform geometric operations on point sets, like translation,
+        rotation, and scaling. Multiplying a data matrix by an appropriate permu-
+        tation matrix will reorder its rows and columns. Movements can be defined
+        by vectors, the n × 1 matrices powerful enough to encode operations like
+        translation and permutation.
+
+    The ubiquity of matrices means that a substantial infrastructure of tools
+has been developed to manipulate them. In particular, the high-performance
+linear algebra libraries for your favorite programming language mean that you
+should never implement any basic algorithm by yourself. The best library im-
+plementations optimize dirty things like numerical precision, cache-misses, and
+the use of multiple cores, right down to the assembly-language level. Our job
+is to formulate the problem using linear algebra, and leave the algorithmics to
+these libraries.
+
+8.1.1       Interpreting Linear Algebraic Formulae
+Concise formulas written as products of matrices can provide the power to do
+amazing things, including linear regression, matrix compression, and geometric
+
+
+[PAGE 255]
+8.1. THE POWER OF LINEAR ALGEBRA                                              239
+
+transformations. Algebraic substitution coupled with a rich set of identities
+yields elegant, mechanical ways to manipulate such formulas.
+    However, I find it very difficult to interpret such strings of operations in
+ways that I really understand. For example, take the “algorithm” behind least
+squares linear regression, which is:
+
+                                c = (AT A)−1 AT b
+
+where the n × m system is Ax = b and w is the vector of coefficients of the best
+fitting line.
+     One reason why I find linear algebra challenging is the nomenclature. There
+are many different terms and concepts which must be grokked to really follow
+what is going on. But a bigger problem is that most of the proofs are, for
+good reason, algebraic. To my taste, algebraic proofs generally do not carry
+intuition about why things work the way they do. Algebraic proofs are easier
+to verify step-by-step in a mechanical way, rather than by understanding the
+ideas behind the argument.
+     I will present only one formal proof in this text. And by design both the
+theorem and the proof are incorrect.
+Theorem 1. 2 = 1.
+Proof.
+
+                                       a      =   b
+                                          2
+                                      a       =   ab
+                                  2       2
+                                 a −b         =   ab − b2
+                          (a + b)(a − b) =        b(a − b)
+                                   a+b        =   b
+                                      2b      =   b
+                                       2      =   1
+
+
+
+
+    If you have never seen such a proof before, you might find it convincing,
+even though I trust you understand on a conceptual level that 2 6= 1. Each
+line follows from the one before it, through direct algebraic substitution. The
+problem, as it turns out, comes when canceling (a − b), because we are in fact
+dividing by zero.
+    What are the lessons from this proof? Proofs are about ideas, not just
+algebraic manipulation. No idea means no proof. To understand linear algebra,
+your goal should be to first validate the simplest interesting case (typically two
+dimensions) in order to build intuition, and then try to imagine how it might
+generalize to higher dimensions. There are always special cases to watch for, like
+division by zero. In linear algebra, these cases include dimensional mismatches
+
+
+[PAGE 256]
+240                                         CHAPTER 8. LINEAR ALGEBRA
+
+
+
+
+Figure 8.1: Points can be reduced to vectors on the unit sphere, plus magnitudes.
+
+
+and singular (meaning non-invertible) matrices. The theory of linear algebra
+works except when it doesn’t work, and it is better to think in terms of the
+common cases rather than the pathological ones.
+
+8.1.2     Geometry and Vectors
+There is a useful interpretation of “vectors,” meaning 1 × d matrices, as vectors
+in the geometric sense, meaning directed rays from the origin through a given
+point in d dimensions.
+    Normalizing each such vector v to be of unit length (by dividing each coor-
+dinate by the distance from v to the origin) puts it on a d-dimensional sphere,
+as shown in Figure 8.1: a circle for points in the plane, a real sphere for d = 3,
+and some unvisualizable hypersphere for d ≥ 4.
+    This normalization proves a useful thing to do. The distances between points
+become angles between vectors, for the purposes of comparison. Two nearby
+points will define a small angle between them through the origin: small distances
+imply small angles. Ignoring magnitudes is a form of scaling, making all points
+directly comparable.
+    The dot product is a useful operation reducing vectors to scalar quantities.
+The dot product of two length-n vectors A and B is defined:
+                                          n
+                                          X
+                                A·B =           Ai B i
+                                          i=1
+
+   We can use the dot product operation to compute the angle θ = 6 AOB
+between vectors A and B, where O is the origin:
+                                            A·B
+                               cos(Θ) =
+                                          ||A|| ||B||
+   Let’s try to parse this formula. The ||V || symbol means “the length of V .”
+For unit vectors, this is, by definition, equal to 1. In general, it is the quantity
+by which we must divide V by to make it a unit vector.

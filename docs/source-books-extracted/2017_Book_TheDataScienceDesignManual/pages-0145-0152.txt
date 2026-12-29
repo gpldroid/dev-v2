@@ -1,0 +1,390 @@
+[PAGE 145]
+      5.1. STATISTICAL DISTRIBUTIONS                                                 129
+
+                                                  1 × 107
+
+
+
+
+                                                  5 × 106
+
+
+
+600 000
+
+
+
+
+                                                  1 × 106
+400 000
+
+
+                                                  5 × 105
+
+
+
+
+200 000
+
+
+
+
+                                                  1 × 105
+
+
+              50    100   150   200   250   300             1   5   10        50   100
+
+
+
+
+      Figure 5.7: The population of U.S. cities by decreasing rank (left). On the right
+      is the same data, now including the very largest cities, but plotted on a log-log
+      scale. That they sit on a line is indicative of a power law distribution.
+
+
+      Survey (GSS).
+          There is excellent agreement over all family sizes except k = 1, and frankly,
+      my personal experience suggests there are more singleton kids than this data
+      set represents. Together, knowing just the mean and the formula for Poisson
+      distribution enables us to construct a reasonable estimate of the real family-size
+      distribution.
+
+
+      5.1.5        Power Law Distributions
+      Many data distributions exhibit much longer tails than could be possible under
+      the normal or Poisson distributions. Consider, for example, the population of
+      cities. There were exactly 297 U.S. cities in 2014 with populations greater than
+      100,000 people, according to Wikipedia. The population of the kth largest city,
+      for 1 ≤ k ≤ 297 is presented in Figure 5.7 (left). It shows that a relatively
+      small number of cities have populations wildly dominating the rest. Indeed, the
+      seventeen largest cities have populations so large they have been clipped off this
+      plot so that we can see the rest.
+          These cities have a mean population of 304,689, with a ghastly standard
+      deviation of 599,816. Something is wrong when the standard deviation is so
+      large relative to the mean. Under a normal distribution, 99.7% of the mass lies
+      within 3σ of the mean, thus making it unlikely that any of these cities would
+      have a population above 2.1 million people. Yet Houston has a population of
+      2.2 million people, and New York (at 8.4 million people) is more than 13σ above
+      the mean! City populations are clearly not normally distributed. In fact, they
+      observe a different distribution, called a power law.
+
+
+[PAGE 146]
+130                                   CHAPTER 5. STATISTICAL ANALYSIS
+
+      For a given variable X defined by a power law distribution,
+
+                                 P (X = x) = cx−α
+
+This is parameterized by two constants: the exponent α and normalization
+constant c.
+   Power law distributions require some thinking to properly parse. The total
+probability defined by this distribution is the area under the curve:
+                            Z ∞               Z ∞
+                                       −α
+                       A=           cx = c            x−α
+                               x=−∞              x=−∞
+
+The particular value of A is defined by the parameters α and c. The normal-
+ization constant c is chosen specifically for a given α to make sure that A = 1,
+as demanded by the laws of probability. Other than that, c is of no particular
+importance to us.
+    The real action happens with α. Note that when we double the value of the
+input (from x to 2x), we decrease the probability by a factor of f = 2−α . This
+looks bad, but for any given α it is just a constant. So what the power law is
+really saying is that the probability of a 2x-sized event is 2α times less frequent
+than an x-sized event, for all x.
+    Personal wealth is well modeled by a power law, where f ≈ 0.2 = 1/5. This
+means that over a large range, if Z people have x dollars, then Z/5 people have
+2x dollars. One fifth as many people have $200,000 than have $100,000. If there
+are 625 people in the world worth $5 billion, then there should be approximately
+125 multi-billionaires each worth $10 billion. Further, there should be 25 super-
+billionaires each worth $20 billion, five hyper-billionaires at the $40 billion level,
+and finally a single Bill Gates worth $80 billion.
+    Power laws define the “80/20” rules which account for all the inequality of
+our world: the observation that the top 20% of the A gets fully 80% of the
+B. Power laws tend to arise whenever the rich get richer, where there is an
+increasing probability you will get more based on what you already have. Big
+cities grow disproportionately large because more people are attracted to cities
+when they are big. Because of his wealth, Bill Gates gets access to much better
+investment opportunities than I do, so his money grows faster than mine does.
+    Many distributions are defined by such preferential growth or attachment
+models, including:
+
+      • Internet sites with x users: Websites get more popular because they have
+        more users. You are more likely to join Instagram or Facebook because
+        your friends have already joined Instagram or Facebook. Preferential at-
+        tachment leads to a power law distribution.
+
+      • Words used with a relative frequency of x: There is a long tail of millions
+        of words like algorist or defenestrate1 that are rarely used in the English
+  1 Defenestrate means “to throw someone out a window.”
+
+
+[PAGE 147]
+5.1. STATISTICAL DISTRIBUTIONS                                                          131
+
+       language. On the other hand, a small set of words like the are used wildly
+       more often than the rest.
+       Zipf ’s law governs the distribution of word usage in natural languages, and
+       states that the kth most popular word (as measured by frequency rank)
+       is used only 1/kth as frequently as the most popular word. To gauge how
+       well it works, consider the ranks of words based on frequencies from the
+       English Wikipedia below:
+
+Rank     Word       Count     Rank       Word       Count    Rank          Word         Count
+  1        the     25131726    1017      build      41890    10021        glances       2767
+ 110      even      415055     2017    essential    21803    20026     ecclesiastical    881
+ 212      men       177630     3018     sounds      13867   30028        zero-sum        405
+ 312      least     132652     4018     boards       9811   40029        excluded        218
+ 412     police     99926      5018       rage       7385   50030      sympathizes       124
+ 514      quite     79205      6019    occupied      5813   60034          capon          77
+ 614    include     65764      7020   continually    4650    70023          ﬁbs           49
+ 714   knowledge    57974      8020      delay       3835    80039   conventionalized     33
+ 816       set      50862      9021     delayed      3233    90079      grandmom          23
+ 916     doctor     46091     10021     glances      2767   100033    slum-dwellers       17
+
+
+
+       It should be convincing that frequency of use drops rapidly with rank:
+       recall that grandmom is only a slang form of grandma, not the real McCoy.
+       Why is this a power law? A word of rank 2x has a frequency of F2x ∼
+       F1 /2x, compared to Fx ∼ F1 /x. Thus halving the rank doubles the fre-
+       quency, and this corresponds to the power law with α = 1.
+       What is the mechanism behind the evolution of languages that lead to this
+       distribution? A plausible explanation is that people learn and use words
+       because they hear other people using them. Any mechanism that favors
+       the already popular leads to a power law.
+   • Frequency of earthquakes of magnitude x: The Richter scale for measuring
+     the strength of earthquakes is logarithmic, meaning a 5.3 quake is ten times
+     stronger than a 4.3 scale event. Adding one to the magnitude multiplies
+     the strength by a factor of ten.
+       With such a rapidly increasing scale it makes sense that bigger events
+       are rarer than smaller ones. I cause a 0.02 magnitude quake every time
+       I flush a toilet. There are indeed billions of such events each day, but
+       larger quakes get increasingly rare with size. Whenever a quantity grows
+       in a potentially unbounded manner but the likelihood it does diminishes
+       exponentially, you get a power law. Data shows this is as true of the energy
+       released by earthquakes as it is with the casualties of wars: mercifully the
+       number of conflicts which kill x people decreases as a power law.
+
+   Learn to keep your eyes open for power law distributions. You will find them
+everywhere in our unjust world. They are revealed by the following properties:
+
+   • Power laws show as straight lines on log value, log frequency plots: Check
+     out the graph of city populations in Figure 5.7 (right). Although there are
+     some gaps at the edges where data gets scarce, by and large the points lie
+
+
+[PAGE 148]
+132                                    CHAPTER 5. STATISTICAL ANALYSIS
+
+        neatly on a line. This is the main characteristic of a power law. By the
+        way, the slope of this line is determined by α, the constant defining the
+        shape of the power law distribution.
+
+      • The mean does not make sense: Bill Gates alone adds about $250 to the
+        wealth of the average person in the United States. This is weird. Under a
+        power law distribution there is a very small but non-zero probability that
+        someone will have infinite wealth, so what does this do to the mean? The
+        median does a much better job of capturing the bulk of such distributions
+        than the observed mean.
+
+      • The standard deviation does not make sense: In a power law distribution,
+        the standard deviation is typically as large or larger than the mean. This
+        means that the distribution is very poorly characterized by µ and σ, while
+        the power law provides a very good description in terms of α and c.
+
+      • The distribution is scale invariant: Suppose we plotted the populations
+        of the 300th through 600th largest U.S. cities, instead of the top 300 as
+        in Figure 5.7 (left). The shape would look very much the same, with the
+        population of the 300th largest city towering over the tail. Any exponential
+        function is scale invariant, because it looks the same at any resolution.
+        This is a consequence of it being a straight line on a log-log plot: any
+        subrange is a straight line segment, which has the same parameters in its
+        window as the full distribution.
+
+
+ Take-Home Lesson: Be on the lookout for power law distributions. They reflect
+ the inequalities of the world, which means that they are everywhere.
+
+
+
+
+5.2        Sampling from Distributions
+Sampling points from a given probability distribution is a common operation,
+one which it is pays to know how to do. Perhaps you need test data from a power
+law distribution to run a simulation, or to verify that your program operates
+under extreme conditions. Testing whether your data in fact fits a particular
+distribution requires something to compare it against, and that should generally
+be properly-generated synthetic data drawn from the canonical distribution.
+    There is a general technique for sampling from any given probability distri-
+bution, called inverse transform sampling. Recall that we can move between
+the probability density function P and the cumulative density function C by
+integration and differentiation. We can move back and forth between them
+because:
+
+               P (k = X) = C 0 (k) = C(X ≤ k + δ) − C(X ≤ k), and
+
+
+[PAGE 149]
+5.2. SAMPLING FROM DISTRIBUTIONS                                                133
+
+
+
+
+Figure 5.8: The inverse transform sampling method enables us to convert a
+random number generated uniformly from [0, 1] (here 0.729) to a random sample
+drawn from any distribution, given its cdf.
+
+
+                                       Z k
+                         C(X ≤ k) =            P (X = x).
+                                        x=−∞
+
+    Suppose I want to sample a point from this possibly very complicated distri-
+bution. I can use a uniform random number generator to select a value p in the
+interval [0, . . . , 1]. We can interpret p as a probability, and use it as an index
+on the cumulative distribution C. Precisely, we report the exact value of x such
+that C(X ≤ x) = p.
+    Figure 5.8 illustrates the approach, here sampling from the normal distri-
+bution. Suppose p = 0.729 is the random number selected from our uniform
+generator. We return the x value such that y = 0.729, so x = 0.62 as per this
+cdf.
+    If you are working with a popular probability distribution in a well-supported
+language like Python, there is almost certainly a library function to generate
+random samples already available. So look for the right library before you write
+your own.
+
+
+5.2.1     Random Sampling beyond One Dimension
+Correctly sampling from a given distribution becomes a very subtle problem
+once you increase the number of dimensions. Consider the task of sampling
+points uniformly from within a circle. Think for a moment about how you
+might do this before we proceed.
+
+
+[PAGE 150]
+134                                  CHAPTER 5. STATISTICAL ANALYSIS
+
+
+
+
+Figure 5.9: Randomly generating 10,000 points by angle-radius pairs clearly
+oversamples near the origin of the circle (left). In contrast, Monte Carlo sam-
+pling generates points uniformly within the circle (right).
+
+
+    The clever among you may hit upon the idea of sampling the angle and
+distance from the center independently. The angle that any sampled point
+must make with respect to the origin and positive x-axis varies between 0 and
+2π. The distance from the origin must be a value between 0 and r. Select these
+coordinates uniformly at random and you have a random point in the circle.
+    This method is clever, but wrong. Sure, any point so created must lie within
+the circle. But the points are not selected with uniform frequency. This method
+will generate points where half of them will lie within a distance of at most r/2
+from the center. But most of the area of the circle is farther from the center
+than that! Thus we will oversample near the origin, at the expense of the mass
+near the boundary. This is shown by Figure 5.9 (left), a plot of 10,000 points
+generated using this method.
+    A dumb technique that proves correct is Monte Carlo sampling. The x and
+y coordinates of every point in the circle range from −r to r, as do many points
+outside the circle. Thus sampling these values uniformly at random gives us
+a point which lies in a bounding box of the circle, but not always within the
+circle itself. This p
+                    can be easily tested: is the distance from (x, y) to the origin
+at most r, i.e. is x2 + y 2 ≤ r? If yes, we have found a random point in the
+circle. If not, we toss it out and try again. Figure 5.9 (right) plots 10,000 points
+constructed using this method: see how uniformly they cover the circle, without
+any obvious places of over- or under-sampling.
+    The efficiency here depends entirely upon the ratio of the desired region
+volume (the area of the circle) to the volume of the bounding box (the area of
+a square). Since 78.5% of this bounded box is occupied by the circle, less than
+two trials on average suffice to find each new circle point.
+
+
+[PAGE 151]
+5.3. STATISTICAL SIGNIFICANCE                                                  135
+
+
+
+
+Figure 5.10: Correlation vs. causation: the number of Computer Science Ph.Ds
+awarded each year in the United States strongly correlates with video/pinball
+arcade revenue. (from [Vig15])
+
+
+5.3     Statistical Significance
+Statisticians are largely concerned with whether observations on data are signifi-
+cant. Computational analysis will readily find a host of patterns and correlations
+in any interesting data set. But does a particular correlation reflect a real phe-
+nomena, as opposed to just chance? In other words, when is an observation
+really significant?
+    Sufficiently strong correlations on large data sets may seem to be “obviously”
+meaningful, but the issues are often quite subtle. For one thing, correlation does
+not imply causation. Figure 5.10 convincingly demonstrates that the volume of
+advanced study in computer science correlates with how much video games are
+being played. I’d like to think I have driven more people to algorithms than
+Nintendo, but maybe this is just the same thing? The graphs of such spurious
+correlations literally fill a book [Vig15], and a very funny one at that.
+    The discipline of statistics comes into its own in making subtle distinctions
+about whether an observation is meaningful or not. The classical example comes
+from medical statistics, in determining the efficacy of drug treatments. A phar-
+maceutical company conducts an experiment comparing two drugs. Drug A
+cured 19 of 34 patients. Drug B cured 14 of 21 patients. Is drug B really better
+than drug A? FDA approval of new drugs can add or subtract billions from the
+value of drug companies. But can you be sure that a new drug represents a real
+improvement? How do you tell?
+
+
+5.3.1    The Significance of Significance
+Statistical significance measures our confidence that there is a genuine difference
+between two given distributions. This is important. But statistical significance
+does not measure the importance or magnitude of this difference. For large
+
+
+[PAGE 152]
+136                                    CHAPTER 5. STATISTICAL ANALYSIS
+
+
+
+
+Figure 5.11: Pairs of normal distributions with the same variance, but decreasing
+difference in their means from left to right. As the means get closer, the greater
+overlap between the distributions makes it harder to tell them apart.
+
+
+enough sample sizes, extremely small differences can register as highly significant
+on statistical tests.
+    For example, suppose I get suckered into betting tails on a coin which comes
+up heads 51% of the time, instead of the 50% we associate with a fair coin. After
+100 tosses of a fair coin, I would expect to see 51% or more heads 46.02% of
+the time, so I have absolutely no grounds for complaint when I do. After 1,000
+tosses, the probability of seeing at least 510 heads falls to 0.274. By 10,000
+tosses, the probability of seeing so many heads is only 0.0233, and I should
+start to become suspicious of whether the coin is fair. After 100,000 tosses, the
+probability of fairness will be down to 1.29 × 10−10 , so small that I must issue
+a formal complaint, even if I thought my opponent to be a gentleman.
+    But here is the thing. Although it is now crystal clear that I had been tricked
+into using a biased coin, the consequences of this act are not substantial. For
+almost any issue in life worth flipping over, I would be willing to take the short
+side of the coin, because the stakes are just not high enough. At $1 bet per flip,
+my expected loss even after 100,000 tosses would only be $1,000 bucks.
+    Significance tells you how unlikely it is that something is due to chance, but
+not whether it is important. We really care about effect size, the magnitude
+of difference between the two groups. We informally categorize a medium-level
+effect size as visible to the naked eye by a careful observer. On this scale, large
+effects pop out, and small effects are not completely trivial [SF12]. There are
+several statistics which try to measure the effect size, including:
+
+      • Cohen’s d: The importance of the difference between two means µ and
+        µ0 depends on the absolute magnitude of the change, but also the natural
+        variation of the distributions as measured by σ or σ 0 . This effect size can
+        be measured by:
+                                      d = (|µ − µ0 |)/σ.
+        A reasonable threshold for a small effect size is > 0.2, medium effect > 0.5,
+        and large effect size > 0.8.
+
+      • Pearson’s correlation coefficient r: Measures the degree of linear relation-
+        ship between two variables, on a scale from −1 to 1. The thresholds for
+        effect sizes are comparable to the mean shift: small effects start at ±0.2,

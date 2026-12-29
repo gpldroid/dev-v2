@@ -1,0 +1,398 @@
+[PAGE 113]
+4.1. THE BODY MASS INDEX (BMI)                                               97
+
+
+
+
+Figure 4.1: Height–weight scatter plot, for 1000 representative Americans. Col-
+ors illustrate class labels in the BMI distribution.
+
+   • Obese: over 30.
+    Thus I am considered to be in normal range, with another dozen pounds
+to gain before I officially become overweight. Figure 4.1 plots where a repre-
+sentative group of Americans sit in height–weight space according to this scale.
+Each point in this scatter plot is a person, colored according to their weight
+classification by BMI. Regions of seemingly solid color are so dense with people
+that the dots overlap. Outlier points to the right correspond to the heaviest
+individuals.
+    The BMI is an example of a very successful statistic/scoring function. It
+is widely used and generally accepted, although some in the public health field
+quibble that better statistics are available.
+    The logic for the BMI is almost sound. The square of height should be pro-
+portional to area. But mass should grow proportional to the volume, not area,
+so why is it not mass/height3 ? Historically, BMI was designed to correlate with
+the percentage of body fat in an individual, which is a much harder measure-
+ment to make than height and weight. Experiments with several simple scoring
+functions, including m/l and m/l3 revealed that BMI works best.
+    It is very interesting to look at BMI distributions for extreme populations.
+Consider professional athletes in American football (NFL) and basketball (NBA):
+   • Basketball players are notoriously tall individuals. They also have to run
+     up and down the court all day, promoting superior fitness.
+   • American football players are notoriously heavy individuals. In particular,
+     linemen exist only to block or move other linemen, thus placing a premium
+     on bulk.
+   Let’s look at some data. Figure 4.2 shows the BMI distributions of basketball
+and football players, by sport. And indeed, almost all of the basketball players
+
+
+[PAGE 114]
+         98                                                                         CHAPTER 4. SCORES AND RANKINGS
+
+
+
+
+             2.3     Distribution of Basketball Players on the Basis of BMI                                    Distribution of Football Players on the Basis of BMI
+
+             2.2                                                                                         2.0
+
+             2.1                                                                                         1.9
+
+Height (m)                                                                                  Height (m)
+             2.0
+                                                                                                         1.8
+             1.9
+                                                                     normal                              1.7                                                 normal
+             1.8                                                     overweight                                                                              overweight
+                                                                     obese                               1.6                                                 obese
+             1.7
+                60    70      80       90      100      110    120     130        140                           80          100         120          140           160
+                                            Weight (kg)                                                                             Weight (kg)
+
+
+         Figure 4.2: BMI distributions of professional basketball (left) and football
+         (right) players.
+
+
+             2.3     Height vs. Weight of Players by Positions in Basketball                          2.05     Height vs. Weight of Players by Positions in Football
+                                                                                                      2.00
+             2.2
+                                                                                                      1.95
+             2.1
+                                                                                                      1.90
+
+Height (m)                                                                               Height (m)
+             2.0                                                                                      1.85
+                                                                                                      1.80
+             1.9
+                                                                       Center                         1.75                                                   Linemen
+             1.8                                                       Forward                                                                               Receivers
+                                                                                                      1.70
+                                                                       Guard                                                                                 QB/Kickers
+             1.7                                                                                      1.65
+                60    70      80       90      100      110    120     130        140                     60      80        100        120        140        160          180
+                                            Weight (kg)                                                                             Weight (kg)
+
+
+
+
+         Figure 4.3: Position in basketball (left) and football (right) is largely determined
+         by size.
+
+
+
+         have normal BMI despite their very abnormal heights. And the football players
+         are almost uniformly animals, with most scored as obese despite the fact that
+         they are also well-conditioned athletes. These football players are generally
+         optimized for strength, instead of cardiovascular fitness.
+             In Chapter 6, we will discuss visualization techniques to highlight the presen-
+         tation of data, but let’s start to develop our aesthetic here. We use scatter plots
+         to show each individual as a point in height–weight space, with labels (weight
+         class or player position) shown as colors.
+             The breakdown of BMI by position is also revealing, and shown in Figure
+         4.3. In basketball, the guards are quick and sleek while the centers are tall and
+         intimidating. So all of these positions segregate neatly by size. In football, the
+         skill players (the quarterbacks, kickers, and punters) prove to be considerably
+         smaller than the sides of beef on the line.
+
+
+[PAGE 115]
+4.2. DEVELOPING SCORING SYSTEMS                                                  99
+
+4.2     Developing Scoring Systems
+Scores are functions that map the features of each entity to a numerical value
+of merit. This section will look at the basic approaches for building effective
+scoring systems, and evaluating them.
+
+4.2.1     Gold Standards and Proxies
+Historically, paper currencies were backed with gold, meaning that one paper
+dollar could always be traded in for $1 worth of gold. This was why we knew
+that our money was worth more than the paper it was printed on.
+     In data science, a gold standard is a set of labels or answers that we trust to
+be correct. In the original formulation of BMI, the gold standard was the body
+fat percentages carefully measured on a small number of subjects. Of course,
+such measurements are subject to some error, but by defining these values to be
+the gold standard for fitness we accept them to be the right measure. In gold
+we trust.
+     The presence of a gold standard provides a rigorous way to develop a good
+scoring system. We can use curve-fitting technique like linear regression (to be
+discussed in Section 9.1) to weigh the input features so as to best approximate
+the “right answers” on the gold standard instances.
+     But it can be hard to find real gold standards. Proxies are easier-to-find data
+that should correlate well with the desired but unobtainable ground truth. BMI
+was designed to be a proxy for body fat percentages. It is easily computable
+from just height and weight, and does a pretty good job correlating with body
+fat. This means it is seldom necessary to test buoyancy in water tanks or “pinch
+an inch” with calipers, more intrusive measures that directly quantify the extent
+of an individual’s flab.
+     Suppose I wanted to improve the grading system I use for next year’s data
+science course. I have student data from the previous year, meaning their scores
+on homework and tests, but I don’t really have a gold standard on what grades
+these students deserved. I have only the grade I gave them, which is meaningless
+if I am trying to improve the system.
+     I need a proxy for their unknown “real” course merit. A good candidate for
+this might be each student’s cumulative GPA in their other courses. Generally
+speaking, student performance should be conserved across courses. If my scor-
+ing system hurts the GPA of the best students and helps the lower tier, I am
+probably doing something wrong.
+     Proxies are particularly good when evaluating scoring/ranking systems. In
+our book Who’s Bigger? [SW13] we used Wikipedia to rank historical figures by
+“significance.” We did not have any gold standard significance data measuring
+how important these people really were. But we used several proxies to evaluate
+how we were doing to keep us honest:
+   • The prices that collectors will pay for autographs from celebrities should
+     generally correlate with the celebrity’s significance. The higher the price
+     people are willing to pay, the bigger the star.
+
+
+[PAGE 116]
+100                                   CHAPTER 4. SCORES AND RANKINGS
+
+      • The statistics of how good a baseball player is should generally correlate
+        with the player’s significance. The better the athlete, the more important
+        they are likely to be.
+      • Published rankings appearing in books and magazines list the top pres-
+        idents, movie stars, singers, authors, etc. Presidents ranked higher by
+        historians should generally be ranked higher by us. Such opinions, in ag-
+        gregate, should generally correlate with the significance of these historical
+        figures.
+   We will discuss the workings of our historical significance scores in greater
+detail in Section 4.7.
+
+4.2.2       Scores vs. Rankings
+Rankings are permutations ordering n entities by merit, generally constructed by
+sorting the output of some scoring system. Popular examples of rankings/rating
+systems include:
+
+      • Football/basketball top twenty:     Press agencies generally rank the top
+        college sports teams by aggregating the votes of coaches or sportswriters.
+        Typically, each voter provides their own personal ranking of the top twenty
+        teams, and each team gets awarded more points the higher they appear
+        on the voter’s list. Summing up the points from each voter gives a total
+        score for each team, and sorting these scores defines the ranking.
+      • University academic rankings: The magazine U.S News and World Report
+        publishes annual rankings of the top American colleges and universities.
+        Their methodology is proprietary and changes each year, presumably to
+        motivate people to buy the new rankings. But it is generally a score
+        produced from statistics like faculty/student ratio, acceptance ratio, the
+        standardized test scores of its students and applicants, and maybe the
+        performance of its football/basketball teams :-). Polls of academic experts
+        also go into the mix.
+      • Google PageRank/search results: Every query to a search engine triggers
+        a substantial amount of computation, implicitly ranking the relevance of
+        every document on the web against the query. Documents are scored on
+        the basis of how well they match the text of the query, coupled with ratings
+        of the inherent quality of each page. The most famous page quality metric
+        here is PageRank, the network-centrality algorithm that will be reviewed
+        in Section 10.4.
+      • Class rank: Most High Schools rank students according to their grades,
+        with the top ranked student honored as class valedictorian. The scor-
+        ing function underlying these rankings is typically grade-point average
+        (GPA), where the contribution of each course is weighted by its number
+        of credits, and each possible letter grade is mapped to a number (typically
+
+
+[PAGE 117]
+4.2. DEVELOPING SCORING SYSTEMS                                                101
+
+      A = 4.0). But there are natural variants: many schools choose to weigh
+      honors courses more heavily than lightweight classes like gym, to reflect
+      the greater difficulty of getting good grades.
+
+    Generally speaking, sorting the results of a scoring system yields a numerical
+ranking. But thinking the other way, each item’s ranking position (say, 493th
+out of 2196) yields a numerical score for the item as well.
+    Since scores and rankings are duals of each other, which provides a more
+meaningful representation of the data? As in any comparison, the best answer
+is that it depends, on issues like:
+
+   • Will the numbers be presented in isolation? Rankings are good at pro-
+     viding context for interpreting scores. As I write this, Stony Brook’s
+     basketball team ranks 111th among the nation’s 351 college teams, on the
+     strength of our RPI (ratings percentage index) of 39.18. Which number
+     gives you a better idea of whether we have a good or bad team, 111th or
+     39.18?
+
+   • What is the underlying distribution of scores?     By definition, the top
+     ranked entity has a better score than the second ranked one, but this tells
+     you nothing about the magnitude of the difference between them. Are
+     they virtually tied, or is #1 crushing it?
+      Differences in rankings appear to be linear: the difference between 1 and 2
+      seems the same as the difference between 111 and 112. But this is not gen-
+      erally true in scoring systems. Indeed, small absolute scoring differences
+      can often yield big ranking differences.
+
+   • Do you care about the extremes or the middle? Well-designed scoring sys-
+     tems often have a bell-shaped distribution. With the scores concentrated
+     around the mean, small differences in score can mean large differences in
+     rank. In a normal distribution, increasing your score from the mean by
+     one standard deviation (σ) moves you from the 50th percentile to the 84th
+     percentile. But the same sized change from 1σ to 2σ takes you only from
+     the 84th to 92.5th percentile.
+      So when an organization slips from first to tenth, heads should roll. But
+      when Stony Brook’s team slides from 111th to 120th, it likely represents
+      an insignificant difference in score and should be discounted. Rankings
+      are good at highlighting the very best and very worst entities among the
+      group, but less so the differences near the median.
+
+
+4.2.3    Recognizing Good Scoring Functions
+Good scoring functions are good because they are easily interpretable and gen-
+erally believable. Here we review the properties of statistics which point in these
+directions:
+
+
+[PAGE 118]
+102                                    CHAPTER 4. SCORES AND RANKINGS
+
+      • Easily computable: Good statistics can be easily described and presented.
+        BMI is an excellent example: it contains only two parameters, and is eval-
+        uated using only simple algebra. It was found as the result of a search
+        through all simple functional forms on a small number of easily obtained,
+        relevant variables. It is an excellent exercise to brainstorm possible statis-
+        tics from a given set of features on a data set you know well, for practice.
+      • Easily understandable: It should be clear from the description of the
+        statistics that the ranking is relevant to the question at hand. “Mass
+        adjusted by height” explains why BMI is associated with obesity. Clearly
+        explaining the ideas behind your statistic is necessary for other people to
+        trust it enough to use.
+      • Monotonic interpretations of variables: You should have a sense of how
+        each of the features used in your scoring function correlate with the ob-
+        jective. Mass should correlate positively with BMI, because being heavy
+        requires that you weigh a lot. Height should correlate negatively, because
+        tall people naturally weigh more than short people.
+        Generally speaking, you are producing a scoring function without an ac-
+        tual gold standard to compare against. This requires understanding what
+        your variables mean, so your scoring function will properly correlate with
+        this mushy objective.
+      • Produces generally satisfying results on outliers: Ideally you know enough
+        about certain individual points to have a sense of where they belong in
+        any reasonable scoring system. If I am truly surprised by the identity
+        of the top entities revealed by the scoring system, it probably is a bug,
+        not a feature. When I compute the grades of the students in my courses,
+        I already know the names of several stars and several bozos from their
+        questions in class. If my computed grades do not grossly correspond to
+        these impressions, there is a potential bug that needs to be tracked down.
+        If the data items really are completely anonymous to you, you probably
+        should spend some time getting to know your domain better. At the very
+        least, construct artificial examples (“Superstar” and “Superdork”) with
+        feature values so that they should be near the top and bottom of the
+        ranking, and then see how they fit in with the real data.
+      • Uses systematically normalized variables:        Variables drawn from bell-
+        shaped distributions behave sensibly in scoring functions. There will be
+        outliers at the tails of either end which correspond to the best/worst items,
+        plus a peak in the middle of items whose scores should all be relatively
+        similar.
+        These normally-distributed variables should be turned into Z-scores (see
+        Section 4.3) before adding them together, so that all features have compa-
+        rable means and variance. This reduces the scoring function’s dependence
+        on magic constants to adjust the weights, so no single feature has too
+        dominant an impact on the results.
+
+
+[PAGE 119]
+4.3. Z-SCORES AND NORMALIZATION                                                 103
+                                                                         
+                                                       µ B = 21.9     σ B = 1.92
+                                                       µ Z =0          σ Z =1
+
+ B      19       22     24     20       23     19       21       24     24      23
+ Z     −1.51    0.05   1.09   −0.98    0.57   −1.51    −0.46    1.09   1.09    0.57
+
+Figure 4.4: Taking the Z-scores of a set of values B normalizes them to have
+mean µ = 0 and σ = 1.
+
+
+       Generally speaking, summing up Z-scores using the correct signs (plus for
+       positively correlated variables and minus for negative correlations) with
+       uniform weights will do roughly the right thing. A better function might
+       weigh these variables by importance, according to the strength of the
+       correlation with the target. But it is unlikely to not make much difference.
+     • Breaks ties in meaningful ways: Ranking functions are of very limited
+       value when there are bunches of ties. Ranking the handiness of people by
+       how many fingers they have won’t be very revealing. There will be a very
+       select group with twelve, a vast majority tied with ten, and then small
+       groups of increasingly disabled accident victims until we get down to zero.
+       In general, scores should be real numbers over a healthy range, in order to
+       minimize the likelihood of ties. Introducing secondary features to break
+       ties is valuable, and makes sense provided these features also correlate
+       with the property you care about.
+
+
+4.3       Z-scores and Normalization
+An important principle of data science is that we must try to make it as easy
+as possible for our models to do the right thing. Machine learning techniques
+like linear regression purport to find the line optimally fitting to a given data
+set. But it is critical to normalize all the different variables to make their
+range/distribution comparable before we try to use them to fit something.
+    Z-scores will be our primary method of normalization. The Z-score transform
+is computed:
+                                 Zi = (ai − µ)/σ
+where µ is the mean of the distribution and σ the associated standard deviation.
+    Z-scores transform arbitrary sets of variables to a uniform range. The Z-
+scores of height measured in inches will be exactly the same as that of the
+height measured in miles. The average value of a Z-score over all points is zero.
+Figure 4.4 shows a set of integers reduced to Z-scores. Values greater than the
+mean become positive, while those less than the mean become negative. The
+standard deviation of the Z-scores is 1, so all distributions of Z-scores have
+similar properties.
+    Transforming values to Z-scores accomplishes two goals. First, they aid in
+visualizing patterns and correlations, by ensuring that all fields have an identical
+
+
+[PAGE 120]
+104                                 CHAPTER 4. SCORES AND RANKINGS
+
+mean (zero) and operate over a similar range. We understand that a Z-score of
+3.87 must represent basketball-player level height in a way that 79.8 does not,
+without familiarity with the measurement unit (say inches). Second, the use
+of Z-scores makes it easier on our machine learning algorithms, by making all
+different features of a comparable scale.
+    In theory, performing a linear transformation like the Z-score doesn’t really
+do anything that most learning algorithms couldn’t figure out by themselves.
+These algorithms generally find the best coefficient to multiply each variable
+with, which is free to be near σ if the algorithm really wants it to be.
+    However, the realities of numerical computation kick in here. Suppose we
+were trying to build a linear model on two variables associated with U.S. cities,
+say, area in square miles and population. The first has a mean of about 5 and a
+max around 100. The second has a mean about 25,000 and a max of 8,000,000.
+For the two variables to have a similar effect on our model, we must divide the
+second variable by a factor of 100,000 or so.
+    This causes numerical precision problems, because a very small change in the
+value of the coefficient causes a very large change in how much the population
+variable dominates the model. Much better would be to have the variables be
+grossly the same scale and distribution range, so the issue is whether one feature
+gets weighted, say, twice as strongly as another.
+    Z-scores are best used on normally distributed variables, which, after all, are
+completely described by mean µ and standard deviation σ. But they work less
+well when the distribution is a power law. Consider the wealth distribution in the
+United States, which may have a mean of (say) $200,000, with a σ = $200, 000.
+The Z-score of $80 billion dollar Bill Gates would then be 4999, still an incredible
+outlier given the mean of zero.
+    Your biggest data analysis sins will come in using improperly normalized
+variables in your analysis. What can we do to bring Bill Gates down to size?
+We can hit him with a log, as we discussed in Section 2.4.
+
+
+4.4     Advanced Ranking Techniques
+Most bread-and-butter ranking tasks are solved by computing scores as linear
+combinations of features, and then sorting them. In the absence of any gold
+standard, these methods produce statistics which are often revealing and infor-
+mative.
+    That said, several powerful techniques have been developed to compute rank-
+ings from specific types of inputs: the results of paired comparisons, relationship
+networks, and even assemblies of other rankings. We review these methods here,
+for inspiration.
+
+4.4.1     Elo Rankings
+Rankings are often formed by analyzing sequences of binary comparisons, which
+arise naturally in competitions between entities:

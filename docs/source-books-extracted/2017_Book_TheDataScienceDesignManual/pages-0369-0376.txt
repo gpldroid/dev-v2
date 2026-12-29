@@ -1,0 +1,419 @@
+[PAGE 369]
+ 11.1. NAIVE BAYES                                                                        355
+
+                                                        P(X|Class)          Probability in Class
+Day   Outlook   Temp     Humidity     Beach?             Outlook            Beach     No Beach
+1      Sunny    High       High        Yes                Sunny              3/4         1/6
+2      Sunny    High      Normal       Yes                 Rain              0/4         3/6
+3      Sunny     Low      Normal       No                 Cloudy             1/4         2/6
+4      Sunny    Mild       High        Yes             Temperature          Beach     No Beach
+5       Rain    Mild      Normal       No                  High              3/4         2/6
+6       Rain    High       High        No                  Mild              1/4         2/6
+7       Rain     Low      Normal       No                  Low               0/4         2/6
+8     Cloudy    High       High        No                Humidity           Beach     No Beach
+9     Cloudy    High      Normal       Yes                 High              2/4         2/6
+10    Cloudy    Mild      Normal       No                 Normal             2/4         4/6
+                                                       P(Beach Day)         4/10        6/10
+
+ Figure 11.2: Probabilities to support a naive Bayes calculation on whether
+ today is a good day to go to the beach: tabulated events (left) with marginal
+ probability distributions (right).
+
+     The remaining term p(X|Ci ) is the probability of seeing input vector X given
+ that we know the class of the item is Ci . This also seems somewhat dicey. What
+ is the probability someone weighs 150 lbs and is 5 foot 8 inches tall, given that
+ they are male? It should be clear that p(X|Ci ) will generally be very small:
+ there is a huge space of possible input vectors consistent with the class, only
+ one of which corresponds to the given item.
+     But now suppose we lived where everything was independent, i.e. the prob-
+ ability of event A and event B was always p(A) · p(B). Then
+                                            n
+                                            Y
+                               p(X|Ci ) =         p(xj |Ci ).
+                                            j=1
+
+ Now anyone who really believes in a world of independent probabilities is quite
+ naive, hence the name naive Bayes. But such an assumption really does make
+ the computations much easier. Putting this together:
+                                                                      n
+                                                                      Y
+          C(X) = arg max p(Ci ) · p(X|Ci ) = arg max p(Ci )                p(xj |Ci ).
+                   i=1,...,m                        i=1,...,m
+                                                                     j=1
+
+ Finally, we should hit the product with a log to turn it to a sum, for better
+ numerical stability. The logs of probabilities will be negative numbers, but less
+ likely events are more negative than common ones. Thus the complete naive
+ Bayes algorithm is given by the following formula:
+                                                     n
+                                                     X
+                C(X) = arg max(log(p(Ci )) +                log(p(xj |Ci ))).
+                          i=1,...,m
+                                                      j=1
+
+     How do we calculate the p(xj |Ci ), the probability of observation xj given
+ class label i? This is easy from the training data, particularly if xj is a cate-
+ gorical variable, like “has red hair.” We can simply select all class i instances
+
+
+[PAGE 370]
+356                                    CHAPTER 11. MACHINE LEARNING
+
+in the training set, and compute the fraction of them which have property xj .
+This fraction defines a reasonable estimate of p(xj |Ci ). A bit more imagination
+is needed when xj is a numerical variable, like “age=18” or “the word dog oc-
+curred six times in the given document,” but in principle is computed by how
+often this value is observed in the training set.
+    Figure 11.2 illustrates the naive Bayes procedure. On the left, it presents a
+table of ten observations of weather conditions, and whether each observation
+proved to be a day to go to the beach, or instead stay home. This table has been
+broken down on the right, to produce conditional probabilities of the weather
+condition given the activity. From these probabilities, we can use Bayes theorem
+to compute:
+
+
+P (Beach|(Sunny,Mild,High))
+           = (P (Sunny|Beach) × P (Mild|Beach) × P (High|Beach) × P (Beach)
+           = (3/4) × (1/4) × (2/4) × (4/10) = 0.0375
+
+
+
+      P (No Beach|(Sunny,Mild,High))
+                  = (P (Sunny|No) × P (Mild|No) × P (High|No)) × P (No)
+                  = (1/6) × (2/6) × (2/6) × (6/10) = 0.0111
+
+     Since 0.0375 > 0.0111, naive Bayes is telling us to hit the beach. Note that
+it is irrelevant that this particular combination of (Sunny,Mild,High) appeared
+in the training data. We are basing our decision on the aggregate probabilities,
+not a single row as in nearest neighbor classification.
+
+
+11.1.2     Dealing with Zero Counts (Discounting)
+There is a subtle but important feature preparation issue particularly associated
+with the naive Bayes algorithm. Observed counts do not accurately capture the
+frequency of rare events, for which there is typically a long tail.
+    The issue was first raised by the mathematician Laplace, who asked: What
+is the probability the sun will rise tomorrow? It may be close to one, but it
+ain’t exactly 1.0. Although the sun has risen like clockwork each morning for
+the 36.5 million mornings or so since man started noticing such things, it will
+not do so forever. The time will come where the earth or sun explodes, and so
+there is a small but non-zero chance that tonight’s the night.
+    There can always be events which have not yet been seen in any finite data
+set. You might well have records on a hundred people, none of whom happen
+to have red hair. Concluding that the probability of red hair is 0/100 = 0 is
+potentially disastrous when we are asked to classify someone with red hair, since
+the probability of them being in each and every class will be zero. Even worse
+would be if there was exactly one redhead in the entire training set, say labeled
+
+
+[PAGE 371]
+11.2. DECISION TREE CLASSIFIERS                                                357
+
+with class C2 . Our naive Bayes classifier would decide that every future redhead
+just had to be in class C2 , regardless of other evidence.
+    Discounting is a statistical technique to adjust counts for yet-unseen events,
+by explicitly leaving probability mass available for them. The simplest and most
+popular technique is add-one discounting, where we add one to the frequency all
+outcomes, including unseen. For example, suppose we were drawing balls from
+an urn. After seeing five reds and three greens, what is the probability we will
+see a new color on the next draw? If we employ add-one discounting,
+          P (red) = (5 + 1)/((5 + 1) + (3 + 1) + (0 + 1)) = 6/11, and
+           P (green) = (3 + 1)/((5 + 1) + (3 + 1) + (0 + 1)) = 4/11,
+leaving the new color a probability mass of
+            P (new-color) = 1/((5 + 1) + (3 + 1) + (0 + 1)) = 1/11.
+    For small numbers of samples or large numbers of known classes, the dis-
+counting causes a non-trivial damping of the probabilities. Our estimate for the
+probability of seeing a red ball changes from 5/8 = 0.625 to 6/11 = 0.545 when
+we employ add-one discounting. But this is a safer and more honest estimate,
+and the differences will disappear into nothingness after we have seen enough
+samples.
+    You should be aware that other discounting methods have been developed,
+and adding one might not be the best possible estimator in all situations. That
+said, not discounting counts is asking for trouble, and no one will be fired for
+using the add-one method.
+    Discounting becomes particularly important in natural language processing,
+where the traditional bag of words representation models a document as a word
+frequency count vector over the language’s entire vocabulary, say 100,000 words.
+Because word usage frequency is governed by a power law (Zipf’s law), words
+in the tail are quite rare. Have you ever seen the English word defenestrate
+before?2 Even worse, documents of less than book length are too short to
+contain 100,000 words, so we are doomed to see zeros wherever we look. Add-
+one discounting turns these count vectors into sensible probability vectors, with
+non-zero probabilities of seeing rare and so far unencountered words.
+
+
+11.2      Decision Tree Classifiers
+A decision tree is a binary branching structure used to classify an arbitrary input
+vector X. Each node in the tree contains a simple feature comparison against
+some field xi ∈ X, like “is xi ≥ 23.7?” The result of each such comparison is
+either true or false, determining whether we should proceed along to the left or
+right child of the given node. These structures are sometimes called classification
+and regression trees (CART) because they can be applied to a broader class of
+problems.
+  2 It means to throw someone out the window.
+
+
+[PAGE 372]
+358                                          CHAPTER 11. MACHINE LEARNING
+
+                                    Yes      Is sex male?       No
+
+
+
+
+                                 Is age > 9.5?          Survived
+                                                        0.73 35%
+
+
+
+                          Died       More than two siblings?
+                         0.17 61%
+
+
+
+                                           Died      Survived
+                                          0.05 2%     0.89 2%
+
+
+  Figure 11.3: Simple decision tree for predicting mortality on the Titanic.
+
+    The decision tree partitions training examples into groups of relatively uni-
+form class composition, so the decision then becomes easy. Figure 11.3 presents
+an example of a decision tree, designed to predict your chances of surviving
+the shipwreck of the Titanic. Each row/instance travels a unique root-to-leaf
+path to classification. The root test here reflects the naval tradition of women
+and children first: 73% of the women survived, so this feature alone is enough
+to make a prediction for women. The second level of the tree reflects children
+first: any male 10 years or older is deemed out of luck. Even the younger ones
+must pass one final hurdle: they generally made it to a lifeboat only if they had
+brothers and sisters to lobby for them.
+    What is the accuracy of this model on the training data? It depends upon
+what faction of the examples end on each leaf, and how pure these leaf samples
+are. For the example of Figure 11.3, augmented with coverage percentage and
+survival fraction (purity) at each node, the classification accuracy A of this tree
+is:
+      A = (0.35)(73%) + (0.61)(83%) + (0.02)(95%) + (0.02)(89%) = 78.86%.
+    An accuracy of 78.86% is not bad for such a simple decision procedure. We
+could have driven it up to 100% by completing the tree so each of the 1317
+passengers had a leaf to themselves, labeling that node with their ultimate
+fate. Perhaps 23-year-old second-class males were more likely to survive than
+either 22- or 24-year-old males, an observation the tree could leverage for higher
+training accuracy. But such a complicated tree would be wildly overfit, finding
+structure that isn’t meaningfully there. The tree in Figure 11.3 is interpretable,
+robust, and reasonably accurate. Beyond that, it is every man for himself.
+    Advantages of decision trees include:
+      • Non-linearity: Each leaf represents a chunk of the decision space, but
+        reached through a potentially complicated path. This chain of logic per-
+        mits decision trees to represent highly complicated decision boundaries.
+
+
+[PAGE 373]
+11.2. DECISION TREE CLASSIFIERS                                                  359
+
+   • Support for categorical variables:      Decision trees make natural use of
+     categorical variables, like “if hair color = red,” in addition to numerical
+     data. Categorical variables fit less comfortably into most other machine
+     learning methods.
+
+   • Interpretability: Decision trees are explainable; you can read them and
+     understand what their reasoning is. Thus decision tree algorithms can tell
+     you something about your data set that you might not have seen before.
+     Also, interpretability lets you vet whether you trust the decisions it will
+     make: is it making decisions for the right reasons?
+
+   • Robustness: The number of possible decision trees grows exponentially
+     in the number of features and possible tests, which means that we can
+     build as many as we wish. Constructing many random decision trees
+     (CART) and taking the result of each as a vote for the given label increases
+     robustness, and permits us to assess the confidence of our classification.
+
+   • Application to regression: The subset of items which follow a similar
+     path down a decision tree are likely similar in properties other than just
+     label. For each such subset, we can use linear regression to build a special
+     prediction model for the numerical values of such leaf items. This will
+     presumably perform better than a more general model trained over all
+     instances.
+
+    The biggest disadvantage of decision trees is a certain lack of elegance.
+Learning methods like logistic regression and support vector machines use math.
+Advanced probability theory, linear algebra, higher-dimensional geometry. You
+know, math.
+    By contrast, decision trees are a hacker’s game. There are many cool knobs
+to twist in the training procedure, and relatively little theory to help you twist
+them in the right way.
+    But the fact of the matter is that decision tree models work very well in
+practice. Gradient boosted decision trees (GBDTs) are currently the most fre-
+quently used machine learning method to win Kaggle competitions. We will
+work through this in stages. First decision trees, then boosting in the subse-
+quent section.
+
+11.2.1     Constructing Decision Trees
+Decision trees are built in a top-down manner. We start from a given collection
+of training instances, each with n features and labeled with one of m classes
+C1 , . . . , Cm . Each node in the decision tree contains a binary predicate, a logic
+condition derived from a given feature.
+     Features with a discrete set of values vi can easily be turned into binary
+predicates through equality testing: “is feature xi = vij ?” Thus there are
+|vi | distinct predicates associated with xi . Numerical features can be turned
+into binary predicates with the addition of a threshold t: “is feature xi ≥ t?”
+
+
+[PAGE 374]
+360                                    CHAPTER 11. MACHINE LEARNING
+
+The set of potentially interesting thresholds t are defined by the gaps between
+the observed values that xi takes on in the training set. If the complete set
+of observations of xi are (10, 11, 11, 14, 20), the meaningful possible values for
+t ∈ (10, 11, 14) or perhaps t ∈ (10.5, 11.5, 17). Both threshold sets produce the
+same partitions of the observations, but using the midpoints of each gap seems
+sounder when generalizing to future values unseen in training.
+    We need a way to evaluate each predicate for how well it will contribute to
+partitioning the set S of training examples reachable from this node. An ideal
+predicate p would be a pure partition of S, so that the class labels are disjoint.
+In this dream all members of S from each class Ci will appear exclusively on one
+side of the tree, however, such purity is not usually possible. We also want pred-
+icates that produce balanced splits of S, meaning that the left subtree contains
+roughly as many elements from S as the right subtree. Balanced splits make
+faster progress in classification, and also are potentially more robust. Setting
+the threshold t to the minimum value of xi picks off a lone element from S,
+produces a perfectly pure but maximally imbalanced split.
+    Thus our selection criteria should reward both balance and purity, to max-
+imize what we learn from the test. One way to measure the purity of an item
+subset S is as the converse of disorder, or entropy. Let fi denote the fraction of
+S which is of class Ci . Then the information theoretic entropy of S, H(S), can
+be computed:
+                                          m
+                                          X
+                              H(S) = −        fi log2 fi
+                                         i=1
+
+The negative sign here exists to make the entire quantity positive, since the
+logarithm of a proper fraction is always negative.
+    Let’s parse this formula. The purest possible contribution occurs when all
+elements belong to a single class, meaning fj = 1 for some class j. The contri-
+bution of class j to H(S) is 1 log2 (1) = 0, identical to that of all other classes:
+0·log2 (0) = 0. The most disordered version is when all m classes are represented
+equally, meaning fi = 1/m. Then H(S) = log2 (m) by the above definition. The
+smaller the entropy, the better the node is for classification.
+    The value of a potential split applied to a tree node is how much it reduces
+the entropy of the system. Suppose a Boolean predicate p partitions S into two
+disjoint subsets, so S = S1 ∪ S2 . Then the information gain of p is defined
+
+                                               2
+                                               X |Si |
+                        IGp (S) = H(S) −                   H(Si )
+                                               j=1
+                                                     |S|
+
+We seek the predicate p0 which maximizes this information gain, as the best
+splitter for S. This criteria implicitly prefers balanced splits since both sides of
+the tree are evaluated.
+    Alternate measures of purity have been defined and are used in practice.
+The Gini impurity is based on another quantity (fi (1 − fi )), which is zero in
+
+
+[PAGE 375]
+11.2. DECISION TREE CLASSIFIERS                                                                           361
+
+
+
+
+                                                        Yes                  x>0                     No
+
+
+
+
+                                                          y>0                                 y>0
+
+
+
+                                                class 1              class 2        class 2              class 1
+
+Figure 11.4: The exclusive OR function cannot be fit by linear classifiers. On
+the left, we present four natural clusters in x − y space. This demonstrates
+the complete inability of logistic regression to find a meaningful separator, even
+though a small decision tree easily does the job (right).
+
+
+both cases of pure splits, fi = 0 or fi = 1:
+                 m
+                 X                      m
+                                        X                     m
+                                                              X            m
+                                                                           X                 m
+                                                                                             X
+     IG (f ) =         fi (1 − fi ) =         (fi − fi2 ) =         fi −         fi2 = 1 −         fi2
+                 i=1                    i=1                   i=1          i=1               i=1
+
+Predicate selection criteria to optimize Gini impurity can be similarly defined.
+    We need a stopping condition to complete the heuristic. When is a node
+pure enough to call it a leaf? By setting a threshold  on information gain, we
+stop dividing when the reward of another test is less than .
+    An alternate strategy is to build out the full tree until all leaves are com-
+pletely pure, and then prune it back by eliminating nodes which contribute the
+least information gain. It is fairly common that a large universe may have no
+good splitters near the root, but better ones emerge as the set of live items gets
+smaller. This approach has the benefit of not giving up too early in the process.
+
+
+11.2.2     Realizing Exclusive Or
+Some decision boundary shapes can be hard or even impossible to fit using a
+particular machine learning approach. Most notoriously, linear classifiers cannot
+be used to fit certain simple non-linear functions like eXclusive OR (XOR). The
+logic function A ⊕ B is defined as
+
+                             A ⊕ B = (A or B̄) or (Ā or B).
+
+    For points (x, y) in two dimensions, we can define predicates such that A
+means “is x ≥ 0?” and B means the “is y ≥ 0?”. Then there are two distinct
+regions where A ⊕ B true, opposing quadrants in this xy-plane shown in Figure
+
+
+[PAGE 376]
+362                                    CHAPTER 11. MACHINE LEARNING
+
+11.4 (left). The need to carve up two regions with one line explains why XOR
+is impossible for linear classifiers.
+    Decision trees are powerful enough to recognize XOR. Indeed, the two-level
+tree in Figure 11.4 (right) does the job. After the root tests whether A is true
+or false, the second level tests for B are already conditioned on A, so each of
+the four leaves can be associated with a distinct quadrant, allowing for proper
+classification.
+    Although decision trees can recognize XOR, that doesn’t mean it is easy to
+find the tree that does it. What makes XOR hard to deal with is that you can’t
+see yourself making progress toward better classification, even if you pick the
+correct root node. In the example above, choosing a root node of “is x > 0?”
+causes no apparent enrichment of class purity on either side. The value of this
+test only becomes apparent if we look ahead another level, since the information
+gain is zero.
+    Greedy decision tree construction heuristics fail on problems like XOR. This
+suggests the value of more sophisticated and computationally expensive tree
+building procedures in difficult cases, which look-ahead like computer chess
+programs, evaluating the worth of move p not now, but how it looks several
+moves later.
+
+11.2.3     Ensembles of Decision Trees
+There are an enormous number of possible decision trees which can be built
+on any training set S. Further, each of them will classify all training examples
+perfectly, if we keep refining until all leaves are pure. This suggests building
+hundreds or even thousands of different trees, and evaluating a query item q
+against each of them to return a possible label. By letting each tree cast its
+own independent vote, we gain confidence that the most commonly seen label
+will be the right label.
+    For this to avoid group-think, we need the trees to be diverse. Repeatedly
+using a deterministic construction procedure that finds the best tree is worthless,
+because they will all be identical. Better would be to randomly select a new
+splitting dimension at each tree node, and then find the best possible threshold
+for this variable to define the predicate.
+    But even with random dimension selection, the resulting trees often are
+highly correlated. A better approach is bagging, building the best possible trees
+on relatively small random subsets of items. Done properly, the resulting trees
+should be relatively independent of each other, providing a diversity of classifiers
+to work with, facilitating the wisdom of crowds.
+    Using ensembles of decision trees has another advantage beyond robustness.
+The degree of consensus among the trees offers a measure of confidence for any
+classification decision. There is a big difference in the majority label appearing
+in 501 of 1000 trees vs. 947 of them.
+    This fraction can be interpreted as a probability, but even better might be
+to feed this number into logistic regression for a better motivated measure of
+confidence. Assuming we have a binary classification problem, let fi denote the

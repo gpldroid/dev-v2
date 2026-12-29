@@ -1,0 +1,409 @@
+[PAGE 25]
+       YES, FULLY AUTONOMOUS WEAPONS EXIST
+       Before people send us their latest dissertations about fully autonomous weapons, yes,
+       some benighted souls are working on such technologies. You’ll find some discussions of
+       the ethics of AI in this book, but for the most part, the book focuses on positive, helpful
+       uses of AI to aid humans, rather than kill them, because most AI research reflects these
+       uses. You can find articles on the pros and cons of AI online, such as the Guardian arti-
+       cle at http://www.theguardian.com/technology/2015/jul/27/musk-wozniak-
+       hawking-ban-ai-autonomous-weapons. However, remember that these people are
+       guessing — they don’t actually know what the future of AI is.
+
+        If you really must scare yourself, you can find all sorts of sites, such as http://
+        www.reachingcriticalwill.org/resources/fact-sheets/critical-issues/
+        7972-fully-autonomous-weapons, that discuss the issue of fully autonomous
+       ­weapons in some depth. Sites such as Campaign to Stop Killer Robots (http://www.
+        stopkillerrobots.org/) can also fill in some details for you. We do encourage you
+        to sign the letter banning autonomous weapons at http://futureoflife.org/
+        open-letter-autonomous-weapons/ — there truly is no need for them.
+
+       However, it’s important to remember that bans against space-based, chemical, and
+       ­certain laser weapons all exist. Countries recognize that these weapons don’t solve
+        ­anything. Countries will also likely ban fully autonomous weapons simply because the
+         citizenry won’t stand for killer robots. The bottom line is that the focus of this book is on
+         helping you understand machine learning in a positive light.
+
+
+
+
+Dreaming of Electric Sheep
+       Androids (a specialized kind of robot that looks and acts like a human, such as Data
+       in Star Trek) and some types of humanoid robots (a kind of robot that has human
+       characteristics but is easily distinguished from a human, such as C-3PO in Star
+       Wars) have become the poster children for AI. They present computers in a form
+       that people can anthropomorphize. In fact, it’s entirely possible that one day you
+       won’t be able to distinguish between human and artificial life with ease. Science
+       fiction authors, such as Philip K. Dick, have long predicted such an occurrence,
+       and it seems all too possible today. The story “Do Androids Dream of Electric
+       Sheep?” discusses the whole concept of more real than real. The idea appears as
+       part of the plot in the movie Blade Runner (http://www.warnerbros.com/blade-
+       runner). The sections that follow help you understand how close technology
+       ­currently gets to the ideals presented by science fiction authors and the movies.
+
+
+
+
+                                            CHAPTER 1 Getting the Real Story about AI                    11
+
+
+[PAGE 26]
+               The current state of the art is lifelike, but you can easily tell that you’re talking to
+               an android. Viewing videos online can help you understand that androids that are
+               indistinguishable from humans are nowhere near any sort of reality today. Check
+               out the Japanese robots at https://www.youtube.com/watch?v=MaTfzYDZG8c and
+               http://www.nbcnews.com/tech/innovation/humanoid-robot-starts-work-
+               japanese-department-store-n345526. One of the more lifelike examples is
+               Amelia (https://vimeo.com/141610747). Her story appears on ComputerWorld
+               at http://www.computerworld.com/article/2990849/robotics/meet-the-virtual-
+               woman-who-may-take-your-job.html. The point is, technology is just starting to
+               get to the point where people may eventually be able to create lifelike robots and
+               androids, but they don’t exist today.
+
+
+
+               Understanding the history of AI and
+               ­machine learning
+               There is a reason, other than anthropomorphization, that humans see the ulti-
+               mate AI as one that is contained within some type of android. Ever since the
+               ancient Greeks, humans have discussed the possibility of placing a mind inside a
+               mechanical body. One such myth is that of a mechanical man called Talos (http://
+               www.ancient-wisdom.com/greekautomata.htm). The fact that the ancient Greeks
+               had complex mechanical devices, only one of which still exists (read about the
+               Antikythera mechanism at http://www.ancient-wisdom.com/antikythera.
+               htm), makes it quite likely that their dreams were built on more than just fantasy.
+               Throughout the centuries, people have discussed mechanical persons capable of
+               thought (such as Rabbi Judah Loew’s Golem, http://www.nytimes.com/2009/
+               05/11/world/europe/11golem.html).
+
+               AI is built on the hypothesis that mechanizing thought is possible. During the first
+               millennium, Greek, Indian, and Chinese philosophers all worked on ways to per-
+               form this task. As early as the seventeenth century, Gottfried Leibniz, Thomas
+               Hobbes, and René Descartes discussed the potential for rationalizing all thought
+               as simply math symbols. Of course, the complexity of the problem eluded them
+               (and still eludes us today, despite the advances you read about in Part 3 of the
+               book). The point is that the vision for AI has been around for an incredibly long
+               time, but the implementation of AI is relatively new.
+
+               The true birth of AI as we know it today began with Alan Turing’s publication of
+               “Computing Machinery and Intelligence” in 1950. In this paper, Turing explored
+               the idea of how to determine whether machines can think. Of course, this paper
+               led to the Imitation Game involving three players. Player A is a computer and
+               Player B is a human. Each must convince Player C (a human who can’t see either
+               Player A or Player B) that they are human. If Player C can’t determine who is
+               human and who isn’t on a consistent basis, the computer wins.
+
+
+
+
+12   PART 1 Introducing How Machines Learn
+
+
+[PAGE 27]
+A continuing problem with AI is too much optimism. The problem that scientists
+are trying to solve with AI is incredibly complex. However, the early optimism of
+the 1950s and 1960s led scientists to believe that the world would produce intel-
+ligent machines in as little as 20 years. After all, machines were doing all sorts of
+amazing things, such as playing complex games. AI currently has its greatest suc-
+cess in areas such as logistics, data mining, and medical diagnosis.
+
+
+
+Exploring what machine learning can
+do for AI
+Machine learning relies on algorithms to analyze huge datasets. Currently,
+machine learning can’t provide the sort of AI that the movies present. Even the
+best algorithms can’t think, feel, present any form of self-awareness, or exercise
+free will. What machine learning can do is perform predictive analytics far faster
+than any human can. As a result, machine learning can help humans work more
+efficiently. The current state of AI, then, is one of performing analysis, but humans
+must still consider the implications of that analysis — making the required moral
+and ethical decisions. The “Considering the Relationship between AI and Machine
+Learning” section of this chapter delves more deeply into precisely how machine
+learning contributes to AI as a whole. The essence of the matter is that
+machine learning provides just the learning part of AI, and that part is nowhere
+near ready to create an AI of the sort you see in films.
+
+The main point of confusion between learning and intelligence is that people
+assume that simply because a machine gets better at its job (learning) it’s also
+aware (intelligence). Nothing supports this view of machine learning. The same
+phenomenon occurs when people assume that a computer is purposely causing
+problems for them. The computer can’t assign emotions and therefore acts only
+upon the input provided and the instruction contained within an application to
+process that input. A true AI will eventually occur when computers can finally
+emulate the clever combination used by nature:
+
+
+ »» Genetics: Slow learning from one generation to the next
+ »» Teaching: Fast learning from organized sources
+ »» Exploration: Spontaneous learning through media and interactions with others
+
+
+Considering the goals of machine learning
+At present, AI is based on machine learning, and machine learning is essentially
+different from statistics. Yes, machine learning has a statistical basis, but it makes
+some different assumptions than statistics do because the goals are different.
+
+
+
+                                CHAPTER 1 Getting the Real Story about AI          13
+
+
+[PAGE 28]
+                  Table 1-1 lists some features to consider when comparing AI and machine learning
+                  to statistics.
+
+
+TABLE 1-1:        Comparing Machine Learning to Statistics
+ Technique       Machine Learning                                 Statistics
+
+ Data handling   Works with big data in the form of networks      Models are used to create predictive power
+                 and graphs; raw data from sensors or the         on small samples.
+                 web text is split into training and test data.
+
+ Data input      The data is sampled, randomized, and             Parameters interpret real world phenomena
+                 transformed to maximize accuracy scoring         and provide a stress on magnitude.
+                 in the prediction of out of sample (or
+                 completely new) examples.
+
+ Result          Probability is taken into account for            The output captures the variability and
+                 comparing what could be the best guess           uncertainty of parameters.
+                 or decision.
+
+ Assumptions     The scientist learns from the data.              The scientist assumes a certain output and
+                                                                  tries to prove it.
+
+ Distribution    The distribution is unknown or ignored           The scientist assumes a well-defined
+                 before learning from data.                       distribution.
+
+ Fitting         The scientist creates a best fit, but            The result is fit to the present data
+                 generalizable, model.                            distribution.
+
+
+
+
+                  Defining machine learning limits based
+                  on hardware
+                  Huge datasets require huge amounts of memory. Unfortunately, the requirements
+                  don’t end there. When you have huge amounts of data and memory, you must also
+                  have processors with multiple cores and high speeds. One of the problems that
+                  scientists are striving to solve is how to use existing hardware more efficiently. In
+                  some cases, waiting for days to obtain a result to a machine learning problem
+                  simply isn’t possible. The scientists who want to know the answer need it quickly,
+                  even if the result isn’t quite right. With this in mind, investments in better hard-
+                  ware also require investments in better science. This book considers some of the
+                  following issues as part of making your machine learning experience better:
+
+
+                    »» Obtaining a useful result: As you work through the book, you discover that
+                         you need to obtain a useful result first, before you can refine it. In addition,
+                         sometimes tuning an algorithm goes too far and the result becomes quite
+                         fragile (and possibly useless outside a specific dataset).
+
+
+
+
+14     PART 1 Introducing How Machines Learn
+
+
+[PAGE 29]
+        »» Asking the right question: Many people get frustrated in trying to obtain an
+            answer from machine learning because they keep tuning their algorithm
+            without asking a different question. To use hardware efficiently, sometimes
+            you must step back and review the question you’re asking. The question
+            might be wrong, which means that even the best hardware will never find the
+            answer.
+
+        »» Relying on intuition too heavily: All machine learning questions begin as a
+            hypothesis. A scientist uses intuition to create a starting point for discovering
+            the answer to a question. Failure is more common than success when working
+            through a machine learning experience. Your intuition adds the art to the
+            machine learning experience, but sometimes intuition is wrong and you have
+            to revisit your assumptions.
+
+
+       When you begin to realize the importance of environment to machine learning,
+       you can also begin to understand the need for the right hardware and in the right
+       balance to obtain a desired result. The current state-of-the-art systems actually
+       rely on Graphical Processing Units (GPUs) to perform machine learning tasks.
+       Relying on GPUs does speed the machine learning process considerably. A full
+       discussion of using GPUs is outside the scope of this book, but you can read more
+       about the topic at http://devblogs.nvidia.com/parallelforall/bidmach-
+       machine-learning-limit-gpus/.
+
+
+
+
+Overcoming AI Fantasies
+       As with many other technologies, AI and machine learning both have their
+       ­fantasy or fad uses. For example, some people are using machine learning to
+        ­create Picasso-like art from photos. You can read all about it at https://www.
+       washingtonpost.com/news/innovations/wp/2015/08/31/this-algorithm-can-create-
+       a-new-van-gogh-or-picasso-in-just-an-hour/. Of course, the problems with
+       such use are many. For one thing, it’s doubtful that anyone would really want a
+       Picasso created in this manner except as a fad item (because no one had done it
+       before). The point of art isn’t in creating an interesting interpretation of a par-
+       ticular real-world representation, but rather in seeing how the artist interpreted
+       it. The end of the article points out that the computer can only copy an existing
+       style at this stage — not create an entirely new style of its own. The following
+       sections discuss AI and machine learning fantasies of various sorts.
+
+
+
+
+                                        CHAPTER 1 Getting the Real Story about AI               15
+
+
+[PAGE 30]
+               Discovering the fad uses of AI and
+               machine learning
+               AI is entering an era of innovation that you used to read about only in science
+               ­fiction. It can be hard to determine whether a particular AI use is real or simply the
+                dream child of a determined scientist. For example, The Six Million Dollar Man
+                (https://en.wikipedia.org/wiki/The_Six_Million_Dollar_Man) is a televi-
+                sion series that looked fanciful at one time. When it was introduced, no one actu-
+                ally thought that we’d have real world bionics at some point. However, Hugh Herr
+                has other ideas — bionic legs really are possible now (http://www.smithsonianmag.
+               com/innovation/future-robotic-legs-180953040/). Of course, they aren’t
+               available for everyone yet; the technology is only now becoming useful. Muddying
+               the waters is another television series, The Six Billion Dollar Man (http://www.
+               cinemablend.com/new/Mark-Wahlberg-Six-Billion-Dollar-Man-Just-Made-
+               Big-Change-91947.html). The fact is that AI and machine learning will both
+               present opportunities to create some amazing technologies and that we’re already
+               at the stage of creating those technologies, but you still need to take what you hear
+               with a huge grain of salt.
+
+               To make the future uses of AI and machine learning match the concepts that sci-
+               ence fiction has presented over the years, real-world programmers, data scien-
+               tists, and other stakeholders need to create tools. Chapter 8 explores some of the
+               new tools that you might use when working with AI and machine learning, but
+               these tools are still rudimentary. Nothing happens by magic, even though it may
+               look like magic when you don’t know what’s happening behind the scenes. In
+               order for the fad uses for AI and machine learning to become real-world uses,
+               developers, data scientists, and others need to continue building real-world tools
+               that may be hard to imagine at this point.
+
+
+
+               Considering the true uses of AI and
+               ­machine learning
+               You find AI and machine learning used in a great many applications today. The
+               only problem is that the technology works so well that you don’t know that it even
+               exists. In fact, you might be surprised to find that many devices in your home
+               already make use of both technologies. Both technologies definitely appear in your
+               car and most especially in the workplace. In fact, the uses for both AI and machine
+               learning number in the millions — all safely out of sight even when they’re quite
+               dramatic in nature. Here are just a few of the ways in which you might see AI used:
+
+
+                »» Fraud detection: You get a call from your credit card company asking
+                    whether you made a particular purchase. The credit card company isn’t being
+                    nosy; it’s simply alerting you to the fact that someone else could be making a
+
+
+
+16   PART 1 Introducing How Machines Learn
+
+
+[PAGE 31]
+     purchase using your card. The AI embedded within the credit card company’s
+     code detected an unfamiliar spending pattern and alerted someone to it.
+
+ »» Resource scheduling: Many organizations need to schedule the use of
+     resources efficiently. For example, a hospital may have to determine where to
+     put a patient based on the patient’s needs, availability of skilled experts, and
+     the amount of time the doctor expects the patient to be in the hospital.
+
+ »» Complex analysis: Humans often need help with complex analysis because
+     there are literally too many factors to consider. For example, the same set of
+     symptoms could indicate more than one problem. A doctor or other expert
+     might need help making a diagnosis in a timely manner to save a patient’s life.
+
+ »» Automation: Any form of automation can benefit from the addition of AI to
+     handle unexpected changes or events. A problem with some types of automa-
+     tion today is that an unexpected event, such as an object in the wrong place,
+     can actually cause the automation to stop. Adding AI to the automation can
+     allow the automation to handle unexpected events and continue as if nothing
+     happened.
+
+ »» Customer service: The customer service line you call today may not even
+     have a human behind it. The automation is good enough to follow scripts and
+     use various resources to handle the vast majority of your questions. With
+     good voice inflection (provided by AI as well), you may not even be able to tell
+     that you’re talking with a computer.
+
+ »» Safety systems: Many of the safety systems found in machines of various
+     sorts today rely on AI to take over the vehicle in a time of crisis. For example,
+     many automatic braking systems rely on AI to stop the car based on all the
+     inputs that a vehicle can provide, such as the direction of a skid.
+
+ »» Machine efficiency: AI can help control a machine in such a manner as to
+     obtain maximum efficiency. The AI controls the use of resources so that the
+     system doesn’t overshoot speed or other goals. Every ounce of power is used
+     precisely as needed to provide the desired services.
+
+
+This list doesn’t even begin to scratch the surface. You can find AI used in many
+other ways. However, it’s also useful to view uses of machine learning outside the
+normal realm that many consider the domain of AI. Here are a few uses for
+machine learning that you might not associate with an AI:
+
+
+ »» Access control: In many cases, access control is a yes or no proposition. An
+     employee smartcard grants access to a resource much in the same way that
+     people have used keys for centuries. Some locks do offer the capability to set
+     times and dates that access is allowed, but the coarse-grained control doesn’t
+
+
+
+
+                                  CHAPTER 1 Getting the Real Story about AI              17
+
+
+[PAGE 32]
+                    really answer every need. By using machine learning, you can determine
+                    whether an employee should gain access to a resource based on role and
+                    need. For example, an employee can gain access to a training room when the
+                    training reflects an employee role.
+
+                »» Animal protection: The ocean might seem large enough to allow animals
+                    and ships to cohabitate without problem. Unfortunately, many animals get hit
+                    by ships each year. A machine learning algorithm could allow ships to avoid
+                    animals by learning the sounds and characteristics of both the animal and the
+                    ship.
+
+                »» Predicting wait times: Most people don’t like waiting when they have no
+                    idea of how long the wait will be. Machine learning allows an application to
+                    determine waiting times based on staffing levels, staffing load, complexity of
+                    the problems the staff is trying to solve, availability of resources, and so on.
+
+
+
+
+               Being useful; being mundane
+               Even though the movies make it sound like AI is going to make a huge splash, and
+               you do sometimes see some incredible uses for AI in real life, the fact of the matter
+               is that most uses for AI are mundane, even boring. For example, a recent article
+               details how Verizon uses the R language (see Chapters 4 and 5 for R language details)
+               to analyze security breach data (http://www.computerworld.com/article/
+               3001832/data-analytics/how-verizon-analyzes-security-breach-data-
+               with-r.html). Part 5 of this book provides you with real-world examples of this
+               same sort of analysis. The act of performing this analysis is dull when compared
+               to other sorts of AI activities, but the benefits are that Verizon saves money per-
+               forming the analysis using R, and the results are better as well.
+
+               In addition, Python developers (see Chapters 6 and 7 for Python language details)
+               have a huge array of libraries available to make machine learning easy. In fact,
+               Kaggle (https://www.kaggle.com/competitions) provides competitions to allow
+               Python developers and R practitioners to hone their machine learning skills in
+               creating practical applications. The results of these competitions often appear
+               later as part of products that people actually use. Although R still relies on strong
+               support from the statistical community in academic research, the Python devel-
+               opment community is particularly busy creating new libraries to make develop-
+               ment of complex data science and machine learning applications easier (see
+               http://www.kdnuggets.com/2015/06/top-20-python-machine-learning-open-
+               source-projects.html for the top 20 Python libraries in use today).
+
+
+
+
+18   PART 1 Introducing How Machines Learn

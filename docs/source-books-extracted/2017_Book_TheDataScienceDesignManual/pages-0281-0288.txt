@@ -1,0 +1,332 @@
+[PAGE 281]
+8.8. EXERCISES                                                                      265
+
+       (a) Speed: How does the run time compare, for both dense and sparse coeffi-
+           cient matrices?
+       (b) Accuracy: What are the size of the numerical residuals CX − Y , partic-
+           ularly as the condition number of the matrix increases.
+       (c) Stability: Does your program crash on a singular matrix? What about
+           almost singular matrices, created by adding a little random noise to a
+           singular matrix?
+
+Interview Questions
+8-20. [5] Why is vectorization considered a powerful method for optimizing numerical
+      code?
+8-21. [3] What is singular value decomposition? What is a singular value? And what
+      is a singular vector?
+8-22. [5] Explain the difference between “long” and “wide” format data. When might
+      each arise in practice?
+
+Kaggle Challenges
+8-23. Tell what someone is looking at from analysis of their brain waves.
+      https://www.kaggle.com/c/decoding-the-human-brain
+8-24. Decide whether a particular student will answer a given question correctly.
+      https://www.kaggle.com/c/WhatDoYouKnow
+8-25. Identify mobile phone users from accelerometer data.
+      https://www.kaggle.com/c/accelerometer-biometric-competition
+
+
+[PAGE 282]
+Chapter 9
+
+Linear and Logistic
+Regression
+
+      An unsophisticated forecaster uses statistics as a drunken man uses
+      lamp posts – for support rather than illumination.
+                                              – Andrew Lang
+
+
+Linear regression is the most representative “machine learning” method to build
+models for value prediction and classification from training data. It offers a
+study in contrasts:
+
+    • Linear regression has a beautiful theoretical foundation yet, in practice,
+      this algebraic formulation is generally discarded in favor of faster, more
+      heuristic optimization.
+
+    • Linear regression models are, by definition, linear. This provides an op-
+      portunity to witness the limitations of such models, as well as develop
+      clever techniques to generalize to other forms.
+
+    • Linear regression simultaneously encourages model building with hundreds
+      of variables, and regularization techniques to ensure that most of them will
+      get ignored.
+
+    Linear regression is a bread-and-butter modeling technique that should serve
+as your baseline approach to building data-driven models. These models are
+typically easy to build, straightforward to interpret, and often do quite well in
+practice. With enough skill and toil, more advanced machine learning techniques
+might yield better performance, but the possible payoff is often not worth the
+effort. Build your linear regression models first, then decide whether it is worth
+working harder to achieve better results.
+
+                                             267
+© The Author(s) 2017
+S.S. Skiena, The Data Science Design Manual,
+Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_9
+
+
+[PAGE 283]
+268                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+Figure 9.1: Linear regression produces the line which best fits a set of points.
+
+
+9.1      Linear Regression
+Given a collection of n points, linear regression seeks to find the line which best
+approximates or fits the points, as shown in Figure 9.1. There are many reasons
+why we might want to do this. One class of goals involves simplification and
+compression: we can replace a large set of noisy data points in the xy-plane
+by a tidy line that describes them, as shown in Figure 9.1. This regression
+line is useful for visualization, by showing the underlying trend in the data and
+highlighting the location and magnitude of outliers.
+    However, we will be most interested in regression as a method for value fore-
+casting. We can envision each observed point p = (x, y) to be the result of a
+function y = f (x), where x represents the feature variables and y the indepen-
+dent target variable. Given a collection of n such points {p1 , p2 , . . . , pn }, we
+seek the f (x) which best explains these points. This function f (x) interpolates
+or models the points, providing a way to estimate the value y 0 associated with
+any possible x0 , namely that y 0 = f (x0 ).
+
+
+9.1.1     Linear Regression and Duality
+There is a connection between regression and solving linear equations, which is
+interesting to explore. When solving linear systems, we seek the single point
+that lies on n given lines. In regression, we are instead given n points, and
+we seek the line that lies on “all” points. There are two differences here: (a)
+the interchange of points for lines and (b) finding the best fit under constraints
+verses a totally constrained problem (“all” vs. all).
+    The distinction between points and lines proves trivial, because they both
+are really the same thing. In two-dimensional space, both points (s, t) and lines
+y = mx + b are defined by two parameters: {s, t} and {m, b}, respectively.
+Further, by an appropriate duality transformation, these lines are equivalent to
+
+
+[PAGE 284]
+9.1. LINEAR REGRESSION                                                        269
+
+
+
+
+Figure 9.2: Points are equivalent to lines under a duality transform. The point
+(4, 8) in red (left) maps to the red line y = 4x − 8 on right. Both sets of three
+collinear points on the left correspond to three lines passing through the same
+point on right.
+
+
+points in another space. In particular, consider the transform that
+
+                              (s, t) ←→ y = sx − t.
+
+Now any set of points that lie on a single line get mapped to a set of lines which
+intersect a singular point – so finding a line that hits all of a set of points is
+algorithmically the same thing as finding a point that hits all of a set of lines.
+    Figure 9.2 shows an example. The point of intersection in Figure 9.2 (left)
+is p = (4, 8), and it corresponds to the red line y = 4x − 8 on the right. This
+red point p is defined by the intersection of black and blue lines. In the dual
+space, these lines turn into black and blue points lying on the red line. Three
+collinear points on left (red with either two black or two blue) map to three
+lines passing through a common point on the right: one red and two of the
+same color. This duality transformation reverses the roles of points and lines in
+a way that everything makes sense.
+    The big difference in defining linear regression is that we seek a line that
+comes as close as possible to hitting all the points. We must be careful about
+measuring error in the proper way in order to make this work.
+
+9.1.2    Error in Linear Regression
+The residual error of a fitted line f (x) is the difference between the predicted
+and actual values. As shown in Figure 9.3, for a particular feature vector xi
+and corresponding target value yi , the residual error ri is defined:
+
+                                 ri = yi − f (xi ).
+
+    This is what we will care about, but note that it is not the only way that
+error might have been defined. The closest distance to the line is in fact defined
+
+
+[PAGE 285]
+270                    CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+Figure 9.3: The residual error in least squares is the projection of yi − f (X)
+down to X, not the shortest distance between the line and the point.
+
+
+by the perpendicular-bisector through the target point. But we are seeking to
+forecast the value of yi from xi , so the residual is the right notion of error for
+our purposes.
+    Least squares regression minimizes the sum of the squares of the residuals
+of all points. This metric has been chosen because (1) squaring the residual
+ignores the signs of the errors, so positive and negative residuals do not offset
+each other, and (2) it leads to a surprisingly nice closed form for finding the
+coefficients of the best-fitting line.
+
+9.1.3     Finding the Optimal Fit
+Linear regression seeks the line y = f (x) which minimizes the sum of the squared
+errors over all the training points, i.e. the coefficient vector w that minimizes
+                 n
+                 X                                            m−1
+                                                              X
+                       (yi − f (xi ))2 , where f (x) = w0 +         w i xi
+                 i=1                                          i=1
+
+    Suppose we are trying to fit a set of n points, each of which is m dimensional.
+The first m − 1 dimensions of each point is the feature vector (x1 , . . . , xm−1 ),
+with the last value y = xm serving as the target or dependent variable.
+    We can encode these n feature vectors as an n × (m − 1) matrix. We can
+make it an n × m matrix A by prepending a column of ones to the matrix. This
+column can be thought of as a “constant” feature, one that when multiplied by
+the appropriate coefficient becomes the y-intercept of the fitted line. Further,
+the n target values can be nicely represented in an n × 1 vector b.
+    The optimal regression line f (x) we seek is defined by an m × 1 vector of
+coefficients w = {w0 , w1 , . . . , wm−1 }. Evaluating this function on these points
+is exactly the product A · w, creating an n × 1 vector of target value predictions.
+Thus (b − A · w) is the vector of residual values.
+
+
+[PAGE 286]
+9.1. LINEAR REGRESSION                                                         271
+
+    How can we find the coefficients of the best fitting line? The vector w is
+given by:
+                                w = (AT A)−1 AT b.
+
+   First, let’s grok this before we try to understand it. The dimensions of the
+term on the right are
+
+                  ((m × n)(n × m))(m × n)(n × 1) → (m × 1).
+
+which exactly matches the dimensions of the target vector w, so that is good.
+Further, (AT A) defines the covariance matrix on the columns/features of the
+data matrix, and inverting it is akin to solving a system of equations. The term
+AT b computes the dot products of the data values and the target values for each
+of the m features, providing a measure of how correlated each feature is with
+the target results. We don’t understand why this works yet, but it should be
+clear that this equation is made up of meaningful components.
+
+ Take-Home Lesson:      That the least squares regression line is defined by
+ w = (AT A)−1 AT b means that solving regression problems reduces to invert-
+ ing and multiplying matrices. This formula works fine for small matrices, but
+ the gradient descent algorithm (see Section 9.4) will prove more efficient in
+ practice.
+
+    Consider the case of a single variable x, where we seek the best-fitting line
+of the form y = w0 + w1 x. The slope of this line is given by
+                               n
+                              X   (xi − x̄)(yi − ȳ)       σx
+                       w1 =       Pn               2 = rxy σ
+                              i=1    i=1 (xi − x̄)           y
+
+
+with w0 = ȳ − w1 x̄, because of the nice observation that the best-fitting line
+passes through (x̄, ȳ).
+    The connection with the correlation coefficient (rxy ) here is clear. If x were
+uncorrelated with y (rxy = 0), then w1 should indeed be zero. Even if they were
+perfectly correlated (rxy = 1), we must scale x to bring it into the right size
+range of y. This is the role of σy /σx .
+    Now, where does the linear regression formula come from? It should be
+clear that in the best-fitting line, we cannot change any of the coefficients w
+and hope to make a better fit. This means that the error vector (b − Aw) has
+to be orthogonal with the vector associated with each variable xi , or else there
+would be a way to change the coefficient to fit it better.
+    Orthogonal vectors have dot products of zero. Since the ith column of AT
+has a zero dot product with the error vector, (AT )(b − Aw) = 0̄, where 0̄ is a
+vector of all zeros. Straightforward algebra then yields
+
+                                w = (AT A)−1 AT b.
+
+
+[PAGE 287]
+272                    CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+Figure 9.4: Removing outlier points (left) can result in much more meaningful
+fits (right).
+
+
+9.2     Better Regression Models
+Given a matrix A of n points, each of m − 1 dimensions, and an n × 1 target
+array b, we can invert and multiply the appropriate matrices to get the desired
+coefficient matrix w. This defines a regression model. Done!
+    However, there are several steps one can take which can lead to better re-
+gression models. Some of these involve manipulating the input data to increase
+the likelihood of an accurate model, but others require more conceptual issues
+of what our model should look like.
+
+9.2.1    Removing Outliers
+Linear regression seeks the line y = f (x) which minimizes the sum of the squared
+errors over all training points, i.e. the coefficient vector w that minimizes
+                 n
+                 X                                            m−1
+                                                              X
+                       (yi − f (xi ))2 , where f (x) = w0 +         w i xi
+                 i=1                                          i=1
+
+    Because of the quadratic weight of the residuals, outlying points can greatly
+affect the fit. A point at a distance 10 from its prediction has 100 times the
+impact on training error than a point only 1 unit from the fitted line. One might
+argue that this is appropriate, but it should be clear that outlier points have a
+big impact in the shape of the best-fitting line. This creates a problem when
+the outlier points reflect noise rather than signal, because the regression line
+goes out of its way to accommodate the bad data instead of fitting the good.
+    We first encountered this problem back in Figure 6.3, with the Anscombe
+quartet, a collection of four small data sets with identical summary statistics
+and regression lines. Two of these point sets achieved their magic because of
+solitary outlier points. Remove the outliers, and the fit now goes through the
+heart of the data.
+
+
+[PAGE 288]
+9.2. BETTER REGRESSION MODELS                                                   273
+
+    Figure 9.4 shows the best-fitting regression line with (left) and without
+(right) an outlier point in the lower right. The fit on the right is much bet-
+ter: with an r2 of 0.917 without the outlier, compared to 0.548 with the outlier.
+    Therefore identifying outlying points and removing them in a principled
+way can yield a more robust fit. The simplest approach is to fit the entire set of
+points, and then use the magnitude of the residual ri = (yi − f (xi ))2 to decide
+whether point pi is an outlier. It is important to convince yourself that these
+points really represent errors before deleting them, however. Otherwise you will
+be left with an impressively linear fit that works well only on the examples you
+didn’t delete.
+
+9.2.2     Fitting Non-Linear Functions
+Linear relationships are easier to understand than non-linear ones, and grossly
+appropriate as a default assumption in the absence of better data. Many phe-
+nomena are linear in nature, with the dependent variable growing roughly pro-
+portionally with the input variables:
+   • Income grows roughly linearly with the amount of time worked.
+   • The price of a home grows roughly linearly with the size of the living area
+     it contains.
+   • People’s weight increases roughly linearly with the amount of food eaten.
+    Linear regression does great when it tries to fit data that in fact has an
+underlying linear relationship. But, generally speaking, no interesting function
+is perfectly linear. Indeed, there is an old statistician’s rule that states if you
+want a function to be linear, measure it at only two points.
+    We could greatly increase the repertoire of shapes we can model if we move
+beyond linear functions. Linear regression fits lines, not high-order curves. But
+we can fit quadratics by adding an extra variable with the value x2 to our data
+matrix, in addition to x. The model y = w0 + w1 x + w2 x2 is quadratic, but note
+that it is a linear function of its non-linear input values. We can fit arbitrarily-
+complex functions by adding the right higher-order variables to our data matrix,
+and forming linear combinations of them. We can fit arbitrary polynomials and
+exponentials/logarithms by √   explicitly including the right component variables
+in our data matrix, such as x, lg(x), x3 , and 1/x.
+    Extra features can also be used to capture non-linear interactions between
+pairs of input variables. The area of a rectangle A is computed length × width,
+meaning one cannot get an accurate approximation of A as a linear combination
+of length and width. But, once we add an area feature to our data matrix, this
+non-linear interaction can be captured with a linear model.
+    However, explicit inclusion of all possible non-linear terms quickly becomes
+intractable. Adding all powers xi for 1 ≤ i ≤ k will blow up the data matrix by a
+factor of k. Including all product pairs among n variables is even worse, making
+the matrix n(n + 1)/2 times larger. One must be judicious about which non-
+linear terms to consider for a role in the model. Indeed, one of the advantages

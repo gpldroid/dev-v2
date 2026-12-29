@@ -1,0 +1,363 @@
+[PAGE 281]
+9.4 Linear Networks with Minimal Errors                                           269
+
+   The perceptron and the delta rule are iterative algorithms for which the time until
+convergence depends heavily on the data. In the case of linearly separable data, an
+upper limit on the number of iteration steps can be found for the perceptron. For the
+delta rule, in contrast, there is only a guarantee of asymptotic convergence without
+limit [HKP91].
+   For least squares, learning consists of setting up and solving a linear system of
+equations for the weight vector. There is thus a hard limit on the computation time.
+Because of this, the least squares method is always preferable when incremental
+learning is not needed.
+
+
+
+9.5    The Backpropagation Algorithm
+
+With the backpropagation algorithm, we now introduce the most-used neural
+model. The reason for its widespread use its universal versatility for arbitrary
+approximation tasks. The algorithm originates directly from the incremental delta
+rule. In contrast to the delta rule, it applies a nonlinear sigmoid function on
+the weighted sum of the inputs as its activation function. Furthermore, a back-
+propagation network can have more than two layers of neurons. The algorithm
+became known through the article [RHR86] in the legendary PDP
+collection [RM86].
+   In Fig. 9.18 on page 270 a typical backpropagation network with an input layer,
+a hidden layer, and an output layer is shown. Since the current output value xpj of
+the output layer neuron is compared with the target output value tjp , these are drawn
+parallel to each other. Other than the input neurons, all neurons calculate their
+current value xj by the rule
+                                                            !
+                                          n
+                                          X
+                                 xj ¼ f            wji xi                      ð9:14Þ
+                                             i¼1
+
+
+where n is the number of neurons in the previous layer. We use the sigmoid
+function
+
+                                               1
+                                   f ðxÞ ¼         :
+                                             1þe x
+
+
+Analogous to the incremental delta rule, the weights are changed proportional to the
+negative gradient of the quadratic error function summed over the output neurons
+
+                                       1 X p
+                            Ep ðwÞ ¼             ðt             x pk Þ2
+                                       2 k2output k
+
+
+[PAGE 282]
+270                                                                         9 Neural Networks
+
+Fig. 9.18 A three-layer
+backpropagation network
+with n1 neurons in the ﬁrst, n2
+neurons in the second, and n3
+neurons in the third layer
+
+
+
+
+for the training pattern p:
+
+                                                      @Ep
+                                      Dp wji ¼    g        :
+                                                      @wji
+
+For deriving the learning rule, the above expression is substituted for Ep. Within the
+expression, xk is replaced by (9.14) on page 269. Within the equation, the outputs xi
+of the neurons of the next, deeper layer occur recursively, etc. By multiple appli-
+cations of the chain rule (see [RHR86] or [Zel94]) we obtain the backpropagation
+learning rule
+
+
+
+                                       Dp wji ¼ gdjp xip ;
+
+      with
+                         8 p
+                         < xj ð1    xjp Þðtjp xjp Þ    if j is an output neuron,
+                 djp ¼                   P
+                         : x p ð1
+                             j      xjp Þ k dkp wkj    if j is a hidden neuron,
+
+
+
+which is also denoted the generalized delta rule. For all neurons, the formula for
+changing weight wji from neuron i to neuron j (see Fig. 9.19 on page 271) contains,
+like the Hebb rule, a term gxpi xpj . The new factor ð1 xpj Þ creates the symmetry,
+which is missing from the Hebb rule, between the activations 0 and 1 of neuron
+j. For the output neurons, the factor ðtjp xpj Þ takes care of a weight change pro-
+portional to the error. For the hidden neurons, the value dpj of neuron j is calculated
+recursively from all changes dpk of the neurons of the next higher level.
+
+
+[PAGE 283]
+9.5 The Backpropagation Algorithm                                                 271
+
+Fig. 9.19 Designation of the
+neurons and weights for the
+application of the
+backpropagation rule
+
+
+
+
+    The entire execution of the learning process is shown in Fig. 9.20. After cal-
+culating the output of the network (forward propagation) for a training example, the
+approximation error is calculated. This is then used during backward propagation to
+alter the weights backward from layer to layer. The whole process is then applied to
+all training examples and repeated until the weights no longer change or a time limit
+is reached.
+    If we build a network with at least one hidden layer, nonlinear mappings can be
+learned. Without hidden layers, the output neurons are no more powerful than a
+linear neuron, despite the sigmoid function. The reason for this is that the sigmoid
+function is strictly monotonic. The same is true for multi-layer networks which only
+use a linear function as an activation function, for example the identity function.
+This is because chained executions of linear mappings is linear in aggregate.
+    Just like with the perceptron, the class of the functions which can be represented
+are also enlarged if we use a variable sigmoid function
+
+
+
+
+             BACK P ROPAGATION(TrainingExamples, η)
+             Initialize all weights wj to random values
+             Repeat
+                For all (q p , t p ) ∈ TrainingExamples
+                      1. Apply the query vector q p to the input layer
+                      2. Forward propagation:
+                         For all layers from the first hidden layer upward
+                            For each neuron of the layer
+                               Calculate activation xj = f ( ni=1 wj i xi )
+                      3. Calculation of the square error Ep (w)
+                      4. Backward propagation:
+                         For all levels of weights from the last downward
+                            For each weight wj i
+                                                p p
+                               wj i = wj i + ηδj xi
+             Until w converges or time limit is reached
+
+
+Fig. 9.20 The backpropagation algorithm
+
+
+[PAGE 284]
+272                                                                         9 Neural Networks
+
+                                                 1
+                                   f ðxÞ ¼                 :
+                                             1 þ e ðx HÞ
+
+with threshold H. This is implemented analogously to the way shown in Sect. 8.2,
+in which a neuron whose activation always has the value one and which is con-
+nected to neurons in the next highest level is inserted into the input layer and into
+each hidden layer. The weights of these connections are learned normally and
+represent the threshold H of the successor neurons.
+
+
+9.5.1 NETtalk: A Network Learns to Speak
+
+Sejnowski and Rosenberg demonstrated very impressively in 1986 what back-
+propagation is capable of performing [SR86]. They built a system that is able to
+understandably read English text aloud from a text ﬁle. The architecture of the
+network shown in Fig. 9.21 consists of an input layer with 7  29 ¼ 203 neurons in
+which the current letter and three previous letters, as well as three subsequent,
+letters are encoded. For each of these seven letters, 29 neurons are reserved for the
+characters “a...z ,.”. The input is mapped onto the 26 output neurons over 80
+hidden neurons, each of which stands for a speciﬁc phoneme. For example, the “a”
+in “father” is pronounced deep, accented, and central. The network was trained with
+1,000 words, which were applied randomly one after another letter by letter. For
+each letter, the target output was manually given for its intonation. To translate the
+intonation attributes into actual sounds, part of the speech synthesis system
+
+
+
+
+Fig. 9.21 The NETtalk network maps a text to its pronunciation attributes
+
+
+[PAGE 285]
+9.5 The Backpropagation Algorithm                                                         273
+
+
+
+
+Fig. 9.22 The NETtalk network in JNNS. In the left window from left to right we see the 7 ⋅ 29
+input neurons, 80 hidden, and 26 output neurons. Due to their large number, the weights are
+omitted from the network. Top right is a learning curve showing the development of the squared
+error over time
+
+
+DECtalk was used. Through complete interconnectivity, the network contains a
+total of 203  80 þ 80  26 ¼ 18320 weights.
+   The system was trained using a simulator on a VAX 780 with about 50 cycles
+over all words. Thus, at about 5 characters per word on average, about 5  50 
+1000 ¼ 250 000 iterations of the backpropagation algorithm were needed. At a rate
+of about one character per second, this means roughly 69 hours of computation
+time. The developers observed many properties of the system which are quite
+similar to human learning. At ﬁrst the system can only speak unclearly or use
+simple words. With time it continued to improve and ﬁnally reached 95% cor-
+rectness of pronounced letters.
+   For visual experiments with neural networks, the Java Neural Network Simu-
+lator JNNS is recommended [Zel94]. The NETtalk network, loaded and trained
+with JNNS, is shown in Fig. 9.22.
+
+
+9.5.2 Learning of Heuristics for Theorem Provers
+
+In Chap. 6, algorithms for heuristic search, such as the A⋆-algorithm and the
+IDA⋆-algorithm were discussed. To reach a signiﬁcant reduction of the search
+space, a good heuristic is needed for the implementation of these algorithms. In
+
+
+[PAGE 286]
+274                                                                    9 Neural Networks
+
+
+
+
+Fig. 9.23 Search tree with a successful path whose nodes are evaluated as positive, and the
+negatively rated unsuccessful branches
+
+
+Sect. 4.1 the problem of the exploding search space during theorem provers’ search
+for a proof was demonstrated. This problem is caused by the large number of
+possible inference steps in each step.
+    We now attempt to build heuristic proof controlling modules which evaluate the
+various alternatives for the next step and then choose the alternative with the best
+rating. In the case of resolution, the rating of the available clauses could be done by
+a function which, based on certain attributes of clauses such as the number of
+literals, the complexity of the terms, etc., calculates a value for each pair of
+resolvable clauses. In [ESS89, SE90] such a heuristic was learned for the theorem
+prover SETHEO using backpropagation. While learning the heuristic, the attributes
+of the current clause were saved as training data for the positive class for every
+proof found at every branch during the search. At all branches which did not lead to
+a proof, the attributes of the current clause were saved as training data for the
+negative class. Such a tree, with a successful path and the corresponding node
+ratings, is sketched in Fig. 9.23.
+    A backpropagation network was trained on this data and then used to evaluate
+clauses in the prover. For each clause, 16 numeric attributes were calculated,
+normalized, and encoded in an input neuron. The network was trained with 25
+hidden neurons and one output neuron for the class (positive/negative).
+    It was shown that the number of attempted inferences can be reduced by many
+orders of magnitude for difﬁcult problems, which ultimately reduces the compu-
+tation time from hours to seconds. Thereby it became possible to prove theorems
+which, without heuristics, were out of reach.
+
+
+9.5.3 Problems and Improvements
+
+Backpropagation is now 25 years old and has proved itself in various applications,
+for example in pattern recognition and in robotics. However, its application is
+sometimes problematic. Especially when the network has many thousands of
+weights and there is a lot of training data to learn, two problems come up:
+   The network often converges to local minima of the error function. Furthermore,
+backpropagation often converges very slowly. This means that many iterations over
+
+
+[PAGE 287]
+9.5 The Backpropagation Algorithm                                                275
+
+Fig. 9.24 Abrupt direction
+changes are smoothed out by
+the use of the momentum
+term. An iteration without the
+momentum term (left) in
+comparison to iteration with
+the momentum term (right)
+
+
+
+all training patterns are needed. Many improvements have been suggested to
+alleviate these problems. As mentioned in Sect. 9.4.3, oscillations can be avoided
+by slowly reducing the learning rate η as shown in Fig. 9.15 on page 267.
+    Another method for reducing oscillations is the use of a momentum term while
+updating the weights, which ensures that the direction of gradient descent does not
+change too dramatically from one step to the next. Here for the current weight
+change Dpwji (t) at time t another part of the change Dpwji (t − 1) from the previous
+step is added. The learning rule then changes to
+
+                             Dp wji ðtÞ ¼ gdpj xpi þ cDp wji ðt   1Þ
+
+with a parameter c between zero and one. This is depicted in a two-dimensional
+example in Fig. 9.24.
+    Another idea is to minimize the linear error function instead of the square error
+function, which reduces the problem of slow convergence into flat valleys.
+    Gradient descent in backpropagation is ultimately based on a linear approxi-
+mation of the error function. Quickprop, an algorithm which uses a quadratic
+approximation to the error function and thus achieves faster convergence, was
+created by Scott Fahlmann.
+    Through smart uniﬁcation of the improvements mentioned and other heuristic
+tricks, Martin Riedmiller achieved a further optimization with the RProp algo-
+rithm [RB93]. RProp has replaced backpropagation and is the new state of the art
+feedforward neural network approximation algorithm. In Sect. 8.9 we applied
+RProp to the classiﬁcation of the appendicitis data and achieved an error which is
+approximately the same size as that of a learned decision tree.
+
+
+
+9.6    Support Vector Machines
+
+Feedforward neural networks with only one layer of weights are linear. Linearity
+leads to simple networks and fast learning with guaranteed convergence. Further-
+more, the danger of overﬁtting is small for linear models. For many applications,
+however, the linear models are not strong enough, for example because the relevant
+classes are not linearly separable. Here multi-layered networks such as backprop-
+agation come into use, with the consequence that local minima, convergence
+problems, and overﬁtting can occur.
+
+
+[PAGE 288]
+276                                                                  9 Neural Networks
+
+Fig. 9.25 Two classes with
+the maximally dividing line.
+The circled points are the
+support vectors
+
+
+
+
+   A promising approach, which brings together the advantages of linear and
+nonlinear models, follows the theory of support vector machines (SVM), which we
+will roughly outline using a two class problem.4
+   In the case of two linearly separable classes, it is easy to ﬁnd a dividing hyper
+plane, for example with the perceptron learning rule. However, there are usually
+inﬁnitely many such planes, as in the two-dimensional example in Fig. 9.25. We
+are looking for a plane which has the largest minimum distance to both classes. This
+plane is usually uniquely deﬁned by a few points in the border area. These points,
+the so-called support vectors, all have the same distance to the dividing line. To ﬁnd
+the support vectors, there is an efﬁcient optimizing algorithm. It is interesting that
+the optimal dividing hyperplane is determined by a few parameters, namely by the
+support vectors. Thus the danger of overﬁtting is small.
+   Support vector machines apply this algorithm to non linearly separable problems
+in a two-step process: In the ﬁrst step, a nonlinear transformation is applied to the
+data, with the property that the transformed data is linearly separable. In the second
+step the support vectors are then determined in the transformed space.
+   The ﬁrst step is highly interesting, but not quite simple. In fact, it is always
+possible to make the classes linearly separable by transforming the vector space, as
+long as the data contains no contradictions.5 Such a separation can be reached for
+example by introducing a new (n + 1)th dimension and the deﬁnition
+                                          (
+                                              1   if x 2 class 1;
+                               xn þ 1 ¼
+                                              0   if x 2 class 0:
+
+However, this formula does not help much because it is not applicable to new
+points of an unknown class which are to be classiﬁed. We thus need a general
+transformation which is as independent as possible from the current data. It can be
+shown that there are such generic transformations even for arbitrarily shaped class
+division boundaries in the original vector space. In the transformed space, the data
+are then linearly separable. However, the number of dimensions of the new vector
+space grows exponentially with the number of dimensions of the original vector
+4
+ Support vector machines are not neural networks. Due to their historical development and
+mathematical relationship to linear networks, however, they are discussed here.
+5
+ A data point is contradictory if it belongs to both classes.

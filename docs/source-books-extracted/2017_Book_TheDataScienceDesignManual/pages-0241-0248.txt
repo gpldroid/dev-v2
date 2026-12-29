@@ -1,0 +1,394 @@
+[PAGE 241]
+7.5. EVALUATION ENVIRONMENTS                                                 225
+
+   • Test sets broken down by type: Observe the the evaluation environment
+     partitioned the inputs into nine separate subsets, some news and some
+     fiction, and of lengths from 100 to 2000 words. Thus at a glance we could
+     see separately how well we do on each.
+
+   • Logical progressions of difficulty:  It is obviously harder to make age
+     determination from shorter documents than longer ones. By separating
+     the harder and smaller cases, we better understand our source of errors.
+     We see a big improvement in naive Bayes as we move from 100 to 500
+     words, but these gains saturate before 2000 words.
+
+   • Problem appropriate statistics: We did not print out every possible error
+     metric, only mean and median absolute error and accuracy (how often did
+     we get the year exactly right?). These are enough for us to see that news
+     is easier than fiction, that our model is much better than the monkey,
+     and that our chances of identifying the actual year correctly (measured by
+     accuracy) are still too small for us to worry about.
+
+   This evaluation gives us the information we need to see how we are doing,
+without overwhelming us with numbers that we won’t ever really look at.
+
+7.5.1    Data Hygiene for Evaluation
+An evaluation is only meaningful when you don’t fool yourself. Terrible things
+happen when people evaluate their models in an undisciplined manner, losing
+the distinction between training, testing, and evaluation data.
+   Upon taking position of a data set with the intention of building a predictive
+model, your first operation should be to partition the input into three parts:
+
+   • Training data: This is what you are completely free to play with. Use
+     it to study the domain, and set the parameters of your model. Typically
+     about 60% of the full data set should be devoted to training.
+
+   • Testing data: Comprising about 20% of the full data set, this is what
+     you use to evaluate how good your model is. Typically, people experiment
+     with multiple machine learning approaches or basic parameter settings,
+     so testing enables you to establish the relative performance of all these
+     different models for the same task.
+     Testing a model usually reveals that it isn’t performing as well as we would
+     like, thus triggering another cycle of design and refinement. Poor perfor-
+     mance on test data relative to how it did on the training data suggests a
+     model which has been overfit.
+
+   • Evaluation data: The final 20% of the data should be set aside for a
+     rainy day: to confirm the performance of the final model right before it
+     goes into production. This works only if you never opened the evaluation
+     data until it was really needed.
+
+
+[PAGE 242]
+226                                CHAPTER 7. MATHEMATICAL MODELS
+
+    The reason to enforce these separations should be obvious. Students would
+do much better on examinations if they were granted access to the answer key
+in advance, because they would know exactly what to study. But this would
+not reflect how much they actually had learned. Keeping testing data separate
+from training enforces that the tests measure something important about what
+the model understands. And holding out the final evaluation data to use only
+after the model gets stable ensures that the specifics of the test set have not
+leaked into the model through repeated testing iterations. The evaluation set
+serves as out-of-sample data to validate the final model.
+    In doing the original partitioning, you must be careful not to create unde-
+sirable artifacts, or destroy desirable ones. Simply partitioning the file in the
+order it was given is dangerous, because any structural difference between the
+populations of the training and testing corpus means that the model will not
+perform as well as it should.
+    But suppose you were building a model to predict future stock prices. It
+would be dangerous to randomly select 60% of the samples over all history
+as the training data, instead of all the samples over the first 60% of time.
+Why? Suppose your model “learned” which would be the up and down days in
+the market from the training data, and then used this insight to make virtual
+predictions for other stocks on these same days. This model would perform far
+better in testing than in practice. Proper sampling techniques are quite subtle,
+and discussed in Section 5.2.
+    It is essential to maintain the veil of ignorance over your evaluation data for
+as long as possible, because you spoil it as soon as you use it. Jokes are never
+funny the second time you hear them, after you already know the punchline. If
+you do wear out the integrity of your testing and evaluation sets, the best solu-
+tion is to start from fresh, out-of-sample data, but this is not always available.
+Otherwise, randomly re-partition the full data set into fresh training, testing,
+and evaluation samples, and retrain all of your models from scratch to reboot
+the process. But this should be recognized as an unhappy outcome.
+
+7.5.2     Amplifying Small Evaluation Sets
+The idea of rigidly partitioning the input into training, test, and evaluation sets
+makes sense only on large enough data sets. Suppose you have 100,000 records at
+your disposal. There isn’t going to be a qualitative difference between training
+on 60,000 records instead of 100,000, so it is better to facilitate a rigorous
+evaluation.
+   But what if you only have a few dozen examples? As of this writing, there
+have been only 45 U.S. presidents, so any analysis you can do on them represents
+very small sample statistics. New data points come very slowly, only once every
+four years or so. Similar issues arise in medical trials, which are very expensive to
+run, potentially yielding data on well under a hundred patients. Any application
+where we must pay for human annotation means that we will end up with less
+data for training than we might like.
+   What can you do when you cannot afford to give up a fraction of your data
+
+
+[PAGE 243]
+7.5. EVALUATION ENVIRONMENTS                                                    227
+
+for testing? Cross-validation partitions the data into k equal-sized chunks, then
+trains k distinct models. Model i is trained on the union of all blocks x 6= i,
+totaling (k − 1)/kth of the data, and tested on the held out ith block. The
+average performance of these k classifiers stands in as the presumed accuracy
+for the full model.
+     The extreme case here is leave one out cross-validation, where n distinct
+models are each trained on different sets of n−1 examples, to determine whether
+the classifier was good or not. This maximizes the amount of training data, while
+still leaving something to evaluate against.
+     A real advantage of cross validation is that it yields a standard deviation
+of performance, not only a mean. Each classifier trained on a particular subset
+of the data will differ slightly from its peers. Further, the test data for each
+classifier will differ, resulting in different performance scores. Coupling the mean
+with the standard deviation and assuming normality gives you a performance
+distribution, and a better idea of how well to trust the results. This makes
+cross-validation very much worth doing on large data sets as well, because you
+can afford to make several partitions and retrain, thus increasing confidence
+that your model is good.
+     Of the k models resulting from cross validation, which should you pick as
+your final product? Perhaps you could use the one which performed best on its
+testing quota. But a better alternative is to retrain on all the data and trust
+that it will be at least as good as the less lavishly trained models. This is not
+ideal, but if you can’t get enough data then you must do the best with what
+you’ve got.
+     Here are a few other ideas that can help to amplify small data sets for
+training and evaluation:
+
+   • Create negative examples from a prior distribution: Suppose one wanted
+     to build a classifier to identify who would be qualified to be a candidate
+     for president. There are very few real examples of presidential candidates
+     (positive instances), but presumably the elite pool is so small that a ran-
+     dom person will almost certainly be unqualified. When positive examples
+     are rare, all others are very likely negative, and can be so labeled to provide
+     training data as necessary.
+
+   • Perturb real examples to create similar but synthetic ones: A useful trick
+     to avoid overfitting creates new training instances by adding random noise
+     to distort labeled examples. We then preserve the original outcome label
+     with the new instance.
+      For example, suppose we are trying to train an optical character recogni-
+      tion (OCR) system to recognize the letters of some alphabet in scanned
+      pages. An expensive human was originally given the task of labeling a
+      few hundred images with the characters that were contained in them. We
+      can amplify this to a few million images by adding noise at random, and
+      rotating/translating/dilating the region of interest. A classifier trained on
+
+
+[PAGE 244]
+228                                 CHAPTER 7. MATHEMATICAL MODELS
+
+        this synthetic data should be far more robust than one restricted to the
+        original annotated data.
+
+      • Give partial credit when you can: When you have fewer training/testing
+        examples than you want, you must squeeze as much information from each
+        one as possible.
+        Suppose that our classifier outputs a value measuring its confidence in its
+        decision, in addition to the proposed label. This confidence level gives
+        us additional resolution with which to evaluate the classifier, beyond just
+        whether it got the label right. It is a bigger strike against the classifier
+        when it gets a confident prediction wrong, than it is on an instance where
+        it thought the answer was a tossup. On a presidential-sized problem,
+        I would trust a classifier that got 30 right and 15 wrong with accurate
+        confidence values much more than one with 32 right and 13 wrong, but
+        with confidence values all over the map.
+
+
+7.6       War Story: 100% Accuracy
+The two businessmen looked a little uncomfortable at the university, out of
+place with their dark blue suits to our shorts and sneakers. Call them Pablo
+and Juan. But they needed us to make their vision a reality.
+    “The business world still works on paper,” Pablo explained. He was the one
+in the darker suit. “We have a contract to digitize all of Wall Street’s financial
+documents that are still printed on paper. They will pay us a fortune to get a
+computer to do the scanning. Right now they hire people to type each document
+in three times, just to make sure they got it absolutely right.”
+    It sounded exciting, and they had the resources to make it happen. But
+there was one caveat. “Our system cannot make any errors. It can say ‘I don’t
+know’ sometimes. But whenever it calls a letter it has to be 100% correct.”
+    “No problem.” I told them. “Just let me say I don’t know 100% of the time,
+and I can design a system to meet your specification.”
+    Pablo frowned. “But that will cost us a fortune. In the system we want to
+build, images of the I don’t knows will go to human operators for them to read.
+But we can’t afford to pay them to read everything.”
+    My colleagues and I agreed to take the job, and in time we developed a
+reasonable OCR system from scratch. But one thing bothered me.
+    “These Wall Street guys who gave you the money are smart, aren’t they?,”
+I asked Pablo one day.
+    “Smart as a whip,” he answered.
+    “Then how could they possibly believe it when you said you could build an
+OCR system that was 100% accurate.”
+    “Because they thought that I had done it before,” he said with a laugh.
+    It seems that Pablo’s previous company had built a box that digitized price
+data from the television monitors of the time. In this case, the letters were
+exact patterns of bits, all written in exactly the same font and the same size.
+
+
+[PAGE 245]
+7.7. SIMULATION MODELS                                                          229
+
+The TV signal was digital, too, with no error at all from imaging, imperfectly-
+formed blobs of printers ink, dark spots, or folds in the paper. It was trivial
+to test for an exact match between a perfect pattern of bits (the image) and
+another perfect pattern of bits (the character in the device’s font), since there is
+no source of uncertainty. But this problem had nothing to do with OCR, even
+if both involved reading letters.
+    Our reasonable OCR system did what it could with the business documents
+it was given, but of course we couldn’t get to 100%. Eventually, the Wall Street
+guys took their business back to the Philippines, where they paid three people to
+type in each document and voted two out of three if there was any disagreement.
+    We shifted direction and got into the business of reading handwritten survey
+forms submitted by consumers, lured by the promise of grocery store coupons.
+This problem was harder, but the stakes not as high: they were paying us a
+crummy $0.22 a form and didn’t expect perfection. Our competition was an
+operation that used prison labor to type in the data. We caught a break when
+one of those prisoners sent a threatening letter to an address they found on
+a survey form, which then threw the business to us. But even our extensive
+automation couldn’t read these forms for less than $0.40 a pop, so the contract
+went back to prison after we rolled belly up.
+    The fundamental lesson here is that no pattern recognition system for any
+reasonable problem will bat 100% all the time. The only way never to be wrong
+is to never make a prediction. Careful evaluation is necessary to measure how
+well your system is working and where it is making mistakes, in order to make
+the system better.
+
+
+7.7     Simulation Models
+There is an important class of first-principle models which are not primarily data
+driven, yet which prove very valuable for understanding widely diverse phenom-
+ena. Simulations are models that attempt to replicate real-world systems and
+processes, so we can observe and analyze their behavior.
+    Simulations are important for demonstrating the validity of our understand-
+ing of a system. A simple simulation which captures much of the behavioral
+complexity of a system must explain how it works, by Occam’s razor. Famous
+physicist Richard Feynman said, “What I cannot create, I do not understand.”
+What you cannot simulate, and get some level of accuracy in the observed re-
+sults, you do not understand.
+    Monte Carlo simulations use random numbers to synthesize alternate reali-
+ties. Replicating an event millions of times under slightly perturbed conditions
+permits us to generate a probability distribution on the set of outcomes. This
+was the idea behind permutation tests for statistical significance. We also saw
+(in Section 5.5.2) that random coin flips could stand in for when a batter got hits
+or made out, so we could simulate an arbitrary number of careers and observe
+what happened over the course of them.
+    The key to building an effective Monte Carlo simulation is designing an
+
+
+[PAGE 246]
+230                                CHAPTER 7. MATHEMATICAL MODELS
+
+appropriate discrete event model. A new random number is used by the model
+to replicate each decision or event outcome. You may have to decide whether
+to go left or go right in a transportation model, so flip a coin. A health or
+insurance model may have to decide whether a particular patient will have a
+heart attack today, so flip an appropriately weighted coin. The price of a stock
+in a financial model can either go up or down at each tick, which again can be
+a coin flip. A basketball player will hit or miss a shot, with a likelihood that
+depends upon their shooting skill and the quality of their defender.
+    The accuracy of such a simulation rests on the probabilities that you assign
+to heads and tails. This governs how often each outcome occurs. Obviously, you
+are not restricted to using a fair coin, meaning 50/50. Instead, the probabilities
+need to reflect assumptions of the likelihood of the event given the state of the
+model. These parameters are often set using statistical analysis, by observing
+the distribution of events as they occurred in the data. Part of the value of
+Monte Carlo simulations is that they let us play with alternate realities, by
+changing certain parameters and seeing what happens.
+    A critical aspect of effective simulation is evaluation. Programming errors
+and modeling inadequacies are common enough that no simulation can be ac-
+cepted on faith. The key is to hold back one or more classes of observations
+of the system from direct incorporation in your model. This provides behavior
+that is out of sample, so we can compare the distribution of results from the
+simulation with these observations. If they don’t jibe, your simulation is just
+jive. Don’t let it go live.
+
+
+7.8      War Story: Calculated Bets
+Where there is gambling there is money, and where there is money there will be
+models. During our family trips to Florida as a kid, I developed a passion for
+the sport of jai-alai. And, as I learned how to build mathematical models as a
+grown-up, I grew obsessed with developing a profitable betting system for the
+sport.
+    Jai-alai is a sport of Basque origin where opposing players or teams alternate
+hurling a ball against the wall and catching it, until one of them finally misses
+and loses the point. The throwing and catching is done with an enlarged basket
+or cesta, the ball or pelota is made of goat skin and hard rubber, and the wall is of
+granite or concrete; ingredients which lead to fast and exciting action captured
+in Figure 7.11. In the United States, jai-alai is most associated with the state
+of Florida, which permits gambling on the results of matches.
+    What makes jai-alai of particular interest is its unique and very peculiar
+scoring system. Each jai-alai match involves eight players, named 1 through 8
+to reflect their playing order. Each match starts with players 1 and 2 playing,
+and the rest of the players waiting patiently in line. All players start the game
+with zero points each. Each point in the match involves two players; one who
+will win and one who will lose. The loser will go to the end of the line, while
+the winner will add to his point total and await the next point, until he has
+
+
+[PAGE 247]
+7.8. WAR STORY: CALCULATED BETS                                                 231
+
+
+
+
+Figure 7.11: Jai-alai is a fast, exciting ball game like handball, but you can bet
+on it.
+
+accumulated enough points to claim the match.
+    It was obvious to me, even as a kid, that this scoring system would not
+be equally fair to all the different players. Starting early in the queue gave you
+more chances to play, and even a kludge they added to double the value of points
+later in the match couldn’t perfectly fix it. But understanding the strength of
+these biases could give me an edge in betting.
+    My quest to build a betting system for jai-alai, started by simulating this
+very peculiar scoring system. A jai-alai match consists of a sequence of discrete
+events, described by the following flow structure:
+
+      Initialize the current players to 1 and 2.
+      Initialize the queue of players to {3, 4, 5, 6, 7, 8}.
+      Initialize the point total for each player to zero.
+      So long as the current winner has less than 7 points:
+             Pick a random number to decide who wins the next point.
+             Add one (or if beyond the seventh point, two) to the
+                   total of the simulated point winner.
+             Put the simulated point loser at the end of the queue.
+             Get the next player off the front of the queue.
+      End So long as.
+      Identify the current point winner as the winner of the match.
+
+
+    The only step here which needs more elaboration is that of simulating a
+point between two players. If the purpose of our simulation is to see how biases
+in the scoring system affect the outcome of the match, it makes the most sense
+to consider the case in which all players are equally skillful. To give every player
+a 50/50 chance of winning each point he is involved in, we can flip a simulated
+coin to determine who wins and who loses.
+    I implemented the jai-alai simulation in my favorite programming language,
+and ran it on 1,000,000 jai-alai games. The simulation produced a table of
+statistics, telling me how often each betting outcome paid off, assuming that all
+the players were equally skillful. Figure 7.12 reports the number of simulated
+
+
+[PAGE 248]
+232                               CHAPTER 7. MATHEMATICAL MODELS
+
+                               Simulated              Observed
+              Position        Wins % Wins          Wins % Wins
+                 1           162675   16.27%        1750    14.1%
+                 2           162963   16.30%        1813    14.6%
+                 3           139128   13.91%        1592    12.8%
+                 4           124455   12.45%        1425    11.5%
+                 5           101992   10.20%        1487    12.0%
+                 6           102703   10.27%        1541    12.4%
+                 7            88559    8.86%        1370    11.1%
+                 8           117525   11.75%        1405    11.3%
+                          1,000,000 100.00%       12,383   100.0%
+
+Figure 7.12: Win biases observed in the jai-alai simulations match well with
+results observed in actual matches.
+
+
+
+wins for each of the eight starting positions. What insights can we draw from
+this table?
+
+   • Positions 1 and 2 have a substantial advantage over the rest of the field.
+     Either of the initial players are almost twice as likely to come first, second,
+     or third than the poor shlub in position 7.
+
+   • Positions 1 and 2 win at essentially the same frequency. This is as it
+     should be, since both players start the game on the court instead of in the
+     queue. The fact that players 1 and 2 have very similar statistics increases
+     our confidence in the correctness of the simulation.
+
+   • Positions 1 and 2 do not have identical statistics because we simulated
+     “only” one million games. If you flip a coin a million times, it almost
+     certainly won’t come up exactly half heads and half tails. However, the
+     ratio of heads to tails should keep getting closer to 50/50 the more coins
+     we flip.
+      The simulated gap between players 1 and 2 tells us something about the
+      limitations on the accuracy of our simulation. We shouldn’t trust any
+      conclusions which depends upon such small differences in the observed
+      values.
+
+    To validate the accuracy of the simulation, we compared our results to statis-
+tics on the actual outcomes of over 12,000 jai-alai matches, also in Figure 7.12.
+The results basically agree with the simulation, subject to the limits of the small
+sample size. Post positions 1 and 2 won most often in real matches, and position
+7 least often.
+    Now we knew the probability that each possible betting opportunity in jai-
+alai paid off. Were we now ready to start making money? Unfortunately not.

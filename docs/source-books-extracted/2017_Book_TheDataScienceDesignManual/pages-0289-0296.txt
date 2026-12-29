@@ -1,0 +1,367 @@
+[PAGE 289]
+274                   CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+Figure 9.5: Higher-order models (red) can lead to better fits than linear models
+(green).
+
+
+of more powerful learning methods, like support vector machines, will be that
+they can incorporate non-linear terms without explicit enumeration.
+
+9.2.3       Feature and Target Scaling
+In principle, linear regression can find the best linear model fitting any data set.
+But we should do whatever we can to help it find the right model. This generally
+involves preprocessing the data to optimize for expressibility, interpretability,
+and numerical stability. The issue here is that features which vary over wide
+numerical ranges require coefficients over similarly wide ranges to bring them
+together.
+    Suppose we wanted to build a model to predict the gross national product
+of countries in dollars, as a function of their population size x1 and literacy rate
+x2 . Both factors seem like reasonable components of such a model. Indeed,
+both factors may well contribute equally to the amount of economic activity.
+But they operate on entirely different scales: national populations vary from
+tens of thousands to over a billion people, while the fraction of people who can
+read is, by definition, between zero and one. One might imagine the resulting
+fitted model as looking somewhat like this:
+                   GDP = $10, 000x1 + $10, 000, 000, 000, 000x2 .
+This is very bad, for several reasons:
+      • Unreadable coefficients: Quick, what is the coefficient of x2 in the above
+        equation? It is hard for us to deal with the magnitude of such numbers
+        (it is 10 trillion), and hard for us to tell which variable makes a more
+        important contribution to the result given their ranges. Is it x1 or x2 ?
+      • Numerical imprecision: Numerical optimization algorithms have trouble
+        when values range over many orders of magnitude. It isn’t just the fact
+
+
+[PAGE 290]
+9.2. BETTER REGRESSION MODELS                                                  275
+
+      that floating point numbers are represented by a finite number of bits.
+      More important is that many machine learning algorithms get parame-
+      terized by constants that must hold simultaneously for all variables. For
+      example, using fixed step sizes in gradient descent search (to be discussed
+      in Section 9.4.2) might cause it to wildly overshoot in certain directions
+      while undershooting in others.
+
+   • Inappropriate formulations: The model given above to predict GDP is
+     silly on the face of it. Suppose I decide to form my own country, which
+     would have exactly one person in it, who could read. Do we really think
+     that Skienaland should have a GDP of $10,000,000,010,000?
+      A better model might be something like:
+
+                                 GDP = $20, 000x1 x2
+
+      which can be interpreted as each of the x1 people creating wealth at a
+      rate modulated by their literacy. This generally requires seeding the data
+      matrix with the appropriate product terms. But there is a chance that
+      with proper (logarithmic) target scaling, this model might fall directly out
+      from linear regression.
+
+    We will now consider three different forms of scaling, which address these
+different types of problems.
+
+Feature Scaling: Z-Scores
+We have previously discussed Z-scores, which scale the values of each feature
+individually, so that the mean is zero and the ranges are comparable. Let µ be
+the mean value of the given feature, and σ the standard deviation. Then the
+Z-score of x is Z(x) = (x − µ)/σ.
+     Using Z-scores in regression addresses the question of interpretability. Since
+all features will have similar means and variances, the magnitude of the co-
+efficients will determine the relative importance of these factors towards the
+forecast. Indeed, in proper conditions, these coefficients will reflect the corre-
+lation coefficient of each variable with the target. Further, that these variables
+now range over the same magnitude simplifies the work for the optimization
+algorithm.
+
+Sublinear Feature Scaling
+Consider a linear model for predicting the number of years of education y that
+a child will receive as a function of household income. Education levels can
+vary between 0 and 12 + 4 + 5 = 19 years, since we consider up to the possible
+completion of a Ph.D. A family’s income level x can vary between 0 and Bill
+Gates. But observe that no model of the form
+
+                                  y = w1 x + w0
+
+
+[PAGE 291]
+276                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+can possibly give sensible answers for both my kids and Bill Gates’ kids. The
+real impact of income on education level is presumably at the lower end: children
+below the poverty line may not, on average, go beyond high school, while upper-
+middle-class kids generally go to college. But there is no way to capture this in
+a linearly-weighted variable without dooming the Gates children to hundreds or
+thousands of years at school.
+    An enormous gap between the largest/smallest and median values means
+that no coefficient can use the feature without blowup on big values. Income
+level is power law distributed, and the Z-scores of such power law variables
+can’t help, because they are just linear transformations. The key is to√re-
+place/augment such features x with sublinear functions like log(x) and x.
+Z-scores of these transformed variables will prove much more meaningful to
+build models from.
+
+
+Sublinear Target Scaling
+
+Small-scale variables need small-scale targets, in order to be realized using small-
+scale coefficients. Trying to predict GDP from Z-scored variables will require
+enormously large coefficients. How else could you get to trillions of dollars from
+a linear combination of variables ranging from −3 to +3?
+    Perhaps scaling the target value from dollars to billions of dollars here would
+be helpful, but there is a deeper problem. When your features are normally dis-
+tributed, you can only do a good job regressing to a similarly distributed target.
+Statistics like GDP are likely power law distributed: there are many small poor
+countries compared to very few large rich ones. Any linear combination of
+normally-distributed variables cannot effectively realize a power law-distributed
+target.
+    The solution here is that trying to predict the logarithm (logc (y)) of a power
+law target y is usually better than predicting y itself. Of course, the value cf (x)
+can then be used to estimate y, but the potential now exists to make meaningful
+predictions over the full range of values. Hitting a power law function with a
+logarithm generally produces a better behaved, more normal distribution.
+    It also enables us to implicitly realize a broader range of functions. Suppose
+the “right” function to predict gross domestic product was in fact
+
+                              GDP = $20, 000x1 x2 .
+
+This could never be realized by linear regression without interaction variables.
+But observe that
+
+      log(GDP ) = log($20, 000x1 x2 ) = log($20, 000) + log(x1 ) + log(x2 ).
+
+Thus the logarithms of arbitrary interaction products could be realized, provided
+the feature matrix contained the logs of the original input variables as well.
+
+
+[PAGE 292]
+9.3. WAR STORY: TAXI DERIVER                                                   277
+
+9.2.4    Dealing with Highly-Correlated Features
+A final pitfall we will discuss is the problem of highly-correlated features. It is
+great to have features that are highly correlated with the target: these enable
+us to build highly-predictive models. However, having multiple features which
+are highly correlated with each other can be asking for trouble.
+    Suppose you have two perfectly-correlated features in your data matrix, say
+the subject’s height in feet (x1 ) as well as their height in meters (x2 ). Since
+1 meter equals 3.28084 feet, these two variables are perfectly correlated. But
+having both of these variables can’t really help our model, because adding a
+perfectly correlated feature provides no additional information to make predic-
+tions. If such duplicate features really had value for us, it would imply that we
+could build increasingly accurate models simply by making additional copies of
+columns from any data matrix!
+    But correlated features are harmful to models, not just neutral. Suppose
+our dependent variable is a function of height. Note that equally good models
+can be built dependent only on x1 , or only on x2 , or on any arbitrary linear
+combination of x1 and x2 . Which is the right model to report as the answer?
+    This is confusing, but even worse things can happen. The rows in the co-
+variance matrix will be mutually dependent, so computing w = (AT A)−1 AT b
+now requires inverting a singular matrix! Numerical methods for computing the
+regression are liable to fail.
+    The solution here is to identify feature pairs which correlate excessively
+strongly, by computing the appropriate covariance matrix. If they are lurking,
+you can eliminate either variable with little loss of power. Better is to elimi-
+nate these correlations entirely, by combining the features. This is one of the
+problems solved by dimension reduction, using techniques like singular value
+decomposition that we discussed in Section 8.5.1.
+
+
+9.3     War Story: Taxi Deriver
+I am proud of many things in my life, but perhaps most so of being a New
+Yorker. I live in the most exciting city on earth, the true center of the universe.
+Astronomers, at least the good ones, will tell you that each new year starts
+when the ball drops in Times Square, and then radiates out from New York at
+the speed of light to the rest of the world.
+    New York cab drivers are respected around the world for their savvy and
+street smarts. It is customary to tip the driver for each ride, but there is no
+established tradition of how much that should be. In New York restaurants,
+the “right” amount to tip the waiter is to double the tax, but I am unaware of
+any such heuristic for taxi tipping. My algorithm is to round up to the nearest
+dollar and then toss in a couple of bucks depending upon how fast he got me
+there. But I have always felt unsure. Am I a cheapskate? Or maybe a sucker?
+    The taxi data set discussed in Section 1.2.4 promised to hold the answer.
+It contained over 80 million records, with fields for date, time, pickup and
+
+
+[PAGE 293]
+278                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+drop off locations, distance traveled, fare, and of course tip. Do people pay
+disproportionately for longer or shorter trips? Late at night or on weekends?
+Do others reward fast drivers like I do? It should all be there in the data.
+    My student, Oleksii Starov, rose to the challenge. We added appropriate
+features to the data set to capture some of these notions. To explicitly capture
+conditions like late night and weekends, we set up binary indicator variables,
+where 1 would denote that the trip was late night and 0 at some other time of
+day. The coefficients of our final regression equation was:
+
+                            variable        LR coefficient
+                          (intercept)         0.08370835
+                            duration          0.00000035
+                            distance          0.00000004
+                              fare            0.17503086
+                              tolls           0.06267343
+                           surcharge          0.01924337
+                           weekends          −0.02823731
+                         business day         0.06977724
+                           rush hour          0.01281997
+                           late night         0.04967453
+                        # of passengers      −0.00657358
+
+    The results here can be explained simply. Only one variable really matters:
+the fare on the meter. This model tips 17.5% of the total fare, with very minor
+adjustments for other things. A single parameter model tipping 18.3% of each
+fare proved almost as accurate as the ten-factor model.
+    There were very strong correlations between the fare and both distance trav-
+eled (0.95) and trip duration (0.88), but both of these factors are part of the
+formula by which fares are calculated. These correlations with fare are so strong
+that neither variable can contribute much additional information. To our disap-
+pointment, we couldn’t really tease out an influence of time of day or anything
+else, because these correlations were so weak.
+    A deeper look at the data revealed that every single tip in the database
+was charged to a credit card, as opposed to being paid by cash. Entering
+the tip amount into the meter after each cash transaction is tedious and time
+consuming, particularly when you are hustling to get as many fares as possible
+on each 12 hour shift. Further, real New York cabbies are savvy and street-smart
+enough not to want to pay taxes on tips no one else knows about.
+    I always pay my fares with cash, but the people who pay by credit card are
+confronted with a menu offering them the choice of what tip to leave. The data
+clearly showed most of them mindlessly hitting the middle button, instead of
+modulating their choice to reflect the quality of service.
+    Using 80 million fare records to fit a simple linear regression on ten variables
+is obscene overkill. Better use of this data would be to construct hundreds or
+even thousands of different models, each designed for a particular class of trips.
+Perhaps we could build a separate model for trips between each pair of city zip
+
+
+[PAGE 294]
+9.4. REGRESSION AS PARAMETER FITTING                                            279
+
+codes. Indeed, recall our map of such tipping behavior, presented back in Figure
+1.7.
+    It took several minutes for the solver to find the best fit on such a large data
+set, but that it finished at all meant some algorithm faster and more robust
+than matrix inversion had to be involved. These algorithms view regression as
+a parameter fitting problem, as we will discuss in the next section.
+
+
+9.4     Regression as Parameter Fitting
+The closed form formula for linear regression, w = (AT A)−1 AT b, is concise and
+elegant. However, it has some issues which make it suboptimal for computation
+in practice. Matrix inversion is slow for large systems, and prone to numerical
+instability. Further, the formulation is brittle: the linear algebra magic here is
+hard to extend to more general optimization problems.
+    But there is an alternate way to formulate and solve linear regression prob-
+lems, which proves better in practice. This approach leads to faster algorithms,
+more robust numerics, and can be readily adapted to other learning algorithms.
+It models linear regression as a parameter fitting problem, and deploys search
+algorithms to find the best values that it can for these parameters.
+    For linear regression, we seek the line that best fits the points, over all pos-
+sible sets of coefficients. Specifically, we seek the line y = f (x) which minimizes
+the sum of the squared errors over all training points, i.e. the coefficient vector
+w that minimizes
+                 n
+                 X                                            m−1
+                                                              X
+                       (yi − f (xi ))2 , where f (x) = w0 +           w i xi
+                 i=1                                            i=1
+
+   For concreteness, let us start with the case where we are trying to model
+y as a linear function of a single variable or feature x, so y = f (x) means
+y = w0 +w1 x. To define our regression line, we seek the parameter pair (w0 , w1 )
+which minimizes error or cost or loss, namely the sum of squares deviation
+between the point values and the line.
+   Every possible pair of values for (w0 , w1 ) will define some line, but we really
+want the values that minimize the error or loss function J(w0 , w1 ), where
+                                           n
+                                        1 X
+                   J(w0 , w1 )    =           (yi − f (xi ))2
+                                       2n i=1
+                                           n
+                                        1 X
+                                  =           (yi − (w0 + w1 xi ))2
+                                       2n i=1
+
+   The sum of squares errors should be clear, but where does the 1/(2n) come
+from? The 1/n turns this into an average error per row, and the 1/2 is a
+common convention for technical reasons. But be clear that the 1/(2n) in no
+way effects the results of the optimization. This multiplier will be the same for
+each (w0 , w1 ) pair, and so has no say in which parameters get chosen.
+
+
+[PAGE 295]
+280                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+
+
+
+
+Figure 9.6: The best possible regression line y = w1 x (left) can be found by
+identifying the w1 that minimizes the error of the fit, defined by the minima of
+a convex function.
+
+
+    So how can we find the right values for w0 and w1 ? We might try a bunch of
+random value pairs, and keep the one which scores best, i.e. with minimum loss
+J(w0 , w1 ). But it seems very unlikely to stumble on the best or even a decent
+solution. To search more systematically, we will have to take advantage of a
+special property lurking within the loss function.
+
+
+9.4.1     Convex Parameter Spaces
+The upshot of the above discussion is that the loss function J(w0 , w1 ) defines a
+surface in (w0 , w1 )-space, with our interest being in the point in this space with
+smallest z value, where z = J(w0 , w1 ).
+    Let’s start by making it even simpler, forcing our regression line to pass
+through the origin by setting w0 = 0. This leaves us only one free parameter to
+find, namely the slope of the line w1 . Certain slopes will do a wildly better job
+of fitting the points shown in Figure 9.6 (left) than others, with the line y = x
+clearly being the desired fit.
+    Figure 9.6 (right) shows how the fitting error (loss) varies with w1 . The
+interesting thing is that the error function is shaped sort of like a parabola. It
+hits a single minimum value at the bottom of the curve. The x-value of this
+minimum point defines the best slope w1 for the regression line, which happens
+to be w1 = 1.
+    Any convex surface has exactly one local minima. Further, for any convex
+search space it is quite easy to find this minima: just keep walking in a downward
+direction until you hit it. From every point on the surface, we can take a small
+step to a nearby point on the surface. Some directions will take us up to a
+
+
+[PAGE 296]
+9.4. REGRESSION AS PARAMETER FITTING                                               281
+
+
+
+
+Figure 9.7: Linear regression defines a convex parameter space, where each point
+represents a possible line, and the minimum point defines the best fitting line.
+
+
+higher value, but others will take us down. Provided that we can identify which
+step will take us lower, we will move closer to the minima. And there always is
+such direction, except when we are standing on the minimal point itself!
+     Figure 9.7 shows the surface we get for the full regression problem in (w0 , w1 )-
+space. The loss function J(w0 , w1 ) looks like a bowl with a single smallest z-
+value, which defines the optimal values for the two parameters of the line. The
+great thing is that this loss function J(w0 , w1 ) is again convex, and indeed it
+remains convex for any linear regression problem in any number of dimensions.
+     How can we tell whether a given function is convex? Remember back to when
+you took calculus in one variable, x. You learned how to take the derivative
+f 0 (x) of a function f (x), which corresponds to the value of the slope of the
+surface of f (x) at every point. Whenever this derivative was zero, it meant
+that you had hit some point of interest, be it a local maxima or a minima.
+Recall the second derivative f 00 (x), which was the derivative function of the
+derivative f 0 (x). Depending upon the sign of this second derivative f 00 (x), you
+could identify whether you hit a maxima or minima.
+     Bottom line: the analysis of such derivatives can tell us which functions
+are and are not convex. We will not delve deeper here. But once it has been
+established that our loss function is convex, we know that we can trust a proce-
+dure like gradient descent search, which gets us to the global optima by walking
+downward.
+
+
+9.4.2     Gradient Descent Search
+We can find the minima of a convex function simply by starting at an arbitrary
+point, and repeatedly walking in a downward direction. There is only one point

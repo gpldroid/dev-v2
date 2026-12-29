@@ -1,0 +1,413 @@
+[PAGE 385]
+       such as Friendster, Myspace, Facebook, and LinkedIn. These services promote link
+       exchanges between users and share information such as posts, pictures, and vid-
+       eos. In addition, search engines such as Google amassed user response informa-
+       tion to offer more personalized services and understand how to match users’
+       desires when responding to users’ queries better (https://en.wikipedia.org/
+       wiki/RankBrain).
+
+       Recommendations have become so pervasive in guiding people’s daily life that
+       experts now worry about the impact on our ability to assume independent deci-
+       sions and perceive the world in freedom. You can read about this concern in the
+       article at https://en.wikipedia.org/wiki/Filter_bubble. The history of rec-
+       ommender systems is one of machines striving to learn about our minds and
+       hearts, to make our lives easier, and to promote the business of their creators.
+
+
+
+
+Downloading Rating Data
+       Getting good rating data can be hard. Later in this chapter, you use the MovieLens
+       dataset to see how SVD can help you in creating movie recommendations. How-
+       ever, you have other databases at your disposal. The following sections describe
+       the MovieLens dataset and the data logs contained in MSWeb — both of which
+       work quite well when experimenting with recommender systems.
+
+
+
+       Trudging through the MovieLens dataset
+       The MovieLens site (https://movielens.org/) is all about helping you find a
+       movie you might like. After all, with millions of movies out there, finding some-
+       thing new and interesting could take time that you don’t want to spend. The setup
+       works by asking you to input ratings for movies that you already know about. The
+       MovieLens site then makes recommendations for you based on your ratings. In
+       short, your ratings teach an algorithm what to look for, and then the site applies
+       this algorithm to the entire dataset.
+
+       You can obtain the MovieLens dataset at http://grouplens.org/datasets/
+       movielens/. The interesting thing about this site is that you can download all or
+       part of the dataset based on how you want to interact with it. You can find down-
+       loads in the following sizes:
+
+
+        »» 100,000 ratings from 1,000 users on 1,700 movies
+        »» 1 million ratings from 6,000 users on 4,000 movies
+        »» 10 million ratings and 100,000 tag applications applied to 10,000 movies by
+            72,000 users
+
+
+                             CHAPTER 21 Recommending Products and Movies                 371
+
+
+[PAGE 386]
+                »» 20 million ratings and 465,000 tag applications applied to 27,000 movies by
+                    138,000 users
+
+                »» MovieLens’s latest dataset in small or full sizes (At this writing, the full size
+                    contained 21,000,000 ratings and 470,000 tag applications applied to 27,000
+                    movies by 230,000 users; its size increase.)
+
+
+               This dataset presents you with an opportunity to work with user-generated data
+               using both supervised and unsupervised techniques. The large datasets present spe-
+               cial challenges that only big data can provide. You can find some starter information
+               for working with supervised and unsupervised techniques in Chapters 12 and 14.
+
+               The following example uses a version called the MovieLense ratings dataset found
+               in the R recommenderlab library. After calling the library from R (and installing it
+               if it isn’t already available on your system), the code uploads the library into
+               memory and starts exploring the data.
+
+                 if (!"recommenderlab" %in% rownames(installed.packages()))
+                           {install.packages("recommenderlab")}
+                 library("recommenderlab")
+                 data(MovieLense)
+                 print(MovieLense)
+
+                 943 x 1664 rating matrix of class ‘realRatingMatrix’ with
+                  99392 ratings.
+
+               Printing the dataset doesn’t print any data but reports to you that the dataset is a
+               matrix of 943 rows (the users) and 1664 columns (the movies), containing 99392
+               ratings. MovieLense is actually a sparse matrix, a matrix that compresses the data
+               by removing most of the zero values. You can normally operate on a sparse matrix
+               as you would when using a standard matrix. When necessary, you can convert
+               it into a standard dense matrix for specific statistics by using code like the
+               following:
+
+                 print(table(as.vector(as(MovieLense, "matrix"))))
+
+                     1     2     3     4     5
+                  6059 11307 27002 33947 21077
+
+               The output displays the rankings distribution. Rankings range from 1 to 5, and
+               there are more positive rankings than negative ones. This often happens with rat-
+               ing data: It has some imbalance in favor of positive data because users tend to buy
+               or watch what they believe they will like. Disappointment mostly motivates nega-
+               tive ratings because expectations aren’t satisfied. You can also report how many
+               films each user has rated on average and how many users have rated each film:
+
+
+
+372   PART 5 Applying Learning to Real Problems
+
+
+[PAGE 387]
+  summary(colCounts(MovieLense))
+     Min. 1st Qu. Median     Mean 3rd Qu.            Max.
+     1.00    7.00   27.00   59.73   80.00          583.00
+  summary(rowCounts(MovieLense))
+     Min. 1st Qu. Median     Mean 3rd Qu.             Max.
+     19.0    32.0    64.0   105.4   147.5            735.0
+
+It is also quite easy to go into deeper detail and find how users rank a particular
+film.
+
+  average_ratings <- colMeans(MovieLense)
+
+  print(average_ratings[50])
+  Star Wars (1977)
+          4.358491
+
+  print (colCounts(MovieLense[,50]))
+  Star Wars (1977)
+               583
+
+In this example, 583 users have rated the fiftieth movie, the original Start Wars
+from 1977, which scored an average rating of 4.36.
+
+
+
+Navigating through anonymous web data
+Another interesting dataset that you can use to learn from preferences is the
+MSWeb dataset. It consists of a week’s worth of anonymously recorded data from
+the Microsoft website. In this case, the recorded information is about a behavior,
+not a judgment, thus values are expressed in a binary form. As with the MovieLens
+dataset, you can download the MSWeb dataset from the R recommenderlab library,
+get information about its structure, and explore how its values are distributed.
+
+  data(MSWeb)
+  print(MSWeb)
+  32710 x 285 rating matrix of class ‘binaryRatingMatrix’
+   with 98653 ratings.
+
+  print(table(as.vector(as(MSWeb, "matrix"))))
+
+    FALSE      TRUE
+  9223697     98653
+
+The dataset, stored in a sparse matrix, consists of 32710 randomly selected Micro-
+soft website users, and the columns represent 285 Vroots. A Vroot is a series of
+grouped website pages. Together they constitute an area of the website. The binary
+
+                      CHAPTER 21 Recommending Products and Movies             373
+
+
+[PAGE 388]
+               values show whether someone has visited a certain area. (You just see a flag; you
+               don’t see how many times the user has actually visited that website area.)
+
+               The idea is that a user’s visit to a certain area indicates a specific interest. For
+               instance, when a user visits pages to learn about productivity software along with
+               visits to a page containing terms and prices, this behavior indicates an interest in
+               acquiring the productivity software soon. Useful recommendations can be based
+               on such inferences about a user’s desire to buy certain versions of the productivity
+               software or bundles of different software and services.
+
+               The remainder of the chapter uses the MovieLens dataset exclusively. However,
+               you should use the knowledge gained in this chapter to explore the MSWeb dataset
+               using the same methodologies because they apply equally to rating data and
+               binary data.
+
+
+
+               Encountering the limits of rating data
+               For recommender systems to work well, they need to know about you as well as
+               other people, both like you and different from you. Acquiring rating data allows a
+               recommender system to learn from the experiences of multiple customers. Rating
+               data could derive from a judgment (such as rating a product using stars or num-
+               bers) or a fact (a binary 1/0 that simply states that you bought the product, saw a
+               movie, or stopped browsing at a certain web page).
+
+               No matter the data source or type, rating data is always about behaviors. To rate a
+               movie, you have to decide to see it, watch it, and then rate it based on your experi-
+               ence of seeing the movie. Actual recommender systems learn from rating data in
+               different ways:
+
+
+                »» Collaborative filtering: Matches raters based on movie or product similari-
+                    ties used in the past. You can get recommendations based on items liked by
+                    people similar to you or on items similar to those you like.
+
+                »» Content-based filtering: Goes beyond the fact that you watched a movie. It
+                    examines the features relative to you and the movie to determine whether a
+                    match exists based on the larger categories that the features represent. For
+                    instance, if you are a female who likes action movies, the recommender will
+                    look for suggestions that include the intersection of these two categories.
+
+                »» Knowledge based recommendations: Based on meta-data, such as
+                    preferences expressed by users and product descriptions. It relies on machine
+                    learning and is effective when you do not have enough behavioral data to
+                    determine user or product characteristics. This is called a cold start and
+                    represents one of the most difficult recommender tasks because you don’t
+                    have access to either collaborative filtering or content-based filtering.
+
+
+374   PART 5 Applying Learning to Real Problems
+
+
+[PAGE 389]
+      When using collaborative filtering, you need to calculate similarity (see Chapter 14
+      for a discussion of the use of similarity measures). Apart from Euclidean, Manhat-
+      tan, and Chebyshev distances, the remainder of this section discusses cosine
+      ­similarity. Cosine similarity measures the angular cosine distance between two
+       vectors, which may seem like a difficult concept to grasp but is just a way to
+       ­measure angles in data spaces.
+
+      Imagine a space made of features and having two points. Using the formulations
+      found in Chapter 14, you can measure the distance between the points. For
+      instance, you could use the Euclidean distance, which is a perfect choice when you
+      have few dimensions, but which fails miserably when you have multiple dimen-
+      sions because of the curse of dimensionality (https://en.wikipedia.org/wiki/
+      Curse_of_dimensionality).
+
+      The idea behind the cosine distance is to use the angle created by the two points
+      connected to the space origin (the point where all dimensions are zero) instead.
+      If the points are near, the angle is narrow, no matter how many dimensions are
+      there. If they are far away, the angle is quite large. Cosine similarity implements
+      the cosine distance as a percentage and is quite effective in telling whether a user
+      is similar to another or whether a film can be associated to another because the
+      same users favor it. The following example locates the movies that are the most
+      similar movies to movie 50, Star Wars.
+
+        print (colnames(MovieLense[,50]))
+        [1] "Star Wars (1977)"
+
+        similar_movies <- similarity(MovieLense[,50],
+                                     MovieLense[,-50],
+                                     method ="cosine",
+                                     which = "items")
+        colnames(similar_movies)[which(similar_movies>0.70)]
+        [1] "Toy Story (1995)"
+            "Empire Strikes Back, The (1980)"
+        [3] "Raiders of the Lost Ark (1981)"
+            "Return of the Jedi (1983)"
+
+
+
+
+Leveraging SVD
+      A property of SVD is to compress the original data at such a level and in such a
+      smart way that, in certain situations, the technique can actually create new mean-
+      ingful and useful features, not just compressed variables. The following sections
+      help you understand what role SVD plays in recommender systems.
+
+
+
+                           CHAPTER 21 Recommending Products and Movies               375
+
+
+[PAGE 390]
+              Considering the origins of SVD
+              SVD is a method from linear algebra that can decompose an initial matrix into the
+              multiplication of three derived matrices. The three derived matrices contain the
+              same information as the initial matrix, but in a way that expresses any redundant
+              information (expressed by statistical variance) only once. The benefit of the new
+              variable set is that the variables have an orderly arrangement according to the
+              initial variance portion contained in the original matrix.
+
+              SVD builds the new features using a weighted summation of the initial features. It
+              places features with the most variance leftmost in the new matrix, whereas fea-
+              tures with the least or no variance appear on the right side. As a result, no correla-
+              tion exists between the features. (Correlation between features is an indicator of
+              information redundancy, as explained in the previous paragraph.) Here’s the for-
+              mulation of SVD:
+
+                    A = U D VT
+
+              For compression purposes, you need to know only about matrices U and D, but
+              examining the role of each resulting matrix helps, starting with the origin. A is a
+              matrix n*p, where n is the number of examples and p is the number of variables.
+              As an example, consider a matrix containing the purchase history of n customers,
+              who bought something in the p range of available products. The matrix values are
+              populated with quantities that customers purchased. As another example, imag-
+              ine a matrix in which rows are individuals, columns are movies, and the content
+              of the matrix is a movie rating (which is exactly what the MovieLens dataset
+              contains).
+
+              After the SVD computation completes, you obtain the U, S, and V matrices. U is a
+              matrix of dimensions n by k, where k is p, exactly the same dimensions of the
+              original matrix. It contains the information about the original rows on a recon-
+              structed set of columns. Therefore, if the first row on the original matrix is a vec-
+              tor of items that Mr. Smith bought, the first row of the reconstructed U matrix will
+              still represent Mr. Smith, but the vector will have different values. The new U
+              matrix values are a weighted combination of the values in the original columns.
+
+              Of course, you might wonder how the algorithm creates these combinations. The
+              combinations are devised to concentrate the most variance possible on the first
+              column. The algorithm then concentrates most of the residual variance in the sec-
+              ond column with the constraint that the second column is uncorrelated with the
+              first one, distributing the decreasing residual variance to each column in succes-
+              sion. By concentrating the variance in specific columns, the original features that
+              were correlated are summed into the same columns of the new U matrix, thus
+              cancelling any previous redundancy present. As a result, the new columns in U
+              don’t have any correlation between themselves, and SVD distributes all the original
+              information in unique, nonredundant features. Moreover, given that correlations
+
+
+376   PART 5 Applying Learning to Real Problems
+
+
+[PAGE 391]
+may indicate causality (but correlation isn’t causation; it can simply hint at it — a
+necessary but not sufficient condition), cumulating the same variance creates a
+rough estimate of the variance’s root cause.
+
+V is the same as the U matrix, except that its shape is p*k and it expresses the
+original features with new cases as a combination of the original examples. This
+means that you’ll find new examples composed of customers with the same buying
+habits. For instance, SVD compresses people buying certain products into a single
+case that you can interpret as a homogeneous group or as an archetypal customer.
+
+In such reconstruction, D, a diagonal matrix (only the diagonal has values) con-
+tains information about the amount of variance computed and stored in each new
+feature in the U and V matrices. By cumulating the values along the matrix and
+making a ratio with the sum of all the diagonal values, you can see that the vari-
+ance is concentrated on the first leftmost features, while the rightmost are almost
+zero or an insignificant value. Therefore, an original matrix with 100 features can
+be decomposed and have an S matrix whose first 10 new reconstructed features
+represent more than 90 percent of the original variance.
+
+SVD has many optimizing variants with slightly different objectives. The core
+functions of these algorithms are similar to SVD. Principal component analysis
+(PCA) focuses on common variance. It’s the most popular algorithm and is used in
+machine learning preprocessing applications. (You can learn more about PCA in
+Chapter 13.)
+
+A great SVD property is that the technique can create new meaningful and useful
+features, not just compressed variables, as a byproduct of compression in certain
+situations. In this sense, you can consider SVD a feature creation technique.
+
+
+
+Understanding the SVD connection
+If your data contains hints and clues about a hidden cause or motif, an SVD can put
+them together and offer you proper answers and insights. That is especially true
+when your data is made up of interesting pieces of information like the ones in the
+following list:
+
+
+ »» Text in documents hints at ideas and meaningful categories: Just as you
+     can make up your mind about discussion topics by reading blogs and news-
+     groups, so can SVD help you deduce a meaningful classification of groups of
+     documents or the specific topics being written about in each of them.
+
+ »» Reviews of specific movies or books hint at your personal preferences
+     and larger product categories: If you say on a rating site that you loved the
+     original Star Trek series collection, the algorithm can easily determine what
+     you like in terms of other films, consumer products, or even personality types.
+
+
+                      CHAPTER 21 Recommending Products and Movies                  377
+
+
+[PAGE 392]
+               An example of a method based on SVD is latent semantic indexing (LSI), which
+               has been successfully used to associate documents and words based on the idea
+               that words, though different, tend to have the same meaning when placed in sim-
+               ilar contexts. This type of analysis suggests not only synonymous words but also
+               higher grouping concepts. For example, an LSI analysis on some sample sports
+               news may group baseball teams of the Major League based solely on the
+               ­co-occurrence of team names in similar articles, without any previous knowledge
+                of what a baseball team or the Major League is.
+
+               Other interesting applications for data reduction are systems for generating rec-
+               ommendations about the things you may like to buy or know more about. You
+               likely have quite a few occasions to see recommenders in action. On most
+               ­e-commerce websites, after logging in, visiting some product pages, and rating or
+                putting a product into your electronic basket, you see other buying opportunities
+                based on other customers’ previous experiences. (As mentioned previously, this
+                method is called collaborative filtering.) SVD can implement collaborative filtering
+                in a more robust way, relying not just on information from single products but
+                also on the wider information of a product in a set. For example, collaborative
+                filtering can determine not only that you liked the film Raiders of the Lost Ark but
+                also that you generally like all action and adventure movies.
+
+               You can implement collaborative recommendations based on simple means or
+               frequencies calculated on other customers’ set of purchased items or on ratings
+               using SVD. This approach helps you reliably generate recommendations even in
+               the case of products that the vendor seldom sells or that are quite new to users.
+
+
+
+               Seeing SVD in action
+               For the example in this section, you use the MovieLense dataset described in the
+               “Trudging through the MovieLens dataset” section, earlier in the chapter. After
+               uploading it, you choose settings to work with users and movies with a minimum
+               number of available ratings:
+
+                 ratings_movies <- MovieLense[rowCounts(MovieLense) > 10,
+                                              colCounts(MovieLense) > 50]
+
+               After you filter the useful profiles, you center the ratings of each user. You sub-
+               tract the mean from the rating values for each user to center the rating. This
+               operation lessens the effect of extreme ratings (giving only highest or lowest
+               ­ratings). It also makes assigning missing values easy because each user can rate
+                only a few movies. The missing ratings, which SVD requires to complete its com-
+                putations, are determined using an average, which means zero values after mean
+                centering.
+
+
+
+
+378   PART 5 Applying Learning to Real Problems

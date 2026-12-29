@@ -1,0 +1,384 @@
+[PAGE 89]
+76                                                  5 Logic Programming with PROLOG
+
+    Here A1, … , Am, A, B are literals. The literals are, as in PL1, constructed from
+predicate symbols with terms as arguments. As we can see in the above table, in
+PROLOG there are no negations in the strict logical sense because the sign of a
+literal is determined by its position in the clause.
+
+
+
+5.1    PROLOG Systems and Implementations
+
+An overview of current PROLOG systems is available in the collection of links on
+this book’s home page. To the reader we recommend the very powerful and freely
+available (under GNU public licenses) systems GNU-PROLOG [Dia04] and
+SWI-PROLOG. For the following examples, SWI-PROLOG [Wie04] was used.
+   Most modern PROLOG systems work with an interpreter based on the Warren
+abstract machine (WAM). PROLOG source code is compiled into so-called
+WAM code, which is then interpreted by the WAM. The fastest implementations
+of a WAM manage up to 10 million logical inferences per second (LIPS) on a
+1 GHz PC.
+
+
+
+5.2    Simple Examples
+
+We begin with the family relationships from Example 3.2 on page 43. The small
+knowledge base KB is coded—without the facts for the predicate female—as a
+PROLOG program named rel.pl in Fig. 5.1.
+  The program can be loaded and compiled in the PROLOG interpreter with the
+command
+?- [rel].
+
+
+
+
+      1 child(oscar,karen,frank).
+      2 child(mary,karen,frank).
+      3 child(eve,anne,oscar).
+      4 child(henry,anne,oscar).
+      5 child(isolde,anne,oscar).
+      6 child(clyde,mary,oscarb).
+      7
+      8 child(X,Z,Y) :- child(X,Y,Z).
+      9
+     10 descendant(X,Y) :- child(X,Y,Z).
+     11 descendant(X,Y) :- child(X,U,V), descendant(U,Y).
+
+
+
+Fig. 5.1 PROLOG program with family relationships
+
+
+[PAGE 90]
+5.2 Simple Examples                                                                    77
+
+   An initial query returns the dialog
+
+?- child(eve,oscar,anne).
+
+Yes
+
+with the correct answer Yes. How does this answer come about? For the query
+“?- child(eve,oscar,anne).” there are six facts and one rule with the same
+predicate in its clause head. Now uniﬁcation is attempted between the query and each
+of the complementary literals in the input data in order of occurrence. If one of the
+alternatives fails, this results in backtracking to the last branching point, and the next
+alternative is tested. Because uniﬁcation fails with every fact, the query is uniﬁed
+with the recursive rule in line 8. Now the system attempts to solve the subgoal
+child(eve,anne,oscar), which succeeds with the third alternative. The query
+?- descendant(X,Y).
+
+X = oscar
+Y = karen
+
+Yes
+
+is answered with the ﬁrst solution found, as is
+
+?- descendant(clyde,Y).
+
+Y = mary
+
+Yes
+
+The query
+
+?- descendant(clyde,karen).
+
+is not answered, however. The reason for this is the clause in line 8, which speciﬁes
+symmetry of the child predicate. This clause calls itself recursively without the
+possibility of termination. This problem can be solved with the following new
+program (facts have been omitted here).
+
+
+   1 descendant(X,Y) :- child(X,Y,Z).
+   2 descendant(X,Y) :- child(X,Z,Y).
+   3 descendant(X,Y) :- child(X,U,V), descendant(U,Y).
+
+
+But now the query
+?- child(eve,oscar,anne).
+
+
+[PAGE 91]
+78                                                   5 Logic Programming with PROLOG
+
+is no longer correctly answered because the symmetry of child in the last two
+variables is no longer given. A solution to both problems is found in the program
+
+      1 child_fact(oscar,karen,franz).
+      2 child_fact(mary,karen,franz).
+      3 child_fact(eva,anne,oscar).
+      4 child_fact(henry,anne,oscar).
+      5 child_fact(isolde,anne,oscar).
+      6 child_fact(clyde,mary,oscarb).
+      7
+      8 child(X,Z,Y) :- child_fact(X,Y,Z).
+      9 child(X,Z,Y) :- child_fact(X,Z,Y).
+     10
+     11 descendant(X,Y) :- child(X,Y,Z).
+     12 descendant(X,Y) :- child(X,U,V), descendant(U,Y).
+
+
+
+By introducing the new predicate child_fact for the facts, the predicate child
+is no longer recursive. However, the program is no longer as elegant and simple as
+the—logically correct—ﬁrst variant in Fig. 5.1 on page 76, which leads to the
+inﬁnite loop. The PROLOG programmer must, just as in other languages, pay
+attention to processing and avoid inﬁnite loops. PROLOG is just a programming
+language and not a theorem prover.
+    We must distinguish here between declarative and procedural semantics of
+PROLOG programs. The declarative semantics is given by the logical interpretation
+of the horn clauses. The procedural semantics, in contrast, is deﬁned by the exe-
+cution of the PROLOG program, which we wish to observe in more detail now. The
+execution of the program from Fig. 5.1 on page 76 with the query child(eve,
+oscar,anne) is represented in Fig. 5.2 as a search tree.1 Execution begins at the
+top left with the query. Each edge represents a possible SLD resolution step with a
+complementary uniﬁable literal. While the search tree becomes inﬁnitely deep by
+the recursive rule, the PROLOG execution terminates because the facts occur
+before the rule in the input data.
+
+
+
+
+Fig. 5.2 PROLOG search tree for child(eve,oscar,anne)
+
+
+1
+The constants have been abbreviated to save space.
+
+
+[PAGE 92]
+5.2 Simple Examples                                                               79
+
+
+
+
+Fig. 5.3 And-or tree for desc(clyde,karen)
+
+   With the query descendant(clyde,karen), in contrast, the PROLOG
+execution does not terminate. We can see this clearly in the and-or tree pre-
+sented in Fig. 5.3. In this representation the branches, represented by
+         , lead from the head of a clause to the subgoals. Because all subgoals of a
+clause must be solved, these are and branches. All other branches are or branches,
+of which at least one must be uniﬁable with its parent nodes. The two outlined facts
+represent the solution to the query. The PROLOG interpreter does not terminate
+here, however, because it works by using a depth-ﬁrst search with backtracking (see
+Sect. 6.2.2) and thus ﬁrst chooses the inﬁnitely deep path to the far left.
+
+
+5.3   Execution Control and Procedural Elements
+
+As we have seen in the family relationship example, it is important to control the
+execution of PROLOG. Avoiding unnecessary backtracking especially can lead to
+large increases in efﬁciency. One means to this end is the cut. By inserting an
+exclamation mark into a clause, we can prevent backtracking over this point. In the
+following program, the predicate max(X,Y,Max) computes the maximum of the
+two numbers X and Y.
+
+   1 max(X,Y,X) :- X >= Y.
+   2 max(X,Y,Y) :- X < Y.
+
+
+If the ﬁrst case (ﬁrst clause) applies, then the second will not be reached. On the
+other hand, if the ﬁrst case does not apply, then the condition of the second case is
+true, which means that it does not need to be checked. For example, in the query
+
+
+[PAGE 93]
+80                                                   5 Logic Programming with PROLOG
+
+?- max(3,2,Z), Z > 10.
+backtracking is employed because Z = 3, and the second clause is tested for max,
+which is doomed to failure. Thus backtracking over this spot is unnecessary. We
+can optimize this with a cut:
+
+
+     1 max(X,Y,X) :- X >= Y, !.
+     2 max(X,Y,Y).
+
+
+Thus the second clause is only called if it is really necessary, that is, if the
+ﬁrst clause fails. However, this optimization makes the program harder to
+understand.
+   Another possibility for execution control is the built-in predicate fail, which is
+never true. In the family relationship example we can quite simply print out all
+children and their parents with the query
+?- child\_fact(X,Y,Z), write(X), write(’ is a child of ’),
+write(Y), write(’ and ’), write(Z), write(’.’), nl, fail.
+
+The corresponding output is
+oscar is a child of karen and frank.
+mary is a child of karen and frank.
+eve is a child of anne and oscar.
+...
+No.
+where the predicate nl causes a line break in the output. What would be the output
+in the end without use of the fail predicate?
+    With the same knowledge base, the query “?- child_fact(ulla,X,Y).”
+would result in the answer No because there are no facts about ulla. This answer
+is not logically correct. Speciﬁcally, it is not possible to prove that there is no object
+with the name ulla. Here the prover E would correctly answer “No proof
+found.” Thus if PROLOG answers No, this only means that the query Q cannot
+be proved. For this, however, ¬Q must not necessarily be proved. This behavior is
+called negation as failure.
+    Restricting ourselves to Horn clauses does not cause a big problem in most
+cases. However, it is important for procedural execution using SLD-resolution
+(Sect. 2.5). Through the singly determined positive literal per clause, SLD
+resolution, and therefore the execution of PROLOG programs, have a unique
+entry point into the clause. This is the only way it is possible to have repro-
+ducible execution of logic programs and, therefore, well-deﬁned procedural
+semantics.
+    Indeed, there are certainly problem statements which cannot be described by
+Horn clauses. An example is Russell’s paradox from Example 3.7 on page 54,
+which contains the non-Horn clause (shaves(barber, X) _ shaves(X, X)).
+
+
+[PAGE 94]
+5.4 Lists                                                                          81
+
+
+5.4    Lists
+
+As a high-level language, PROLOG has, like the language LISP, the convenient
+generic list data type. A list with the elements A, 2, 2, B, 3, 4, 5 has the form
+[A,2,2,B,3,4,5]
+The construct [Head|Tail] separates the ﬁrst element (Head) from the rest
+(Tail) of the list. With the knowledge base
+list([A,2,2,B,3,4,5]).
+PROLOG displays the dialog
+?- list([H|T]).
+
+H = A
+T = [2, 2, B, 3, 4, 5]
+
+Yes
+By using nested lists, we can create arbitrary tree structures. For example, the two
+trees
+                                 •                     a
+                                          and
+                             b       c             b       c
+can be represented by the lists [b,c] and [a,b,c], respectively, and the two trees
+                             •                        a
+                        •        • d     and      b       c d
+                     e f    g h                   e f      g   h
+by the lists [[e,f,g],[h],d] and [a,[b,e,f,g],[c,h],d], respec-
+tively. In the trees where the inner nodes contain symbols, the symbol is the head of
+the list and the child nodes are the tail.
+   A nice, elegant example of list processing is the deﬁnition of the predicate
+append(X,Y,Z) for appending list Y to the list X. The result is saved in Z. The
+corresponding PROLOG program reads
+
+
+   1 append([],L,L).
+   2 append([X|L1],L2,[X|L3]) :- append(L1,L2,L3).
+
+
+This is a declarative (recursive) logical description of the fact that L3 results from
+appending L2 to L1. At the same time, however, this program also does the work
+when it is called. The call
+?- append([a,b,c],[d,1,2],Z).
+
+
+[PAGE 95]
+82                                                 5 Logic Programming with PROLOG
+
+returns the substitution Z = [a, b, c, d, 1, 2], just as the call
+?- append(X,[1,2,3],[4,5,6,1,2,3]).
+yields the substitution X = [4, 5, 6]. Here we observe that append is not a
+two-place function, but a three-place relationship. Actually, we can also input the
+“output parameter” Z and ask whether it can be created.
+   Reversing the order of a list’s elements can also be elegantly described and
+simultaneously programmed by the recursive predicate
+
+     1 nrev([],[]).
+     2 nrev([H|T],R) :- nrev(T,RT), append(RT,[H],R).
+
+
+which reduces the reversal of a list down to the reversal of a list that is one element
+smaller. Indeed, this predicate is very inefﬁcient due to calling append. This
+program is known as naive reverse and is often used as a PROLOG benchmark (see
+Exercise 5.6 on page 89). Things go better when one proceeds using a temporary
+store, known as the accumulator, as follows:
+
+                             List            Accumulator
+                             [a,b,c,d]       []
+                             [b,c,d]         [a]
+                             [c,d]           [b,a]
+                             [d]             [c,b,a]
+                             []              [d,c,b,a]
+
+The corresponding PROLOG program reads
+
+
+     1 accrev([],A,A).
+     2 accrev([H|T],A,R) :- accrev(T,[H|A],R).
+
+
+
+
+5.5    Self-modifying Programs
+
+PROLOG programs are not fully compiled, rather, they are interpreted by the
+WAM. Therefore it is possible to modify programs at runtime. A program can even
+modify itself. With commands such as assert and retract, facts and rules can
+be added to the knowledge base or taken out of it.
+    A simple application of the variant asserta is the addition of derived facts to
+the beginning of the knowledge base with the goal of avoiding a repeated, poten-
+tially time-expensive derivation (see Exercise 5.8 on page 89). If in our family
+relationship example we replace the two rules for the predicate descendant with
+
+
+[PAGE 96]
+5.5 Self-modifying Programs                                                                         83
+
+
+
+
+   1 :- dynamic descendant/2.
+   2 descendant(X,Y) :- child(X,Y,Z), asserta(descendant(X,Y)).
+   3 descendant(X,Y) :- child(X,U,V), descendant(U,Y),
+   4                    asserta(descendant(X,Y)).
+
+
+
+
+then all derived facts for this predicate are saved in the knowledge base and thus in
+the future are not re-derived. The query
+
+?- descendant(clyde, karen).
+
+leads to the addition of the two facts
+
+descendant(clyde, karen).
+descendant(mary, karen).
+
+By manipulating rules with assert and retract, even programs that change
+themselves completely can be written. This idea became known under the term
+genetic programming. It allows the construction of arbitrarily flexible learning
+programs. In practice, however, it turns out that, due to the huge number of
+senseless possible changes, changing the code by trial and error rarely leads to a
+performance increase. Systematic changing of rules, on the other hand, makes
+programming so much more complex that, so far, such programs that extensively
+modify their own code have not been successful. In Chap. 8 we will show how
+machine learning has been quite successful. However, only very limited modiﬁ-
+cations of the program code are being conducted here.
+
+
+
+5.6    A Planning Example
+
+Example 5.1 The following riddle serves as a problem statement for a typical
+PROLOG program.
+   A farmer wants to bring a cabbage, a goat, and a wolf across a river, but his boat is so small
+   that he can only take them across one at a time. The farmer thought it over and then said to
+   himself: “If I ﬁrst bring the wolf to the other side, then the goat will eat the cabbage. If I
+   transport the cabbage ﬁrst, then the goat will be eaten by the wolf. What should I do?”
+
+   This is a planning task which we can quickly solve with a bit of thought.
+The PROLOG program given in Fig. 5.4 on page 84 is not created quite as fast.
+   The program works on terms of the form state(Farmer,Wolf,Goat,
+Cabbage), which describe the current state of the world. The four variables with
+possible values left, right give the location of the objects. The central

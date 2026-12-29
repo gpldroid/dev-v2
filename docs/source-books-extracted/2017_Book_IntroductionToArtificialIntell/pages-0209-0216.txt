@@ -1,0 +1,388 @@
+[PAGE 209]
+196                                                       8   Machine Learning and Data Mining
+
+Fig. 8.20 To determine
+avalanche hazard, a function
+is approximated from training
+data. Here for comparison are
+a local model (solid line), and
+a global model (dashed line)
+
+
+
+
+8.3.4 Summary and Outlook
+
+Because nothing happens in the learning phase of the presented nearest neighbor
+methods, such algorithms are also denoted lazy learning, in contrast to eager
+learning, in which the learning phase can be expensive, but application to new
+examples is very efﬁcient. The perceptron and all other neural networks, decision
+tree learning, and the learning of Bayesian networks are eager learning methods.
+Since the lazy learning methods need access to the memory with all training data for
+approximating a new input, they are also called memory-based learning.
+    To compare these two classes of learning processes, we will use as an example
+the task of determining the current avalanche hazard from the amount of newly
+fallen snow in a certain area of Switzerland.6 In Fig. 8.20 values determined by
+experts are entered, which we want to use as training data. During the application of
+a eager learning algorithm which undertakes a linear approximation of the data, the
+dashed line shown in the ﬁgure is calculated. Due to the restriction to a straight line,
+the error is relatively large with a maximum of about 1.5 hazard levels. During lazy
+learning, nothing is calculated before a query for the current hazard level arrives.
+Then the answer is calculated from several nearest neighbors, that is, locally. It
+could result in the curve shown in the ﬁgure, which is put together from line
+segments and shows much smaller errors. The advantage of the lazy method is its
+locality. The approximation is taken locally from the current new snow level and
+not globally. Thus for fundamentally equal classes of functions (for example linear
+functions), the lazy algorithms are better.
+    Nearest neighbor methods are well suited for all problem situations in which a
+good local approximation is needed, but which do not place a high requirement on
+the speed of the system. The avalanche predictor mentioned here, which runs once
+per day, is such an application. Nearest neighbor methods are not suitable when a
+description of the knowledge extracted from the data must be understandable by
+6
+ The three day total of snowfall is in fact an important feature for determining the hazard level. In
+practice, however, additional attributes are used [Bra01]. The example used here is simpliﬁed.
+
+
+[PAGE 210]
+8.3 The Nearest Neighbor Method                                                            197
+
+Feature                        Query                         Case from case base
+Defective part:                Rear light                    Front light
+Bicycle model:                 Marin Pine Mountain           VSF T400
+Year:                          1993                          2001
+Power source:                  Battery                       Dynamo
+Bulb condition:                ok                            ok
+Light cable condition:         ?                             ok
+                                          Solution
+Diagnosis:                     ?                             Front electrical contact missing
+Repair:                        ?                             Establish front electrical contact
+
+Fig. 8.21 Simple diagnosis example for a query and the corresponding case from the case base
+
+humans, which today is the case for many data mining applications (see Sect. 8.4).
+In recent years these memory-based learning methods are becoming popular, and
+various improved variants (for example locally weighted linear regression) have
+been applied [Cle79].
+   To be able to use the described methods, the training data must be available in
+the form of vectors of integers or real numbers. They are thus unsuitable for
+applications in which the data are represented symbolically, for example as ﬁrst
+order logic formulas. We will now briefly discuss this.
+
+
+8.3.5 Case-Based Reasoning
+
+In case-based reasoning (CBR), the nearest neighbor method is extended to sym-
+bolic problem descriptions and their solutions. CBR is used in the diagnosis of
+technical problems in customer service or for telephone hotlines. The example
+shown in Fig. 8.21 about the diagnosis of a bicycle light going out illustrates this
+type of situation.
+    A solution is searched for the query of a customer with a defective rear bicycle
+light. In the right column, a case similar to the query in the middle column is given.
+This stems from the case base, which corresponds to training data in the nearest
+neighbor method. If we simply took the most similar case, as we do in the nearest
+neighbor method, then we would end up trying to repair the front light when the
+rear light is broken. We thus need a reverse transformation of the solution to the
+discovered similar problem back to the query. The most important steps in the
+solution to a CBR case are carried out in Fig. 8.22 on page 198. The transformation
+in this example is simple: rear light is mapped to front light.
+    As beautiful and simple as this methods seems in theory, in practice the con-
+struction of CBR diagnostic systems is a very difﬁcult task. The three main difﬁ-
+culties are:
+Modeling The domains of the application must be modeled in a formal context. Here
+   logical monotony, which we know from Chap. 4, presents difﬁculties. Can the
+   developer predict and map all possible special cases and problem variants?
+
+
+[PAGE 211]
+198                                                8   Machine Learning and Data Mining
+
+
+
+
+Fig. 8.22 If for a case x a similar case y is found, then to obtain a solution for x, the
+transformation must be determined and its inverse applied to the discovered case y
+
+
+Similarity Finding a suitable similarity metric for symbolic, non-numerical features.
+Transformation Even if a similar case is found, it is not yet clear how the
+  transformation mapping and its inverse should look.
+   Indeed there are practical CBR systems for diagnostic applications in use today.
+However, due to the reasons mentioned, these remain far behind human experts in
+performance and flexibility. An interesting alternative to CBR are the Bayesian
+networks presented in Chap. 7. Often the symbolic problem representation can also
+be mapped quite well to discrete or continuous numerical features. Then the
+mentioned inductive learning methods such as decision trees or neural networks can
+be used successfully.
+
+
+
+8.4    Decision Tree Learning
+
+Decision tree learning is an extraordinarily important algorithm for AI because it is
+very powerful, but also simple and efﬁcient for extracting knowledge from data.
+Compared to the two already introduced learning algorithms, it has an important
+advantage. The extracted knowledge is not only available and usable as a black box
+function, but rather it can be easily understood, interpreted, and controlled by
+humans in the form of a readable decision tree. This also makes decision tree
+learning an important tool for data mining.
+   We will discuss function and application of decision tree learning using the C4.5
+algorithm. C4.5 was introduced in 1993 by the Australian Ross Quinlan and is an
+improvement of its predecessor ID3 (Iterative Dichotomiser 3, 1986). It is freely
+available for noncommercial use [Qui93]. A further development, which works even
+more efﬁciently and can take into account the costs of decisions, is C5.0 [Qui93].
+   The CART (Classiﬁcation and Regression Trees, 1984) system developed by Leo
+Breiman [BFOS84] works similarly to C4.5. It has a convenient graphical user
+interface, but is very expensive.
+   Twenty years earlier, in 1964, the CHAID (Chi-square Automatic Interaction
+Detectors) system, which can automatically generate decision trees, was introduced
+by J. Sonquist and J. Morgan. It has the noteworthy characteristic that it stops the
+growth of the tree before it becomes too large, but today it has no more relevance.
+
+
+[PAGE 212]
+8.4 Decision Tree Learning                                                               199
+
+Table 8.4 Variables for the skiing classiﬁcation problem
+Variable             Value         Description
+Ski (goal variable) yes, no     Should I drive to the nearest ski resort with enough snow?
+Sun (feature)       yes, no     Is there sunshine today?
+Snow_Dist (feature)  100, >100 Distance to the nearest ski resort with good snow conditions
+                                (over/under 100 km)
+Weekend (feature) yes, no       Is it the weekend today?
+
+
+
+   Also interesting is the data mining tool KNIME (Konstanz Information Miner),
+which has a friendly user interface and, using the WEKA Java library, also makes
+induction of decision trees possible. In Sect. 8.10 we will introduce KNIME.
+   Now we ﬁrst show in a simple example how a decision tree can be constructed
+from training data, in order to then analyze the algorithm and apply it to the more
+complex LEXMED example for medical diagnosis.
+
+
+8.4.1 A Simple Example
+
+A devoted skier who lives near the high sierra, a beautiful mountain range in
+California, wants a decision tree to help him decide whether it is worthwhile to
+drive his car to a ski resort in the mountains. We thus have a two-class problem ski
+yes/no based on the variables listed in Table 8.4.
+    Figure 8.23 on page 200 shows a decision tree for this problem. A decision tree
+is a tree whose inner nodes represent features (attributes). Each edge stands for an
+attribute value. At each leaf node a class value is given.
+    The data used for the construction of the decision tree are shown in Table 8.5 on
+page 200. Each row in the table contains the data for one day and as such represents
+a sample. Upon closer examination we see that row 6 and row 7 contradict each
+other. Thus no deterministic classiﬁcation algorithm can correctly classify all of the
+data. The number of falsely classiﬁed data must therefore be  1. The tree in
+Fig. 8.23 on page 200 thus classiﬁes the data optimally.
+    How is such a tree created from the data? To answer this question we will at
+ﬁrst restrict ourselves to discrete attributes with ﬁnitely many values. Because the
+number of attributes is also ﬁnite and each attribute can occur at most once per
+path, there are ﬁnitely many different decision trees. A simple, obvious algorithm
+for the construction of a tree would simply generate all trees, then for each tree
+calculate the number of erroneous classiﬁcations of the data, and at the end
+choose the tree with the minimum number of errors. Thus we would even have an
+optimal algorithm (in the sense of errors for the training data) for decision tree
+learning.
+    The obvious disadvantage of this algorithm is its unacceptably high computation
+time, as soon as the number of attributes becomes somewhat larger. We will now
+develop a heuristic algorithm which, starting from the root, recursively builds
+
+
+[PAGE 213]
+200                                                       8   Machine Learning and Data Mining
+
+
+
+
+Fig. 8.23 Decision tree for the skiing classiﬁcation problem. In the lists to the right of the nodes,
+the numbers of the corresponding training data are given. Notice that of the leaf nodes sunny = yes
+only two of the three examples are classiﬁed correctly
+
+
+Table 8.5 Data set for the        Day        Snow_Dist         Weekend         Sun        Skiing
+skiing classiﬁcation problem
+                                  1          100              yes             yes        yes
+                                  2          100              yes             yes        yes
+                                  3          100              yes             no         yes
+                                  4          100              no              yes        yes
+                                  5          >100              yes             yes        yes
+                                  6          >100              yes             yes        yes
+                                  7          >100              yes             yes        no
+                                  8          >100              yes             no         no
+                                  9          >100              no              yes        no
+                                  10         >100              no              yes        no
+                                  11         >100              no              no         no
+
+
+
+a decision tree. First the attribute with the highest information gain (Snow_ Dist) is
+chosen for the root node from the set of all attributes. For each attribute value
+(100, >100) there is a branch in the tree. Now for every branch this process is
+repeated recursively. During generation of the nodes, the attribute with the highest
+information gain among the attributes which have not yet been used is always
+chosen, in the spirit of a greedy strategy.
+
+
+8.4.2 Entropy as a Metric for Information Content
+
+The described top-down algorithm for the construction of a decision tree, at each
+step selects the attribute with the highest information gain. We now introduce the
+
+
+[PAGE 214]
+8.4 Decision Tree Learning                                                          201
+
+entropy as the metric for the information content of a set of training data D. If we
+only look at the binary variable skiing in the above example, then D can be
+described as
+               D ¼ (yes, yes, yes, yes, yes, yes, no, no, no, no, no)
+with estimated probabilities
+
+                 p1 ¼ PðyesÞ ¼ 6=11         and    p2 ¼ PðnoÞ ¼ 5=11:
+
+Here we evidently have a probability distribution p ¼ (6/11, 5/11). In general, for
+an n class problem this reads
+                                   p ¼ ðp1 ; . . .; pn Þ
+
+with
+                                      n
+                                      X
+                                            pi ¼ 1:
+                                      i¼1
+
+
+To introduce the information content of a distribution we observe two extreme
+cases. First let
+                              p ¼ ð1; 0; 0; . . .; 0Þ:                   ð8:4Þ
+
+That is, the ﬁrst one of the n events will certainly occur and all others will not. The
+uncertainty about the outcome of the events is thus minimal. In contrast, for the
+uniform distribution
+                                                      
+                                        1 1          1
+                                  p¼      ; ; . . .;                              ð8:5Þ
+                                        n n          n
+
+the uncertainty is maximal because no event can be distinguished from the others.
+Here Claude Shannon asked himself how many bits would be needed to encode such
+an event. In the certain case of (8.4) zero bits are needed because we know that the
+case i ¼ 1 always occurs. In the uniformly distributed case of (8.5) there are n equally
+probable possibilities. For binary encodings, log 2n bits are needed here. Because all
+individual probabilities are pi ¼ 1/n, log2 p1i bits are needed for this encoding.
+   In the general case p ¼ (p1, … , pn), if the probabilities of the elementary events
+deviate from the uniform distribution, then the expectation value H for the number
+of bits is calculated. To this end we will weight all values log2 p1i ¼ log2 pi with
+their probabilities and obtain
+                            Xn                        Xn
+                       H¼       pi ð log2 pi Þ ¼          pi log2 pi :
+                             i¼1                       i¼1
+
+
+The more bits we need to encode an event, clearly the higher the uncertainty about
+the outcome. Therefore we deﬁne:
+
+
+[PAGE 215]
+202                                                     8    Machine Learning and Data Mining
+
+Fig. 8.24 The entropy
+function for the case of two
+classes. We see the maximum
+at p ¼ 1/2 and the symmetry
+with respect to swapping
+p and 1 − p
+
+
+
+
+    Deﬁnition 8.4 The Entropy H as a metric for the uncertainty of a probability
+    distribution is deﬁned by7
+                                                            n
+                                                            X
+                        Hð pÞ ¼ Hðp1 ; . . .; pn Þ :¼             pi log2 pi :
+                                                            i¼1
+
+
+
+
+   A detailed derivation of this formula is found in [SW76]. If we substitute the
+certain event p ¼ (1, 0, 0, … , 0), then 0 log 2 0, an undeﬁned expression results. We
+solve this problem by the deﬁnition 0 log2 0 := 0 (see Exercise 8.10 on page 240).
+   Now we can calculate H(1, 0, … , 0)P         = 0. We will show that the entropy in the
+hypercube [0, 1]n under the constraint ni¼1 pi ¼ 1 takes on its maximum value
+with the uniform distribution ð1n ; . . .; 1nÞ. In the case of an event with two possible
+outcomes, which correspond to two classes, the result is
+
+    Hð pÞ ¼ Hðp1 ; p2 Þ ¼ Hðp1 ; 1       p1 Þ ¼    ðp1 log2 p1 þ ð1          p1 Þ log2 ð1   p1 ÞÞ:
+
+This expression is shown as a function of p1 in Fig. 8.24 with its maximum at
+p1 = 1/2.
+   Because each classiﬁed dataset D is assigned a probability distribution p by
+estimating the class probabilities, we can extend the concept of entropy to data by
+the deﬁnition
+
+7
+ In (7.9) on page 138 the natural logarithm rather than log 2 is used in the deﬁnition of entropy.
+Because here, and also in the case of the MaxEnt method, entropies are only being compared, this
+difference does not play a role. (see Exercise 8.12 on page 240).
+
+
+[PAGE 216]
+8.4 Decision Tree Learning                                                               203
+
+                                      HðDÞ ¼ Hð pÞ:
+
+Now, since the information content I(D) of the dataset D is meant to be the opposite
+of uncertainty. Thus we deﬁne:
+
+
+   Deﬁnition 8.5 The information content of a dataset is deﬁned as
+
+                                     IðDÞ :¼ 1      HðDÞ:                            ð8:6Þ
+
+
+
+
+8.4.3 Information Gain
+
+If we apply the entropy formula to the example, the result is
+
+                                   Hð6=11; 5=11Þ ¼ 0:994
+
+During construction of a decision tree, the dataset is further subdivided by each new
+attribute. The more an attribute raises the information content of the distribution by
+dividing the data, the better that attribute is. We deﬁne accordingly:
+
+
+   Deﬁnition 8.6 The information gain G(D, A) through the use of the attribute
+   A is determined by the difference of the average information content of the
+   dataset D ¼ D1 [ D2 [ ⋅ ⋅ ⋅ [ Dn divided by the n-value attribute A and the
+   information content I(D) of the undivided dataset, which yields
+                                         n
+                                         X   jDi j
+                            GðD; AÞ ¼              IðDi Þ     IðDÞ:
+                                         i¼1
+                                             jDj
+
+
+
+   With (8.6) we obtain from this
+
+               n                             n
+               X    jDi j                    X jDi j
+   GðD; AÞ ¼              IðDi Þ    IðDÞ ¼               ð1   HðDi ÞÞ   ð1   HðDÞÞ
+                i¼1
+                    jDj                      i¼1
+                                                   jDj
+                    n
+                    X jDi j
+            ¼1                  HðDi Þ 1 þ HðDÞ
+                     i¼1
+                           jDj
+                             n
+                           X    jDi j
+            ¼ HðDÞ                   HðDi Þ:                                           ð8:7Þ
+                            i¼1
+                                jDj

@@ -1,0 +1,419 @@
+[PAGE 297]
+Note the limitation of dealing only with numeric values, because you can’t expect
+the last layer to output a nonnumeric label prediction. When dealing with a regres-
+sion problem, the last layer is a single unit. Likewise, when you’re working with a
+classification and you have output that must choose from a number n of classes,
+you should have n terminal units, each one representing a score linked to the
+probability of the represented class. Therefore, when classifying a multiclass
+problem such as iris species (as in the Iris dataset demonstration found in
+­Chapter 14), the final layer has as many units as species. For instance, in the clas-
+ sical iris classification example, created by the famous statistician Fisher, you
+ have three classes: setosa, versicolor, and virginica. In a neural network
+ based on the Iris dataset, you therefore have three units representing one of the
+ three iris species. For each example, the predicted class is the one that gets the
+ higher score at the end.
+
+In some neural networks, there are special final layers, called a softmax, which
+can adjust the probability of each class based on the values received from a previ-
+ous layer.
+
+In classification, the final layer may represent both a partition of probabilities
+thanks to softmax (a multiclass problem in which total probabilities sum to
+100 percent) or an independent score prediction (because an example can have
+more classes, which is a multilabel problem in which summed probabilities can be
+more than 100 percent). When the classification problem is a binary classification,
+a single node suffices. Also, in regression, you can have multiple output units,
+each one representing a different regression problem (for instance, in forecasting,
+you can have different predictions for the next day, week, month, and so on).
+
+
+
+Going even deeper down the rabbit hole
+Neural networks have different layers, each one having its own weights. Because
+the neural network segregates computations by layers, knowing the reference
+layer is important because it means accounting for certain units and connections.
+Thus you can refer to every layer using a specific number and generically talk
+about each layer using the letter l.
+
+Each layer can have a different number of units, and the number of units located
+between two layers dictates the number of connections. By multiplying the num-
+ber of units in the starting layer with the number in the following layer, you can
+determine the total number of connections between the two: number of connections(l) =
+units(l)*units(l+1).
+
+A matrix of weights, usually named with the uppercase Greek letter theta (Θ),
+represents the connections. For ease of reading, the book uses the capital letter W,
+which is a fine choice because it is a matrix. Thus, you can use W1 to refer to the
+
+
+
+                 CHAPTER 16 Hitting Complexity with Neural Networks              283
+
+
+[PAGE 298]
+              connection weights from layer 1 to layer 2, W2 for the connections from layer 2 to
+              layer 3, and so on.
+
+              You may see references to the layers between the input and the output as hidden
+              layers and count layers starting from the first hidden layer. This is just a different
+              convention from the one used in the book. The examples in the book always start
+              counting from the input layer, so the first hidden layer is layer number 2.
+
+              Weights represent the strength of the connection between neurons in the net-
+              work. When the weight of the connection between two layers is small, it means
+              that the network dumps values flowing between them and signals that taking this
+              route won’t likely influence the final prediction. On the contrary, a large positive
+              or negative value affects the values that the next layer receives, thus determining
+              certain predictions. This approach is clearly analogous to brain cells, which don’t
+              stand alone but are in connection with other cells. As someone grows in experi-
+              ence, connections between neurons tend to weaken or strengthen to active or
+              deactivate certain brain network cell regions, causing other processing or an
+              activity (a reaction to a danger, for instance, if the processed information signals
+              a life-threatening situation).
+
+              Now that you know some conventions regarding layers, units, and connections,
+              you can start examining the operations that neural networks execute in detail.
+              First, you can call inputs and outputs in different ways:
+
+
+               »» a: The result stored in a unit in the neural network after being processed by
+                   the activation function (called g). This is the final output that is sent further
+                   along the network.
+
+               »» z: The multiplication between a and the weights from the W matrix. z repre-
+                   sents the signal going through the connections, analogous to water in pipes
+                   that flows at a higher or lower pressure depending on the pipe thickness. In
+                   the same way, the values received from the previous layer get higher or lower
+                   values because of the connection weights used to transmit them.
+
+
+              Each successive layer of units in a neural network progressively processes the
+              values taken from the features, same as in a conveyor belt. As data transmits in
+              the network, it arrives into each unit as a value produced by the summation of the
+              values present in the previous layer and weighted by connections represented in
+              the matrix W. When the data with added bias exceeds a certain threshold, the
+              activation function increases the value stored in the unit; otherwise, it extin-
+              guishes the signal by reducing it. After processing by the activation function, the
+              result is ready to push forward to the connection linked to the next layer. These
+              steps repeat for each layer until the values reach the end and you have a result, as
+              shown in Figure 16-4.
+
+
+
+
+284   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 299]
+   FIGURE 16-4:
+  A detail of the
+   feed-forward
+    process in a
+neural network.
+
+
+
+                    The figure shows a detail of the process that involves two units pushing their
+                    results to another unit. This event happens in every part of the network. When you
+                    understand the passage from two neurons to one, you can understand the entire
+                    feed-forward process, even when more layers and neurons are involved. For more
+                    explanation, here are the seven steps used to produce a prediction in a neural
+                    network made of four layers (like the one shown earlier in the chapter in
+                    ­
+                    Figure 16-3):
+
+                    1. The first layer (notice the superscript 1 on a) loads the value of each feature in
+                         a different unit:
+
+                            a(1)= X
+
+                    2. The weights of the connections bridging the input layer with the second layer
+                         are multiplied by the values of the units in the first layer. A matrix multiplica-
+                         tion weights and sums the inputs for the second layer together.
+
+                            z(2)=W(1)a(1)
+
+                    3. The algorithm adds a bias constant to layer two before running the activation
+                         function. The activation function transforms the second-layer inputs. The
+                         resulting values are ready to pass to the connections.
+
+                            a(2) = g(z(2) + bias(2))
+
+                    4. The third-layer connections weigh and sum the outputs of layer two.
+                            z(3) = W(2)a(2)
+
+                    5. The algorithm adds a bias constant to layer three before running the activation
+                         function. The activation function transforms the layer-three inputs.
+
+                            a(3) = g(z(3) + bias(3))
+
+                    6. The layer-three outputs are weighted and summed by the connections to the
+                         output layer.
+
+                            z(4) = W(3)a(3)
+
+
+
+
+                                      CHAPTER 16 Hitting Complexity with Neural Networks                      285
+
+
+[PAGE 300]
+              7. Finally, the algorithm adds a bias constant to layer four before running the
+                   activation function. The output units receive their inputs and transform the
+                   input using the activation function. After this final transformation, the output
+                   units are ready to release the resulting predictions of the neural network.
+
+                      a(4) = g(z(4) + bias(4))
+
+              The activation function plays the role of a signal filter, helping to select the rele-
+              vant signals and avoid the weak and noisy ones (because it discards values below
+              a certain threshold). Activation functions also provide nonlinearity to the output
+              because they enhance or damp the values passing through them in a nonpropor-
+              tional way.
+
+              The weights of the connections provide a way to mix and compose the features in
+              a new way, creating new features in a way not too different from a polynomial
+              expansion. The activation renders nonlinear the resulting recombination of the
+              features by the connections. Both of these neural network components enable the
+              algorithm to learn complex target functions that represent the relationship
+              between the input features and the target outcome.
+
+
+
+              Getting Back with Backpropagation
+              From an architectural perspective, a neural network does a great job of mixing
+              signals from examples and turning them into new features to achieve an approxi-
+              mation of complex nonlinear functions (functions that you can’t represent as a
+              straight line in the features’ space). To create this capability, neural networks
+              work as universal approximators (for more details, go to https://en.wikipedia.
+              org/wiki/Universal_approximation_theorem), which means that they can
+              guess any target function. However, you have to consider that one aspect of this
+              feature is the capacity to model complex functions (representation capability), and
+              another aspect is the capability to learn from data effectively. Learning occurs in
+              a brain because of the formation and modification of synapses between neurons,
+              based on stimuli received by trial-and-error experience. Neural networks provide
+              a way to replicate this process as a mathematical formulation called
+              backpropagation.
+
+              Since its early appearance in the 1970s, the backpropagation algorithm has been
+              given many fixes. Each neural network learning process improvement resulted in
+              new applications and a renewed interest in the technique. In addition, the current
+              deep learning revolution, a revival of neural networks, which were abandoned at
+              the beginning of the 1990s, is due to key advances in the way neural networks
+              learn from their errors. As seen in other algorithms, the cost function activates
+              the necessity to learn certain examples better (large errors correspond to high
+              costs). When an example with a large error occurs, the cost function outputs a
+              high value that is minimized by changing the parameters in the algorithm.
+
+
+286   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 301]
+In linear regression, finding an update rule to apply to each parameter (the vector
+of beta coefficients) is straightforward. However, in a neural network, things are
+a bit more complicated. The architecture is variable and the parameter coefficients
+(the connections) relate to each other because the connections in a layer depend
+on how the connections in the previous layers recombined the inputs. The solu-
+tion to this problem is the backpropagation algorithm. Backpropagation is a smart
+way to propagate the errors back into the network and make each connection
+adjust its weights accordingly. If you initially feed-forward propagated informa-
+tion to the network, it’s time to go backward and give feedback on what went
+wrong in the forward phase.
+
+Discovering how backpropagation works isn’t complicated, even though demon-
+strating how it works using formulas and mathematics requires derivatives and
+the proving of some formulations, which is quite tricky and beyond the scope of
+this book. To get a sense of how backpropagation operates, start from the end of
+the network, just at the moment when an example has been processed and you
+have a prediction as an output. At this point, you can compare it with the real
+result and, by subtracting the two results, get an offset, which is the error. Now
+that you know the mismatch of the results at the output layer, you can progress
+backward in order to distribute it along all the units in the network.
+
+The cost function of a neural network for classification is based on cross-entropy
+(as seen in logistic regression):
+
+    Cost    y log h W X          1 y   log 1 h W X
+
+This is a formulation involving logarithms. It refers to the prediction produced by
+the neural network and expressed as hW(X) (which reads as the result of the net-
+work given connections W and X as input). To make things easier, when thinking
+of the cost, it helps to simply think of the formulation as computing the offset
+between the expected results and the neural network output.
+
+The first step in transmitting the error back into the network relies on backward
+multiplication. Because the values fed to the output layer are made of the contri-
+butions of all units, proportional to the weight of their connections, you can
+redistribute the error according to each contribution. For instance, the vector of
+errors of a layer n in the network, a vector indicated by the Greek letter delta (δ),
+is the result of the following formulation:
+      (n)       n T    (n+1)
+            W
+
+This formula says that, starting from the final delta, you can continue redistribut-
+ing delta going backward in the network and using the weights you used to push
+forward the value to partition the error to the different units. In this way, you can
+get the terminal error redistributed to each neural unit, and you can use it to
+
+
+
+
+                      CHAPTER 16 Hitting Complexity with Neural Networks        287
+
+
+[PAGE 302]
+              recalculate a more appropriate weight for each network connection to minimize
+              the error. To update the weights W of layer l, you just apply the following
+              formula:
+
+                   W (l)   W (1)    (1)
+                                          g’ z (l)   a (1)
+
+              It may appear to be a puzzling formula at first sight, but it is a summation, and
+              you can discover how it works by looking at its elements. First, look at the func-
+              tion g’. It’s the first derivative of the activation function g, evaluated by the input
+              values z. This book discusses using derivatives in Chapter 10. In fact, this is the
+              gradient descent method. Gradient descent determines how to reduce the error
+              measure by finding, among the possible combinations of values, the weights that
+              most reduce the error.
+
+              The Greek letter eta (η), sometimes also called alpha (α) or epsilon (ε) depending
+              on the textbook you consult, is the learning rate. As found in other algorithms, it
+              reduces the effect of the update suggested by the gradient descent derivative. In
+              fact, the direction provided may be only partially correct or just roughly correct.
+              By taking multiple small steps in the descent, the algorithm can take a more pre-
+              cise direction toward the global minimum error, which is the target you want to
+              achieve (that is, a neural network producing the least possible prediction error).
+
+              Different methods are available for setting the right eta value, because the opti-
+              mization largely depends on it. One method sets the eta value starting high and
+              reduces it during the optimization process. Another method variably increases or
+              decreases eta based on the improvements obtained by the algorithm: Large
+              improvements call a larger eta (because the descent is easy and straight); smaller
+              improvements call a smaller eta so that the optimization will move slower, look-
+              ing for the best opportunities to descend. Think of it as being on a tortuous path
+              in the mountains: You slow down and try not to be struck or thrown off the road
+              as you descend.
+
+              Most implementations offer an automatic setting of the correct eta. You need to
+              note this setting’s relevance when training a neural network because it’s one of
+              the important parameters to tweak to obtain better predictions, together with the
+              layer architecture.
+
+              Weight updates can happen in different ways with respect to the training set of
+              examples:
+
+
+                »» Online mode: The weight update happens after every example traverses the
+                   network. In this way, the algorithm treats the learning examples as a stream
+                   from which to learn in real time. This mode is perfect when you have to
+                   learn out-of-core, that is, when the training set can’t fit into RAM memory.
+                   However, this method is sensitive to outliers, so you have to keep your
+
+
+
+288   PART 4 Learning from Smart and Big Data
+
+
+[PAGE 303]
+            learning rate low. (Consequently, the algorithm is slow to converge to a
+            solution.)
+
+        »» Batch mode: The weight update happens after seeing all the examples in the
+            training set. This technique makes optimization fast and less subject to having
+            variance appear in the example stream. In batch mode, the backpropagation
+            considers the summed gradients of all examples.
+
+        »» Mini-batch (or stochastic) mode: The weight update happens after the
+            network has processed a subsample of randomly selected training set
+            examples. This approach mixes the advantages of online mode (low memory
+            usage) and batch mode (a rapid convergence), while introducing a random
+            element (the subsampling) to avoid having the gradient descent stuck in a
+            local minima.
+
+
+
+
+Struggling with Overfitting
+       Given the neural network architecture, you can imagine how easily the algorithm
+       could learn almost anything from data, especially if you added too many layers. In
+       fact, the algorithm does so well that its predictions are often affected by a high
+       estimate variance called overfitting. Overfitting causes the neural network to learn
+       every detail of the training examples, which makes it possible to replicate them in
+       the prediction phase. But apart from the training set, it won’t ever correctly pre-
+       dict anything different. The following sections discuss some of the issues with
+       overfitting in more detail.
+
+
+
+       Understanding the problem
+       When you use a neural network for a real problem, you have to take some caution-
+       ary steps in a much stricter way than you do with other algorithms. Neural net-
+       works are frailer and more prone to relevant errors than other machine learning
+       solutions.
+
+       First, you carefully split your data into training, validation, and test sets. Before
+       the algorithm learns from data, you must evaluate the goodness of your parame-
+       ters: architecture (the number of layers and nodes in them); activation functions;
+       learning parameter; and number of iterations. In particular, the architecture
+       offers great opportunities to create powerful predictive models at a high risk of
+       overfitting. The learning parameter controls how fast a network learns from data,
+       but it may not suffice in preventing overfitting the training data.
+
+
+
+
+                        CHAPTER 16 Hitting Complexity with Neural Networks                289
+
+
+[PAGE 304]
+              You have two possible solutions to this problem. The first is regularization, as in
+              linear and logistic regression. You can sum all connection coefficients, squared or
+              in absolute value, to penalize models with too many coefficients with high values
+              (achieved by L2 regularization) or with values different from zero (achieved by L1
+              regularization). The second solution is also effective because it controls when
+              overfitting happens. It’s called early-stop and works by checking the cost function
+              on the validation set as the algorithm learns from the training set.
+
+              You may not realize when your model starts overfitting. The cost function calcu-
+              lated using the training set keeps improving as optimization progresses. However,
+              as soon as you start recording noise from the data and stop learning general rules,
+              you can check the cost function on an out-of-sample (the validation sample). At
+              some point, you’ll notice that it stops improving and starts worsening, which
+              means that your model has reached its learning limit.
+
+
+
+              Opening the black box
+              The best way to learn how to build a neural network is to build one. Python offers
+              a wealth of possible implementations for neural networks and deep learning.
+              Python has libraries such as Theano (http://deeplearning.net/software/
+              theano/), which allows complex computations at an abstract level, and more
+              practical packages, such as Lasagne (https://github.com/Lasagne/Lasagne),
+              which allows you to build neural networks, though it still requires some abstrac-
+              tions. For this reason, you need wrappers, such as Nolearn, which is compatible
+              with Scikit-learn (https://github.com/dnouri/nolearn), or Keras (https://
+              github.com/fchollet/keras), which can also wrap the TensorFlow (https://
+              github.com/tensorflow/tensorflow) library released by Google that has the
+              potential to replace Theano as a software library for neural computation.
+
+              R provides libraries that are less complicated and more accessible, such as
+              nnet (https://cran.r-project.org/web/packages/nnet/), AMORE (https://
+              cran.r-project.org/web/packages/AMORE/), and neuralnet (https://cran.r-
+              project.org/web/packages/neuralnet/). These brief examples in R show how
+              to train both a classification network (on the Iris dataset) and a regression net-
+              work (on the Boston dataset). Starting from classification, the following code
+              loads the dataset and splits it into training and test sets:
+
+                library(MASS)
+                library("neuralnet")
+
+                target <- model.matrix( ~ Species - 1, data=iris )
+                colnames(target) <- c("setosa", "versicolor", "virginica")
+
+
+
+
+290   PART 4 Learning from Smart and Big Data

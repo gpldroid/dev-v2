@@ -1,0 +1,370 @@
+[PAGE 321]
+310                                                        10   Reinforcement Learning
+
+
+10.12     Summary and Outlook
+
+Today we have access to well-functioning and established learning algorithms for
+training our machines. The task for the human trainer or developer, however, is still
+demanding for complex applications. There are namely many possibilities for how
+to structure the training of a robot and it will not be successful without experi-
+mentation. This experimentation can be very tedious in practice because each new
+learning project must be designed and programmed. Tools are needed here which,
+besides the various learning algorithms, also offer the trainer the ability to combine
+these with traditional programming and demonstration learning. One of the ﬁrst of
+this kind of tool is the Teaching-Box [ESCT09], which in addition to an extensive
+program library also offers templates for the conﬁguration of learning projects and
+for communication between the robot and the environment. For example, the
+human teacher can give the robot further feedback from the keyboard or through a
+speech interface in addition to feedback from the environment.
+    Reinforcement learning is a fascinating and active area of research that will be
+increasingly used in the future. More and more robot control systems, but also other
+programs, will learn through feedback from the environment. Today there exist a
+multitude of variations of the presented algorithms and also completely different
+algorithms. The scaling problem remains unsolved. For small action and state
+spaces with few degrees of freedom, impressive results can be achieved. If the
+number of degrees of freedom in the state space grows to 18, for example for a
+simple humanoid robot, then learning becomes very expensive.
+    For further foundational lectures, we recommend the compact introduction into
+reinforcement learning in Tom Mitchell’s book [Mit97]. The standard work by
+Sutton and Barto [SB98] is thorough and comprehensive, as is the survey article by
+Kaelbling, Littman and Moore [KLM96].
+
+
+
+10.13     Exercises
+
+Exercise 10.1
+(a) Calculate the number of different policies for n states and n actions. Thus
+    transitions from each state to each state are possible.
+(b) How does the number of policies change in subproblem (a) if empty actions,
+    i.e., actions from one state to itself, are not allowed.
+(c) Using arrow diagrams like those in Fig. 10.3 on page 291, give all policies for
+    two states.
+(d) Using arrow diagrams, give all policies without empty actions for three states.
+
+Exercise 10.2 Use value iteration manually on Example 10.1 on page 289 with
+nx ¼ ny ¼ 2.
+
+
+[PAGE 322]
+  10.13   Exercises                                                                  311
+
+  Exercise 10.3 Carry out various experiments using a value iteration simulator.
+  (a) Install the value iteration simulator from [Tok06].
+  (b) Reproduce the results from Exercise 10.2 on page 310 by ﬁrst putting in the
+      feedback with the feedback editor and then carrying out value iteration.
+  (c) Model surfaces of differing smoothness and observe how the policy changes.
+  (d) With a similar feedback matrix, enlarge the state space incrementally up to
+      about 100  100 and ﬁt the discount factor c such that a sensible policy
+      results.
+
+❄ Exercise 10.4 Show that for the example calculation in Fig. 10.8 on page 297 the
+  exact value is V⋆(3, 3) ¼ 1.9/(1 − 0.96)  4.05499.
+  Exercise 10.5
+  Carry out Q-learning on the 3  3 grid on the right.
+  The state in the middle right is an absorbing goal state.
+
+
+
+
+  Exercise 10.6 A robot arm with n joints (dimensions) and ‘ discrete states per joint
+  is given. Actions from each state to each state are possible (if the robot does
+  nothing, this is evaluated as an (empty) action).
+  (a) Give a formula for the number of states and the number of actions in each state
+       and for the number of policies for the robot.
+  (b) Create a table with the number of strategies for n ¼ 1, 2, 3, 4, 8 and ‘ ¼ 1, 2, 3,
+       4, 10.
+  (c) To reduce the number of possible strategies, assume that the number of
+       possible actions per joint is always equal to 2 and that the robot can only move
+       one joint at a time. Give a new formula for the number of strategies and create
+       the associated table.
+  (d) With the calculated result, justify that an agent which operates autonomously
+       and adaptively with n ¼ 8 and l ¼ 10 can certainly be called intelligent.
+
+
+[PAGE 323]
+Solutions for the Exercises
+                                                                                   11
+
+
+11.1     Introduction
+
+Exercise 1.3 Many well-known inference processes, learning processes, etc. are
+NP-complete or even undecidable. What does this mean for AI?
+
+
+Exercise 1.4 If a problem is NP-complete or can be described as “hard”, that
+means that there are instances in which the problem cannot be solved in an
+acceptable amount of time. This is the so-called worst case. In some applications
+we have to live with the fact that in the worst case an efﬁcient solution is impos-
+sible. This means that even in the future there will be practically relevant problems
+which in certain special cases are unsolvable.
+   AI will therefore neither ﬁnd a universal formula, nor build a super machine
+with which all problems become solvable. It gives itself rather the task of building
+systems with a higher probability of ﬁnding a solution, or with a higher probability
+of ﬁnding fast, optimal solutions. We humans in everyday life deal with subop-
+timal solutions quite well. The reason is, quite simply, the excessive cost of
+ﬁnding the optimal solution. For example, it only takes me seven minutes to ﬁnd
+my way from point A to point B with a map in an unfamiliar city. The shortest
+path would have taken only six minutes. Finding the shortest path, however,
+would have taken perhaps an hour. The proof of the optimality of the path might
+be even costlier.
+
+Exercise 1.5
+(a) The output depends not only on the input, but also on the contents of the
+    memory. For an input x, depending on the contents of the memory, the output
+    could be y1 or y2. It is thus not unique and therefore not a function.
+(b) If one considers the contents of the memory as a further input, then the output is
+    unique (because the agent is deterministic) and the agent represents a function.
+
+
+© Springer International Publishing AG 2017                                       313
+W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
+in Computer Science, DOI 10.1007/978-3-319-58487-4_11
+
+
+[PAGE 324]
+314                                                                     11     Solutions for the Exercises
+
+Exercise 1.6
+                          @x       xðtÞ       xðt    DtÞ       xðtÞ     xðt     DtÞ
+(a) Velocity vx ðtÞ ¼        ¼ lim                                                 . vy is calculated
+                          @t Dt!0             Dt                        Dt
+      analogously.                                                                       "
+                          @2x @              v ðtÞ              vx ðt    DtÞ              xðtÞ    xðt       DtÞ
+(b) Acceleration ax ðtÞ ¼ 2 ¼ vx ðtÞ ¼ lim x                                   ¼ lim                    2
+                          @t    @t      Dt!0                    Dt                Dt!0           ðDtÞ
+                         #
+    xðt DtÞ xðt 2DtÞ         xðtÞ 2xðt DtÞ þ xðt                2DtÞ
+                           ¼                                            . ay     is calculated analo-
+           ðDtÞ2                       ðDtÞ2
+      gously. One also needs the position at the three times t − 2Dt, t − Dt, t.
+Exercise 1.7
+(a) Costs for agent 1 = 11 ⋅ 100 cents + 1 ⋅ 1 cent = 1,101 cents.
+    Costs for 2 = 0 ⋅ 100 cents + 38 ⋅ 1 cent = 38 cents.
+    Therefore agent 2 saves 1,101 cents − 38 cents = 1,063 cents.
+(b) Proﬁt for agent 1 = 189 ⋅ 100 cents + 799 ⋅ 1 cent = 19,699 cents.
+    Proﬁt for agent 2 = 200 ⋅ 100 cents + 762 ⋅ 1 cent = 20,762 cents.
+    Agent 2 therefore has 20,762 cents − 19,699 cents = 1,063 cents higher proﬁt.
+    If one assesses the lost proﬁts due to errors, the utility-based agent makes the
+    same decisions as a cost-based agent.
+
+
+11.2     Propositional Logic
+
+Exercise 2.1 With the signature R = {r1, r2, …, rn} and the grammar variables
+〈formula〉, the syntax of propositional logic can be deﬁned as follows:
+
+          h formulai :: ¼ r1 jr2 j    jrn jwj f
+                            j:h formulaijðh formulaiÞjh formulai ^ h formulai
+                            jh formulai _ h formulaijh formulai ) h formulai
+                            jh formulai , h formulai
+
+Exercise 2.2 Proof by the truth table method.
+Exercise 2.3 (a) (¬A _ B) ^ (¬B _ A)                 (b) (¬A _ B) ^ (¬B _ A)                     (c) t
+Exercise 2.4 (a) satisﬁable        (b) true     (c) unsatisﬁable
+Exercise 2.6
+(a) In Exercise 2.3(c) it was already shown that A ^ (A ) B) ) B is a tautology.
+    The deduction theorem thus ensures the correctness of the inference rule.
+(b) We show by the truth table method that (A _ B) ^ (¬B _ C) ) (A _ C) is a
+    tautology.
+Exercise 2.7 Application of the resolution rule to the clause (f _ B) and (¬B _ f)
+yields the resolvent (f _ f)  (f). Now we apply the resolution rule to the clauses
+B and ¬B and obtain the empty clause as the resolvent. Because (f _ B)  B and
+
+
+[PAGE 325]
+11.2   Propositional Logic                                                         315
+
+(¬B _ f)  ¬B, (f)  (). It is important in practice that, whenever the empty clause is
+derived, it is due to a contradiction.
+Exercise 2.8 If KB contains a contradiction, then there are two clauses A and ¬A,
+which allow the empty clause to be derived. The contradiction in KB is clearly still
+in KB ^ ¬Q. Therefore it also allows the empty clause to be derived.
+
+Exercise 2.9 (a) (A _ B) ^ (¬A _ ¬B)        (b) (A _ B) ^ (B _ C) ^ (A _ C)
+
+Exercise 2.10 Formalization: Accomplice: A, Car: C, Key: K
+
+                 WB  ðA ) CÞ ^ ½ð:A ^ :KÞ _ ðA ^ KÞ ^ K
+
+Transformation into CNF: (¬A ^ ¬K) _ (A ^ K)  (¬K _ A) ^ (¬A _ K)
+   Try to prove C and add ¬C to the set of clauses. The CNF clause set is
+
+             ð:A _ CÞ1 ^ ð:K _ AÞ2 ^ ð:A _ KÞ3 ^ ðKÞ4 ^ ð:CÞ5 :
+
+Resolution proof : Resð2; 4Þ : ðAÞ6
+                   Resð1; 6Þ : ðCÞ7
+                   Resð7; 5Þ : ðÞ8
+Thus C has been shown.
+
+Exercise 2.11
+(a) KB  (A _ B) ^ (¬B _ C), Q  (A _ C)
+    KB ^ ¬Q  (A _ B)1 ^ (¬B _ C)2 ^ (¬A)3 ^ (¬C)4
+       Resolution proof: Resð1; 3Þ : ðBÞ5
+                         Resð2; 4Þ : ð:BÞ6
+                         Resð5; 6Þ : ðÞ
+(b) ¬(¬B ^ (B _ ¬A) ) ¬A)  (¬B)1 ^ (B _ ¬A)2 ^ (A)3
+       Resolution proof: Resð1; 2Þ : ð:AÞ4
+                         Resð3; 4Þ : ðÞ
+
+Exercise 2.12 By application of the equivalences from Theorem 2.1 on page 26,
+we can immediately prove the claims.
+
+Exercise 2.13
+                         Resð8; 9Þ :    ðC ^ F ^ E ) f Þ10
+                         Resð3; 10Þ :   ðF ^ E ) f Þ11
+                         Resð6; 11Þ :   ðA ^ B ^ C ^ E ) f Þ12
+                         Resð1; 12Þ :   ðB ^ C ^ E ) f Þ13
+                         Resð2; 13Þ :   ðC ^ E ) f Þ14
+                         Resð3; 14Þ :   ðE ) f Þ15
+                         Resð5; 15Þ :   ðÞ
+
+
+[PAGE 326]
+316                                                          11   Solutions for the Exercises
+
+
+11.3     First-Order Predicate Logic
+
+Exercise 3.1
+(a) 8x male(x) , ¬female(x)
+(b) 8x 8y 9z father(x, y) , male(x) ^ child(y, x, z)
+(c) 8x 8y siblings(x, y) , [(9z father(z, x) ^ father(z, y)) _ (9z mother(z, x) ^
+     mother(z, y))]
+(d) 8x 8y 8z parents(x, y, z) , father(x, z) ^ mother(y, z)
+(e) 8x 8y uncle(x, y) , 9z 9u child(y, z, u) ^ siblings(z, x) ^ male(x)
+ (f) 8x 8y ancestorðx; yÞ , 9z childðy; x; zÞ _ 9u 9v childðu; x; vÞ ^ ancestorðu; yÞÞ
+
+Exercise 3.2
+(a) 8x 9y 9z father(y, x) ^ mother(z, x)
+(b) 9x 9y child(y, x, z)
+(c) 8x bird(x) ) flies(x)
+(d) 9x 9y 9z animal(x) ^ animal(y) ^ eats(x, y) ^ eats(y, z) ^ grain(z)
+(e) 8x animal(x) ) (9y (eats(x, y) ^ (plant(y) _ (animal(y) ^ 9z plant(z) ^ eats
+    (y, z) ^ much_smaller(y, x)))
+
+
+Exercise 3.3 8x 8y 9z x = father(y) , male(x) ^ child(y, x, z)
+
+Exercise 3.4
+∀x ∀y x < y ∨ y < x ∨ x = y,
+∀x ∀y x < y ⇒ ¬y < x,
+∀x ∀y ∀z x < y ∧ y < z ⇒ x < z
+
+Exercise 3.5
+(a) MGU: x / f(z), u / f(y), term: p(f(z), f(y))
+(b) not uniﬁable
+(c) MGU: x / cos y, z / 4 − 7 ⋅ cos y, term: cos y = 4 − 7 ⋅ cos y
+(d) not uniﬁable
+(e) MGU: u=f ðgðw; wÞ; gðgðw; wÞ; gðw; wÞÞ; gðgðgðw; wÞ; gðw; wÞÞ; gðgðw; wÞ; gðw; wÞÞÞÞ
+    x=gðw; wÞ; y=gðgðw; wÞ; gðw; wÞÞ z=gðgðgðw; wÞ; gðw; wÞÞ; gðgðw; wÞ; gðw; wÞÞÞ
+    term: qðf ðgðw; wÞ; gðgðw; wÞ; gðw; wÞÞ; gðgðgðw; wÞ; gðw; wÞÞ; gðgðw; wÞ; gðw; wÞÞÞÞ;
+      f ðgðw; wÞ; gðgðw; wÞ; gðw; wÞÞ; gðgðgðw; wÞ; gðw; wÞÞ; gðgðw; wÞ; gðw; wÞÞÞÞÞ
+
+Exercise 3.7
+(a) Let the unsatisﬁable formula p(x) ^ ¬p(x) ^ r(x) be given. We choose the
+    clause r(x) as the SOS, so no contradiction can be derived.
+(b) If the SOS is already unsatisﬁable, then no contradiction can be derived. If not,
+    then resolution steps between clauses from SOS and (KB ^ ¬Q)\SOS are
+    necessary.
+
+
+[PAGE 327]
+11.3   First-Order Predicate Logic                                                    317
+
+(c) If there is no complement to a literal L in a clause K, then the literal L will remain
+    in every clause that is derived using resolution from clause K. Thus the empty
+    clause cannot be derived from K or its resolvent, nor any future resolvent.
+Exercise 3.8 ¬Q ^ KB  (e = n)1 ^ (n ⋅ x = n)2 ^ (e ⋅ x = x)3 ^ (¬a = b)4
+  Proof : Demð1; 2Þ :      ðe  x ¼ eÞ5
+           Tra,Symð3; 5Þ : ðx ¼ eÞ6
+             Demð4; 6Þ :         ð:e ¼ bÞ7
+             Demð7; 6Þ :         ð:e ¼ eÞ8
+                             ðÞ
+Here “Dem” stands for demodulation. Clause number 6 was derived by application
+of transitivity and symmetry of the equality in clauses 3 and 5. The empty clause is
+obtained by applying the reflexive propery of equality to e, which yields ðe ¼ eÞ,
+and, via resolution with clause 8, results in the empty clause.
+Exercise 3.9 The LOP input ﬁles are:
+(a) a;b<-.       (b) <- shaves(barb,X),           (c) e = n.
+    <-a,b.           shaves(X,X).                     <- a = b.
+    b;c<-.           shaves(barb,X);                  m(m(X,Y),Z)=m(X,m(Y,Z)).
+    <-b,c.           shaves(X,X) <-.                  m(e,X) = X.
+    c;a<-.                                            m(n,X) = n.
+    <-c,a.
+
+
+
+11.4     Limitations of Logic
+
+Exercise 4.1
+(a) Correctly: We take a complete proof calculus for PL1. With it we ﬁnd a proof
+    for every true formula in ﬁnite time. For all unsatisﬁable formulas I proceed
+    as follows: I apply the calculus to ¬/ and show that ¬/ is true. Thus / is
+    false. Thus we can prove every true formula from PL1 and refute every false
+    formula. Unfortunately, this process is unsuitable for satisﬁable formulas.
+Exercise 4.2
+(a) He shaves himself if and only if he does not shave. (contradiction)
+(b) The set of all sets which do not contain themselves. It contains itself if and
+    only if it does not contain itself.
+
+
+11.5     PROLOG
+
+Exercise 5.1 PROLOG signals a stack overflow. The reason is PROLOG’s
+depth-ﬁrst search, which always chooses the ﬁrst uniﬁable predicate in the input ﬁle.
+With recursive predicates such as equality, this causes a non-terminating recursion.
+
+
+[PAGE 328]
+318                                                       11   Solutions for the Exercises
+
+Exercise 5.2
+write_path( [H1,H2|T] ) :- write_path([H2|T]), write_move(H2,H1).
+write_path( [_X] ).
+write_move( state(X,W,Z,K), state(Y,W,Z,K) ) :-
+    write(’Farmer from ’), write(X), write(’ to ’), write(Y), nl.
+write_move( state(X,X,Z,K), state(Y,Y,Z,K) ) :-
+    write(’Farmer and wolf from ’), write(X), write(’ to ’), write(Y),nl.
+write_move( state(X,W,X,K), state(Y,W,Y,K) ) :-
+    write(’Farmer and goat from ’),write(X),write(’ to ’), write(Y), nl.
+write_move( state(X,W,Z,X), state(Y,W,Z,Y) ) :-
+    write(’Farmer and cabbage from ’),write(X),write(’ to ’), write(Y), nl.
+
+
+
+Exercise 5.3
+(a) It is needed to output the solutions found. The uniﬁcation in the fact
+    plan(Goal,Goal,Path,Path). takes care of this.
+(b) The conditions for entry into the clauses of the predicate safe overlap each
+    other. The backtracking caused by the fail leads to the execution of the
+    second or third alternative of safe, where the same solution will clearly be
+    found again. A cut at the end of the ﬁrst two safe clauses solves the problem.
+    Alternatively, all safe states can be explicitly given, as for example safe
+    (state(left,left,left,right)).
+
+Exercise 5.5 ?- one(10).
+             one(0) :- write(1).
+             one(N) :- N1 is N-1, one(N1), one(N1).
+
+Exercise 5.6
+(a) With n1 ¼ | L1|, n2 ¼ | L2| it is true that Tappend ðn1 ; n2 Þ ¼ Hðn1 Þ.
+(b) With n ¼ | L| it is true that Tnrev ðnÞ ¼ Hðn2 Þ.
+(c) With n ¼ | L| it is true that Taccrev ðnÞ ¼ HðnÞ.
+
+Exercise 5.7 For the trees with symbols on the inner nodes, we can use the terms
+a(b,c) and a(b(e,f,g),c(h),d), for example. Trees without symbols:
+tree(b,c), or tree(tree(e,f,g),tree(h),d).
+
+
+Exercise 5.8 SWI-PROLOG programs:
+(a) ﬁb(0,1). ﬁb(1,1).
+    ﬁb(N,R) :- N1 is N-1, ﬁb(N1, R1), N2 is N-2,
+    ﬁb(N2,R2), R is R1 + R2.
+(b) T(n) = H(2n).
+(c) :- dynamic ﬁb/2. ﬁb(0,1). ﬁb(1,1).
+    ﬁb(N,R) :- N1 is N-1, ﬁb(N1, R1), N2 is N-2,
+    ﬁb(N2,R2), R is R1 + R2,
+    asserta(ﬁb(N,R)).

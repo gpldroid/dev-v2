@@ -1,0 +1,389 @@
+[PAGE 193]
+180                                               8   Machine Learning and Data Mining
+
+developer can even alter the knowledge. The process of induction of decision trees
+in Sect. 8.4 is an example of this type of method.
+   Similar challenges come from electronic business and knowledge management.
+A classic problem presents itself here: from the actions of visitors to his web portal,
+the owner of an Internet business would like to create a relationship between the
+characteristics of a customer and the class of products which are interesting to that
+customer. Then a seller will be able to place customer-speciﬁc advertisements. This
+is demonstrated in a telling way at www.amazon.com, where the customer is rec-
+ommended products which are similar to those seen in the previous visit. In many
+areas of advertisement and marketing, as well as in customer relationship man-
+agement (CRM), data mining techniques are coming into use. Whenever large
+amounts of data are available, one can attempt to use these data for the analysis of
+customer preferences in order to show customer-speciﬁc advertisements. The
+emerging ﬁeld of preference learning is dedicated to this purpose.
+
+   The process of acquiring knowledge from data, as well as its representation
+   and application, is called data mining. The methods used are usually taken
+   from statistics or machine learning and should be applicable to very large
+   amounts of data at reasonable cost.
+
+   In the context of acquiring information, for example on the Internet or in an
+intranet, text mining plays an increasingly important role. Typical tasks include
+ﬁnding similar text in a search engine or the classiﬁcation of texts, which for
+example is applied in spam ﬁlters for email. In Sect. 8.7.1 we will introduce the
+widespread naive Bayes algorithm for the classiﬁcation of text. A relatively new
+challenge for data mining is the extraction of structural, static, and dynamic
+information from graph structures such as social networks, trafﬁc networks, or
+Internet trafﬁc.
+    Because the two described tasks of machine learning and data mining are for-
+mally very similar, the basic methods used in both areas are for the most part
+identical. Therefore in the description of the learning algorithms, no distinction will
+be made between machine learning and data mining.
+    Because of the huge commercial impact of data mining techniques, there are
+now many sophisticated optimizations and a whole line of powerful data mining
+systems, which offer a large palette of convenient tools for the extraction of
+knowledge from data. Such a system is introduced in Sect. 8.10.
+
+
+
+8.1    Data Analysis
+
+Statistics provides a number of ways to describe data with simple parameters. From
+these we choose a few which are especially important for the analysis of training
+data and test these on a subset of the LEXMED data from Sect. 7.3. In this example
+dataset, the symptoms x1,…, x15 of N = 473 patients, concisely described in
+
+
+[PAGE 194]
+8.1 Data Analysis                                                                             181
+
+Table 8.2 Description of        Var. num.           Description                      Values
+variables x1, … , x16.
+A slightly different             1                  Age                              Continuous
+formalization was used in        2                  Sex (1 = male, 2 = female)       1, 2
+Table 7.2 on page 147            3                  Pain quadrant 1                  0, 1
+                                 4                  Pain quadrant 2                  0, 1
+                                 5                  Pain quadrant 3                  0, 1
+                                 6                  Pain quadrant 4                  0, 1
+                                 7                  Local muscular guarding          0, 1
+                                 8                  Generalized muscular guarding    0, 1
+                                 9                  Rebound tenderness               0, 1
+                                10                  Pain on tapping                  0, 1
+                                11                  Pain during rectal examination   0, 1
+                                12                  Axial temperature                Continuous
+                                13                  Rectal temperature               Continuous
+                                14                  Leukocytes                       Continuous
+                                15                  Diabetes mellitus                0, 1
+                                16                  Appendicitis                     0, 1
+
+
+Table 8.2 on page 181, as well as the class label—that is, the diagnosis (appen-
+dicitis positive/negative)—are listed. Patient number one, for example, is described
+by the vector
+
+              x1 ¼ ð26; 1; 0; 0; 1; 0; 1; 0; 1; 1; 0; 37:9; 38:8; 23100; 0; 1Þ
+
+and patient number two by
+
+               x2 ¼ ð17; 2; 0; 0; 1; 0; 1; 0; 1; 1; 0; 36:9; 37:4; 8100; 0; 0Þ
+
+Patient number two has the leukocyte value x214 ¼ 8100.
+   For each variable xi, its average xi is deﬁned as
+
+                                                     N
+                                                  1X
+                                         xi :¼        xp
+                                                  N p¼1 i
+
+and the standard deviation si as a measure of its average deviation from the average
+value as
+                                    vﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                    u
+                                    u 1             N
+                                                  X p
+                              si :¼ t                   ðx          xi Þ2 :
+                                      N 1 p¼1 i
+
+The question of whether two variables xi and xj are statistically dependent (correlated)
+is important for the analysis of multidimensional data. For example, the covariance
+
+
+[PAGE 195]
+182                                                                                           8      Machine Learning and Data Mining
+
+Table 8.3 Correlation matrix for the 16 appendicitis variables measured in 473 cases
+       1.      −0.009     0.14      0.037    −0.096   0.12      0.018    0.051     −0.034   −0.041    0.034    0.037    0.05    −0.037    0.37      0.012
+      −0.009    1.       −0.0074   −0.019    −0.06    0.063    −0.17     0.0084    −0.17    −0.14    −0.13    −0.017   −0.034   −0.14     0.045    −0.2
+       0.14    −0.0074    1.        0.55     −0.091   0.24      0.13     0.24       0.045    0.18     0.028    0.02     0.045    0.03     0.11      0.045
+       0.037   −0.019     0.55      1.       −0.24    0.33      0.051    0.25       0.074    0.19     0.087    0.11     0.12     0.11     0.14     −0.0091
+      −0.096   −0.06     −0.091    −0.24      1.      0.059     0.14     0.034      0.14     0.049    0.057    0.064    0.058    0.11     0.017     0.14
+       0.12     0.063     0.24      0.33      0.059   1.        0.071    0.19       0.086    0.15     0.048    0.11     0.12     0.063    0.21      0.053
+       0.018   −0.17      0.13      0.051     0.14    0.071     1.       0.16       0.4      0.28     0.2      0.24     0.36     0.29    −0.0001    0.33
+       0.051    0.0084    0.24      0.25      0.034   0.19      0.16     1.         0.17     0.23     0.24     0.19     0.24     0.27     0.083     0.084
+      −0.034   −0.17      0.045     0.074     0.14    0.086     0.4      0.17       1.       0.53     0.25     0.19     0.27     0.27     0.026     0.38
+      −0.041   −0.14      0.18      0.19      0.049   0.15      0.28     0.23       0.53     1.       0.24     0.15     0.19     0.23     0.02      0.32
+       0.034   −0.13      0.028     0.087     0.057   0.048     0.2      0.24       0.25     0.24     1.       0.17     0.17     0.22     0.098     0.17
+       0.037   −0.017     0.02      0.11      0.064   0.11      0.24     0.19       0.19     0.15     0.17     1.       0.72     0.26     0.035     0.15
+       0.05    −0.034     0.045     0.12      0.058   0.12      0.36     0.24       0.27     0.19     0.17     0.72     1.       0.38     0.044     0.21
+      −0.037   −0.14      0.03      0.11      0.11    0.063     0.29     0.27       0.27     0.23     0.22     0.26     0.38     1.       0.051     0.44
+       0.37     0.045     0.11      0.14      0.017   0.21     −0.0001   0.083      0.026    0.02     0.098    0.035    0.044    0.051    1.       −0.0055
+       0.012   −0.2       0.045    −0.0091    0.14    0.053     0.33     0.084      0.38     0.32     0.17     0.15     0.21     0.44    −0.0055    1.
+
+
+
+
+                                                                         N
+                                                               1         X
+                                              ri j ¼                             ðx pi      xi Þðx pj        xj Þ
+                                                           N           1 p¼1
+
+gives information about this. In this sum, the summand returns a positive entry for
+the pth data vector exactly when the deviations of the ith and jth components from
+the average both have the same sign. If they have different signs, then the entry is
+negative. Therefore the covariance r12,13 of the two different fever values should be
+quite clearly positive.
+   However, the covariance also depends on the absolute value of the variables,
+which makes comparison of the values difﬁcult. To be able to compare the degree
+of dependence in the case of multiple variables, we therefore deﬁne the correlation
+coefﬁcient
+                                                                                     rij
+                                                                        Ki j ¼
+                                                                                   si  sj
+
+for two values xi and xj, which is nothing but a normalized covariance. The matrix
+K of all correlation coefﬁcients contains values between −1 and 1, is symmetric, and
+all of its diagonal elements have the value 1. The correlation matrix for all 16
+variables is given in Table 8.3.
+    This matrix becomes somewhat more readable when we represent it as a density
+plot. Instead of the numerical values, the matrix elements in Fig. 8.6 on page 183
+are ﬁlled with gray values. In the right diagram, the absolute values are shown.
+Thus we can very quickly see which variables display a weak or strong dependence.
+We can see, for example, that the variables 7, 9, 10 and 14 show the strongest
+correlation with the class variable appendicitis and therefore are more important for
+the diagnosis than the other variable. We also see, however, that the variables 9 and
+10 are strongly correlated. This could mean that one of these two values is
+potentially sufﬁcient for the diagnosis.
+
+
+[PAGE 196]
+8.2 The Perceptron, a Linear Classifier                                                         183
+
+
+
+
+Fig. 8.6 The correlation matrix as a frequency graph. In the left diagram, dark stands for negative
+and light for positive. In the right image the absolute values were listed. Here black means Kij  0
+(uncorrelated) and white |Kij |  1 (strongly correlated)
+
+
+Fig. 8.7 A linearly separable
+two dimensional data set.
+The equation for the
+dividing straight line is
+a1x1 þ a2x2 ¼ 1
+
+
+
+
+8.2     The Perceptron, a Linear Classifier
+
+In the apple sorting classiﬁcation example, a curved dividing line is drawn between
+the two classes in Fig. 8.3 on page 177. A simpler case is shown in Fig. 8.7. Here
+the two-dimensional training examples can be separated by a straight line. We call
+such a set of training data linearly separable. In n dimensions a hyperplane is
+needed for the separation. This represents a linear subspace of dimension n − 1.
+   Because every (n − 1)-dimensional hyperplane in ℝn can be described by an
+equation
+                                          n
+                                          X
+                                                 ai x i ¼ h
+                                           i¼1
+
+
+it makes sense to deﬁne linear separability as follows.
+
+
+[PAGE 197]
+184                                                      8     Machine Learning and Data Mining
+
+
+
+
+Fig. 8.8 The boolean function AND is linearly separable, but XOR is not ( ¼
+                                                                          ^ true,             ¼
+                                                                                              ^ false)
+
+
+
+   Deﬁnition 8.2 Two sets M1  ℝn and M2  ℝn are called linearly separable
+   if real numbers a1, …, an, h exist with
+        n
+        X                                               n
+                                                        X
+               ai x i [ h   for all x 2 M1      and           ai x i  h   for all x 2 M2 :
+         i¼1                                            i¼1
+
+
+   The value h is denoted the threshold.
+
+
+    In Fig. 8.8 we see that the AND function is linearly separable, but the XOR
+function is not. For AND, for example, the line −x1 + 3/2 separates true and false
+interpretations of the formula x1 ^ x2. In contrast, the XOR function does not have a
+straight line of separation. Clearly the XOR function has a more complex structure
+than the AND function in this regard.
+    With the perceptron, we present a very simple learning algorithm which can
+separate linearly separable sets.
+
+
+   Deﬁnition 8.3 Let w = (w1, … , wn ) 2 ℝn be a weight vector and x 2 ℝn an
+   input vector. A perceptron represents a function P: ℝn !{0, 1} which cor-
+   responds to the following rule:
+                                                       Pn
+                                         1   if w x ¼    i¼1 wi xi [ 0;
+                            PðxÞ ¼
+                                         0   else.
+
+
+
+   The perceptron [Ros58, MP69] is a very simple classiﬁcation algorithm. It is
+equivalent to a two-layer neural network with activation by a threshold function,
+shown in Fig. 8.9 on page 185. As shown in Chap. 9, each node in the network
+represents a neuron, and every edge a synapse. For now, however, we will only view
+
+
+[PAGE 198]
+8.2 The Perceptron, a Linear Classifier                                              185
+
+Fig. 8.9 Graphical
+representation of a perceptron
+as a two-layer neural network
+
+
+
+
+the perceptron as a learning agent, that is, as a mathematical function which maps a
+feature vector to a function value.P   Here the input variables xi are denoted features.
+    As we can see in the formula ni¼1 wi xi [ 0, all points x above the hyperplane
+Pn
+   i¼1 wi xi ¼ 0 are classiﬁed as positive ðPðxÞ ¼ 1Þ, and all others as negative
+PðxÞ ¼ 0. The separating hyperplane goes through the origin because h ¼ 0. We
+will use a little trick to show that the absence of an arbitrary threshold represents no
+restriction of power. First, however, we want to introduce a simple learning algo-
+rithm for the perceptron.
+
+
+8.2.1 The Learning Rule
+
+With the notation Mþ and M for the sets of positive and negative training patterns
+respectively, the perceptron learning rule reads [MP69]
+
+
+                     P ERCEPTRON L EARNING [M+, M− ]
+                     w = arbitrary vector of real numbers
+                     Repeat
+                        For all x ∈ M+
+                           If w x ≤ 0 Then w = w + x
+                        For all x ∈ M−
+                           If w x > 0 Then w = w − x
+                     Until all x ∈ M+ ∪ M− are correctly classified
+
+
+   The perceptron should output the value 1 for all x 2 M+. By Deﬁnition 8.3 on
+page 184 this is true when w x > 0. If this is not the case then x is added to the weight
+vector w, whereby the weight vector is changed in exactly the right direction. We see
+this when we apply the perceptron to the changed vector w þ x because
+
+                                 ðw þ xÞ  x ¼ w x þ x2 :
+
+If this step is repeated often enough, then at some point the value w x will become
+positive, as it should be. Analogously, we see that, for negative training data, the
+perceptron calculates an ever smaller value
+
+
+[PAGE 199]
+186                                                       8   Machine Learning and Data Mining
+
+
+                                    ðw     xÞ  x ¼ w x       x2
+
+which at some point becomes negative.2
+Example 8.2 A perceptron is to be trained on the sets M+ ¼ {(0, 1.8), (2, 0.6)} and
+M− ¼ {(−1.2, 1.4), (0.4, −1)}. w ¼ (1, 1) was used as an initial weight vector. The
+training data and the line deﬁned by the weight vector w x ¼ x1 þ x2 ¼ 0 are shown
+in Fig. 8.10 on page 187 in the ﬁrst picture in the top row. In addition, the weight
+vector is drawn as a dashed line. Because w x ¼ 0, this is orthogonal to the line.
+    In the ﬁrst iteration through the loop of the learning algorithm, the only falsely
+classiﬁed training example is (−1.2, 1.4) because
+                                                
+                                                1
+                               ð 1:2; 1:4Þ        ¼ 0:2 [ 0:
+                                                1
+
+This results in w ¼ (1, 1) − (−1.2, 1.4) ¼ (2.2, −0.4), as drawn in the second image in
+the top row in Fig. 8.10 on page 187. The other images show how, after a total of ﬁve
+changes, the dividing line lies between the two classes. The perceptron thus classiﬁes
+all data correctly. We clearly see in the example that every incorrectly classiﬁed data
+point from M+ “pulls” the weight vector w in its direction and every incorrectly
+classiﬁed point from M− “pushes” the weight vector in the opposite direction.
+
+   It has been shown [MP69] that the perceptron always converges for linearly
+separable data. We have
+
+
+    Theorem 8.1 Let classes M+ and M− be linearly separable by a hyperplane
+    w x ¼ 0. Then PERCEPTRONLEARNING converges for every initialization of the
+    vector w. The perceptron P with the weight vector so calculated divides the
+    classes M+ and M−, that is:
+
+                                   PðxÞ ¼ 1      , x 2 Mþ
+
+    and
+
+                                   PðxÞ ¼ 0 ,          x2M :
+
+
+
+   As we can clearly see in Example 8.2, perceptrons as deﬁned above cannot
+divide arbitrary linearly separable sets, rather only those which are divisible by a
+line through the origin, or in ℝn by a hyperplane
+                                                P through the origin, because the
+constant term h is missing from the equation ni¼1 wi xi ¼ 0.
+
+2
+ Caution! This is not a proof of convergence for the perceptron learning rule. It only shows that the
+perceptron converges when the training dataset consists of a single example.
+
+
+[PAGE 200]
+8.2 The Perceptron, a Linear Classifier                                                        187
+
+
+
+
+Fig. 8.10 Application of the perceptron learning rule to two positive (•) and two negative ( ) data
+points. The solid line shows the current dividing line w x ¼ 0. The orthogonal dashed line is the
+weight vector w and the second dashed line the change vector Dw ¼ x or Dw ¼ x to be added,
+which is calculated from the currently active data point surrounded in light green
+
+
+  With the following trick we can generate the constant term. We hold the last
+component xn of the input vector x constant and set it to the value 1. Now the
+weight wn ¼: −h works like a threshold because
+
+                   n
+                   X                n 1
+                                    X                             n 1
+                                                                  X
+                          wi xi ¼         wi xi    h[0       ,           wi xi [ h:
+                    i¼1             i¼1                            i¼1
+
+
+Such a constant value xn ¼ 1 in the input is called a bias unit. Because the
+associated weight causes a constant shift of the hyperplane, the term “bias” ﬁts well.
+   In the application of the perceptron learning algorithm, a bit with the constant
+value 1 is appended to the training data vector. We observe that the weight wn , or
+the threshold h, is learned during the learning process.
+   Now it has been shown that a perceptron Ph: ℝn−1! {0, 1}
+                                                             Pn 1
+                                                       1   if i¼1  wi xi [ h;
+                       Ph ðx1 ; . . . ; xn 1 Þ ¼                                            ð8:1Þ
+                                                       0   else
+
+with an arbitrary threshold can be simulated by a perceptron P: ℝn ! {0, 1} with
+the threshold 0. If we compare (8.1) with the deﬁnition of linearly separable, then
+we see that both statements are equivalent. In summary, we have shown that:

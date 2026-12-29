@@ -1,0 +1,345 @@
+[PAGE 177]
+        never perfectly accurate, and the laboratory tells you that when you are ill, the test
+        is positive in 99 percent of the cases, whereas when you are healthy, the test will
+        be negative in 99 percent of the cases.
+
+        Now, using these figures, you immediately believe that you’re certainly ill, given
+        the high percentage of positive tests when a person is ill (99 percent). However,
+        the reality is quite different. In this case, the figures to plug into the Bayes’ theo-
+        rem are as follows:
+
+
+         »» 0.99 as P(E|B)
+         »» 0.01 as P(B)
+         »» 0.01 * 0.99 + 0.99 *0.01 = 0.0198 as P(E)
+        The calculations are then 0.01*0.99 / 0.0198 = 0.5, which corresponds to just a
+        50 percent probability that you’re ill. In the end, your chances of not being ill are
+        more than you expected. You may wonder how this is possible. The fact is that the
+        number of people seeing a positive response from the test is as follows:
+
+
+         »» Who is ill and gets the correct answer from the test: This group is the true
+             positives, and it amounts to 99 percent of the 1 percent of the population who
+             gets the illness.
+
+         »» Who isn’t ill and gets the wrong answer from the test: This group is the
+             1 percent of the 99 percent of the population who gets a positive response
+             even though they aren’t ill. Again, this is a multiplication of 99 percent and
+             1 percent. This group corresponds to the false positives.
+
+
+        If you look at the problem using this perspective, it becomes evident why, when
+        limiting the context to people who get a positive response to the test, the proba-
+        bility of being in the group of the true positives is the same as that of being in the
+        false positives.
+
+
+
+
+Describing the Use of Statistics
+        As a concluding topic related to probability, it’s important to skim through some
+        basic statistical concepts related to probability and statistics and understand how
+        they can better help you describe the information used by machine learning algo-
+        rithms. Previous sections discuss probability in ways that come in handy because
+        sampling, statistical distributions, and statistical descriptive measures are all, in
+        one way or another, based on concepts of probability.
+
+
+
+
+                   CHAPTER 9 Demystifying the Math Behind Machine Learning                    163
+
+
+[PAGE 178]
+               Here, the matter is not simply about how to describe an event by counting its
+               occurrences; it’s about describing an event without counting all the times it occurs
+               in a reliable way. For example, if you want an algorithm to learn how to detect a
+               disease or criminal intent, you have to face the fact that you can’t create a matrix
+               comprising all the occurrences of the disease or the crime, so the information that
+               you’ll elaborate will be necessarily partial. Moreover, if you measure something in
+               the real world, you often don’t get the exact measurements because of some error
+               in the procedure, imprecision in the instrument you use, or simply because of a
+               random nuisance disturbing the process of recording the measure. A simple mea-
+               sure such as your weight, for example, will differ every time you get on the scale,
+               slightly oscillating around what you believe to be your true weight. If you were
+               take this measurement on a larger scale, such as by weighing all the people who
+               live in your city on one huge scale, you could get a picture of how difficult it is to
+               measure accurately (because error occurs) and completely (because it is difficult
+               to measure everything).
+
+               Having partial information, especially if what you want to describe is quite com-
+               plex and variegated, isn’t a completely negative condition, because you can use
+               smaller matrices, thereby implying fewer computations. Sometimes you can’t
+               even get a sample of what you want to describe and learn for certain problems,
+               because the event is complex and has a great variety of features. As another exam-
+               ple, consider learning how to determine sentiment from a text taken from Inter-
+               net, such as from Twitter tweets. Apart from retweets, you’re unlikely to see an
+               identical tweet (expressing the same sentiment using precisely the same words for
+               precisely the same topic) by another person in a lifetime. You may happen to see
+               something somehow similar, but never identical. Therefore, it’s impossible to
+               know in advance all the possible tweets that associate certain words to sentiments.
+               In short, you have to use a sample and derive general rules from a partial set.
+
+               Even given such practical restrictions and the impossibility of getting all the pos-
+               sible data, you can still grasp what you want to describe and learn from it. Sam-
+               pling is a part of the statistical practice. When using samples, you choose your
+               examples according to certain criteria. When done carefully, you have a certain
+               probability that your partial view resembles the global view well.
+
+               In statistics, population refers to all the events and objects you want to measure,
+               and a sample is a part of it chosen by certain criteria. Using random sampling,
+               which is picking the events or objects to represent randomly, helps create a set of
+               examples for machine learning to learn as it would learn from all the possible
+               examples. The sample works because the value distributions in the sample are
+               similar to those in population, and that’s enough.
+
+
+
+
+164   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 179]
+Random sampling isn’t the only possible approach. You can also apply stratified
+sampling, through which you can control some aspects of the random sample in
+order to avoid picking too many or too few events of a certain kind. After all, ran-
+dom is random, and you have no absolute assurance of always replicating the
+exact distribution of the population.
+
+A distribution is a statistical formulation describing how to observe an event or a
+measure by telling you the probability of witnessing a certain value. Distributions
+are described in mathematical formula (a topic not covered in the book) and can
+be graphically described using charts such as histograms or distribution plots. The
+information you put into your matrix has a distribution, and you may find that
+distributions of different features are related. A distribution naturally implies a
+variation, and, when dealing with numeric values, it is important to figure out a
+center of variation, which is often the statistical mean, calculated by summing all
+your values and dividing the sum by the number of values you considered.
+
+The mean is a descriptive measure, telling you the value to expect the most, con-
+sidering all the possible cases. The mean is best suited for a symmetrical and bell-
+haped distribution (so that when values are above the mean, the distribution is
+similarly shaped as for the values below). A famous distribution, the normal or
+Gaussian distribution, is shaped just like that, but in the real world, you can also
+find many skewed distributions that have extreme values only on one side of the
+distribution, thereby influencing the mean too much.
+
+The median is a measure that takes the value in the middle after you order all your
+observations from the smallest to the largest. Being based on the value order, the
+median is insensible to values in the distribution and can represent a fairer
+descriptor than the average in certain cases.The significance of the mean and
+median descriptors is that they describe a value in the distribution around which
+there is a variation, and machine learning algorithms do care about such varia-
+tion. Most people call the variation a variance. Because variance is a squared num-
+ber, there is also a root equivalent, termed the standard deviation. Machine learning
+takes into account the variance in every single variable (univariate distributions)
+and in all features together (multivariate distributions) to determine how such
+variation impacts the response.
+
+In other words, statistics matter in machine learning because they convey the idea
+that features have a distribution. Distribution implies variation, and variation is
+like a quantification of information — the more variance in your features, the
+more information that can be matched to the response in order to draw a rule
+from certain types of information to certain responses. You can then use statistics
+to assess the quality of your feature matrix and even leverage statistical measures
+to build effective machine learning algorithms, as discussed later in the book,
+where matrix operations, sampling from distributions, statistics, and probability
+all contribute to solutions and have computers effectively learn from data.
+
+
+          CHAPTER 9 Demystifying the Math Behind Machine Learning               165
+
+
+[PAGE 180]
+
+
+[PAGE 181]
+                                           IN THIS CHAPTER
+
+                                           Understanding how machine
+                                           learning works under the hood
+
+                                           Recognizing the different parts of a
+                                           learning process
+
+                                           Defining the most common error
+                                           functions
+
+                                           Deciding which error function is the
+                                           best for your problem
+
+                                           Glancing at the steps in machine
+                                           learning optimization when using
+                                           gradient descent
+
+                                           Distinguishing between batch,
+                                           mini-batch, and online learning
+
+
+
+
+Chapter 10
+Descending the
+Right Curve
+     M
+                achine learning may appear as a kind of magic trick to any newcomer to
+                the discipline — something to expect from any application of advanced
+                scientific discovery, as Arthur C. Clarke, the futurist and author of popu-
+     lar sci-fi stories (one of which became the landmark movie 2001: A Space Odyssey),
+     expressed by his third law, stating, “any sufficiently advanced technology is indistin-
+     guishable from magic.” However, machine learning isn’t magic at all. It’s the appli-
+     cation of mathematical formulations to how we view the human learning process.
+
+     Expecting that the world itself is a representation of mathematical and statistical
+     formulations, machine learning algorithms strive to learn about such formula-
+     tions by tracking them back from a limited number of observations. Just as you
+     don’t need to see all the trees in the world to learn to recognize one (because
+
+
+
+
+                                      CHAPTER 10 Descending the Right Curve            167
+
+
+[PAGE 182]
+               humans can understand the distinguishing characteristics of trees), so machine
+               learning algorithms can use the computational power of computers and the wide
+               availability of data about everything to learn how to solve a large number of
+               important and useful problems.
+
+               Although machine learning is inherently complex, humans devised it, and in its
+               initial inception, it simply started mimicking the way we learn from the world. We
+               can express simple data problems and basic learning algorithms based on how a
+               child perceives and understands the world, or solve a challenging learning prob-
+               lem by using the analogy of descending from the top of a mountain by taking the
+               right slope. This chapter helps you understand machine learning as a technology
+               rather than as magic. To that end, the following sections offer some basic theory
+               and then delve into some simple problems that demonstrate the theory.
+
+
+
+
+Interpreting Learning As Optimization
+               Learning comes in many different flavors, depending on the algorithm and its
+               objectives. You can divide machine learning algorithms into three main groups
+               based on their purpose:
+
+
+                »» Supervised learning
+                »» Unsupervised learning
+                »» Reinforcement learning
+
+
+               Supervised learning
+               Supervised learning occurs when an algorithm learns from example data and asso-
+               ciated target responses that can consist of numeric values or string labels, such as
+               classes or tags, in order to later predict the correct response when posed with new
+               examples. The supervised approach is indeed similar to human learning under the
+               supervision of a teacher. The teacher provides good examples for the student to
+               memorize, and the student then derives general rules from these specific exam-
+               ples. You need to distinguish between regression problems, whose target is a
+               numeric value, and classification problems, whose target is a qualitative variable,
+               such as a class or a tag. Referring to the examples used in the book, a regression
+               task determines the average prices of houses in the Boston area, and a classifica-
+               tion tasks distinguishes between kinds of iris flowers based on their sepal and
+               petal measures.
+
+
+
+
+168   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 183]
+Unsupervised learning
+Unsupervised learning occurs when an algorithm learns from plain examples with-
+out any associated response, leaving to the algorithm to determine the data pat-
+terns on its own. This type of algorithm tends to restructure the data into
+something else, such as new features that may represent a class or a new series of
+uncorrelated values. They are quite useful in providing humans with insights into
+the meaning of data and new useful inputs to supervised machine learning algo-
+rithms. As a kind of learning, it resembles the methods humans use to figure out
+that certain objects or events are from the same class, such as by observing the
+degree of similarity between objects. Some recommendation systems that you find
+on the web in the form of marketing automation are based on this type of learn-
+ing. The marketing automation algorithm derives its suggestions from what
+you’ve bought in the past. The recommendations are based on an estimation of
+what group of customers you resemble the most and then inferring your likely
+preferences based on that group.
+
+
+
+Reinforcement learning
+Reinforcement learning occurs when you present the algorithm with examples that
+lack labels, as in unsupervised learning. However, you can accompany an example
+with positive or negative feedback according to the solution the algorithm pro-
+poses. Reinforcement learning is connected to applications for which the algo-
+rithm must make decisions (so the product is prescriptive, not just descriptive, as
+in unsupervised learning), and the decisions bear consequences. In the human
+world, it is just like learning by trial and error. Errors help you learn because they
+have a penalty added (cost, loss of time, regret, pain, and so on), teaching you that
+a certain course of action is less likely to succeed than others. An interesting
+example of reinforcement learning occurs when computers learn to play video
+games by themselves. In this case, an application presents the algorithm with
+examples of specific situations, such as having the gamer stuck in a maze while
+avoiding an enemy. The application lets the algorithm know the outcome of
+actions it takes, and learning occurs while trying to avoid what it discovers to be
+dangerous and to pursue survival. You can have a look at how the company Google
+DeepMind has created a reinforcement learning program that plays old Atari’s
+videogames at https://www.youtube.com/watch?v=V1eYniJ0Rnk. When watch-
+ing the video, notice how the program is initially clumsy and unskilled but steadily
+improves with training until it becomes a champion.
+
+
+
+
+                                CHAPTER 10 Descending the Right Curve            169
+
+
+[PAGE 184]
+               The learning process
+               Even though supervised learning is the most popular and frequently used of the
+               three types, all machine learning algorithms respond to the same logic. The
+               central idea is that you can represent reality using a mathematical function that
+               the algorithm doesn’t know in advance but can guess after having seen some
+               data. You can express reality and all its challenging complexity in terms of
+               unknown mathematical functions that machine learning algorithms find and
+               make advantageous. This concept is the core idea for all kinds of machine learn-
+               ing algorithms. To create clear examples, this chapter focuses on supervised
+               classification as the most emblematic of all the learning types and provides
+               explanations of its inner functioning that you can extend later to other types of
+               learning approaches.
+
+               The objective of a supervised classifier is to assign a class to an example after hav-
+               ing examined some characteristics of the example itself. Such characteristics are
+               called features, and they can be both quantitative (numeric values) or qualitative
+               (string labels). To assign classes correctly, the classifier must first examine a cer-
+               tain number of known examples closely (examples that already have a class
+               assigned to them), each one accompanied by the same kinds of features as the
+               examples that don’t have classes. The training phase involves observation of
+               many examples by the classifier that helps it learn so that it can provide an answer
+               in terms of a class when it sees an example without a class later.
+
+               To give an idea of what happens in the training process, imagine a child learning
+               to distinguish trees from other objects. Before the child can do so in an indepen-
+               dent fashion, a teacher presents the child with a certain number of tree images,
+               complete with all the facts that make a tree distinguishable from other objects of
+               the world. Such facts could be features such as its material (wood), its parts (trunk,
+               branches, leaves or needles, roots), and location (planted into the soil). The child
+               produces an idea of what a tree looks like by contrasting the display of tree fea-
+               tures with the images of other different objects, such as pieces of furniture that
+               are made of wood but do not share other characteristics with a tree.
+
+               A machine learning classifier works the same. It builds its cognitive capabilities by
+               creating a mathematical formulation that includes all the given features in a way
+               that creates a function that can distinguish one class from another. Pretend that a
+               mathematical formulation, also called target function, exists to express the charac-
+               teristics of a tree. In such a case, a machine learning classifier can look for its
+               representation as a replica or as an approximation (a different function that works
+               alike). Being able to express such mathematical formulation is the representation
+               capability of the classifier.
+
+
+
+
+170   PART 3 Getting Started with the Math Basics

@@ -1,0 +1,470 @@
+[PAGE 409]
+Searching for the Best Hyper-Parameters
+       Most algorithms perform fairly well out of the box using the default parameter
+       settings. However, you can always achieve better results by testing different
+       hyper-parameters. All you have to do is to create a grid search among possible
+       values that your parameters can take and evaluate the results using the right error
+       or score metric. The search takes time, but it can improve your results (not drasti-
+       cally, but significantly).
+
+       When a search takes too long to complete, you can often achieve the same results
+       by working on a sample of your original data. Fewer examples chosen at random
+       require fewer computations, but they usually hint at the same solution. Another
+       trick that can save time and effort is to do a randomized search (see Chapter 11, in
+       the “Exploring the space of hyper-parameters” section, which also compares grid
+       search to random search), thus limiting the number of hyper-parameter combi-
+       nations to test.
+
+
+
+
+Testing Multiple Models
+       The no-free-lunch theorem should always be an inspiration for you, reminding
+       you not to fall in love with certain learning approaches just because they brought
+       interesting results in the past. As a good practice, test multiple models, starting
+       with the basic ones — the models that have more bias than variance. You should
+       always favor simple solutions over complex ones. You may discover that a simple
+       solution performs better. For example, you may want to keep things simple and use
+       a linear model instead of a more sophisticated, tree-based ensemble of models.
+
+       Representing the performance of different models using the same chart is helpful
+       before choosing the best one to solve your problem. You can place models used to
+       predict consumer behavior, such as a response to a commercial offer, in special
+       gain charts and lift charts. These charts show how your model performs by parti-
+       tioning its results into deciles or smaller parts. Because you may be interested
+       only in the consumers who are most likely to respond to your offer, ordering pre-
+       dictions from most to least likely will emphasize how good your models are at
+       predicting the most promising customers. These Quora answers help you see how
+       gain and lift charts work: https://www.quora.com/Whats-Lift-curve and https://
+       www.quora.com/ROC-Curve-and-AUC/Whats-ROC-curve.
+
+       Testing multiple models and introspecting them (understanding which features
+       work better with them) can also provide suggestions as to which features to trans-
+       form for feature creation, or which feature to leave out when you make feature
+       selections.
+
+
+            CHAPTER 23 Ten Ways to Improve Your Machine Learning Models               395
+
+
+[PAGE 410]
+Averaging Models
+              Machine learning involves building many models and creating many different
+              predictions, all with different expected error performances. It may surprise you to
+              know that you can get even better results by averaging the models together. The
+              principle is quite simple: Estimate variance is random, so by averaging many dif-
+              ferent models, you can enhance the signal (the correct prediction) and rule out the
+              noise that will often cancel itself (opposite errors sum to zero).
+
+              Sometimes the results from an algorithm that performs well, mixed with the
+              results from a simpler algorithm that doesn’t work as well, can create better pre-
+              dictions than using a single algorithm. Don’t underestimate contributions deliv-
+              ered from simpler models, such as linear models, when you average their results
+              with the output from more sophisticated algorithms, such as gradient boosting.
+
+              It’s the same principle you seek when applying ensembles of learners, such as tree
+              bagging and boosting ensembles. However, this time you use the technique on
+              complete and heterogeneous models that you prepare for evaluation. In this case, if
+              the result needs to guess a complex target function, different models may catch
+              different parts of that function. Only by averaging results output by different simple
+              and complex models can you approximate a model that you can’t build otherwise.
+
+
+
+
+Stacking Models
+              For the same reasons that averaging works, stacking can also provide you with
+              better performance. In stacking, you build your machine learning models in two
+              (or sometimes even more) stages. Initially this technique predicts multiple results
+              using different algorithms, with all of them learning from the features present in
+              your data. During the second phase, instead of providing features that a new
+              model will learn, you provide that model with the predictions of the other,
+              ­previously trained models.
+
+              Using a two-stage approach is justified when guessing complex target functions.
+              You can approximate them only by using multiple models together and then by
+              combining the result of the multiplication in a smart way. You can use a simple
+              logistic regression or a complex tree ensemble as a second-stage model.
+
+              The Netflix competition provides evidence and a detailed illustration about how
+              heterogeneous models can be stacked together to form more powerful models.
+              However, implementing this solution as a working application can be quite
+              ­cumbersome, as described at https://www.techdirt.com/blog/innovation/
+              articles/20120409/03412518422/why-netflix-never-implemented-algorithm-
+              that-won-netflix-1-million-challenge.shtml.
+
+396   PART 6 The Part of Tens
+
+
+[PAGE 411]
+Applying Feature Engineering
+       If you believe that bias is still affecting your model, you have little choice but to
+       create new features that improve the model’s performance. Every new feature can
+       make guessing the target response easier. For instance, if classes aren’t linearly
+       separable, feature creation is the only way to change a situation that your machine
+       learning algorithm cannot properly deal with.
+
+       Automatic feature creation is possible using polynomial expansion or the support
+       vector machines class of machine learning algorithms. Support vector machines
+       can automatically look for better features in higher-dimensional feature spaces in
+       a way that’s both computationally fast and memory optimal.
+
+       However, nothing can really substitute for your expertise and understanding of
+       the method needed to solve the data problem that the algorithm is trying to learn.
+       You can create features based on your knowledge and ideas of how things work in
+       the world. Humans are still unbeatable in doing so, and machines can’t easily
+       replace them. Feature creation is more art than science, and an undoubtedly
+       human art.
+
+       Feature creation is always the best way to improve the performance of an
+       algorithm — not just when bias is the problem, but also when your model is
+       ­complex and has high variance.
+
+
+
+
+Selecting Features and Examples
+       If estimate variance is high and your algorithm is relying on many features (tree-
+       based algorithms choose features they learn from), you need to prune some fea-
+       tures for better results. In this context, reducing the number of features in your
+       data matrix by picking those with the highest predictive value is advisable.
+
+       When working with linear models, linear support vector machines, or neural net-
+       works, regularization is always an option. Both L1 and L2 can reduce the influence
+       of redundant variables or even remove them from the model (see the “Solving
+       overfitting by using selection” section of Chapter 15). Stability selection leverages
+       the L1 ability to exclude less useful variables. The technique resamples the train-
+       ing data to confirm the exclusion.
+
+       You can learn more about stability selection by viewing the example on the
+       Scikit-learn website: http://scikit-learn.org/stable/auto_examples/linear_
+        model/plot_sparse_recovery.html. In addition, you can practice using the
+       ­RandomizedLogisticRegression and RandomizedLasso Scikit-learn functions in
+       the linear_model module.
+
+            CHAPTER 23 Ten Ways to Improve Your Machine Learning Models                397
+
+
+[PAGE 412]
+              Apart from stability selection, both R and Python offer some recursive greedy
+              algorithms (see http://ieeexplore.ieee.org/xpl/login.jsp?arnumber=1530718,
+              for example) that test whether it’s worth keeping a feature in a model by trying
+              the model when both present and absent. Only features that decrease model errors
+              are kept in the learning process. In Python, you can check the feature_selection
+              module and its recursive selector: http://scikit-learn.org/stable/modules/
+              feature_selection.html#recursive-feature-elimination.
+
+              R provides the same functionality in the rfe function of the caret library (http://
+              www.inside-r.org/packages/cran/caret/docs/rfe), which implements a
+              recursive backward feature selection. This technique removes features from the
+              model one by one, using the complete data matrix until performance starts
+              decreasing (meaning that the algorithm started removing important features).
+
+
+
+
+Looking for More Data
+              After trying all the previous suggestions, you may still have a high variance of
+              predictions to deal with. In this case, your only option is to increase your training
+              set size. Try increasing your sample by providing new data, which could translate
+              into new cases or new features.
+
+              If you want to add more cases, just look to see whether you have similar data at
+              hand. You can often find more data, but it may lack labeling, that is, the response
+              variable. Spending time labeling new data or asking other people to label it for you
+              may prove a great investment. Complex models can improve a lot from additional
+              training examples because adding data makes parameter estimation much more
+              reliable and disambiguates cases in which the machine learning algorithm can’t
+              determine which rule to extract.
+
+              If you want to add new features, locate an open source data source, if possible, to
+              match your data with its entries. Another great way to obtain both new cases and
+              new features is by scraping the data from the web. Often, data is available between
+              different sources or through an application programming interface (API). For
+              instance, Google APIs (https://developers.google.com/apis-explorer/#p/)
+              offer many geographical and business information sources. By scripting a scrap-
+              ing session, you can obtain new data that can put a different perspective on your
+              learning problem. New features help by offering alternative ways to separate your
+              classes, which you do by making the relationship between the response and the
+              predictors more linear and less ambiguous.
+
+
+
+
+398   PART 6 The Part of Tens
+
+
+[PAGE 413]
+Index
+Symbols                                              activation function, 280–281
+                                                     Adaboost, 324–327
+− operator, 113, 114
+                                                     adaptation, machine learning and, 39
+!= operator, 115
+                                                     Adaptive Boosting (Adaboost), 324–327
+* operator, 113
+                                                     AFINN-111 dictionary, 365
+*= operator, 112
+                                                     AI. See artificial intelligence (AI)
+** operator, 113
+                                                     AI winter, 44
+**= operator, 113
+                                                     Air Quality (airquality) dataset, 60
+/ operator, 113, 114
+                                                     algorithms, 23, 30–32. See also specific algorithms
+/= operator, 113
+                                                     Amelia (robot), 12
+// operator, 113
+                                                     AMORE (website), 290
+//= operator, 113
+                                                     Anaconda, 91–99, 109–135
+% operator, 113
+                                                     Analogizers, 29, 32
+%= operator, 113
+                                                     analyzation, machine learning and, 38
++ operator, 113, 114
+                                                     and operator, 115
++= operator, 112
+                                                     androids, 11–12
+< operator, 115
+                                                     animal protection, AI and machine
+<= operator, 115                                         learning for, 18
+> operator, 115                                      anomalous data, delimiting, 232–236
+>= operator, 115                                     Antikythera mechanism (website), 12
+= operator, 112                                      Apache Singa, 139
+−= operator, 112                                     Apache Spark MLlib, 139–140
+== operator, 115, 124                                append() function, 130
+~ operator, 114                                      arguments, 68, 70, 120–123
+& (And) operator, 114                                arithmetic operators, 113–114, 116
+: (colon), 125                                       array() function, 71–72
+{} (curly brackets), 129                             arrays, 71–72, 151
+^ (Exclusive or) operator, 114                       art, behind engineering, 20–21
+<< (Left shift) operator, 114                        artificial intelligence (AI)
+~ (One’s complement) operator, 114                    about, 9–10
+| (Or) operator, 114                                  compared to machine learning, 13
+() (parentheses), 116                                 history of, 12–13
+>> (Right shift) operator, 114                        hype about, 10
+                                                      relationship with machine learning, 19
+
+A                                                     resources on, 11
+                                                      specifications of, 20
+a posteriori, 194
+                                                      uses for, 15–18
+a priori probability, 160, 188, 194
+                                                     as.Date() function, 79
+access control, AI and machine learning for, 17–18
+                                                     as.integer() function, 82
+accuracy measure, 367
+
+
+                                                                                            Index      399
+
+
+[PAGE 414]
+assignment operators, 112–113, 116              Cheat Sheet (website), 4
+assumptions, checking, 241–242                  Chebyshev distance, 240
+Autoencoders (website), 294                     class() function, 65, 67
+automation, AI and machine learning for, 17     classes, multiple, 270–271
+                                                classification
+
+B
+                                                 of images. See image classification
+                                                 software implementations for, 308–309
+backpropagation, 31, 286–289
+                                                 using, 362–368
+Bag of Words (BoW), 351–355
+                                                clause, 125
+bagging, 318, 324–327
+                                                Cloudera Oryx package, 386
+balanced solutions, 188–190
+                                                clusters, locating with distances, 240–244
+Barplot() function, 87                          code repository, 60–62, 101–106
+batch mode, 289
+                                                coding, 63–87, 109–135
+Bayes, Thomas (statistician), 162
+                                                coefficient vector, 201
+Bayes’ theorem, 160–163, 210
+                                                collaborative filtering, 374–375, 378
+Bayesian inference, 29, 31–32
+                                                colnames() function, 70–71, 73
+Beautiful Soup package, 358
+                                                columns, 70–74, 79
+Becker, Rick (programmer), 48
+                                                companion files (website), 4–5
+Beginning Programming with Python For Dummies
+                                                comparison operators, 116
+     (Mueller), 110
+                                                complex analysis, AI and machine learning for, 17
+bias, 184–186, 196–198
+                                                complex data types, 64
+big data, 23–28
+                                                complex number, 111
+binary classification, 201
+                                                Comprehensive R Archive Network (CRAN), 49, 58
+binary response, specifying, 267–270
+                                                compressing data, 230–232
+bitwise operators, 114, 116
+                                                conditional probability, 161, 210
+Blade Runner (film), 11
+                                                conditional statements, 124–128
+Boolean values, 111, 115
+                                                connectionism, 201
+bootstrap aggregation, 318, 324–327
+                                                Connectionists, 29, 31
+bootstrapping, 193, 197, 318
+                                                content-based filtering, 374–375
+Boston dataset, 60
+                                                continue clause, 128
+boxplot, 234
+                                                control, machine learning and, 39
+Breiman, Leo (professor), 318
+                                                ConvNetJS package, 387
+byrow argument, 68
+                                                convolutional networks, 338–339
+                                                core memory, 177
+C                                               corpus, 351
+c() function, 66, 67, 68                        cosine similarity, 375
+Caffe library, 140, 339                         cost functions, 173–174
+caller, 120                                     Create, Read, Update, and Delete (CRUD), 23
+Canopy Express, 92–93                           cross-validation (CV), 191–196, 393–394
+caret package, 195, 398                         CUDA-Convnet package, 386–387
+centroids, 247–251                              current directory, 135
+character data types, 64                        customer service, AI and machine learning for, 17
+charting data, 87                               custom-made kernels, 306
+charToRaw() function, 64–65                     Cutler, Adele (professor), 318
+
+
+
+400       Machine Learning For Dummies
+
+
+[PAGE 415]
+D                                                 distances
+                                                   computing for learning, 239–240
+data. See also big data
+                                                   locating clusters with, 240–244
+ charting, 87
+                                                  distributions, 164, 225–227
+ comparing using Boolean expressions, 115
+                                                  Domingos, Pedro (scientist), 29
+ indexing, 134
+                                                  DoSum() function, 121
+ looking for more, 398
+                                                  draw with repetition, 193
+ organizing using lists, 66–67
+                                                  drop-out, 295
+ preprocessing. See preprocessing data
+                                                  dual formulation, 305
+ splitting, 204–208
+ storing, 128–132
+ types of, 64–65                                  E
+ working with, 148–158                            e1071 package, 387
+data argument, 68, 72                             Eclipse, 143
+data frames, 74–80                                Eigenfaces, 340–343
+data stream, 275                                  Einstein, Albert (scientist), 188
+datasets                                          elements, of matrices, 69–70
+ downloading for Python, 99–108                   elif clause, 125
+ downloading for R, 59–60                         else clause, 125
+ used in this book, 106–108                       email spam detection, 213
+dates, interacting with, 118–119                  engineering, 20–21, 29
+Dean, Jeff (Google employee), 294                 enrichment, machine learning and, 38
+Debian (website), 56                              ensembles
+decision trees                                     about, 315–316
+ about, 204                                        almost random guesses, 324–327
+ ensembles and, 316–323                            boosting smart predictors, 327–329
+ predicting outcomes by splitting data, 204–208    decision trees and, 316–323
+ pruning, 208–209                                  predictors, 329–330
+decision-making, 80–82                            Enthought Canopy Express, 92–93
+Deep Belief Networks (website), 294               environment variables, 135
+deep learning, 44, 293–295                        equality operators, 116, 124
+Deep Mind, 169                                    error function, 173–174
+default directories, 135                          error metric, 394
+default values, 122                               escape character, 129
+delimiting anomalous data, 232–236                Euclidean distance, 239–240, 242, 249, 375
+Descartes, René (philosopher), 12                 evaluation, training and, 33
+deterministic actions, 208                        Evolutionaries, 29, 31
+Dick, Philip K. (author), 11                      example code, 59–62, 99–108
+dictionaries, 130, 134                            examples, selecting, 397–398
+difference() function, 129                        expanding data frames, 79–80
+dim argument, 72                                  expectations, checking, 241–242
+dimnames() function, 68, 72, 73                   exploratory data analysis (EDA), 233
+DisplayMulti() function, 127                      Exploratory Data Analysis (Tukey), 233
+DisplaySum() function, 122                        exponentiation, 116
+
+
+
+                                                                                           Index   401
+
+
+[PAGE 416]
+extend() function, 130                                Google, 28
+Extract, Transform, Load (ETL) model, 143             Google APIs, 398
+                                                      Google Brain project, 294
+                                                      Google TensorFlow, 140
+F                                                     gradient boosting machines (GBM) algorithm,
+faces, recognizing with eigenfaces, 340–343               327–329
+factor() function, 74                                 gradient descent, 174–176, 275, 328–329
+factors, 74–76                                        gradient descent optimization, 260
+features                                              Graphical Processing Units (GPUs), 15
+ creating, 227–229, 397                               ground truth, 219
+ defined, 149
+
+                                                      H
+ outcome of, 271–272
+ selecting, 397–398
+                                                      hardware, role of updated, 39
+ transforming, 298
+                                                      Hastie, Trevor (professor), 273
+feed-forward input, 281–283
+                                                      health care, machine learning in, 37
+files, 61–62
+                                                      heuristics, 242
+Fisher, Ronald (statistician), 245, 283
+                                                      Hinton, Geoffrey (professor), 44, 293
+fixed size trees, 329
+                                                      Hobbes, Thomas (philosopher), 12
+float() command, 117
+                                                      Homebrew, 58
+floating point value, 110
+                                                      humanoid robots, 11
+FNN (website), 253
+                                                      hyper-parameters, 171, 194, 195–196, 308–309, 395
+for loop, 84, 126–127
+                                                      hyperplane, 259
+frameworks, reducing workload with, 139–140
+                                                      hypothesis, 10
+fraud detection, AI and machine learning for, 16–17
+                                                      hypothesis space, 171
+Freund, Yoav (Adaboost developer), 324
+from...import statement, 134
+function() function, 85                               I
+functions. See also specific functions                icons, explained, 3–4
+ about, 119                                           identity operators, 117, 118
+ calling, 121–123                                     if statement, 81, 124–125
+ cost, 173–174                                        if...else statement, 81
+ reusable, 119–120                                    image classification
+ working with, 85                                         about, 333–334
+                                                          extracting visual features, 338–340
+
+G                                                         process of, 343–347
+                                                          recognizing faces with Eigenfaces, 340–343
+gain and lift charts, 395
+                                                          working with sets of images, 334–338
+Gaussian filter, 336
+                                                      image recall, 338
+gbm package (website), 329, 388
+                                                      immutable, 131
+generalization, 183–184
+Gensim package, 388
+                                                      import datetime command, 118
+Geographical Information Systems (GIS), 26
+                                                      import statement, 134–135
+gini impurity, 205, 322
+                                                      imshow() function, 335
+                                                      in operator, 118
+glmnet package, 388–389
+                                                      incorrect sampling, 394
+global variables, 123–124
+
+
+402        Machine Learning For Dummies

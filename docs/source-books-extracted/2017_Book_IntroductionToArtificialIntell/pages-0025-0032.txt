@@ -1,0 +1,381 @@
+[PAGE 25]
+10                                                                     1   Introduction
+
+networks. The success of Bayesian networks stems from their intuitive compre-
+hensibility, the clean semantics of conditional probability, and from the
+centuries-old, mathematically grounded probability theory.
+   The weaknesses of logic, which can only work with two truth values, can be
+solved by fuzzy logic, which pragmatically introduces inﬁnitely many values
+between zero and one. Though even today its theoretical foundation is not totally
+ﬁrm, it is being successfully utilized, especially in control engineering.
+   A much different path led to the successful synthesis of logic and neural net-
+works under the name hybrid systems. For example, neural networks were
+employed to learn heuristics for reduction of the huge combinatorial search space in
+proof discovery [SE90].
+   Methods of decision tree learning from data also work with probabilities.
+Systems like CART, ID3 and C4.5 can quickly and automatically build very
+accurate decision trees which can represent propositional logic concepts and then
+be used as expert systems. Today they are a favorite among machine learning
+techniques (Sect. 8.4).
+   Since about 1990, data mining has developed as a subdiscipline of AI in the area
+of statistical data analysis for extraction of knowledge from large databases. Data
+mining brings no new techniques to AI, rather it introduces the requirement of using
+large databases to gain explicit knowledge. One application with great market
+potential is steering ad campaigns of big businesses based on analysis of many
+millions of purchases by their customers. Typically, machine learning techniques
+such as decision tree learning come into play here.
+
+
+1.2.5 Distributed, Autonomous and Learning Agents
+
+Distributed artiﬁcial intelligence, DAI, has been an active area research since about
+1985. One of its goals is the use of parallel computers to increase the efﬁciency of
+problem solvers. It turned out, however, that because of the high computational
+complexity of most problems, the use of “intelligent” systems is more beneﬁcial
+than parallelization itself.
+   A very different conceptual approach results from the development of autonomous
+software agents and robots that are meant to cooperate like human teams. As with the
+aforementioned Braitenberg vehicles, there are many cases in which an individual
+agent is not capable of solving a problem, even with unlimited resources. Only the
+cooperation of many agents leads to the intelligent behavior or to the solution of a
+problem. An ant colony or a termite colony is capable of erecting buildings of very
+high architectural complexity, despite the fact that no single ant comprehends how the
+whole thing ﬁts together. This is similar to the situation of provisioning bread for a
+large city like New York [RN10]. There is no central planning agency for bread, rather
+there are hundreds of bakers that know their respective areas of the city and bake the
+appropriate amount of bread at those locations.
+   Active skill acquisition by robots is an exciting area of current research. There
+are robots today, for example, that independently learn to walk or to perform
+
+
+[PAGE 26]
+1.2 The History of AI                                                                  11
+
+various motorskills related to soccer (Chap. 10). Cooperative learning of multiple
+robots to solve problems together is still in its infancy.
+
+
+1.2.6 AI Grows Up
+
+The above systems offered by AI today are not a universal recipe, but a workshop
+with a manageable number of tools for very different tasks. Most of these tools are
+well-developed and are available as ﬁnished software libraries, often with conve-
+nient user interfaces. The selection of the right tool and its sensible use in each
+individual case is left to the AI developer or knowledge engineer. Like any other
+artisanship, this requires a solid education, which this book is meant to promote.
+    More than nearly any other science, AI is interdisciplinary, for it draws upon
+interesting discoveries from such diverse ﬁelds as logic, operations research,
+statistics, control engineering, image processing, linguistics, philosophy, psychol-
+ogy, and neurobiology. On top of that, there is the subject area of the particular
+application. To successfully develop an AI project is therefore not always so
+simple, but almost always extremely exciting.
+
+
+1.2.7 The AI Revolution
+
+Around the year 2010 after about 25 years of research on neural networks, scientists
+could start harvesting the fruits of their research. The very powerful deep learning
+networks can for example learn to classify images with very high arruracy. Since
+image classiﬁcation is of crucial importance for all types of smart robots, this initiated
+the AI revolution which in turn leads to smart self-driving cars and service robots.
+
+
+
+1.3    AI and Society
+
+There have been many scientiﬁc books and science ﬁction novels written on all
+aspects of this subject. Due to great advances in AI research, we have been on the
+brink of the age of autonomous robots and the Internet of Things since roughly
+2005. Thus we are increasingly confronted with AI in everyday life. The reader,
+who may soon be working as an AI developer, must also deal with the social impact
+of this work. As an author of a book on AI techniques, I have the crucial task of
+examining this topic. I would like to deal with some particularly important aspects
+of AI which are of great practical relevance for our lives.
+
+
+1.3.1 Does AI Destroy Jobs?
+
+In January 2016, the World Econonic Forum published a study [SS16], frequently
+cited by the German press, predicting that “industry 4.0 ” would destroy over ﬁve
+
+
+[PAGE 27]
+12                                                                             1   Introduction
+
+million jobs in the next ﬁve years. This forecast is hardly surprising because auto-
+mation in factories, ofﬁces, administration, transportation, in the home and in many
+other areas has led to continually more work being done by computers, machines and
+robots. AI has been one of the most important factors in this trend since about 2010.
+    Presumably, the majority of people would gladly leave physically hard, dirty and
+unhealthy jobs and tasks to machines. Thus automation is a complete blessing for
+humanity, assuming it does not result in negative side effects, such as harm to the
+environment. Many of the aforementioned unpleasant jobs can be done faster, more
+precisely, and above all cheaper by machines. This seems almost like a trend
+towards paradise on Earth, where human beings do less and less unpleasant work
+and have correspondingly more time for the good things in life. This seems almost
+like a trend towards paradise on earth. We have to do less and less unpleasant work
+and in turn have more time for the good things in life.4 All the while, we would
+enjoy the same (or potentially even increasing) prosperity, for the economy would
+not employ these machines if they did not markedly raise productivity.
+    Unfortunately we are not on the road to paradise. For several decades, we have
+worked more than 40 hours per week, have been stressed, complained of burnout
+and other sicknesses, and suffered a decline in real wages. How can this be, if
+productivity is continually increasing? Many economists say that the reason for this
+is competitive pressure. In an effort to compete and deliver the lowest priced goods
+to market, companies need to lower production costs and thus lay off workers. This
+results in the aforementioned unemployment. In order to avoid a drop in sales
+volume due to reduced prices, more products need to be manufactured and sold.
+The economy must grow!
+    If the economy continues to grow in a country in which the population is no
+longer growing (as is the case in most modern industrialized countries), each citizen
+must necessarily consume more. For that to happen, new markets must be created,5
+and marketing has the task of convincing us that we want the new products.
+This is—allegedly—the only way to “sustainably” ensure prosperity. Apparently
+there seems to be no escape from this growth/consumption spiral. This has two fatal
+consequences. For one thing, this increase in consumption should make people
+happier, but it is having quite the opposite effect: mental illness is increasing.
+    Even more obvious and, above all, fatal, are economic growth’s effects on our
+living conditions. It is no secret that the earth’s growth limit has long been excee-
+ded [MMZM72, Ran12], and that we are overexploiting nature’s nonrenewable
+resources. We are therefore living at the expense of our children and grandchildren,
+who consequently will have poorer living conditions than we have today. It is also
+known that every additional dollar of economic growth is an additional burden on
+the environment—for example through additional CO2 concentration in the atmo-
+sphere and the resulting climate change [Pae16]. We are destroying our own basis of
+
+4
+ Those of us, such as scientists, computer scientists and engineers, who enjoy it may of course
+continue our work.
+5
+ Many EU and German Ministry of Education and Research funding programs for example require
+that scientists who submit proposals show evidence that their research will open up new markets.
+
+
+[PAGE 28]
+1.3 AI and Society                                                                 13
+
+existence. Thus it is obvious that we should abandon this path of growth for the sake
+of a livable future. But how?
+    Let’s think back to the road to paradise that AI is supposedly preparing for us.
+Apparently, as we practice it, it does not lead to paradise. Understanding this
+problem and ﬁnding the right path is one of the central tasks of today. Because of
+inherent complexities, this problem can not be fully dealt with in an introductory AI
+textbook. However, I would like to provide the reader with a little food for thought.
+    Although productivity is growing steadily in almost all areas of the economy,
+workers are required to work as hard as ever. They do not beneﬁt from the increase
+in productivity. So, we must ask, where do the proﬁts go? Evidently not to the
+people to whom they are owed, i.e. the workers. Instead, part of the proﬁts is spent
+on investment and thus on further growth and the rest is taken by the capital
+owners, while employees work the same hours for declining real wages [Pik14].
+This leads to ever-increasing capital concentration among a few rich individuals and
+private banks, while on the other hand increasing poverty around the world is
+creating political tensions that result in war, expulsion and flight.
+    What is missing is a fair and just distribution of proﬁts. How can this be
+achieved? Politicians and economists are continually trying to optimize our eco-
+nomic system, but politics has not offered a sustainable solution, and too few
+economists are investigating this highly exciting economic question. Obviously the
+attempt to optimize the parameters of our current capitalist economic system has not
+lead to a more equitable distribution of wealth, but to the opposite.
+    This is why economists and ﬁnancial scientists must begin to question the
+system and look for alternatives. We should ask ourselves how to change the rules
+and laws of the economy so that all people proﬁt from increased productivity.
+A growing community of economists and sustainability scientists have offered
+interesting solutions, a few of which I will briefly describe here.
+    Problem Number One is the creation of ﬁat money by the banks. New money—
+which is needed, among other things, to keep our growing economy going—is now
+being created by private banks. This is made possible by the fact that banks have to
+own only a small part, namely the minimum cash reserve ratio, of the money they
+give as loans. In the EU in 2016, the minimum cash reserve ratio is one percent.
+    States then borrow this money from private banks in the form of government
+bonds and thus fall into debt. This is how our current government debt crises have
+developed. This problem can be solved easily by prohibiting creation of money by
+the banks by increasing the minimum cash reserve ratio to 100%. State central banks
+will then get back the monopoly on creating money, and the newly created money
+can be used directly by the state for the purposes of social welfare. It should be
+evident that this simple measure would signiﬁcantly ease the problem of public debt.
+    Further interesting components of such an economic reform could be the
+conversion of the current interest rate system to the so-called natural economic order
+[GP58], and the introduction of the “economy for the common good” [Fel14] and the
+biophysical economy [GK09, Küm11]. The practical implementation of the econ-
+omy for the common good would involve a tax reform, the most important elements
+of which would be the abolition of the income tax and substantially increased value
+
+
+[PAGE 29]
+14                                                                               1   Introduction
+
+added tax on energy and resource consumption. We would thus arrive at a highly
+prosperous, more sustainable human world with less environmental damage and
+more local trade. The reader may study the literature and assess whether the ideas
+quoted here are interesting and, if necessary, help to make the required changes.
+   To conclude this section, I would like to quote the famous physicist Stephen
+Hawking. In a community-driven interview on www.reddit.com he gave the following
+answer to whether he had any thoughts about unemployment caused by automation:
+     If machines produce everything we need, the outcome will depend on how things are
+     distributed. Everyone can enjoy a life of luxurious leisure if the machine-produced
+     wealth is shared, or most people can end up miserably poor if the machine-owners
+     successfully lobby against wealth redistribution. So far, the trend seems to be toward the
+     second option, with technology driving ever-increasing inequality.
+
+   Another Hawking quotation is also ﬁtting. During the same interview,6 to an AI
+professor’s question about which moral ideas he should impart to his students,
+Hawking answered:
+     … Please encourage your students to think not only about how to create AI, but also about
+     how to ensure its beneﬁcial use.
+
+As a consequence we should question the reasonableness of AI applications such as
+the export of intelligent cruise missiles to “allied” Arab states, the deployment of
+humanoid combat robots, etc.
+
+
+1.3.2 AI and Transportation
+
+In the past 130 years, automotive industry engineers have made great strides. In
+Germany, one out of every two people owns their own car. These cars are highly
+reliable. This makes us very mobile and we use this very convenient mobility in work,
+everyday life and leisure. Moreover, we are dependent on it. Today, we can not get by
+without a motor vehicle, especially in rural areas with weak public transportation
+infrastructure, as for instance in Upper Swabia, where the author and his students live.
+    The next stage of increased convenience in road transportation is now imminent.
+In a few years, we will be able to buy electric self-driving cars, i.e. robotic cars,
+which will autonomously bring us to almost any destination. All passengers in the
+robotic car would be able to read, work or sleep during the trip. This is possible on
+public transit already, but passengers in a robotic car would be able to do this at any
+time and on any route.
+    Autonomous vehicles that can operate independently could also travel without
+passengers. This will lead to yet another increase in convenience: robotic taxis. Via a
+smartphone app, we will be able to order the optimal taxi, in terms of size and
+equipment, for any conceivable transportation purpose. We will be able to choose
+whether we want to travel alone in the taxi or whether we are willing to share a ride with
+
+
+6
+https://www.reddit.com/user/Prof-Stephen-Hawking.
+
+
+[PAGE 30]
+1.3 AI and Society                                                                     15
+
+other passengers. We will not need our own car anymore. All associated responsibil-
+ities and expenses, such as refueling, technical service, cleaning, searching for parking,
+buying and selling, garage rent, etc. are void, which saves us money and effort.
+    Besides the immediate gains in comfort and convenience, robotic cars will offer
+other signiﬁcant advantages. For example, according to a McKinsey study [GHZ14],
+we will need far fewer cars and, above all, far fewer parking places in the era of
+self-driving cars, which will lead to an immense reduction in resource consumption.
+According to a Lawrence Berkeley National Laboratory study [GS15], electric
+self-driving cars will cause a 90% reduction in green house emissions per passenger
+mile due to the vehicles’ energy efﬁciency and the optimized ﬁt between the vehicle
+and its purpose. Due to their optimal resource utilization, robotic taxis will be much
+more environmentally friendly than, for example, heavy buses, which often run at
+low capacity, especially in rural areas. Overall, robot taxis will contribute dramati-
+cally to energy savings and thus, among other things, to a signiﬁcant improvement in
+CO2 and climate problems.
+    Passenger safety will be much higher than it is today. Experts currently estimate
+future accident rates between zero and ten percent compared to today. Emotional
+driving (“road rage”), distracted driving and driving under the influence of drugs
+and alcohol will no longer exist.
+    Taxi drivers losing their jobs is often cited as a disadvantage of robotic cars. It is
+almost certain that there will no longer be taxi drivers from about 2030 onwards,
+but that is not necessarily a problem. As explained in the previous section, our
+society just needs to deal with the newly gained productivity properly.
+    In addition to the many advantages mentioned above, robotic cars have two critical
+problems. Firstly, the so-called rebound effect will nullify at least some of the gains in
+resource, energy and time savings. Shorter driving times as well as more comfortable
+and cheaper driving will tempt us to drive more. We can only deal with this problem
+by rethinking our attitude towards consumption and quality of life. Do we have to use
+the entire time saved for more activities? Here we are all invited to critical reflection.
+    Another problem we should take seriously is that the robotic cars will need to be
+networked. In principle, this gives hackers and terrorists the ability to access and
+manipulate the vehicles’ controls through security holes in their network protocols.
+If a hacker manages to do this once, he could repeat the attack on a grand scale,
+potentially bringing entire vehicle fleets to a halt, causing accidents, spying on
+vehicle occupants, or initiating other criminal actions. Here, as in other areas such
+as home automation and the Internet of Things, IT security experts will be needed
+to ensure the highest possible security guarantees using tools of the trade such as
+cryptographic methods. By the way, improved machine learning algorithms will be
+useful in detecting hacking attacks.
+
+
+1.3.3 Service Robotics
+
+In a few years, shortly after self-driving cars, the next bit of consumption bait on the
+shelves of electronics stores will be service robots. Recently the Google subsidiary
+
+
+[PAGE 31]
+16                                                                           1   Introduction
+
+Fig. 1.4 The assistance
+robot Marvin, deployed in the
+AsRoBe research project
+
+
+
+
+Boston Dynamics provided an impressive example in its humanoid robot Atlas.7
+Like the new cars, service robots offer a large gain in comfort and convenience
+which we would probably like to enjoy. One need only imagine such a robot
+dutifully cleaning and scrubbing after a party from night until morning without a
+grumble. Or think of the help that an assistance robot like Marvin, shown in
+Fig. 1.4, could provide to the elderly8 or to people with disabilities [SPR+16].
+   In contrast to the robotic cars, however, these beneﬁts come with costlier
+trade-offs. Completely new markets would be created, more natural resources and
+more energy would be consumed, and it is not even certain that people’s lives
+would be simpliﬁed by the use of service robots in all areas. One of the ﬁrst
+applications for robots like Atlas, developed by Boston Dynamics in contract with
+Google, will probably be military combat.
+   It is therefore all the more important that, before these robots come to market,
+we engage in social discourse on this topic. Science ﬁction ﬁlms, such as
+“Ex Machina” (2015) with its female androids, the chilling “I, Robot” (2004) or the
+humorous “Robot and Frank” (2012), which depicts the pleasant side of a service
+robot as an old man’s helper, can also contribute to such a discussion.
+
+7
+ https://youtu.be/rVlhMGQgDkY.
+8
+ In the coming demographic shift, assistance robots could become important for the elderly and
+thus for our whole society.
+
+
+[PAGE 32]
+1.4 Agents                                                                           17
+
+
+1.4    Agents
+
+Although the term intelligent agents is not new to AI, only in recent years has it
+gained prominence through [RN10], among others. Agent denotes rather generally a
+system that processes information and produces an output from an input. These
+agents may be classiﬁed in many different ways.
+    In classical computer science, software agents are primarily employed
+(Fig. 1.5). In this case the agent consists of a program that calculates a result from
+user input.
+    In robotics, on the other hand, hardware agents (also called autonomous robots)
+are employed, which additionally have sensors and actuators at their disposal
+(Fig. 1.6). The agent can perceive its environment with the sensors. With the
+actuators it carries out actions and changes its environment.
+    With respect to the intelligence of the agent, there is a distinction between reflex
+agents, which only react to input, and agents with memory, which can also include
+the past in their decisions. For example, a driving robot that through its sensors
+knows its exact position (and the time) has no way, as a reflex agent, of determining
+its velocity. If, however, it saves the position, at short, discrete time steps, it can
+thus easily calculate its average velocity in the previous time interval.
+    If a reflex agent is controlled by a deterministic program, it represents a function
+of the set of all inputs to the set of all outputs. An agent with memory, on the other
+hand, is in general not a function. Why? (See Exercise 1.5 on page 21.) Reflex
+agents are sufﬁcient in cases where the problem to be solved involves a Markov
+decision process. This is a process in which only the current state is needed to
+determine the optimal next action (see Chap. 10).
+    A mobile robot which should move from room 112 to room 179 in a building
+takes actions different from those of a robot that should move to room 105. In other
+words, the actions depend on the goal. Such agents are called goal-based.
+
+
+Fig. 1.5 A software agent
+with user interaction
+
+
+
+
+Fig. 1.6 A hardware agent

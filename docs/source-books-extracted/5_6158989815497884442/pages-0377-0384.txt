@@ -1,0 +1,397 @@
+[PAGE 377]
+  dataset = fetch_20newsgroups(shuffle=True,
+      categories = ['misc.forsale'],
+       remove=('headers', 'footers', 'quotes'), random_state=101)
+  print ('Posts: %i' % len(dataset.data))
+
+  Posts: 585
+
+The TfidVectorizer class is imported and set up to remove stop words (common
+words such as the or and) and keep only distinctive words, producing a matrix
+whose columns point to distinct words.
+
+  from sklearn.feature_extraction.text import TfidfVectorizer
+  vectorizer = TfidfVectorizer(max_df=0.95,
+               min_df=2, stop_words='english')
+  tfidf = vectorizer.fit_transform(dataset.data)
+  from sklearn.decomposition import NMF
+  n_topics = 5
+  nmf = NMF(n_components=n_topics, random_state=101).fit(tfidf)
+
+As noted earlier in the chapter, term frequency-inverse document frequency
+(TF-IDF) is a simple calculation based on the frequency of a word in the ­document.
+It is weighted by the rarity of the word between all the documents available.
+Weighting words is an effective way to rule out words that cannot help you to
+classify or identify the document when processing text. For example, you can
+eliminate common parts of speech or other common words.
+
+As with other algorithms from the sklearn.decomposition module, the n_
+components parameter indicates the number of desired components. If you’d like
+to look for more topics, you use a higher number. As the required number of topics
+increases, the reconstruction_err_ method reports lower error rates. It’s up to
+you to decide when to stop given the trade-off between more time spent on com-
+putations and more topics.
+
+The last part of the script outputs the resulting five topics. By reading the printed
+words, you can decide on the meaning of the extracted topics, thanks to product
+characteristics (for instance, the words drive, hard, card, and floppy refer to com-
+puters) or the exact product (for instance, comics, car, stereo, games).
+
+  feature_names = vectorizer.get_feature_names()
+  n_top_words = 15
+  for topic_idx, topic in enumerate(nmf.components_):
+     print ("Topic #%d:" % (topic_idx+1),)
+     print (" ".join([feature_names[i] for i in
+                      topic.argsort()[:-n_top_words - 1:-1]]))
+
+
+
+
+                          CHAPTER 20 Scoring Opinions and Sentiments            363
+
+
+[PAGE 378]
+                Topic #1:
+                drive hard card floppy monitor meg ram disk motherboard vga scsi
+                  brand
+                 color internal modem
+                Topic #2:
+                00 50 dos 20 10 15 cover 1st new 25 price man 40 shipping comics
+                Topic #3:
+                condition excellent offer asking best car old sale good new miles
+                             10 000
+                 tape cd
+                Topic #4:
+                email looking games game mail interested send like thanks price
+                             package
+                 list sale want know
+                Topic #5:
+                shipping vcr stereo works obo included amp plus great volume vhs
+                              unc mathes
+                 gibbs radley
+
+              You can explore the resulting model by looking into the attribute components_
+              from the trained NMF model. It consists of a NumPy ndarray holding positive val-
+              ues for words connected to the topic. By using the argsort method, you can get
+              the indexes of the top associations, whose high values indicate that they are the
+              most representative words.
+
+                print (nmf.components_[0,:].argsort()[:-n_top_words-1:-1])
+                # Gets top words for topic 0
+
+                [1337 1749 889 1572 2342 2263 2803 1290 2353 3615 3017             806
+                  1022 1938
+                 2334]
+
+              Decoding the words’ indexes creates readable strings by calling them from the
+              array derived from the get_feature_names method applied to the TfidfVectorizer
+              that was previously fitted.
+
+                print (vectorizer.get_feature_names()[1337])
+                # Transforms index 1337 back to text
+
+                drive
+
+
+
+
+364   PART 5 Applying Learning to Real Problems
+
+
+[PAGE 379]
+Analyzing reviews from e-commerce
+Sentiment is difficult to catch because humans use the same words to express
+even opposite sentiments. The expression you convey is a matter of how you con-
+struct your thoughts in a phrase, not simply the words used. Even though diction-
+aries of positive and negative words do exist and are helpful, they aren’t decisive
+because word context matters. You can use these dictionaries as a way to enrich
+textual features, but you have to rely more on machine learning if you want to
+achieve good results.
+
+It’s a good idea to see how positive and negative word dictionaries work. The
+AFINN-111 dictionary contains 2,477 positive and negative words and phrases
+(http://www2.imm.dtu.dk/pubdb/views/publication_details.php?id=6010).
+Another good choice is the larger opinion lexicon by Hu and Liu that appears at
+https://www.cs.uic.edu/~liub/FBS/sentiment-analysis.html#lexicon .
+Both dictionaries contain English words.
+
+Using labeled examples that associate phrases to sentiments can create more
+effective predictors. In this example, you create a machine learning model based
+on a dataset containing reviews from Amazon, Yelp, and IMDB that you can find
+at the UCI, the machine learning repository, https://archive.ics.uci.edu/ml/
+datasets/Sentiment+Labelled+Sentences.
+
+This dataset was created for the paper “From Group to Individual Labels Using
+Deep Features,” by Kotzias et al., for KDD 2015. The dataset contains 3,000 labeled
+reviews equally divided from the three sources, and the data has a simple struc-
+ture. Some text is separated by a tab from a binary sentiment label where 1 is a
+positive sentiment and 0 a negative one. You can download the dataset and place
+it in your Python working directory using the following commands:
+
+  try:
+      import urllib2 # Python 2.7.x
+  except:
+      import urllib.request as urllib2 # Python 3.x
+  import requests, io, os, zipfile
+
+  UCI_url = 'https://archive.ics.uci.edu/ml/\
+  machine-learning-databases/00331/sentiment%20\
+  labelled%20sentences.zip'
+
+  response = requests.get(UCI_url)
+  compressed_file = io.BytesIO(response.content)
+  z = zipfile.ZipFile(compressed_file)
+  print ('Extracting in %s' % os.getcwd())
+  for name in z.namelist():
+
+
+
+                         CHAPTER 20 Scoring Opinions and Sentiments           365
+
+
+[PAGE 380]
+                     filename = name.split('/')[-1]
+                     nameOK = ('MACOSX' not in name and '.DS' not in name)
+                     if filename and nameOK:
+                             newfile = os.path.join(os.getcwd(),
+                                                os.path.basename(filename))
+                             with open(newfile, 'wb') as f:
+                                 f.write(z.read(name))
+                             print ('\tunzipping %s' % newfile)
+
+              In case the previous script doesn’t work, you can download the data (in zip
+              format) directly from https://archive.ics.uci.edu/ml/machine-learning-
+              databases/00331/ and expand it using your favorite unzipper. You’ll find the
+              imdb_labelled.txt file inside the newly created sentiment labelled sentences
+              directory. After downloading the files, you can upload the IMDB file to a pandas
+              DataFrame by using the read_csv function.
+
+                import numpy as np
+                import pandas as pd
+                dataset = 'imdb_labelled.txt'
+                data = pd.read_csv(dataset, header=None, sep=r"\t",
+                                    engine='python')
+                data.columns = ['review','sentiment']
+
+              Exploring the textual data is quite interesting. You’ll find all short phrases such as
+              “Wasted two hours” or “It was so cool.” Some are clearly ambiguous for a com-
+              puter, such as “Waste your money on this game.” Even though waste has a nega-
+              tive meaning, the imperative makes the phrase sound positive. A machine learning
+              algorithm can learn to decipher ambiguous phrases like these only after seeing
+              many variants. The next step is to build the model by splitting the data into train-
+              ing and test sets.
+
+                from sklearn.cross_validation import train_test_split
+                corpus, test_corpus, y, yt = train_test_split(
+                    data.ix[:,0], data.ix[:,1],
+                    test_size=0.25, random_state=101)
+
+              After splitting the data, the code transforms the text using most of the NLP tech-
+              niques described in this chapter: token counts, unigrams and bigrams, stop words
+              removal, text length normalization, and TF-IDF transformation.
+
+                from sklearn.feature_extraction import text
+                vectorizer = text.CountVectorizer(ngram_range=(1,2),
+                                    stop_words='english').fit(corpus)
+                TfidF = text.TfidfTransformer()
+
+
+
+
+366   PART 5 Applying Learning to Real Problems
+
+
+[PAGE 381]
+  X = TfidF.fit_transform(vectorizer.transform(corpus))
+  Xt = TfidF.transform(vectorizer.transform(test_corpus))
+
+After the text for both the training and test sets is ready, the algorithm can learn
+sentiment using a linear support vector machine. This kind of support vector
+machine supports L2 regularization, so the code must search for the best C param-
+eter using the grid search approach.
+
+  from sklearn.svm import LinearSVC
+  from sklearn.grid_search import GridSearchCV
+  param_grid = {'C': [0.01, 0.1, 1.0, 10.0, 100.0]}
+  clf = GridSearchCV(LinearSVC(loss='hinge',
+                      random_state=101), param_grid)
+  clf = clf.fit(X, y)
+  print ("Best parameters: %s" % clf.best_params_)
+
+  Best parameters: {'C': 1.0}
+
+Now that the code has determined the best hyper-parameter for the problem, you
+can test performance on the test set using the accuracy measure, the percentage of
+correct times the code can guess the correct sentiment.
+
+  from sklearn.metrics import accuracy_score
+  solution = clf.predict(Xt)
+  print("Achieved accuracy: %0.3f" %
+        accuracy_score(yt, solution))
+
+
+
+  Achieved accuracy: 0.816
+
+The results indicate accuracy of higher than 80 percent, but determining which
+phrases tricked the algorithm into making a wrong prediction is interesting. You
+can print the misclassified texts and consider what the learning algorithm is
+missing in terms of learning from text.
+
+  print(test_corpus[yt!=solution])
+
+  601     There is simply no excuse for something this p...
+  32      This is the kind of money that is wasted prope...
+  887     At any rate this film stinks, its not funny, a...
+  668     Speaking of the music, it is unbearably predic...
+  408          It really created a unique feeling though.
+  413          The camera really likes her in this movie.
+  138     I saw "Mirrormask" last night and it was an un...
+
+
+
+
+                         CHAPTER 20 Scoring Opinions and Sentiments            367
+
+
+[PAGE 382]
+                132    This was a poor remake of "My Best Friends Wed...
+                291                               Rating: 1 out of 10.
+                904    I'm so sorry but I really can't recommend it t...
+                410    A world better than 95% of the garbage in the ...
+                55     But I recommend waiting for their future effor...
+                826    The film deserves strong kudos for taking this...
+                100            I don't think you will be disappointed.
+                352                                    It is shameful.
+                171    This movie now joins Revenge of the Boogeyman ...
+                814    You share General Loewenhielm's exquisite joy ...
+                218    It's this pandering to the audience that sabot...
+                168    Still, I do like this movie for it's empowerme...
+                479                     Of course, the acting is blah.
+                31                      Waste your money on this game.
+                805    The only place good for this film is in the ga...
+                127    My only problem is I thought the actor playing...
+                613                                       Go watch it!
+                764                      This movie is also revealing.
+                107    I love Lane, but I've never seen her in a movi...
+                674    Tom Wilkinson broke my heart at the end... and...
+                30     There are massive levels, massive unlockable c...
+                667                                    It is not good.
+                823    I struggle to find anything bad to say about i...
+                739         What on earth is Irons doing in this film?
+                185                              Highly unrecommended.
+                621    A mature, subtle script that suggests and occa...
+                462    Considering the relations off screen between T...
+                595    Easily, none other cartoon made me laugh in a ...
+                8                                   A bit predictable.
+                446    I like Armand Assante & my cable company's sum...
+                449    I won't say any more - I don't like spoilers, ...
+                715    Im big fan of RPG games too, but this movie, i...
+                241    This would not even be good as a made for TV f...
+                471    At no point in the proceedings does it look re...
+                481    And, FINALLY, after all that, we get to an end...
+                104                           Too politically correct.
+                522    Rating: 0/10 (Grade: Z) Note: The Show Is So B...
+                174               This film has no redeeming features.
+                491    This movie creates its own universe, and is fa...
+                Name: review, dtype: object
+
+
+
+
+368   PART 5 Applying Learning to Real Problems
+
+
+[PAGE 383]
+                                         IN THIS CHAPTER
+
+                                         Understanding why the revolution in
+                                         recommending products is important
+
+                                         Obtaining rating data
+
+                                         Using SVD when working with products
+                                         and movies
+
+
+
+
+Chapter 21
+Recommending
+Products and Movies
+     O
+              ne of the oldest and most common sales techniques is to recommend
+              something to a customer based on what you know about the customer’s
+              needs and wants. If people buy one product, they might buy another asso-
+     ciated product if given a good reason to do so. They may not even have thought
+     about the need for the second product until the salesperson recommends it, yet
+     they really do need to have it in order to use the primary product. For this reason
+     alone, most people actually like to get recommendations. Given that web pages
+     now serve as a salesperson in many cases, recommender systems are a necessary
+     part of any serious sales effort on the web. This chapter helps you better under-
+     stand the significance of the recommender revolution in all sorts of venues.
+
+     Recommender systems serve all sorts of other needs. For example, you might see
+     an interesting movie title, read the synopsis, and still not know whether you’re
+     likely to find it a good movie. Watching the trailer might prove equally fruitless.
+     Only after you see the reviews provided by others do you feel you have enough
+     information to make a good decision. You also find methods for obtaining and
+     using rating data in this chapter.
+
+     Gathering, organizing, and ranking such information is hard, though, and infor-
+     mation overflow is the bane of the Internet. A recommender system can perform
+     all the required work for you in the background, making the work of getting to a
+     decision a lot easier. You may not even realize that search engines are actually
+
+
+                          CHAPTER 21 Recommending Products and Movies              369
+
+
+[PAGE 384]
+               huge recommender systems. The Google search engine, for instance, can provide
+               personalized search results based on your previous search history.
+
+               Recommender systems do more than just make recommendations. After reading
+               images and texts, machine learning algorithms can also read a person’s personal-
+               ity, preferences, and needs and act accordingly. This chapter helps you understand
+               how all these activities take place by exploring techniques such as singular value
+               decomposition (SVD).
+
+
+
+
+Realizing the Revolution
+               A recommender system can suggest items or actions of interest to a user, after
+               having learned the user’s preferences over time. The technology, which is based
+               on data and machine learning techniques (both supervised and unsupervised), has
+               appeared on the Internet for about two decades. Today you can find recommender
+               systems almost everywhere, and they’re likely to play an even larger role in the
+               future under the guise of personal assistants, such as Siri or some other artificial-
+               intelligence–based digital assistant.
+
+               The drivers for users and companies to adopt recommender systems are different
+               but complementary. Users have a strong motivation to reduce the complexity of
+               the modern world (regardless of whether the issue is finding the right product or
+               a place to eat) and avoid information overload. Companies, on the other hand, find
+               that recommender systems provide a practical way to communicate in a personal-
+               ized way with their customers and successfully push sales.
+
+               Recommender systems actually started as a means to handle information over-
+               load. The Xerox Palo Alto Research Center built the first recommender in 1992.
+               Named Tapestry, it handled the increasing number of emails received by center
+               researchers. The idea of collaborative filtering was born (learned from users by
+               leveraging similarities in preferences), and the GroupLens project soon extended
+               it to news selection and movie recommendations (the MovieLens project, whose
+               data you use in this chapter).
+
+               When giant players in the e-commerce sector, such as Amazon, started adopting
+               recommender systems, the idea went mainstream and spread widely in e-commerce.
+               Netflix did the rest by promoting recommenders as a business tool and sponsoring a
+               competition to improve its recommender system (https://en.wikipedia.org/
+               wiki/Netflix_Prize) that involved various teams for quite a long time. The result
+               is an innovative recommender technology that uses SVD and Restricted Boltzmann
+               Machines (a kind of unsupervised neural network discussed in Chapter 16).
+
+               However, recommender systems aren’t limited to promoting products. Since
+               2002, a new kind of Internet service has made its appearance: social networks
+370   PART 5 Applying Learning to Real Problems

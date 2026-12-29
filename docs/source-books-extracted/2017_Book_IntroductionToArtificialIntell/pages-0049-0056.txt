@@ -1,0 +1,372 @@
+[PAGE 49]
+2.5 Horn Clauses                                                                  35
+
+
+If we now want to know whether skiing holds, this can easily be derived. A slightly
+generalized modus ponens sufﬁces here as an inference rule:
+
+                       A1 ^    ^ Am ;   A1 ^    ^ A m ) B
+                                                                :
+                                           B
+
+The proof of “skiing” has the following form (MP(i1, …, ik) represents application
+of the modus ponens on clauses i1 to ik:
+
+                              MPð2; 3Þ :       ðsnowÞ5
+                              MPð1; 5; 4Þ : ðskiingÞ6 :
+
+With modus ponens we obtain a complete calculus for formulas that consist of
+propositional logic Horn clauses. In the case of large knowledge bases, however,
+modus ponens can derive many unnecessary formulas if one begins with the
+wrong clauses. Therefore, in many cases it is better to use a calculus that starts
+with the query and works backward until the facts are reached. Such systems are
+designated backward chaining, in contrast to forward chaining systems, which
+start with facts and ﬁnally derive the query, as in the above example with the
+modus ponens.
+   For backward chaining of Horn clauses, SLD resolution is used. SLD stands for
+“Selection rule driven linear resolution for deﬁnite clauses”. In the above example,
+augmented by the negated query (skiing ) f)
+
+                        ðnice weather Þ1
+                        ðsnowfallÞ2
+                        ðsnowfall ) snowÞ3
+                        ðnice weather ^ snow ) skiingÞ4
+                        ðskiing ) f Þ5
+
+we carry out SLD resolution beginning with the resolution steps that follow from
+this clause
+
+                   Resð5; 4Þ :      ðnice weather ^ snow ) f Þ6
+                   Resð6; 1Þ :      ðsnow ) f Þ7
+                   Resð7; 3Þ :      ðsnowfall ) f Þ8
+                   Resð8; 2Þ :      ðÞ
+
+and derive a contradiction with the empty clause. Here we can easily see “linear
+resolution”, which means that further processing is always done on the currently
+derived clause. This leads to a great reduction of the search space. Furthermore, the
+
+
+[PAGE 50]
+36                                                                  2      Propositional Logic
+
+literals of the current clause are always processed in a ﬁxed order (for example,
+from right to left) (“Selection rule driven”). The literals of the current clause are
+called subgoal. The literals of the negated query are the goals. The inference rule
+for one step reads
+
+                  A 1 ^    ^ A m ) B 1 ; B1 ^ B 2 ^    ^ B n ) f
+                                                                       :
+                          A 1 ^    ^ Am ^ B 2 ^    ^ Bn ) f
+
+Before application of the inference rule, B1, B2, …, Bn—the current subgoals—must
+be proved. After the application, B1 is replaced by the new subgoal A1 ^  ^ Am.
+To show that B1 is true, we must now show that A1 ^  ^ Am are true. This process
+continues until the list of subgoals of the current clauses (the so-called goal stack) is
+empty. With that, a contradiction has been found. If, for a subgoal ¬Bi, there is no
+clause with the complementary literal Bi as its clause head, the proof terminates and
+no contradiction can be found. The query is thus unprovable.
+   SLD resolution plays an important role in practice because programs in the logic
+programming language PROLOG consist of predicate logic Horn clauses, and their
+processing is achieved by means of SLD resolution (see Exercise 2.13 on page 38,
+or Chap. 5).
+
+
+
+2.6    Computability and Complexity
+
+The truth table method, as the simplest semantic proof system for propositional
+logic, represents an algorithm that can determine every model of any formula in
+ﬁnite time. Thus the sets of unsatisﬁable, satisﬁable, and valid formulas are
+decidable. The computation time of the truth table method for satisﬁability grows in
+the worst case exponentially with the number n of variables because the truth table
+has 2n rows. An optimization, the method of semantic trees, avoids looking at
+variables that do not occur in clauses, and thus saves computation time in many
+cases, but in the worst case it is likewise exponential.
+    In resolution, in the worst case the number of derived clauses grows exponen-
+tially with the number of initial clauses. To decide between the two processes, we
+can therefore use the rule of thumb that in the case of many clauses with few
+variables, the truth table method is preferable, and in the case of few clauses with
+many variables, resolution will probably ﬁnish faster.
+    The question remains: can proof in propositional logic go faster? Are there better
+algorithms? The answer: probably not. After all, S. Cook, the founder of com-
+plexity theory, has shown that the 3-SAT problem is NP-complete. 3-SAT is the set
+of all CNF formulas whose clauses have exactly three literals. Thus it is clear that
+there is probably (modulo the P/NP problem) no polynomial algorithm for 3-SAT,
+and thus probably not a general one either. For Horn clauses, however, there is an
+algorithm in which the computation time for testing satisﬁability grows only lin-
+early as the number of literals in the formula increases.
+
+
+[PAGE 51]
+    2.7 Applications and Limitations                                                   37
+
+
+    2.7    Applications and Limitations
+
+    Theorem provers for propositional logic are part of the developer’s everyday
+    toolset in digital technology. For example, the veriﬁcation of digital circuits and
+    the generation of test patterns for testing of microprocessors in fabrication are
+    some of these tasks. Special proof systems that work with binary decision dia-
+    grams (BDD) are also employed as a data structure for processing propositional
+    logic formulas.
+        In AI, propositional logic is employed in simple applications. For example,
+    simple expert systems can certainly work with propositional logic. However, the
+    variables must all be discrete, with only a few values, and there may not be any
+    cross-relations between variables. Complex logical connections can be expressed
+    much more elegantly using predicate logic.
+        Probabilistic logic is a very interesting and current combination of propositional
+    logic and probabilistic computation that allows modeling of uncertain knowledge.
+    It is handled thoroughly in Chap. 7.
+
+
+
+    2.8    Exercises
+
+ ➳ Exercise 2.1 Give a Backus–Naur form grammar for the syntax of propositional
+   logic.
+    Exercise 2.2 Show that the following formulas are tautologies:
+    (a) ¬(A ^ B) , ¬A _ ¬B
+    (b) A ) B , ¬B ) ¬A
+    (c) ((A ) B) ^ (B ) A)) , (A , B)
+    (d) (A _ B) ^ (¬B _ C) ) (A _ C)
+
+    Exercise 2.3 Transform the following formulas into conjunctive normal form:
+    (a) A , B
+    (b) A ^ B , A _ B
+    (c) A ^ (A ) B) ) B
+
+    Exercise 2.4 Check the following statements for satisﬁability or validity.
+    (a) (play_lottery ^ six_right) ) winner
+    (b) (play_lottery ^ six_right ^ (six_right ) win)) ) win
+    (c) ¬(¬gas_in_tank ^ (gas_in_tank _ ¬car_starts) ) ¬car_starts)
+
+❄ ❄ Exercise 2.5 Using the programming language of your choice, program a theorem
+    prover for propositional logic using the truth table method for formulas in
+    conjunctive normal form. To avoid a costly syntax check of the formulas, you may
+    represent clauses as lists or sets of literals, and the formulas as lists or sets of
+    clauses. The program should indicate whether the formula is unsatisﬁable, satisﬁ-
+    able, or true, and output the number of different interpretations and models.
+
+
+[PAGE 52]
+  38                                                             2   Propositional Logic
+
+  Exercise 2.6
+  (a) Show that modus ponens is a valid inference rule by showing that
+      A ^ ðA ) BÞ  B.
+  (b) Show that the resolution rule (2.1) is a valid inference rule.
+
+❄ Exercise 2.7 Show by application of the resolution rule that, in conjunctive normal
+  form, the empty clause is equivalent to the false statement.
+
+❄ Exercise 2.8 Show that, with resolution, one can “derive” any arbitrary clause from
+  a knowledge base that contains a contradiction.
+  Exercise 2.9 Formalize the following logical functions with the logical operators
+  and show that your formula is valid. Present the result in CNF.
+   (a) The XOR operation (exclusive or) between two variables.
+  (b) The statement at least two of the three variables A, B, C are true.
+❄ Exercise 2.10 Solve the following case with the help of a resolution proof: “If the
+  criminal had an accomplice, then he came in a car. The criminal had no accomplice
+  and did not have the key, or he had the key and an accomplice. The criminal had the
+  key. Did the criminal come in a car or not?”
+  Exercise 2.11 Show by resolution that the formula from
+  (a) Exercise 2.2(d) is a tautology.
+  (b) Exercise 2.4(c) is unsatisﬁable.
+
+  Exercise 2.12 Prove the following equivalences, which are important for working
+  with Horn clauses:
+  (a) (¬A1_  _ ¬Am _ B)  A1 ^  ^ Am ) B
+  (b) (¬A1 _  _ ¬Am)  A1 ^  ^ Am ) f
+  (c) A  w ) A
+
+  Exercise 2.13 Show by SLD resolution that the following Horn clause set is
+  unsatisﬁable.
+
+                ðAÞ1        ðDÞ4                    ðA ^ D ) GÞ7
+                ðBÞ2        ðEÞ5                    ðC ^ F ^ E ) HÞ8
+                ðCÞ3        ðA ^ B ^ C ) FÞ6        ðH ) f Þ9
+
+➳ Exercise 2.14 In Sect. 2.6 it says: “Thus it is clear that there is probably (modulo
+  the P/NP problem) no polynomial algorithm for 3-SAT, and thus probably not a
+  general one either.” Justify the “probably” in this sentence.
+
+
+[PAGE 53]
+First-order Predicate Logic
+                                                                                        3
+
+
+Many practical, relevant problems cannot be or can only very inconveniently be
+formulated in the language of propositional logic, as we can easily recognize in the
+following example. The statement
+
+   “Robot 7 is situated at the xy position (35, 79)”
+
+can in fact be directly used as the propositional logic variable
+
+   “Robot_7_is_situated_at_xy_position_(35, 79)”
+
+for reasoning with propositional logic, but reasoning with this kind of proposition
+is very inconvenient. Assume 100 of these robots can stop anywhere on a grid of
+100  100 points. To describe every position of every robot, we would need
+100 ⋅ 100 ⋅ 100 = 1 000 000 = 106 different variables. The deﬁnition of relationships
+between objects (here robots) becomes truly difﬁcult. The relation
+
+   “Robot A is to the right of robot B.”
+
+is semantically nothing more than a set of pairs. Of the 10 000 possible pairs of
+x-coordinates there are (99 ⋅ 98)/2 = 4851 ordered pairs. Together with all 10 000
+combinations of possible y-values for both robots, there are (100 ⋅ 99) = 9900
+formulas of the type
+
+  Robot 7 is to the right of robot 12 ,
+     Robot 7 is situated at xy position ð35; 79Þ
+    ^ Robot 12 is situated at xy position ð10; 93Þ _ . . .
+
+deﬁning these relations, each of them with (104)2 ⋅ 0.485 = 0.485 ⋅ 108 alternatives
+on the right side. In ﬁrst-order predicate logic, we can deﬁne a predicate
+
+
+© Springer International Publishing AG 2017                                       39
+W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
+in Computer Science, DOI 10.1007/978-3-319-58487-4_3
+
+
+[PAGE 54]
+40                                                           3   First-order Predicate Logic
+
+Position(number, xPosition, yPosition). The above relation must no longer be
+enumerated as a huge number of pairs, rather it is described abstractly with a rule of
+the form
+
+      8u 8v is further rightðu; vÞ ,
+            9xu 9yu 9xv 9yv positionðu; xu ; yu Þ ^ positionðv; xv ; yv Þ ^ xu [ xv ;
+
+Where 8u is read as “for every u” and 9v as “there exists v”.
+   In this chapter we will deﬁne the syntax and semantics of ﬁrst-order predicate
+logic (PL1), show that many applications can be modeled with this language and
+that there is a complete and sound calculus for this language.
+
+
+
+3.1      Syntax
+
+First we solidify the syntactic structure of terms.
+
+
+     Deﬁnition 3.1 Let V be a set of variables, K a set of constants, and F a set of
+     function symbols. The sets V, K and F are pairwise disjoint. We deﬁne the set
+     of terms recursively:
+     • All variables and constants are (atomic) terms.
+     • If t1, … , tn are terms and f an n-place function symbol, then f (t1, … , tn) is
+         also a term.
+
+
+   Some examples of terms are f (sin(ln(3)), exp(x)) and g(g(g(x))). To be able to
+establish logical relationships between terms, we build formulas from terms.
+
+
+     Deﬁnition 3.2 Let P be a set of predicate symbols. Predicate logic formulas
+     are built as follows:
+     • If t1, … , tn are terms and p an n-place predicate symbol, then p(t1, …, tn)
+        is an (atomic) formula.
+     • If A and B are formulas, then ¬A, (A), A ^ B, A _ B, A ) B, A , B are
+        also formulas.
+     • If x is a variable and A a formula, then 8x A and 9x A are also formulas.
+        8 is the universal quantiﬁer and 9 the existential quantiﬁer.
+     • p(t1, … , tn) and ¬p(t1, … , tn) are called literals.
+
+
+[PAGE 55]
+3.1 Syntax                                                                                  41
+
+Table 3.1 Examples of formulas in ﬁrst-order predicate logic. Please note that mother here is a
+function symbol
+Formula                                      Description
+8x frog(x) ) green(x)                        All frogs are green
+8x frog(x) ^ brown(x) ) big(x)               All brown frogs are big
+8x likes(x, cake)                            Everyone likes cake
+¬8x likes(x, cake)                           Not everyone likes cake
+¬9x likes(x, cake)                           No one likes cake
+9x 8y likes(y, x)                            There is something that everyone likes
+9x 8y likes(x, y)                            There is someone who likes everything
+8x 9y likes(y, x)                            Everything is loved by someone
+8x 9y likes(x, y)                            Everyone likes something
+8x customer(x) ) likes(bob, x)               Bob likes every customer
+9x customer(x) ^ likes(x, bob)               There is a customer whom bob likes
+9x baker(x) ^ 8y customer(y) ) likes(x, y)   There is a baker who likes all of his
+                                             customers
+8x older(mother(x), x)                       Every mother is older than her child
+8x older(mother(mother(x)), x)               Every grandmother is older than her
+                                             daughter’s child
+8x 8y 8z rel(x, y) ^ rel(y, z) ) rel(x, z)   rel is a transitive relation
+
+
+
+
+   • Formulas in which every variable is in the scope of a quantiﬁer are called
+     ﬁrst-order sentences or closed formulas. Variables which are not in the
+     scope of a quantiﬁer are called free variables.
+   • Deﬁnitions 2.8 (CNF) and 2.10 (Horn clauses) hold for formulas of
+     predicate logic literals analogously.
+
+
+
+
+   In Table 3.1 several examples of PL1 formulas are given along with their
+intuitive interpretations.
+
+
+
+3.2    Semantics
+
+In propositional logic, every variable is directly assigned a truth value by an
+interpretation. In predicate logic, the meaning of formulas is recursively deﬁned
+over the construction of the formula, in that we ﬁrst assign constants, variables, and
+function symbols to objects in the real world.
+
+
+[PAGE 56]
+42                                                            3   First-order Predicate Logic
+
+
+
+     Deﬁnition 3.3 An interpretation I is deﬁned as
+     • A mapping from the set of constants and variables K [ V to a set W of
+       names of objects in the world.
+     • A mapping from the set of function symbols to the set of functions in the
+       world. Every n-place function symbol is assigned an n-place function.
+     • A mapping from the set of predicate symbols to the set of relations in the
+       world. Every n-place predicate symbol is assigned an n-place relation.
+
+
+
+
+Example 3.1 Let c1, c2, c3 be constants, “plus” a two-place function symbol, and
+“gr” a two-place predicate symbol. The truth of the formula
+
+                                F  grðplusðc1 ; c3 Þ; c2 Þ
+
+depends on the interpretation I. We ﬁrst choose the following obvious interpretation
+of constants, the function, and of the predicates in the natural numbers:
+
+                I1 : c1 7! 1; c2 7! 2; c3 7! 3;    plus 7! þ ;    gr 7![ :
+
+Thus the formula is mapped to
+
+                       1 þ 3 [ 2;     or after evaluation     4 [ 2:
+
+The greater-than relation on the set {1, 2, 3, 4} is the set of all pairs (x, y) of
+numbers with x > y, meaning the set G = {(4, 3), (4, 2), (4, 1), (3, 2), (3, 1), (2, 1)}.
+Because (4, 2) 2 G, the formula F is true under the interpretation I1 . However, if we
+choose the interpretation
+
+                I2 : c1 7! 2; c2 7! 3; c3 7! 1;    plus 7! ;      gr 7![ ;
+
+we obtain
+
+                               2    1 [ 3;    or    1 [ 3:
+
+The pair (1, 3) is not a member of G. The formula F is false under the interpretation
+I2 . Obviously, the truth of a formula in PL1 depends on the interpretation. Now,
+after this preview, we deﬁne truth.

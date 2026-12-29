@@ -1,0 +1,385 @@
+[PAGE 17]
+2                                                                                1   Introduction
+
+
+
+
+Fig. 1.1 Two very simple Braitenberg vehicles and their reactions to a light source
+
+
+complex behavior can be produced by very simple electrical circuits [Bra84].
+So-called Braitenberg vehicles have two wheels, each of which is driven by an
+independent electric motor. The speed of each motor is influenced by a light sensor
+on the front of the vehicle as shown in Fig. 1.1. The more light that hits the sensor,
+the faster the motor runs. Vehicle 1 in the left part of the ﬁgure, according to its
+conﬁguration, moves away from a point light source. Vehicle 2 on the other hand
+moves toward the light source. Further small modiﬁcations can create other
+behavior patterns, such that with these very simple vehicles we can realize the
+impressive behavior described above.
+   Clearly the above deﬁnition is insufﬁcient because AI has the goal of solving
+difﬁcult practical problems which are surely too demanding for the Braitenberg
+vehicle. In the Encyclopedia Britannica [Bri91] one ﬁnds a Deﬁnition that goes like:
+
+    AI is the ability of digital computers or computer controlled robots to solve problems that
+    are normally associated with the higher intellectual processing capabilities of humans …
+
+   But this deﬁnition also has weaknesses. It would admit for example that a
+computer with large memory that can save a long text and retrieve it on demand
+displays intelligent capabilities, for memorization of long texts can certainly be
+considered a higher intellectual processing capability of humans, as can for
+example the quick multiplication of two 20-digit numbers. According to this
+deﬁnition, then, every computer is an AI system. This dilemma is solved elegantly
+by the following deﬁnition by Elaine Rich [Ric83]:
+
+    Artiﬁcial Intelligence is the study of how to make computers do things at which, at the
+    moment, people are better.
+
+Rich, tersely and concisely, characterizes what AI researchers have been doing for
+the last 50 years. Even in the year 2050, this deﬁnition will be up to date.
+   Tasks such as the execution of many computations in a short amount of time are
+the strong points of digital computers. In this regard they outperform humans by
+many multiples. In many other areas, however, humans are far superior to
+machines. For instance, a person entering an unfamiliar room will recognize the
+surroundings within fractions of a second and, if necessary, just as swiftly make
+decisions and plan actions. To date, this task is too demanding for autonomous1
+
+1
+ An autonomous robot works independently, without manual support, in particular without remote
+control.
+
+
+[PAGE 18]
+1.1 What Is Artificial Intelligence?                                                 3
+
+robots. According to Rich’s deﬁnition, this is therefore a task for AI. In fact,
+research on autonomous robots is an important, current theme in AI. Construction
+of chess computers, on the other hand, has lost relevance because they already play
+at or above the level of grandmasters.
+   It would be dangerous, however, to conclude from Rich’s deﬁnition that AI is
+only concerned with the pragmatic implementation of intelligent processes. Intel-
+ligent systems, in the sense of Rich’s deﬁnition, cannot be built without a deep
+understanding of human reasoning and intelligent action in general, because of
+which neuroscience (see Sect. 1.1.1) is of great importance to AI. This also shows
+that the other cited deﬁnitions reflect important aspects of AI.
+   A particular strength of human intelligence is adaptivity. We are capable of
+adjusting to various environmental conditions and change our behavior accordingly
+through learning. Precisely because our learning ability is so vastly superior to that
+of computers, machine learning is, according to Rich’s deﬁnition, a central subﬁeld
+of AI.
+
+
+1.1.1 Brain Science and Problem Solving
+
+Through research of intelligent systems we can try to understand how the human
+brain works and then model or simulate it on the computer. Many ideas and
+principles in the ﬁeld of neural networks (see Chap. 9) stem from brain science with
+the related ﬁeld of neuroscience.
+    A very different approach results from taking a goal-oriented line of action,
+starting from a problem and trying to ﬁnd the most optimal solution. How humans
+solve the problem is treated as unimportant here. The method, in this approach, is
+secondary. First and foremost is the optimal intelligent solution to the problem.
+Rather than employing a ﬁxed method (such as, for example, predicate logic) AI
+has as its constant goal the creation of intelligent agents for as many different tasks
+as possible. Because the tasks may be very different, it is unsurprising that the
+methods currently employed in AI are often also quite different. Similar to medi-
+cine, which encompasses many different, often life-saving diagnostic and therapy
+procedures, AI also offers a broad palette of effective solutions for widely varying
+applications. For mental inspiration, consider Fig. 1.2 on page 4. Just as in medi-
+cine, there is no universal method for all application areas of AI, rather a great
+number of possible solutions for the great number of various everyday problems,
+big and small.
+    Cognitive science is devoted to research into human thinking at a somewhat
+higher level. Similarly to brain science, this ﬁeld furnishes practical AI with many
+important ideas. On the other hand, algorithms and implementations lead to further
+important conclusions about how human reasoning functions. Thus these three
+ﬁelds beneﬁt from a fruitful interdisciplinary exchange. The subject of this book,
+however, is primarily problem-oriented AI as a subdiscipline of computer science.
+    There are many interesting philosophical questions surrounding intelligence and
+artiﬁcial intelligence. We humans have consciousness; that is, we can think about
+
+
+[PAGE 19]
+4                                                                1   Introduction
+
+
+
+
+Fig. 1.2 A small sample of the solutions offered by AI
+
+
+
+ourselves and even ponder that we are able to think about ourselves. How does
+consciousness come to be? Many philosophers and neurologists now believe that
+the mind and consciousness are linked with matter, that is, with the brain. The
+
+
+[PAGE 20]
+1.1 What Is Artificial Intelligence?                                                   5
+
+question of whether machines could one day have a mind or consciousness could
+at some point in the future become relevant. The mind-body problem in particu-
+lar concerns whether or not the mind is bound to the body. We will not discuss
+these questions here. The interested reader may consult [Spe98, Spe97] and
+is invited, in the course of AI technology studies, to form a personal opinion about
+these questions.
+
+
+
+1.1.2 The Turing Test and Chatterbots
+
+Alan Turing made a name for himself as an early pioneer of AI with his deﬁnition
+of an intelligent machine, in which the machine in question must pass the following
+test. The test person Alice sits in a locked room with two computer terminals. One
+terminal is connected to a machine, the other with a non-malicious person Bob.
+Alice can type questions into both terminals. She is given the task of deciding, after
+ﬁve minutes, which terminal belongs to the machine. The machine passes the test if
+it can trick Alice at least 30% of the time [Tur50].
+    While the test is very interesting philosophically, for practical AI, which deals
+with problem solving, it is not a very relevant test. The reasons for this are similar to
+those mentioned above related to Braitenberg vehicles (see Exercise 1.3 on
+page 21).
+    The AI pioneer and social critic Joseph Weizenbaum developed a program
+named Eliza, which is meant to answer a test subject’s questions like a human
+psychologist [Wei66]. He was in fact able to demonstrate success in many cases.
+Supposedly his secretary often had long discussions with the program. Today in the
+internet there are many so-called chatterbots, some of whose initial responses are
+quite impressive. After a certain amount of time, however, their artiﬁcial nature
+becomes apparent. Some of these programs are actually capable of learning, while
+others possess extraordinary knowledge of various subjects, for example geography
+or software development. There are already commercial applications for chatterbots
+in online customer support and there may be others in the ﬁeld of e-learning. It is
+conceivable that the learner and the e-learning system could communicate through a
+chatterbot. The reader may wish to compare several chatterbots and evaluate their
+intelligence in Exercise 1.1 on page 20.
+
+
+
+
+1.2    The History of AI
+
+AI draws upon many past scientiﬁc achievements which are not mentioned here, for
+AI as a science in its own right has only existed since the middle of the Twentieth
+Century. Table 1.1 on page 6, with the most important AI milestones, and a
+graphical representation of the main movements of AI in Fig. 1.3 on page 8
+complement the following text.
+
+
+[PAGE 21]
+6                                                                               1   Introduction
+
+Table 1.1 Milestones in the development of AI from Gödel to today
+1931     The Austrian Kurt Gödel shows that in ﬁrst-order predicate logic all true statements
+         are derivable [Göd31a]. In higher-order logics, on the other hand, there are true
+         statements that are unprovable [Göd31b]. (In [Göd31b] Gödel showed that predicate
+         logic extended with the axioms of arithmetic is incomplete.)
+1937     Alan Turing points out the limits of intelligent machines with the halting
+         problem [Tur37].
+1943     McCulloch and Pitts model neural networks and make the connection to propositional
+         logic.
+1950     Alan Turing deﬁnes machine intelligence with the Turing test and writes about
+         learning machines and genetic algorithms [Tur50].
+1951     Marvin Minsky develops a neural network machine. With 3000 vacuum tubes he
+         simulates 40 neurons.
+1955     Arthur Samuel (IBM) builds a learning checkers program that plays better than its
+         developer [Sam59].
+1956     McCarthy organizes a conference in Dartmouth College. Here the name Artiﬁcial
+         Intelligence was ﬁrst introduced.
+         Newell and Simon of Carnegie Mellon University (CMU) present the Logic Theorist,
+         the ﬁrst symbol-processing computer program [NSS83].
+1958     McCarthy invents at MIT (Massachusetts Institute of Technology) the high-level
+         language LISP. He writes programs that are capable of modifying themselves.
+1959     Gelernter (IBM) builds the Geometry Theorem Prover.
+1961     The General Problem Solver (GPS) by Newell and Simon imitates human
+         thought [NS61].
+1963     McCarthy founds the AI Lab at Stanford University.
+1965     Robinson invents the resolution calculus for predicate logic [Rob65] (Sect. 3.5).
+1966     Weizenbaum’s program Eliza carries out dialog with people in natural
+         language [Wei66] (Sect. 1.1.2).
+1969     Minsky and Papert show in their book Perceptrons that the perceptron, a very simple
+         neural network, can only represent linear functions [MP69] (Sect. 1.1.2).
+1972     French scientist Alain Colmerauer invents the logic programming language PROLOG
+         (Chap. 5).
+         British physician de Dombal develops an expert system for diagnosis of acute
+         abdominal pain [dDLS+72]. It goes unnoticed in the mainstream AI community of the
+         time (Sect. 7.3).
+1976     Shortliffe and Buchanan develop MYCIN, an expert system for diagnosis of infectious
+         diseases, which is capable of dealing with uncertainty (Chap. 7).
+1981     Japan begins, at great expense, the “Fifth Generation Project” with the goal of building
+         a powerful PROLOG machine.
+1982     R1, the expert system for conﬁguring computers, saves Digital Equipment Corporation
+         40 million dollars per year [McD82].
+1986     Renaissance of neural networks through, among others, Rumelhart, Hinton and
+         Sejnowski [RM86]. The system Nettalk learns to read texts aloud [SR86] (Chap. 9).
+1990     Pearl [Pea88], Cheeseman [Che85], Whittaker, Spiegelhalter bring probability theory
+         into AI with Bayesian networks (Sect. 7.4). Multi-agent systems become popular.
+                                                                                      (continued)
+
+
+[PAGE 22]
+1.2 The History of AI                                                                             7
+
+Table 1.1 (continued)
+1992     Tesauros TD-gammon program demonstrates the advantages of reinforcement
+         learning.
+1993     Worldwide RoboCup initiative to build soccer-playing autonomous robots [Roba].
+1995     From statistical learning theory, Vapnik develops support vector machines, which are
+         very important today.
+1997     IBM’s chess computer Deep Blue defeats the chess world champion Gary Kasparov.
+         First international RoboCup competition in Japan.
+2003     The robots in RoboCup demonstrate impressively what AI and robotics are capable of
+         achieving.
+2006     Service robotics becomes a major AI research area.
+2009     First Google self-driving car drives on the California freeway.
+2010     Autonomous robots begin to improve their behavior through learning.
+2011     IBM’s “Watson” beats two human champions on the television game show
+         “Jeopardy!”. Watson understands natural language and can answer difﬁcult questions
+         very quickly (Sect. 1.4).
+2015     Daimler premiers the ﬁrst autonomous truck on the Autobahn.
+         Google self-driving cars have driven over one million miles and operate within cities.
+         Deep learning (Sect. 11.9) enables very good image classiﬁcation.
+         Paintings in the style of the Old Masters can be automatically generated with deep
+         learning. AI becomes creative!
+2016     The Go program AlphaGo by Google DeepMind [SHM+16] beats the European
+         champion 5:0 in January and Korean Lee Sedol, one of the world’s best Go players,
+         4:1 in March. Deep learning techniques applied to pattern recognition, as well as
+         reinforcement learning and Monte Carlo tree search lead to this success.
+
+
+
+
+1.2.1 The First Beginnings
+
+In the 1930s Kurt Gödel, Alonso Church, and Alan Turing laid important foundations
+for logic and theoretical computer science. Of particular interest for AI are Gödel’s
+theorems. The completeness theorem states that ﬁrst-order predicate logic is com-
+plete. This means that every true statement that can be formulated in predicate logic is
+provable using the rules of a formal calculus. On this basis, automatic theorem provers
+could later be constructed as implementations of formal calculi. With the incom-
+pleteness theorem, Gödel showed that in higher-order logics there exist true state-
+ments that are unprovable.2 With this he uncovered painful limits of formal systems.
+    Alan Turing’s proof of the undecidability of the halting problem also falls into
+this time period. He showed that there is no program that can decide whether a
+given arbitrary program (and its respective input) will run in an inﬁnite loop. With
+
+
+2
+ Higher-order logics are extensions of predicate logic, in which not only variables, but also
+function symbols or predicates can appear as terms in a quantiﬁcation. Indeed, Gödel only
+showed that any system that is based on predicate logic and can formulate Peano arithmetic is
+incomplete.
+
+
+[PAGE 23]
+8                                                                                                                        1   Introduction
+
+  power of
+representation                                      Dartmounth conference                  automated theorem provers            planning in
+                  Gödel      Turing                       LISP     resolution            PTTP, Otter, SETHEO, E−prover             robotics
+
+    symbolic
+               first order logic                                  GPS             PROLOG         heuristic search
+
+                                                         Jaynes                               Bayesian networks
+                                     probabilistic reasoning
+
+                                                                           Hunt          ID3, CART        C4.5
+                                                  decision tree learning
+
+                                                                      Zadeh
+                                                           fuzzy logic
+               propositional logic
+
+                                                                   Davis/Putnam
+                                                                                           hybrid
+                                                                                           systems                             deep learning
+
+
+    numeric
+                    neural networks
+                                                     neuro−              Minsky/Papert          backpropagation
+                                                    hardware                 book
+
+
+                                                                                                                     support vector machines
+
+                  1930             1940          1950             1960            1970       1980          1990      2000        2010
+                                                                                  year
+
+Fig. 1.3 History of the various AI areas. The width of the bars indicates prevalence of the
+method’s use
+
+this Turing also identiﬁed a limit for intelligent programs. It follows, for example,
+that there will never be a universal program veriﬁcation system.3
+   In the 1940s, based on results from neuroscience, McCulloch, Pitts and Hebb
+designed the ﬁrst mathematical models of neural networks. However, computers at
+that time lacked sufﬁcient power to simulate simple brains.
+
+
+1.2.2 Logic Solves (Almost) All Problems
+
+AI as a practical science of thought mechanization could of course only begin once
+there were programmable computers. This was the case in the 1950s. Newell and
+Simon introduced Logic Theorist, the ﬁrst automatic theorem prover, and thus also
+showed that with computers, which actually only work with numbers, one can also
+process symbols. At the same time McCarthy introduced, with the language LISP,
+a programming language specially created for the processing of symbolic
+structures. Both of these systems were introduced in 1956 at the historic Dartmouth
+Conference, which is considered the birthday of AI.
+   In the US, LISP developed into the most important tool for the implementation
+of symbol-processing AI systems. Thereafter the logical inference rule known as
+resolution developed into a complete calculus for predicate logic.
+
+3
+ This statement applies to “total correctness”, which implies a proof of correct execution as well as
+a proof of termination for every valid input.
+
+
+[PAGE 24]
+1.2 The History of AI                                                             9
+
+   In the 1970s the logic programming language PROLOG was introduced as the
+European counterpart to LISP. PROLOG offers the advantage of allowing direct
+programming using Horn clauses, a subset of predicate logic. Like LISP, PROLOG
+has data types for convenient processing of lists.
+   Until well into the 1980s, a breakthrough spirit dominated AI, especially among
+many logicians. The reason for this was the string of impressive achievements in
+symbol processing. With the Fifth Generation Computer Systems project in Japan
+and the ESPRIT program in Europe, heavy investment went into the construction of
+intelligent computers.
+   For small problems, automatic provers and other symbol-processing systems
+sometimes worked very well. The combinatorial explosion of the search space,
+however, deﬁned a very narrow window for these successes. This phase of AI was
+described in [RN10] as the “Look, Ma, no hands!” era.
+   Because the economic success of AI systems fell short of expectations, funding
+for logic-based AI research in the United States fell dramatically during the 1980s.
+
+
+
+1.2.3 The New Connectionism
+
+During this phase of disillusionment, computer scientists, physicists, and Cognitive
+scientists were able to show, using computers which were now sufﬁciently pow-
+erful, that mathematically modeled neural networks are capable of learning using
+training examples, to perform tasks which previously required costly programming.
+Because of the fault-tolerance of such systems and their ability to recognize pat-
+terns, considerable successes became possible, especially in pattern recognition.
+Facial recognition in photos and handwriting recognition are two example appli-
+cations. The system Nettalk was able to learn speech from example texts [SR86].
+Under the name connectionism, a new subdiscipline of AI was born.
+    Connectionism boomed and the subsidies flowed. But soon even here feasibility
+limits became obvious. The neural networks could acquire impressive capabilities,
+but it was usually not possible to capture the learned concept in simple formulas or
+logical rules. Attempts to combine neural nets with logical rules or the knowledge
+of human experts met with great difﬁculties. Additionally, no satisfactory solution
+to the structuring and modularization of the networks was found.
+
+
+
+1.2.4 Reasoning Under Uncertainty
+
+AI as a practical, goal-driven science searched for a way out of this crisis. One
+wished to unite logic’s ability to explicitly represent knowledge with neural net-
+works’ strength in handling uncertainty. Several alternatives were suggested.
+    The most promising, probabilistic reasoning, works with conditional probabil-
+ities for propositional calculus formulas. Since then many diagnostic and expert
+systems have been built for problems of everyday reasoning using Bayesian

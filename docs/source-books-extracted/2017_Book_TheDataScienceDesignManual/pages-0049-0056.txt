@@ -1,0 +1,405 @@
+[PAGE 49]
+              32                                     CHAPTER 2. MATHEMATICAL PRELIMINARIES
+
+                                         pdf                                                                    cdf
+              0.18
+                                                                                      1.0
+              0.16
+
+              0.14                                                                    0.8
+              0.12
+
+
+Probability                                                             Probability
+              0.10                                                                    0.6
+
+              0.08
+                                                                                      0.4
+              0.06
+
+              0.04
+                                                                                      0.2
+              0.02
+
+              0.00                                                                    0.0
+                     2   3   4   5   6     7     8   9   10   11   12                       2   3   4   5   6     7     8   9   10   11   12
+                                     Total on dice                                                          Total on dice
+
+
+
+
+              Figure 2.2: The probability density function (pdf) of the sum of two dice con-
+              tains exactly the same information as the cumulative density function (cdf), but
+              looks very different.
+
+
+              what we got before. We will revisit Bayes theorem in Section 5.6, where it will
+              establish the foundations of computing probabilities in the face of evidence.
+
+
+              2.1.4          Probability Distributions
+              Random variables are numerical functions where the values are associated with
+              probabilities of occurrence. In our example where V (s) the sum of two tossed
+              dice, the function produces an integer between 2 and 12. The probability of a
+              particular value V (s) = X is the sum of the probabilities of all the outcomes
+              which add up to X.
+                  Such random variables can be represented by their probability density func-
+              tion, or pdf. This is a graph where the x-axis represents the range of values
+              the random variable can take on, and the y-axis denotes the probability of that
+              given value. Figure 2.2 (left) presents the pdf of the sum of two fair dice. Ob-
+              serve that the peak at X = 7 corresponds to the most frequent dice total, with
+              a probability of 1/6.
+                  Such pdf plots have a strong relationship to histograms of data frequency,
+              where the x-axis again represents the range of value, but y now represents the
+              observed frequency of exactly how many event occurrences were seen for each
+              given value X. Converting a histogram to a pdf can be done by dividing each
+              bucket by the total frequency over all buckets. The sum of the entries then
+              becomes 1, so we get a probability distribution.
+                  Histograms are statistical: they reflect actual observations of outcomes. In
+              contrast, pdfs are probabilistic: they represent the underlying chance that the
+              next observation will have value X. We often use the histogram of observations
+              h(x) in practice to estimate the probabilities2 by normalizing counts by the total
+
+                2 A technique called discounting offers a better way to estimate the frequency of rare events,
+
+              and will be discussed in Section 11.1.2.
+
+
+[PAGE 50]
+2.1. PROBABILITY                                                               33
+
+
+
+
+Figure 2.3: iPhone quarterly sales data presented as cumulative and incremental
+(quarterly) distributions. Which curve did Apple CEO Tim Cook choose to
+present?
+
+
+number of observations:
+                                       h(k = X)
+                          P (k = X) = P
+                                        x h(x = X)
+
+    There is another way to represent random variables which often proves use-
+ful, called a cumulative density function or cdf. The cdf is the running sum of
+the probabilities in the pdf; as a function of k, it reflects the probability that
+X ≤ k instead of the probability that X = k. Figure 2.2 (right) shows the
+cdf of the dice sum distribution. The values increase monotonically from left
+to right, because each term comes from adding a positive probability to the
+previous total. The rightmost value is 1, because all outcomes produce a value
+no greater than the maximum.
+    It is important to realize that the pdf P (V ) and cdf C(V ) of a given random
+variable V contain exactly the same information. We can move back and forth
+between them because:
+
+                    P (k = X) = C(X ≤ k + δ) − C(X ≤ k),
+
+where δ = 1 for integer distributions. The cdf is the running sum of the pdf, so
+                                        X
+                          C(X ≤ k) =       P (X = x).
+                                        x≤k
+
+
+    Just be aware of which distribution you are looking at. Cumulative distribu-
+tions always get higher as we move to the right, culminating with a probability
+of C(X ≤ ∞) = 1. By contrast, the total area under the curve of a pdf equals
+1, so the probability at any point in the distribution is generally substantially
+less.
+
+
+[PAGE 51]
+34                        CHAPTER 2. MATHEMATICAL PRELIMINARIES
+
+    An amusing example of the difference between cumulative and incremental
+distributions is shown in Figure 2.3. Both distributions show exactly the same
+data on Apple iPhone sales, but which curve did Apple CEO Tim Cook choose to
+present at a major shareholder event? The cumulative distribution (red) shows
+that sales are exploding, right? But it presents a misleading view of growth
+rate, because incremental change is the derivative of this function, and hard to
+visualize. Indeed, the sales-per-quarter plot (blue) shows that the rate of iPhone
+sales actually had declined for the last two periods before the presentation.
+
+
+2.2       Descriptive Statistics
+Descriptive statistics provide ways of capturing the properties of a given data
+set or sample. They summarize observed data, and provide a language to talk
+about it. Representing a group of elements by a new derived element, like
+mean, min, count, or sum reduces a large data set to a small summary statistic:
+aggregation as data reduction.
+    Such statistics can become features in their own right when taken over natu-
+ral groups or clusters in the full data set. There are two main types of descriptive
+statistics:
+
+     • Central tendency measures, which capture the center around which the
+       data is distributed.
+
+     • Variation or variability measures, which describe the data spread, i.e. how
+       far the measurements lie from the center.
+
+     Together these statistics tell us an enormous amount about our distribution.
+
+2.2.1      Centrality Measures
+The first element of statistics we are exposed to in school are the basic centrality
+measures: mean, median, and mode. These are the right place to start when
+thinking of a single number to characterize a data set.
+
+     • Mean: You are probably quite comfortable with the use of the arithmetic
+       mean, where we sum values and divide by the number of observations:
+                                               n
+                                            1X
+                                     µX =         xi
+                                            n i=1
+
+       We can easily maintain the mean under a stream of insertions and dele-
+       tions, by keeping the sum of values separate from the frequency count,
+       and divide only on demand.
+       The mean is very meaningful to characterize symmetric distributions with-
+       out outliers, like height and weight. That it is symmetric means the num-
+       ber of items above the mean should be roughly the same as the number
+
+
+[PAGE 52]
+2.2. DESCRIPTIVE STATISTICS                                                 35
+
+    below. That it is without outliers means that the range of values is rea-
+    sonably tight. Note that a single MAXINT creeping into an otherwise
+    sound set of observations throws the mean wildly off. The median is a
+    centrality measure which proves more appropriate with such ill-behaved
+    distributions.
+
+  • Geometric mean: The geometric mean is the nth root of the product of n
+    values:                     !1/n
+                           n
+                          Y            √
+                             ai      = n a1 a2 . . . a n
+                             i=1
+
+    The geometric mean is always less than or equal to the arithmetic mean.
+    For example, the geometric mean of the sums of 36 dice rolls is 6.5201, as
+    opposed to the arithmetic mean of 7. It is very sensitive to values near
+    zero. A single value of zero lays waste to the geometric mean: no matter
+    what other values you have in your data, you end up with zero. This is
+    somewhat analogous to having an outlier of ∞ in an arithmetic mean.
+    But geometric means prove their worth when averaging ratios. The ge-
+    ometric mean of 1/2 and 2/1 is 1, whereas the mean is 1.25. There is
+    less available “room” for ratios to be less than 1 than there is for ratios
+    above 1, creating an asymmetry that the arithmetic mean overstates. The
+    geometric mean is more meaningful in these cases, as is the arithmetic
+    mean of the logarithms of the ratios.
+
+  • Median: The median is the exact middle value among a data set; just as
+    many elements lie above the median as below it. There is a quibble about
+    what to take as the median when you have an even number of elements.
+    You can take either one of the two central candidates: in any reasonable
+    data set these two values should be about the same. Indeed in the dice
+    example, both are 7.
+    A nice property of the median as so defined is that it must be a genuine
+    value of the original data stream. There actually is someone of median
+    height to you can point to as an example, but presumably no one in the
+    world is of exactly average height. You lose this property when you average
+    the two center elements.
+    Which centrality measure is best for applications? The median typically
+    lies pretty close to the arithmetic mean in symmetrical distributions, but
+    it is often interesting to see how far apart they are, and on which side of
+    the mean the median lies.
+    The median generally proves to be a better statistic for skewed distribu-
+    tions or data with outliers: like wealth and income. Bill Gates adds $250
+    to the mean per capita wealth in the United States, but nothing to the
+    median. If he makes you personally feel richer, then go ahead and use the
+    mean. But the median is the more informative statistic here, as it will be
+    for any power law distribution.
+
+
+[PAGE 53]
+36                        CHAPTER 2. MATHEMATICAL PRELIMINARIES
+
+
+     0.01                                    1
+
+
+
+  P(H)                                   P(H)
+
+
+
+
+                               3000                                  3000
+                       Hours                                 Hours
+
+
+Figure 2.4: Two distinct probability distributions with µ = 3000 for the lifespan
+of light bulbs: normal (left) and with zero variance (right).
+
+
+     • Mode: The mode is the most frequent element in the data set. This is 7
+       in our ongoing dice example, because it occurs six times out of thirty-six
+       elements. Frankly, I’ve never seen the mode as providing much insight
+       as centrality measure, because it often isn’t close to the center. Samples
+       measured over a large range should have very few repeated elements or
+       collisions at any particular value. This makes the mode a matter of hap-
+       penstance. Indeed, the most frequently occurring elements often reveal
+       artifacts or anomalies in a data set, such as default values or error codes
+       that do not really represent elements of the underlying distribution.
+       The related concept of the peak in a frequency distribution (or histogram)
+       is meaningful, but interesting peaks only get revealed through proper buck-
+       eting. The current peak of the annual salary distribution in the United
+       States lies between $30,000 and $40,000 per year, although the mode pre-
+       sumably sits at zero.
+
+2.2.2       Variability Measures
+The most common measure of variability is the standard deviation σ, which
+measures sum of squares differences between the individual elements and the
+mean:                           sP
+                                    n             2
+                                    i=1 (ai − ā)
+                           σ=
+                                      n−1
+    A related statistic, the variance V , is the square of the standard deviation,
+i.e. V = σ 2 . Sometimes it is more convenient to talk about variance than
+standard deviation, because the term is eight characters shorter. But they
+measure exactly the same thing.
+    As an example, consider the humble light bulb, which typically comes with
+an expected working life, say µ = 3000 hours, derived from some underlying dis-
+tribution shown in Figure 2.4. In a conventional bulb, the chance of it lasting
+longer than µ is presumably about the same as that of it burning out quicker,
+and this degree of uncertainty is measured by σ. Alternately, imagine a “printer
+
+
+[PAGE 54]
+2.2. DESCRIPTIVE STATISTICS                                                     37
+
+cartridge bulb,” where the evil manufacturer builds very robust bulbs, but in-
+cludes a counter so they can prevent it from ever glowing after 3000 hours of
+use. Here µ = 3000 and σ = 0. Both distributions have the same mean, but
+substantially different variance.
+    The sum of squares penalty in the formula for σ means that one outlier value
+d units from the mean contributes as much to the variance as d2 points each
+one unit from the mean, so the variance is very sensitive to outliers.
+    An often confusing matter concerns the denominator in the formula for stan-
+dard deviation. Should we divide by n or n−1? The difference here is technical.
+The standard deviation of the full population divides by n, whereas the standard
+deviation of the sample divides by n − 1. The issue is that sampling just one
+point tells us absolutely nothing about the underlying variance in any popu-
+lation, where it is perfectly reasonable to say there is zero variance in weight
+among the population of a one-person island. But for reasonable-sized data sets
+n ≈ (n − 1), so it really doesn’t matter.
+
+
+2.2.3    Interpreting Variance
+Repeated observations of the same phenomenon do not always produce the
+same results, due to random noise or error. Sampling errors result when our
+observations capture unrepresentative circumstances, like measuring rush hour
+traffic on weekends as well as during the work week. Measurement errors reflect
+the limits of precision inherent in any sensing device. The notion of signal
+to noise ratio captures the degree to which a series of observations reflects a
+quantity of interest as opposed to data variance. As data scientists, we care
+about changes in the signal instead of the noise, and such variance often makes
+this problem surprisingly difficult.
+    I think of variance as an inherent property of the universe, akin to the speed
+of light or the time-value of money. Each morning you weigh yourself on a scale
+you are guaranteed to get a different number, with changes reflecting when you
+last ate (sampling error), the flatness of the floor, or the age of the scale (both
+measurement error) as much as changes in your body mass (actual variation).
+So what is your real weight?
+    Every measured quantity is subject to some level of variance, but the phe-
+nomenon cuts much deeper than that. Much of what happens in the world is
+just random fluctuations or arbitrary happenstance causing variance even when
+the situation is unchanged. Data scientists seek to explain the world through
+data, but distressingly often there is no real phenomena to explain, only a ghost
+created by variance. Examples include:
+
+   • The stock market: Consider the problem of measuring the relative “skill”
+     of different stock market investors. We know that Warren Buffet is much
+     better at investing than we are. But very few professional investors prove
+     consistently better than others. Certain investment vehicles wildly out-
+     perform the market in any given time period. However, the hot fund one
+
+
+[PAGE 55]
+38                        CHAPTER 2. MATHEMATICAL PRELIMINARIES
+
+
+
+
+Figure 2.5: Sample variance on hitters with a real 30% success rate results in a
+wide range of observed performance even over 500 trials per season.
+
+
+       year usually underperforms the market the year after, which shouldn’t
+       happen if this outstanding performance was due to skill rather than luck.
+       The fund managers themselves are quick to credit profitable years to their
+       own genius, but losses to unforeseeable circumstances. However, several
+       studies have shown that the performance of professional investors is es-
+       sentially random, meaning there is little real difference in skill. Most
+       investors are paying managers for previously-used luck. So why do these
+       entrail-readers get paid so much money?
+
+     • Sports performance: Students have good semesters and bad semesters, as
+       reflected by their grade point average (GPA). Athletes have good and bad
+       seasons, as reflected by their performance and statistics. Do such changes
+       reflect genuine differences in effort and ability, or are they just variance?
+       In baseball, .300 hitters (players who hit with a 30% success rate) represent
+       consistency over a full season. Batting .275 is not a noteworthy season,
+       but hit .300 and you are a star. Hit .325 and you are likely to be the
+       batting champion.
+       Figure 2.5 shows the results of a simple simulation, where random numbers
+       were used to decide the outcome of each at-bat over a 500 at-bats/season.
+       Our synthetic player is a real .300 hitter, because we programmed it to
+       report a hit with probability 300/1000 (0.3). The results show that a real
+       .300 hitter has a 10% chance of hitting .275 or below, just by chance.
+       Such a season will typically be explained away by injuries or maybe the
+       inevitable effects of age on athletic performance. But it could just be
+       natural variance. Smart teams try to acquire a good hitter after a lousy
+       season, when the price is cheaper, trying to take advantage of this variance.
+       Our .300 hitter also has a 10% chance of batting above .325, but you
+
+
+[PAGE 56]
+2.2. DESCRIPTIVE STATISTICS                                                  39
+
+     can be pretty sure that they will ascribe such a breakout season to their
+     improved conditioning or training methods instead of the fact they just
+     got lucky. Good or bad season, or lucky/unlucky: it is hard to tell the
+     signal from the noise.
+
+   • Model performance: As data scientists, we will typically develop and eval-
+     uate several models for each predictive challenge. The models may range
+     from very simple to complex, and vary in their training conditions or
+     parameters.
+     Typically the model with the best accuracy on the training corpus will
+     be paraded triumphantly before the world as the right one. But small
+     differences in the performance between models is likely explained by sim-
+     ple variance rather than wisdom: which training/evaluation pairs were
+     selected, how well parameters were optimized, etc.
+     Remember this when it comes to training machine learning models. In-
+     deed, when asked to choose between models with small performance dif-
+     ferences between them, I am more likely to argue for the simplest model
+     than the one with the highest score. Given a hundred people trying to
+     predict heads and tails on a stream of coin tosses, one of them is guar-
+     anteed to end up with the most right answers. But there is no reason to
+     believe that this fellow has any better predictive powers than the rest of
+     us.
+
+
+2.2.4    Characterizing Distributions
+Distributions do not necessarily have much probability mass exactly at the
+mean. Consider what your wealth would look like after you borrow $100 million,
+and then bet it all on an even money coin flip. Heads you are now $100 million
+in clear, tails you are $100 million in hock. Your expected wealth is zero, but
+this mean does not tell you much about the shape of your wealth distribution.
+    However, taken together the mean and standard deviation do a decent job
+of characterizing any distribution. Even a relatively small amount of mass
+positioned far from the mean would add a lot to the standard deviation, so a
+small value of σ implies the bulk of the mass must be near the mean.
+    To be precise, regardless of how your data is distributed, at least (1 −
+(1/k 2 ))th of the mass must lie within ±k standard deviations of the mean.
+This means that at least 75% of all the data must lie within 2σ of the mean,
+and almost 89% within 3σ for any distribution.
+    We will see that even tighter bounds hold when we know the distribution is
+well-behaved, like the Gaussian or normal distribution. But this is why it is a
+great practice to report both µ and σ whenever you talk about averages. The
+average height of adult women in the United States is 63.7 ± 2.7 inches, meaning
+µ = 63.7 and σ = 2.7. The average temperature in Orlando, Fl is 60.3 degrees
+Fahrenheit. However, there have been many more 100 degree days at Disney
+World than 100 inch (8.33 foot) women visiting to enjoy them.

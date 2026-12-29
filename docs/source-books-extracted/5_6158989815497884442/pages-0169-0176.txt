@@ -1,0 +1,412 @@
+[PAGE 169]
+In matrix multiplication, because of matrix shapes, order matters. Consequently,
+you cannot invert terms, as you would do in a multiplication of scalar numbers.
+Multiplying 5*2 or 2*5 is the same thing, because of the commutative property of
+scalar multiplication, but Ab is not the same as bA because sometimes the multi-
+plication isn’t possible (because the shapes of the matrices are incompatible) or,
+worse, it produces a different result. When you have a series of matrix multiplica-
+tions, such as ABC, the order of the terms doesn’t matter; whether you go with AB
+first or BC first, you get the same result because, like scalars, matrix multiplica-
+tion is associative.
+
+
+
+Glancing at advanced matrix operations
+You may encounter two important matrix operations in some algorithm formula-
+tions. They are the transpose and inverse of a matrix. Transposition occurs when a
+matrix of shape n x m is transformed into a matrix m x n by exchanging the rows
+with the columns. Most tests indicate this operation using the superscript T, as in
+AT. You see this operation used most often for multiplication, in order to obtain
+the right dimensions.
+
+You apply matrix inversion to matrices of shape m x m, which are square matrices
+that have the same number of rows and columns. This operation is quite important
+because it allows the immediate resolution of equations involving matrix multipli-
+cation, such as y=bX, where you have to discover the values in the vector b. Because
+most scalar numbers (exceptions include zero) have a number whose multiplica-
+tion results in a value of 1, the idea is to find a matrix inverse whose multiplication
+will result in a special matrix called the identity matrix, whose elements are zero,
+except the diagonal elements (the elements in positions where the index I is equal
+to the index j). Finding the inverse of a scalar is quite easy (the scalar number n has
+an inverse of n-1 that is 1/n). It’s a different story for a matrix. Matrix inversion
+involves quite a large number of computations, so special math functions perform
+the calculations in R or Python. The inverse of a matrix A is indicated as A-1.
+
+Sometimes, finding the inverse of a matrix is impossible. When a matrix cannot
+be inverted, it is referred to as a singular matrix or a degenerate matrix. Singular
+matrices aren’t the norm; they’re quite rare.
+
+
+
+Using vectorization effectively
+If performing matrix operations, such as matrix by vector multiplication, seems a
+bit hard, consider that your computer does all the hard work. All you have to do is
+determine in a theoretical formulation what happens to the numbers as you put
+them into matrices, vectors, and constants, and then you sum, subtract, divide, or
+multiply them.
+
+
+
+           CHAPTER 9 Demystifying the Math Behind Machine Learning                155
+
+
+[PAGE 170]
+               Understanding what happens in a machine learning algorithm will give you an
+               edge in using the algorithm because you’ll understand how it digests and pro-
+               cesses data. To get a correct result, you need to feed the right data to the right
+               algorithm, according to the manner in which it works with data.
+
+               In Python, the NumPy package offers all the functionality needed to create and
+               manipulate matrices. The ndarray objects allow fast creation of an array, such as
+               a multidimensional matrix, by starting with data queued into lists.
+
+               The term ndarray means “n-dimensional array,” implying that you can create
+               arrays of multiple dimensions, not just row-by-column matrices. Using a simple
+               list, ndarray can quickly create a vector, as shown in the Python example here:
+
+                 import numpy as np
+                 y = np.array([44,21,37])
+                 print (y)
+                 print (y.shape)
+
+                 [44 21 37]
+                 (3,)
+
+               The method shape can promptly inform you about the shape of a matrix. In this
+               case, it reports only three rows and no columns, which means that the object is a
+               vector.
+
+               To create matrices made of rows and columns, you can use a list of lists. The con-
+               tents of the lists inside the main list are the rows of your matrix.
+
+                 X = np.array([[1.1, 1, 545, 1],[4.6, 0, 345, 2],
+                               [7.2, 1, 754, 3]])
+                 print (X)
+
+                 [[    1.1     1.    545.       1. ]
+                  [    4.6     0.    345.       2. ]
+                  [    7.2     1.    754.       3. ]]
+
+               You can also obtain the same result by using a single list, which creates a vector
+               that you can reshape into the desired number of rows and columns. Numbers are
+               filled into the new matrix row by row, starting from the element (0,0) down to the
+               last one.
+
+                 X = np.array([1.1, 1, 545, 1, 4.6, 0, 345, 2,
+                               7.2, 1, 754, 3]).reshape(3,4)
+
+
+
+
+156   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 171]
+Operations with addition and subtractions with scalars using NumPy ndarray are
+straightforward. You just sum, subtract, multiply, or divide using the standard
+operators:
+
+  a = np.array([[1, 1],[1, 0]])
+  b = np.array([[1, 0],[0, 1]])
+  print (a - b)
+
+  [[ 0 1]
+   [ 1 -1]]
+
+  a = np.array([[0, 1],[1, -1]])
+  print (a * -2)
+
+  [[ 0 -2]
+   [-2 2]]
+
+To perform multiplication on vectors and matrices, you use the np.dot function
+instead. The input for this function is two arrays of compatible sizes to multiply
+according to the given order.
+
+  X = np.array([[4, 5],[2, 4],[3, 3]])
+  b = np.array([3,-2])
+  print(np.dot(X, b))
+
+  [ 2 -2    3]
+
+  B = np.array([[3, -2],[-2, 5]])
+  print (np.dot(X, B))
+
+  [[ 2 17]
+   [-2 16]
+   [ 3 9]]
+
+Switching to R, you can easily recreate the same outputs found in the previous
+examples. You don’t need any additional libraries when using R because R per-
+forms the tasks using standard functions. R defines vectors as a concatenation of
+numbers, whereas matrices require the matrix function.
+
+  y <- c(44, 21, 37)
+  X <- matrix(c(1.1, 1, 545, 1, 4.6, 0, 345, 2, 7.2,
+      1, 754, 3), nrow=3, ncol=4, byrow=TRUE)
+
+
+
+
+           CHAPTER 9 Demystifying the Math Behind Machine Learning           157
+
+
+[PAGE 172]
+               The matrix function requires a bit of explanation, though, because it can turn a
+               vector of numbers into a matrix by having you define the number of rows, col-
+               umns, or both (defining just one is enough; defining both provides clarity to your
+               code). R, contrary to Python, arranges the values by columns, not by rows. There-
+               fore you have to set the byrow parameter to TRUE if you want to use the same
+               approach as Python; otherwise, arrange your input vector like this:
+
+                 X <- matrix(c(1.1, 4.6, 7.2, 1, 0, 1, 545, 345, 754,
+                     1, 2, 3), nrow=3, ncol=4)
+
+               You can determine the dimensions of your vectors using the length() function.
+               Use the dim() function instead for matrices, because applying length() to a
+               matrix just tells you the number of elements in it.
+
+               After defining your matrices and vectors, you can perform multiplication using
+               the %*% operator . Using the standard multiplication operator can sometimes cre-
+               ate a result, but the output is scalar, rather than matrix multiplication.
+
+                 X <- matrix(c(4, 5, 2, 4, 3, 3), nrow=3, byrow=TRUE)
+                 b <- c(3, -2)
+                 print (X%*%b)
+
+                 B <- matrix(c(3, -2,-2, 5), nrow=2, byrow=TRUE)
+                 print(X %*% B)
+
+               If you change the previous example to use standard multiplication, X*b, you see
+               that the output is the scalar multiplication of the first column of the matrix by the
+               first element in the vector, and of the second column of the matrix by the second
+               element of the vector.
+
+
+
+
+Exploring the World of Probabilities
+               Probability tells you the likelihood of an event, and you express it as a number.
+               The probability of an event is measured in the range from 0 (no probability that
+               an event occurs) to 1 (certainty that an event occurs). Intermediate values, such as
+               0.25, 0.5, and 0.75, say that the event will happen with a certain frequency when
+               tried enough times. If you multiply the probability by an integer number repre-
+               senting the number of trials you’re going to try, you’ll get an estimate of how
+               many times an event should happen on average if all the trials are tried.
+
+               For instance, if you have an event occurring with probability p=0.25 and you
+               try 100 times, you’re likely to witness that event happen 0.25 * 100 = 25 times.
+
+
+
+158   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 173]
+This is, for example, the probability of picking a certain suit when choosing a card
+randomly from a deck of cards. French playing cards make a classic example of
+explaining probabilities. The deck contains 52 cards equally divided into four
+suits: clubs and spades, which are black, and diamonds and hearts, which are red.
+So if you want to determine the probability of picking an ace, you must consider
+that there are four aces of different suits. The answer in terms of probability is
+p=4/52=0.077.
+
+Probabilities are between 0 and 1; no probability can exceed such boundaries. You
+define probabilities empirically from observations. Simply count the number of
+times a specific event happens with respect to all the events that interest you. For
+example, say that you want to calculate the probability of how many times fraud
+happens when doing banking transactions or how many times people get a certain
+disease in a particular country. After witnessing the event, you can estimate the
+probability associated with it by counting the number of times the event occurs
+and dividing by the total number of events.
+
+You can count the number of times the fraud or the disease happens using recorded
+data (mostly taken from databases) and then divide that figure by the total num-
+ber of generic events or observations available. Therefore, you divide the number
+of frauds by the number of transactions in a year, or you count the number of
+people who fell ill during the year with respect to the population of a certain area.
+The result is a number ranging from 0 to 1, which you can use as your baseline
+probability for a certain event given certain circumstances.
+
+Counting all the occurrences of an event is not always possible, so you need to
+know about sampling. By sampling, which is an act based on certain probability
+expectations, you can observe a small part of a larger set of events or objects, yet
+be able to infer correct probabilities for an event, as well as exact measures such
+as quantitative measurements or qualitative classes related to a set of objects.
+
+For instance, if you want to track the sales of cars in the United States for the last
+month, you don’t need to track every sale in the country. Using a sample compris-
+ing the sales from a few car sellers around the country, you can determine quan-
+titative measures, such as the average price of a car sold, or qualitative measures,
+such as the car model sold most often.
+
+
+
+Operating on probabilities
+Operations on probabilities are indeed a bit different from numeric operations.
+Because they always have to be in the range of 0 to 1, you must rely on particular
+rules in order for the operation to make sense. For example, summations between
+probabilities are possible if the events are mutually exclusive (they can’t happen
+together). Say that you want to know the probability of drawing a spade or a
+
+
+
+          CHAPTER 9 Demystifying the Math Behind Machine Learning                159
+
+
+[PAGE 174]
+               diamond from a deck of cards. You can sum the probability of drawing a spade and
+               the probability of drawing a diamond this way: p=0.25+0.25=0.5.
+
+               You use subtraction (difference) to determine the probability of events that are
+               different from the probability of an event that you have already computed. For
+               instance, to determine the probability of drawing a card that isn’t a diamond from
+               the deck, you just subtract from the probability of drawing any kind of card, which
+               is p=1, the probability of drawing a diamond, like so: p=1-0.25=0.75. You get the
+               complement of a probability when you subtract a probability from 1.
+
+               Multiplication helps you compute the intersection of independent events. Inde-
+               pendent events are events that do not influence each other. For instance, if you play
+               a game of dice and you throw two die, the probability of getting two sixes is 1/6
+               (the probability of getting six from the first dice) multiplied by 1/6 (the probability
+               of getting six from the second dice), which is p=1/6 * 1/6=0.028. This means that
+               if you throw the dice one hundred times, you can expect two sixes to come up only
+               two or three times.
+
+               Using summation, difference, and multiplication, you can get the probability of
+               most complex situations dealing with events. For instance, you can now compute
+               the probability getting at least a six from two thrown dices, which is a summation
+               of mutually exclusive events:
+
+
+                »» The probability of having a two sixes: p=1/6 * 1/6
+                »» The probability of having a six on the first dice and something other than a six
+                    on the second one: p= 1/6 * (1–1/6)
+
+                »» The probability of having a six on the second dice and something other than a
+                    six on the first one: p= 1/6 * (1–1/6)
+
+
+               Your probability of getting at least one six from two thrown dice is p=1/6 * 1/6 +
+               2 * 1/6 * (1–1/6)=0.306.
+
+
+
+               Conditioning chance by Bayes’ theorem
+               Probability makes sense in terms of time and space, but some other conditions
+               also influence the probability you measure. The context is important. When you
+               estimate the probability of an event, you may (sometimes wrongly) tend to believe
+               that you can apply the probability you calculated to each possible situation. The
+               term to express this belief is a priori probability, meaning the general probability of
+               an event.
+
+
+
+
+160   PART 3 Getting Started with the Math Basics
+
+
+[PAGE 175]
+For example, when you toss a coin, if the coin is fair, the a priori probability of a
+head is 50 percent. No matter how many times you toss the coin, when faced with
+a new toss the probability for heads is still 50 percent. However, there are other
+situations in which, if you change the context, the a priori probability is not valid
+anymore because something subtle happened and changed it. In this case, you can
+express this belief as an a posteriori probability, which is the a priori probability
+after something happened to modify the count.
+
+For instance, the a priori probability of a person’s being female is roughly about
+50 percent. However, the probability may differ drastically if you consider only
+specific age ranges, because females tend to live longer, and after a certain age
+there are more females than males. As another example related to gender, if you
+examine the presence of women in certain faculties at a university, you notice that
+fewer females are engaged in the scientific faculties than males. Therefore, given
+these two contexts, the a posteriori probability is different from the expected a
+priori one. In terms of gender distribution, nature and culture can both create a
+different a posteriori probability.
+
+You can view such cases as conditional probability, and express it as p(y|x), which
+is read as the probability of event y happening given that x has happened. Conditional
+probabilities are a very powerful tool for machine learning. In fact, if the a priori
+probability can change so much because of certain circumstances, knowing the
+possible circumstances can boost your chances of correctly predicting an event by
+observing examples — exactly what machine learning is intended to do. For
+example, as previously mentioned, generally the expectation of a random per-
+son’s being a male or a female is 50 percent. But what if you add the evidence that
+the person’s hair is long or short? You can estimate the probability of having long
+hair as being 35 percent of the population; yet, if you observe only the female
+population, the probability rises to 60 percent. If the percentage is so high in the
+female population, contrary to the a priori probability, a machine learning algo-
+rithm can benefit from knowing whether the person’s hair is long or short.
+
+In fact, the Naïve Bayes algorithm can really take advantage of boosting the chance
+of making a correct prediction by knowing the circumstances surrounding the
+prediction, as explained in Chapter 12, which covers the first, simplest learners.
+Everything starts with Reverend Bayes and his revolutionary theorem of probabil-
+ities. In fact, one of the machine learning tribes (see the “Specifying the Role of
+Statistics in Machine Learning” section of Chapter 2) is named after him. Also,
+there are great expectations for the development of advanced algorithms based on
+Bayesian probability; MIT’s Technology Review magazine mentioned Bayesian
+machine learning as an emerging technolgy that will change our world (http://
+www2.technologyreview.com/news/402435/10-emerging-technologies-that-
+will-change-your/). Yet, the foundations of the theorem aren’t all that complicated
+(although they may be a bit counterintuitive if you normally consider just prior
+probabilities without considering posterior ones).
+
+
+           CHAPTER 9 Demystifying the Math Behind Machine Learning               161
+
+
+[PAGE 176]
+               Reverend Thomas Bayes was a statistician and a philosopher who formulated his
+               theorem during the first half of the eighteenth century. The theorem was never
+               published while he was alive. Its publication revolutionized the theory of proba-
+               bility by introducing the idea of conditional probability just mentioned.
+
+               Thanks to Bayes’ theorem, predicting the probability of a person’s being male or
+               female becomes easier if the evidence is that the person has long hair. The for-
+               mula used by Thomas Bayes is quite useful:
+
+                 P(B|E) = P(E|B)*P(B) / P(E)
+
+               Reading the formula using the previous example as input can provide a better
+               understanding of an otherwise counterintuitive formula:
+
+
+                »» P(B|E): The probability of a belief (B) given a set of evidence (E) (posterior
+                    probability). Read “belief” as an alternative way to express a hypothesis. In this
+                    case, the hypothesis is that a person is a female and the evidence is long hair.
+                    Knowing the probability of such a belief given evidence can help to predict the
+                    person’s gender with some confidence.
+
+                »» P(E|B): The probability of having long hair when the person is a female. This
+                    term refers to the probability of the evidence in the subgroup, which is itself a
+                    conditional probability. In this case, the figure is 60 percent, which translates
+                    to a value of 0.6 in the formula (prior probability).
+
+                »» P(B): The general probability of being a female; that is, the a priori probability
+                    of the belief. In this case, the probability is 50 percent, or a value of 0.5
+                    (likelihood).
+
+                »» P(E): The general probability of having long hair. Here it is another a priori
+                    probability, this time related to the observed evidence. In this formula, it is a
+                    35 percent probability, which is a value of 0.35 (evidence).
+
+
+               If you solve the previous problem using the Bayes formula and the values you have
+               singled out, the result is 06. * 0.5 / 0.35 = 0.857. That is a high percentage of like-
+               lihood, which leads you to affirm that given such evidence, the person is probably
+               a female.
+
+               Another common example, which can raise some eyebrows and is routinely found
+               in textbooks and scientific magazines, is that of the positive medical test. It is
+               quite interesting for a better understanding of how prior and posterior probabili-
+               ties may indeed change a lot under different circumstances.
+
+               Say that you’re worried that you have a rare disease experienced by 1 percent of
+               the population. You take the test and the results are positive. Medical tests are
+
+
+
+
+162   PART 3 Getting Started with the Math Basics

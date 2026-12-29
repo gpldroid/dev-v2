@@ -1,0 +1,403 @@
+[PAGE 49]
+                                           IN THIS CHAPTER
+
+                                           Discovering how machine learning
+                                           will help create useful future
+                                           technologies
+
+                                           Developing new kinds of work as the
+                                           result of machine learning
+
+                                           Considering how machine learning
+                                           can create potential problems
+
+
+
+
+Chapter 3
+Having a Glance at
+the Future
+     M
+               achine learning technology appears in many products today, but it isn’t
+               even close to complete usability yet. The algorithms used for machine
+               learning today are still relatively basic when compared to what scientists
+     plan to provide for the future. In addition, the data sources for machine learning
+     today are smaller than the datasets planned for future use. In short, machine
+     learning is in its infancy. It already performs a considerable number of tasks amaz-
+     ingly well, however. This chapter looks at what might be possible in the future. It
+     helps you understand the direction that machine learning is taking and how that
+     direction could help entrench machine learning into every aspect of daily life.
+
+     One of the issues that comes with a new technology such as machine learning is a
+     fear that machine learning will keep people from working. Quite the contrary:
+     Machine learning will open new occupations that people should find more excit-
+     ing than working on an assembly line or flipping burgers at a restaurant. One of
+     the goals is to provide creative and interesting work for people to do. Of course,
+     these new jobs will require more and new kinds of training before people can per-
+     form them well.
+
+     Every new technology also comes with pitfalls. It’s a cliché but true that it’s easier
+     to destroy than to create. The potential pitfalls of machine learning need to be
+     taken seriously. Because this technology is in its infancy, now is the time to con-
+     sider the potential pitfalls and do something about them before they materialize.
+
+
+                                      CHAPTER 3 Having a Glance at the Future          35
+
+
+[PAGE 50]
+              The last section of the chapter doesn’t discuss problems that will happen; rather,
+              it discusses problems that could happen and that people can certainly avoid by
+              using the technology correctly.
+
+
+
+
+Creating Useful Technologies
+for the Future
+              To survive, a technology must prove useful. In fact, it must prove more than use-
+              ful; it must meet perceived needs in a manner that existing technologies don’t as
+              well as build a base of adherents who provide a monetary reason to continue
+              investing in the technology. For example, the Apple Lisa was an interesting and
+              useful piece of technology that demonstrated the usefulness of the GUI to busi-
+              ness users who had never seen one before. It solved the need to make computers
+              friendly. However, it failed because it didn’t build a base of adherents. The com-
+              puter simply failed to live up to the hype surrounding it (see http://www.
+              fastcompany.com/3041272/the-recommender/remember-apples-lisa-the-
+              computer-that-cost-steve-jobs-a-gig-kevin-costner-d for details). The
+              next system that Apple built, the Macintosh, did live up to the hype a bit better —
+              yet it built on the same technology that the Lisa used. The difference is that the
+              Macintosh developed a considerable array of hard-core adherents.
+
+              Machine learning solves a considerable number of problems in a manner that
+              other technologies would have a hard time copying. However, to become the
+              must-have technology that everyone wants to invest in, machine learning must
+              build that cadre of hard-core adherents. Machine learning already has some
+              adherents, and you might already be one of them, but the technology must move
+              into mainstream computing to make it something that everyone must have. The
+              following sections discuss some of the ways in which machine learning is already
+              affecting you personally and how this use will increase in the future — making
+              machine learning a must-have technology.
+
+
+
+              Considering the role of machine
+              learning in robots
+              A goal of machine learning today is to create useful, in-home robots. Now, you might
+              be thinking of something along the lines of Rosie the robot found in The Jetsons (see
+              http://thejetsons.wikia.com/wiki/Rosie for a quick description). However,
+              real-world robots need to solve practical and important problems to attract atten-
+              tion. To become viable and attract funding, a technology must also amass a group of
+              followers, and to do that, it must provide both interaction and ownership.
+
+
+
+36   PART 1 Introducing How Machines Learn
+
+
+[PAGE 51]
+An example of a successful in-home robot is the Roomba from iRobot (http://
+www.amazon.com/exec/obidos/ASIN/B005GK3IVW/datacservip0f-20/). You can
+actually buy a Roomba today; it serves a useful purpose; and it has attracted
+enough attention to make it a viable technology. The Roomba also shows what is
+doable at a commercial, in-home, and autonomous level today. Yes, the Roomba
+is a fancy vacuum cleaner — one with built-in smarts based on simple but very
+effective algorithms. The Roomba can successfully navigate a home, which is a lot
+harder than you might think to accomplish. It can also spend more time on dirtier
+areas of the home. However, you still need to empty the Roomba when full; cur-
+rent robot technology does only so much.
+
+You can find other real-world robots that people are using to perform specialized
+tasks, but you won’t find them in your home. The article at http://mashable.
+com/2010/10/10/10-amazing-real-life-robots/ talks about ten such robots.
+In each case, the robot has a specialized purpose and acts in a limited number of
+ways. Other sites present other robots, but you won’t find general-­purpose uses
+in any of them. Before robots can enter a home and work as a generalized helper,
+machine learning needs to solve a wealth of problems, and the algorithms need to
+become both more generalized and deeper thinking. By now, you should see that
+robots will become a part of daily life, but it won’t happen right away (or perhaps
+even in the near future).
+
+
+
+Using machine learning in health care
+An issue that is receiving a lot of attention is the matter of elder care. People are
+living longer, and a nursing home doesn’t seem like a good way to spend one’s twi-
+light years. Robots will make it possible for people to remain at home yet also remain
+safe. Some countries are also facing a critical shortage of health care workers, and
+Japan is one. As a result, the country is spending considerable resources to solve the
+problems that robotics present. (Read the story at http://magazine.good.is/
+articles/robots-elder-care-pepper-exoskeletons-japan for details.)
+
+The closest that technology currently comes to the vision presented by an in-
+home nurse robot is the telepresence robot (see http://www.huffingtonpost.
+com/2013/11/17/robots-let-doctors-beam_n_4291632.html for details). In this
+case, the robot is an extension of a human doctor, so it’s not even close to what the
+Japanese hope to create in the near future. Like the Roomba, this robot can success-
+fully navigate a home. It also allows the doctor to see and hear the patient. The robot
+partially solves the problem of too many patients in too large a geographical area and
+not enough doctors, but it’s still a long way off from an autonomous solution.
+
+
+
+Creating smart systems for various needs
+Many of the solutions you can expect to see that employ machine learning will be
+assistants to humans. They perform various tasks extremely well, but these tasks
+
+                                 CHAPTER 3 Having a Glance at the Future           37
+
+
+[PAGE 52]
+              are mundane and repetitive in nature. For example, you might need to find a res-
+              taurant to satisfy the needs of an out-of-town guest. You can waste time looking for
+              an appropriate restaurant yourself, or you can access an AI to do it in far less time,
+              with greater accuracy and efficiency. Chapter 1 discusses such solutions in the form
+              of Siri. Another such solution is Nara (http://www.news.com.au/technology/
+              innovation/meet-your-artificial-brain-the-algorithm-redefining-the-
+              web/news-story/6a9eb73df016254a65d96426e7dd59b4), an experimental AI that
+              learns your particular likes and dislikes as you spend more time with it. Unlike
+              Siri, which can answer basic questions, Nara goes a step further and makes rec-
+              ommendations. Chapter 21 spends a lot more time discussing this particular need.
+
+
+
+              Using machine learning in industrial
+              settings
+              Machine learning is already playing an important part in industrial settings where
+              the focus is on efficiency. Doing things faster, more accurately, and with fewer
+              resources helps the bottom line and makes an organization more flexible with a
+              higher profit margin. Fewer mistakes also help the humans working in an organi-
+              zation by reducing the frustration level. You can currently see machine learning at
+              work in
+
+
+                »» Medical diagnosis
+                »» Data mining
+                »» Bioinformatics
+                »» Speech and handwriting recognition
+                »» Product categorization
+                »» Inertial Measurement Unit (IMU) (such as motion capture technology)
+                »» Information retrieval
+              This list just scratches the surface. Machine learning is used a lot in industry
+              today, and the number of uses will continue to increase as advanced algorithms
+              make higher levels of learning possible. Currently, machine learning performs
+              tasks in a number of areas that include the following:
+
+
+                »» Analyzation: Determining what a user wants and why, and what sort of
+                   patterns (behaviors, associations, responses, and so on) the user exhibits
+                   when obtaining it.
+
+                »» Enrichment: Adding ads, widgets, and other features to an environment so
+                   that the user and organization can obtain additional benefits, such as
+                   increased productivity or improved sales.
+
+
+38   PART 1 Introducing How Machines Learn
+
+
+[PAGE 53]
+        »» Adaptation: Modifying a presentation so that it reflects user tastes and
+            choice of enrichment. Each user ends up with a customized experience that
+            reduces frustration and improves productivity.
+
+        »» Optimization: Modifying the environment so that the presentation consumes
+            fewer resources without diminishing the user experience.
+
+        »» Control: Steering the user to a particular course of action based on inputs
+            and the highest probability of success.
+
+
+       A theoretical view of what machine learning does in industry is nice, but it’s
+       important to see how some of this works in the real world. You can see machine
+       learning used in relatively mundane but important ways. For example, machine
+       learning has a role in automating employee access, protecting animals, predicting
+       emergency room wait times, identifying heart failure, predicting strokes and
+       heart attacks, and predicting hospital readmissions. (The story at http://www.
+       forbes.com/sites/85broads/2014/01/06/six-novel-machine-learning-
+       applications/ provides details on each of these uses.)
+
+
+
+       Understanding the role of updated
+       ­processors and other hardware
+       The “Specifying the Role of Statistics in Machine Learning” section of Chapter 2
+       tells you about the five schools of thought (tribes) related to machine learning. Each
+       of these schools of thought tell you that the current computer hardware isn’t quite
+       up to the task of making machine learning work properly. For example, you might
+       talk to one tribe whose members tell you of the need for larger amounts of system
+       memory and the use of GPUs to provide faster computations. Another tribe might
+       espouse the creation of new types of processors. Learning processors, those that
+       mimic the human brain, are all the rage for the connectionists. You can read about
+       one such processor at http://www.pddnet.com/news/2015/09/neuromemristive-
+       processor-breaks-boundaries-machine-learning. The point is that everyone
+       agrees that some sort of new hardware will make machine learning easier, but the
+       precise form this hardware will take remains to be seen.
+
+
+
+
+Discovering the New Work Opportunities
+with Machine Learning
+       You can find more than a few articles that discuss the loss of jobs that machine
+       learning and its associated technologies will cause. Robots already perform a
+       number of tasks that used to employ humans, and this usage will increase
+
+
+
+                                        CHAPTER 3 Having a Glance at the Future          39
+
+
+[PAGE 54]
+              over time. The previous section of this chapter aided you in understanding some
+              of the practical, real-world uses for machine learning today and helped you dis-
+              cover where those uses are likely to expand in the future. While reading this sec-
+              tion, you must have also considered how those new uses could potentially cost you
+              or a loved one a job. Some authors have gone so far as to say that the future might
+              hold a scenario in which learning new skills might not guarantee a job (see
+              http://www.computerworld.com/article/3007396/it-careers/imagining-a-future-
+              where-new-skills-are-no-help.html for details).
+
+              The fact of the matter is that deciding just how machine learning will affect the
+              work environment is hard, just as it was hard for people to see where the indus-
+              trial revolution would take us in the way of mass-producing goods for the general
+              consumer (see http://www.history.com/topics/industrial-revolution for
+              details). Just as those workers needed to find new jobs, so people facing loss of
+              occupation to machine learning today will need to find new jobs.
+
+
+
+              Working for a machine
+              It’s entirely possible that you’ll find yourself working for a machine in the future.
+              In fact, you might already work for a machine and not know it. Some companies
+              already use machine learning to analyze business processes and make them more
+              efficient. For example, Hitachi currently uses such a setup in middle management
+              (see the article at http://www.hitachi.com/New/cnews/month/2015/09/150904.
+              html). In this case, the AI actually issues the work orders based on its analysis of
+              the workflow — just as a human middle manager might do. The difference is that
+              the AI is actually eight percent more efficient than the humans it replaces. In
+              another case, Amazon ran a contest among machine learning experts to figure out
+              whether the company could better process employee authorization processes
+              automatically using machine learning (http://kaggle.com/c/amazon-employee-
+              access-challenge). Again, the point was to figure out how to replace middle
+              management and cut a bit of the red tape.
+
+              However, a job opportunity also presents itself. Workers under the AI do perform
+              the tasks that the AI tells them to do, but they can use their own experience and
+              creativity in determining how to perform the task. The AI analyzes the processes
+              that the human workers use and measures the results achieved. Any successful
+              processes get added into the database of techniques that workers can apply to
+              accomplish tasks. In other words, the humans are teaching the AI new techniques
+              to make the work environment even more efficient.
+
+              This is an example of how machine learning can free humans from the drudgery of
+              the work environment. When using human middle managers, new processes often
+              get buried in a bureaucracy of unspoken rules and ego. The AI middle manager is
+              designed to learn new techniques without bias, so the humans are encouraged to
+
+
+
+40   PART 1 Introducing How Machines Learn
+
+
+[PAGE 55]
+exercise their creativity, and everyone benefits. In short, the AI, which lacks an ego
+to bruise, is the approachable manager that many workers have wanted all along.
+
+
+
+Working with machines
+People already work with machines on a regular basis — they may just not realize
+it. For example, when you talk to your smartphone and it recognizes what you say,
+you’re working with a machine to achieve a desired goal. Most people recognize
+that the voice interaction provided with a smartphone improves with time — the
+more you use it, the better it gets at recognizing your voice. As the learner algo-
+rithm becomes better tuned, it becomes more efficient at recognizing your voice
+and obtaining the desired result. This trend will continue.
+
+However, machine learning is used in all sorts of ways that might not occur to
+you. When you point a camera at a subject and the camera can put a box around
+the face (to help target the picture), you’re seeing the result of machine learning.
+The camera is helping you perform the job of taking a picture with far greater
+efficiency. In addition, the camera automatically removes at least some of the
+effects of shaking and bad lighting. Cameras have become quite good at assisting
+humans to perform tasks with aplomb.
+
+The use of declarative languages, such as SQL (Structured Query Language), will
+become more pronounced as well because machine learning will make advance-
+ments possible. In some respects, a declarative language simply lets you describe
+what you want and not how to obtain it. However, SQL still requires a computer
+scientist, data scientist, database administrator, or some other professional to use.
+Future languages won’t have this limitation. Eventually, someone who is trained
+to perform a particular task well will simply tell the robot assistant what to do and
+the robot assistant will discover the means to do it. Humans will use creativity to
+discover what to do; the details (the how) will become the domain of machines.
+
+
+
+Repairing machines
+Most of this chapter discusses current technology, where the technology will go in
+the future, and why things work as they do. However, notice that the discussion
+always focuses on the technology doing something. That’s right, before the technol-
+ogy can do anything else, it must perform a practical task that will attract attention
+and benefit humans in a manner that makes people want to have the technology for
+their own. It doesn’t matter what the technology is. Eventually, the technology will
+break. Getting the technology to do something useful is the prime consideration now,
+and the culmination of any dreams of what the technology will eventually do stretches
+years into the future, so mundane things like repairing the technology will still fall on
+human shoulders. Even if the human isn’t directly involved with the physical repair,
+human intelligence will direct the repair operation.
+
+
+                                  CHAPTER 3 Having a Glance at the Future            41
+
+
+[PAGE 56]
+              Some articles that you read online might make you believe that self-repairing
+              robots are already a reality. For example, the International Space Station robots,
+              Dextre and Canadarm, performed a repair of a faulty camera (see the story at
+              http://space.io9.com/a-self-repairing-space-robot-on-the-international-
+              space-1580869685). What the stories don’t say is that a human decided how to
+              perform the task and directed the robots to do the physical labor. Autonomous
+              repair isn’t possible with the algorithms available today. Repairs often bedevil
+              human experts, and until robots replicate the knowledge and skills of these
+              experts, the same repairs will remain impossible for them.
+
+
+
+              Creating new machine learning tasks
+              Machine learning algorithms aren’t creative, which means that humans must
+              provide the creativity that improves machine learning. Even algorithms that build
+              other algorithms only improve the efficiency and accuracy of the results that the
+              algorithm achieves — they can’t create algorithms that perform new kinds of
+              tasks. Humans must provide the necessary input to define these tasks and the
+              processes needed to begin solving them.
+
+              You may think that only experts in machine learning will create new machine
+              learning tasks. However, the story about the middle manager from Hitachi dis-
+              cussed in the “Working for a machine” section, earlier in this chapter, should tell
+              you that things will work differently than that. Yes, experts will help form the
+              basis for defining how to solve the task, but the actual creation of tasks will come
+              from people who know a particular industry best. The Hitachi story serves as a
+              basis for understanding both that the future will see people from all walks of life
+              contributing toward machine learning scenarios and that a specific education
+              might not even help in defining new tasks.
+
+
+
+              Devising new machine learning
+              ­environments
+              At the moment, devising new machine learning environments is the realm of
+              research and development companies. A group of highly trained specialists must
+              create the parameters for a new environment. For example, NASA needs robots
+              to explore Mars. In this case, NASA relyies on the skills of people at MIT and
+              ­Northeastern to perform the task (see the story at http://www.computerworld.
+              com/article/3007393/robotics/nasa-needs-robotic-upgrades-for-work-
+              on-mars.html). Given that the robot will need to perform tasks autonomously, the
+              machine learning algorithms will become quite complex and include several levels
+              of problem solving.
+
+
+
+
+42   PART 1 Introducing How Machines Learn

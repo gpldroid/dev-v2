@@ -1,0 +1,331 @@
+[PAGE 185]
+  172                                                          7   Reasoning with Uncertainty
+
+
+   (a) From the data, compute the probabilities P(y > 3|Class = good) and P(y ≤ 3|
+       Class = good). Then use Bayes’ formula to determine P(Class = good|y > 3)
+       and P(Class = good|y ≤ 3).
+   (b) Which of the probabilities computed in subproblem (a) contradicts the state-
+       ment “All good peas are heavier than 3 grams”?
+
+  Exercise 7.3 You are supposed to predict the afternoon weather using a few simple
+  weather values from the morning of this day. The classical probability calculation
+  for this requires a complete model, which is given in the following table.
+
+    Sky        Bar       Prec      P (Sky, Bar, Prec)
+    Clear      Rising    Dry       0.40                 Sky:       The sky is clear or
+    Clear      Rising    Raining   0.07                            cloudy in the morning
+    Clear      Falling   Dry       0.08                 Bar:       Barometer rising or
+    Clear      Falling   Raining   0.10                            falling in the morning
+    Cloudy     Rising    Dry       0 .09                Prec:      Raining or dry in the
+    Cloudy     Rising    Raining   0.11                            afternoon
+    Cloudy     Falling   Dry       0.03
+
+   (a)   How many events are in the distribution for these three variables?
+   (b)   Compute P (Prec = dry|Sky = clear, Bar = rising).
+   (c)   Compute P (Prec = rain|Sky = cloudy).
+   (d)   What would you do if the last row were missing from the table?
+
+❄ Exercise 7.4 In a television quiz show, the contestant must choose between three
+  closed doors. Behind one door the prize awaits: a car. Behind both of the other
+  doors are goats. The contestant chooses a door, e.g. number one. The host, who
+  knows where the car is, opens another door, e.g. number three, and a goat appears.
+  The contestant is now given the opportunity to choose between the two remaining
+  doors (one and two). What is the better choice from his point of view? To stay with
+  the door he originally chose or to switch to the other closed door?
+
+  Exercise 7.5 Using the Lagrange multiplier method, show that, without explicit
+  constraints, the uniform distribution p1 = p2 = … = pn = 1/n represents maximum
+  entropy. Do not forget the implicitly ever-present constraint p1 + p2 +  + pn = 1.
+  How can we show this same result using indifference?
+
+  Exercise 7.6 Use the PIT system (http://www.pit-systems.de) or SPIRIT (http://
+  www.xspirit.de) to calculate the MaxEnt solution for P (B) under the constraint
+  P (A) = α and P (B|A) = β. Which disadvantage of PIT, compared with calculation
+  by hand, do you notice here?
+
+  Exercise 7.7 Given the constraints P (A) = α and P (A ∨ B) = β, manually calculate
+  P (B) using the MaxEnt method. Use PIT to check your solution.
+
+
+[PAGE 186]
+  7.6 Exercises                                                                      173
+
+❄ Exercise 7.8 Given the constraints from (7.10), (7.11), (7.12): p1 þ p2 = α,
+  p1 þ p3 = γ, p1 þ p2 þ p3 þ p4 = 1. Show that p1 = αγ, p2 = α(1 − γ), p3 = γ(1 − α),
+  p4 = (1 − α)(1 − γ) represents the entropy maximum under these constraints.
+
+❄ Exercise 7.9 A probabilistic algorithm calculates the likelihood p that an inbound
+  email is spam. To classify the emails in classes delete and read, a cost matrix is then
+  applied to the result.
+   (a) Give a cost matrix (2 × 2 matrix) for the spam ﬁlter. Assume here that it
+       costs the user 10 cents to delete an email, while the loss of an email costs 10
+       dollars (compare this to Example 1.1 on page 17 and Exercise 1.7 on
+       page 21).
+  (b) Show that, for the case of a 2 × 2 matrix, the application of the cost matrix is
+       equivalent to the application of a threshold on the spam probability and
+       determine the threshold.
+
+  Exercise 7.10 Given a Bayesian network with the three binary variables A, B,
+  C and P(A) = 0.2, P(B) = 0.9, as well as the CPT shown below:
+
+  (a) Compute P (A|B).           A    B   P (C)
+  (b) Compute P (C|A).           t    f    0.1
+                                 t    t    0.2
+                                 f    t    0.9
+                                 f    f    0.4
+
+
+
+  Exercise 7.11 For the alarm example (Example 7.10 on page 159), calculate the
+  following conditional probabilities:
+   (a) Calculate the a priori probabilities P (Al), P (J), P (M).
+  (b) Calculate PðMjBur Þ using the product rule, marginalization, the chain rule,
+        and conditional independence.
+   (c) Use Bayes’ formula to calculate P ðBurjM Þ
+  (d) Compute PðAljJ; M Þ and PðBurjJ; M Þ.
+   (e) Show that the variables J and M are not independent.
+   (f) Check all of your results with JavaBayes and with PIT (see [Ert11] for
+        demo programs).
+  (g) Design a Bayesian network for the alarm example, but with the altered
+        variable ordering M, Al, Ear, Bur, J. According to the semantics of Bayesian
+        networks, only the necessary edges must be drawn in. (Hint: the variable order
+        given here does NOT represent causality. Thus it will be difﬁcult to intuitively
+        determine conditional independences.)
+  (h) In the original Bayesian network of the alarm example, the earthquake nodes
+        is removed. Which CPTs does this change? (Why these in particular?)
+    (i) Calculate the CPT of the alarm node in the new network.
+
+
+[PAGE 187]
+174                                                        7   Reasoning with Uncertainty
+
+Exercise 7.12 A diagnostic system is to be made for a dynamo-powered
+bicycle light using a Bayesian network. The variables in the following table
+are given.
+                Abbr.     Meaning                     Values
+                Li        Light is on                 t/f
+                Str       Street condition            dry, wet, snow_covered
+                Flw       Dynamo flywheel worn out    t/f
+                R         Dynamo sliding              t/f
+                V         Dynamo shows voltage        t/f
+                B         Light bulb o.k.             t/f
+                K         Cable o.k.                  t/f
+
+
+The following variables are pairwise independent:
+Str, Flw, B, K. Furthermore: (R, B), (R, K), (V, B),
+(V, K) are independent and the following equation holds:
+
+
+                 PðLijV; RÞ ¼ PðLijVÞ
+                PðVjR; StrÞ ¼ PðVjRÞ
+               PðVjR; FlwÞ ¼ PðVjRÞ
+
+                                                                  V    B    K    P (Li)
+(a) Draw all of the edges into the graph (taking                  t    t    t    0.99
+    causality into account).                                      t    t    f    0.01
+(b) Enter all missing CPTs into the graph (table of               t    f    t    0.01
+    conditional probabilities). Freely insert plausible           t    f    f    0.001
+    values for the probabilities.                                 f    t    t    0.3
+(c) Show that the network does not contain an edge                f    t    f    0.005
+    (Str, Li).                                                    f    f    t    0.005
+                                                                  f    f    f    0
+(d) Compute P (V|Str = snow_covered).
+
+
+[PAGE 188]
+Machine Learning and Data Mining
+                                                                                                8
+
+
+If we deﬁne AI as is done in Elaine Rich’s book [Ric83]:
+    Artiﬁcial Intelligence is the study of how to make computers do things at which, at the
+    moment, people are better.
+
+and if we consider that the computer’s learning ability is especially inferior to that
+of humans, then it follows that research into learning mechanisms, and the devel-
+opment of machine learning algorithms is one of the most important branches
+of AI.
+   There is also demand for machine learning from the viewpoint of the software
+developer who programs, for example, the behavior of an autonomous robot. The
+structure of the intelligent behavior can become so complex that it is very difﬁcult
+or even impossible to program close to optimally, even with modern high-level
+languages such as PROLOG and Python.1 Machine learning algorithms are even
+used today to program robots in a way similar to how humans learn (see Chap. 10
+or [BCDS08, RGH+06]), often in a hybrid mixture of programmed and learned
+behavior.
+   The task of this chapter is to describe the most important machine learning
+algorithms and their applications. The topic will be introduced in this section,
+followed by important fundamental learning algorithms in the next sections.
+Theory and terminology will be built up in parallel to this. The chapter will close
+with a summary and overview of the various algorithms and their applications.
+We will restrict ourselves in this chapter to supervised and unsupervised learning
+algorithms. As an important class of learning algorithms, neural networks
+will be dealt with in Chap. 9. Due to its special place and important role for
+autonomous robots, reinforcement learning will also have its own dedicated
+chapter (Chap. 10).
+
+
+1
+ Python is a modern scripting language with very readable syntax, powerful data types, and
+extensive standard libraries, which can be used to this end.
+
+© Springer International Publishing AG 2017                                               175
+W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
+in Computer Science, DOI 10.1007/978-3-319-58487-4_8
+
+
+[PAGE 189]
+176                                                8   Machine Learning and Data Mining
+
+
+
+
+Fig. 8.1 Supervised learning …
+
+
+
+What Is Learning? Learning vocabulary of a foreign language, or technical terms,
+or even memorizing a poem can be difﬁcult for many people. For computers,
+however, these tasks are quite simple because they are little more than saving text in
+a ﬁle. Thus memorization is uninteresting for AI. In contrast, the acquisition of
+mathematical skills is usually not done by memorization. For addition of natural
+numbers this is not at all possible, because for each of the terms in the sum x + y there
+are inﬁnitely many values. For each combination of the two values x and y, the triple
+(x, y, x + y) would have to be stored, which is impossible. For decimal numbers, this
+is downright impossible. This poses the question: how do we learn mathematics?
+The answer reads: The teacher explains the process and the students practice it on
+examples until they no longer make mistakes on new examples. After 50 examples
+the student (hopefully) understands addition. That is, after only 50 examples he
+can apply what was learned to inﬁnitely many new examples, which to that point
+were not seen. This process is known as generalization. We begin with a simple
+example.
+
+Example 8.1 A fruit farmer wants to automatically divide harvested apples into the
+merchandise classes A and B. The sorting device is equipped with sensors to
+measure two features, size and color, and then decide which of the two classes the
+apple belongs to. This is a typical classiﬁcation task. Systems which are capable of
+dividing feature vectors into a ﬁnite number of classes are called classiﬁers.
+   To conﬁgure the machine, apples are hand-picked by a specialist, that is, they
+are classiﬁed. Then the two measurements are entered together with their class
+
+
+[PAGE 190]
+8   Machine Learning and Data Mining                                                   177
+
+Table 8.1 Training data for    Size [cm]             8       8       6       3        …
+the apple sorting agent
+                               Color                 0.1     0.3     0.9     0.8      …
+                               Merchandise class     B       A       A       B        …
+
+
+
+
+Fig. 8.2 BayWa company apple sorting equipment in Kressbronn and some apples classiﬁed into
+merchandise classes A and B in feature space (Photo: BayWa)
+
+
+Fig. 8.3 The curve drawn in
+into the diagram divides the
+classes and can then be
+applied to arbitrary new
+apples
+
+
+
+
+label in a table (Table 8.1. The size is given in the form of diameter in centimeters
+and the color by a numeric value between 0 (for green) and 1 (for red). A visu-
+alization of the data is listed as points in a scatterplot diagram in the right of
+Fig. 8.2.
+
+   The task in machine learning consists of generating a function from the col-
+lected, classiﬁed data which calculates the class value (A or B) for a new apple from
+the two features size and color. In Fig. 8.3 such a function is shown by the dividing
+line drawn through the diagram. All apples with a feature vector to the bottom left
+of the line are put into class B, and all others into class A.
+   In this example it is still very simple to ﬁnd such a dividing line for the two
+classes. It is clearly a more difﬁcult, and above all much less visualizable task, when
+the objects to be classiﬁed are described by not just two, but many features. In
+practice 30 or more features are usually used. For n features, the task consists of
+ﬁnding an n − 1 dimensional hyperplane within the n-dimensional feature space
+
+
+[PAGE 191]
+178                                                      8   Machine Learning and Data Mining
+
+
+
+
+Fig. 8.4 Functional structure of a learning agent for apple sorting (left) and in general (right)
+
+
+which divides the classes as well as possible. A “good” division means that the
+percentage of falsely classiﬁed objects is as small as possible.
+   A classiﬁer maps a feature vector to a class value. Here it has a ﬁxed, usually
+small, number of alternatives. The desired mapping is also called target function. If
+the target function does not map onto a ﬁnite domain, then it is not a classiﬁcation,
+but rather an approximation problem. Determining the market value of a stock from
+given features is such an approximation problem. In the following sections we will
+introduce several learning agents for both types of mappings.
+The Learning Agent We can formally describe a learning agent as a function
+which maps a feature vector to a discrete class value or in general to a real number.
+This function is not programmed, rather it comes into existence or changes itself
+during the learning phase, influenced by the training data. In Fig. 8.4 such an agent
+is presented in the apple sorting example. During learning, the agent is fed with the
+already classiﬁed data from Table 8.1 on page 177. Thereafter the agent constitutes
+as good a mapping as possible from the feature vector to the function value (e.g.
+merchandise class).
+    We can now attempt to approach a deﬁnition of the term “machine learning”.
+Tom Mitchell [Mit97] gives this deﬁnition:
+    Machine Learning is the study of computer algorithms that improve automati-
+cally through experience.
+    Drawing on this, we give
+
+
+   Deﬁnition 8.1 An agent is a learning agent if it improves its performance
+   (measured by a suitable criterion) on new, unknown data over time (after it
+   has seen many training examples).
+
+
+   It is important to test the generalization capability of the learning algorithm on
+unknown data, the test data. Otherwise every system that just saved the training
+data would appear to perform optimally just by calling up the saved data. A learning
+agent is characterized by the following terms:
+Task: the task of the learning algorithm is to learn a mapping. This could for
+ example be the mapping from an apple’s size and color to its merchandise class,
+
+
+[PAGE 192]
+8   Machine Learning and Data Mining                                            179
+
+
+
+
+Fig. 8.5 Data Mining
+
+
+
+ but also the mapping from a patient’s 15 symptoms to the decision of whether or
+ not to remove his appendix.
+Variable agent: (more precisely a class of agents): here we have to decide which
+ learning algorithm will be worked with. If this has been chosen, thus the class of
+ all learnable functions is determined.
+Training data: (experience): the training data (sample) contain the knowledge
+ which the learning algorithm is supposed to extract and learn. With the choice of
+ training data one must ensure that it is a representative sample for the task to be
+ learned.
+Test data: important for evaluating whether the trained agent can generalize well
+ from the training data to new data.
+Performance measure: for the apple sorting device, the number of correctly
+ classiﬁed apples. We need it to test the quality of an agent. Knowing the per-
+ formance measure is usually much easier than knowing the agent’s function. For
+ example, it is easy to measure the performance (time) of a 10,000 meter runner.
+ However, this does not at all imply that the referee who measures the time can run
+ as fast. The referee only knows how to measure the performance, but not the
+ “function” of the agent whose performance he is measuring.
+
+What Is Data Mining? The task of a learning machine to extract knowledge from
+training data. Often the developer or the user wants the learning machine to make
+the extracted knowledge readable for humans as well. It is still better if the
