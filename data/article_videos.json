@@ -88,5 +88,32 @@
     "sourceHash": "5159c1ca67927445f026ad6ac5cafe4df5daaa2b0b0f40d37a12f2b0ecff3db0",
     "releaseTag": "article-videos-52447080009",
     "generatedAt": "2026-12-29T04:18:51.110Z"
+  },
+  "/web-development/2026-12-21-model-context-protocol-developer-workflows/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-model-context-protocol-developer-workflows.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-model-context-protocol-developer-workflows.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-model-context-protocol-developer-workflows.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-model-context-protocol-developer-workflows.txt",
+    "sourceHash": "ca589b64adf24c01cf9cefbba0273241ac4c5bcd3dbb39e22828a9ffc47a7bcb",
+    "releaseTag": "article-videos-52495380884",
+    "generatedAt": "2026-12-29T09:58:16.078Z"
+  },
+  "/digital-marketing/2026-12-21-ai-search-content-readiness/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-ai-search-content-readiness.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-ai-search-content-readiness.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-ai-search-content-readiness.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-ai-search-content-readiness.txt",
+    "sourceHash": "8ab444c6fd821a5088d7c7847382aa92e9b8ec39bef97525c8447f6960423e24",
+    "releaseTag": "article-videos-52495380884",
+    "generatedAt": "2026-12-29T10:01:24.148Z"
+  },
+  "/artificial-intelligence/2026-12-21-ai-a2a-agent-interoperability-guide/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-ai-a2a-agent-interoperability-guide.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-ai-a2a-agent-interoperability-guide.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-ai-a2a-agent-interoperability-guide.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52495380884/2026-12-21-ai-a2a-agent-interoperability-guide.txt",
+    "sourceHash": "3e661c841cadddf485cdeeaa9df4012f2e8e6f64af7801863c1f1006e76223ec",
+    "releaseTag": "article-videos-52495380884",
+    "generatedAt": "2026-12-29T10:04:50.251Z"
   }
 }
