@@ -250,7 +250,8 @@ test("news ticker moves left-to-right while keeping Arabic headline text RTL", (
   assert.match(css, /\.home-news-ticker__track\{[^}]*direction:ltr/);
   assert.match(css, /\.home-news-ticker__item\{[^}]*direction:rtl/);
   assert.match(css, /@keyframes home-news-ticker-marquee\{from\{transform:translate3d\(-50%,0,0\)\}to\{transform:translate3d\(0,0,0\)\}\}/);
-  assert.match(partial, /range \$items[\s\S]*?aria-hidden="true" inert/);
+  assert.match(partial, /range \(slice 1 2\)/);
+  assert.match(partial, /home-news-ticker__group[\s\S]*?aria-hidden="true" inert/);
 });
 
 test("original English source books are discoverable with descriptions, authors, covers and PDF links", () => {
@@ -290,6 +291,7 @@ test("three original English books are listed with Arabic editorial descriptions
     ["book-09-machine-learning-for-dummies.md", "5_6158989815497884442.pdf", "machine-learning-for-dummies-john-paul-mueller.pdf"]
   ];
   const listing = read("layouts/books/list.html");
+  const workflow = read(".github/workflows/hugo-build.yml");
   for (const [page, source, output] of ids) {
     const content = read("content/books/" + page);
     assert.match(content, /language: "English"/);
@@ -297,7 +299,7 @@ test("three original English books are listed with Arabic editorial descriptions
     assert.match(content, /## عن هذا الكتاب/);
     assert.match(content, /لغة النسخة المتاحة/);
     assert.match(content, /allow_download: true/);
-    assert.ok(listing.includes(source));
-    assert.ok(listing.includes(output));
+    assert.ok(workflow.includes(source));
+    assert.ok(workflow.includes(output));
   }
 });
