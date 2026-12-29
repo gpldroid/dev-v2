@@ -4,20 +4,11 @@
     <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}"><img src="{{ "assets/brand/larache-logo-source.png" | relURL }}" width="92" height="46" alt="شعار Larache Web Dev"></a>
     <nav class="navlinks" aria-label="التنقل الرئيسي">
       <a href="{{ "/" | relURL }}"><i class="fa-solid fa-house nav-link-icon" aria-hidden="true"></i><span>الرئيسية</span></a>
-      <a href="{{ "/blog/" | relURL }}"><i class="fa-solid fa-newspaper nav-link-icon" aria-hidden="true"></i><span>المقالات</span></a>
-      <details class="nav-dropdown nav-categories">
-        <summary><i class="fa-solid fa-layer-group nav-link-icon" aria-hidden="true"></i><span>التصنيفات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-        <div class="nav-dropdown-panel service-dropdown-panel categories-dropdown-panel">
-          <a href="{{ "/web-development/" | relURL }}"><i class="fa-solid fa-code nav-link-icon" aria-hidden="true"></i><span>تطوير الويب</span></a>
-          <a href="{{ "/artificial-intelligence/" | relURL }}"><i class="fa-solid fa-brain nav-link-icon" aria-hidden="true"></i><span>الذكاء الاصطناعي</span></a>
-          <a href="{{ "/digital-marketing/" | relURL }}"><i class="fa-solid fa-bullhorn nav-link-icon" aria-hidden="true"></i><span>التسويق الرقمي</span></a>
-          <a href="{{ "/productivity/" | relURL }}"><i class="fa-solid fa-bolt nav-link-icon" aria-hidden="true"></i><span>الإنتاجية</span></a>
-        </div>
-      </details>
-      <a href="{{ "/videos/" | relURL }}"><i class="fa-solid fa-circle-play nav-link-icon" aria-hidden="true"></i><span>الفيديوهات</span></a>
-      <a href="{{ "/books/" | relURL }}"><i class="fa-solid fa-book-open nav-link-icon" aria-hidden="true"></i><span>الكتب</span></a>
+      <a href="{{ "/blog/" | relURL }}"><i class="fa-solid fa-newspaper nav-link-icon" aria-hidden="true"></i><span>مقالات</span></a>
+      <a href="{{ "/books/" | relURL }}"><i class="fa-solid fa-book-open nav-link-icon" aria-hidden="true"></i><span>كتب</span></a>
+      <a href="{{ "/videos/" | relURL }}"><i class="fa-solid fa-circle-play nav-link-icon" aria-hidden="true"></i><span>فيديوهات</span></a>
       <details class="nav-dropdown nav-tools">
-        <summary><i class="fa-solid fa-screwdriver-wrench nav-link-icon" aria-hidden="true"></i><span>الأدوات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <summary><i class="fa-solid fa-screwdriver-wrench nav-link-icon" aria-hidden="true"></i><span>أدوات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <div class="nav-dropdown-panel tools-dropdown-panel">
           <a class="nav-dropdown-all" href="{{ "/tools/" | relURL }}"><i class="fa-solid fa-grip nav-link-icon" aria-hidden="true"></i><span>كل الأدوات</span></a>
           {{ range sort $toolPages "Weight" "asc" }}
@@ -26,33 +17,24 @@
         </div>
       </details>
       <details class="nav-dropdown">
-        <summary><i class="fa-solid fa-briefcase nav-link-icon" aria-hidden="true"></i><span>الخدمات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <summary><i class="fa-solid fa-briefcase nav-link-icon" aria-hidden="true"></i><span>خدمات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
         <div class="nav-dropdown-panel service-dropdown-panel">
           <a href="{{ "/services.html" | relURL }}"><i class="fa-solid fa-list-check nav-link-icon" aria-hidden="true"></i><span>الخدمات المتاحة</span></a>
-          <a href="{{ "/platforms.html" | relURL }}"><i class="fa-solid fa-layer-group nav-link-icon" aria-hidden="true"></i><span>المنصات</span></a>
           <a href="{{ "/process.html" | relURL }}"><i class="fa-solid fa-diagram-project nav-link-icon" aria-hidden="true"></i><span>طريقة العمل</span></a>
           <a href="{{ "/pricing.html" | relURL }}"><i class="fa-solid fa-tags nav-link-icon" aria-hidden="true"></i><span>الأسعار</span></a>
         </div>
       </details>
+      <a href="{{ "/platforms.html" | relURL }}"><i class="fa-solid fa-layer-group nav-link-icon" aria-hidden="true"></i><span>منصات</span></a>
     </nav>
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
   </div>
   <nav class="mobile-nav container" id="mobileNav" aria-label="التنقل على الهاتف">
     <a href="{{ "/" | relURL }}"><i class="fa-solid fa-house nav-link-icon" aria-hidden="true"></i><span>الرئيسية</span></a>
-    <a href="{{ "/blog/" | relURL }}"><i class="fa-solid fa-newspaper nav-link-icon" aria-hidden="true"></i><span>المقالات</span></a>
-    <details class="nav-dropdown nav-mobile-dropdown nav-categories">
-      <summary><span><i class="fa-solid fa-layer-group nav-link-icon" aria-hidden="true"></i> التصنيفات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-      <div class="nav-dropdown-panel">
-        <a href="{{ "/web-development/" | relURL }}"><i class="fa-solid fa-code nav-link-icon" aria-hidden="true"></i><span>تطوير الويب</span></a>
-        <a href="{{ "/artificial-intelligence/" | relURL }}"><i class="fa-solid fa-brain nav-link-icon" aria-hidden="true"></i><span>الذكاء الاصطناعي</span></a>
-        <a href="{{ "/digital-marketing/" | relURL }}"><i class="fa-solid fa-bullhorn nav-link-icon" aria-hidden="true"></i><span>التسويق الرقمي</span></a>
-        <a href="{{ "/productivity/" | relURL }}"><i class="fa-solid fa-bolt nav-link-icon" aria-hidden="true"></i><span>الإنتاجية</span></a>
-      </div>
-    </details>
-    <a href="{{ "/videos/" | relURL }}"><i class="fa-solid fa-circle-play nav-link-icon" aria-hidden="true"></i><span>الفيديوهات</span></a>
-    <a href="{{ "/books/" | relURL }}"><i class="fa-solid fa-book-open nav-link-icon" aria-hidden="true"></i><span>الكتب</span></a>
+    <a href="{{ "/blog/" | relURL }}"><i class="fa-solid fa-newspaper nav-link-icon" aria-hidden="true"></i><span>مقالات</span></a>
+    <a href="{{ "/books/" | relURL }}"><i class="fa-solid fa-book-open nav-link-icon" aria-hidden="true"></i><span>كتب</span></a>
+    <a href="{{ "/videos/" | relURL }}"><i class="fa-solid fa-circle-play nav-link-icon" aria-hidden="true"></i><span>فيديوهات</span></a>
     <details class="nav-dropdown nav-mobile-dropdown nav-tools">
-      <summary><span><i class="fa-solid fa-screwdriver-wrench nav-link-icon" aria-hidden="true"></i> الأدوات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <summary><span><i class="fa-solid fa-screwdriver-wrench nav-link-icon" aria-hidden="true"></i> أدوات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       <div class="nav-dropdown-panel tools-dropdown-panel">
         <a class="nav-dropdown-all" href="{{ "/tools/" | relURL }}"><i class="fa-solid fa-grip nav-link-icon" aria-hidden="true"></i><span>كل الأدوات</span></a>
         {{ range sort $toolPages "Weight" "asc" }}
@@ -61,13 +43,13 @@
       </div>
     </details>
     <details class="nav-dropdown nav-mobile-dropdown">
-      <summary><span><i class="fa-solid fa-briefcase nav-link-icon" aria-hidden="true"></i> الخدمات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <summary><span><i class="fa-solid fa-briefcase nav-link-icon" aria-hidden="true"></i> خدمات</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
       <div class="nav-dropdown-panel">
         <a href="{{ "/services.html" | relURL }}"><i class="fa-solid fa-list-check nav-link-icon" aria-hidden="true"></i><span>الخدمات المتاحة</span></a>
-        <a href="{{ "/platforms.html" | relURL }}"><i class="fa-solid fa-layer-group nav-link-icon" aria-hidden="true"></i><span>المنصات</span></a>
         <a href="{{ "/process.html" | relURL }}"><i class="fa-solid fa-diagram-project nav-link-icon" aria-hidden="true"></i><span>طريقة العمل</span></a>
         <a href="{{ "/pricing.html" | relURL }}"><i class="fa-solid fa-tags nav-link-icon" aria-hidden="true"></i><span>الأسعار</span></a>
       </div>
     </details>
+    <a href="{{ "/platforms.html" | relURL }}"><i class="fa-solid fa-layer-group nav-link-icon" aria-hidden="true"></i><span>منصات</span></a>
   </nav>
 </header>
