@@ -4,7 +4,7 @@ description: "الطبعة الثانية من مدخل جامعي إلى الذ
 date: 2026-12-29
 slug: "introduction-to-artificial-intelligence-ar"
 draft: true
-author: "تأليف الأصل: Wolfgang Ertel؛ إعداد الإصدار العربي: عماد لمراني"
+author: "عماد لمراني"
 language: "العربية"
 edition: "الطبعة الثانية · الإصدار العربي قيد الإعداد"
 pages: 365
