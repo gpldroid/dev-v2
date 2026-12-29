@@ -1,0 +1,20 @@
+<nav class="tab-bar" aria-label="التنقل السريع">
+  <a href="{{ "/" | relURL }}" data-page="index.html" {{ if .IsHome }}aria-current="page" class="active"{{ end }}>
+    <i class="fa-solid fa-house" aria-hidden="true"></i><span>الرئيسية</span>
+  </a>
+  <a href="{{ "/services.html" | relURL }}" data-page="services.html" {{ if eq .RelPermalink "/services.html" }}aria-current="page" class="active"{{ end }}>
+    <i class="fa-solid fa-code" aria-hidden="true"></i><span>الخدمات</span>
+  </a>
+  <a href="{{ "/platforms.html" | relURL }}" data-page="platforms.html" {{ if eq .RelPermalink "/platforms.html" }}aria-current="page" class="active"{{ end }}>
+    <i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>المنصات</span>
+  </a>
+  <a href="{{ "/books/" | relURL }}" data-page="books" {{ if eq .Section "books" }}aria-current="page" class="active"{{ end }}>
+    <i class="fa-solid fa-book-open" aria-hidden="true"></i><span>الكتب</span>
+  </a>
+  <a href="{{ "/blog/" | relURL }}" data-page="blog/index.html" {{ if or (eq .Section "blog") (in (slice "web-development" "artificial-intelligence" "digital-marketing" "productivity") .Section) }}aria-current="page" class="active"{{ end }}>
+    <i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>المقالات</span>
+  </a>
+  <a href="{{ "/contact.html" | relURL }}" data-page="contact.html" {{ if eq .RelPermalink "/contact.html" }}aria-current="page" class="active"{{ end }}>
+    <i class="fa-solid fa-envelope" aria-hidden="true"></i><span>اتصل بنا</span>
+  </a>
+</nav>

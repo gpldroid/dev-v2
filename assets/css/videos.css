@@ -111,12 +111,6 @@
 .video-library-actions .btn {
   min-height: 42px;
 }
-.video-transcript-link {
-  color: var(--brand-gold-light, #f3d98b);
-  font-size: .9rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .video-library-empty {
   max-width: 620px;
   margin: 2rem auto;
