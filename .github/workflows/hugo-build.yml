@@ -65,6 +65,18 @@ jobs:
       - name: Remove unused first-party CSS rules
         run: python3 .github/scripts/subset_first_party_css.py
 
+      - name: Build homepage-specific CSS bundle
+        run: python3 .github/scripts/subset_homepage_css.py
+
+      - name: Verify homepage-specific CSS bundle
+        run: |
+          test -s public/assets/css/homepage.css
+          grep -Fq '/assets/css/homepage.css?v=20261229-1' public/index.html
+          ! grep -Fq '/assets/css/style.css' public/index.html
+          ! grep -Fq '/assets/css/custom-theme.css' public/index.html
+          ! grep -Fq '/assets/css/home.css' public/index.html
+          ! grep -Fq '/assets/css/news-tickers.css' public/index.html
+
       - name: Minify first-party CSS assets
         run: python3 .github/scripts/minify_css.py
  
