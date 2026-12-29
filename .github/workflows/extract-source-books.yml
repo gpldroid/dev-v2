@@ -5,6 +5,7 @@ on:
       - translation/arabic-source-books
     paths:
       - ".github/workflows/extract-source-books.yml"
+      - "docs/arabic-source-books-translation.md"
   workflow_dispatch:
 permissions:
   contents: write
