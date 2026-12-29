@@ -79,5 +79,14 @@
     "sourceHash": "04b2782435b3282f14a53b2c8af45cc7868d637e87cbc6acc07abc1ef6aa6293",
     "releaseTag": "article-videos-52272817626",
     "generatedAt": "2026-12-28T10:20:53.128Z"
+  },
+  "/web-development/2026-12-21-web-components-shadow-dom-reusable-ui/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52447080009/2026-12-21-web-components-shadow-dom-reusable-ui.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52447080009/2026-12-21-web-components-shadow-dom-reusable-ui.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52447080009/2026-12-21-web-components-shadow-dom-reusable-ui.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52447080009/2026-12-21-web-components-shadow-dom-reusable-ui.txt",
+    "sourceHash": "5159c1ca67927445f026ad6ac5cafe4df5daaa2b0b0f40d37a12f2b0ecff3db0",
+    "releaseTag": "article-videos-52447080009",
+    "generatedAt": "2026-12-29T04:18:51.110Z"
   }
 }
