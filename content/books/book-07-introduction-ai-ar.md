@@ -5,6 +5,7 @@ date: 2026-12-29
 slug: "introduction-to-artificial-intelligence-ar"
 draft: true
 author: "عماد لمراني"
+original_author: "Wolfgang Ertel"
 language: "العربية"
 edition: "الطبعة الثانية · الإصدار العربي قيد الإعداد"
 pages: 365
