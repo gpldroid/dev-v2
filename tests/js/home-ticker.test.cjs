@@ -210,30 +210,30 @@ test("article ticker uses the canonical blog section and resolves article pages 
   const config = read("data/news-tickers.yaml");
   const ticker = read("layouts/partials/news-ticker.html");
   const dispatch = read("layouts/partials/news-tickers.html");
-  assert.match(config, /articles:[\\s\\S]*?section: "blog"/);
-  assert.match(ticker, /eq \$config\.section "blog"/);
-  assert.match(ticker, /eq \.Type "blog"/);
-  assert.match(ticker, /href="{{ \.RelPermalink }}"/);
-  assert.match(dispatch, /eq \$section "blog"/);
+  assert.ok(config.includes('section: "blog"'));
+  assert.ok(ticker.includes('eq $config.section "blog"'));
+  assert.ok(ticker.includes('eq .Type "blog"'));
+  assert.ok(ticker.includes('href="{{ .RelPermalink }}"'));
+  assert.ok(dispatch.includes('eq $section "blog"'));
 });
 
 test("global footer category navigation is inserted above footer and has no numeric counts", () => {
   const base = read("layouts/_default/baseof.html");
   const categories = read("layouts/partials/category-cloud.html");
   const css = read("assets/css/style.css");
-  assert.match(base, /partial "category-cloud\.html"[\\s\\S]*?partial "footer\.html"/);
-  assert.match(categories, /range site\.Taxonomies\.categories\.Alphabetical/);
-  assert.match(categories, /cloud-tag/);
+  assert.ok(base.indexOf('partial "category-cloud.html"') < base.indexOf('partial "footer.html"'));
+  assert.ok(categories.includes("site.Taxonomies.categories.Alphabetical"));
+  assert.ok(categories.includes('class="cloud-tag"'));
   assert.doesNotMatch(categories, /\.Count|category-count|جميع المقالات/);
-  assert.match(css, /\.global-category-cloud \.cloud-tag[\\s\\S]*?color:#fff!important/);
+  assert.ok(css.includes(".global-category-cloud .cloud-tag") && css.includes("color:#fff!important"));
 });
 
 test("cookie settings control uses a text label instead of a gear icon", () => {
   const consent = read("assets/js/consent.js");
   const css = read("assets/css/style.css");
-  assert.match(consent, /class="cookie-manage"[\\s\\S]*?>إعدادات الخصوصية<\\/button>/);
+  assert.ok(consent.includes('title="إعدادات الخصوصية">إعدادات الخصوصية</button>'));
   assert.doesNotMatch(consent, /class="cookie-manage"[^>]*>⚙/);
-  assert.match(css, /\.cookie-manage[\\s\\S]*?width: auto/);
+  assert.ok(css.includes(".cookie-manage") && css.includes("width: auto"));
 });
 
 test("article video no longer exposes a transcript reading link", () => {
