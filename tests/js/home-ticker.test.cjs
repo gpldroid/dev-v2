@@ -267,7 +267,7 @@ test("original English source books are discoverable with descriptions, authors,
     assert.ok(page.includes(pdf));
     assert.ok(page.includes(cover));
     assert.match(page, /## عن هذا الكتاب/);
-    assert.match(page, /## لمن يناسب\?|## ما الذي ستستفيده\?|## لمن هذا الكتاب\?/);
+    assert.ok(page.includes("## لمن يناسب؟") || page.includes("## ما الذي ستستفيده؟") || page.includes("## لمن هذا الكتاب؟"));
   }
 });
 
