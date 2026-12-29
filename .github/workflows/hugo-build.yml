@@ -67,6 +67,29 @@ jobs:
       - name: Build site
         run: hugo --gc --minify --destination public
 
+      - name: Verify original book PDFs and canonical public URLs
+        run: |
+          set -euo pipefail
+          for file in \
+            introduction-to-artificial-intelligence-wolfgang-ertel.pdf \
+            the-data-science-design-manual-steven-skiena.pdf \
+            machine-learning-for-dummies-john-paul-mueller.pdf; do
+            test -s "public/books/pdf/$file"
+            test "$(stat -c %s "public/books/pdf/$file")" -gt 1000000
+          done
+          for file in \
+            2017_Book_IntroductionToArtificialIntell.pdf \
+            2017_Book_TheDataScienceDesignManual.pdf \
+            5_6158989815497884442.pdf; do
+            test ! -e "public/books/$file"
+          done
+          for page in \
+            introduction-to-artificial-intelligence-wolfgang-ertel \
+            the-data-science-design-manual-steven-skiena \
+            machine-learning-for-dummies-john-paul-mueller; do
+            test -s "public/books/$page/index.html"
+          done
+
       - name: Validate article taxonomy archives and legacy aliases
         run: python3 .github/scripts/validate_article_taxonomy.py --public-dir public
 
