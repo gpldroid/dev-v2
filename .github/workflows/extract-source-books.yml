@@ -58,5 +58,6 @@ jobs:
           git add docs/source-books-extracted
           if ! git diff --cached --quiet; then
             git commit -m "Extract source PDFs for Arabic translation"
+            git pull --rebase origin translation/arabic-source-books
             git push origin translation/arabic-source-books
           fi
