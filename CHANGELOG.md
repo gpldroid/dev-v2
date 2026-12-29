@@ -13,6 +13,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Performance
+
+- Generate a homepage-specific CSS bundle from the rendered homepage and its local JavaScript, combining the shared, theme, homepage, and news-ticker styles while preserving the separately deferred article-cover and icon stylesheets.
+- Add guarded stylesheet rewriting, CSS parser checks, bundle-size safety limits, and Python unit coverage; Lighthouse CI measures the resulting mobile impact before merge.
+
 ### Content and video production workflow
 
 - توحيد دورة إنتاج المقال والفيديو في خطة تشغيلية واحدة، وربطها بدليل المحتوى وسير GitHub Actions.
