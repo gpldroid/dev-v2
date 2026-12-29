@@ -1,0 +1,63 @@
+name: Validate Arabic source book editions
+on:
+  push:
+    branches:
+      - translation/arabic-source-books
+    paths:
+      - "content/books/book-07-introduction-ai-ar.md"
+      - "content/books/book-08-data-science-design-ar.md"
+      - "content/books/book-09-machine-learning-ar.md"
+      - "content/book-chapters/book-07-introduction-ai-ar/**"
+      - "content/book-chapters/book-08-data-science-design-ar/**"
+      - "content/book-chapters/book-09-machine-learning-ar/**"
+      - "static/books/covers/book-07-introduction-ai-ar.svg"
+      - "static/books/covers/book-08-data-science-design-ar.svg"
+      - "static/books/covers/book-09-machine-learning-ar.svg"
+      - "docs/arabic-books-glossary.md"
+      - ".github/workflows/validate-arabic-source-books.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validate-arabic-source-books
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: translation/arabic-source-books
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SVG XML, cover credits and draft publication guards
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path(".")
+          covers = [
+              "static/books/covers/book-07-introduction-ai-ar.svg",
+              "static/books/covers/book-08-data-science-design-ar.svg",
+              "static/books/covers/book-09-machine-learning-ar.svg",
+          ]
+          for name in covers:
+              path = root / name
+              ET.parse(path)
+              data = path.read_text(encoding="utf-8")
+              assert "LARACHE" in data and "Web" in data and "Dev" in data, name
+              assert "عماد لمراني" in data, name
+          books = [
+              "content/books/book-07-introduction-ai-ar.md",
+              "content/books/book-08-data-science-design-ar.md",
+              "content/books/book-09-machine-learning-ar.md",
+          ]
+          for name in books:
+              data = (root / name).read_text(encoding="utf-8")
+              assert "draft: true" in data, name
+              assert "pdf_pending: true" in data, name
+              assert 'allow_download: false' in data, name
+              assert 'allow_embed: false' in data, name
+          print("All Arabic book covers and draft publication guards are valid.")
+          PY
