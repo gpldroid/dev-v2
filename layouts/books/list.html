@@ -1,9 +1,10 @@
 {{ define "main" }}
   {{ $books := where .RegularPages "Draft" false }}
-  {{/* Publish original English source PDFs from the books section bundle into the approved download directory. */}}
-  {{ with .Resources.GetMatch "2017_Book_IntroductionToArtificialIntell.pdf" }}{{ . | resources.Copy "books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf" }}{{ end }}
-  {{ with .Resources.GetMatch "2017_Book_TheDataScienceDesignManual.pdf" }}{{ . | resources.Copy "books/pdf/the-data-science-design-manual-steven-skiena.pdf" }}{{ end }}
-  {{ with .Resources.GetMatch "5_6158989815497884442.pdf" }}{{ . | resources.Copy "books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" }}{{ end }}
+  {{/* Publish the source PDFs from the books branch bundle and force Hugo to materialize each output resource. */}}
+  {{ $booksSection := .Site.GetPage "/books" }}
+  {{ with $booksSection.Resources.GetMatch "2017_Book_IntroductionToArtificialIntell.pdf" }}{{ $pdf := resources.Copy "books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf" . }}{{ $pdf.RelPermalink }}{{ end }}
+  {{ with $booksSection.Resources.GetMatch "2017_Book_TheDataScienceDesignManual.pdf" }}{{ $pdf := resources.Copy "books/pdf/the-data-science-design-manual-steven-skiena.pdf" . }}{{ $pdf.RelPermalink }}{{ end }}
+  {{ with $booksSection.Resources.GetMatch "5_6158989815497884442.pdf" }}{{ $pdf := resources.Copy "books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" . }}{{ $pdf.RelPermalink }}{{ end }}
   <section class="container section books-archive" aria-labelledby="books-title">
     <header class="section-head">
       <span class="kicker">المعرفة متاحة للجميع</span>
