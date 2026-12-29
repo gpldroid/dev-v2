@@ -197,7 +197,7 @@ test("video library progressively reveals six cards and has an accessible show-m
   assert.match(videos, /مشاهدة المزيد/);
   assert.match(app, /data-video-hidden=/);
   assert.ok(app.includes("slice(0,6)"));
-  assert.match(css, /video-library-card\\[hidden\\]/);
+  assert.ok(css.includes(".video-library-card[hidden]"));
 });
 
 test("homepage sidebar no longer displays the all-articles shortcut", () => {
