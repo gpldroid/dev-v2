@@ -5,6 +5,7 @@ date: 2026-12-29
 slug: "data-science-design-manual-ar"
 draft: true
 author: "عماد لمراني"
+original_author: "Steven S. Skiena"
 language: "العربية"
 edition: "الإصدار العربي قيد الإعداد · الأصل 2017"
 pages: 456
