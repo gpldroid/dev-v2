@@ -318,7 +318,7 @@ text-transform: uppercase;
     z-index: 1002;
     inset: auto 12px max(10px, env(safe-area-inset-bottom)) 12px;
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 3px;
     padding: 8px 5px;
     border: 1px solid rgba(212,175,55,.42);
