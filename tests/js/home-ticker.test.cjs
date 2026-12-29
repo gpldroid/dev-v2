@@ -269,3 +269,35 @@ test("original English source books are discoverable with descriptions, authors,
     assert.match(page, /## Who|## What|## Who may|## What makes/);
   }
 });
+
+
+test("news ticker uses two equal-width groups for a seamless left-to-right loop", () => {
+  const partial = read("layouts/partials/news-ticker.html");
+  const css = read("assets/css/news-tickers.css");
+  assert.match(partial, /home-news-ticker__track/);
+  assert.match(partial, /home-news-ticker__group/);
+  assert.match(partial, /aria-hidden="true" inert/);
+  assert.match(css, /\.home-news-ticker__track\s*\{[^}]*gap:0/);
+  assert.match(css, /\.home-news-ticker__group\s*\{[^}]*padding:0 30px 0 0/);
+  assert.match(css, /@keyframes home-news-ticker-marquee\{from\{transform:translate3d\(-50%,0,0\)\}to\{transform:translate3d\(0,0,0\)\}\}/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});
+
+test("three original English books are listed with Arabic editorial descriptions and source PDFs", () => {
+  const ids = [
+    ["book-07-introduction-artificial-intelligence.md", "2017_Book_IntroductionToArtificialIntell.pdf", "introduction-to-artificial-intelligence-wolfgang-ertel.pdf"],
+    ["book-08-data-science-design-manual.md", "2017_Book_TheDataScienceDesignManual.pdf", "the-data-science-design-manual-steven-skiena.pdf"],
+    ["book-09-machine-learning-for-dummies.md", "5_6158989815497884442.pdf", "machine-learning-for-dummies-john-paul-mueller.pdf"]
+  ];
+  const listing = read("layouts/books/list.html");
+  for (const [page, source, output] of ids) {
+    const content = read("content/books/" + page);
+    assert.match(content, /language: "English"/);
+    assert.match(content, /author:/);
+    assert.match(content, /## عن هذا الكتاب/);
+    assert.match(content, /لغة النسخة المتاحة/);
+    assert.match(content, /allow_download: true/);
+    assert.ok(listing.includes(source));
+    assert.ok(listing.includes(output));
+  }
+});
