@@ -4,7 +4,7 @@ description: "مرجع تطبيقي لبناء أنظمة جمع البيانا�
 date: 2026-12-29
 slug: "data-science-design-manual-ar"
 draft: true
-author: "تأليف الأصل: Steven S. Skiena؛ إعداد الإصدار العربي: عماد لمراني"
+author: "عماد لمراني"
 language: "العربية"
 edition: "الإصدار العربي قيد الإعداد · الأصل 2017"
 pages: 456
