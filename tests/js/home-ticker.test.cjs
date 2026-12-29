@@ -175,7 +175,7 @@ test("video library uses a responsive grid and only lists videos from the manife
   assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 980px\)/);
   assert.match(css, /@media \(max-width: 640px\)/);
-  assert.doesNotMatch(base, /partial "category-cloud\.html"/);
+  assert.match(base, /partial "category-cloud\.html"/);
 });
 
 test("navigation category and service dropdowns are vertically scrollable", () => {
