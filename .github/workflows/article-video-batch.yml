@@ -9,6 +9,7 @@ on:
       - "content/digital-marketing/**"
       - "content/productivity/**"
       - ".github/scripts/article-video-batch.mjs"
+      - "static/images/article-video-teacher.svg"
       - ".github/workflows/article-video-batch.yml"
   workflow_dispatch:
     inputs:
