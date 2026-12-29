@@ -1,6 +1,6 @@
 ---
 title: "The Data Science Design Manual"
-description: "Steven S. Skiena's practical guide to asking useful questions of data, choosing appropriate methods and building models that answer real problems. It moves from data preparation and visualization through statistics, regression, machine learning, distance methods and networks, with an emphasis on sound reasoning rather than treating algorithms as magic."
+description: "دليل تطبيقي يوضح كيف تبدأ مشروع علم بيانات بسؤال جيد، ثم تفهم بياناتك وتختار الأسلوب المناسب لتحليلها. ينتقل Steven S. Skiena من تجهيز البيانات واستكشافها بصرياً إلى الإحصاء والانحدار والتعلم الآلي وطرائق المسافة والشبكات، مع تركيز واضح على التفكير السليم."
 date: 2026-12-29
 slug: "the-data-science-design-manual-steven-skiena"
 draft: false
@@ -17,14 +17,14 @@ pdf_file: "/books/pdf/the-data-science-design-manual-steven-skiena.pdf"
 allow_download: true
 allow_embed: true
 ---
-## About this book
+## عن هذا الكتاب
 
-Good data science begins long before a model is trained. It starts by asking a worthwhile question, understanding how the data was collected, and deciding what evidence would count as a useful answer. Steven S. Skiena's *The Data Science Design Manual* keeps that practical perspective at the center.
+علم البيانات ليس سباقاً لاستخدام أكبر عدد من الخوارزميات؛ بل يبدأ بسؤال يستحق البحث، وفهم الطريقة التي جُمعت بها البيانات، وتحديد ما الذي يمكن أن يعد دليلاً مقنعاً. هذه الفكرة العملية هي محور كتاب Steven S. Skiena.
 
-The book guides readers through the design decisions that shape a data project: preparing and exploring data, visualizing patterns, using statistical and mathematical models, and applying machine-learning techniques. It also discusses distance and network methods, helping readers see how different tools fit different kinds of problems.
+يرافقك الكتاب خلال مراحل العمل: تجهيز البيانات واستكشافها، وقراءة الأنماط من خلال التصور البصري، ثم الاستفادة من الإحصاء والانحدار وتقنيات التعلم الآلي. كما يتناول أساليب قياس المسافات وتحليل الشبكات، حتى تتضح لك أسباب اختيار أداة دون أخرى بحسب طبيعة المسألة.
 
-## What makes it worth reading?
+## ما الذي ستستفيده؟
 
-Its strength is the connection between technical methods and real investigations. Instead of presenting algorithms in isolation, it encourages readers to think about assumptions, data quality, evaluation and interpretation. It is especially relevant to students, analysts and developers who want to build a reliable foundation for applied data science.
+ستجد إطاراً للتفكير في جودة البيانات والافتراضات وطرق التقييم وتفسير النتائج، لا مجرد وصفات جاهزة لتشغيل الخوارزميات. وهو مناسب للطلاب والمحللين والمطورين الذين يريدون ربط الجانب الرياضي بمشكلات واقعية.
 
-**Original language:** English. This page describes the source edition and does not substitute a summary for the complete book.
+**لغة النسخة المتاحة:** الإنجليزية. الوصف هنا يرشدك إلى محتوى الكتاب، أما ملف التنزيل فهو النص الأصلي الكامل.
