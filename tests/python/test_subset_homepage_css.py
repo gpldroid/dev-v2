@@ -61,6 +61,7 @@ class HomepageCssBundleTests(unittest.TestCase):
             public_dir=self.public,
             css_root=self.css,
             homepage=self.homepage,
+            minimum_bundle_bytes=1,
         )
         self.assertGreater(source_bytes, bundle_bytes)
         self.assertGreater(removed, 0)
