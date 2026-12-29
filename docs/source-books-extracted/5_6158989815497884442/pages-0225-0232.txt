@@ -1,6 +1,6 @@
 [PAGE 225]
 The formula provides the answer you need, because it is the probability of a cer-
-tain belief (to play or not to play) given certain evidence (the weather conditions).
+tain belief (to play or no  o play) given certain evidence (the weather conditions).
 If you estimate the probabilities for every belief, you can choose the belief that has
 the highest probability, thus minimizing the risk of predicting something incor-
 rectly. P(E|B) then becomes critical for estimating the probabilities because P(B)
@@ -11,7 +11,7 @@ negative ones. Thus, P(B) is 9/(9+5) = 0.64 for positive and 0.36 for negative.
 When you have many pieces of evidence, as in this example, P(E|B) is a compound
 of all the single P(E|B) probabilities on hand. This example has sets of probabilities
 for outlook, temperature, humidity, and wind. Putting them together isn’t easy
-unless you presume that they affect the response separately. As mentioned previ-
+unless you presume tha  hey affec  he response separately. As mentioned previ-
 ously, probabilities of independent events are simply multiplied together, and the
 overall P(E|B) turns to be the multiplication of all the P(E|B) for each feature.
 
@@ -32,7 +32,7 @@ paring probabilities across examples. You’re comparing probabilities within ea
 example to determine the most likely prediction for that example. Within the
 same example, the probability of a certain set of evidence is the same because you
 have only that set for every possible outcome. Whether the set of evidence is rare
-doesn’t matter; in the end, you have to predict that example in isolation from the
+doesn’t matter; in the end, you have to predic  hat example in isolation from the
 others, so you can safely rule out P(E) by making it a value of 1. The following
 example shows that how to use R determines the numbers to plug in the formula-
 tion for getting a prediction given certain weather conditions:
@@ -40,76 +40,74 @@ tion for getting a prediction given certain weather conditions:
   outcomes <- table(tennis$play)
   prob_outcomes <- outcomes / sum(outcomes)
   outlook <- t(as.matrix(table(tennis$Outlook, tennis$play)))
-              / as.vector(outcomes)
-  temperature <- t(as.matrix(table(tennis$Temperature,
-              tennis$play))) / as.vector(outcomes)
+           / as.vector(outcomes)
+  emperature <- t(as.matrix(table(tennis$Temperature,
+           ennis$play))) / as.vector(outcomes)
 
 
 
 
-                               CHAPTER 12 Starting with Simple Learners           211
-
+  CHAPTER 12 Starting with Simple Learners  211
 
 [PAGE 226]
-                 humidity <- t(as.matrix(table(tennis$Humidity,
-                          tennis$play))) / as.vector(outcomes)
-                 wind <- t(as.matrix(table(tennis$Wind, tennis$play))) /
-                          (as.vector(outcomes))
+humidity <- t(as.matrix(table(tennis$Humidity,
+         tennis$play))) / as.vector(outcomes)
+  wind <- t(as.matrix(table(tennis$Wind, tennis$play))) /
+         (as.vector(outcomes))
 
-               After running the previous code snippet, you have all the elements needed to fig-
-               ure out a prediction. Pretend that you to need to guess the following condition:
+  After running the previous code snippet, you have all the elements needed to fig-
+  ure out a prediction. Pretend that you to need to guess the following condition:
 
-                 Outlook = Sunny, Temperature = Mild, Humidity = Normal,
-                       Wind = Weak
+  Outlook = Sunny, Temperature = Mild, Humidity = Normal,
+      Wind = Weak
 
-               To obtain the required information, you first compute the probability for a posi-
-               tive outcome:
+  To obtain the required information, you first compute the probability for a posi-
+  ive outcome:
 
-                 p_positive <- outlook["Yes","Sunny"] *
-                            temperature["Yes","Mild"] *
-                            humidity["Yes","Normal"] * wind["Yes","Weak"] *
-                            prob_outcomes["Yes"]
+  p_positive <- outlook["Yes","Sunny"] *
+           emperature["Yes","Mild"] *
+           humidity["Yes","Normal"] * wind["Yes","Weak"] *
+           prob_outcomes["Yes"]
 
-               If you print p_positive, you can see that the probability is 0.02821869. Now you
-               can check for a negative outcome:
+  If you print p_positive, you can see tha  he probability is 0.02821869. Now you
+  can check for a negative outcome:
 
-                 p_negative <- outlook["No","Sunny"] *
-                            temperature["No","Mild"] *
-                          humidity["No","Normal"] * wind["No","Weak"] *
-                          prob_outcomes["No"]
+  p_negative <- outlook["No","Sunny"] *
+           emperature["No","Mild"] *
+         humidity["No","Normal"] * wind["No","Weak"] *
+         prob_outcomes["No"]
 
-               The result in terms of probability for a negative response is 0.006857143. Finally,
-               you can obtain the guess using a Boolean check:
+  The result in terms of probability for a negative response is 0.006857143. Finally,
+  you can obtain the guess using a Boolean check:
 
-                 print (p_positive >= p_negative)
+  print (p_positive >= p_negative)
 
-               The positive result, TRUE, confirms that, given such conditions, the algorithm
-               predicts that you can play tennis.
-
-
-
-               Estimating response with Naïve Bayes
-               Now that you know how it works, Naïve Bayes should appear quite simple and
-               strongly naïve in its assumption. You should also know that multiplying probabil-
-               ities is fine. You also need to consider these issues:
+  The positive result, TRUE, confirms that, given such conditions, the algorithm
+  predicts that you can play tennis.
 
 
-                »» Fixing zero probabilities using the Laplace correction
-                »» Converting numeric features into qualitative variables because estimating
-                    probability for classes comprising ranges of numbers is easier
+
+  Estimating response with Naïve Bayes
+  Now that you know how it works, Naïve Bayes should appear quite simple and
+  strongly naïve in its assumption. You should also know that multiplying probabil-
+  ities is fine. You also need to consider these issues:
 
 
-212   PART 3 Getting Started with the Math Basics
+  »» Fixing zero probabilities using the Laplace correction
+  »» Converting numeric features into qualitative variables because estimating
+  probability for classes comprising ranges of numbers is easier
 
+
+212  PART 3 Getting Started with the Math Basics
 
 [PAGE 227]
- »» Using counted features only (values equal to or above zero) — although some
-     algorithm variants can deal with binary features and negative values
+»» Using counted features only (values equal to or above zero) — although some
+  algorithm variants can deal with binary features and negative values
 
  »» Imputing values in missing features (when you’re missing an important
-     probability in the computation), along with removing redundant and irrelevant
-     features (keeping such features would make estimation by Naïve Bayes more
-     difficult)
+  probability in the computation), along with removing redundant and irrelevant
+  features (keeping such features would make estimation by Naïve Bayes more
+  difficult)
 
 
 In particular, irrelevant features can affect results a lot. When you are working with
@@ -122,23 +120,23 @@ many prediction problems involving the analysis of textual input such as:
 
 
  »» Email spam detection: Allows you to place only useful information in
-     your Inbox.
+  your Inbox.
 
  »» Text classification: No matter the source (online news, tweets, or other
-     textual feeds), you can correctly arrange text into the right category (such as
-     sports, politics, foreign affairs, and economy).
+  extual feeds), you can correctly arrange text into the right category (such as
+  sports, politics, foreign affairs, and economy).
 
  »» Text-processing tasks: Lets you perform spelling correction or guess the
-     language of a text.
+  language of a text.
 
  »» Sentiment analysis: Detects the sentiment behind written text (positive,
-     negative, neutral, or one of the basic human emotions).
+  negative, neutral, or one of the basic human emotions).
 
 
 As an example of a practical application, you can use R and the klaR library, which
 contains the NaïveBayes function. This library offers an interesting dataset con-
 taining selected features for detecting whether an inbound email should be con-
-sidered spam. Because klarR and kernlab are nonstandard libraries, the first time
+sidered spam. Because klarR and kernlab are nonstandard libraries, the firs  ime
 you run the code, you have to install them:
 
   install.packages(c("klarR","kernlab"))
@@ -155,79 +153,77 @@ Spambase.
 
 
 
-                               CHAPTER 12 Starting with Simple Learners                213
-
+  CHAPTER 12 Starting with Simple Learners  213
 
 [PAGE 228]
-               If you upload the spam dataset and check its features (using the command
-               head(spam), for instance), you notice that some features are words, whereas oth-
-               ers point to the presence of certain characters or writing styles (such as capital
-               letters). More noticeably, some of the features aren’t integer numbers represent-
-               ing counts but rather are floats ranging from 0 to 100. They represent the pres-
-               ence of each feature in the text as a percentage (for instance, the variable
-               charDollar represents the percentage of dollar sign characters in the phrase and
-               ranges from 0 to 6).
+If you upload the spam dataset and check its features (using the command
+  head(spam), for instance), you notice that some features are words, whereas oth-
+  ers poin  o the presence of certain characters or writing styles (such as capital
+  letters). More noticeably, some of the features aren’t integer numbers represent-
+  ing counts but rather are floats ranging from 0 to 100. They represen  he pres-
+  ence of each feature in the text as a percentage (for instance, the variable
+  charDollar represents the percentage of dollar sign characters in the phrase and
+  ranges from 0 to 6).
 
-               Features expressed as percentages of certain words or characters in text represent
-               a wise strategy to balance the higher likelihood of finding certain elements if the
-               text is long. Using percentages instead of counts normalizes the texts and lets you
-               view them as being of the same length.
+  Features expressed as percentages of certain words or characters in text represent
+  a wise strategy to balance the higher likelihood of finding certain elements if the
+  ext is long. Using percentages instead of counts normalizes the texts and lets you
+  view them as being of the same length.
 
-               Applying a Naïve Bayes model in R requires just a few commands. You can set the
-               Laplace correction using the fL parameter (the example keeps it set to zero) and
-               defining different a priori probabilities, P(B), using the prior parameter and pro-
-               viding a vector of probabilities. In this example, we set the probability of an
-               email’s being nonspam to 90 percent:
+  Applying a Naïve Bayes model in R requires just a few commands. You can se  he
+  Laplace correction using the fL parameter (the example keeps it se  o zero) and
+  defining different a priori probabilities, P(B), using the prior parameter and pro-
+  viding a vector of probabilities. In this example, we se  he probability of an
+  email’s being nonspam to 90 percent:
 
-                 set.seed(1234)
-                 train_idx <- sample(1:nrow(spam), ceiling(nrow(spam)*3/4),
-                        replace=FALSE)
-                 naive <- NaiveBayes(type ~ ., data=spam[train_idx,],
-                        prior = c(0.9,0.1), fL = 0)
+  set.seed(1234)
+  rain_idx <- sample(1:nrow(spam), ceiling(nrow(spam)*3/4),
+       replace=FALSE)
+  naive <- NaiveBayes(type ~ ., data=spam[train_idx,],
+       prior = c(0.9,0.1), fL = 0)
 
-               The code doesn’t use all the examples at hand, but instead keeps a quarter of them
-               for testing the results out-of-sample. NaiveBayes automatically translates the
-               numeric features into features suitable for the algorithm, thus leaving little more
-               to do than to ask the model to scan the out-of-sample data and generate predic-
-               tions that you check in order to know how well the model works. (Don’t worry
-               about the warnings you see from confusionMatrix function found in the caret
-               library — what you care about is the confusion matrix output.)
+  The code doesn’t use all the examples at hand, but instead keeps a quarter of them
+  for testing the results out-of-sample. NaiveBayes automatically translates the
+  numeric features into features suitable for the algorithm, thus leaving little more
+  o do than to ask the model to scan the out-of-sample data and generate predic-
+  ions that you check in order to know how well the model works. (Don’t worry
+  abou  he warnings you see from confusionMatrix function found in the caret
+  library — what you care about is the confusion matrix output.)
 
-               This book uses the caret library for error estimation. The caret library is a power-
-               ful library supporting you in many operations for validating and evaluating
-               machine learning algorithm, but you must install it first:
+  This book uses the caret library for error estimation. The caret library is a power-
+  ful library supporting you in many operations for validating and evaluating
+  machine learning algorithm, but you must install it first:
 
-                 install.packages("caret")
+  install.packages("caret")
 
-               Installation will take some time because the library has many dependencies (it
-               requires many other R libraries such as the e1071 library, a package for supporting
-               vector machines). After completing the installation, you can proceed with the
-               example.
-
-
+  Installation will take some time because the library has many dependencies (it
+  requires many other R libraries such as the e1071 library, a package for supporting
+  vector machines). After completing the installation, you can proceed with the
+  example.
 
 
-214   PART 3 Getting Started with the Math Basics
 
+
+214  PART 3 Getting Started with the Math Basics
 
 [PAGE 229]
-  library(caret)
+library(caret)
   predictions <- predict(naïve, spam[-train_idx,])
   confusionMatrix(predictions$class,
-         spam[-train_idx,"type"])
+       spam[-train_idx,"type"])
 
-The example shows that NaiveBayes takes longer to predict than to train. The
+The example shows that NaiveBayes takes longer to predic  han to train. The
 increased prediction time happens because training the algorithm involves count-
 ing only the occurrences in the features and stores the results. The real computa-
-tions happen when the algorithm is predicting, making it fast to train and slow to
+tions happen when the algorithm is predicting, making it fas  o train and slow to
 predict. Here’s the output you see from this example:
 
   Prediction nonspam spam
-     nonspam     403   24
-     spam        293 430
+  nonspam  403  24
+  spam  293 430
 
 It seems that, as often happens, an algorithm can catch almost all the spam, but
-does so at the cost of putting some regular email into the spam box. The code can
+does so a  he cost of putting some regular email into the spam box. The code can
 report such problems using a score measure such as accuracy, which you can split
 further into accuracy for the positive and the negative classes respectively:
 
@@ -235,7 +231,7 @@ further into accuracy for the positive and the negative classes respectively:
   Pos Pred Value : 0.9438
   Neg Pred Value : 0.5947
 
-Catching spam isn’t that difficult; the problem is to avoid discarding important
+Catching spam isn’  hat difficult; the problem is to avoid discarding important
 emails in the process (false positives, where a positive is a spam email). You see
 this example again later in the book, where you use a more sophisticated approach
 to understand how you can improve the result.
@@ -251,8 +247,7 @@ learn.org/stable/modules/naive_bayes.html.
 
 
 
-                             CHAPTER 12 Starting with Simple Learners         215
-
+  CHAPTER 12 Starting with Simple Learners  215
 
 [PAGE 230]
 
@@ -262,7 +257,6 @@ learn.org/stable/modules/naive_bayes.html.
 Learning from
 Smart and Big
 Data
-
 
 [PAGE 232]
 IN THIS PART . . .

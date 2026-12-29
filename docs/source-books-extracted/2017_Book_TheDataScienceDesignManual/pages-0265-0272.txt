@@ -1,5 +1,5 @@
 [PAGE 265]
-8.2. VISUALIZING MATRIX OPERATIONS                                            249
+8.2. VISUALIZING MATRIX OPERATIONS  249
 
 
 
@@ -12,205 +12,201 @@ numerical precision issues.
 of matrix A if A · A−1 = I, where I is the identity matrix. Inversion is an
 important special case of division, since A · A−1 = I implies A−1 = I/A. They
 are in fact equivalent operations, because A/B = A · B −1 .
-    Figure 8.8 (left) shows the inverse of our Lincoln picture, which looks pretty
+  Figure 8.8 (left) shows the inverse of our Lincoln picture, which looks pretty
 much like random noise. But multiplying it by the image yields the thin main
 diagonal of the identity matrix, albeit superimposed on a background of numeri-
 cal error. Floating point computations are inherently imprecise, and algorithms
 like inversion which perform repeated additions and multiplications often accu-
 mulate error in the process.
-   How can we compute the inverse of a matrix? A closed form exists for finding
+  How can we compute the inverse of a matrix? A closed form exists for finding
 the inverse A−1 of a 2 × 2 matrix A, namely:
 
-                                      −1                        
-                                 a b                1     d   −b
-                     A−1 =                   =
-                                 c d             ad − bc −c   a
+    −1    
+  a b  1  d  −b
+  A−1 =  =
+  c d  ad − bc −c  a
 
 More generally, there is an approach to inverting matrices by solving a linear
 system using Gaussian elimination.
-   Observe that this closed form for inversion divides by zero whenever the
+  Observe tha  his closed form for inversion divides by zero whenever the
 products of the diagonals are equal, i.e. ad = bc. This tells us that such
 matrices are not invertible or singular, meaning no inverse exists. Just as we
 cannot divide numbers by zero, we cannot invert singular matrices.
-    The matrices we can invert are called non-singular, and life is better when
+  The matrices we can invert are called non-singular, and life is better when
 our matrices have this property. The test of whether a matrix is invertible is
 whether its determinant is not zero. For 2 × 2 matrices, the determinant is the
 difference between the product of its diagonals, exactly the denominator in the
 inversion formula.
-    Further, the determinant is only defined for square matrices, so only square
+  Further, the determinant is only defined for square matrices, so only square
 matricies are invertible. The cost of computing this determinant is O(n3 ), so
-it is expensive on large matricies, indeed as expensive as trying to invert the
+it is expensive on large matricies, indeed as expensive as trying to inver  he
 matrix itself using Gaussian elimination.
 
-
 [PAGE 266]
-250                                         CHAPTER 8. LINEAR ALGEBRA
+250  CHAPTER 8. LINEAR ALGEBRA
 
-                                                       
-                  6 4 1 1 0          0       1 1 0 1 0 −1
-       [A|I] =  10 7 2 0 1          0  =  0 1 0 0 1 −2 
-                  5 3 1 0 0          1       5 3 1 0 0 1
-                                                           
-                 1 0 0 1 −1            1       1 0 0 1 −1 1
-             = 0 1 0 0 1             −2  =  0 1 0 0  1 −2 
-                 5 3 1 0 0             1       0 0 1 −5 2   2
-                         
-                  1 −1 1
-      → A−1 =  0    1 −2 
-                 −5 2   2
+       
+  6 4 1 1 0  0  1 1 0 1 0 −1
+  [A|I] =  10 7 2 0 1  0  =  0 1 0 0 1 −2 
+  5 3 1 0 0  1  5 3 1 0 0 1
+       
+  1 0 0 1 −1  1  1 0 0 1 −1 1
+  = 0 1 0 0 1  −2  =  0 1 0 0  1 −2 
+  5 3 1 0 0  1  0 0 1 −5 2  2
+    
+  1 −1 1
+  → A−1 =  0  1 −2 
+  −5 2  2
 
 
 Figure 8.9: The inverse of a matrix can be computed by Gaussian elimination.
 
 
-8.2.5    Matrix Inversion and Linear Systems
+8.2.5  Matrix Inversion and Linear Systems
 Linear equations are defined by the sum of variables weighted by constant co-
 efficients:
-                    y = c0 + c1 x1 + c2 x2 + . . . cm−1 xm−1 .
+  y = c0 + c1 x1 + c2 x2 + . . . cm−1 xm−1 .
 Thus the coefficients defining a system of n linear equations can be represented
 as an n × m matrix C. Here each row represents an equation, and each of the
 m columns the coefficients of a distinct variable.
-    We can neatly evaluate all n of these equations on a particular m × 1 input
+  We can neatly evaluate all n of these equations on a particular m × 1 input
 vector X, by multiplying C · X. The result will be an n × 1 vector, reporting
 the value fi (X) for each of the n linear equations, 1 ≤ i ≤ n. The special case
 here is the additive term c0 . For proper interpretation, the associated column
 in X should contain all ones.
-    If we generalize X to be an m × p matrix containing p distinct points, our
+  If we generalize X to be an m × p matrix containing p distinct points, our
 product C · x results in an n × p matrix, evaluating every point against every
 equation in a single matrix multiplication.
-    But the primary operation on systems of n equations is to solve them, mean-
+  Bu  he primary operation on systems of n equations is to solve them, mean-
 ing to identify the X vector necessary to yield a target Y value for each equation.
 Give the n × 1 vector of solution values Y and coefficient matrix C, we seek X
 such that C · X = Y .
-    Matrix inversion can be used to solve linear systems. Multiplying both sides
+  Matrix inversion can be used to solve linear systems. Multiplying both sides
 of CX = Y by the inverse of C yields:
 
-                      (C −1 C)X = C −1 Y −→ X = C −1 Y.
+  (C −1 C)X = C −1 Y −→ X = C −1 Y.
 
 Thus the system of equations can be solved by inverting C and then multiplying
 C −1 by Y .
-   Gaussian elimination is another approach to solving linear systems, which I
+  Gaussian elimination is another approach to solving linear systems, which I
 trust you have seen before. Recall that it solves the equations by performing
 row addition/subtraction operations to simplify the equation matrix C until it
-reduces to the identity matrix. This makes it trivial to read off the values of the
-
+reduces to the identity matrix. This makes i  rivial to read off the values of the
 
 [PAGE 267]
-8.2. VISUALIZING MATRIX OPERATIONS                                                   251
+8.2. VISUALIZING MATRIX OPERATIONS  251
 
 variables, since every equation has been reduced to the form Xi = Yi0 , where Y 0
 is the result of applying these same row operations to the original target vector
 Y.
-    Computing the matrix inverse can be done in the same fashion, as shown in
+  Computing the matrix inverse can be done in the same fashion, as shown in
 Figure 8.9. We perform row operations to simplify the coefficient matrix to the
 identity matrix I in order to create the inverse. I think of this as the algorithm
 of Dorian Gray: the coefficient matrix C beautifies to the identity matrix, while
 the target I ages into the inverse.1
-    Therefore we can use matrix inversion to solve linear systems, and linear
+  Therefore we can use matrix inversion to solve linear systems, and linear
 system solvers to invert matrices. Thus the two problems are in some sense
 equivalent. Computing the inverse makes it cheap to evaluate multiple Y vectors
-for a given system C, by reducing it to a single matrix multiplication. But this
+for a given system C, by reducing i  o a single matrix multiplication. Bu  his
 can be done even more efficiently with LU-decomposition, discussed in Section
 8.3.2. Gaussian elimination proves more numerically stable than inversion, and
 is generally the method of choice when solving linear systems.
 
 
-8.2.6     Matrix Rank
+8.2.6  Matrix Rank
 A system of equations is properly determined when there are n linearly inde-
 pendent equations and n unknowns. For example, the linear system
 
-                                    2x1 + 1x2 = 5
-                                    3x1 − 2x2 = 4
+  2x1 + 1x2 = 5
+  3x1 − 2x2 = 4
 
 is properly determined. The only solution is the point (x1 = 2, x2 = 1).
-    In contrast, systems of equations are underdetermined if there are rows (equa-
+  In contrast, systems of equations are underdetermined if there are rows (equa-
 tions) that can be expressed as linear combinations of other rows. The linear
 system
 
-                                   2x1 + 1x2 = 5
-                                   4x1 + 2x2 = 10
+  2x1 + 1x2 = 5
+  4x1 + 2x2 = 10
 
 is underdetermined, because the second row is twice that of the first row. It
-should be clear that there is not enough information to solve an undetermined
+should be clear tha  here is not enough information to solve an undetermined
 system of linear equations.
-    The rank of a matrix measures the number of linearly independent rows. An
+  The rank of a matrix measures the number of linearly independent rows. An
 n × n matrix should be rank n for all operations to be properly defined on it.
-    The rank of the matrix can be computed by running Gaussian elimination.
+  The rank of the matrix can be computed by running Gaussian elimination.
 If it is underdetermined, then certain variables will disappear in the course of
 row-reduction operations. There is also a connection between underdetermined
-systems and singular matrices: recall that they were identified by having a
+systems and singular matrices: recall tha  hey were identified by having a
 determinant of zero. That is why the difference in the cross product here (2 ·
 2 − 4 · 1) equals zero.
   1 In Oscar Wilde’s novel The Picture of Dorian Gray, the protagonist remains beautiful,
 
 while his picture ages horribly over the years.
 
-
 [PAGE 268]
-252                                        CHAPTER 8. LINEAR ALGEBRA
+252  CHAPTER 8. LINEAR ALGEBRA
 
-    Feature matrices are often of lower rank than we might desire. Files of
+  Feature matrices are often of lower rank than we might desire. Files of
 examples tend to contain duplicate entries, which would result in two rows of
 the matrix being identical. It is also quite possible for multiple columns to be
 equivalent: imagine each record as containing the height measured in both feet
 and meters, for example.
-    These things certainly happen, and are bad when they do. Certain algo-
-rithms on our Lincoln memorial image failed numerically. It turned out that
+  These things certainly happen, and are bad when they do. Certain algo-
+rithms on our Lincoln memorial image failed numerically. I  urned ou  hat
 our 512 × 512 image had a rank of only 508, so not all rows were linearly inde-
 pendent. To make it a full-rank matrix, you can add a small amount of random
 noise to each element, which will increase the rank without serious image dis-
 tortion. This kludge might get your data to pass through an algorithm without
 a warning message, but it is indicative of numerical trouble to come.
-    Linear systems can be “almost” of lower rank, which results in a greater
+  Linear systems can be “almost” of lower rank, which results in a greater
 danger of precision loss due to numerical issues. This is formally captured by a
 matrix invariant called the condition number, which in the case of a linear system
 measures how sensitive the value of X is to small changes of Y in Y = AX.
-    Be aware of the vagaries of numerical computation when evaluating your
+  Be aware of the vagaries of numerical computation when evaluating your
 results. For example, it is a good practice to compute AX for any purported
 solution X, and see how well AX really compares to Y . In theory the difference
 will be zero, but in practice you may be surprised how rough the calculation
 really is.
 
 
-8.3     Factoring Matrices
+8.3  Factoring Matrices
 Factoring matrix A into matrices B and C represents a particular aspect of
 division. We have seen that any non-singular matrix M has an inverse M −1 ,
 so the identity matrix I can be factored as I = M M −1 . This proves that
-some matrices (like I) can be factored, and further that they might have many
+some matrices (like I) can be factored, and further tha  hey might have many
 distinct factorizations. In this case, every possible non-singular M defines a
 different factorization.
-    Matrix factorization is an important abstraction in data science, leading
+  Matrix factorization is an important abstraction in data science, leading
 to concise feature representations and ideas like topic modeling. It plays an
 important part in solving linear systems, through special factorizations like LU-
 decomposition.
-    Unfortunately, finding such factorizations is problematic. Factoring integers
+  Unfortunately, finding such factorizations is problematic. Factoring integers
 is a hard problem, although that complexity goes away when you are allowed
 floating point numbers. Factoring matrices proves harder: for a particular ma-
 trix, exact factorization may not be possible, particularly if we seek the factor-
 ization M = XY where X and Y have prescribed dimensions.
 
 
-8.3.1    Why Factor Feature Matrices?
+8.3.1  Why Factor Feature Matrices?
 Many important machine learning algorithms can be viewed in terms of factoring
 a matrix. Suppose we are given an n × m feature matrix A where, as per the
 
-
 [PAGE 269]
-8.3. FACTORING MATRICES                                                       253
+8.3. FACTORING MATRICES  253
 
-                 . . . . . . . . . .       . . .   . . . . . . . . . .
-                 . . . . . . . . . .       . . .   . . . . . . . . . .
-                 . . . . . . . . . .       . . .   . . . . . . . . . .
-                 . . . . . . . . . .       . . .
-                 . . . . . . . . . .       . . .
-                 . . . . . . . . . .       . . .
-                 . . . . . . . . . .   ≈   . . .
-                 . . . . . . . . . .       . . .
-                 . . . . . . . . . .       . . .
-                 . . . . . . . . . .       . . .
-                 . . . . . . . . . .       . . .
-                 . . . . . . . . . .       . . .
-                 . . . . . . . . . .       . . .
+  . . . . . . . . . .  . . .  . . . . . . . . . .
+  . . . . . . . . . .  . . .  . . . . . . . . . .
+  . . . . . . . . . .  . . .  . . . . . . . . . .
+  . . . . . . . . . .  . . .
+  . . . . . . . . . .  . . .
+  . . . . . . . . . .  . . .
+  . . . . . . . . . .  ≈  . . .
+  . . . . . . . . . .  . . .
+  . . . . . . . . . .  . . .
+  . . . . . . . . . .  . . .
+  . . . . . . . . . .  . . .
+  . . . . . . . . . .  . . .
+  . . . . . . . . . .  . . .
 
 
 Figure 8.10: Factoring a feature matrix A ≈ BC yields B as a more concise
@@ -219,52 +215,51 @@ features AT .
 
 usual convention, rows represent items/examples and columns represent features
 of the examples.
-    Now suppose that we can factor matrix A, meaning express it as the product
+  Now suppose that we can factor matrix A, meaning express it as the product
 A ≈ B · C, where B is an n × k matrix and C a k × m matrix. Presuming that
 k < min(n, m), as shown in Figure 8.10, this is a good thing for several reasons:
-   • Together, B and C provide a compressed representation of matrix A: Fea-
-     ture matrices are generally large, ungainly things to work with. Factoriza-
-     tion provides a way to encode all the information of the large matrix into
-     two smaller matrices, which together will be smaller than the original.
-   • B serves as a smaller feature matrix on the items, replacing A: The
-     factor matrix B has n rows, just like the original matrix A. However, it
-     has substantially fewer columns, since k < m. This means that “most” of
-     the information in A is now encoded in B. Fewer columns mean a smaller
-     matrix, and less parameters to fit in any model built using these new
-     features. These more abstract features may also be of interest to other
-     applications, as concise descriptions of the rows of the data set.
-   • C T serves as a small feature matrix on the features, replacing AT : Trans-
-     posing the feature matrix turns columns/features into rows/items. The
-     factor matrix C T has m rows and k columns of properties representing
-     them. In many cases, the m original “features” are worth modeling in
-     their own right.
-    Consider a representative example from text analysis. Perhaps we want to
+  • Together, B and C provide a compressed representation of matrix A: Fea-
+  ure matrices are generally large, ungainly things to work with. Factoriza-
+  ion provides a way to encode all the information of the large matrix into
+  wo smaller matrices, which together will be smaller than the original.
+  • B serves as a smaller feature matrix on the items, replacing A: The
+  factor matrix B has n rows, just like the original matrix A. However, it
+  has substantially fewer columns, since k < m. This means that “most” of
+  he information in A is now encoded in B. Fewer columns mean a smaller
+  matrix, and less parameters to fit in any model built using these new
+  features. These more abstract features may also be of interes  o other
+  applications, as concise descriptions of the rows of the data set.
+  • C T serves as a small feature matrix on the features, replacing AT : Trans-
+  posing the feature matrix turns columns/features into rows/items. The
+  factor matrix C T has m rows and k columns of properties representing
+  hem. In many cases, the m original “features” are worth modeling in
+  heir own right.
+  Consider a representative example from text analysis. Perhaps we wan  o
 represent n documents, each a tweet or other social message post, in terms
 of the vocabulary it uses. Each of our m features will correspond to a distinct
 vocabulary word, and A[i, j] will record how often vocabulary word wj (say, cat)
 appeared in message number i. The working vocabulary in English is large with
-a long tail, so perhaps we can restrict it to the m = 50, 000 most frequently used
+a long tail, so perhaps we can restrict i  o the m = 50, 000 most frequently used
 words. Most messages will be short, with no more than a few hundred words.
 Thus our feature matrix A will be very sparse, riddled with a huge number of
 zeros.
-    Now suppose that we can factor A = BC, where the inner dimension k is
+  Now suppose that we can factor A = BC, where the inner dimension k is
 relatively small. Say k = 100. Now each post will be represented by a row of
 
-
 [PAGE 270]
-254                                        CHAPTER 8. LINEAR ALGEBRA
+254  CHAPTER 8. LINEAR ALGEBRA
 
 B containing only a hundred numbers, instead of the full 50,000. This makes
 it much easier to compare the texts for similarity in a meaningful way. These
 k dimensions can be thought of as analogous to the “topics” in the documents,
 so all the posts about sports should light up a different set of topics than those
 about relationships.
-    The matrix C T can now be thought of as containing a feature vector for
+  The matrix C T can now be thought of as containing a feature vector for
 each of the vocabulary words. This is interesting. We would expect words that
 apply in similar contexts to have similar topic vectors. Color words like yellow
 and red are likely to look fairly similar in topic space, while baseball and sex
 should have quite distant relationships.
-    Note that this word–topic matrix is potentially useful in any problem seeking
+  Note tha  his word–topic matrix is potentially useful in any problem seeking
 to use language as features. The connection with social message posts is largely
 gone, so it would be applicable to other domains like books and news. Indeed,
 such compressed word embeddings prove a very powerful tool in natural language
@@ -272,15 +267,15 @@ processing (NLP), as will be discussed in Section 11.6.3.
 
 
 
-8.3.2    LU Decomposition and Determinants
+8.3.2  LU Decomposition and Determinants
 LU decomposition is a particular matrix factorization which factors a square
 matrix A into lower and upper triangular matrices L and U , such that A = L·U .
-    A matrix is triangular if it contains all zero terms either above or below the
+  A matrix is triangular if it contains all zero terms either above or below the
 main diagonal. The lower triangular matrix L has all non-zero terms below the
 main diagonal. The other factor, U , is the upper triangular matrix. Since the
 main diagonal of L consists of all ones, we can pack the entire decomposition
 into the same space as the original n × n matrix.
-    The primary value of LU decomposition is that it proves useful in solving
+  The primary value of LU decomposition is that it proves useful in solving
 linear systems AX = Y , particularly when solving multiple problems with the
 same A but different Y . The matrix L is what results from clearing out all
 of the values above the main diagonal, via Gaussian elimination. Once in this
@@ -288,20 +283,19 @@ triangular form, the remaining equations can be directly simplified. The ma-
 trix U reflects what row operations have occurred in the course of building L.
 Simplifying U and applying L to Y requires less work than solving A from
 scratch.
-    The other importance of LU decomposition is in yielding an algorithm to
+  The other importance of LU decomposition is in yielding an algorithm to
 compute the determinant of a matrix. The determinant of A is the product of
 the main diagonal elements of U . As we have seen, a determinant of zero means
 the matrix is not of full rank.
-    Figure 8.11 illustrates the LU decomposition of the Lincoln memorial. There
-is a distinct texture visible to the two triangular matrices. This particular LU
-decomposition function (in Mathematica) took advantage of the fact that the
+  Figure 8.11 illustrates the LU decomposition of the Lincoln memorial. There
+is a distinc  exture visible to the two triangular matrices. This particular LU
+decomposition function (in Mathematica) took advantage of the fac  ha  he
 equations in a system can be permuted with no loss of information. The same
 does not hold true for images, but we see accurate reconstructions of the white
 columns of the memorial, albeit out of position.
 
-
 [PAGE 271]
-8.4. EIGENVALUES AND EIGENVECTORS                                             255
+8.4. EIGENVALUES AND EIGENVECTORS  255
 
 
 
@@ -311,91 +305,90 @@ product L · U (center). The rows of the LU matrix were permuted during
 calculation, but when properly ordered fully reconstructed the image (right).
 
 
-8.4     Eigenvalues and Eigenvectors
+8.4  Eigenvalues and Eigenvectors
 Multiplying a vector U by a square matrix A can have the same effect as multi-
 plying it by a scalar l. Consider this pair of examples. Indeed, check them out
 by hand:
-                                               
-                            −5 2         2          2
-                                     ·       = −6
-                             2 −2       −1         −1
-                                               
-                              −5 2        1        1
-                                       ·     = −1
-                               2 −2       2        2
+         
+  −5 2  2  2
+  ·  = −6
+  2 −2  −1  −1
+         
+  −5 2  1  1
+  ·  = −1
+  2 −2  2  2
 Both of these equalities feature products with the same 2 × 1 vector U on the
 left as on the right. On one side U is multiplied by a matrix A, and on the other
 by a scalar λ. In cases like this, when AU = λU , we say that λ is an eigenvalue
 of matrix A, and U is its associated eigenvector.
-    Such eigenvector–eigenvalue pairs are a curious thing. That the scalar λ can
-do the same thing to U as the entire matrix A tells us that they must be special.
+  Such eigenvector–eigenvalue pairs are a curious thing. Tha  he scalar λ can
+do the same thing to U as the entire matrix A tells us tha  hey must be special.
 Together, the eigenvector U and eigenvalue λ must encode a lot of information
 about A.
-    Further, there are generally multiple such eigenvector–eigenvalue pairs for
-any matrix. Note that the second example above works on the same matrix A,
+  Further, there are generally multiple such eigenvector–eigenvalue pairs for
+any matrix. Note tha  he second example above works on the same matrix A,
 but yields a different U and λ.
 
 
-8.4.1    Properties of Eigenvalues
+8.4.1  Properties of Eigenvalues
 The theory of eigenvalues gets us deeper into the thicket of linear algebra than I
 am prepared to do in this text. Generally speaking, however, we can summarize
-the properties that will prove important to us:
+the properties that will prove importan  o us:
 
-   • Each eigenvalue has an associated eigenvector. They always come in pairs.
+  • Each eigenvalue has an associated eigenvector. They always come in pairs.
 
-   • There are, in general, n eigenvector–eigenvalue pairs for every full rank
-     n × n matrix.
-
+  • There are, in general, n eigenvector–eigenvalue pairs for every full rank
+  n × n matrix.
 
 [PAGE 272]
-256                                         CHAPTER 8. LINEAR ALGEBRA
+256  CHAPTER 8. LINEAR ALGEBRA
 
-      • Every pair of eigenvectors of a symmetric matrix are mutually orthogonal,
-        the same way that the x and y-axes in the plane are orthogonal. Two
-        vectors are orthogonal if their dot product is zero. Observe that (0, 1) ·
-        (1, 0) = 0, as does (2, −1) · (1, 2) = 0 from the previous example.
-      • The upshot from this is that eigenvectors can play the role of dimensions
-        or bases in some n-dimensional space. This opens up many geometric in-
-        terpretations of matrices. In particular, any matrix can be encoded where
-        each eigenvalue represents the magnitude of its associated eigenvector.
+  • Every pair of eigenvectors of a symmetric matrix are mutually orthogonal,
+  he same way tha  he x and y-axes in the plane are orthogonal. Two
+  vectors are orthogonal if their dot product is zero. Observe that (0, 1) ·
+  (1, 0) = 0, as does (2, −1) · (1, 2) = 0 from the previous example.
+  • The upshot from this is that eigenvectors can play the role of dimensions
+  or bases in some n-dimensional space. This opens up many geometric in-
+  erpretations of matrices. In particular, any matrix can be encoded where
+  each eigenvalue represents the magnitude of its associated eigenvector.
 
-8.4.2       Computing Eigenvalues
+8.4.2  Computing Eigenvalues
 The n distinct eigenvalues of a rank-n matrix can be found by factoring its
 characteristic equation. Start from the defining equality AU = λU . Convince
-yourself that this remains unchanged when we multiply by the identity matrix
+yourself tha  his remains unchanged when we multiply by the identity matrix
 I, so
-                         AU = λIU → (A − λI)U = 0.
+  AU = λIU → (A − λI)U = 0.
 For our example matrix, we get
-                                                        
-                                    −5 − λ        2
-                           A − λI =
-                                      2         −2 − λ
+    
+  −5 − λ  2
+  A − λI =
+  2  −2 − λ
 
-   Note that our equality (A − λI)U = 0 remains true if we multiply vector U
-by any scalar value c. This implies that there are an infinite number of solutions,
+  Note that our equality (A − λI)U = 0 remains true if we multiply vector U
+by any scalar value c. This implies tha  here are an infinite number of solutions,
 and hence the linear system must be underdetermined.
-   In such a situation, the determinant of the matrix must be zero. With a
-2 × 2 matrix, the determinant is just the cross product ad − bc, so
+  In such a situation, the determinant of the matrix must be zero. With a
+2 × 2 matrix, the determinant is jus  he cross product ad − bc, so
 
-                    (−5 − λ)(−2 − λ) − 2 · 2 = λ2 + 7λ + 6 = 0.
+  (−5 − λ)(−2 − λ) − 2 · 2 = λ2 + 7λ + 6 = 0.
 
 Solving for λ with the quadratic formula yields λ = −1 and λ = −6. More
 generally, the determinant |A − λI| is a polynomial of degree n, and hence the
 roots of this characteristic equation define the eigenvalues of A.
-    The vector associated with any given eigenvalue can be computed by solving
+  The vector associated with any given eigenvalue can be computed by solving
 a linear system. As per our example, we know that
-                                               
-                              −5 2        u         u
-                                       · 1 =λ 1
-                               2 −2       u2        u2
-                                                           
-                                                           u1
-for any eigenvalue λ and associated eigenvector U =            . Once we fix the
-                                                           u2
+         
+  −5 2  u  u
+  · 1 =λ 1
+  2 −2  u2  u2
+   
+  u1
+for any eigenvalue λ and associated eigenvector U =  . Once we fix the
+  u2
 value of λ, we have a system of n equations and n unknowns, and thus can solve
 for the values of U . For λ = −1,
 
-                     −5u1 + 2u2 = −1u1 −→ −4u1 + 2u2 = 0
-                     2u1 + −2u2 = −1u2 −→ 2u1 + −1u2 = 0
+  −5u1 + 2u2 = −1u1 −→ −4u1 + 2u2 = 0
+  2u1 + −2u2 = −1u2 −→ 2u1 + −1u2 = 0
 
 which has the solution u1 = 1, u2 = 2, yielding the associated eigenvector.

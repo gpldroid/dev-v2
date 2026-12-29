@@ -1,223 +1,219 @@
 [PAGE 233]
-                                           IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                           Deciding to get more data or start
-                                           preparations
+  Deciding to get more data or start
+  preparations
 
-                                           Fixing bad data like wrong or missing
-                                           values
+  Fixing bad data like wrong or missing
+  values
 
-                                           Creating new meaningful features
+  Creating new meaningful features
 
-                                           Compressing and reconstructing any
-                                           redundant information
+  Compressing and reconstructing any
+  redundant information
 
-                                           Understanding why you should
-                                           beware of outliers
+  Understanding why you should
+  beware of outliers
 
 
 
 
 Chapter 13
 Preprocessing Data
-     W
-                 hen building a new house, before thinking of any beautiful architecture,
-                 aesthetic addition, or even furniture designed to beautify it, you need to
-                 build a solid foundation over which to construct walls. In addition, the
-     more difficult the terrain you have to work on, the more time and effort it will
-     take. If you neglect to create a sturdy foundation, nothing built on it can withstand
-     time and nature for long.
+  W
+  hen building a new house, before thinking of any beautiful architecture,
+  aesthetic addition, or even furniture designed to beautify it, you need to
+  build a solid foundation over which to construct walls. In addition, the
+  more difficul  he terrain you have to work on, the more time and effort it will
+  ake. If you neglec  o create a sturdy foundation, nothing built on it can withstand
+  ime and nature for long.
 
-     The same issue exists in machine learning. No matter the level of sophistication
-     of the learning algorithm, if you don’t prepare your foundation well — that is,
-     your data — your algorithm won’t last long when tested in real data situations.
-     You can’t prepare data by just looking at it; you must expend the effort to examine
-     it closely. Unfortunately, time spent on cleaning data can take around 80 percent
-     of the total time you devote to a machine learning project.
+  The same issue exists in machine learning. No matter the level of sophistication
+  of the learning algorithm, if you don’t prepare your foundation well — that is,
+  your data — your algorithm won’t last long when tested in real data situations.
+  You can’t prepare data by just looking at it; you must expend the effor  o examine
+  it closely. Unfortunately, time spent on cleaning data can take around 80 percent
+  of the total time you devote to a machine learning project.
 
-     Preparing data consists of several steps (as detailed in the sections that follow):
+  Preparing data consists of several steps (as detailed in the sections that follow):
 
-     1. Obtain meaningful data (also called ground truth), which is data that someone
-          has correctly measured or labeled.
+  1. Obtain meaningful data (also called ground truth), which is data that someone
+  has correctly measured or labeled.
 
-     2. Acquire enough data for the learner algorithm to work correctly. You can’t tell
-          in advance how much data you’ll need because it all depends on the algorithm
-          you plan to use. Only after testing will you be able to figure out whether
-          your estimates are suffering from high bias or variance of the algorithm you
-          decided to use.
-                                               CHAPTER 13 Preprocessing Data              219
-
+  2. Acquire enough data for the learner algorithm to work correctly. You can’  ell
+  in advance how much data you’ll need because it all depends on the algorithm
+  you plan to use. Only after testing will you be able to figure out whether
+  your estimates are suffering from high bias or variance of the algorithm you
+  decided to use.
+  CHAPTER 13 Preprocessing Data  219
 
 [PAGE 234]
-              3. Arrange the gathered data into a matrix.
-              4. Deal with bad data, such as missing cases (a problem that occurs often),
-                   distorted distributions, redundancies, and anomalous examples.
+3. Arrange the gathered data into a matrix.
+  4. Deal with bad data, such as missing cases (a problem that occurs often),
+  distorted distributions, redundancies, and anomalous examples.
 
-              5. Create new features (as needed) that are better suited for your algorithm to
-                   learn how to map the response.
+  5. Create new features (as needed) that are better suited for your algorithm to
+  learn how to map the response.
 
 
 
 
 Gathering and Cleaning Data
-              Although this book focuses on how machines learn from data, no magic recipe
-              exists in the world of algorithms (as the “no free lunch” theorem in Chapter 11
-              states) when it comes to data. Even sophisticated and advanced learning functions
-              hit the wall and underperform when you don’t support them with the following:
+  Although this book focuses on how machines learn from data, no magic recipe
+  exists in the world of algorithms (as the “no free lunch” theorem in Chapter 11
+  states) when it comes to data. Even sophisticated and advanced learning functions
+  hi  he wall and underperform when you don’t suppor  hem with the following:
 
 
-                »» Large enough quantities of data that are suitable for the algorithm you use
-                »» Clean, well-prepared data suitable for use in machine learning
-              Chapter 11 discusses the role of data quantity in learning when it explains bias and
-              variance trade-offs. As a reminder, large quantities of data can prove beneficial to
-              learning purposes when the variability of the estimates is a problem, because the
-              specific data used for learning heavily influences predictions (the overfitting
-              problem). More data can really help because a larger number of examples aids
-              machine learning algorithms to disambiguate the role of each signal picked up
-              from data and taken into modeling the prediction.
+  »» Large enough quantities of data that are suitable for the algorithm you use
+  »» Clean, well-prepared data suitable for use in machine learning
+  Chapter 11 discusses the role of data quantity in learning when it explains bias and
+  variance trade-offs. As a reminder, large quantities of data can prove beneficial to
+  learning purposes when the variability of the estimates is a problem, because the
+  specific data used for learning heavily influences predictions (the overfitting
+  problem). More data can really help because a larger number of examples aids
+  machine learning algorithms to disambiguate the role of each signal picked up
+  from data and taken into modeling the prediction.
 
-              Besides data quantity, the need for data cleanliness is understandable — it’s just
-              like the quality of teaching you get at school. If your teachers teach you only non-
-              sense, make erroneous examples, spend time joking, and in other ways don’t take
-              teaching seriously, you won’t do well on your examinations no matter how smart
-              you are. The same is true for both simple and complex algorithms — if you feed
-              them garbage data, they just produce nonsense predictions.
+  Besides data quantity, the need for data cleanliness is understandable — it’s just
+  like the quality of teaching you get at school. If your teachers teach you only non-
+  sense, make erroneous examples, spend time joking, and in other ways don’  ake
+  eaching seriously, you won’t do well on your examinations no matter how smart
+  you are. The same is true for both simple and complex algorithms — if you feed
+  hem garbage data, they just produce nonsense predictions.
 
-              According to the principle of garbage in, garbage out (GIGO for short), bad data
-              can truly harm machine learning. Bad data consists of missing data, outliers,
-              skewed value distributions, redundancy of information, and features not well
-              explicated. This chapter frames all these problems and shows how to solve them.
+  According to the principle of garbage in, garbage out (GIGO for short), bad data
+  can truly harm machine learning. Bad data consists of missing data, outliers,
+  skewed value distributions, redundancy of information, and features not well
+  explicated. This chapter frames all these problems and shows how to solve them.
 
-              Bad data may not be bad in the sense that it’s wrong. Quite often, bad data is just
-              data that doesn’t comply with the standards you set for your data: a label written
-              in many different ways; erratic values spilled over from other data fields; dates
-              written in invalid formats; and unstructured text that you should have structured
-              into a categorical variable. Enforcing rules of data validity in your databases and
+  Bad data may not be bad in the sense that it’s wrong. Quite often, bad data is just
+  data that doesn’t comply with the standards you set for your data: a label written
+  in many different ways; erratic values spilled over from other data fields; dates
+  written in invalid formats; and unstructured tex  hat you should have structured
+  into a categorical variable. Enforcing rules of data validity in your databases and
 
 
-220   PART 4 Learning from Smart and Big Data
-
+220  PART 4 Learning from Smart and Big Data
 
 [PAGE 235]
-       working on the design of better data tables as well as the exactness of the process
-       that stores data can prove of invaluable help for machine learning and let you
-       concentrate on solving trickier data problems.
+working on the design of better data tables as well as the exactness of the process
+  hat stores data can prove of invaluable help for machine learning and let you
+  concentrate on solving trickier data problems.
 
 
 
 
 Repairing Missing Data
-       Even if you have enough examples at hand for training both simple and complex
-       learning algorithms, they must present complete values in the features, without
-       any missing data. Having an incomplete example makes connecting all the signals
-       within and between features impossible. Missing values also make it difficult for
-       the algorithm to learn during training. You must do something about the missing
-       data. Most often, you can ignore missing values or repair them by guessing a
-       likely replacement value. However, too many missing values render more uncer-
-       tain predictions because missing information could conceal any possible figure;
-       consequently, the more missing values in the features, the more variable and
-       imprecise the predictions.
+  Even if you have enough examples at hand for training both simple and complex
+  learning algorithms, they must present complete values in the features, without
+  any missing data. Having an incomplete example makes connecting all the signals
+  within and between features impossible. Missing values also make it difficult for
+  he algorithm to learn during training. You must do something abou  he missing
+  data. Most often, you can ignore missing values or repair them by guessing a
+  likely replacement value. However, too many missing values render more uncer-
+  ain predictions because missing information could conceal any possible figure;
+  consequently, the more missing values in the features, the more variable and
+  imprecise the predictions.
 
 
 
-       Identifying missing data
-       As a first step, count the number of missing cases in each variable. When a vari-
-       able has too many missing cases, you may need to drop it from the training and
-       test dataset. A good rule of thumb is to drop a variable if more than 90 percent of
-       its instances are missing.
+  Identifying missing data
+  As a first step, coun  he number of missing cases in each variable. When a vari-
+  able has too many missing cases, you may need to drop it from the training and
+  est dataset. A good rule of thumb is to drop a variable if more than 90 percent of
+  its instances are missing.
 
-       Some learning algorithms do not know how to deal with missing values and report
-       errors in both training and test phases, whereas other models treat them as zero
-       values, causing an underestimation of the predicted value or probability (it’s just
-       as if part of the formula isn’t working properly). Consequently, you need to replace
-       all the missing values in your data matrix with some suitable value for machine
-       learning to happen correctly.
+  Some learning algorithms do not know how to deal with missing values and report
+  errors in both training and test phases, whereas other models trea  hem as zero
+  values, causing an underestimation of the predicted value or probability (it’s just
+  as if part of the formula isn’t working properly). Consequently, you need to replace
+  all the missing values in your data matrix with some suitable value for machine
+  learning to happen correctly.
 
-       Many reasons exist for missing data, but the essential point is whether the data
-       is missing randomly or in a specific order. Random missing data is ideal because
-       you can guess its value using a simple average, a median, or another machine
-       learning algorithm, without too many concerns. Some cases contain a strong bias
-       toward certain kinds of examples. For instance, think of the case of studying the
-       income of a population. Wealthy people (for taxation reasons, presumably) tend
-       to hide their true income by reporting to you that they don’t know. Poor people,
-       on the other hand, may say that they don’t want to report their income for fear
-       of negative judgment. If you miss information from certain strata of the popula-
-       tion, repairing the missing data can be difficult and misleading because you may
-       think that such cases are just like the others. Instead, they are quite different.
+  Many reasons exist for missing data, bu  he essential point is whether the data
+  is missing randomly or in a specific order. Random missing data is ideal because
+  you can guess its value using a simple average, a median, or another machine
+  learning algorithm, withou  oo many concerns. Some cases contain a strong bias
+  oward certain kinds of examples. For instance, think of the case of studying the
+  income of a population. Wealthy people (for taxation reasons, presumably) tend
+  o hide their true income by reporting to you tha  hey don’t know. Poor people,
+  on the other hand, may say tha  hey don’t wan  o repor  heir income for fear
+  of negative judgment. If you miss information from certain strata of the popula-
+  ion, repairing the missing data can be difficult and misleading because you may
+  hink that such cases are just like the others. Instead, they are quite different.
 
 
-                                               CHAPTER 13 Preprocessing Data          221
-
+  CHAPTER 13 Preprocessing Data  221
 
 [PAGE 236]
-              Therefore, you can’t simply use average values to replace the missing values — you
-              must use complex approaches and tune them carefully. Moreover, identifying cases
-              that aren’t missing data at random is difficult because it requires a closer inspec-
-              tion of how missing values are associated with other variables in the dataset.
+Therefore, you can’t simply use average values to replace the missing values — you
+  must use complex approaches and tune them carefully. Moreover, identifying cases
+  hat aren’t missing data at random is difficult because it requires a closer inspec-
+  ion of how missing values are associated with other variables in the dataset.
 
-              When data is missing at random, you can easily repair the empty values because
-              you obtain hints to their true value from other variables. When data isn’t missing
-              at random, you can’t get good hints from other available information unless you
-              understand the data association with the missing case. Therefore, if you have to
-              figure out missing income in your data, and it is missing because the person is
-              wealthy, you can’t replace the missing value with a simple average because you’ll
-              replace it with a medium income. Instead, you should use an average of the income
-              of wealthy people as a replacement.
+  When data is missing at random, you can easily repair the empty values because
+  you obtain hints to their true value from other variables. When data isn’t missing
+  at random, you can’t get good hints from other available information unless you
+  understand the data association with the missing case. Therefore, if you have to
+  figure out missing income in your data, and it is missing because the person is
+  wealthy, you can’t replace the missing value with a simple average because you’ll
+  replace it with a medium income. Instead, you should use an average of the income
+  of wealthy people as a replacement.
 
-              When data isn’t missing at random, the fact that the value is missing is informa-
-              tive because it helps track down the missing group. You can leave the chore of
-              looking for the reason that it’s missing to your machine learning algorithm by
-              building a new binary feature that reports when the value of a variable is missing.
-              Consequently, the machine learning algorithm will figure out the best value to use
-              as a replacement by itself.
-
-
-
-              Choosing the right replacement strategy
-              You have a few possible strategies to handle missing data effectively. Your strat-
-              egy may change if you have to handle missing values in quantitative (values
-              expressed as numbers) or qualitative features. Qualitative features, although also
-              expressed by numbers, are in reality referring to concepts, so their values are
-              somewhat arbitrary and you cannot meaningfully take an average or other com-
-              putations on them.
-
-              When working with qualitative features, your value guessing should always pro-
-              duce integer numbers, based on the numbers used as codes. Common strategies
-              for missing data handling are as follows:
-
-
-                »» Replace missing values with a computed constant such as the mean or
-                   the median value. If your feature is a category, you must provide a specific
-                   value because the numbering is arbitrary, and using mean or median doesn’t
-                   make sense. Use this strategy when the missing values are random.
-
-                »» Replace missing values with a value outside the normal value range of
-                   the feature. For instance, if the feature is positive, replace missing values
-                   with negative values. This approach works fine with decision tree–based
-                   algorithms (such as those explained in the previous chapter) and qualitative
-                   variables.
+  When data isn’t missing at random, the fac  ha  he value is missing is informa-
+  ive because it helps track down the missing group. You can leave the chore of
+  looking for the reason that it’s missing to your machine learning algorithm by
+  building a new binary feature that reports when the value of a variable is missing.
+  Consequently, the machine learning algorithm will figure ou  he best value to use
+  as a replacement by itself.
 
 
 
-222   PART 4 Learning from Smart and Big Data
+  Choosing the right replacement strategy
+  You have a few possible strategies to handle missing data effectively. Your strat-
+  egy may change if you have to handle missing values in quantitative (values
+  expressed as numbers) or qualitative features. Qualitative features, although also
+  expressed by numbers, are in reality referring to concepts, so their values are
+  somewhat arbitrary and you cannot meaningfully take an average or other com-
+  putations on them.
 
+  When working with qualitative features, your value guessing should always pro-
+  duce integer numbers, based on the numbers used as codes. Common strategies
+  for missing data handling are as follows:
+
+
+  »» Replace missing values with a computed constant such as the mean or
+  he median value. If your feature is a category, you must provide a specific
+  value because the numbering is arbitrary, and using mean or median doesn’t
+  make sense. Use this strategy when the missing values are random.
+
+  »» Replace missing values with a value outside the normal value range of
+  he feature. For instance, if the feature is positive, replace missing values
+  with negative values. This approach works fine with decision tree–based
+  algorithms (such as those explained in the previous chapter) and qualitative
+  variables.
+
+
+
+222  PART 4 Learning from Smart and Big Data
 
 [PAGE 237]
- »» Replace missing values with 0, which works well with regression models
-     and standardized variables (a topic found in Chapter 15). This approach is
-     also applicable to qualitative variables when they contain binary values.
+»» Replace missing values with 0, which works well with regression models
+  and standardized variables (a topic found in Chapter 15). This approach is
+  also applicable to qualitative variables when they contain binary values.
 
  »» Interpolate the missing values when they are part of a series of values
-     tied to time. This approach works only for quantitative values. For instance, if
-     your feature is daily sales, you could use a moving average of the last seven
-     days or pick the value at the same time the previous week.
+  ied to time. This approach works only for quantitative values. For instance, if
+  your feature is daily sales, you could use a moving average of the last seven
+  days or pick the value a  he same time the previous week.
 
  »» Impute their value using the information from other predictor features
-     (but never use the response variable). Particularly in R, there are specialized
-     libraries like missForest (https://cran.r-project.org/web/packages/
-     missForest/index.html), MICE (https://cran.r-project.org/web/
-     packages/mice/index.html), and Amelia II (http://gking.harvard.edu/
-     amelia) that can do everything for you.
+  (but never use the response variable). Particularly in R, there are specialized
+  libraries like missForest (https://cran.r-project.org/web/packages/
+  missForest/index.html), MICE (https://cran.r-project.org/web/
+  packages/mice/index.html), and Amelia II (http://gking.harvard.edu/
+  amelia) that can do everything for you.
 
 
 Another good practice is to create a new binary feature for each variable whose
@@ -231,176 +227,173 @@ that appears printed on the screen as NaN (Not a Number). The DataFrame data
 structure from the pandas package offers methods for both replacing missing val-
 ues and dropping variables.
 
-The following Python example demonstrates how to perform replacement tasks. It
+The following Python example demonstrates how to perform replacemen  asks. It
 begins by creating a dataset of 5 observations and 3 features, named “A”, “B”, “C”:
 
   import pandas as pd
   import numpy as np
   data = pd.DataFrame([[1,2,np.nan],[np.nan,2,np.nan],
-                       [3,np.nan,np.nan],[np.nan,3,8],
-                       [5,3,np.nan]],columns=['A','B','C'])
+  [3,np.nan,np.nan],[np.nan,3,8],
+  [5,3,np.nan]],columns=['A','B','C'])
   print(data,'\n') # prints the data
   # counts NaN values for each feature
   print(data.isnull().sum(axis=0))
 
-      A   B   C
-  0   1   2 NaN
-  1 NaN   2 NaN
-  2   3 NaN NaN
-  3 NaN   3   8
-  4   5   3 NaN
+  A  B  C
+  0  1  2 NaN
+  1 NaN  2 NaN
+  2  3 NaN NaN
+  3 NaN  3  8
+  4  5  3 NaN
 
 
 
-                                          CHAPTER 13 Preprocessing Data             223
-
+  CHAPTER 13 Preprocessing Data  223
 
 [PAGE 238]
-                A    2
-                B    1
-                C    4
-                dtype: int64
+A  2
+  B  1
+  C  4
+  dtype: int64
 
-              Because feature C has just one value, you can drop it from the dataset. The code
-              then replaces the missing values in feature B with a medium value and interpo-
-              lates the value in feature A because it displays a progressive order.
+  Because feature C has just one value, you can drop it from the dataset. The code
+  hen replaces the missing values in feature B with a medium value and interpo-
+  lates the value in feature A because it displays a progressive order.
 
-                # Drops definitely C from the dataset
-                data.drop('C', axis=1, inplace=True)
-                # Creates a placeholder for B's missing values
-                data['missing_B'] = data['B'].isnull().astype(int)
-                # Fills missing items in B using B's average
-                data['B'].fillna(data['B'].mean(), inplace=True)
-                # Interpolates A
-                data['A'].interpolate(method='linear', inplace=True)
-                print(data)
+  # Drops definitely C from the dataset
+  data.drop('C', axis=1, inplace=True)
+  # Creates a placeholder for B's missing values
+  data['missing_B'] = data['B'].isnull().astype(int)
+  # Fills missing items in B using B's average
+  data['B'].fillna(data['B'].mean(), inplace=True)
+  # Interpolates A
+  data['A'].interpolate(method='linear', inplace=True)
+  print(data)
 
-                    A     B   missing_B
-                0   1   2.0           0
-                1   2   2.0           0
-                2   3   2.5           1
-                3   4   3.0           0
-                4   5   3.0           0
+  A  B  missing_B
+  0  1  2.0  0
+  1  2  2.0  0
+  2  3  2.5  1
+  3  4  3.0  0
+  4  5  3.0  0
 
-              The printed output is the final dataset. Be sure to note that the mean of B isn’t an
-              integer value, so the code converted all B values to floating numbers. This approach
-              makes sense if B is numeric. If it were a category, and the numbering were mark-
-              ing a class, the code should have filled the feature using the command data['B'].
-              fillna(data['B'].mode().iloc[0], inplace=True), which uses the mode,
-              that is, the first most frequent value in the series.
+  The printed output is the final dataset. Be sure to note tha  he mean of B isn’t an
+  integer value, so the code converted all B values to floating numbers. This approach
+  makes sense if B is numeric. If it were a category, and the numbering were mark-
+  ing a class, the code should have filled the feature using the command data['B'].
+  fillna(data['B'].mode().iloc[0], inplace=True), which uses the mode,
+  hat is, the first most frequent value in the series.
 
-              In R, missing values appear marked as NA when printed or summarized. Both
-              languages provide special ways to locate and deal with empty values. After you’ve
-              located them, you have to decide whether to replace or remove them. To repli-
-              cate the Python example in R, you need to install the zoo package for your plat-
-              form (https://cran.r-project.org/web/packages/zoo/index.html) to create
-              interpolations:
+  In R, missing values appear marked as NA when printed or summarized. Both
+  languages provide special ways to locate and deal with empty values. After you’ve
+  located them, you have to decide whether to replace or remove them. To repli-
+  cate the Python example in R, you need to install the zoo package for your plat-
+  form (https://cran.r-project.org/web/packages/zoo/index.html) to create
+  interpolations:
 
-                install.packages(pkgs='zoo', dependencies=TRUE)
-
-
+  install.packages(pkgs='zoo', dependencies=TRUE)
 
 
-224   PART 4 Learning from Smart and Big Data
 
+
+224  PART 4 Learning from Smart and Big Data
 
 [PAGE 239]
-       After installing the zoo package, you can create a data frame and replace the miss-
-       ing values using the same strategy as before:
+After installing the zoo package, you can create a data frame and replace the miss-
+  ing values using the same strategy as before:
 
-         library(zoo)
-         df <- data.frame(A=c(1,NA,3,NA,5),
-                          B=c(2,2,NA,3,3),
-                          C=c(NA,NA,NA,8,NA))
-         print(df)
+  library(zoo)
+  df <- data.frame(A=c(1,NA,3,NA,5),
+  B=c(2,2,NA,3,3),
+  C=c(NA,NA,NA,8,NA))
+  print(df)
 
-            A B C
-         1 1 2 NA
-         2 NA 2 NA
-         3 3 NA NA
-         4 NA 3 8
-         5 5 3 NA
+  A B C
+  1 1 2 NA
+  2 NA 2 NA
+  3 3 NA NA
+  4 NA 3 8
+  5 5 3 NA
 
-         df <- subset(df, select = c('A','B'))
-         df['m_B'] <- as.numeric(is.na(df$B))
-         df$B[is.na(df$B)] <- mean(df$B, na.rm=TRUE)
-         df$A <- na.approx(df$A)
-         print(df)
+  df <- subset(df, select = c('A','B'))
+  df['m_B'] <- as.numeric(is.na(df$B))
+  df$B[is.na(df$B)] <- mean(df$B, na.rm=TRUE)
+  df$A <- na.approx(df$A)
+  print(df)
 
-           A   B m_B
-         1 1 2.0   0
-         2 2 2.0   0
-         3 3 2.5   1
-         4 4 3.0   0
-         5 5 3.0   0
+  A  B m_B
+  1 1 2.0  0
+  2 2 2.0  0
+  3 3 2.5  1
+  4 4 3.0  0
+  5 5 3.0  0
 
-       As shown in the example, sometimes you can’t do much with examples that have a
-       lot of missing values in their features. In such cases, if the example is for training
-       (test examples should not be removed, instead), remove it from the set (a procedure
-       called listwise deletion) so that the incomplete cases won’t affect learning. If
-       instead, the example is part of your test, you shouldn’t remove it and use it to get an
-       evaluation of how well your machine learning algorithm handles such situations.
+  As shown in the example, sometimes you can’t do much with examples that have a
+  lot of missing values in their features. In such cases, if the example is for training
+  (test examples should not be removed, instead), remove it from the set (a procedure
+  called listwise deletion) so tha  he incomplete cases won’t affect learning. If
+  instead, the example is part of your test, you shouldn’t remove it and use i  o get an
+  evaluation of how well your machine learning algorithm handles such situations.
 
 
 
 
 Transforming Distributions
-       Although statistics are based on the expectation that features have certain value
-       distributions, machine learning generally doesn’t have such constraints. A
-       machine learning algorithm doesn’t need to know beforehand the type of data
-       distribution it will work on, but learns it directly from the data used for training.
+  Although statistics are based on the expectation that features have certain value
+  distributions, machine learning generally doesn’t have such constraints. A
+  machine learning algorithm doesn’t need to know beforehand the type of data
+  distribution it will work on, but learns it directly from the data used for training.
 
 
 
-                                                CHAPTER 13 Preprocessing Data            225
-
+  CHAPTER 13 Preprocessing Data  225
 
 [PAGE 240]
-              In probability, a distribution is a table of values or a mathematical function that
-              links every possible value of a variable to the probability that such value could occur.
-              Probability distributions are usually (but not solely) represented in charts whose
-              abscissa axis represents the possible values of the variable and whose ordinal axis
-              represents the probability of occurrence. Most statistical models rely on a normal
-              distribution, a distribution that is symmetric and has a characteristic bell shape.
+In probability, a distribution is a table of values or a mathematical function that
+  links every possible value of a variable to the probability that such value could occur.
+  Probability distributions are usually (but not solely) represented in charts whose
+  abscissa axis represents the possible values of the variable and whose ordinal axis
+  represents the probability of occurrence. Most statistical models rely on a normal
+  distribution, a distribution that is symmetric and has a characteristic bell shape.
 
-              Even when using learning algorithms lent from statistics, you never need to
-              transform an actual distribution to resemble a normal distribution or any other
-              notable statistical distribution (such as uniform or Poisson distributions). Machine
-              learning algorithms are usually smart enough to find out how to deal with any
-              distribution present in the features by themselves. However, even if transforming
-              the actual distributions isn’t necessary for a machine learning algorithm to work
-              properly, it can still be beneficial for these reasons:
-
-
-                »» To make the cost function minimize better the error of the predictions
-                »» To make the algorithm converge properly and faster
-              You can apply transformations to the response variable to minimize the weight of
-              any extreme case. When you predict values (as in a regression problem), and some
-              of the values are too extreme with respect to the majority of values, you may apply
-              transformations that tend to shorten the distance between values. Consequently,
-              when striving to minimize the error, the algorithm won’t focus too much on the
-              extreme errors and will obtain a general solution. In such cases, you normally
-              choose the logarithmic transformation, but this transformation requires positive
-              values. If you work with just positive numbers and the problem is the zero, add 1
-              to your values so that none of them will be zero. (The result of log(1) is actually
-              zero, making it a convenient new starting point.)
-
-              If you can’t use a logarithmic transformation, apply a cubic root, which preserves
-              the sign. In certain cases (when the extreme values are huge), you may want to apply
-              the inverse transformation instead (that is, divide 1 by the value of your response).
-
-              Some machine learning algorithms based on the gradient descent or on distance
-              measures (like the algorithms described in Chapter 14, such as K-means and
-              K-Nearest Neighbors) are quite sensitive to the scale of the numeric values pro-
-              vided. Consequently, in order for the algorithm to converge faster or to provide a
-              more exact solution, rescaling the distribution is necessary. Rescaling mutates the
-              range of the values of the features and can affect variance, too. You can perform
-              features rescaling in two ways:
+  Even when using learning algorithms lent from statistics, you never need to
+  ransform an actual distribution to resemble a normal distribution or any other
+  notable statistical distribution (such as uniform or Poisson distributions). Machine
+  learning algorithms are usually smart enough to find out how to deal with any
+  distribution present in the features by themselves. However, even if transforming
+  he actual distributions isn’t necessary for a machine learning algorithm to work
+  properly, it can still be beneficial for these reasons:
 
 
-                »» Using statistical standardization (z-score normalization): Center the mean
-                   to zero (by subtracting the mean) and then divide the result by the standard
-                   deviation. After such transformation, you find most of the values in the range
-                   from –3 to +3.
+  »» To make the cost function minimize better the error of the predictions
+  »» To make the algorithm converge properly and faster
+  You can apply transformations to the response variable to minimize the weight of
+  any extreme case. When you predict values (as in a regression problem), and some
+  of the values are too extreme with respec  o the majority of values, you may apply
+  ransformations tha  end to shorten the distance between values. Consequently,
+  when striving to minimize the error, the algorithm won’t focus too much on the
+  extreme errors and will obtain a general solution. In such cases, you normally
+  choose the logarithmic transformation, bu  his transformation requires positive
+  values. If you work with just positive numbers and the problem is the zero, add 1
+  o your values so that none of them will be zero. (The result of log(1) is actually
+  zero, making it a convenient new starting point.)
 
-226   PART 4 Learning from Smart and Big Data
+  If you can’t use a logarithmic transformation, apply a cubic root, which preserves
+  he sign. In certain cases (when the extreme values are huge), you may wan  o apply
+  he inverse transformation instead (that is, divide 1 by the value of your response).
+
+  Some machine learning algorithms based on the gradient descent or on distance
+  measures (like the algorithms described in Chapter 14, such as K-means and
+  K-Nearest Neighbors) are quite sensitive to the scale of the numeric values pro-
+  vided. Consequently, in order for the algorithm to converge faster or to provide a
+  more exact solution, rescaling the distribution is necessary. Rescaling mutates the
+  range of the values of the features and can affect variance, too. You can perform
+  features rescaling in two ways:
+
+
+  »» Using statistical standardization (z-score normalization): Center the mean
+  o zero (by subtracting the mean) and then divide the result by the standard
+  deviation. After such transformation, you find most of the values in the range
+  from –3 to +3.
+
+226  PART 4 Learning from Smart and Big Data

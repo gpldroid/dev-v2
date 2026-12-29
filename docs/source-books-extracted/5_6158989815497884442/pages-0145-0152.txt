@@ -1,9 +1,9 @@
 [PAGE 145]
 For example, type ListA.remove(-5) and press Enter. When you list ListA again,
-you see that the added entry is gone.
+you see tha  he added entry is gone.
 
 Lists support concatenation using the plus (+) sign. For example, if you type ListX
-= ListA + ListB and press Enter, you find that the newly created ListX contains
+= ListA + ListB and press Enter, you find tha  he newly created ListX contains
 both ListA and ListB in it with the elements of ListA coming first.
 
 
@@ -18,7 +18,7 @@ complex data structures using a tuple.
 Tuples are immutable, which means that you can’t change them. You can create a
 new tuple with the same name and modify it in some way, but you can’t modify
 an existing tuple. Lists are mutable, which means that you can change them. So, a
-tuple can seem at first to be at a disadvantage, but immutability has all sorts of
+tuple can seem at firs  o be at a disadvantage, but immutability has all sorts of
 advantages, such as being more secure as well as faster. In addition, immutable
 objects are easier to use with multiple processors. To see how you can work with
 tuples, start a copy of IPython and type the following code:
@@ -31,110 +31,108 @@ The third level consists of the values 7, 8, and 9. To see how nesting works, ty
 the following code into IPython:
 
   for Value1 in MyTuple:
-      if type(Value1) == int:
-          print Value1
-      else:
-          for Value2 in Value1:
-              if type(Value2) == int:
-                  print "\t", Value2
-              else:
-                  for Value3 in Value2:
-                     print "\t\t", Value3
+  if type(Value1) == int:
+  print Value1
+  else:
+  for Value2 in Value1:
+  if type(Value2) == int:
+  print "\t", Value2
+  else:
+  for Value3 in Value2:
+  print "  ", Value3
 
 
 
 
-                           CHAPTER 7 Coding in Python Using Anaconda            131
-
+  CHAPTER 7 Coding in Python Using Anaconda  131
 
 [PAGE 146]
-               When you run this code, you find that the values really are at three different levels.
-               You can see the indentations showing the level:
+When you run this code, you find tha  he values really are a  hree different levels.
+  You can see the indentations showing the level:
 
-                 1
-                 2
-                 3
-                           4
-                           5
-                           6
-                                     7
-                                     8
-                                     9
+  1
+  2
+  3
+  4
+  5
+  6
+  7
+  8
+  9
 
-               You can perform tasks such as adding new values, but you must do it by adding
-               the original entries and the new values to a new tuple. In addition, you can add
-               tuples to an existing tuple only. To see how to add tuples , type MyNewTuple =
-               MyTuple.__add__((10, 11, 12, (13, 14, 15))) and press Enter. MyNewTuple con-
-               tains new entries at both the first and second levels, like this: (1, 2, 3, (4, 5,
-               6, (7, 8, 9)), 10, 11, 12, (13, 14, 15)). If you were to run the previous
-               code against MyNewTuple, you’d see entries at the appropriate levels in the output,
-               as shown here:
+  You can perform tasks such as adding new values, but you must do it by adding
+  he original entries and the new values to a new tuple. In addition, you can add
+  uples to an existing tuple only. To see how to add tuples , type MyNewTuple =
+  MyTuple.__add__((10, 11, 12, (13, 14, 15))) and press Enter. MyNewTuple con-
+  ains new entries at both the first and second levels, like this: (1, 2, 3, (4, 5,
+  6, (7, 8, 9)), 10, 11, 12, (13, 14, 15)). If you were to run the previous
+  code against MyNewTuple, you’d see entries a  he appropriate levels in the output,
+  as shown here:
 
-                 1
-                 2
-                 3
-                           4
-                           5
-                           6
-                                     7
-                                     8
-                                     9
-                 10
-                 11
-                 12
-                           13
-                           14
-                           15
+  1
+  2
+  3
+  4
+  5
+  6
+  7
+  8
+  9
+  10
+  11
+  12
+  13
+  14
+  15
 
 
 
 Defining Useful Iterators
-               The chapters that follow use all kinds of techniques to access individual values in
-               various types of data structures. For this section, you use two simple lists, defined
-               as the following:
+  The chapters that follow use all kinds of techniques to access individual values in
+  various types of data structures. For this section, you use two simple lists, defined
+  as the following:
 
 
-132   PART 2 Preparing Your Learning Tools
-
+132  PART 2 Preparing Your Learning Tools
 
 [PAGE 147]
-  ListA = ['Orange', 'Yellow', 'Green', 'Brown']
+ListA = ['Orange', 'Yellow', 'Green', 'Brown']
   ListB = [1, 2, 3, 4]
 
 The simplest method of accessing a particular value is to use an index. For exam-
 ple, if you type ListA[1] and press Enter, you see 'Yellow' as the output. All
-indexes in Python are zero-based, which means that the first entry is 0, not 1.
+indexes in Python are zero-based, which means tha  he first entry is 0, not 1.
 
 Ranges present another simple method of accessing values. For example, if you
 type ListB[1:3] and press Enter, the output is [2, 3]. You could use the range as
-input to a for loop, such as
+inpu  o a for loop, such as
 
   for Value in ListB[1:3]:
-      print Value
+  print Value
 
 Instead of the entire list, you see just 2 and 3 as outputs, printed on separate lines.
 The range has two values separated by a colon. However, the values are optional.
 For example, ListB[:3] would output [1, 2, 3]. When you leave out a value, the
-range starts at the beginning or the end of the list, as appropriate.
+range starts a  he beginning or the end of the list, as appropriate.
 
 Sometimes you need to process two lists in parallel. The simplest method of doing
 this is to use the zip() function. Here’s an example of the zip() function in
 action:
 
   for Value1, Value2 in zip(ListA, ListB):
-      print Value1, '\t', Value2
+  print Value1, '\t', Value2
 
-This code processes both ListA and ListB at the same time. The processing ends
+This code processes both ListA and ListB a  he same time. The processing ends
 when the for loop reaches the shortest of the two lists. In this case, you see the
 following:
 
-  Orange    1
-  Yellow    2
-  Green     3
-  Brown     4
+  Orange  1
+  Yellow  2
+  Green  3
+  Brown  4
 
 This use of iterators is the tip of the iceberg. You see a host of iterator types used
-throughout the book. The idea is to enable you to list just the items you want,
+throughou  he book. The idea is to enable you to list jus  he items you want,
 rather than all the items in a list or other data structure. Some of the iterators used
 in upcoming chapters are a little more complicated than what you see here, but
 this is an important start.
@@ -142,80 +140,78 @@ this is an important start.
 
 
 
-                            CHAPTER 7 Coding in Python Using Anaconda             133
-
+  CHAPTER 7 Coding in Python Using Anaconda  133
 
 [PAGE 148]
 Indexing Data Using Dictionaries
-               A dictionary is a special kind of sequence that uses a name and value pair. The use
-               of a name lets you easily access particular values with something other than a
-               numeric index. To create a dictionary, you enclose name and value pairs in curly
-               brackets. Create a test dictionary by typing MyDict = {’Orange’:1, ’Blue’:2,
-               ’Pink’:3} and pressing Enter.
+  A dictionary is a special kind of sequence that uses a name and value pair. The use
+  of a name lets you easily access particular values with something other than a
+  numeric index. To create a dictionary, you enclose name and value pairs in curly
+  brackets. Create a test dictionary by typing MyDict = {’Orange’:1, ’Blue’:2,
+  ’Pink’:3} and pressing Enter.
 
-                To access a particular value, you use the name as an index. For example, type
-                MyDict[’Pink’] and press Enter to see the output value of 3. The use of dictionar-
-               ies as data structures lets you easily access incredibly complex data sets using
-               terms that everyone can understand. In many other respects, working with a
-               ­dictionary is the same as working with any other sequence.
+  To access a particular value, you use the name as an index. For example, type
+  MyDict[’Pink’] and press Enter to see the output value of 3. The use of dictionar-
+  ies as data structures lets you easily access incredibly complex data sets using
+  erms that everyone can understand. In many other respects, working with a
+  ­dictionary is the same as working with any other sequence.
 
-               Dictionaries do have some special features. For example, type MyDict.keys() and
-               press Enter to see a list of the keys. You can use the values() function to see the
-               list of values in the dictionary.
+  Dictionaries do have some special features. For example, type MyDict.keys() and
+  press Enter to see a list of the keys. You can use the values() function to see the
+  list of values in the dictionary.
 
 
 
 
 Storing Code in Modules
-               To use a module, you must import it. Python places the module code inline with
-               the rest of your application in memory — as if you had created one huge file.
-               ­Neither file is changed on disk; they’re still separate, but the way Python views
-                the code is different.
+  To use a module, you must import it. Python places the module code inline with
+  he rest of your application in memory — as if you had created one huge file.
+  ­Neither file is changed on disk; they’re still separate, bu  he way Python views
+  he code is different.
 
-               You have two ways to import modules. Each technique is used in specific
-               circumstances:
-
-
-                »» import: You use the import statement when you want to import an entire
-                    module. This is the most common method that developers use to import
-                    modules because it saves time and requires only one line of code. However,
-                    this approach also uses more memory resources than does the approach of
-                    selectively importing the attributes you need, which the next paragraph
-                    describes.
-
-                »» from...import: You use the from...import statement when you want to
-                    selectively import individual module attributes. This method saves resources,
-                    but at the cost of complexity. In addition, if you try to use an attribute that you
-                    didn’t import, Python registers an error. Yes, the module still contains the
-                    attribute, but Python can’t see it because you didn’t import it.
+  You have two ways to import modules. Each technique is used in specific
+  circumstances:
 
 
+  »» import: You use the import statement when you wan  o import an entire
+  module. This is the most common method that developers use to import
+  modules because it saves time and requires only one line of code. However,
+  his approach also uses more memory resources than does the approach of
+  selectively importing the attributes you need, which the next paragraph
+  describes.
+
+  »» from...import: You use the from...import statement when you wan  o
+  selectively import individual module attributes. This method saves resources,
+  but a  he cost of complexity. In addition, if you try to use an attribute that you
+  didn’t import, Python registers an error. Yes, the module still contains the
+  attribute, but Python can’t see it because you didn’t import it.
 
 
-134   PART 2 Preparing Your Learning Tools
 
+
+134  PART 2 Preparing Your Learning Tools
 
 [PAGE 149]
 To use the code in a module, Python must be able to locate the module and load it
 into memory. The location information is stored as paths within Python. When-
-ever you request that Python import a module, Python looks at all the files in its
+ever you reques  hat Python import a module, Python looks at all the files in its
 list of paths to find it. The path information comes from three sources:
 
 
  »» Environment variables: Chapter 6 tells you about Python environment
-     variables, such as PYTHONPATH, that tell Python where to find modules on disk.
+  variables, such as PYTHONPATH, tha  ell Python where to find modules on disk.
 
  »» Current directory: Earlier in this chapter, you discovered that you can change
-     the current Python directory so that it can locate any modules used by your
-     application.
+  he current Python directory so that it can locate any modules used by your
+  application.
 
  »» Default directories: Even when you don’t define any environment variables
-     and the current directory doesn’t yield any usable modules, Python can still
-     find its own libraries in the set of default directories that are included as part
-     of its own path information.
+  and the current directory doesn’t yield any usable modules, Python can still
+  find its own libraries in the set of default directories that are included as part
+  of its own path information.
 
 
-It’s important to know where Python is looking for modules. Sometimes you
+It’s importan  o know where Python is looking for modules. Sometimes you
 might encounter an error when Python can’t find a module, even though you
 know the module exists on disk. The following code shows how to determine
 where Python is looking for modules on disk:
@@ -231,30 +227,29 @@ can find specific modules. The following example shows how to perform this task:
 
 
 
-                             CHAPTER 7 Coding in Python Using Anaconda                    135
-
+  CHAPTER 7 Coding in Python Using Anaconda  135
 
 [PAGE 150]
 
 
 [PAGE 151]
-                                         IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                         Performing analytics tasks using SAS
-                                         and SPSS
+  Performing analytics tasks using SAS
+  and SPSS
 
-                                         Using Weka for knowledge analysis
+  Using Weka for knowledge analysis
 
-                                         Considering support vector
-                                         machines using LIBSVM
+  Considering support vector
+  machines using LIBSVM
 
-                                         Accessing datasets with huge feature
-                                         lists quickly using Vowpal Wabbit
+  Accessing datasets with huge feature
+  lists quickly using Vowpal Wabbit
 
-                                         Mining data using Knime and
-                                         RapidMiner
+  Mining data using Knime and
+  RapidMiner
 
-                                         Managing huge datasets using Spark
+  Managing huge datasets using Spark
 
 
 
@@ -263,69 +258,68 @@ Chapter 8
 Exploring Other
 Machine Learning
 Tools
-     T
-           his book relies on R and Python to perform machine learning tasks because
-           these are currently the two most popular languages that lend themselves to
-           the learning process. In addition, these languages help you perform a wide
-     variety of generalized tasks. However, they aren’t the only tools at your disposal.
-     You might find that you need to perform specific kinds of machine learning tasks
-     quickly, which means using a special purpose tool for the task. This chapter pres-
-     ents you with some other options — tools that you need to know exist in order to
-     make the best use of the machine learning skills that you acquire while using R
-     and Python.
+  T
+  his book relies on R and Python to perform machine learning tasks because
+  hese are currently the two most popular languages that lend themselves to
+  he learning process. In addition, these languages help you perform a wide
+  variety of generalized tasks. However, they aren’  he only tools at your disposal.
+  You might find that you need to perform specific kinds of machine learning tasks
+  quickly, which means using a special purpose tool for the task. This chapter pres-
+  ents you with some other options — tools that you need to know exist in order to
+  make the best use of the machine learning skills that you acquire while using R
+  and Python.
 
 
 
 
-                         CHAPTER 8 Exploring Other Machine Learning Tools          137
-
+  CHAPTER 8 Exploring Other Machine Learning Tools  137
 
 [PAGE 152]
-                    To present you with as many alternatives as possible, this chapter gives you an
-                    overview of each tool rather than in-depth coverage. The idea is to help you
-                    understand what sorts of tasks each tool is good at performing and why you might
-                    want to add the tool to your toolkit. Some of the tools presented represent the next
-                    level of complexity beyond R and Python. Other tools exist that are even more
-                    specialized, and some even require special hardware to use. Machine learning is a
-                    rapidly growing field that encompasses all sorts of disciplines, so you shouldn’t be
-                    surprised that so many tools exist. Some tools will work well for you; others won’t.
-                    You need to consider how a specific tool fits in with your goals for machine
-                    learning.
+To present you with as many alternatives as possible, this chapter gives you an
+  overview of each tool rather than in-depth coverage. The idea is to help you
+  understand what sorts of tasks each tool is good at performing and why you might
+  wan  o add the tool to your toolkit. Some of the tools presented represen  he next
+  level of complexity beyond R and Python. Other tools exis  hat are even more
+  specialized, and some even require special hardware to use. Machine learning is a
+  rapidly growing field that encompasses all sorts of disciplines, so you shouldn’t be
+  surprised that so many tools exist. Some tools will work well for you; others won’t.
+  You need to consider how a specific tool fits in with your goals for machine
+  learning.
 
 
 
 
 Meeting the Precursors SAS,
 Stata, and SPSS
-                    As you progress through the book, you discover that statistics plays a huge role in
-                    machine learning, so discovering the basics of statistics also helps you make
-                    ­better use of machine learning. Three commonly used statistics pages are SAS
-                     (https://www.sas.com/en_us/home.html), Stata (http://www.stata.com/), and
-                    SPSS (http://www-01.ibm.com/software/analytics/spss/). The three pack-
-                    ages all perform the same task: enable you to perform statistical analysis. (You
-                    must also pay for all three packages and none of them are open source.) However,
-                    the three packages perform the task in different ways and attract attention from
-                    different groups because of how they work. Table 8-1 compares the three products
-                    and helps you better understand where they fit within the world of statistics.
+  As you progress through the book, you discover that statistics plays a huge role in
+  machine learning, so discovering the basics of statistics also helps you make
+  ­better use of machine learning. Three commonly used statistics pages are SAS
+  (https://www.sas.com/en_us/home.html), Stata (http://www.stata.com/), and
+  SPSS (http://www-01.ibm.com/software/analytics/spss/). The three pack-
+  ages all perform the same task: enable you to perform statistical analysis. (You
+  must also pay for all three packages and none of them are open source.) However,
+  he three packages perform the task in different ways and attract attention from
+  different groups because of how they work. Table 8-1 compares the three products
+  and helps you better understand where they fit within the world of statistics.
 
 
 
-TABLE 8-1           Comparing SAS, Stata, and SPSS
- Characteristic       SAS                         Stata                           SPSS
+TABLE 8-1  Comparing SAS, Stata, and SPSS
+ Characteristic  SAS  Stata  SPSS
 
- Ease of Learning     Hard                        Easy                            Easy (when using GUI)
+ Ease of Learning  Hard  Easy  Easy (when using GUI)
 
- Interface Type       Programs                    Commands                        GUI and commands (the
-                                                                                  command syntax is
-                                                                                  hard to learn)
+ Interface Type  Programs  Commands  GUI and commands (the
+  command syntax is
+  hard to learn)
 
- Data                 Complex data processing     Simple but strong data          Weak data manipulation
- Management           on multiple files           manipulation of a single file   using an Excel-like
-                      performed using proc sql    using a command interface       interface on a single data
-                      language resulting in SQL                                   file at a time
-                      queries on SAS data
-
-
+ Data  Complex data processing  Simple but strong data  Weak data manipulation
+ Managemen  on multiple files  manipulation of a single file  using an Excel-like
+  performed using proc sql  using a command interface  interface on a single data
+  language resulting in SQL  file at a time
+  queries on SAS data
 
 
-138     PART 2 Preparing Your Learning Tools
+
+
+138  PART 2 Preparing Your Learning Tools

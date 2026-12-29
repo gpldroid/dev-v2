@@ -1,335 +1,329 @@
 [PAGE 129]
-               Comparing data using Boolean
-               expressions
-               Using arithmetic to modify the content of variables is a kind of data manipulation.
-               To determine the effect of data manipulation, a computer must compare the cur-
-               rent state of the variable against its original state or the state of a known value. In
-               some cases, detecting the status of one input against another is also necessary. All
-               these operations check the relationship between two variables, so the resulting
-               operators are relational operators, as shown in Table 7-5.
+Comparing data using Boolean
+  expressions
+  Using arithmetic to modify the content of variables is a kind of data manipulation.
+  To determine the effect of data manipulation, a computer must compare the cur-
+  rent state of the variable against its original state or the state of a known value. In
+  some cases, detecting the status of one input against another is also necessary. All
+  hese operations check the relationship between two variables, so the resulting
+  operators are relational operators, as shown in Table 7-5.
 
 
 
-TABLE 7-5      Python Relational Operators
- Operator   Description                                                                          Example
+TABLE 7-5  Python Relational Operators
+ Operator  Description  Example
 
- ==         Determines whether two values are equal. Notice that the relational operator         1 == 2 is False
-            uses two equals signs. A mistake that many developers make is to use just
-            one equals sign, which results in one value being assigned to another.
+ ==  Determines whether two values are equal. Notice tha  he relational operator  1 == 2 is False
+  uses two equals signs. A mistake that many developers make is to use just
+  one equals sign, which results in one value being assigned to another.
 
- !=         Determines whether two values are not equal. Some older versions of                  1 != 2 is True
-            Python allowed you to use the <> operator in place of the != operator. Using
-            the <> operator results in an error in current versions of Python.
+ !=  Determines whether two values are not equal. Some older versions of  1 != 2 is True
+  Python allowed you to use the <> operator in place of the != operator. Using
+  he <> operator results in an error in current versions of Python.
 
- >          Verifies that the left operand value is greater than the right operand value.        1 > 2 is False
+ >  Verifies tha  he left operand value is greater than the right operand value.  1 > 2 is False
 
- <          Verifies that the left operand value is less than the right operand value.           1 < 2 is True
+ <  Verifies tha  he left operand value is less than the right operand value.  1 < 2 is True
 
- >=         Verifies that the left operand value is greater than or equal to the right           1 >= 2 is False
-            operand value.
+ >=  Verifies tha  he left operand value is greater than or equal to the righ  1 >= 2 is False
+  operand value.
 
- <=         Verifies that the left operand value is less than or equal to the right              1 <= 2 is True
-            operand value.
-
-
-
-               Sometimes a relational operator can’t tell the whole story of the comparison of
-               two values. For example, you might need to check a condition in which two sepa-
-               rate comparisons are needed, such as MyAge > 40 and MyHeight < 74. The need
-               to add conditions to the comparison requires a logical operator of the sort shown
-               in Table 7-6.
+ <=  Verifies tha  he left operand value is less than or equal to the righ  1 <= 2 is True
+  operand value.
 
 
 
-TABLE 7-6      Python Logical Operators
- Operator        Description                                                  Example
+  Sometimes a relational operator can’  ell the whole story of the comparison of
+  wo values. For example, you might need to check a condition in which two sepa-
+  rate comparisons are needed, such as MyAge > 40 and MyHeight < 74. The need
+  o add conditions to the comparison requires a logical operator of the sort shown
+  in Table 7-6.
 
- and             Determines whether both operands are true.                   True and True is True
 
-                                                                              True and False is False
 
-                                                                              False and True is False
+TABLE 7-6  Python Logical Operators
+ Operator  Description  Example
 
-                                                                              False and False is False
+ and  Determines whether both operands are true.  True and True is True
 
-                                                                                                        (continued)
+  True and False is False
 
-                                               CHAPTER 7 Coding in Python Using Anaconda                      115
+  False and True is False
 
+  False and False is False
+
+  (continued)
+
+  CHAPTER 7 Coding in Python Using Anaconda  115
 
 [PAGE 130]
 TABLE 7-6 (continued)
 
- Operator               Description                                             Example
+ Operator  Description  Example
 
- or                     Determines when one of two operands is true.            True or True is True
+ or  Determines when one of two operands is true.  True or True is True
 
-                                                                                True or False is True
+  True or False is True
 
-                                                                                False or True is True
+  False or True is True
 
-                                                                                False or False is False
+  False or False is False
 
- not                    Negates the truth value of a single operand. A true     not True is False
-                        value becomes false and a false value becomes true.
-                                                                                not False is True
-
-
-
-                     Computers provide order to comparisons by making some operators more signifi-
-                     cant than others. The ordering of operators is operator precedence. Table 7-7 shows
-                     the operator precedence of all the common Python operators, including a few you
-                     haven’t seen as part of a discussion yet. When making comparisons, always con-
-                     sider operator precedence; otherwise, the assumptions you make about a com-
-                     parison outcome will likely be wrong.
+ no  Negates the truth value of a single operand. A true  not True is False
+  value becomes false and a false value becomes true.
+  not False is True
 
 
 
-TABLE 7-7            Python Operator Precedence
- Operator                     Description
-
- ()                           You use parentheses to group expressions and to override the default
-                              precedence so that you can force an operation of lower precedence (such as
-                              addition) to take precedence over an operation of higher precedence (such as
-                              multiplication).
-
- **                           Exponentiation raises the value of the left operand to the power of the
-                              right operand.
-
- ~+–                          Unary operators interact with a single variable or expression.
-
- * / % //                     Multiply, divide, modulo, and floor division.
-
- +–                           Addition and subtraction.
-
- >> <<                        Right and left bitwise shift.
-
- &                            Bitwise AND.
-
- ^|                           Bitwise exclusive OR and standard OR.
-
- <= < > >=                    Comparison operators.
-
- == !=                        Equality operators.
-
- = %= /= //= –= += *= **=     Assignment operators.
+  Computers provide order to comparisons by making some operators more signifi-
+  can  han others. The ordering of operators is operator precedence. Table 7-7 shows
+  he operator precedence of all the common Python operators, including a few you
+  haven’t seen as part of a discussion yet. When making comparisons, always con-
+  sider operator precedence; otherwise, the assumptions you make about a com-
+  parison outcome will likely be wrong.
 
 
 
+TABLE 7-7  Python Operator Precedence
+ Operator  Description
 
-116         PART 2 Preparing Your Learning Tools
+ ()  You use parentheses to group expressions and to override the default
+  precedence so that you can force an operation of lower precedence (such as
+  addition) to take precedence over an operation of higher precedence (such as
+  multiplication).
 
+ **  Exponentiation raises the value of the left operand to the power of the
+  right operand.
+
+ ~+–  Unary operators interact with a single variable or expression.
+
+ * / % //  Multiply, divide, modulo, and floor division.
+
+ +–  Addition and subtraction.
+
+ >> <<  Right and left bitwise shift.
+
+ &  Bitwise AND.
+
+ ^|  Bitwise exclusive OR and standard OR.
+
+ <= < > >=  Comparison operators.
+
+ == !=  Equality operators.
+
+ = %= /= //= –= += *= **=  Assignment operators.
+
+
+
+
+116  PART 2 Preparing Your Learning Tools
 
 [PAGE 131]
-Operator            Description
+Operator  Description
 
-is                  Identity operators.
+is  Identity operators.
 
 is not
 
 
 
-in                  Membership operators.
+in  Membership operators.
 
 not in
 
 
 
-not or and          Logical operators.
+not or and  Logical operators.
 
 
 
 
 Creating and Using Strings
-             Of all the data types, strings are the most easily understood by humans and not
-             understood at all by computers. A string is simply any grouping of characters that
-             you place within double quotation marks. For example, myString = “Python is
-             a great language.” assigns a string of characters to myString.
+  Of all the data types, strings are the most easily understood by humans and not
+  understood at all by computers. A string is simply any grouping of characters that
+  you place within double quotation marks. For example, myString = “Python is
+  a great language.” assigns a string of characters to myString.
 
-             The computer doesn’t see letters at all. Every letter you use is represented by a
-             number in memory. For example, the letter A is actually the number 65. To see
-             this for yourself, type ord(“A”) at the Python prompt and press Enter. You see 65
-             as output. You can convert any single letter to its numeric equivalent using the
-             ord() command.
+  The computer doesn’t see letters at all. Every letter you use is represented by a
+  number in memory. For example, the letter A is actually the number 65. To see
+  his for yourself, type ord(“A”) a  he Python prompt and press Enter. You see 65
+  as output. You can convert any single letter to its numeric equivalent using the
+  ord() command.
 
-             Because the computer doesn’t really understand strings, but strings are so useful
-             in writing applications, you sometimes need to convert a string to a number. You
-             can use the int() and float() commands to perform this conversion. For example,­
-             if you type myInt = int(“123”) and press Enter at the Python prompt, you create
-             an int named myInt that contains the value 123.
+  Because the computer doesn’t really understand strings, but strings are so useful
+  in writing applications, you sometimes need to convert a string to a number. You
+  can use the int() and float() commands to perform this conversion. For example,­
+  if you type myInt = int(“123”) and press Enter a  he Python prompt, you create
+  an int named myIn  hat contains the value 123.
 
-             You can convert numbers to a string as well by using the str() command. For
-             example, if you type myStr = str(1234.56) and press Enter, you create a string
-             containing the value "1234.56" and assign it to myStr. The point is that you can
-             go back and forth between strings and numbers with great ease. Later chapters
-             demonstrate how these conversions make many seemingly impossible tasks quite
-             doable.
+  You can convert numbers to a string as well by using the str() command. For
+  example, if you type myStr = str(1234.56) and press Enter, you create a string
+  containing the value "1234.56" and assign i  o myStr. The point is that you can
+  go back and forth between strings and numbers with great ease. Later chapters
+  demonstrate how these conversions make many seemingly impossible tasks quite
+  doable.
 
-             As with numbers, you can use some special operators with strings (and many
-             objects). The member operators let you determine when a string contains specific
-             content. Table 7-8 shows these operators.
-
-
+  As with numbers, you can use some special operators with strings (and many
+  objects). The member operators let you determine when a string contains specific
+  content. Table 7-8 shows these operators.
 
 
-                                          CHAPTER 7 Coding in Python Using Anaconda        117
 
+
+  CHAPTER 7 Coding in Python Using Anaconda  117
 
 [PAGE 132]
-TABLE 7-8          Python Membership Operators
- Operator            Description                                                Example
+TABLE 7-8  Python Membership Operators
+ Operator  Description  Example
 
- in                  Determines whether the value in the left operand           "Hello" in "Hello
-                     appears in the sequence found in the right operand         Goodbye" is True
+ in  Determines whether the value in the left operand  "Hello" in "Hello
+  appears in the sequence found in the right operand  Goodbye" is True
 
- not in              Determines whether the value in the left operand is        "Hello" not in "Hello
-                     missing from the sequence found in the right operand       Goodbye" is False
-
-
-
-                   The discussion in this section also indicates that you obviously need to know the
-                   kind of data that variables contain. You use the identity operators to perform this
-                   task, as shown in Table 7-9.
+ not in  Determines whether the value in the left operand is  "Hello" not in "Hello
+  missing from the sequence found in the right operand  Goodbye" is False
 
 
 
-TABLE 7-9          Python Identity Operators
- Operator            Description                                                      Example
+  The discussion in this section also indicates that you obviously need to know the
+  kind of data that variables contain. You use the identity operators to perform this
+  ask, as shown in Table 7-9.
 
- is                  Evaluates to true when the type of the value or expression in    type(2) is int is True
-                     the right operand points to the same type in the
-                     left operand
 
- is not              Evaluates to true when the type of the value or expression in    type(2) is not int is False
-                     the right operand points to a different type than the value or
-                     expression in the left operand
+
+TABLE 7-9  Python Identity Operators
+ Operator  Description  Example
+
+ is  Evaluates to true when the type of the value or expression in  ype(2) is int is True
+  he right operand points to the same type in the
+  left operand
+
+ is no  Evaluates to true when the type of the value or expression in  ype(2) is not int is False
+  he right operand points to a differen  ype than the value or
+  expression in the left operand
 
 
 
 
 Interacting with Dates
-                   Dates and times are items that most people work with quite a bit. Society bases
-                   almost everything on the date and time that a task needs to be or was completed.
-                   We make appointments and plan events for specific dates and times. Most of our
-                   day revolves around the clock. Because of the time-oriented nature of humans,
-                   it’s a good idea to look at how Python deals with interacting with date and time
-                   (especially storing these values for later use). As with everything else, computers
-                   understand only numbers — dates and times don’t really exist.
+  Dates and times are items that most people work with quite a bit. Society bases
+  almost everything on the date and time that a task needs to be or was completed.
+  We make appointments and plan events for specific dates and times. Most of our
+  day revolves around the clock. Because of the time-oriented nature of humans,
+  it’s a good idea to look at how Python deals with interacting with date and time
+  (especially storing these values for later use). As with everything else, computers
+  understand only numbers — dates and times don’t really exist.
 
-                   To work with dates and times, you must issue a special import datetime com-
-                   mand. Technically, this act is called importing a module (see the “Storing Code in
-                   Modules” section, later in the chapter, for details). Don’t worry about how the
-                   command works right now — just use it whenever you want to do something with
-                   a date and time.
+  To work with dates and times, you must issue a special import datetime com-
+  mand. Technically, this act is called importing a module (see the “Storing Code in
+  Modules” section, later in the chapter, for details). Don’t worry about how the
+  command works right now — just use it whenever you wan  o do something with
+  a date and time.
 
-                   Computers do have clocks inside them, but the clocks are for the humans using
-                   the computer. Yes, some software also depends on the clock, but again, the
-                   emphasis is on human needs rather than anything the computer might require.
+  Computers do have clocks inside them, bu  he clocks are for the humans using
+  he computer. Yes, some software also depends on the clock, but again, the
+  emphasis is on human needs rather than anything the computer might require.
 
 
-118       PART 2 Preparing Your Learning Tools
-
+118  PART 2 Preparing Your Learning Tools
 
 [PAGE 133]
-       To get the current time, you can simply type datetime.datetime.now() and press
-       Enter. You see the full date and time information as found on your computer’s
-       clock, such as datetime.datetime(2015, 12, 20, 16, 29, 2, 351000).
+To ge  he curren  ime, you can simply type datetime.datetime.now() and press
+  Enter. You see the full date and time information as found on your computer’s
+  clock, such as datetime.datetime(2015, 12, 20, 16, 29, 2, 351000).
 
-       You may have noticed that the date and time are a little hard to read in the existing
-       format. Say that you want to get just the current date, and in a readable format. To
-       accomplish this task, you access just the date portion of the output and convert it
-       into a string. Type str(datetime.datetime.now().date()) and press Enter. Now you
-       see the output in a friendlier format, such as '2015-12-20'.
+  You may have noticed tha  he date and time are a little hard to read in the existing
+  format. Say that you wan  o get jus  he current date, and in a readable format. To
+  accomplish this task, you access jus  he date portion of the output and convert it
+  into a string. Type str(datetime.datetime.now().date()) and press Enter. Now you
+  see the output in a friendlier format, such as '2015-12-20'.
 
-        Interestingly enough, Python also has a time() command, which you can use to
-        obtain the current time. You can obtain separate values for each of the compo-
-        nents that make up date and time using the day, month, year, hour, minute,
-       ­second, and microsecond values. Later chapters help you understand how to use
-        these various date and time features to make working with machine learning
-        applications easier.
+  Interestingly enough, Python also has a time() command, which you can use to
+  obtain the curren  ime. You can obtain separate values for each of the compo-
+  nents that make up date and time using the day, month, year, hour, minute,
+  ­second, and microsecond values. Later chapters help you understand how to use
+  hese various date and time features to make working with machine learning
+  applications easier.
 
 
 
 
 Creating and Using Functions
-       To manage information properly, you need to organize the tools used to perform
-       the required tasks. Each line of code that you create performs a specific task, and
-       you combine these lines of code to achieve a desired result. Sometimes you need
-       to repeat the instructions with different data, and in some cases your code becomes
-       so long that keeping track of what each part does is hard. Functions serve as orga-
-       nization tools that keep your code neat and tidy. In addition, functions let you
-       easily reuse the instructions you’ve created as needed with different data. This
-       section of the chapter tells you all about functions. More important, in this section
-       you start creating your first serious applications in the same way that professional
-       developers do.
+  To manage information properly, you need to organize the tools used to perform
+  he required tasks. Each line of code that you create performs a specific task, and
+  you combine these lines of code to achieve a desired result. Sometimes you need
+  o repea  he instructions with different data, and in some cases your code becomes
+  so long that keeping track of what each part does is hard. Functions serve as orga-
+  nization tools that keep your code neat and tidy. In addition, functions let you
+  easily reuse the instructions you’ve created as needed with different data. This
+  section of the chapter tells you all about functions. More important, in this section
+  you start creating your first serious applications in the same way that professional
+  developers do.
 
 
 
-       Creating reusable functions
-       You go to your closet, take out pants and shirt, remove the labels, and put them on.
-       At the end of the day, you take everything off and throw it in the trash. Hmmm . . . that
-       really isn’t what most people do. Most people take the clothes off, wash them, and
-       then put them back into the closet for reuse. Functions are reusable, too. No one
-       wants to keep repeating the same task; it becomes monotonous and boring. When
-       you create a function, you define a package of code that you can use over and over
-       to perform the same task. All you need to do is tell the computer to perform a spe-
-       cific task by telling it which function to use. The computer faithfully executes each
-       instruction in the function absolutely every time you ask it to do so.
+  Creating reusable functions
+  You go to your closet, take out pants and shirt, remove the labels, and pu  hem on.
+  A  he end of the day, you take everything off and throw it in the trash. Hmmm . . . that
+  really isn’t what most people do. Most people take the clothes off, wash them, and
+  hen pu  hem back into the closet for reuse. Functions are reusable, too. No one
+  wants to keep repeating the same task; it becomes monotonous and boring. When
+  you create a function, you define a package of code that you can use over and over
+  o perform the same task. All you need to do is tell the computer to perform a spe-
+  cific task by telling it which function to use. The computer faithfully executes each
+  instruction in the function absolutely every time you ask i  o do so.
 
 
 
 
-                                   CHAPTER 7 Coding in Python Using Anaconda               119
-
+  CHAPTER 7 Coding in Python Using Anaconda  119
 
 [PAGE 134]
-               When you work with functions, the code that needs services from the function is
-               named the caller, and it calls upon the function to perform tasks for it. Much of the
-               information you see about functions refers to the caller. The caller must supply
-               information to the function, and the function returns information to the caller.
+When you work with functions, the code that needs services from the function is
+  named the caller, and it calls upon the function to perform tasks for it. Much of the
+  information you see about functions refers to the caller. The caller must supply
+  information to the function, and the function returns information to the caller.
 
-               At one time, computer programs didn’t include the concept of code reusability. As
-               a result, developers had to keep reinventing the same code. Before long, someone
-               came up with the idea of functions, and the concept has evolved over the years
-               until functions have become quite flexible. You can make functions do anything
-               you want. Code reusability is a necessary part of applications to
-
-
-                »» Reduce development time
-                »» Reduce programmer error
-                »» Increase application reliability
-                »» Allow entire groups to benefit from the work of one programmer
-                »» Make code easier to understand
-                »» Improve application efficiency
-               In fact, functions do a whole list of things for applications in the form of reus-
-               ability. As you work through the examples in this book, you see how reusability
-               makes your life significantly easier. If not for reusability, you’d still be program-
-               ming by plugging 0s and 1s manually into the computer.
-
-               Creating a function doesn’t require much work. To see how functions work, open
-               a copy of IPython and type the following code (pressing Enter at the end of each
-               line):
-
-                 def SayHello():
-                     print('Hello There!')
-
-               To end the function, you press Enter a second time after the last line. A function
-               begins with the keyword def (for define). You provide a function name, parenthe-
-               ses that can contain function arguments (data used in the function), and a colon.
-               The editor automatically indents the next line for you. Python relies on whitespace
-               to define code blocks (statements that are associated with each other in a
-               function).
-
-               You can now use the function. Simply type SayHello() and press Enter. The paren-
-               theses after the function name are important because they tell Python to execute
-               the function, rather than tell you that you are accessing a function as an object (to
-               determine what it is). You see Hello There! as the output from this function.
+  At one time, computer programs didn’t include the concept of code reusability. As
+  a result, developers had to keep reinventing the same code. Before long, someone
+  came up with the idea of functions, and the concept has evolved over the years
+  until functions have become quite flexible. You can make functions do anything
+  you want. Code reusability is a necessary part of applications to
 
 
+  »» Reduce developmen  ime
+  »» Reduce programmer error
+  »» Increase application reliability
+  »» Allow entire groups to benefit from the work of one programmer
+  »» Make code easier to understand
+  »» Improve application efficiency
+  In fact, functions do a whole list of things for applications in the form of reus-
+  ability. As you work through the examples in this book, you see how reusability
+  makes your life significantly easier. If not for reusability, you’d still be program-
+  ming by plugging 0s and 1s manually into the computer.
+
+  Creating a function doesn’t require much work. To see how functions work, open
+  a copy of IPython and type the following code (pressing Enter a  he end of each
+  line):
+
+  def SayHello():
+  print('Hello There!')
+
+  To end the function, you press Enter a second time after the last line. A function
+  begins with the keyword def (for define). You provide a function name, parenthe-
+  ses that can contain function arguments (data used in the function), and a colon.
+  The editor automatically indents the next line for you. Python relies on whitespace
+  o define code blocks (statements that are associated with each other in a
+  function).
+
+  You can now use the function. Simply type SayHello() and press Enter. The paren-
+  heses after the function name are important because they tell Python to execute
+  he function, rather than tell you that you are accessing a function as an object (to
+  determine what it is). You see Hello There! as the output from this function.
 
 
-120   PART 2 Preparing Your Learning Tools
 
+
+120  PART 2 Preparing Your Learning Tools
 
 [PAGE 135]
 Calling functions
@@ -345,7 +339,7 @@ is a variable that must contain data for the function to work. Open a copy of
 ­IPython and type the following code:
 
   def DoSum(Value1, Value2):
-      return Value1 + Value2
+  return Value1 + Value2
 
 You have a new function, DoSum(). This function requires that you provide two
 arguments to use it. At least, that’s what you’ve heard so far. Type DoSum() and
@@ -358,12 +352,12 @@ type DoSum(1, 2) and press Enter. You see an output of 3.
 
 Notice that DoSum() always provides an output value of 3 when you supply 1 and 2
 as inputs. The return statement provides the output value. Whenever you see
-return in a function, you know that the function provides an output value.
+return in a function, you know tha  he function provides an output value.
 
 
 Sending arguments by keyword
 As your functions become more complex and the methods to use them do as well,
-you may want to provide a little more control over precisely how you call the func-
+you may wan  o provide a little more control over precisely how you call the func-
 tion and provide arguments to it. Until now, you have used positional arguments,
 which means that you have supplied values in the order in which they appear in
 the argument list for the function definition. However, Python also has a method
@@ -372,62 +366,61 @@ ment followed by an equals sign (=) and the argument value. To see how this
 works, open a copy of IPython and type the following code:
 
   def DisplaySum(Value1, Value2):
-      print(str(Value1) + ' + ' + str(Value2) + ' = ' +
-      str((Value1 + Value2)))
+  print(str(Value1) + ' + ' + str(Value2) + ' = ' +
+  str((Value1 + Value2)))
 
 
 
 
-                           CHAPTER 7 Coding in Python Using Anaconda           121
-
+  CHAPTER 7 Coding in Python Using Anaconda  121
 
 [PAGE 136]
-               Notice that the print() function argument includes a list of items to print and
-               that those items are separated by plus signs (+). In addition, the arguments are of
-               different types, so you must convert them using the str() function. Python lets
-               you easily mix and match arguments in this manner. This function also intro-
-               duces the concept of automatic line continuation. The print() function actually
-               appears on two lines, and Python automatically continues the function from the
-               first line to the second.
+Notice tha  he print() function argument includes a list of items to print and
+  ha  hose items are separated by plus signs (+). In addition, the arguments are of
+  differen  ypes, so you must conver  hem using the str() function. Python lets
+  you easily mix and match arguments in this manner. This function also intro-
+  duces the concept of automatic line continuation. The print() function actually
+  appears on two lines, and Python automatically continues the function from the
+  first line to the second.
 
-               Next, it’s time to test DisplaySum(). Of course, you want to try the function using
-               positional arguments first, so type DisplaySum(2, 3) and press Enter. You see the
-               expected output of 2 + 3 = 5. Now type DisplaySum(Value2 = 3, Value1 = 2) and
-               press Enter. Again, you receive the output 2 + 3 = 5 even though the position of
-               the arguments has been reversed.
-
-
-               Giving function arguments a default value
-               Whether you make the call using positional arguments or keyword arguments, the
-               functions to this point have required that you supply a value. Sometimes a func-
-               tion can use default values when a common value is available. Default values make
-               the function easier to use and less likely to cause errors when a developer doesn’t
-               provide an input. To create a default value, you simply follow the argument name
-               with an equals sign and the default value. To see how this works, open a copy of
-               IPython and type the following code:
-
-                 def SayHello(Greeting = "No Value Supplied"):
-                     print(Greeting)
-
-               The SayHello() function provides an automatic value for Greeting when a caller
-               doesn’t provide one. When someone tries to call SayHello() without an argu-
-               ment, Python doesn’t raise an error; instead, it outputs No Value Supplied. Type
-               SayHello() and press Enter to see for yourself. You see the default message. Type
-               SayHello(“Howdy!”) to see a normal response.
+  Next, it’s time to test DisplaySum(). Of course, you wan  o try the function using
+  positional arguments first, so type DisplaySum(2, 3) and press Enter. You see the
+  expected output of 2 + 3 = 5. Now type DisplaySum(Value2 = 3, Value1 = 2) and
+  press Enter. Again, you receive the output 2 + 3 = 5 even though the position of
+  he arguments has been reversed.
 
 
-               Creating functions with a variable
-               number of arguments
-               In most cases, you know precisely how many arguments to provide with your
-               function. It pays to work toward this goal whenever you can because functions
-               with a fixed number of arguments are easier to troubleshoot later. However,
-               sometimes you simply can’t determine how many arguments the function will
-               receive at the outset. For example, when you create a Python application that
-               works at the command line, the user might provide no arguments, the maximum
-               number of arguments (assuming there is one), or any number of arguments in
-               between.
+  Giving function arguments a default value
+  Whether you make the call using positional arguments or keyword arguments, the
+  functions to this point have required that you supply a value. Sometimes a func-
+  ion can use default values when a common value is available. Default values make
+  he function easier to use and less likely to cause errors when a developer doesn’t
+  provide an input. To create a default value, you simply follow the argument name
+  with an equals sign and the default value. To see how this works, open a copy of
+  IPython and type the following code:
+
+  def SayHello(Greeting = "No Value Supplied"):
+  print(Greeting)
+
+  The SayHello() function provides an automatic value for Greeting when a caller
+  doesn’t provide one. When someone tries to call SayHello() without an argu-
+  ment, Python doesn’t raise an error; instead, it outputs No Value Supplied. Type
+  SayHello() and press Enter to see for yourself. You see the default message. Type
+  SayHello(“Howdy!”) to see a normal response.
+
+
+  Creating functions with a variable
+  number of arguments
+  In most cases, you know precisely how many arguments to provide with your
+  function. It pays to work toward this goal whenever you can because functions
+  with a fixed number of arguments are easier to troubleshoot later. However,
+  sometimes you simply can’t determine how many arguments the function will
+  receive a  he outset. For example, when you create a Python application that
+  works a  he command line, the user might provide no arguments, the maximum
+  number of arguments (assuming there is one), or any number of arguments in
+  between.
 
 
 
 
-122   PART 2 Preparing Your Learning Tools
+122  PART 2 Preparing Your Learning Tools

@@ -1,109 +1,107 @@
 [PAGE 257]
 Inspecting the gears of the algorithm
 The K-means algorithm performs tasks in a specific way. By understanding the
-procedure that the algorithm uses to perform tasks, you can better understand
-how to employ the K-means algorithm. You can detail the procedure that the
+procedure tha  he algorithm uses to perform tasks, you can better understand
+how to employ the K-means algorithm. You can detail the procedure tha  he
 algorithm uses in a few steps:
 
-1.   After you instruct the algorithm that there are k clusters in the data (where k is
-     an integer number), the algorithm picks k random examples as the original
-     centroids of your k clusters.
+1.  After you instruc  he algorithm tha  here are k clusters in the data (where k is
+  an integer number), the algorithm picks k random examples as the original
+  centroids of your k clusters.
 
-2.   The algorithm assigns all the examples to each of the k clusters based on their
-     Euclidian distance to each one’s centroid. The nearest centroid wins the
-     example, which then becomes part of its cluster.
+2.  The algorithm assigns all the examples to each of the k clusters based on their
+  Euclidian distance to each one’s centroid. The nearest centroid wins the
+  example, which then becomes part of its cluster.
 
-3.   After assigning all the examples to the clusters, the algorithm recalculates the
-     new centroid of each one by averaging all the examples that are part of the
-     group. After the first round, the new centroids likely won’t coincide with a real
-     example anymore. At this point, when thinking of centroids, consider them as
-     ideal examples (actually, prototypes).
+3.  After assigning all the examples to the clusters, the algorithm recalculates the
+  new centroid of each one by averaging all the examples that are part of the
+  group. After the first round, the new centroids likely won’t coincide with a real
+  example anymore. A  his point, when thinking of centroids, consider them as
+  ideal examples (actually, prototypes).
 
-4.   If it is not the first round, after averaging, the algorithm checks how much the
-     position of centroids has changed in the data space. If it has not changed all
-     that much from the previous round, the algorithm assumes a stable solution
-     and returns the solution to you. Otherwise, the algorithm repeats Steps 2
-     and 3. Having changed the position of centroids, the algorithm reassigns part
-     of the examples to a different cluster, which likely leads to a change in the
-     centroid position.
+4.  If it is no  he first round, after averaging, the algorithm checks how much the
+  position of centroids has changed in the data space. If it has not changed all
+  hat much from the previous round, the algorithm assumes a stable solution
+  and returns the solution to you. Otherwise, the algorithm repeats Steps 2
+  and 3. Having changed the position of centroids, the algorithm reassigns part
+  of the examples to a different cluster, which likely leads to a change in the
+  centroid position.
 
 Given the jumps between Steps 4 and 2 until the output meets a certain conver-
 gence condition, the K-means algorithm is iterative. Iteration after iteration, the
 initial centroids, which the algorithm chooses randomly, move their position until
 the algorithm finds a stable solution. (The examples don’t move anymore between
-clusters, or at least few do.) At that point, after the algorithm has converged, you
-can expect that
+clusters, or at least few do.) A  hat point, after the algorithm has converged, you
+can expec  hat
 
 
  »» All your data is separated into clusters (so each example will have one and just
-     one cluster label).
+  one cluster label).
 
  »» All the clusters tend to have the maximum internal cohesion possible. You can
-     compute the cohesion for every cluster by subtracting the centroid position
-     from the position of each example, then squaring the result of each subtrac-
-     tion (so you remove the sign), and finally summing all the results. Thus, you
-     obtain the cohesion, which in a cluster analysis always tends to be the
-     minimum possible (called within-cluster sum of squares or WSS).
+  compute the cohesion for every cluster by subtracting the centroid position
+  from the position of each example, then squaring the result of each subtrac-
+  ion (so you remove the sign), and finally summing all the results. Thus, you
+  obtain the cohesion, which in a cluster analysis always tends to be the
+  minimum possible (called within-cluster sum of squares or WSS).
 
 
 
 
-                                         CHAPTER 14 Leveraging Similarity                243
-
+  CHAPTER 14 Leveraging Similarity  243
 
 [PAGE 258]
-               »» All the clusters have maximum external difference possible. This means that if
-                   you take the difference of each centroid with the average of the data space
-                   (the grand centroid), square each difference, multiply each of them by their
-                   respective cluster’s number of examples, and then sum all results together,
-                   the result is the maximum possible (between-cluster sum of squares or BSS).
+»» All the clusters have maximum external difference possible. This means that if
+  you take the difference of each centroid with the average of the data space
+  (the grand centroid), square each difference, multiply each of them by their
+  respective cluster’s number of examples, and then sum all results together,
+  he result is the maximum possible (between-cluster sum of squares or BSS).
 
 
-              Because the between-cluster sum of squares is dependent on the result of the
-              within-cluster calculation, you need to look at only one of them (usually WSS will
-              suffice). Sometimes the starting position is an unlucky one, and the algorithm
-              doesn’t converge at a proper solution. The data is always partitioned, so you can
-              only guess that the algorithm has performed the work acceptably by calculating
-              the within-cluster sum of squares of the solution and comparing it with previous
-              calculations.
+  Because the between-cluster sum of squares is dependent on the result of the
+  within-cluster calculation, you need to look at only one of them (usually WSS will
+  suffice). Sometimes the starting position is an unlucky one, and the algorithm
+  doesn’t converge at a proper solution. The data is always partitioned, so you can
+  only guess tha  he algorithm has performed the work acceptably by calculating
+  he within-cluster sum of squares of the solution and comparing it with previous
+  calculations.
 
-              If you run the K-means a few times and record the results, you can easily spot
-              algorithm runs that had a higher within-cluster sum of squares and a lower
-              between-cluster result as the solution that you can’t trust. Depending on your
-              computational power at hand and the dataset size, running many trials can con-
-              sume a lot of time, and you have to decide how to trade time for safety in choosing
-              a good solution.
+  If you run the K-means a few times and record the results, you can easily spot
+  algorithm runs that had a higher within-cluster sum of squares and a lower
+  between-cluster result as the solution that you can’  rust. Depending on your
+  computational power at hand and the dataset size, running many trials can con-
+  sume a lot of time, and you have to decide how to trade time for safety in choosing
+  a good solution.
 
 
 
 
 Tuning the K-Means Algorithm
-              To get the best possible results from the K-means algorithm, you must tune it.
-              Tuning a K-means algorithm requires clear ideas about its purpose:
+  To ge  he best possible results from the K-means algorithm, you mus  une it.
+  Tuning a K-means algorithm requires clear ideas about its purpose:
 
 
-               »» If the purpose is explorative, stop at the number of clusters when the
-                   solution makes sense and you can determine which clusters to use by
-                   naming them.
+  »» If the purpose is explorative, stop a  he number of clusters when the
+  solution makes sense and you can determine which clusters to use by
+  naming them.
 
-               »» If you are working with abstract data, looking at the within-cluster sum of
-                   squares or at some other tuning measure can help hint at the right solution.
+  »» If you are working with abstract data, looking a  he within-cluster sum of
+  squares or at some other tuning measure can help hint a  he right solution.
 
-               »» If you need the cluster results to feed a supervised algorithm, use
-                   cross-validation to determine the solution that brings more predictive power.
-
-
-              The next step requires you to decide on an implementation. The Python language
-              offers two versions of the algorithm in the Scikit-learn package. The first one is
-              the classical algorithm, sklearn.cluster.KMeans. You can also use a mini-batch
-              version, sklearn.cluster.MiniBatchKMeans, which differs from the standard
-              K-means because it can compute new centroids and reassign all previous cluster
-              labels on portions of the data (instead of making all the computations after evalu-
-              ating all the data sample).
+  »» If you need the cluster results to feed a supervised algorithm, use
+  cross-validation to determine the solution that brings more predictive power.
 
 
-244   PART 4 Learning from Smart and Big Data
+  The next step requires you to decide on an implementation. The Python language
+  offers two versions of the algorithm in the Scikit-learn package. The first one is
+  he classical algorithm, sklearn.cluster.KMeans. You can also use a mini-batch
+  version, sklearn.cluster.MiniBatchKMeans, which differs from the standard
+  K-means because it can compute new centroids and reassign all previous cluster
+  labels on portions of the data (instead of making all the computations after evalu-
+  ating all the data sample).
 
+
+244  PART 4 Learning from Smart and Big Data
 
 [PAGE 259]
 The advantage of the mini-batch is that it can process data that won’t fit in the
@@ -119,12 +117,12 @@ sklearn.cluster.MiniBatchKMeans has two fit methods:
 
 
  »» fit: Works with data in memory and stops after it processes the information
-     available based on the batch size that you set using the batch_size
-     parameter.
+  available based on the batch size that you set using the batch_size
+  parameter.
 
- »» partial_fit: Processes the data in memory, but then remains open to start
-     again when presented with new data, so it’s perfect for streaming data in
-     blocks from disk or from a network such as the Internet.
+ »» partial_fit: Processes the data in memory, bu  hen remains open to start
+  again when presented with new data, so it’s perfect for streaming data in
+  blocks from disk or from a network such as the Internet.
 
 
 sklearn.cluster.KMeans offers all the standard parameters discussed earlier:
@@ -133,7 +131,7 @@ over, it offers the possibility to precompute distances (precompute_distances). 
 the number of effective iterations is high, sklearn.cluster.KMeans calculates
 the distances repetitively, wasting time. If you have memory and need speed, just
 set precompute_distances to TRUE, which stores all the calculations in advance.
-You can also instruct the algorithm to work in parallel (setting n_job to -1) when
+You can also instruc  he algorithm to work in parallel (setting n_job to -1) when
 it has to create many solutions simultaneously (because of different random ini-
 tializations). Precomputing distances and parallel computation make the Python
 implementation currently the fastest available.
@@ -141,214 +139,210 @@ implementation currently the fastest available.
 
 
 Experimenting K-means reliability
-The book’s first experiment to demonstrate K-means nuances uses Python and
-the Iris dataset, a popular example dataset about three species of iris flowers that
+The book’s first experimen  o demonstrate K-means nuances uses Python and
+the Iris dataset, a popular example dataset abou  hree species of iris flowers that
 had their petals and sepals (part of the flower, supporting the petals when in
 bloom) measured. Introduced by the statistician Ronald Fisher in one of his papers
 in 1936 to demonstrate linear discriminant analysis (a statistical predictive analy-
-sis), the tricky thing about this dataset is that two iris species (Virginica and Ver-
+sis), the tricky thing abou  his dataset is tha  wo iris species (Virginica and Ver-
 sicolor) need combined measurements to aid in distinguishing one from the other
 (in supervised learning). You can’t resolve labeling in unsupervised learning by
-using just the given information. The Iris dataset is also a balanced dataset because
+using jus  he given information. The Iris dataset is also a balanced dataset because
 you use the same number of examples for each of the three iris species, as shown
 in the following Python example.
 
 
 
 
-                                       CHAPTER 14 Leveraging Similarity           245
-
+  CHAPTER 14 Leveraging Similarity  245
 
 [PAGE 260]
-                from sklearn.datasets import load_iris
-                data = load_iris()
-                print ("Features :%s" % data.feature_names)
-                features = data.data
-                labels = data.target
+from sklearn.datasets import load_iris
+  data = load_iris()
+  print ("Features :%s" % data.feature_names)
+  features = data.data
+  labels = data.target
 
-                Features :['sepal length (cm)', 'sepal width (cm)',
-                           'petal length (cm)', 'petal width (cm)']
+  Features :['sepal length (cm)', 'sepal width (cm)',
+  'petal length (cm)', 'petal width (cm)']
 
-              The experiment uses both of the two available K-means versions in Scikit-learn:
-              the standard algorithm and the mini-batch version. In the Scikit-learn package,
-              you must define a variable for each learning algorithm in advance, specifying its
-              parameters. Therefore, you define two variables, k_means and mb_k_means, which
-              requires three clusters, a smart initialization procedure (called ‘k-means++’ ), and
-              raising the number of maximum iterations to a high figure (don’t worry, usually
-              the algorithm is quite fast). Finally, you fit the features, and after a short delay,
-              the computations complete.
+  The experiment uses both of the two available K-means versions in Scikit-learn:
+  he standard algorithm and the mini-batch version. In the Scikit-learn package,
+  you must define a variable for each learning algorithm in advance, specifying its
+  parameters. Therefore, you define two variables, k_means and mb_k_means, which
+  requires three clusters, a smart initialization procedure (called ‘k-means++’ ), and
+  raising the number of maximum iterations to a high figure (don’t worry, usually
+  he algorithm is quite fast). Finally, you fi  he features, and after a short delay,
+  he computations complete.
 
-                from sklearn.cluster import MiniBatchKMeans, KMeans
-                k_means = KMeans(n_clusters=3, init='k-means++',
-                                 max_iter=999, n_init=1, random_state=101)
-                mb_k_means = MiniBatchKMeans(n_clusters=3, init='k-means++',
-                        max_iter=999, batch_size=10, n_init=1, random_state=101)
+  from sklearn.cluster import MiniBatchKMeans, KMeans
+  k_means = KMeans(n_clusters=3, init='k-means++',
+  max_iter=999, n_init=1, random_state=101)
+  mb_k_means = MiniBatchKMeans(n_clusters=3, init='k-means++',
+  max_iter=999, batch_size=10, n_init=1, random_state=101)
 
-                k_means.fit(features)
-                mb_k_means.fit(features)
+  k_means.fit(features)
+  mb_k_means.fit(features)
 
-              The following code prints a nice plot on your screen of how points (our examples
-              of flowers) distribute on a map made of sepal length and width, as shown in
-              ­Figure 14-2. If you’re working with IPython Notebook, %matplotlib inline dis-
-              plays the chart inside your notebook.
+  The following code prints a nice plot on your screen of how points (our examples
+  of flowers) distribute on a map made of sepal length and width, as shown in
+  ­Figure 14-2. If you’re working with IPython Notebook, %matplotlib inline dis-
+  plays the chart inside your notebook.
 
-                %matplotlib inline
-                import matplotlib.pyplot as plt
-                plt.scatter(features[:,0], features[:,1], s=2**7, c=labels,
-                            edgecolors='white', alpha=0.85, cmap='autumn')
-                plt.grid() # adds a grid
-                plt.xlabel(data.feature_names[0]) # adds label to x axis
-                plt.ylabel(data.feature_names[1]) # adds label to y axis
-                # Printing centroids, first of regular K-means, then of mini-
-                  batch
-                plt.scatter(k_means.cluster_centers_[:,0], k_means.cluster_
-                  centers_[:,1],
-                            s=2**6, marker='s', c='white')
-
-
+  %matplotlib inline
+  import matplotlib.pyplot as plt
+  plt.scatter(features[:,0], features[:,1], s=2**7, c=labels,
+  edgecolors='white', alpha=0.85, cmap='autumn')
+  plt.grid() # adds a grid
+  plt.xlabel(data.feature_names[0]) # adds label to x axis
+  plt.ylabel(data.feature_names[1]) # adds label to y axis
+  # Printing centroids, first of regular K-means, then of mini-
+  batch
+  plt.scatter(k_means.cluster_centers_[:,0], k_means.cluster_
+  centers_[:,1],
+  s=2**6, marker='s', c='white')
 
 
-246   PART 4 Learning from Smart and Big Data
 
+
+246  PART 4 Learning from Smart and Big Data
 
 [PAGE 261]
-                      plt.scatter(mb_k_means.cluster_centers_[:,0],
-                                  mb_k_means.cluster_centers_[:,1], s=2**8,
-                                  marker='*', c='white')
-                      for class_no in range(0,3): # We just annotate a point
-                                for each class
-                          plt.annotate(data.target_names[class_no],
-                                (features[3+50*class_no,0],features[3+50*class_no,1]))
-                      plt.show() # Showing the result
+plt.scatter(mb_k_means.cluster_centers_[:,0],
+  mb_k_means.cluster_centers_[:,1], s=2**8,
+  marker='*', c='white')
+  for class_no in range(0,3): # We just annotate a point
+  for each class
+  plt.annotate(data.target_names[class_no],
+  (features[3+50*class_no,0],features[3+50*class_no,1]))
+  plt.show() # Showing the result
 
 
 
 
-    FIGURE 14-2:
+  FIGURE 14-2:
   Clusters of iris
  species plotted
 on a chart based
  on sepal length
-      and width.
+  and width.
 
 
 
-                     What is noticeable about the plot is that it also displays the centroids — those
-                     from the standard algorithm as squares; those from the mini-batch version as
-                     stars — and they don’t differ all that much. This fact demonstrates how the dif-
-                     ferent learning procedures lead to almost identical conclusions. Sometimes it’s
-                     amazing to see how even algorithms that are different may arrive at the same
-                     conclusions. When that doesn’t happen, you might have too much variance in the
-                     estimates, and each algorithm could have a very different learning strategy; yet,
-                     you’ll notice that machine learning algorithms often tend to get the same strong
-                     signals (though in the end they make different use of them).
+  What is noticeable abou  he plot is that it also displays the centroids — those
+  from the standard algorithm as squares; those from the mini-batch version as
+  stars — and they don’t differ all that much. This fact demonstrates how the dif-
+  ferent learning procedures lead to almost identical conclusions. Sometimes it’s
+  amazing to see how even algorithms that are different may arrive a  he same
+  conclusions. When that doesn’t happen, you might have too much variance in the
+  estimates, and each algorithm could have a very different learning strategy; yet,
+  you’ll notice that machine learning algorithms often tend to ge  he same strong
+  signals (though in the end they make different use of them).
 
-                     All the information about the algorithm is now stored in the variables. For
-                     instance, by typing k_means.cluster_centers_, you can get all the coordinates
-                     of the centroids elaborated by the K-means procedure.
-
-
-
-                     Experimenting with how centroids converge
-                     Though you can now compute the result and know that the different versions and
-                     runs of K-means tend to arrive at similar solutions, you still need to grasp how
-                     you reach the result. In this section’s experiment, you follow how a centroid
+  All the information abou  he algorithm is now stored in the variables. For
+  instance, by typing k_means.cluster_centers_, you can get all the coordinates
+  of the centroids elaborated by the K-means procedure.
 
 
-                                                          CHAPTER 14 Leveraging Similarity       247
 
+  Experimenting with how centroids converge
+  Though you can now compute the result and know tha  he different versions and
+  runs of K-means tend to arrive at similar solutions, you still need to grasp how
+  you reach the result. In this section’s experiment, you follow how a centroid
+
+
+  CHAPTER 14 Leveraging Similarity  247
 
 [PAGE 262]
-              (the second one) changes along iterations by visualizing its vector of coordinates
-              step by step along the optimization.
+(the second one) changes along iterations by visualizing its vector of coordinates
+  step by step along the optimization.
 
-                import numpy as np
-                np.set_printoptions(precision=3, suppress=True) # sets
-                  output 3 dec points
-                for iteration in range(1, 10):
-                    k_means = KMeans(n_clusters=3, init='random',
-                                     max_iter=iteration, n_init=1,
-                  	     random_state=101)
-                    k_means.fit(features)
-                    print ("Iteration: %i - 2nd centroid: %s" %
-                           (iteration, k_means.cluster_centers_[1]))
+  import numpy as np
+  np.set_printoptions(precision=3, suppress=True) # sets
+  output 3 dec points
+  for iteration in range(1, 10):
+  k_means = KMeans(n_clusters=3, init='random',
+  max_iter=iteration, n_init=1,
+  	     random_state=101)
+  k_means.fit(features)
+  print ("Iteration: %i - 2nd centroid: %s" %
+  (iteration, k_means.cluster_centers_[1]))
 
-                Iteration: 1 - 2nd centroid: [ 5.362            3.763   1.512    0.275]
-                Iteration: 2 - 2nd centroid: [ 4.959            3.352   1.47     0.246]
-                Iteration: 3 - 2nd centroid: [ 4.914            3.268   1.539    0.275]
-                Iteration: 4 - 2nd centroid: [ 4.878            3.188   1.58     0.295]
-                Iteration: 5 - 2nd centroid: [ 4.833            3.153   1.583    0.294]
-                Iteration: 6 - 2nd centroid: [ 4.8              3.109   1.606    0.303]
-                Iteration: 7 - 2nd centroid: [ 4.783            3.087   1.62     0.307]
-                Iteration: 8 - 2nd centroid: [ 4.776            3.072   1.621    0.297]
-                Iteration: 9 - 2nd centroid: [ 4.776            3.072   1.621    0.297]
+  Iteration: 1 - 2nd centroid: [ 5.362  3.763  1.512  0.275]
+  Iteration: 2 - 2nd centroid: [ 4.959  3.352  1.47  0.246]
+  Iteration: 3 - 2nd centroid: [ 4.914  3.268  1.539  0.275]
+  Iteration: 4 - 2nd centroid: [ 4.878  3.188  1.58  0.295]
+  Iteration: 5 - 2nd centroid: [ 4.833  3.153  1.583  0.294]
+  Iteration: 6 - 2nd centroid: [ 4.8  3.109  1.606  0.303]
+  Iteration: 7 - 2nd centroid: [ 4.783  3.087  1.62  0.307]
+  Iteration: 8 - 2nd centroid: [ 4.776  3.072  1.621  0.297]
+  Iteration: 9 - 2nd centroid: [ 4.776  3.072  1.621  0.297]
 
-              Observing the adjusting values as iterations proceed, the rate of change dimin-
-              ishes until later iterations, when the change from each passage is so small that
-              you can’t see it without using many decimal places.
+  Observing the adjusting values as iterations proceed, the rate of change dimin-
+  ishes until later iterations, when the change from each passage is so small that
+  you can’t see it without using many decimal places.
 
-              The clustering module in Scikit-learn contains all the presented versions of
-              K-means plus other clustering algorithms. You can find it at http://scikit-
-              learn.org/stable/modules/classes.html#module-sklearn.cluster. In addi-
-              tion, R has a rich and efficient implementation of K-means. You can find it in the
-              library stats (https://stat.ethz.ch/R-manual/R-devel/library/stats/html/
-              kmeans.html).
+  The clustering module in Scikit-learn contains all the presented versions of
+  K-means plus other clustering algorithms. You can find it at http://scikit-
+  learn.org/stable/modules/classes.html#module-sklearn.cluster. In addi-
+  ion, R has a rich and efficient implementation of K-means. You can find it in the
+  library stats (https://stat.ethz.ch/R-manual/R-devel/library/stats/html/
+  kmeans.html).
 
-              The next experiment, which uses R, aims to check how good the K-means algo-
-              rithm is at guessing the real clusters in the Iris dataset. This experiment is a chal-
-              lenging task because various studies say that it isn’t possible to achieve it
-              accurately (see https://en.wikipedia.org/wiki/Iris_flower_data_set for
-              details).
+  The next experiment, which uses R, aims to check how good the K-means algo-
+  rithm is at guessing the real clusters in the Iris dataset. This experiment is a chal-
+  lenging task because various studies say that it isn’t possible to achieve it
+  accurately (see https://en.wikipedia.org/wiki/Iris_flower_data_set for
+  details).
 
-                # We call the libraries
-                library(datasets)
-                library(class)
-
-
+  # We call the libraries
+  library(datasets)
+  library(class)
 
 
-248   PART 4 Learning from Smart and Big Data
 
+
+248  PART 4 Learning from Smart and Big Data
 
 [PAGE 263]
-  # We divide our dataset into answer and features
+# We divide our dataset into answer and features
   answer <- iris[,5]
   features <- iris[,1:4]
   X <- princomp(features)$scores
 
   clustering <- kmeans(x=X, centers=3, iter.max = 999, nstart = 10,
-         algorithm = "Hartigan-Wong")
+  algorithm = "Hartigan-Wong")
 
   print (clustering$tot.withinss)
-  table(answer, clustering$cluster)
+  able(answer, clustering$cluster)
 
-  answer       1 2 3
-    setosa     0 50 0
-    versicolor 2 0 48
-    virginica 36 0 14
+  answer  1 2 3
+  setosa  0 50 0
+  versicolor 2 0 48
+  virginica 36 0 14
 
 Working with the Iris dataset allows tests on both real data using a ground truth
-(which is another way of saying that the examples are labelled). This example first
+(which is another way of saying tha  he examples are labelled). This example first
 creates a PCA solution and then computes a three-cluster solution. The PCA
-removes the correlations and standardizes the variables at the same time, so you
-can be confident that the Euclidean distance measurement that K-means com-
+removes the correlations and standardizes the variables a  he same time, so you
+can be confiden  ha  he Euclidean distance measuremen  hat K-means com-
 putes works well. Finally, you print a confusion matrix, a matrix representation of
 where the correct answers are in the rows and the predicted ones are in columns.
-Glancing at the confusion matrix, you notice that 14 flowers of the Virginica spe-
+Glancing a  he confusion matrix, you notice that 14 flowers of the Virginica spe-
 cies are classified as Versicolor. K-means wasn’t able to recover the correct natural
-classes at this time. Usually, increasing the number of clusters solves such prob-
+classes a  his time. Usually, increasing the number of clusters solves such prob-
 lems, although doing so may generate many clusters that differ only slightly from
 each other. From a machine learning point of view, having more clusters is not all
 that much fuss, but for humans, it may render understanding more complicated.
-This experiment tests different clustering solutions in an iterative loop with the
+This experimen  ests different clustering solutions in an iterative loop with the
 output shown in Figure 14-3.
 
   w <- rep(0,10)
   for (h in 1:10) {
-    clustering <- kmeans(x=X, centers=h, iter.max = 999,
-    nstart = 10,
-                         algorithm = "Hartigan-Wong")
-    w[h] <- clustering$tot.withinss
+  clustering <- kmeans(x=X, centers=h, iter.max = 999,
+  nstart = 10,
+  algorithm = "Hartigan-Wong")
+  w[h] <- clustering$tot.withinss
   }
 
   plot(w, type='o')
@@ -356,48 +350,47 @@ output shown in Figure 14-3.
 
 
 
-                                      CHAPTER 14 Leveraging Similarity         249
-
+  CHAPTER 14 Leveraging Similarity  249
 
 [PAGE 264]
-    FIGURE 14-3:
-         Plot of a
-    within-cluster
+FIGURE 14-3:
+  Plot of a
+  within-cluster
  sum of squares
-        regarding
+  regarding
  different cluster
-        solutions.
+  solutions.
 
 
 
-                       clustering <- kmeans(x=X, centers=8, iter.max = 999, nstart = 10,
-                                            algorithm = "Hartigan-Wong")
+  clustering <- kmeans(x=X, centers=8, iter.max = 999, nstart = 10,
+  algorithm = "Hartigan-Wong")
 
-                       table(answer, clustering$cluster)
-                       answer        1 2 3 4 5 6 7 8
-                         setosa     22 28 0 0 0 0 0 0
-                         versicolor 0 0 3 20 0 9 18 0
-                         virginica   0 0 15 1 22 0 0 12
+  able(answer, clustering$cluster)
+  answer  1 2 3 4 5 6 7 8
+  setosa  22 28 0 0 0 0 0 0
+  versicolor 0 0 3 20 0 9 18 0
+  virginica  0 0 15 1 22 0 0 12
 
-                       plot(X[,c(1,2)], col = clustering$cluster)
-                       points(clustering$centers[,c(1,2)], col = 1:8,
-                              pch = 15, cex = 1.2)
+  plot(X[,c(1,2)], col = clustering$cluster)
+  points(clustering$centers[,c(1,2)], col = 1:8,
+  pch = 15, cex = 1.2)
 
-                     A loop over many solutions reveals that after a four-cluster solution, improve-
-                     ments are slight. Such is a quite common (and disappointing) situation, and the
-                     best heuristic is to see when the WSS curve flattens out. In this case, the right
-                     solution is eight clusters because you can test it and visually confirm that this
-                     solution is the best in separating classes, as shown in Figure 14-4.
-
-
+  A loop over many solutions reveals that after a four-cluster solution, improve-
+  ments are slight. Such is a quite common (and disappointing) situation, and the
+  best heuristic is to see when the WSS curve flattens out. In this case, the right
+  solution is eight clusters because you can test it and visually confirm tha  his
+  solution is the best in separating classes, as shown in Figure 14-4.
 
 
-    FIGURE 14-4:
-     Iris species
+
+
+  FIGURE 14-4:
+  Iris species
  represented by
   eight clusters.
 
 
 
 
-250      PART 4 Learning from Smart and Big Data
+250  PART 4 Learning from Smart and Big Data

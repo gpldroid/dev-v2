@@ -1,33 +1,33 @@
 [PAGE 233]
-220                                                8   Machine Learning and Data Mining
+220  8  Machine Learning and Data Mining
 
 Estimation of Probabilities If we observe the naive Bayes formula in (8.8) on page
-218, we see that the whole expression becomes zero as soon as one of the factors
+218, we see tha  he whole expression becomes zero as soon as one of the factors
 P(Si |D) on the right side becomes zero. Theoretically there is nothing wrong here. In
 practice, however, this can lead to very uncomfortable effects if the P(Si |D) are small,
 because these are estimated by counting frequencies and substituting them into
 
-                                             jSi ¼ x ^ D ¼ yj
-                       PðSi ¼ x j D ¼ yÞ ¼                    :
-                                                  jD ¼ yj
+  jSi ¼ x ^ D ¼ yj
+  PðSi ¼ x j D ¼ yÞ ¼  :
+  jD ¼ yj
 
-Assume that for the variables Si : P(Si ¼ x | D ¼ y) ¼ 0.01 and that there are 40
+Assume that for the variables Si : P(Si ¼ x | D ¼ y) ¼ 0.01 and tha  here are 40
 training cases with D ¼ y. Then with high probability there is no training case with
 Si ¼ x and D ¼ y, and we estimate P(Si ¼ x | D ¼ y) ¼ 0. For a different value D ¼
-z, assume that the relationships are similarly situated, but the estimate results in
+z, assume tha  he relationships are similarly situated, bu  he estimate results in
 values greater than zero for all P(Si ¼ x | D ¼ z). Thus the value D ¼ z is always
-preferred, which does not reflect the actual probability distribution. Therefore, when
+preferred, which does not reflec  he actual probability distribution. Therefore, when
 estimating probabilities, the formula
 
-                                          jA ^ Bj nAB
-                              PðAjBÞ            ¼
-                                            jBj    nB
+  jA ^ Bj nAB
+  PðAjBÞ   ¼
+  jBj  nB
 
 is replaced by
 
-                                            nAB þ mp
-                                 PðAjBÞ             ;
-                                             nB þ m
+  nAB þ mp
+  PðAjBÞ   ;
+  nB þ m
 
 where p ¼ P(A) is the a priori probability for A, and m is a constant which can be
 freely chosen and is known as the “equivalent data size”. The larger m becomes, the
@@ -38,7 +38,7 @@ the measured frequency.
 8.7.1 Text Classification with Naive Bayes
 
 Naive Bayes is very successful and proliﬁc today in text classiﬁcation. Its primary,
-and at the same time very important, application is the automatic ﬁltering of email
+and a  he same time very important, application is the automatic ﬁltering of email
 into desired and undesired, or spam emails. In spam ﬁlters such as SpamAssassin
 [Sch04], among other methods a naive Bayes classiﬁer is used that learns to sep-
 arate desired emails from spam. SpamAssassin is a hybrid system which performs
@@ -50,37 +50,36 @@ actual content, in other words, according to the text. The detected class value 
 evaluated by a score, together with other attributes from the header of the email
 such as the sender’s domain, the MIME type, etc., and then ﬁnally ﬁltered.
 
-
 [PAGE 234]
-8.7 The Naive Bayes Classifier                                                                     221
+8.7 The Naive Bayes Classifier  221
 
-    Here the learning capability of the naive Bayes ﬁlter is quite important. For this
+  Here the learning capability of the naive Bayes ﬁlter is quite important. For this
 the user must at ﬁrst manually classify a large number of emails as desired or spam.
 Then the ﬁlter is trained. To stay up to date, the ﬁlter must be regularly retrained.
 For this the user should correctly classify all emails which were falsely classiﬁed by
-the ﬁlter, that is, put them in the appropriate folders. The ﬁlter is then continually
+the ﬁlter, that is, pu  hem in the appropriate folders. The ﬁlter is then continually
 retrained with these emails.
-    Beside spam ﬁltering, there are many other applications for automatic text
+  Beside spam ﬁltering, there are many other applications for automatic text
 classiﬁcation. Important applications include ﬁltering of undesired entries in
 Internet discussion forums, and tracking websites with criminal content such as
 militant or terrorist activities, child pornography or racism. It can also be used to
-customize search engines to ﬁt the user’s preferences in order to better classify the
+customize search engines to ﬁ  he user’s preferences in order to better classify the
 search results. In the industrial and scientiﬁc setting, company-wide search in
 databases or in the literature is in the foreground of research. Through its learning
-ability, a ﬁlter can adapt to the habits and wishes of each individual user.
-    We will introduce the application of naive Bayes to text analysis on a short
+ability, a ﬁlter can adap  o the habits and wishes of each individual user.
+  We will introduce the application of naive Bayes to text analysis on a short
 example text by Alan Turing from [Tur50]:
 
-   “We may hope that machines will eventually compete with men in all purely intellectual
-   ﬁelds. But which are the best ones to start with? Even this is a difﬁcult decision. Many
-   people think that a very abstract activity, like the playing of chess, would be best. It can also
-   be maintained that it is best to provide the machine with the best sense organs that money
-   can buy, and then teach it to understand and speak English. This process could follow the
-   normal teaching of a child. Things would be pointed out and named, etc. Again I do not
-   know what the right answer is, but I think both approaches should be tried.”
+  “We may hope that machines will eventually compete with men in all purely intellectual
+  ﬁelds. But which are the best ones to start with? Even this is a difﬁcult decision. Many
+  people think that a very abstract activity, like the playing of chess, would be best. It can also
+  be maintained that it is bes  o provide the machine with the best sense organs that money
+  can buy, and then teach i  o understand and speak English. This process could follow the
+  normal teaching of a child. Things would be pointed out and named, etc. Again I do not
+  know wha  he right answer is, but I think both approaches should be tried.”
 
 
-    Suppose that texts such as the one given should be divided into two classes: “I”
+  Suppose tha  exts such as the one given should be divided into two classes: “I”
 for interesting and “¬I for uninteresting. Suppose also that a database exists of texts
 which are already classiﬁed. Which attributes should be used? In a classical
 approach to the construction of a Bayesian network, we deﬁne a set of attributes
@@ -91,48 +90,47 @@ primitive algorithm is selected. For each of the n word positions in the text, a
 attribute si is deﬁned. All words which occur in the text are allowed as possible
 values for all positions si. Now for the classes I and ¬I the values
 
-                                                               n
-                                                               Y
-                             PðIjs1 ; . . .; sn Þ ¼ c  PðIÞ         Pðsi jIÞ                    ð8:9Þ
-                                                               i¼1
+  n
+  Y
+  PðIjs1 ; . . .; sn Þ ¼ c  PðIÞ  Pðsi jIÞ  ð8:9Þ
+  i¼1
 
 
 and P(¬I|s1, … , sn) must be calculated and then the class with the maximum value
 selected. In the above example with a total of 113 words, this yields
 
-    PðIjs1 ; . . .; sn Þ
-       ¼ c  PðIÞ  Pðs1 ¼ “We”jIÞ  Pðs2 ¼ “may”jIÞ. . .. . Pðs113 ¼ “tried”jIÞ
-
+  PðIjs1 ; . . .; sn Þ
+  ¼ c  PðIÞ  Pðs1 ¼ “We”jIÞ  Pðs2 ¼ “may”jIÞ. . .. . Pðs113 ¼ “tried”jIÞ
 
 [PAGE 235]
-222                                                       8     Machine Learning and Data Mining
+222  8  Machine Learning and Data Mining
 
 
 and
-               Pð:Ijs1 ; . . .; sn Þ
-                 ¼ c  ðP:Þ  Pðs1 ¼ “We”j:IÞ
-                       Pðs2 ¼ “may”j:IÞ      Pðs113 ¼ “tried”j:IÞ:
+  Pð:Ijs1 ; . . .; sn Þ
+  ¼ c  ðP:Þ  Pðs1 ¼ “We”j:IÞ
+   Pðs2 ¼ “may”j:IÞ      Pðs113 ¼ “tried”j:IÞ:
 
 The learning here is quite simple. The conditional probabilities P(si | I), P(si | ¬I)
 and the a priori probabilities P(I), P(¬I) must simply be calculated. We now addi-
-tionally assume that the P(si | I) are not dependent on position in the text. This means,
+tionally assume tha  he P(si | I) are not dependent on position in the text. This means,
 for example, that
 
-            Pðs61 ¼ “and”jIÞ ¼ Pðs69 ¼ “and”jIÞ ¼ Pðs86 ¼ “and”jIÞ:
+  Pðs61 ¼ “and”jIÞ ¼ Pðs69 ¼ “and”jIÞ ¼ Pðs86 ¼ “and”jIÞ:
 
 We could thus use the expression P(and|I), with the new binary variable and, as the
 probability of the occurrence of “and” at an arbitrary position.
-   The implementation can be accelerated somewhat if we ﬁnd the frequency ni of
+  The implementation can be accelerated somewhat if we ﬁnd the frequency ni of
 every word wi which occurs in the text and use the formula
-                                                          l
-                                                          Y
-                        PðIjs1 ; . . .; sn Þ ¼ c  PðIÞ         Pðwi jIÞni               ð8:10Þ
-                                                          i¼1
+  l
+  Y
+  PðIjs1 ; . . .; sn Þ ¼ c  PðIÞ  Pðwi jIÞni  ð8:10Þ
+  i¼1
 
 
-which is equivalent to (8.9) on page 221. Please note that the index i in the product
+which is equivalen  o (8.9) on page 221. Please note tha  he index i in the product
 only goes to the number l of different words which occur in the text.
-   Despite its simplicity, naive Bayes delivers excellent results for text classiﬁca-
+  Despite its simplicity, naive Bayes delivers excellent results for text classiﬁca-
 tion. Spam ﬁlters which work with naive Bayes achieve error rates of well under
 one percent. The systems DSPAM and CRM114 can even be so well trained that
 they only incorrectly classify one in 7000 or 8000 emails respectively. This cor-
@@ -140,7 +138,7 @@ responds to a correctness of nearly 99.99%.
 
 
 
-8.8    One-Class Learning
+8.8  One-Class Learning
 
 Classiﬁcation tasks in supervised learning require all training data to be given class
 labels. However, there are applications for which only one class of labels is avail-
@@ -152,37 +150,36 @@ deployment of the device or later on demand while it is being used in production
 Data capture in the error-free condition is not a problem. Collection of data from the
 defective system however is problematic due to the following reasons:
 
-• Measurement on production equipment that has intentionally been made
+• Measurement on production equipmen  hat has intentionally been made
   defective is associated with high costs because the measurement leads to
   expensive downtime.
 
-
 [PAGE 236]
-8.8 One-Class Learning                                                               223
+8.8 One-Class Learning  223
 
 • Measurement using defective equipment with errors that actually occur in
   practice is often impossible because, during the deployment of the equipment,
-  the later occurring potential errors may be unknown.
+  he later occurring potential errors may be unknown.
 • No engineer knows in advance exactly which kind of errors will occur in a new
   piece of equipment. If now, during training, measurements with a few types of
   errors are taken, this may lead to poor classiﬁcation results. If the errors used for
-  training are not representative for the device, i.e. if some types of errors are
+  raining are not representative for the device, i.e. if some types of errors are
   missing in the training data, then the learned class-separating hypersurface in the
   feature space will often lead to false-positive classiﬁcations.
 
-    In such cases, it is not possible to train a two-class classiﬁer in the standard way.
+  In such cases, it is not possible to train a two-class classiﬁer in the standard way.
 Instead, one can use one-class learning, which gets by with data from one class
 during training.
-    Assume that there is no negative data are available. Positive data, i.e. data from
+  Assume tha  here is no negative data are available. Positive data, i.e. data from
 error-free operation, however, are available in sufﬁcient amount. Thus a learning
 algorithm is needed which can, based on the error-free data, capture all error-free
 operational states of the device and classify all others as negative.
-    For this purpose, there are a number of different algorithms known as one-class
+  For this purpose, there are a number of different algorithms known as one-class
 learning algorithms [Tax01], such as nearest neighbor data description (NNDD),
 support vector data description (SVDD, see also Sect. 9.6), etc. In statistics, these
 and related algorithms fall under the category of outlier detection.
-    One of the best known algorithms today is the local outlier factor (LOF,
-[BKNS00]), which calculates an outlier score for a point that is to be classiﬁed
+  One of the best known algorithms today is the local outlier factor (LOF,
+[BKNS00]), which calculates an outlier score for a poin  hat is to be classiﬁed
 based on its density estimate. For large data sets with millions of points, and for
 high-dimensional data points with thousands of dimensions, the algorithms dis-
 cussed so far are not suitable. The EXPoSE algorithm presented in [SEP16] has a
@@ -207,70 +204,68 @@ classiﬁcation.
 9
 Feature scaling is necessary or advantageous for many machine learning algorithms.
 
-
 [PAGE 237]
-224                                                  8   Machine Learning and Data Mining
+224  8  Machine Learning and Data Mining
 
-   Let X ¼ ðx1 ; . . .; xn Þ be a training set consiting of n feature vectors. A new point
-q, which is yet to be classiﬁed, is accepted if
+  Let X ¼ ðx1 ; . . .; xn Þ be a training set consiting of n feature vectors. A new point
+q, which is ye  o be classiﬁed, is accepted if
 
-                                                  
-                                   Dðq; NNðqÞÞ  cD;                                 ð8:11Þ
+  
+  Dðq; NNðqÞÞ  cD;  ð8:11Þ
 
 that is, if the distance to a nearest neighbor is no larger than c 
-                                                                  D. Here Dðx; yÞ is a
+  D. Here Dðx; yÞ is a
 distance metric, for example, as used here, the Euclidean distance. The function
 
-                               NNðqÞ ¼ argminfDðq; xÞg
-                                            x2X
+  NNðqÞ ¼ argminfDðq; xÞg
+  x2X
 
 
 returns a nearest neighbor of q and
-                                      n
-                                 ¼1
-                                     X
-                                D        Dðxi ; NNðxi ÞÞ
-                                   n i¼1
+  n
+   ¼1
+  X
+  D  Dðxi ; NNðxi ÞÞ
+  n i¼1
 
 is the mean distance of the nearest neighbors to all data points in X. To calculate 
-                                                                                    D
-the distance of each point to its nearest neighbor is calculated.     D is then the
+  D
+the distance of each poin  o its nearest neighbor is calculated.   D is then the
 arithmetic mean of these calculated distances. One could use c ¼ 1 in Eq. 8.11, but
 would then obtain suboptimal classiﬁcation results. It is better to determine the
-parameter c using cross-validation (Sect. 8.5) such that the NNDD classiﬁer’s error
+parameter c using cross-validation (Sect. 8.5) such tha  he NNDD classiﬁer’s error
 rate is as small as possible.
-    The NNDD algorithm used here is a modiﬁcation of the NNDDT algorithm used
+  The NNDD algorithm used here is a modiﬁcation of the NNDDT algorithm used
 in [Tax01], in which a point q is accepted if the distance to its nearest neighbor in
 the training data is no larger than the distance of the discovered nearest neighbor to
 its own nearest neighbor in the training data. Formally this reads
 
-                        Dðq; NNðqÞÞ  DðNNðqÞ; NNðNNðqÞÞÞ:                           ð8:12Þ
+  Dðq; NNðqÞÞ  DðNNðqÞ; NNðNNðqÞÞÞ:  ð8:12Þ
 
 This formula has several disadvantages compared to Inequality 8.5. First, the use of
 NNDDT (Inequality 8.12) results in intuitively ugly lines of class separation, as shown
 in Fig. 8.32 right on page 225 in a simple two-dimensional example. In the center of
-Fig. 8.32 on page 225 we can see that the bottom left data point deﬁnes a large area of
-influence, despite or directly because of the fact that it is far from all other data points.
+Fig. 8.32 on page 225 we can see tha  he bottom left data point deﬁnes a large area of
+influence, despite or directly because of the fac  hat it is far from all other data points.
 NNDD with Eq. 8.5 on page 201 on the other hand yields the circular class partitions
 of a constant radius shown in Fig. 8.32 left on page 225. This intuitive conjecture is
 conﬁrmed by practical experiments.
 
 
 
-8.9    Clustering
+8.9  Clustering
 
 If we search in a search engine for the term “mars”, we will get results like “the
 planet mars” and “Chocolate, confectionery and beverage conglomerate” which are
 semantically quite different. In the set of discovered documents there are two
 
-
 [PAGE 238]
-8.9 Clustering                                                                                    225
+8.9 Clustering  225
 
 
 
 
-     NNDD with γ = 0.5                 NNDDT with γ = 0.5                NNDDT with γ = 1.0
+  NNDD with γ = 0.5  NNDDT with γ = 0.5  NNDDT with γ = 1.0
 
 Fig. 8.32 NNDD and NNDDT applied to a set of 16 selected two-dimensional data points (black
 points). In each case, class membership has been determined for 10,000 randomly selected points.
@@ -290,7 +285,7 @@ noticeably different clusters. Google, for example, still lists the results in a
 unstructured way. It would be better if the search engine separated the clusters and
 presented them to the user accordingly because the user is usually interested in only
 one of the clusters.
-   The distinction of clustering in contrast to supervised learning is that the training
+  The distinction of clustering in contras  o supervised learning is tha  he training
 data are unlabeled. Thus the pre-structuring of the data by the supervisor is missing.
 Rather, ﬁnding structures is the whole point of clustering. In the space of training
 data, accumulations of data such as those in Fig. 8.33 are to be found. In a cluster,
@@ -307,49 +302,48 @@ Accordingly for each application, the various distance metrics are deﬁned for 
 distance d between two vectors x and y in ℝn. The most common is the Euclidean
 distance
 
-
 [PAGE 239]
-226                                                       8     Machine Learning and Data Mining
+226  8  Machine Learning and Data Mining
 
-                                         sﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
-                                          X  n
-                             de ðx; yÞ ¼         ðxi yi Þ2 :
-                                                i¼1
+  sﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+  X  n
+  de ðx; yÞ ¼  ðxi yi Þ2 :
+  i¼1
 
 
 Somewhat simpler is the sum of squared distances
-                                              n
-                                              X
-                              dq ðx; yÞ ¼           ðxi       yi Þ2 ;
-                                              i¼1
+  n
+  X
+  dq ðx; yÞ ¼  ðxi  yi Þ2 ;
+  i¼1
 
 
-which, for algorithms in which only distances are compared, is equivalent to the
+which, for algorithms in which only distances are compared, is equivalen  o the
 Euclidean distance (Exercise 8.20 on page 242). Also used are the aforementioned
 Manhattan distance
-                                         n
-                                         X
-                             dm ðx; yÞ ¼   jxi yi j
-                                                i¼1
+  n
+  X
+  dm ðx; yÞ ¼  jxi yi j
+  i¼1
 
 
 as well as the distance of the maximum component
 
-                             d1 ðx; yÞ ¼ max jxi                  yi j
-                                              i¼1;...;n
+  d1 ðx; yÞ ¼ max jxi  yi j
+  i¼1;...;n
 
 
 which is based on the maximum norm. During text classiﬁcation, the normalized
 projection of the two vectors on each other, that is, the normalized scalar product
-                                              xy
-                                            jxj jyj
+  xy
+  jxj jyj
 
 is frequently calculated, where | x | is the Euclidian norm of x. Because this formula
 is a metric for the similarity of the two vectors, as a distance metric the inverse
 
-                                                    jxj jyj
-                                    ds ðx; yÞ ¼
-                                                      xy
+  jxj jyj
+  ds ðx; yÞ ¼
+  xy
 
 can be used, or “>” and “<” can be swapped for all comparisons. In the search for a
 text, the attributes x1, … , xn are calculated similarly to naive Bayes as components
@@ -365,11 +359,10 @@ the implementation can be sped up signiﬁcantly (Exercise 8.21 on page 243).
 Whenever the number of clusters is already known in advance, the k-means
 algorithm can be used. As its name suggests, k clusters are deﬁned by their average
 
-
 [PAGE 240]
-8.9 Clustering                                                                                227
+8.9 Clustering  227
 
-value. First the k cluster midpoints l1, …, lk are initialized to the coordinates of
+value. Firs  he k cluster midpoints l1, …, lk are initialized to the coordinates of
 k randomly or manually selected data points. (Note: Selection of arbitrary points
 (which are not data points) as cluster centers may lead to empty clusters.) Then the
 following two steps are repeatedly carried out:
@@ -378,28 +371,28 @@ following two steps are repeatedly carried out:
 The following scheme results as an algorithm:
 
 
-            K - MEANS (x 1 , . . . , x n , k)
-            initialize cluster centers µ1 = xi1 , . . . , µk = xik (e.g. randomly)
-            Repeat
-                classify x 1 , . . . , x n to each’s nearest µi
-                recalculate µ1 , . . . , µk
-            Until no change in µ1 , . . . , µk
-            Return(µ1 , . . . , µk )
+  K - MEANS (x 1 , . . . , x n , k)
+  initialize cluster centers µ1 = xi1 , . . . , µk = xik (e.g. randomly)
+  Repeat
+  classify x 1 , . . . , x n to each’s nearest µi
+  recalculate µ1 , . . . , µk
+  Until no change in µ1 , . . . , µk
+  Return(µ1 , . . . , µk )
 
 
 
 The calculation of the cluster midpoint l for points x1, … , xl is done by
 
-                                                 1 l
-                                                   X
-                                            l¼         xi :
-                                                 l i¼1
+  1 l
+  X
+  l¼  xi :
+  l i¼1
 
 
-   The execution on an example is shown in Fig. 8.34 for the case of two classes.
+  The execution on an example is shown in Fig. 8.34 for the case of two classes.
 We see how after three iterations, the class centers, which were ﬁrst randomly
 chosen, stabilize. While this algorithm does not guarantee convergence, it usually
-converges very quickly. This means that the number of iteration steps is typically
+converges very quickly. This means tha  he number of iteration steps is typically
 much smaller than the number of data points. Its complexity is O(ndkt), where n is
 
 

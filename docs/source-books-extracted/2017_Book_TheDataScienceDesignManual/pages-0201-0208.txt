@@ -1,78 +1,77 @@
 [PAGE 201]
-6.3. CHART TYPES                                                                                                                                   185
+6.3. CHART TYPES  185
 
 
 
 
-      0.35                                           0.18                                           0.08
+  0.35  0.18  0.08
 
 
-                                                     0.16                                           0.07
-      0.30
+  0.16  0.07
+  0.30
 
-                                                     0.14
-                                                                                                    0.06
-      0.25
-                                                     0.12
-                                                                                                    0.05
-      0.20                                           0.10
-                                                                                                    0.04
+  0.14
+  0.06
+  0.25
+  0.12
+  0.05
+  0.20  0.10
+  0.04
 
-      0.15                                           0.08
+  0.15  0.08
 
-                                                                                                    0.03
-                                                     0.06
-      0.10
-                                                                                                    0.02
-                                                     0.04
+  0.03
+  0.06
+  0.10
+  0.02
+  0.04
 
-      0.05
-                                                     0.02                                           0.01
-
-
-      0.00                                           0.00                                           0.00
-         −6   −4    −2       0       2       4   6      −6   −4    −2       0       2       4   6      −6   −4    −2       0       2       4   6
+  0.05
+  0.02  0.01
 
 
-
-      0.30                                                                                          0.09
-                                                     0.14
-                                                                                                    0.08
-      0.25
-                                                     0.12
-                                                                                                    0.07
+  0.00  0.00  0.00
+  −6  −4  −2  0  2  4  6  −6  −4  −2  0  2  4  6  −6  −4  −2  0  2  4  6
 
 
-      0.20                                           0.10                                           0.06
+
+  0.30  0.09
+  0.14
+  0.08
+  0.25
+  0.12
+  0.07
 
 
-                                                                                                    0.05
-                                                     0.08
-      0.15
-                                                                                                    0.04
-                                                     0.06
-      0.10                                                                                          0.03
-                                                     0.04
-                                                                                                    0.02
-      0.05
-                                                     0.02
-                                                                                                    0.01
+  0.20  0.10  0.06
 
 
-      0.00                                           0.00                                           0.00
-         −3   −2   −1    0       1       2   3   4      −3   −2   −1    0       1       2   3   4      −3   −2   −1    0       1       2   3   4
+  0.05
+  0.08
+  0.15
+  0.04
+  0.06
+  0.10  0.03
+  0.04
+  0.02
+  0.05
+  0.02
+  0.01
+
+
+  0.00  0.00  0.00
+  −3  −2  −1  0  1  2  3  4  −3  −2  −1  0  1  2  3  4  −3  −2  −1  0  1  2  3  4
 
 
 
 
 Figure 6.22: Histograms of a given distribution can look wildly different de-
 pending on the number of bins. A large data set benefits from many bins (top).
-But the structure of a smaller data set is best shown when each bin a non-trivial
+Bu  he structure of a smaller data set is best shown when each bin a non-trivial
 number of element.
 
-
 [PAGE 202]
-186                                         CHAPTER 6. VISUALIZING DATA
+186  CHAPTER 6. VISUALIZING DATA
 
 
 
@@ -87,26 +86,25 @@ Figure 6.24: Generally speaking, histograms are better for displaying peaks in
 a distribution, but cdfs are better for showing tails.
 
 
-      Best practices for histograms include:
+  Best practices for histograms include:
 
-      • Turn your histogram into a pdf: Typically, we interpret our data as
-        observations that approximate the probability density function (pdf) of
-        an underlying random variable. If so, it becomes more interpretable to
-        label the y-axis by the fraction of elements in each bucket, instead of the
-        total count. This is particularly true in large data sets, where the buckets
-        are full enough that we are unconcerned about the exact level of support.
-        Figure 6.23 shows the same data, plotted on the right as a pdf instead of a
-        histogram. The shape is exactly the same in both plots: all that changes
-        is the label on the y-axis. Yet the result is easier to interpret, because it
-        is in terms of probabilities instead of counts.
+  • Turn your histogram into a pdf: Typically, we interpret our data as
+  observations that approximate the probability density function (pdf) of
+  an underlying random variable. If so, it becomes more interpretable to
+  label the y-axis by the fraction of elements in each bucket, instead of the
+  otal count. This is particularly true in large data sets, where the buckets
+  are full enough that we are unconcerned abou  he exact level of support.
+  Figure 6.23 shows the same data, plotted on the right as a pdf instead of a
+  histogram. The shape is exactly the same in both plots: all that changes
+  is the label on the y-axis. Ye  he result is easier to interpret, because it
+  is in terms of probabilities instead of counts.
 
-      • Consider the cdf: The cumulative density function (cdf) is the integral of
-        the pdf, and the two functions contain exactly the same information. So
-        consider using a cdf instead of a histogram to represent your distribution,
-
+  • Consider the cdf: The cumulative density function (cdf) is the integral of
+  he pdf, and the two functions contain exactly the same information. So
+  consider using a cdf instead of a histogram to represent your distribution,
 
 [PAGE 203]
-6.3. CHART TYPES                                                                 187
+6.3. CHART TYPES  187
 
 
 
@@ -118,35 +116,34 @@ the number of votes (right) better captures the magnitude of Obama’s victory.
 Source: Images from Wikipedia.
 
 
-     as shown in Figure 6.24.
-     One great thing about plotting the cdf is that it does not rely on a bin
-     count parameter, so it presents a true, unadulterated view of your data.
-     Recall how great the cdfs looked in the Kolmogorov-Smirnov test, Figure
-     5.13. We draw a cdf as a line plot with n + 2 points for n observations.
-     The first and last points are (xmin − , 0) and (xmax + , 1). We then sort
-     the observations to yield S = {s1 , . . . , sn }, and plot (si , i/n) for all i.
-     Cumulative distributions require slightly more sophistication to read than
-     histograms. The cdf is monotonically increasing, so there are no peaks
-     in the distribution. Instead, the mode is marked by the longest vertical
-     line segment. But cdfs are much better at highlighting the tails of a
-     distribution. The reason is clear: the small counts at the tails are obscured
-     by the axis on a histogram, but accumulate into visible stuff in the cdf.
+  as shown in Figure 6.24.
+  One grea  hing about plotting the cdf is that it does not rely on a bin
+  count parameter, so it presents a true, unadulterated view of your data.
+  Recall how grea  he cdfs looked in the Kolmogorov-Smirnov test, Figure
+  5.13. We draw a cdf as a line plot with n + 2 points for n observations.
+  The first and last points are (xmin − , 0) and (xmax + , 1). We then sort
+  he observations to yield S = {s1 , . . . , sn }, and plot (si , i/n) for all i.
+  Cumulative distributions require slightly more sophistication to read than
+  histograms. The cdf is monotonically increasing, so there are no peaks
+  in the distribution. Instead, the mode is marked by the longest vertical
+  line segment. But cdfs are much better at highlighting the tails of a
+  distribution. The reason is clear: the small counts a  he tails are obscured
+  by the axis on a histogram, but accumulate into visible stuff in the cdf.
 
 
-6.3.6    Data Maps
+6.3.6  Data Maps
 Maps use the spatial arrangement of regions to represent places, concepts, or
 things. We have all mastered skills for navigating the world through maps, skills
 which translate into understanding related visualizations.
-    Traditional data maps use color or shading to highlight properties of the
+  Traditional data maps use color or shading to highlight properties of the
 regions in the map. Figure 6.25 (left) colors each state according to whether
-they voted for Barack Obama (blue) or his opponent Mitt Romney (red) in the
+they voted for Barack Obama (blue) or his opponent Mi  Romney (red) in the
 2012 U.S. presidential election. The map makes clear the country’s political
 divisions. The northeast and west coasts are as solidly blue as the Midwest and
 south are red.
 
-
 [PAGE 204]
-188                                        CHAPTER 6. VISUALIZING DATA
+188  CHAPTER 6. VISUALIZING DATA
 
 
 
@@ -155,83 +152,81 @@ Figure 6.26: The periodic table maps the elements into logical groupings, re-
 flecting chemical properties. Source: http://sciencenotes.org
 
 
-    Maps are not limited to geographic regions. The most powerful map in the
+  Maps are not limited to geographic regions. The most powerful map in the
 history of scientific visualization is chemistry’s periodic table of the elements.
 Connected regions show where the metals and Nobel gases reside, as well as
 spots where undiscovered elements had to lie. The periodic table is a map with
 enough detail to be repeatedly referenced by working chemists, yet is easily
 understood by school children.
-    What gives the periodic table such power as a visualization?
+  What gives the periodic table such power as a visualization?
 
-      • The map has a story to tell: Maps are valuable when they encode infor-
-        mation worth referencing or assimilating. The periodic table is the right
-        visualization of the elements because of the structure of electron shells,
-        and their importance on chemical properties and bonding. The map bears
-        repeated scrutiny because it has important things to tell us.
-        Data maps are fascinating, because breaking variables down by region
-        so often leads to interesting stories. Regions on maps generally reflect
-        cultural, historical, economic, and linguistic continuities, so phenomena
-        deriving from any of these factors generally show themselves clearly on
-        data maps.
+  • The map has a story to tell: Maps are valuable when they encode infor-
+  mation worth referencing or assimilating. The periodic table is the right
+  visualization of the elements because of the structure of electron shells,
+  and their importance on chemical properties and bonding. The map bears
+  repeated scrutiny because it has importan  hings to tell us.
+  Data maps are fascinating, because breaking variables down by region
+  so often leads to interesting stories. Regions on maps generally reflect
+  cultural, historical, economic, and linguistic continuities, so phenomena
+  deriving from any of these factors generally show themselves clearly on
+  data maps.
 
-      • Regions are contiguous, and adjacency means something: The continu-
-        ity of regions in Figure 6.26 is reflected by its color scheme, grouping
-        elements sharing similar properties, like the alkali metals and the Nobel
-        gases. Two elements sitting next to each other usually means that they
-        share something important in common.
-
+  • Regions are contiguous, and adjacency means something: The continu-
+  ity of regions in Figure 6.26 is reflected by its color scheme, grouping
+  elements sharing similar properties, like the alkali metals and the Nobel
+  gases. Two elements sitting nex  o each other usually means tha  hey
+  share something important in common.
 
 [PAGE 205]
-6.4. GREAT VISUALIZATIONS                                                       189
+6.4. GREAT VISUALIZATIONS  189
 
-   • The squares are big enough to see: A critical decision in canonizing the
-     periodic table was the placement of the Lanthanide (elements 57–71) and
-     Actinide metals (elements 89–103). They are conventionally presented as
-     the bottom two rows, but logically belong within the body of the table in
-     the unlabeled green squares.
-      However, the conventional rendering avoids two problems. To do it “right,”
-      these elements would either be compressed into hopelessly thin slivers, or
-      else the table would need to become twice as wide to accommodate them.
+  • The squares are big enough to see: A critical decision in canonizing the
+  periodic table was the placement of the Lanthanide (elements 57–71) and
+  Actinide metals (elements 89–103). They are conventionally presented as
+  he bottom two rows, but logically belong within the body of the table in
+  he unlabeled green squares.
+  However, the conventional rendering avoids two problems. To do it “right,”
+  hese elements would either be compressed into hopelessly thin slivers, or
+  else the table would need to become twice as wide to accommodate them.
 
-   • It is not too faithful to reality: Improving reality for the sake of better
-     maps is a long and honorable tradition. Recall that the Mercator projec-
-     tion distorts the size of landmasses near the poles (yes, Greenland, I am
-     looking at you) in order to preserve their shape.
-      Cartograms are maps distorted such that regions reflect some underlying
-      variable, like population. Figure 6.25 (right) plots the electoral results of
-      2012 on a map where the area of each state is proportional to its popu-
-      lation/electoral votes. Only now does the magnitude of Obama’s victory
-      become clear: those giant red Midwestern states shrink down to an ap-
-      propriate size, yielding a map of more blue than red.
+  • It is no  oo faithful to reality: Improving reality for the sake of better
+  maps is a long and honorable tradition. Recall tha  he Mercator projec-
+  ion distorts the size of landmasses near the poles (yes, Greenland, I am
+  looking at you) in order to preserve their shape.
+  Cartograms are maps distorted such that regions reflect some underlying
+  variable, like population. Figure 6.25 (right) plots the electoral results of
+  2012 on a map where the area of each state is proportional to its popu-
+  lation/electoral votes. Only now does the magnitude of Obama’s victory
+  become clear: those giant red Midwestern states shrink down to an ap-
+  propriate size, yielding a map of more blue than red.
 
 
-6.4     Great Visualizations
+6.4  Great Visualizations
 Developing your own visualization aesthetic gives you a language to talk about
 what you like and what you don’t like. I now encourage you to apply your
-judgment to assess the merits and demerits of certain charts and graphs.
-    In this section, we will look at a select group of classic visualizations which
+judgmen  o assess the merits and demerits of certain charts and graphs.
+  In this section, we will look at a select group of classic visualizations which
 I consider great. There are a large number of terrible graphics I would love to
-contrast them against, but I was taught that it is not nice to make fun of people.
-    This is especially true when there are copyright restrictions over the use of
+contras  hem against, but I was taugh  hat it is not nice to make fun of people.
+  This is especially true when there are copyright restrictions over the use of
 such images in a book like this. However, I strongly encourage you to visit
 http://wtfviz.net/ to see a collection of startling charts and graphics. Many
 are quite amusing, for reasons you should now be able to articulate using the
 ideas in this chapter.
 
-6.4.1     Marey’s Train Schedule
+6.4.1  Marey’s Train Schedule
 Tufte points to E.J. Marey’s railroad schedule as a landmark in graphical design.
 It is shown in Figure 6.27. The hours of the day are represented on the x-axis.
 Indeed, this rectangular plot is really a cylinder cut at 6AM and laid down
 flat. The y-axis represents all the stations on the Paris to Lyon line. Each line
 represents the route of a particular train, reporting where it should be at each
 moment in time.
-    Normal train schedules are tables, with a column for each train, a row for
+  Normal train schedules are tables, with a column for each train, a row for
 each station, and entry (i, j) reporting the time train j arrives at station i. Such
-tables are useful to tell us what time to arrive to catch our train. But Marey’s
-
+tables are useful to tell us wha  ime to arrive to catch our train. But Marey’s
 
 [PAGE 206]
-190                                         CHAPTER 6. VISUALIZING DATA
+190  CHAPTER 6. VISUALIZING DATA
 
 
 
@@ -243,33 +238,32 @@ of time.
 design provides much more information. What else can you see here that you
 cannot with conventional time tables?
 
-      • How fast is the train moving? The slope of a line measures how steep it
-        is. The faster the train, the greater the absolute slope. Slower trains are
-        marked by flatter lines, because they take more time to cover the given
-        ground.
-        A special case here is identifying periods when the train is idling in the
-        station. At these times, the line is horizontal, indicating no movement
-        down the line.
+  • How fast is the train moving? The slope of a line measures how steep it
+  is. The faster the train, the greater the absolute slope. Slower trains are
+  marked by flatter lines, because they take more time to cover the given
+  ground.
+  A special case here is identifying periods when the train is idling in the
+  station. A  hese times, the line is horizontal, indicating no movement
+  down the line.
 
-      • When do trains pass each other? The direction of a train is given by the
-        slope of the associated line. Northbound trains have a positive slope, and
-        southbound trains a negative slope. Two trains pass each other at the
-        intersection points of two lines, letting passengers know when to look out
-        the window and wave.
+  • When do trains pass each other? The direction of a train is given by the
+  slope of the associated line. Northbound trains have a positive slope, and
+  southbound trains a negative slope. Two trains pass each other a  he
+  intersection points of two lines, letting passengers know when to look out
+  he window and wave.
 
-      • When is rush hour? There is a concentration of trains leaving both Paris
-        and Lyon around 7PM, which tells me that must have been the most
-        popular time to travel. The trip typically took around eleven hours, so
-        this must have been a sleeper train, where travelers would arrive at their
-        destination bright and early the next day.
+  • When is rush hour? There is a concentration of trains leaving both Paris
+  and Lyon around 7PM, which tells me that must have been the most
+  popular time to travel. The trip typically took around eleven hours, so
+  his must have been a sleeper train, where travelers would arrive a  heir
+  destination bright and early the next day.
 
-    The departure times for trains at a station are also there, of course. Each
+  The departure times for trains at a station are also there, of course. Each
 station is marked by a horizontal line, so look for the time when trains cross
 your station in the proper direction.
 
-
 [PAGE 207]
-6.4. GREAT VISUALIZATIONS                                                      191
+6.4. GREAT VISUALIZATIONS  191
 
 
 
@@ -279,31 +273,30 @@ the source of the epidemic.
 
 
 
-   My only quibble here is that it would have been even better with a lighter
+  My only quibble here is that it would have been even better with a lighter
 data grid. Never imprison your data!
 
 
 
 
-6.4.2    Snow’s Cholera Map
+6.4.2  Snow’s Cholera Map
 
 A particularly famous data map changed the course of medical history. Cholera
 was a terrible disease which killed large numbers of people in 19th-century cities.
 The plague would come suddenly and strike people dead, with the cause a
 mystery to the science of the day.
-   John Snow plotted cholera cases from an epidemic of 1854 on a street map
+  John Snow plotted cholera cases from an epidemic of 1854 on a street map
 of London, hoping to see a pattern. Each dot in Figure 6.28 represented a
 household struck with the disease. What do you see?
-    Snow noticed a cluster of the cases centered on Broad Street. Further, at the
-center of the cluster was a cross, denoting a well where the residents got their
+  Snow noticed a cluster of the cases centered on Broad Street. Further, a  he
+center of the cluster was a cross, denoting a well where the residents go  heir
 drinking water. The source of the epidemic was traced to the handle of a single
 water pump. They changed the handle, and suddenly people stopped getting
 sick. This proved that cholera was an infectious disease caused by contaminated
 water, and pointed the way towards preventing it.
 
-
 [PAGE 208]
-192                                         CHAPTER 6. VISUALIZING DATA
+192  CHAPTER 6. VISUALIZING DATA
 
 
 
@@ -311,7 +304,7 @@ water, and pointed the way towards preventing it.
 Figure 6.29: This weather year in review displays a clear story in over 2000
 numbers.
 
-6.4.3       New York’s Weather Year
+6.4.3  New York’s Weather Year
 It is almost worth enduring a New York winter to see a particular graphic which
 appears in The New York Times each January, summarizing the weather of the
 previous year. Figure 6.29 presents an independent rendition of the same data,
@@ -319,18 +312,18 @@ which captures why this chart is exciting. For every day of the year, we see
 the high and low temperature plotted on a graph, along with historical data to
 put it in context: the average daily high and low, as well as the highest/lowest
 temperatures ever recorded for that date.
-     What is so great about that? First, it shows 6 × 365 = 2190 numbers in a
+  What is so great abou  hat? First, it shows 6 × 365 = 2190 numbers in a
 coherent manner, which facilitates comparisons on the sine curve of the seasons:
-      • We can tell when there were hot and cold spells, and how long they lasted.
-      • We can tell what days had big swings in temperature, and when the ther-
-        mometer hardly moved at all.
-      • We can tell whether the weather was unusual this year. Was it an unusu-
-        ally hot or cold year, or both? When were record high/lows set, and when
-        did they get close to setting them?
-      This single graphic is rich, clear, and informative. Be inspired by it.
+  • We can tell when there were hot and cold spells, and how long they lasted.
+  • We can tell what days had big swings in temperature, and when the ther-
+  mometer hardly moved at all.
+  • We can tell whether the weather was unusual this year. Was it an unusu-
+  ally hot or cold year, or both? When were record high/lows set, and when
+  did they get close to setting them?
+  This single graphic is rich, clear, and informative. Be inspired by it.
 
 
-6.5        Reading Graphs
-What you see isn’t always what you get. I have seen many graphs brought to
+6.5  Reading Graphs
+What you see isn’t always what you get. I have seen many graphs brough  o
 me by my students over the years. Some have been amazing, and most others
-good enough to get the job done.
+good enough to ge  he job done.

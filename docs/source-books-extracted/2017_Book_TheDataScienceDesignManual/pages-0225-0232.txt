@@ -1,55 +1,54 @@
 [PAGE 225]
-7.2. A TAXONOMY OF MODELS                                                     209
+7.2. A TAXONOMY OF MODELS  209
 
-   • Rare events do not have probability zero: Any event that is possible must
-     have a greater than zero probability of occurrence. Discounting is a way
-     of evaluating the likelihood of unseen but possible events, and will be
-     discussed in Section 11.1.2.
+  • Rare events do not have probability zero: Any even  hat is possible must
+  have a greater than zero probability of occurrence. Discounting is a way
+  of evaluating the likelihood of unseen but possible events, and will be
+  discussed in Section 11.1.2.
 
-     Probabilities are a measure of humility about the accuracy of our model,
-and the uncertainty of a complex world. Models must be honest in what they
+  Probabilities are a measure of humility abou  he accuracy of our model,
+and the uncertainty of a complex world. Models must be honest in wha  hey
 do and don’t know.
-     There are certain advantages of deterministic models, however. First-principle
+  There are certain advantages of deterministic models, however. First-principle
 models often yield only one possible answer. Newton’s laws of motion will tell
 you exactly how long a mass takes to fall a given distance.
-     That deterministic models always return the same answer helps greatly in
+  That deterministic models always return the same answer helps greatly in
 debugging their implementation. This speaks to the need to optimize repeata-
 bility during model development. Fix the initial seed if you are using a random
-number generator, so you can rerun it and get the same answer. Build a re-
-gression test suite for your model, so you can confirm that the answers remain
+number generator, so you can rerun it and ge  he same answer. Build a re-
+gression test suite for your model, so you can confirm tha  he answers remain
 identical on a given input after program modifications.
 
-7.2.5    Flat vs. Hierarchical Models
+7.2.5  Flat vs. Hierarchical Models
 Interesting problems often exist on several different levels, each of which may
 require independent submodels. Predicting the future price for a particular
 stock really should involve submodels for analyzing such separate issues as (a)
 the general state of the economy, (b) the company’s balance sheet, and (c) the
 performance of other companies in its industrial sector.
-    Imposing a hierarchical structure on a model permits it to be built and
+  Imposing a hierarchical structure on a model permits i  o be built and
 evaluated in a logical and transparent way, instead of as a black box. Certain
 subproblems lend themselves to theory-based, first-principle models, which can
 then be used as features in a general data-driven model. Explicitly hierarchical
 models are descriptive: one can trace a final decision back to the appropriate
 top-level subproblem, and report how strongly it contributed to making the
 observed result.
-    The first step to build a hierarchical model is explicitly decomposing our
+  The first step to build a hierarchical model is explicitly decomposing our
 problem into subproblems. Typically these represent mechanisms governing the
 underlying process being modeled. What should the model depend on? If data
-and resources exist to make a principled submodel for each piece, great! If
+and resources exis  o make a principled submodel for each piece, great! If
 not, it is OK to leave it as a null model or baseline, and explicitly describe the
 omission when documenting the results.
-    Deep learning models can be thought of as being both flat and hierarchical,
-at the same time. They are typically trained on large sets of unwashed data, so
+  Deep learning models can be thought of as being both flat and hierarchical,
+a  he same time. They are typically trained on large sets of unwashed data, so
 there is no explicit definition of subproblems to guide the subprocess. Looked
 at as a whole, the network does only one thing. But because they are built from
 multiple nested layers (the deep in deep learning), these models presume that
 there are complex features there to be learned from the lower level inputs.
-    I am always reluctant to believe that machine learning models prove better
+  I am always reluctan  o believe that machine learning models prove better
 than me at inferring the basic organizing principles in a domain that I un-
 
-
 [PAGE 226]
-210                                CHAPTER 7. MATHEMATICAL MODELS
+210  CHAPTER 7. MATHEMATICAL MODELS
 
 derstand. Even when employing deep learning, it pays to sketch out a rough
 hierarchical structure that likely exists for your network to find. For example,
@@ -60,137 +59,135 @@ it. Do you see evidence that your network is making the right decisions for the
 right reasons?
 
 
-7.3       Baseline Models
-A wise man once observed that a broken clock is right twice a day. As modelers
+7.3  Baseline Models
+A wise man once observed that a broken clock is righ  wice a day. As modelers
 we strive to be better than this, but proving that we are requires some level of
 rigorous evaluation.
-    The first step to assess the complexity of your task involves building baseline
+  The first step to assess the complexity of your task involves building baseline
 models: the simplest reasonable models that produce answers we can compare
 against. More sophisticated models should do better than baseline models, but
-verifying that they really do and, if so by how much, puts its performance into
+verifying tha  hey really do and, if so by how much, puts its performance into
 the proper context.
-    Certain forecasting tasks are inherently harder than others. A simple base-
+  Certain forecasting tasks are inherently harder than others. A simple base-
 line (“yes”) has proven very accurate in predicting whether the sun will rise
 tomorrow. By contrast, you could get rich predicting whether the stock mar-
 ket will go up or down 51% of the time. Only after you decisively beat your
 baselines can your models really be deemed effective.
 
-7.3.1      Baseline Models for Classification
+7.3.1  Baseline Models for Classification
 There are two common tasks for data science models: classification and value
 prediction. In classification tasks, we are given a small set of possible labels
 for any given item, like (spam or not spam), (man or woman), or (bicycle, car,
 or truck). We seek a system that will generate a label accurately describing a
 particular instance of an email, person, or vehicle.
-    Representative baseline models for classification include:
+  Representative baseline models for classification include:
 
-      • Uniform or random selection among labels: If you have absolutely no
-        prior distribution on the objects, you might as well make an arbitrary
-        selection using the broken watch method. Comparing your stock market
-        prediction model against random coin flips will go a long way to showing
-        how hard the problem is.
-        I think of such a blind classifier as the monkey, because it is like asking
-        your pet to make the decision for you. In a prediction problem with twenty
-        possible labels or classes, doing substantially better than 5% is the first
-        evidence that you have some insight into the problem. You first have to
-        show me that you can beat the monkey before I start to trust you.
-      • The most common label appearing in the training data: A large training
-        set usually provides some notion of a prior distribution on the classes.
-
+  • Uniform or random selection among labels: If you have absolutely no
+  prior distribution on the objects, you might as well make an arbitrary
+  selection using the broken watch method. Comparing your stock market
+  prediction model against random coin flips will go a long way to showing
+  how hard the problem is.
+  I think of such a blind classifier as the monkey, because it is like asking
+  your pe  o make the decision for you. In a prediction problem with twenty
+  possible labels or classes, doing substantially better than 5% is the first
+  evidence that you have some insight into the problem. You first have to
+  show me that you can bea  he monkey before I star  o trust you.
+  • The most common label appearing in the training data: A large training
+  set usually provides some notion of a prior distribution on the classes.
 
 [PAGE 227]
-7.3. BASELINE MODELS                                                        211
+7.3. BASELINE MODELS  211
 
-    Selecting the most frequent label is better than selecting them uniformly
-    or randomly. This is the theory behind the sun-will-rise-tomorrow baseline
-    model.
+  Selecting the most frequent label is better than selecting them uniformly
+  or randomly. This is the theory behind the sun-will-rise-tomorrow baseline
+  model.
 
 
   • The most accurate single-feature model: Powerful models strive to exploit
-    all the useful features present in a given data set. But it is valuable to
-    know what the best single feature can do. Building the best classifier on
-    a single numerical feature x is easy: we are declaring that the item is in
-    class 1 if x ≥ t, and class 2 if otherwise. To find the best threshold t,
-    we can test all n possible thresholds of the form ti = xi + , where xi is
-    the value of the feature in the ith of n training instances. Then select the
-    threshold which yields the most accurate classifier on your training data.
+  all the useful features present in a given data set. But it is valuable to
+  know wha  he best single feature can do. Building the best classifier on
+  a single numerical feature x is easy: we are declaring tha  he item is in
+  class 1 if x ≥ t, and class 2 if otherwise. To find the bes  hreshold t,
+  we can test all n possible thresholds of the form ti = xi + , where xi is
+  he value of the feature in the ith of n training instances. Then selec  he
+  hreshold which yields the most accurate classifier on your training data.
 
-    Occam’s razor deems the simplest model to be best. Only when your
-    complicated model beats all single-factor models does it start to be inter-
-    esting.
+  Occam’s razor deems the simplest model to be best. Only when your
+  complicated model beats all single-factor models does it star  o be inter-
+  esting.
 
 
-  • Somebody else’s model: Often we are not the first person to attempt a
-    particular task. Your company may have a legacy model that you are
-    charged with updating or revising. Perhaps a close variant of the problem
-    has been discussed in an academic paper, and maybe they even released
-    their code on the web for you to experiment with.
+  • Somebody else’s model: Often we are no  he first person to attempt a
+  particular task. Your company may have a legacy model that you are
+  charged with updating or revising. Perhaps a close variant of the problem
+  has been discussed in an academic paper, and maybe they even released
+  heir code on the web for you to experiment with.
 
-    One of two things can happen when you compare your model against
-    someone else’s work: either you beat them or you don’t. If you beat
-    them, you now have something worth bragging about. If you don’t, it is
-    a chance to learn and improve. Why didn’t you win? The fact that you
-    lost gives you certainty that your model can be improved, at least to the
-    level of the other guy’s model.
+  One of two things can happen when you compare your model against
+  someone else’s work: either you bea  hem or you don’t. If you beat
+  hem, you now have something worth bragging about. If you don’t, it is
+  a chance to learn and improve. Why didn’t you win? The fac  hat you
+  lost gives you certainty that your model can be improved, at leas  o the
+  level of the other guy’s model.
 
 
   • Clairvoyance: There are circumstances when even the best possible model
-    cannot theoretically reach 100% accuracy. Suppose that two data records
-    are exactly the same in feature space, but with contradictory labels. There
-    is no deterministic classifier that could ever get both of these problems
-    right, so we’re doomed to less than perfect performance. But the tighter
-    upper bound from an optimally clairvoyant predictor might convince you
-    that your baseline model is better than you thought.
+  canno  heoretically reach 100% accuracy. Suppose tha  wo data records
+  are exactly the same in feature space, but with contradictory labels. There
+  is no deterministic classifier that could ever get both of these problems
+  right, so we’re doomed to less than perfect performance. Bu  he tighter
+  upper bound from an optimally clairvoyant predictor might convince you
+  hat your baseline model is better than you thought.
 
-    The need for better upper bounds often arises when your training data is
-    the result of a human annotation process, and multiple annotators evaluate
-    the same instances. We get inherent contradictions whenever two anno-
-    tators disagree with each other. I’ve worked on problems where 86.6%
-    correct was the highest possible score. This lowers expectations. A good
-    bit of life advice is to expect little from your fellow man, and realize you
-    will have to make do with a lot less than that.
-
+  The need for better upper bounds often arises when your training data is
+  he result of a human annotation process, and multiple annotators evaluate
+  he same instances. We get inherent contradictions whenever two anno-
+  ators disagree with each other. I’ve worked on problems where 86.6%
+  correct was the highest possible score. This lowers expectations. A good
+  bit of life advice is to expect little from your fellow man, and realize you
+  will have to make do with a lot less than that.
 
 [PAGE 228]
-212                                    CHAPTER 7. MATHEMATICAL MODELS
+212  CHAPTER 7. MATHEMATICAL MODELS
 
-7.3.2       Baseline Models for Value Prediction
+7.3.2  Baseline Models for Value Prediction
 In value prediction problems, we are given a collection of feature-value pairs
 (fi , vi ) to use to train a function F such that F (vi ) = vi . Baseline models for
 value prediction problems follow from similar techniques to what were proposed
 for classification, like:
 
-      • Mean or median: Just ignore the features, so you can always output
-        the consensus value of the target. This proves to be quite an informative
-        baseline, because if you can’t substantially beat always guessing the mean,
-        either you have the wrong features or are working on a hopeless task.
-      • Linear regression: We will thoroughly cover linear regression in Section
-        9.1. But for now, it suffices to understand that this powerful but simple-to-
-        use technique builds the best possible linear function for value prediction
-        problems. This baseline enables you to better judge the performance of
-        non-linear models. If they do not perform substantially better than the
-        linear classifier, they are probably not worth the effort.
-      • Value of the previous point in time: Time series forecasting is a common
-        task, where we are charged with predicting the value f (tn , x) at time
-        tn given feature set x and the observed values f 0 (ti ) for 1 ≤ i < n.
-        But today’s weather is a good guess for whether it will rain tomorrow.
-        Similarly, the value of the previous observed value f 0 (tn−1 ) is a reasonable
-        forecast for time f (tn ). It is often surprisingly difficult to beat this baseline
-        in practice.
+  • Mean or median: Just ignore the features, so you can always output
+  he consensus value of the target. This proves to be quite an informative
+  baseline, because if you can’t substantially beat always guessing the mean,
+  either you have the wrong features or are working on a hopeless task.
+  • Linear regression: We will thoroughly cover linear regression in Section
+  9.1. But for now, it suffices to understand tha  his powerful but simple-to-
+  use technique builds the best possible linear function for value prediction
+  problems. This baseline enables you to better judge the performance of
+  non-linear models. If they do not perform substantially better than the
+  linear classifier, they are probably not worth the effort.
+  • Value of the previous point in time: Time series forecasting is a common
+  ask, where we are charged with predicting the value f (tn , x) a  ime
+  n given feature set x and the observed values f 0 (ti ) for 1 ≤ i < n.
+  Bu  oday’s weather is a good guess for whether it will rain tomorrow.
+  Similarly, the value of the previous observed value f 0 (tn−1 ) is a reasonable
+  forecast for time f (tn ). It is often surprisingly difficul  o bea  his baseline
+  in practice.
 
-   Baseline models must be fair: they should be simple but not stupid. You
-want to present a target that you hope or expect to beat, but not a sitting
+  Baseline models must be fair: they should be simple but not stupid. You
+wan  o present a targe  hat you hope or expec  o beat, but not a sitting
 duck. You should feel relieved when you beat your baseline, but not boastful or
 smirking.
 
 
-7.4        Evaluating Models
+7.4  Evaluating Models
 Congratulations! You have built a predictive model for classification or value
 prediction. Now, how good is it?
-    This innocent-looking question does not have a simple answer. We will
-detail the key technical issues in the sections below. But the informal sniff test
+  This innocent-looking question does not have a simple answer. We will
+detail the key technical issues in the sections below. Bu  he informal sniff test
 is perhaps the most important criteria for evaluating a model. Do you really
 believe that it is doing a good job on your training and testing instances?
-    The formal evaluations that will be detailed below reduce the performance
+  The formal evaluations that will be detailed below reduce the performance
 of a model down to a few summary statistics, aggregated over many instances.
 But many sins in a model can be hidden when you only interact with these
 aggregate scores. You have no way of knowing whether there are bugs in your
@@ -198,50 +195,49 @@ implementation or data normalization, resulting in poorer performance than it
 should have. Perhaps you intermingled your training and test data, yielding
 much better scores on your testbed than you deserve.
 
-
 [PAGE 229]
-7.4. EVALUATING MODELS                                                           213
+7.4. EVALUATING MODELS  213
 
-                                           Predicted Class
-                                    Yes                    No
-        Actual        Yes   True Positives (TP) False Negatives (FN)
-        Class         No    False Positives (FP) True Negatives (TN)
+  Predicted Class
+  Yes  No
+  Actual  Yes  True Positives (TP) False Negatives (FN)
+  Class  No  False Positives (FP) True Negatives (TN)
 
 Figure 7.2: The confusion matrix for binary classifiers, defining different classes
 of correct and erroneous predictions.
 
 
 
-    To really know what is happening, you need to do a sniff test. My personal
+  To really know what is happening, you need to do a sniff test. My personal
 sniff test involves looking carefully at a few example instances where the model
 got it right, and a few where it got it wrong. The goal is to make sure that
-I understand why the model got the results that it did. Ideally these will be
+I understand why the model go  he results that it did. Ideally these will be
 records whose “names” you understand, instances where you have some intuition
-about what the right answers should be as a result of exploratory data analysis
+about wha  he right answers should be as a result of exploratory data analysis
 or familiarity with the domain.
 
- Take-Home Lesson: Too many data scientists only care about the evaluation
+ Take-Home Lesson: Too many data scientists only care abou  he evaluation
  statistics of their models. But good scientists have an understanding of whether
  the errors they are making are defensible, serious, or irrelevant.
 
-    Another issue is your degree of surprise at the evaluated accuracy of the
+  Another issue is your degree of surprise a  he evaluated accuracy of the
 model. Is it performing better or worse than you expected? How accurate do
-you think you would be at the given task, if you had to use human judgment.
-    A related question is establishing a sense of how valuable it would be if the
+you think you would be a  he given task, if you had to use human judgment.
+  A related question is establishing a sense of how valuable it would be if the
 model performed just a little better. An NLP task that classifies words correctly
 with 95% accuracy makes a mistake roughly once every two to three sentences.
 Is this good enough? The better its current performance is, the harder it will
 be to make further improvements.
-    But the best way to assess models involves out-of-sample predictions, results
-on data that you never saw (or even better, did not exist) when you built the
+  Bu  he best way to assess models involves out-of-sample predictions, results
+on data that you never saw (or even better, did not exist) when you buil  he
 model. Good performance on the data that you trained models on is very
 suspect, because models can easily be overfit. Out of sample predictions are
-the key to being honest, provided you have enough data and time to test them.
+the key to being honest, provided you have enough data and time to tes  hem.
 This is why I had my Quant Shop students build models to make predictions of
 future events, and then forced them to watch and see whether they were right
 or not.
 
-7.4.1     Evaluating Classifiers
+7.4.1  Evaluating Classifiers
 Evaluating a classifier means measuring how accurately our predicted labels
 match the gold standard labels in the evaluation set. For the common case of
 two distinct labels or classes (binary classification), we typically call the smaller
@@ -249,9 +245,8 @@ and more interesting of the two classes as positive and the larger/other class a
 negative. In a spam classification problem, the spam would typically be positive
 and the ham (non-spam) would be negative. This labeling aims to ensure that
 
-
 [PAGE 230]
-214                                 CHAPTER 7. MATHEMATICAL MODELS
+214  CHAPTER 7. MATHEMATICAL MODELS
 
 
 
@@ -262,93 +257,91 @@ were classified correctly (TP and TN) and which ones were not (FN and FP).
 
 
 identifying the positives is at least as hard as identifying the negatives, although
-often the test instances are selected so that the classes are of equal cardinality.
-    There are four possible results of what the classification model could do
+often the test instances are selected so tha  he classes are of equal cardinality.
+  There are four possible results of wha  he classification model could do
 on any given instance, which defines the confusion matrix or contingency table
 shown in Figure 7.2:
 
-      • True Positives (TP): Here our classifier labels a positive item as positive,
-        resulting in a win for the classifier.
-      • True Negatives (TN): Here the classifier correctly determines that a mem-
-        ber of the negative class deserves a negative label. Another win.
-      • False Positives (FP): The classifier mistakenly calls a negative item as a
-        positive, resulting in a “type I” classification error.
-      • False Negatives (FN): The classifier mistakenly declares a positive item
-        as negative, resulting in a “type II” classification error.
+  • True Positives (TP): Here our classifier labels a positive item as positive,
+  resulting in a win for the classifier.
+  • True Negatives (TN): Here the classifier correctly determines that a mem-
+  ber of the negative class deserves a negative label. Another win.
+  • False Positives (FP): The classifier mistakenly calls a negative item as a
+  positive, resulting in a “type I” classification error.
+  • False Negatives (FN): The classifier mistakenly declares a positive item
+  as negative, resulting in a “type II” classification error.
 
-    Figure 7.3 illustrates where these result classes fall in separating two distri-
+  Figure 7.3 illustrates where these result classes fall in separating two distri-
 butions (men and women), where the decision variable is height as measured
 in centimeters. The classifier under evaluation labels everyone of height ≥ 168
-centimeters as male. The purple regions represent the intersection of both male
-and female. These tails represent the incorrectly classified elements.
+centimeters as male. The purple regions represen  he intersection of both male
+and female. These tails represen  he incorrectly classified elements.
 
 Accuracy, Precision, Recall, and F-Score
 There are several different evaluation statistics which can be computed from the
 true/false positive/negative counts detailed above. The reason we need so many
-statistics is that we must defend our classifier against two baseline opponents,
+statistics is that we must defend our classifier agains  wo baseline opponents,
 the sharp and the monkey.
 
-
 [PAGE 231]
-7.4. EVALUATING MODELS                                                          215
+7.4. EVALUATING MODELS  215
 
-    The sharp is the opponent who knows what evaluation system we are using,
+  The sharp is the opponent who knows what evaluation system we are using,
 and picks the baseline model which will do best according to it. The sharp will
 try to make the evaluation statistic look bad, by achieving a high score with a
 useless classifier. That might mean declaring all items positive, or perhaps all
 negative.
-    In contrast, the monkey randomly guesses on each instance. To interpret our
-model’s performance, it is important to establish by how much it beats both
+  In contrast, the monkey randomly guesses on each instance. To interpret our
+model’s performance, it is importan  o establish by how much it beats both
 the sharp and the monkey.
-    The first statistic measures the accuracy of classifier, the ratio of the number
+  The first statistic measures the accuracy of classifier, the ratio of the number
 of correct predictions over total predictions. Thus:
-                                         TP + TN
-                       accuracy =
-                                    TP + TN + FN + FP
+  TP + TN
+  accuracy =
+  TP + TN + FN + FP
 By multiplying such fractions by 100, we can get a percentage accuracy score.
-    Accuracy is a sensible number which is relatively easy to explain, so it is
+  Accuracy is a sensible number which is relatively easy to explain, so it is
 worth providing in any evaluation environment. How accurate is the monkey,
 when half of the instances are positive and half negative? The monkey would
 be expected to achieve an accuracy of 50% by random guessing. The same
 accuracy of 50% would be achieved by the sharp, by always guessing positive,
 or (equivalently) always guessing negative. The sharp would get a different half
 of the instances correct in each case.
-    Still, accuracy alone has limitations as an evaluation metric, particularly
+  Still, accuracy alone has limitations as an evaluation metric, particularly
 when the positive class is much smaller than the negative class. Consider the
 development of a classifier to diagnose whether a patient has cancer, where
 the positive class has the disease (i.e. tests positive) and the negative class is
-healthy. The prior distribution is that the vast majority of people are healthy,
+healthy. The prior distribution is tha  he vast majority of people are healthy,
 so
-                                    |positive|           1
-                        p=                            
-                             |positive| + |negative|     2
-    The expected accuracy of a fair-coin monkey would still be 0.5: it should get
-an average of half of the positives and half the negatives right. But the sharp
+  |positive|  1
+  p=  
+  |positive| + |negative|  2
+  The expected accuracy of a fair-coin monkey would still be 0.5: it should get
+an average of half of the positives and half the negatives right. Bu  he sharp
 would declare everyone to be healthy, achieving an accuracy of 1 − p. Suppose
-that only 5% of the test takers really had the disease. The sharp could brag
+that only 5% of the tes  akers really had the disease. The sharp could brag
 about her accuracy of 95%, while simultaneously dooming all members of the
 diseased class to an early death.
-    Thus we need evaluation metrics that are more sensitive to getting the pos-
+  Thus we need evaluation metrics that are more sensitive to getting the pos-
 itive class right. Precision measures how often this classifier is correct when it
 dares to say positive:
-                                             TP
-                             precision =
-                                         (T P + F P )
-   Achieving high precision is impossible for either a sharp or a monkey, because
+  TP
+  precision =
+  (T P + F P )
+  Achieving high precision is impossible for either a sharp or a monkey, because
 the fraction of positives (p = 0.05) is so low. If the classifier issues too many
 positive labels, it is doomed to low precision because so many bullets miss
 their mark, resulting in many false positives. But if the classifier is stingy with
 positive labels, very few of them are likely to connect with the rare positive
 
-
 [PAGE 232]
-216                                 CHAPTER 7. MATHEMATICAL MODELS
+216  CHAPTER 7. MATHEMATICAL MODELS
 
-                       Monkey                                   Balanced Classifier
-          predicted           class                           predicted          class
-             yes               no                                yes              no
-  yes       (pn)q          (pn)(1 − q)           yes            (pn)q       (pn)(1 − q)
-  no     ((1 − p)n)q    ((1 − p)n)(1 − q)        no       ((1 − p)n)(1 − q) ((1 − p)n)q
+  Monkey  Balanced Classifier
+  predicted  class  predicted  class
+  yes  no  yes  no
+  yes  (pn)q  (pn)(1 − q)  yes  (pn)q  (pn)(1 − q)
+  no  ((1 − p)n)q  ((1 − p)n)(1 − q)  no  ((1 − p)n)(1 − q) ((1 − p)n)q
 
 Figure 7.4: The expected performance of a monkey classifier on n instances,
 where p · n are positive and (1 − p) · n are negative. The monkey guesses positive
@@ -356,12 +349,12 @@ with probability q (left). Also, the expected performance of a balanced classifi
 which somehow correctly classifies members of each class with probability q
 (right).
 
-                Monkey              Sharp                 Balanced Classifier
-     q       0.05   0.5         0.0    1.0      0.5       0.75   0.9     0.99    1.0
- accuracy    0.905 0.5          0.95 0.05       0.5       0.75   0.9     0.99    1.
- precision   0.05   0.05        —      0.05     0.05      0.136 0.321 0.839      1.
-   recall    0.05   0.5         0.     1.       0.5       0.75   0.9     0.99    1.
-  F score    0.05   0.091       —      0.095    0.091     0.231 0.474 0.908      1.
+  Monkey  Sharp  Balanced Classifier
+  q  0.05  0.5  0.0  1.0  0.5  0.75  0.9  0.99  1.0
+ accuracy  0.905 0.5  0.95 0.05  0.5  0.75  0.9  0.99  1.
+ precision  0.05  0.05  —  0.05  0.05  0.136 0.321 0.839  1.
+  recall  0.05  0.5  0.  1.  0.5  0.75  0.9  0.99  1.
+  F score  0.05  0.091  —  0.095  0.091  0.231 0.474 0.908  1.
 
 Figure 7.5: Performance of several classifiers, under different performance mea-
 sures.
@@ -369,24 +362,24 @@ sures.
 instances, so the classifier achieves low true positives. These baseline classifiers
 achieve precision proportional to the positive class probability p = 0.05, because
 they are flying blind.
-    In the cancer diagnosis case, we might be more ready to tolerate false posi-
+  In the cancer diagnosis case, we might be more ready to tolerate false posi-
 tives (errors where we scare a healthy person with a wrong diagnosis) than false
 negatives (errors where we kill a sick patient by misdiagnosing their illness).
 Recall measures how often you prove right on all positive instances:
-                                               TP
-                                recall =
-                                           (T P + F N )
-   A high recall implies that the classifier has few false negatives. The easiest
+  TP
+  recall =
+  (T P + F N )
+  A high recall implies tha  he classifier has few false negatives. The easiest
 way to achieve this declares that everyone has cancer, as done by a sharp always
 answering yes. This classifier has high recall but low precision: 95% of the test
-takers will receive an unnecessary scare. There is an inherent trade-off between
+takers will receive an unnecessary scare. There is an inheren  rade-off between
 precision and recall when building classifiers: the braver your predictions are,
 the less likely they are to be right.
-   But people are hard-wired to want a single measurement describing the
+  But people are hard-wired to want a single measurement describing the
 performance of their system. The F-score (or sometimes F1-score) is such a
 combination, returning the harmonic mean of precision and recall:
-                                     precision · recall
-                            F =2·
-                                     precision + recall
-   F-score is a very tough measure to beat. The harmonic mean is always less
+  precision · recall
+  F =2·
+  precision + recall
+  F-score is a very tough measure to beat. The harmonic mean is always less
 than or equal to the arithmetic mean, and the lower number has a dispropor-

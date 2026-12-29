@@ -1,5 +1,5 @@
 [PAGE 57]
-40                         CHAPTER 2. MATHEMATICAL PRELIMINARIES
+40  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
  Take-Home Lesson: Report both the mean and standard deviation to charac-
  terize your distribution, written as µ ± σ.
@@ -7,127 +7,125 @@
 
 
 
-2.3        Correlation Analysis
+2.3  Correlation Analysis
 Suppose we are given two variables x and y, represented by a sample of n points
 of the form (xi , yi ), for 1 ≤ i ≤ n. We say that x and y are correlated when the
 value of x has some predictive power on the value of y.
-    The correlation coefficient r(X, Y ) is a statistic that measures the degree
+  The correlation coefficient r(X, Y ) is a statistic that measures the degree
 to which Y is a function of X, and vice versa. The value of the correlation
 coefficient ranges from −1 to 1, where 1 means fully correlated and 0 implies
-no relation, or independent variables. Negative correlations imply that the
+no relation, or independent variables. Negative correlations imply tha  he
 variables are anti-correlated, meaning that when X goes up, Y goes down.
-    Perfectly anti-correlated variables have a correlation of −1. Note that nega-
+  Perfectly anti-correlated variables have a correlation of −1. Note that nega-
 tive correlations are just as good for predictive purposes as positive ones. That
 you are less likely to be unemployed the more education you have is an example
 of a negative correlation, so the level of education can indeed help predict job
 status. Correlations around 0 are useless for forecasting.
-    Observed correlations drives many of the predictive models we build in data
+  Observed correlations drives many of the predictive models we build in data
 science. Representative strengths of correlations include:
 
-     • Are taller people more likely to remain lean? The observed correlation
-       between height and BMI is r = −0.711, so height is indeed negatively
-       correlated with body mass index (BMI).3
+  • Are taller people more likely to remain lean? The observed correlation
+  between height and BMI is r = −0.711, so height is indeed negatively
+  correlated with body mass index (BMI).3
 
-     • Do standardized tests predict the performance of students in college? The
-       observed correlation between SAT scores and freshmen GPA is r = 0.47,
-       so yes, there is some degree of predictive power. But social economic
-       status is just as strongly correlated with SAT scores (r = 0.42).4
+  • Do standardized tests predic  he performance of students in college? The
+  observed correlation between SAT scores and freshmen GPA is r = 0.47,
+  so yes, there is some degree of predictive power. But social economic
+  status is just as strongly correlated with SAT scores (r = 0.42).4
 
-     • Does financial status affect health? The observed correlation between
-       household income and the prevalence of coronary artery disease is r =
-       −0.717, so there is a strong negative correlation. So yes, the wealthier
-       you are, the lower your risk of having a heart attack.5
+  • Does financial status affect health? The observed correlation between
+  household income and the prevalence of coronary artery disease is r =
+  −0.717, so there is a strong negative correlation. So yes, the wealthier
+  you are, the lower your risk of having a heart attack.5
 
-     • Does smoking affect health? The observed correlation between a group’s
-       propensity to smoke and their mortality rate is r = 0.716, so for G-d’s
-       sake, don’t smoke.6
-     3 https://onlinecourses.science.psu.edu/stat500/node/60
-   4 https://research.collegeboard.org/sites/default/files/publications/2012/9/
+  • Does smoking affect health? The observed correlation between a group’s
+  propensity to smoke and their mortality rate is r = 0.716, so for G-d’s
+  sake, don’t smoke.6
+  3 https://onlinecourses.science.psu.edu/stat500/node/60
+  4 https://research.collegeboard.org/sites/default/files/publications/2012/9/
 
 researchreport-2009-1-socioeconomic-status-sat-freshman-gpa-analysis-data.pdf
-   5 http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3457990/.
-   6 http://lib.stat.cmu.edu/DASL/Stories/SmokingandCancer.html.
-
+  5 http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3457990/.
+  6 http://lib.stat.cmu.edu/DASL/Stories/SmokingandCancer.html.
 
 [PAGE 58]
-2.3. CORRELATION ANALYSIS                                                         41
+2.3. CORRELATION ANALYSIS  41
 
-   • Do violent video games increase aggressive behavior? The observed cor-
-     relation between play and violence is r = 0.19, so there is a weak but
-     significant correlation.7
+  • Do violent video games increase aggressive behavior? The observed cor-
+  relation between play and violence is r = 0.19, so there is a weak but
+  significant correlation.7
 
-   This section will introduce the primary measurements of correlation. Fur-
+  This section will introduce the primary measurements of correlation. Fur-
 ther, we study how to appropriately determine the strength and power of any
 observed correlation, to help us understand when the connections between vari-
 ables are real.
 
-2.3.1     Correlation Coefficients: Pearson and Spearman Rank
+2.3.1  Correlation Coefficients: Pearson and Spearman Rank
 In fact, there are two primary statistics used to measure correlation. Mercifully,
 both operate on the same −1 to 1 scale, although they measure somewhat
-different things. These different statistics are appropriate in different situations,
+differen  hings. These different statistics are appropriate in different situations,
 so you should be aware of both of them.
 
 The Pearson Correlation Coefficient
 The more prominent of the two statistics is Pearson correlation, defined as
-                     Pn
-                        i=1 (Xi − X̄)(Yi − Ȳ )           Cov(X, Y )
-           r = qP                  qP                   =
-                   n             2     n              2   σ(X)σ(Y )
-                   i=1 (Xi − X̄)       i=1 (Yi − Ȳ )
+  Pn
+  i=1 (Xi − X̄)(Yi − Ȳ )  Cov(X, Y )
+  r = qP  qP  =
+  n  2  n  2  σ(X)σ(Y )
+  i=1 (Xi − X̄)  i=1 (Yi − Ȳ )
 
 
-    Let’s parse this equation. Suppose X and Y are strongly correlated. Then
-we would expect that when xi is greater than the mean X̄, then yi should be
+  Let’s parse this equation. Suppose X and Y are strongly correlated. Then
+we would expec  hat when xi is greater than the mean X̄, then yi should be
 bigger than its mean Ȳ . When xi is lower than its mean, yi should follow. Now
-look at the numerator. The sign of each term is positive when both values are
+look a  he numerator. The sign of each term is positive when both values are
 above (1 × 1) or below (−1 × −1) their respective means. The sign of each term
 is negative ((−1 × 1) or (1 × −1)) if they move in opposite directions, suggesting
 negative correlation. If X and Y were uncorrelated, then positive and negative
 terms should occur with equal frequency, offsetting each other and driving the
 value to zero.
-    The numerator’s operation determining the sign of the correlation is so useful
+  The numerator’s operation determining the sign of the correlation is so useful
 that we give it a name, covariance, computed:
-                                      n
-                                      X
-                       Cov(X, Y ) =         (Xi − X̄)(Yi − Ȳ ).
-                                      i=1
+  n
+  X
+  Cov(X, Y ) =  (Xi − X̄)(Yi − Ȳ ).
+  i=1
 
 Remember covariance: we will see it again in Section 8.2.3.
-    The denominator of the Pearson formula reflects the amount of variance in
+  The denominator of the Pearson formula reflects the amount of variance in
 the two variables, as measured by their standard deviations. The covariance
 between X and Y potentially increases with the variance of these variables, and
-this denominator is the magic amount to divide it by to bring correlation to a
+this denominator is the magic amoun  o divide it by to bring correlation to a
 −1 to 1 scale.
-   7 http://webspace.pugetsound.edu/facultypages/cjones/chidev/Paper/Articles/
+  7 http://webspace.pugetsound.edu/facultypages/cjones/chidev/Paper/Articles/
 
 Anderson-Aggression.pdf.
 
-
 [PAGE 59]
-42                        CHAPTER 2. MATHEMATICAL PRELIMINARIES
+42  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
-                                Spearman coefficient = -0.27
-                                 Pearson coefficient = -0.17
-                   3.0
-
-
-                   2.5
+  Spearman coefficient = -0.27
+  Pearson coefficient = -0.17
+  3.0
 
 
-                   2.0
+  2.5
 
 
-                   1.5
+  2.0
 
 
-                   1.0
+  1.5
 
 
-                   0.5
+  1.0
 
 
-                   0.0
-                     −3    −2       −1       0        1        2   3
+  0.5
+
+
+  0.0
+  −3  −2  −1  0  1  2  3
 
 
 
@@ -138,232 +136,228 @@ should be easily fitted despite weak correlations.
 
 The Spearman Rank Correlation Coefficient
 The Pearson correlation coefficient defines the degree to which a linear predictor
-of the form y = m·x+b can fit the observed data. This generally does a good job
+of the form y = m·x+b can fi  he observed data. This generally does a good job
 measuring the similarity between the variables, but it is possible to construct
 pathological examples where the correlation coefficient between X and Y is zero,
 yet Y is completely dependent on (and hence perfectly predictable from) X.
-    Consider points of the form (x, |x|), where x is uniformly (or symmetrically)
+  Consider points of the form (x, |x|), where x is uniformly (or symmetrically)
 sampled from the interval [−1, 1] as shown in Figure 2.6. The correlation will
 be zero because for every point (x, x) there will be an offsetting point (−x, x),
 yet y = |x| is a perfect predictor. Pearson correlation measures how well the
 best linear predictors can work, but says nothing about weirder functions like
 absolute value.
-    The Spearman rank correlation coefficient essentially counts the number of
+  The Spearman rank correlation coefficient essentially counts the number of
 pairs of input points which are out of order. Suppose that our data set contains
 points (x1 , y1 ) and (x2 , y2 ) where x1 < x2 and y1 < y2 . This is a vote that
 the values are positively correlated, whereas the vote would be for a negative
 correlation if y2 < y1 .
-    Summing up over all pairs of points and normalizing properly gives us Spear-
+  Summing up over all pairs of points and normalizing properly gives us Spear-
 man rank correlation. Let rank(xi ) be the rank position of xi in sorted order
 among all xi , so the rank of the smallest value is 1 and the largest value n. Then
 
-                                           6 d2i
-                                             P
-                                  ρ=1−
-                                          n(n2 − 1)
+  6 d2i
+  P
+  ρ=1−
+  n(n2 − 1)
 
 where di = rank(xi ) − rank(yi ).
-   The relationship between our two coefficients is better delineated by the
+  The relationship between our two coefficients is better delineated by the
 example in Figure 2.7. In addition to giving high scores to non-linear but
 monotonic functions, Spearman correlation is less sensitive to extreme outlier
 elements than Pearson. Let p = (x1 , ymax ) be the data point with largest value
 
-
 [PAGE 60]
-    2.3. CORRELATION ANALYSIS                                                                                             43
+2.3. CORRELATION ANALYSIS  43
 
-        Spearman coefficient = 1.0                Spearman coefficient = 0.94               Spearman coefficient = 0.94
-        Pearson coefficient = 0.69                 Pearson coefficient = 0.94                Pearson coefficient = 0.57
-6                                         1.2
-                                                                                      5
+  Spearman coefficient = 1.0  Spearman coefficient = 0.94  Spearman coefficient = 0.94
+  Pearson coefficient = 0.69  Pearson coefficient = 0.94  Pearson coefficient = 0.57
+6  1.2
+  5
 
-5                                         1.0
-                                                                                      4
-                                          0.8
+5  1.0
+  4
+  0.8
 4
-                                          0.6                                         3
+  0.6  3
 3
-                                          0.4                                         2
+  0.4  2
 2
-                                          0.2
-                                                                                      1
-1                                         0.0
+  0.2
+  1
+1  0.0
 
-                                                                                      0
-0                                        −0.2
-    0   1     2     3     4      5   6      0.0   0.2     0.4     0.6    0.8    1.0   0.0   0.2     0.4     0.6    0.8     1.0
-
-
+  0
+0  −0.2
+  0  1  2  3  4  5  6  0.0  0.2  0.4  0.6  0.8  1.0  0.0  0.2  0.4  0.6  0.8  1.0
 
 
-    Figure 2.7: A monotonic but not linear point set has a Spearman coefficient
-    r = 1 even though it has no good linear fit (left). Highly-correlated sequences
-    are recognized by both coefficients (center), but the Pearson coefficient is much
-    more sensitive to outliers (right).
 
 
-    of y in a given data set. Suppose we replace p with p0 = (x1 , ∞). The Pearson
-    correlation will go crazy, since the best fit now becomes the vertical line x = x1 .
-    But the Spearman correlation will be unchanged, since all the points were under
-    p, just as they are now under p0 .
+  Figure 2.7: A monotonic but not linear point set has a Spearman coefficient
+  r = 1 even though it has no good linear fit (left). Highly-correlated sequences
+  are recognized by both coefficients (center), bu  he Pearson coefficient is much
+  more sensitive to outliers (right).
 
-    2.3.2         The Power and Significance of Correlation
-    The correlation coefficient r reflects the degree to which x can be used to predict
-    y in a given sample of points S. As |r| → 1, these predictions get better and
-    better.
-        But the real question is how this correlation will hold up in the real world,
-    outside the sample. Stronger correlations have larger |r|, but also involve sam-
-    ples of enough points to be significant. There is a wry saying that if you want
-    to fit your data by a straight line, it is best to sample it at only two points.
-    Your correlation becomes more impressive the more points it is based on.
-        The statistical limits in interpreting correlations are presented in Figure 2.8,
-    based on strength and size:
 
-        • Strength of correlation: R2 : The square of the sample correlation coef-
-          ficient r2 estimates the fraction of the variance in Y explained by X in
-          a simple linear regression. The correlation between height and weight is
-          approximately 0.8, meaning it explains about two thirds of the variance.
-            Figure 2.8 (left) shows how rapidly r2 decreases with r. There is a pro-
-            found limit to how excited we should get about establishing a weak corre-
-            lation. A correlation of 0.5 possesses only 25% of the maximum predictive
-            power, and a correlation of r = 0.1 only 1%. Thus the predictive value of
-            correlations decreases rapidly with r.
-            What do we mean by “explaining the variance”? Let f (x) = mx+c be the
+  of y in a given data set. Suppose we replace p with p0 = (x1 , ∞). The Pearson
+  correlation will go crazy, since the best fit now becomes the vertical line x = x1 .
+  Bu  he Spearman correlation will be unchanged, since all the points were under
+  p, just as they are now under p0 .
 
+  2.3.2  The Power and Significance of Correlation
+  The correlation coefficient r reflects the degree to which x can be used to predict
+  y in a given sample of points S. As |r| → 1, these predictions get better and
+  better.
+  Bu  he real question is how this correlation will hold up in the real world,
+  outside the sample. Stronger correlations have larger |r|, but also involve sam-
+  ples of enough points to be significant. There is a wry saying that if you want
+  o fit your data by a straight line, it is bes  o sample it at only two points.
+  Your correlation becomes more impressive the more points it is based on.
+  The statistical limits in interpreting correlations are presented in Figure 2.8,
+  based on strength and size:
+
+  • Strength of correlation: R2 : The square of the sample correlation coef-
+  ficient r2 estimates the fraction of the variance in Y explained by X in
+  a simple linear regression. The correlation between height and weight is
+  approximately 0.8, meaning it explains abou  wo thirds of the variance.
+  Figure 2.8 (left) shows how rapidly r2 decreases with r. There is a pro-
+  found limi  o how excited we should get about establishing a weak corre-
+  lation. A correlation of 0.5 possesses only 25% of the maximum predictive
+  power, and a correlation of r = 0.1 only 1%. Thus the predictive value of
+  correlations decreases rapidly with r.
+  What do we mean by “explaining the variance”? Let f (x) = mx+c be the
 
 [PAGE 61]
-     44                                           CHAPTER 2. MATHEMATICAL PRELIMINARIES
+44  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
 
 
 
-     1.0                                                                                                           0.7
+  1.0  0.7
 
-                                                                                                                   0.6
-     0.8
-                                                                                                                   0.5
-
-
+  0.6
+  0.8
+  0.5
 
 
-                                                                                             Pearson correlation
-     0.6                                                                                                           0.4
+
+
+  Pearson correlation
+  0.6  0.4
 r2
-                                                                                                                   0.3
-     0.4
-                                                                                                                   0.2
-     0.2
-                                                                                                                   0.1
+  0.3
+  0.4
+  0.2
+  0.2
+  0.1
 
-     0.0                                                                                                           0.0
-       0.0       0.2          0.4          0.6           0.8         1.0                                                 0   50    100       150        200     250   300
-                    Absolute value of Pearson correlation                                                                                 Sample size
-
-
-
-
-     Figure 2.8: Limits in interpreting significance. The r2 value shows that weak
-     correlations explain only a small fraction of the variance (left). The level of cor-
-     relation necessary to be statistically significance decreases rapidly with sample
-     size n (right).
+  0.0  0.0
+  0.0  0.2  0.4  0.6  0.8  1.0  0  50  100  150  200  250  300
+  Absolute value of Pearson correlation  Sample size
 
 
 
 
-           0.6                                                                               0.6
+  Figure 2.8: Limits in interpreting significance. The r2 value shows that weak
+  correlations explain only a small fraction of the variance (left). The level of cor-
+  relation necessary to be statistically significance decreases rapidly with sample
+  size n (right).
 
 
 
 
-           0.4                                                                               0.4
+  0.6  0.6
 
 
 
 
-           0.2                                                                               0.2
+  0.4  0.4
 
 
 
 
-                                                                                 y - f(x)
- y         0.0                                                                               0.0
+  0.2  0.2
 
 
 
 
-      −0.2                                                                                  −0.2
+  y - f(x)
+ y  0.0  0.0
 
 
 
 
-      −0.4                                                                                  −0.4
+  −0.2  −0.2
 
 
 
 
-      −0.6                                                                                  −0.6
-         0.0         0.2           0.4           0.6           0.8         1.0                 0.0                           0.2    0.4           0.6         0.8     1.0
-
-                                           x                                                                                                 x
+  −0.4  −0.4
 
 
 
 
-     Figure 2.9: Plotting ri = yi − f (xi ) shows that the residual values have lower
-     variance and mean zero. The original data points are on the left, with the
-     corresponding residuals on the right.
+  −0.6  −0.6
+  0.0  0.2  0.4  0.6  0.8  1.0  0.0  0.2  0.4  0.6  0.8  1.0
 
+  x  x
+
+
+
+
+  Figure 2.9: Plotting ri = yi − f (xi ) shows tha  he residual values have lower
+  variance and mean zero. The original data points are on the left, with the
+  corresponding residuals on the right.
 
 [PAGE 62]
-2.3. CORRELATION ANALYSIS                                                        45
+2.3. CORRELATION ANALYSIS  45
 
-     predictive value of y from x, with the parameters m and c corresponding
-     to the best possible fit. The residual values ri = yi − f (xi ) will have mean
-     zero, as shown in Figure 2.9. Further, the variance of the full data set
-     V (Y ) should be much larger than V (r) if there is a good linear fit f (x).
-     If x and y are perfectly correlated, there should be no residual error, and
-     V (r) = 0. If x and y are totally uncorrelated, the fit should contribute
-     nothing, and V (y) ≈ V (r). Generally speaking, 1 − r2 = V (r)/V (y).
-     Consider Figure 2.9, showing a set of points (left) admitting a good linear
-     fit, with correlation r = 0.94. The corresponding residuals ri = yi − f (xi )
-     are plotted on the right. The variance of the y values on the left V (y) =
-     0.056, substantially greater than the variance V (r) = 0.0065 on the right.
-     Indeed,
-                        1 − r2 = 0.116 ←→ V (r)/V (y) = 0.116.
+  predictive value of y from x, with the parameters m and c corresponding
+  o the best possible fit. The residual values ri = yi − f (xi ) will have mean
+  zero, as shown in Figure 2.9. Further, the variance of the full data set
+  V (Y ) should be much larger than V (r) if there is a good linear fit f (x).
+  If x and y are perfectly correlated, there should be no residual error, and
+  V (r) = 0. If x and y are totally uncorrelated, the fit should contribute
+  nothing, and V (y) ≈ V (r). Generally speaking, 1 − r2 = V (r)/V (y).
+  Consider Figure 2.9, showing a set of points (left) admitting a good linear
+  fit, with correlation r = 0.94. The corresponding residuals ri = yi − f (xi )
+  are plotted on the right. The variance of the y values on the left V (y) =
+  0.056, substantially greater than the variance V (r) = 0.0065 on the right.
+  Indeed,
+  1 − r2 = 0.116 ←→ V (r)/V (y) = 0.116.
 
-   • Statistical significance: The statistical significance of a correlation depends
-     upon its sample size n as well as r. By tradition, we say that a correlation
-     of n points is significant if there is an α ≤ 1/20 = 0.05 chance that we
-     would observe a correlation as strong as r in any random set of n points.
-     This is not a particularly strong standard. Even small correlations become
-     significant at the 0.05 level with large enough sample sizes, as shown in
-     Figure 2.8 (right). A correlation of r = 0.1 becomes significant at α =
-     0.05 around n = 300, even though such a factor explains only 1% of the
-     variance.
+  • Statistical significance: The statistical significance of a correlation depends
+  upon its sample size n as well as r. By tradition, we say that a correlation
+  of n points is significant if there is an α ≤ 1/20 = 0.05 chance that we
+  would observe a correlation as strong as r in any random set of n points.
+  This is not a particularly strong standard. Even small correlations become
+  significant a  he 0.05 level with large enough sample sizes, as shown in
+  Figure 2.8 (right). A correlation of r = 0.1 becomes significant at α =
+  0.05 around n = 300, even though such a factor explains only 1% of the
+  variance.
 
-    Weak but significant correlations can have value in big data models involving
+  Weak but significant correlations can have value in big data models involving
 large numbers of features. Any single feature/correlation might explain/predict
-only small effects, but taken together a large number of weak but independent
+only small effects, bu  aken together a large number of weak but independent
 correlations may have strong predictive power. Maybe. We will discuss signifi-
 cance again in greater detail in Section 5.3.
 
-2.3.3    Correlation Does Not Imply Causation!
+2.3.3  Correlation Does Not Imply Causation!
 You have heard this before: correlation does not imply causation:
-   • The number of police active in a precinct correlate strongly with the local
-     crime rate, but the police do not cause the crime.
-   • The amount of medicine people take correlates with the probability they
-     are sick, but the medicine does not cause the illness.
-    At best, the implication works only one way. But many observed correlations
+  • The number of police active in a precinct correlate strongly with the local
+  crime rate, bu  he police do not cause the crime.
+  • The amount of medicine people take correlates with the probability they
+  are sick, bu  he medicine does not cause the illness.
+  At best, the implication works only one way. But many observed correlations
 are completely spurious, with neither variable having any real impact on the
 other.
-    Still, correlation implies causation is a common error in thinking, even among
+  Still, correlation implies causation is a common error in thinking, even among
 those who understand logical reasoning. Generally speaking, few statistical tools
 are available to tease out whether A really causes B. We can conduct controlled
 experiments, if we can manipulate one of the variables and watch the effect on
 
-
 [PAGE 63]
-46                       CHAPTER 2. MATHEMATICAL PRELIMINARIES
+46  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
 
 
@@ -378,70 +372,69 @@ Figure 2.11: Cyclic trends in a time series (left) are revealed through correlat
 it against shifts of itself (right) .
 
 
-the other. For example, the fact that we can put people on a diet that makes
+the other. For example, the fac  hat we can put people on a die  hat makes
 them lose weight without getting shorter is convincing evidence that weight does
 not cause height. But it is often harder to do these experiments the other way,
 e.g. there is no reasonable way to make people shorter other than by hacking
 off limbs.
 
 
-2.3.4     Detecting Periodicities by Autocorrelation
+2.3.4  Detecting Periodicities by Autocorrelation
 Suppose a space alien was hired to analyze U.S. sales at a toy company. Instead
-of a nice smooth function showing a consistent trend, they would be astonished
+of a nice smooth function showing a consisten  rend, they would be astonished
 to see a giant bump every twelfth month, every year. This alien would have
 discovered the phenomenon of Christmas.
-    Seasonal trends reflect cycles of a fixed duration, rising and falling in a reg-
+  Seasonal trends reflect cycles of a fixed duration, rising and falling in a reg-
 ular pattern. Many human activities proceed with a seven-day cycle associated
 with the work week. Large populations of a type of insect called a cicada emerge
-on a 13-year or 17-year cycle, in an effort to prevent predators from learning to
-
+on a 13-year or 17-year cycle, in an effor  o prevent predators from learning to
 
 [PAGE 64]
-2.4. LOGARITHMS                                                                       47
+2.4. LOGARITHMS  47
 
-eat them.
-    How can we recognize such cyclic patterns in a sequence S? Suppose we
+ea  hem.
+  How can we recognize such cyclic patterns in a sequence S? Suppose we
 correlate the values of Si with Si+p , for all 1 ≤ i ≤ n−p. If the values are in sync
 for a particular period length p, then this correlation with itself will be unusually
 high relative to other possible lag values. Comparing a sequence to itself is called
 an autocorrelation, and the series of correlations for all 1 ≤ k ≤ n − 1 is called
 the autocorrelation function. Figure 2.11 presents a time series of daily sales,
 and the associated autocorrelation function for this data. The peak at a shift of
-seven days (and every multiple of seven days) establishes that there is a weekly
+seven days (and every multiple of seven days) establishes tha  here is a weekly
 periodicity in sales: more stuff gets sold on weekends.
-    Autocorrelation is an important concept in predicting future events, because
+  Autocorrelation is an important concept in predicting future events, because
 it means we can use previous observations as features in a model. The heuristic
-that tomorrow’s weather will be similar to today’s is based on autocorrelation,
+tha  omorrow’s weather will be similar to today’s is based on autocorrelation,
 with a lag of p = 1 days. Certainly we would expect such a model to be
 more accurate than predictions made on weather data from six months ago (lag
 p = 180 days).
-    Generally speaking, the autocorrelation function for many quantities tends
+  Generally speaking, the autocorrelation function for many quantities tends
 to be highest for very short lags. This is why long-term predictions are less accu-
 rate than short-term forecasts: the autocorrelations are generally much weaker.
 But periodic cycles do sometimes stretch much longer. Indeed, a weather fore-
 cast based on a lag of p = 365 days will be much better than one of p = 180,
 because of seasonal effects.
-    Computing the full autocorrelation function requires calculating n − 1 differ-
+  Computing the full autocorrelation function requires calculating n − 1 differ-
 ent correlations on points of the time series, which can get expensive for large n.
 Fortunately, there is an efficient algorithm based on the fast Fourier transform
-(FFT), which makes it possible to construct the autocorrelation function even
+(FFT), which makes it possible to construc  he autocorrelation function even
 for very long sequences.
 
 
-2.4      Logarithms
+2.4  Logarithms
 The logarithm is the inverse exponential function y = bx , an equation that can
 be rewritten as x = logb y. This definition is the same as saying that
 
-                                      blogb y = y.
+  blogb y = y.
 
 Exponential functions grow at a very fast rate: consider b = {21 , 22 , 23 , 24 , . . .}.
-In contrast, logarithms grow a very slow rate: these are just the exponents of
+In contrast, logarithms grow a very slow rate: these are jus  he exponents of
 the previous series {1, 2, 3, 4, . . .}. They are associated with any process where
 we are repeatedly multiplying by some value of b, or repeatedly dividing by b.
 Just remember the definition:
 
-                               y = logb x ←→ by = x.
+  y = logb x ←→ by = x.
 
-   Logarithms are very useful things, and arise often in data analysis. Here
+  Logarithms are very useful things, and arise often in data analysis. Here
 I detail three important roles logarithms play in data science. Surprisingly,
 only one of them is related to the seven algorithmic applications of logarithms

@@ -1,192 +1,189 @@
 [PAGE 425]
-12.6. MAPREDUCE                                                                411
+12.6. MAPREDUCE  411
 
-                                       Work
-
-
-
-                         W1             W2             W3
-
-
-                       worker 1       worker 2       worker 3
-
-
-                         F1             F2             F3
+  Work
 
 
 
-                                       Result
+  W1  W2  W3
+
+
+  worker 1  worker 2  worker 3
+
+
+  F1  F2  F3
+
+
+
+  Result
 
 
 Figure 12.1: Divide and conquer is the algorithmic paradigm of distributed
 computing.
 
 
-hundreds or even thousands of machines, and fault tolerance through redun-
+hundreds or even thousands of machines, and faul  olerance through redun-
 dancy.
-    The level of abstraction of programming models steadily increases over time,
+  The level of abstraction of programming models steadily increases over time,
 as reflected by more powerful tools and systems that hide implementation details
 from the user. If you are doing data science on a multiple-computer scale,
 MapReduce computing is probably going on under the hood, even if you are
 not explicitly programming it.
-    An important class of large-scale data science tasks have the following basic
+  An important class of large-scale data science tasks have the following basic
 structure:
 
-   • Iterate over a large number of items, be they data records, text strings,
-     or directories of files.
+  • Iterate over a large number of items, be they data records, text strings,
+  or directories of files.
 
-   • Extract something of interest from each item, be it the value of a particular
-     field, frequency counts of each word, or the presence/absence of particular
-     patterns in each file.
+  • Extract something of interest from each item, be i  he value of a particular
+  field, frequency counts of each word, or the presence/absence of particular
+  patterns in each file.
 
-   • Aggregate these intermediate results over all items, and generate an ap-
-     propriate combined result.
+  • Aggregate these intermediate results over all items, and generate an ap-
+  propriate combined result.
 
-     Representatives of these class of problems include word frequency count-
+  Representatives of these class of problems include word frequency count-
 ing, k-means clustering, and PageRank computations. All are solvable through
 straightforward iterative algorithms, whose running times scale linearly in the
-size of the input. But this can be inadequate for inputs of massive size, where the
+size of the input. Bu  his can be inadequate for inputs of massive size, where the
 files don’t naturally fit in the memory of a single machine. Think about web-
 scale problems, like word-frequency counting over billions of tweets, k-means
 clustering on hundred of millions of Facebook profiles, and PageRank over all
 websites on the Internet.
-     The typical solution here is divide and conquer. Partition the input files
+  The typical solution here is divide and conquer. Partition the input files
 among m different machines, perform the computations in parallel on each of
 them, and then combine the results on the appropriate machine. Such a solution
 
-
 [PAGE 426]
-412                            CHAPTER 12. BIG DATA: ACHIEVING SCALE
+412  CHAPTER 12. BIG DATA: ACHIEVING SCALE
 
 works, in principle, for word counting, because even enormous text corpora will
 ultimately reduce to relatively small files of distinct vocabulary words with as-
 sociated frequency counts, which can then be readily added together to produce
 the total counts.
-    But consider a PageRank computation, where for each node v we need to
+  But consider a PageRank computation, where for each node v we need to
 sum up the PageRank from all nodes x where x points to v. There is no way
-we can cut the graph into separate pieces such that all these x vertices will sit
+we can cu  he graph into separate pieces such that all these x vertices will sit
 on the same machine as v. Getting things in the right place to work with them
-is at the heart of what MapReduce is all about.
+is a  he heart of what MapReduce is all about.
 
-12.6.1        Map-Reduce Programming
+12.6.1  Map-Reduce Programming
 The key to distributing such computations is setting up a distributed hash table
 of buckets, where all the items with the same key get mapped to the same bucket:
 
-      • Word count: For counting the total frequency of a particular word w
-        across a set of files, we need to collect the frequency counts for all the files
-        in a single bucket associated with w. There they can be added together
-        to produce the final total.
+  • Word count: For counting the total frequency of a particular word w
+  across a set of files, we need to collec  he frequency counts for all the files
+  in a single bucket associated with w. There they can be added together
+  o produce the final total.
 
-      • k-means clustering: The critical step in k-means clustering is updating
-        the new centroid c0 of the points closest to the current centroid c. After
-        hashing all the points p closest to c to a single bucket associated with c,
-        we can compute c0 in a single sweep through this bucket.
+  • k-means clustering: The critical step in k-means clustering is updating
+  he new centroid c0 of the points closes  o the current centroid c. After
+  hashing all the points p closes  o c to a single bucket associated with c,
+  we can compute c0 in a single sweep through this bucket.
 
-      • PageRank: The new PageRank of vertex v is the sum of old PageRank
-        for all neighboring vertices x, where (x, v) is a directed edge in the graph.
-        Hashing the PageRank of x to the bucket for all adjacent vertices v collects
-        all relevant information in the right place, so we can update the PageRank
-        in one sweep through them.
+  • PageRank: The new PageRank of vertex v is the sum of old PageRank
+  for all neighboring vertices x, where (x, v) is a directed edge in the graph.
+  Hashing the PageRank of x to the bucket for all adjacent vertices v collects
+  all relevant information in the right place, so we can update the PageRank
+  in one sweep through them.
 
-    These algorithms can be specified through two programmer-written func-
+  These algorithms can be specified through two programmer-written func-
 tions, map and reduce:
 
-      • Map: Make a sweep through each input file, hashing or emitting key-
-        value pairs as appropriate. Consider the following pseudocode for the
-        word count mapper:
+  • Map: Make a sweep through each input file, hashing or emitting key-
+  value pairs as appropriate. Consider the following pseudocode for the
+  word count mapper:
 
-                           Map(String docid, String text):
-                               for each word w in text:
-                                      Emit(w, 1);
+  Map(String docid, String text):
+  for each word w in text:
+  Emit(w, 1);
 
 
-      • Reduce: Make a sweep through the set of values v associated with a
-        specific key k, aggregating and processing accordingly. Pseudocode for
-        the word count reducer is:
-
+  • Reduce: Make a sweep through the set of values v associated with a
+  specific key k, aggregating and processing accordingly. Pseudocode for
+  he word count reducer is:
 
 [PAGE 427]
-12.6. MAPREDUCE                                                                413
+12.6. MAPREDUCE  413
 
 
-       do your duty        Map
-                                                                    do: 4
-                                 do: 1                              duty: 2
-                                 your: 1            Reduce
-                                 duty: 1                            there: 1
-                                                                    calls: 1
-         do be do
-                           Map
-          be do
-                                 do: 3                              your: 1
-                                 be: 2              Reduce          be: 3
-                                                                    when: 1
-       be there when
-                           Map
-         duty calls
-                                 be: 1
-                                 there: 1
-                                 when: 1
-                                 duty: 1
-                                 calls: 1
+  do your duty  Map
+  do: 4
+  do: 1  duty: 2
+  your: 1  Reduce
+  duty: 1  here: 1
+  calls: 1
+  do be do
+  Map
+  be do
+  do: 3  your: 1
+  be: 2  Reduce  be: 3
+  when: 1
+  be there when
+  Map
+  duty calls
+  be: 1
+  here: 1
+  when: 1
+  duty: 1
+  calls: 1
 
 
 Figure 12.2: Word count in action. Count combination has been performed
 before mapping to reduce the size of the map files.
 
 
-                        Reduce(String term, Iterator<Int> values):
-                             int sum = 0;
-                             for each v in values:
-                                   sum += v;
+  Reduce(String term, Iterator<Int> values):
+  int sum = 0;
+  for each v in values:
+  sum += v;
 
 
-    The efficiency of a MapReduce program depends upon many things, but one
+  The efficiency of a MapReduce program depends upon many things, but one
 important objective is keeping the number of emits to a minimum. Emitting a
 count for each word triggers a message across machines, and this communication
 and associated writes to the bucket prove costly in large quantities. The more
 stuff that is mapped, the more that must eventually be reduced.
-    The ideal is to combine counts from particular input streams locally before,
+  The ideal is to combine counts from particular input streams locally before,
 and then emit only the total for each distinct word per file. This could be
 done by adding extra logic/data structures to the map function. An alternate
 idea is to run mini-reducers in memory after the map phase, but before inter-
 processor communication, as an optimization to reduce network traffic. We note
 that optimization for in-memory computation is one of the major performance
 advantages of Spark over Hadoop for MapReduce-style programming.
-    Figure 12.2 illustrates the flow of a MapReduce job for word counting, using
+  Figure 12.2 illustrates the flow of a MapReduce job for word counting, using
 three mappers and two reducers. Combination has been done locally, so the
 counts for each word used more than once in an input file (here doc and be)
 have been tabulated prior to emitting them to the reducers.
-    One problem illustrated by Figure 12.2 is that of mapping skew, the natural
+  One problem illustrated by Figure 12.2 is that of mapping skew, the natural
 imbalance in the amount of work assigned to each reduce task. In this toy
 example, the top reducer has been assigned map files with 33% more words and
 60% larger counts than its partner. For a task with a serial running time of
 T , perfect parallelization with n processors would yield a running time of T /n.
-But the running time of a MapReduce job is determined by the largest, slowest
+Bu  he running time of a MapReduce job is determined by the largest, slowest
 piece. Mapper skew dooms us to a largest piece that is often substantially higher
 than the average size.
 
-
 [PAGE 428]
-414                             CHAPTER 12. BIG DATA: ACHIEVING SCALE
+414  CHAPTER 12. BIG DATA: ACHIEVING SCALE
 
-    One source of mapper skew is the luck of the draw, that it is rare to flip n
+  One source of mapper skew is the luck of the draw, that it is rare to flip n
 coins and end up with exactly as many heads as tails. But a more serious prob-
 lem is that key frequency is often power law distributed, so the most frequent
 key will come to dominate the counts. Consider the word count problem, and
 assume that word frequency observes Zipf’s law from Section 5.1.5. Then the
 frequency of the most popular word (the) should be greater than the sum of the
-thousand words ranked from 1000 to 2000. Whichever bucket the ends up in is
+thousand words ranked from 1000 to 2000. Whichever bucke  he ends up in is
 likely to prove the hardest one to digest.1
 
 
 
-12.6.2      MapReduce under the Hood
+12.6.2  MapReduce under the Hood
 All this is fine. But how does a MapReduce implementation like Hadoop ensure
 that all mapped items go to the right place? And how does it assign work to
 processors and synchronize the MapReduce operations, all in a fault-tolerant
 way?
-    There are two major components: the distributed hash table (or file system),
+  There are two major components: the distributed hash table (or file system),
 and the run-time system handling coordination and managing resources. Both
 of these are detailed below.
 
@@ -194,18 +191,18 @@ of these are detailed below.
 Distributed File Systems
 
 Large collections of computers can contribute their memory space (RAM) and
-local disk storage to attack a job, not just their CPUs. A distributed file system
+local disk storage to attack a job, not jus  heir CPUs. A distributed file system
 such as the Hadoop Distributed File System (HDFS) can be implemented as
 a distributed hash table. After a collection of machines register their available
 memory with the coordinating runtime system, each can be assigned a certain
 hash table range that it will be responsible for. Each process doing mapping
-can then ensure that the emitted items are forwarded to the appropriate bucket
+can then ensure tha  he emitted items are forwarded to the appropriate bucket
 on the appropriate machine.
-    Because large numbers of items might be mapped to a single bucket, we
+  Because large numbers of items might be mapped to a single bucket, we
 may choose to represent buckets as disk files, with the new items appended to
 the end. Disk access is slow, but disk throughput is reasonable, so linear scans
 through files are generally manageable.
-    One problem with such a distributed hash table is fault tolerance: a single
+  One problem with such a distributed hash table is faul  olerance: a single
 machine crash could lose enough values to invalidate the entire computation.
 The solution is to replicate everything for reliability on commodity hardware.
 In particular, the run-time system will replicate each item on three different
@@ -217,38 +214,37 @@ the lost data from these copies to restore the health of the file system.
 
 and often omitted as features in text analysis problems.
 
-
 [PAGE 429]
-12.6. MAPREDUCE                                                              415
+12.6. MAPREDUCE  415
 
 MapReduce Runtime System
 The other major component of MapReduce environments for Hadoop or Spark
 is their runtime system, the layer of software which regulates such tasks as:
 
-   • Processor scheduling: Which cores get assigned to running which map
-     and reduce tasks, and on which input files? The programmer can help by
-     suggesting how many mappers and reducers should be active at any one
-     time, but the assignment of jobs to cores is up to the runtime system.
-   • Data distribution: This might involve moving data to an available proces-
-     sor that can deal with it, but recall that typical map and reduce operations
-     require simple linear sweeps through potentially large files. Thus moving
-     a file might be more expensive than just doing the computation we desire
-     locally.
-     Thus it is better to move processes to data. The runtime system should
-     have configuration of which resources are available on which machine, and
-     the general layout of the network. It can make an appropriate decision of
-     which processes should run where.
-   • Synchronization: Reducers can’t run until something has been mapped to
-     them, and can’t complete until after the mapping is done. Spark permits
-     more complicated work flows, beyond synchronized rounds of map and
-     reduce. It is the runtime system that handles this synchronization.
-   • Error and fault tolerance: The reliability of MapReduce requires recov-
-     ering gracefully from hardware and communications failures. When the
-     runtime system detects a worker failure, it attempts to restart the com-
-     putation. When this fails, it transfers the uncompleted tasks to other
-     workers. That this all happens seamlessly, without the involvement of
-     the programmer, enables us to scale computations to large networks of
-     machines, on the scale where hiccups become likely instead of rare events.
+  • Processor scheduling: Which cores get assigned to running which map
+  and reduce tasks, and on which input files? The programmer can help by
+  suggesting how many mappers and reducers should be active at any one
+  ime, bu  he assignment of jobs to cores is up to the runtime system.
+  • Data distribution: This might involve moving data to an available proces-
+  sor that can deal with it, but recall tha  ypical map and reduce operations
+  require simple linear sweeps through potentially large files. Thus moving
+  a file might be more expensive than just doing the computation we desire
+  locally.
+  Thus it is better to move processes to data. The runtime system should
+  have configuration of which resources are available on which machine, and
+  he general layout of the network. It can make an appropriate decision of
+  which processes should run where.
+  • Synchronization: Reducers can’t run until something has been mapped to
+  hem, and can’t complete until after the mapping is done. Spark permits
+  more complicated work flows, beyond synchronized rounds of map and
+  reduce. It is the runtime system that handles this synchronization.
+  • Error and faul  olerance: The reliability of MapReduce requires recov-
+  ering gracefully from hardware and communications failures. When the
+  runtime system detects a worker failure, it attempts to restar  he com-
+  putation. When this fails, i  ransfers the uncompleted tasks to other
+  workers. Tha  his all happens seamlessly, withou  he involvement of
+  he programmer, enables us to scale computations to large networks of
+  machines, on the scale where hiccups become likely instead of rare events.
 
 Layers upon Layers
 Systems like HDFS and Hadoop are merely layers of software that other systems
@@ -257,29 +253,28 @@ in fact it can leverage the Hadoop distributed file system and is often most
 efficient when doing so. These days, my students seem to spend less time writing
 low-level MapReduce jobs, because they instead use software layers working at
 higher levels of abstraction.
-     The full big data ecosystem consists of many different species. An important
-class are NoSQL databases, which permit the distribution of structured data
+  The full big data ecosystem consists of many different species. An important
+class are NoSQL databases, which permi  he distribution of structured data
 over a distributed network of machines, enabling you to combine the RAM and
 disk from multiple machines. Further, these systems are typically designed so
 you can add additional machines and resources as you need them. The cost of
-this flexibility is that they usually support simpler query languages than full
+this flexibility is tha  hey usually support simpler query languages than full
 SQL, but still rich enough for many applications.
 
-
 [PAGE 430]
-416                           CHAPTER 12. BIG DATA: ACHIEVING SCALE
+416  CHAPTER 12. BIG DATA: ACHIEVING SCALE
 
-    The big data software ecosystem evolves much more rapidly than the foun-
+  The big data software ecosystem evolves much more rapidly than the foun-
 dational matters discussed in this book. Google searches and a scan of the
-O’Reilly book catalog should reveal the latest technologies when you are ready
+O’Reilly book catalog should reveal the lates  echnologies when you are ready
 to get down to business.
 
 
-12.7        Societal and Ethical Implications
+12.7  Societal and Ethical Implications
 Our ability to get into serious trouble increases with size. A car can cause a
-more serious accident than a bicycle, and an airplane more serious carnage than
+more serious acciden  han a bicycle, and an airplane more serious carnage than
 an automobile.
-    Big data can do great things for the world, but it also holds the power to
+  Big data can do grea  hings for the world, but it also holds the power to
 hurt individuals and society at large. Behaviors that are harmless on a small
 scale, like scraping, become intellectual property theft in the large. Describing
 the accuracy of your model in an excessively favorable light is common for Pow-
@@ -287,126 +282,124 @@ erPoint presentations, but has real implications when your model then governs
 credit authorization or access to medical treatment. Losing access to your email
 account is a bonehead move, but not properly securing personal data for 100
 million customers becomes potentially criminal.
-    I end this book with a brief survey of common ethical concerns in the world
+  I end this book with a brief survey of common ethical concerns in the world
 of big data, to help sensitize you to the types of things the public worries about
 or should worry about:
 
-      • Integrity in communications and modeling:        The data scientist serves
-        as the conduit between their analysis and their employer or the general
-        public. There is a great temptation to make our results seem stronger
-        than they really are, by using a variety of time-tested techniques:
+  • Integrity in communications and modeling:  The data scientist serves
+  as the conduit between their analysis and their employer or the general
+  public. There is a grea  emptation to make our results seem stronger
+  han they really are, by using a variety of time-tested techniques:
 
-          – We can report a correlation or precision level, without comparing it
-            to a baseline or reporting a p-value.
-          – We can cherry pick among multiple experiments, and present only the
-            best results we get, instead of presenting a more accurate picture.
-          – We can use visualization techniques to obscure information, instead
-            of reveal it.
+  – We can report a correlation or precision level, without comparing it
+  o a baseline or reporting a p-value.
+  – We can cherry pick among multiple experiments, and present only the
+  best results we get, instead of presenting a more accurate picture.
+  – We can use visualization techniques to obscure information, instead
+  of reveal it.
 
-        Embedded within every model are assumptions and weaknesses. A good
-        modeler knows what the limitations of their model are: what they trust
-        it to be able to do and where they start to feel less certain. An honest
-        modeler communicates the full picture of their work: what they know and
-        what they are not so sure of.
-        Conflicts of interest are a genuine concern in data science. Often, one
-        knows what the “right answer” is before the study, particularly the result
-        that the boss wants most to hear. Perhaps your results will be used to
-        influence public opinion, or appear in testimony before legal or govern-
-        mental authorities. Accurate reporting and dissemination of results are
-        essential behavior for ethical data scientists.
-
+  Embedded within every model are assumptions and weaknesses. A good
+  modeler knows wha  he limitations of their model are: wha  hey trust
+  i  o be able to do and where they star  o feel less certain. An honest
+  modeler communicates the full picture of their work: wha  hey know and
+  wha  hey are not so sure of.
+  Conflicts of interest are a genuine concern in data science. Often, one
+  knows wha  he “right answer” is before the study, particularly the result
+  ha  he boss wants mos  o hear. Perhaps your results will be used to
+  influence public opinion, or appear in testimony before legal or govern-
+  mental authorities. Accurate reporting and dissemination of results are
+  essential behavior for ethical data scientists.
 
 [PAGE 431]
-12.7. SOCIETAL AND ETHICAL IMPLICATIONS                                       417
+12.7. SOCIETAL AND ETHICAL IMPLICATIONS  417
 
   • Transparency and ownership: Typically companies and research organi-
-    zations publish data use and retention policies to demonstrate that they
-    can be trusted with their customer’s data. Such transparency is impor-
-    tant, but has proven to be subject to change just as soon as the commercial
-    value of the data becomes apparent. It is often easier to get forgiveness
-    than to get permission.
-    To what extent do users own the data that they have generated? Own-
-    ership means that they should have the right to see what information
-    has been collected from them, and the ability to prevent the future use of
-    this material. These issues can get difficult, both technically and ethically.
-    Should a criminal be able to demand all references to their crime be struck
-    from a search engine like Google? Should my daughter be able to request
-    removal of images of her posted by others without her permission?
-    Data errors can propagate and harm individuals, without allowing a mech-
-    anism to people to access and understand what information has been col-
-    lected about them. Incorrect or incomplete financial information can ruin
-    somebody’s credit rating, but credit agencies are forced by law to make
-    each person’s record available to them and provide a mechanism to cor-
-    rect errors. However, data provenance is generally lost in the course of
-    merging files, so these updates do not necessarily get back to all derivative
-    products which were built from defective data. Without it, how can your
-    customers discover and fix the incorrect information that you have about
-    them?
+  zations publish data use and retention policies to demonstrate tha  hey
+  can be trusted with their customer’s data. Such transparency is impor-
+  ant, but has proven to be subjec  o change just as soon as the commercial
+  value of the data becomes apparent. It is often easier to get forgiveness
+  han to get permission.
+  To what extent do users own the data tha  hey have generated? Own-
+  ership means tha  hey should have the righ  o see what information
+  has been collected from them, and the ability to preven  he future use of
+  his material. These issues can get difficult, both technically and ethically.
+  Should a criminal be able to demand all references to their crime be struck
+  from a search engine like Google? Should my daughter be able to request
+  removal of images of her posted by others without her permission?
+  Data errors can propagate and harm individuals, without allowing a mech-
+  anism to people to access and understand what information has been col-
+  lected abou  hem. Incorrect or incomplete financial information can ruin
+  somebody’s credit rating, but credit agencies are forced by law to make
+  each person’s record available to them and provide a mechanism to cor-
+  rect errors. However, data provenance is generally lost in the course of
+  merging files, so these updates do not necessarily get back to all derivative
+  products which were built from defective data. Without it, how can your
+  customers discover and fix the incorrect information that you have about
+  hem?
   • Uncorrectable decisions and feedback loops: Employing models as hard
-    screening criteria can be dangerous, particularly in domains where the
-    model is just a proxy for what you really want to measure. Correlation
-    is not causation. But consider a model suggesting that it is risky to hire
-    a particular job candidate because people like him who live in lower-class
-    neighborhoods are more likely to be arrested. If all employers use such
-    models, these people simply won’t get hired, and are driven deeper into
-    poverty through no fault of their own.
-    These problems are particularly insidious because they are generally un-
-    correctable. The victim of the model typically has no means of appeal.
-    And the owner of the model has no way to know what they are miss-
-    ing, i.e. how many good candidates were screened away without further
-    consideration.
+  screening criteria can be dangerous, particularly in domains where the
+  model is just a proxy for what you really wan  o measure. Correlation
+  is not causation. But consider a model suggesting that it is risky to hire
+  a particular job candidate because people like him who live in lower-class
+  neighborhoods are more likely to be arrested. If all employers use such
+  models, these people simply won’t get hired, and are driven deeper into
+  poverty through no fault of their own.
+  These problems are particularly insidious because they are generally un-
+  correctable. The victim of the model typically has no means of appeal.
+  And the owner of the model has no way to know wha  hey are miss-
+  ing, i.e. how many good candidates were screened away without further
+  consideration.
   • Model-driven bias and filters: Big data permits the customization of
-    products to best fit each individual user. Google, Facebook, and others
-    analyze your data so as to show you the results their algorithms think you
-    most want to see.
-    But these algorithms may contain inadvertent biases picked up from ma-
-    chine learning algorithms on dubious training sets. Perhaps the search
-    engine will show good job opportunities to men much more often than to
-    women, or discriminate on other criteria.
-
+  products to best fit each individual user. Google, Facebook, and others
+  analyze your data so as to show you the results their algorithms think you
+  most wan  o see.
+  Bu  hese algorithms may contain inadvertent biases picked up from ma-
+  chine learning algorithms on dubious training sets. Perhaps the search
+  engine will show good job opportunities to men much more often than to
+  women, or discriminate on other criteria.
 
 [PAGE 432]
-418                           CHAPTER 12. BIG DATA: ACHIEVING SCALE
+418  CHAPTER 12. BIG DATA: ACHIEVING SCALE
 
-        Showing you exactly what you say you want to see may prevent you from
-        seeing information that you really need to see. Such filters may have some
-        responsibility for political polarization in our society: do you see opposing
-        viewpoints, or just an echo chamber for your own thoughts?
-      • Maintaining the security of large data sets: Big data presents a bigger
-        target for hackers than a spreadsheet on your hard drive. We have declared
-        files with 100 million records to be bupkis, but that might represent per-
-        sonal data on 30% of the population of the United States. Data breaches
-        of this magnitude occur with distressing frequency.
-        Making 100 million people change their password costs 190 man-years of
-        wasted effort, even if each correction takes only one minute. But most
-        information cannot be changed so readily: addresses, ID numbers, and
-        account information persist for years if not a lifetime, making the damage
-        from batch releases of data impossible to ever fully mitigate.
-        Data scientists have obligations to fully adhere to the security practices
-        of their organizations and identify potential weaknesses. They also have
-        a responsibility to minimize the dangers of security breaches through en-
-        cryption and anonymization. But perhaps most important is to avoid
-        requesting fields and records you don’t need, and (this is absolutely the
-        most difficult thing to do) deleting data once your project’s need for it has
-        expired.
-      • Maintaining privacy in aggregated data: It is not enough to delete names,
-        addresses, and identity numbers to maintain privacy in a data set. Even
-        anonymized data can be effectively de-anonymized in clever ways, by us-
-        ing orthogonal data sources. Consider the taxi data set we introduced in
-        Section 1.6. It never contained any passenger identifier information in the
-        first place. Yet it does provide pickup GPS coordinates to a resolution
-        which might pinpoint a particular house as the source, and a particu-
-        lar strip joint as the destination. Now we have a pretty good idea who
-        made that trip, and an equally good idea who might be interested in this
-        information if the bloke were married.
-        A related experiment identified particular taxi trips taken by celebrities,
-        so as to figure out their destination and how well they tipped [Gay14].
-        By using Google to find paparazzi photographs of celebrities getting into
-        taxis and extracting the time and place they were taken, it was easy to
-        identify the record corresponding to that exact pickup as containing the
-        desired target.
+  Showing you exactly what you say you wan  o see may prevent you from
+  seeing information that you really need to see. Such filters may have some
+  responsibility for political polarization in our society: do you see opposing
+  viewpoints, or just an echo chamber for your own thoughts?
+  • Maintaining the security of large data sets: Big data presents a bigger
+  arget for hackers than a spreadsheet on your hard drive. We have declared
+  files with 100 million records to be bupkis, bu  hat might represent per-
+  sonal data on 30% of the population of the United States. Data breaches
+  of this magnitude occur with distressing frequency.
+  Making 100 million people change their password costs 190 man-years of
+  wasted effort, even if each correction takes only one minute. But most
+  information cannot be changed so readily: addresses, ID numbers, and
+  account information persist for years if not a lifetime, making the damage
+  from batch releases of data impossible to ever fully mitigate.
+  Data scientists have obligations to fully adhere to the security practices
+  of their organizations and identify potential weaknesses. They also have
+  a responsibility to minimize the dangers of security breaches through en-
+  cryption and anonymization. But perhaps most important is to avoid
+  requesting fields and records you don’t need, and (this is absolutely the
+  most difficul  hing to do) deleting data once your project’s need for it has
+  expired.
+  • Maintaining privacy in aggregated data: It is not enough to delete names,
+  addresses, and identity numbers to maintain privacy in a data set. Even
+  anonymized data can be effectively de-anonymized in clever ways, by us-
+  ing orthogonal data sources. Consider the taxi data set we introduced in
+  Section 1.6. It never contained any passenger identifier information in the
+  first place. Yet it does provide pickup GPS coordinates to a resolution
+  which might pinpoint a particular house as the source, and a particu-
+  lar strip joint as the destination. Now we have a pretty good idea who
+  made tha  rip, and an equally good idea who might be interested in this
+  information if the bloke were married.
+  A related experiment identified particular taxi trips taken by celebrities,
+  so as to figure ou  heir destination and how well they tipped [Gay14].
+  By using Google to find paparazzi photographs of celebrities getting into
+  axis and extracting the time and place they were taken, it was easy to
+  identify the record corresponding to that exact pickup as containing the
+  desired target.
 
-    Ethical issues in data science are serious enough that professional organiza-
+  Ethical issues in data science are serious enough that professional organiza-
 tions have weighed in on best practices, including the Data Science Code of Pro-
 fessional Conduct (http://www.datascienceassn.org/code-of-conduct.html)
 of the Data Science Association and the Ethical Guidelines for Statistical Prac-

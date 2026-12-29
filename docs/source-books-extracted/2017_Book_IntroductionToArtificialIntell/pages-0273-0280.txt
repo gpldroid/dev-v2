@@ -1,17 +1,17 @@
 [PAGE 273]
-9.3 Neural Associative Memory                                                       261
+9.3 Neural Associative Memory  261
 
 9.3.3 A Spelling Correction Program
 
 As an application of the described associative memory with the binary Hebb rule,
 we choose a program that corrects erroneous inputs and maps them to saved words
 from a dictionary. Clearly an auto-associative memory would be needed here.
-However, because we encode the query and target vectors differently, this is not the
+However, because we encode the query and target vectors differently, this is no  he
 case. For the query vectors q we choose a pair encoding. For an alphabet with 26
 characters there are 26 ⋅ 26 ¼ 676 ordered pairs of letters. With 676 bits, the query
 vector has one bit for each of the possible pairs
 
-                      aa; ab; . . . ; az; ba; . . . ; bz; . . . ; za; . . . ; zz:
+  aa; ab; . . . ; az; ba; . . . ; bz; . . . ; za; . . . ; zz:
 
 
 If a pair of letters occurs in the word, then a one will be entered in the appropriate
@@ -21,83 +21,82 @@ up to a maximum length (for example ten characters). For the ith letter in the
 alphabet in position j in the word then the bit number (j − 1) ⋅ 26 + i is set. For the
 word “hans”, bits 8, 27, 66, and 97 are set. For a maximum of 10 letters per word,
 the target vector thus has a length of 260 bits.
-    The weight matrix W thus has a size of 676 ⋅ 260 bits ¼ 199420 bits, which by
+  The weight matrix W thus has a size of 676 ⋅ 260 bits ¼ 199420 bits, which by
 (9.11) on page 260 can store at most
 
-                                      mn        676  260
-                    Nmax  0:69          ¼ 0:69            130
-                                     mþn        676 þ 260
+  mn  676  260
+  Nmax  0:69  ¼ 0:69   130
+  mþn  676 þ 260
 
 
-words. With 72 ﬁrst names, we save about half that many and test the system. The
+words. With 72 ﬁrst names, we save about half that many and tes  he system. The
 stored names and the output of the program for several example inputs are given in
 Fig. 9.12 on page 262. The threshold is always initialized to the number of bits in
 the encoded query. Here this is the number of letter pairs, thus the word length
 minus one. Then it is stepwise reduced to two. We could further automate the
 choice of the threshold by comparing with the dictionary for each attempted
-threshold and output the word found when the comparison succeeds.
-   The reaction to the ambiguous inputs “andr” and “johanne” is interesting. In
+threshold and outpu  he word found when the comparison succeeds.
+  The reaction to the ambiguous inputs “andr” and “johanne” is interesting. In
 both cases, the network creates a mix of two saved words that ﬁt. We see here an
 important strength of neural networks. They are capable of making associations to
 similar objects without an explicit similarity metric. However, similarly to
 heuristic search and human decision making, there is no guarantee for a “correct”
 solution.
-   Since the training data must be available in the form of input-output pairs for all
+  Since the training data must be available in the form of input-output pairs for all
 neural models which have been introduced so far, we are dealing with supervised
 learning, which is also the case for the networks introduced in the following
 sections.
 
-
 [PAGE 274]
-262                                                                                        9 Neural Networks
+262  9 Neural Networks
 
 
 
-      Stored words:
-      agathe, agnes, alexander, andreas, andree, anna, annemarie, astrid, august, bernhard, bjorn,
-      cathrin, christian, christoph, corinna, corrado, dieter, elisabeth, elvira, erdmut, ernst, evelyn,
-      fabrizio, frank, franz, geoffrey, georg, gerhard, hannelore, harry, herbert, ingilt, irmgard, jan,
-      johannes, johnny, juergen, karin, klaus, ludwig, luise, manfred, maria, mark, markus, marleen,
-      martin, matthias, norbert, otto, patricia, peter, phillip, quit, reinhold, renate, robert, robin, sabine,
-      sebastian, stefan, stephan, sylvie, ulrich, ulrike, ute, uwe, werner, wolfgang, xavier
+  Stored words:
+  agathe, agnes, alexander, andreas, andree, anna, annemarie, astrid, august, bernhard, bjorn,
+  cathrin, christian, christoph, corinna, corrado, dieter, elisabeth, elvira, erdmut, ernst, evelyn,
+  fabrizio, frank, franz, geoffrey, georg, gerhard, hannelore, harry, herbert, ingilt, irmgard, jan,
+  johannes, johnny, juergen, karin, klaus, ludwig, luise, manfred, maria, mark, markus, marleen,
+  martin, matthias, norbert, otto, patricia, peter, phillip, quit, reinhold, renate, robert, robin, sabine,
+  sebastian, stefan, stephan, sylvie, ulrich, ulrike, ute, uwe, werner, wolfgang, xavier
 
-      Associations of the program:
+  Associations of the program:
 
-        input pattern: harry                                 input pattern: andrees
+  input pattern: harry  input pattern: andrees
 
-        threshold: 4, answer: harry                          threshold: 6, answer: a
-        threshold: 3, answer: harry                          threshold: 5, answer: andree
-        threshold: 2, answer: horryrrde                      threshold: 4, answer: andrees
-                                                             threshold: 3, answer: mnnrens
-        -------------------------------                      threshold: 2, answer: morxsnssr
-        input pattern: ute
-                                                             -------------------------------
-        threshold: 2, answer: ute                            input pattern: johanne
+  hreshold: 4, answer: harry  hreshold: 6, answer: a
+  hreshold: 3, answer: harry  hreshold: 5, answer: andree
+  hreshold: 2, answer: horryrrde  hreshold: 4, answer: andrees
+  hreshold: 3, answer: mnnrens
+  -------------------------------  hreshold: 2, answer: morxsnssr
+  input pattern: ute
+  -------------------------------
+  hreshold: 2, answer: ute  input pattern: johanne
 
-        -------------------------------                      threshold: 6, answer: johnnnes
-        input pattern: gerhar                                threshold: 5, answer: johnnnes
-                                                             threshold: 4, answer: jornnnrse
-        threshold: 5, answer: gerhard                        threshold: 3, answer: sorrnyrse
-        threshold: 4, answer: gerrarn                        threshold: 2, answer: wtrrsyrse
-        threshold: 3, answer: jerrhrrd
-        threshold: 2, answer: jurtyrrde                      -------------------------------
-                                                             input pattern: johnnnes
-        -------------------------------
-        input pattern: egrhard                               threshold: 6, answer: joh
-                                                             threshold: 5, answer: johnnnes
-        threshold: 6, answer:                                threshold: 4, answer: johnnyes
-        threshold: 5, answer:                                threshold: 3, answer: jonnnyes
-        threshold: 4, answer: gerhard                        threshold: 2, answer: jornsyrse
-        threshold: 3, answer: gernhrrd
-        threshold: 2, answer: irrryrrde                      -------------------------------
-                                                             input pattern: johnnyes
-        -------------------------------
-        input pattern: andr                                  threshold: 7, answer:
-                                                             threshold: 6, answer: joh
-        threshold: 3, answer: andrees                        threshold: 5, answer: johnny
-        threshold: 2, answer: anexenser                      threshold: 4, answer: johnnyes
-                                                             threshold: 3, answer: johnnyes
-                                                             threshold: 2, answer: jonnnyes
+  -------------------------------  hreshold: 6, answer: johnnnes
+  input pattern: gerhar  hreshold: 5, answer: johnnnes
+  hreshold: 4, answer: jornnnrse
+  hreshold: 5, answer: gerhard  hreshold: 3, answer: sorrnyrse
+  hreshold: 4, answer: gerrarn  hreshold: 2, answer: wtrrsyrse
+  hreshold: 3, answer: jerrhrrd
+  hreshold: 2, answer: jurtyrrde  -------------------------------
+  input pattern: johnnnes
+  -------------------------------
+  input pattern: egrhard  hreshold: 6, answer: joh
+  hreshold: 5, answer: johnnnes
+  hreshold: 6, answer:  hreshold: 4, answer: johnnyes
+  hreshold: 5, answer:  hreshold: 3, answer: jonnnyes
+  hreshold: 4, answer: gerhard  hreshold: 2, answer: jornsyrse
+  hreshold: 3, answer: gernhrrd
+  hreshold: 2, answer: irrryrrde  -------------------------------
+  input pattern: johnnyes
+  -------------------------------
+  input pattern: andr  hreshold: 7, answer:
+  hreshold: 6, answer: joh
+  hreshold: 3, answer: andrees  hreshold: 5, answer: johnny
+  hreshold: 2, answer: anexenser  hreshold: 4, answer: johnnyes
+  hreshold: 3, answer: johnnyes
+  hreshold: 2, answer: jonnnyes
 
 
 
@@ -105,12 +104,11 @@ Fig. 9.12 Application of the spelling correction program to various learned or e
 The correct inputs are found with the maximum (that is, the ﬁrst attempted) threshold. For
 erroneous inputs the threshold must be lowered for a correct association
 
-
 [PAGE 275]
-9.4 Linear Networks with Minimal Errors                                               263
+9.4 Linear Networks with Minimal Errors  263
 
 
-9.4    Linear Networks with Minimal Errors
+9.4  Linear Networks with Minimal Errors
 
 The Hebb rule used in the neural models presented so far works with associations
 between neighboring neurons. In associative memory, this is exploited in order to learn
@@ -118,96 +116,95 @@ a mapping from query vectors to targets. This works very well in many cases, esp
 cially when the query vectors are linearly independent. If this condition is not fulﬁlled,
 for example when too much training data is available, the question arises: how do we
 ﬁnd the optimal weight matrix? Optimal means that it minimizes the average error.
-   We humans are capable of learning from mistakes. The Hebb rule does not offer
+  We humans are capable of learning from mistakes. The Hebb rule does not offer
 this possibility. The backpropagation algorithm, described in the following, uses an
 elegant solution known from function approximation to change the weights such
-that the error on the training data is minimized.
-   Let N pairs of training vectors
+tha  he error on the training data is minimized.
+  Let N pairs of training vectors
 
-                              T ¼ fðq1 ; t1 Þ; . . . ; ðqN ; tN Þg
+  T ¼ fðq1 ; t1 Þ; . . . ; ðqN ; tN Þg
 
-be given with qp 2 [0, 1]n t p 2 [0, 1]m. We are looking for a function f : [0, 1]n !
+be given with qp 2 [0, 1]n  p 2 [0, 1]m. We are looking for a function f : [0, 1]n !
 [0, 1]m which minimizes the squared error
-                                    N
-                                    X
-                                      ð f ðq p Þ       t p Þ2
-                                    p¼1
+  N
+  X
+  ð f ðq p Þ  p Þ2
+  p¼1
 
 
-on the data. Let us ﬁrst assume that the data contains no contradictions. That is,
+on the data. Let us ﬁrst assume tha  he data contains no contradictions. That is,
 there is no query vector in the training data which should be mapped to two
-different targets. In this case it is not difﬁcult to ﬁnd a function that minimizes the
+differen  argets. In this case it is not difﬁcul  o ﬁnd a function that minimizes the
 squared error. In fact, there exist inﬁnitely many functions which make the error
 zero. We deﬁne the function
 
-                           f ðqÞ ¼ 0;       if q 62 fq1 ; . . . ; qN g
+  f ðqÞ ¼ 0;  if q 62 fq1 ; . . . ; qN g
 
 and
 
-                            f ðqp Þ ¼ t p    8 p 2 f1; . . . ; Ng:
+  f ðqp Þ ¼  p  8 p 2 f1; . . . ; Ng:
 
 This is a function which even makes the error on the training data zero. What more
 could we want? Why are we not happy with this function?
-   The answer is: because we want to build an intelligent system! Intelligent means,
-among other things, that the learned function can generalize well from the training
+  The answer is: because we wan  o build an intelligent system! Intelligent means,
+among other things, tha  he learned function can generalize well from the training
 data to new, unknown data from the same representative data set. In other words it
-means: we do not want overﬁtting of the data by memorization. What is it then that
+means: we do not want overﬁtting of the data by memorization. What is i  hen that
 we really want?
-   We want a function that is smooth and “evens out” the space between the points.
+  We want a function that is smooth and “evens out” the space between the points.
 Continuity and the ability to take multiple derivatives would be sensible require-
 ments. Because even with these conditions there are still inﬁnitely many functions
-which make the error zero, we must restrict this class of functions even further.
-
+which make the error zero, we must restric  his class of functions even further.
 
 [PAGE 276]
-264                                                                                            9 Neural Networks
+264  9 Neural Networks
 
 9.4.1 Least Squares Method
 
 The simplest choice is a linear mapping. We begin with a two-layer network
 (Fig. 9.13) in which the single neuron y of the second layer calculates its activation
 using
-                                                                  !
-                                                 n
-                                                 X
-                                       y¼f                wi xi
-                                                    i¼1
+  !
+  n
+  X
+  y¼f  wi xi
+  i¼1
 
 
-with f ðxÞ ¼ x. The fact that we are only looking at output neurons here does not
+with f ðxÞ ¼ x. The fac  hat we are only looking at output neurons here does not
 pose a real restriction because a two-layer network with two or more output neurons
 can always be separated into independent networks with identical input neurons for
 each of the original output neurons. The weights of the subnetworks are all inde-
 pendent. Using a sigmoid function instead of the linear activation does not give any
 advantage here because the sigmoid function is strictly monotonically increasing
 and does not change the order relation between various output values.
-   Desired is a vector w which minimizes the squared error
-                                                                                               !2
-                          N
-                          X                               N
-                                                          X n
-                                                            X
-                                       p      p 2                                  p       p
-                EðwÞ ¼          ðw q         t Þ ¼                        w i qi       t            :
-                          p¼1                             p¼1      i¼1
+  Desired is a vector w which minimizes the squared error
+  !2
+  N
+  X  N
+  X n
+  X
+  p  p 2  p  p
+  EðwÞ ¼  ðw q  Þ ¼  w i qi  :
+  p¼1  p¼1  i¼1
 
 
 As a necessary condition for a minimum of this error function all partial derivatives
 must be zero. Thus we require that for j ¼ 1; . . . ; n :
-                                                                      !
-                         @E     X n
-                                 N  X
-                             ¼2         wi qip                    t p qjp ¼ 0:
-                         @wj    p¼1 i¼1
+  !
+  @E  X n
+  N  X
+  ¼2  wi qip  p qjp ¼ 0:
+  @wj  p¼1 i¼1
 
 
 Multiplying this out yields
-                                                                     !
-                           N
-                           X n
-                             X
-                                           wi qip qjp      t p qjp        ¼ 0;
-                            p¼1    i¼1
+  !
+  N
+  X n
+  X
+  wi qip qjp  p qjp  ¼ 0;
+  p¼1  i¼1
 
 
 
@@ -216,39 +213,38 @@ Fig. 9.13 A two-layer
 network with an output
 neuron
 
-
 [PAGE 277]
-9.4 Linear Networks with Minimal Errors                                               265
+9.4 Linear Networks with Minimal Errors  265
 
 
 and exchanging the sums results in the linear system of equations
 
-                             n
-                             X           N
-                                         X                  N
-                                                            X
-                                    wi          qip qjp ¼         t p qjp ;
-                              i¼1        p¼1                p¼1
+  n
+  X  N
+  X  N
+  X
+  wi  qip qjp ¼  p qjp ;
+  i¼1  p¼1  p¼1
 
 
 which with
 
-                                N
-                                X                                   N
-                                                                    X
-                        Aij ¼         qip qjp     and       bj ¼          t p qjp   ð9:12Þ
-                                p¼1                                 p¼1
+  N
+  X  N
+  X
+  Aij ¼  qip qjp  and  bj ¼  p qjp  ð9:12Þ
+  p¼1  p¼1
 
 
 can be written as the matrix equation
 
-                                            Aw ¼ b:                                 ð9:13Þ
+  Aw ¼ b:  ð9:13Þ
 
 These so-called normal equations always have at least one solution and, when A is
 invertible, exactly one. Furthermore, the matrix A is positive-deﬁnite, which has the
-implication that the discovered solution in the unique case is a global minimum.
+implication tha  he discovered solution in the unique case is a global minimum.
 This algorithm is known as least squares method.
-   The calculation time for setting up the matrix A grows with H(N ⋅ n2) and the time
+  The calculation time for setting up the matrix A grows with H(N ⋅ n2) and the time
 for solving the system of equations as O(n3). This method can be extended very
 simply to incorporate multiple output neurons because, as already mentioned, for
 two-layer feedforward networks the output neurons are independent of each other.
@@ -262,9 +258,9 @@ squares method to determine a linear mapping from symptoms to the continuous cla
 variables AppScore with values in the interval [0, 1] and obtain the linear combination
 
   AppScore ¼ 0:00085 Age 0:125 Sex þ 0:025 P1Q þ 0:035 P2Q 0:021 P3Q
-                0:025 P4Q þ 0:12 TensLoc þ 0:031 TensGlo þ 0:13 Losl
-                þ 0:081 Conv þ 0:0034 RectS þ 0:0027 TAxi þ 0:0031 TRec
-                þ 0:000021 Leuko 0:11 Diab 1:83:
+  0:025 P4Q þ 0:12 TensLoc þ 0:031 TensGlo þ 0:13 Losl
+  þ 0:081 Conv þ 0:0034 RectS þ 0:0027 TAxi þ 0:0031 TRec
+  þ 0:000021 Leuko 0:11 Diab 1:83:
 
 This function returns continuous variables for AppScore, although the actual binary
 class variable App only takes on the values 0 and 1. Thus we have to decide on a
@@ -274,9 +270,8 @@ test data. We clearly see that both curves are nearly the same and have their mi
 at H ¼ 0:5. In the small difference of the two curves we see that overﬁtting is not a
 problem for this method because the model generalizes from the test data very well.
 
-
 [PAGE 278]
-266                                                                    9 Neural Networks
+266  9 Neural Networks
 
 
 
@@ -284,13 +279,13 @@ problem for this method because the model generalizes from the test data very we
 Fig. 9.14 Least squares error for training and test data
 
 
-   Also in the ﬁgure is the result for the nonlinear, three-layer RProp network
+  Also in the ﬁgure is the result for the nonlinear, three-layer RProp network
 (Sect. 9.5) with a somewhat lower error for threshold values between 0.2 and 0.9.
 For practical application of the derived score and the correct determination of the
-threshold H it is important to not only look at the error, but also to differentiate by
+threshold H it is importan  o not only look a  he error, but also to differentiate by
 type of error (namely false positive and false negative), as is done in the LEXMED
 application in Fig. 7.10 on page 156. In the ROC curve shown there, the score
-calculated here is also shown. We see that the simple linear model is clearly inferior
+calculated here is also shown. We see tha  he simple linear model is clearly inferior
 to the LEXMED system. Evidently, linear approximations are not powerful enough
 for many complex applications.
 
@@ -302,64 +297,63 @@ learning algorithm, as opposed to incremental learning. In batch learning, all
 training data must be learned in one run. If new training data is added, it cannot
 simply be learned in addition to what is already there. The whole learning process
 must be repeated with the enlarged set. This problem is solved by incremental
-learning algorithms, which can adapt the learned model to each additional new
+learning algorithms, which can adap  he learned model to each additional new
 example. In the algorithms we will look at in the following discussion, we will
 additively update the weights for each new training example by the rule
 
-                                       wj ¼ wj þ Dwj :
+  wj ¼ wj þ Dwj :
 
 To derive an incremental variant of the least squares method, we reconsider the
 above calculated n partial derivatives of the error function
-                                                             !
-                                    N   n
-                            @E     X X
-                                ¼2         wi qip          t p qjp :
-                            @wj    p¼1 i¼1
-
+  !
+  N  n
+  @E  X X
+  ¼2  wi qip  p qjp :
+  @wj  p¼1 i¼1
 
 [PAGE 279]
-9.4 Linear Networks with Minimal Errors                                                            267
+9.4 Linear Networks with Minimal Errors  267
 
 
 The gradient
-                                                                     
-                                               @E        @E
-                                    rE ¼           ;...;
-                                               @w1       @wn
+    
+  @E  @E
+  rE ¼  ;...;
+  @w1  @wn
 
 as a vector of all partial derivatives of the error function points in the direction of
 the strongest rise of the error function in the n-dimensional space of the weights.
 While searching for a minimum, we will therefore follow the direction of the
 negative gradient. As a formula for changing the weights we obtain
-                                                                                     !
-                                                     N n
-                                  g @E               X X
-                      Dwj ¼             ¼        g                  wi qip   t   p
-                                                                                     qjp ;
-                                  2 @wj              p¼1      i¼1
+  !
+  N n
+  g @E  X X
+  Dwj ¼  ¼  g  wi qip  p
+  qjp ;
+  2 @wj  p¼1  i¼1
 
 
 where the learning rate η is a freely selectable positive constant. A larger η speeds
-up convergence but at the same time raises the risk of oscillation around minima or
+up convergence but a  he same time raises the risk of oscillation around minima or
 flat valleys. Therefore, the optimal choice of η is not a simple task (see Fig. 9.15).
 A large η, for example η ¼ 1, is often used to start with, and then slowly shrunk.
-    By replacing the activation
-                                                  n
-                                                  X
-                                           yp ¼            wi qip
-                                                     i¼1
+  By replacing the activation
+  n
+  X
+  yp ¼  wi qip
+  i¼1
 
 
 of the output neuron for applied training example qp, the formula is simpliﬁed and
 we obtain the delta rule
 
-                                                 N
-                                                 X
-                                    Dwj ¼ g        ðtp         yp Þqpj :
-                                                 p¼1
+  N
+  X
+  Dwj ¼ g  ðtp  yp Þqpj :
+  p¼1
 
 
-Thus for every training example the difference between the target tp and the actual
+Thus for every training example the difference between the targe  p and the actual
 output yp of the network is calculated for the given input qp. After summing over all
 patterns, the weights are then changed proportionally to the sum. This algorithm is
 shown in Fig. 9.16 on page 268.
@@ -371,44 +365,43 @@ Fig. 9.15 Gradient descent for a large η (left) and a very small η (right) int
 flatly to the right. For a large η there are oscillations around the valley. For a η which is too small,
 in contrast, convergence in the flat valley happens very slowly
 
-
 [PAGE 280]
-268                                                                        9 Neural Networks
+268  9 Neural Networks
 
 
 
-                     D ELTA L EARNING(TrainingExamples, η)
-                     Initialize all weights wj randomly
-                     Repeat
-                          w 0
-                        For all (q p , t p ) TrainingExamples
-                              Calculate network output y p w p q p
-                                w        w η(t p y p )q p
-                        w w          w
-                     Until w converges
+  D ELTA L EARNING(TrainingExamples, η)
+  Initialize all weights wj randomly
+  Repeat
+  w 0
+  For all (q p ,  p ) TrainingExamples
+  Calculate network output y p w p q p
+  w  w η(t p y p )q p
+  w w  w
+  Until w converges
 
 
-Fig. 9.16 Learning a two-layer linear network with the delta rule. Notice that the weight changes
+Fig. 9.16 Learning a two-layer linear network with the delta rule. Notice tha  he weight changes
 always occur after all of the training data are applied
 
 
 
 
-              D ELTA L EARNING I NCREMENTAL (TrainingExamples, η)
-              Initialize all weights wj randomly
-              Repeat
-                 For all (q p , t p ) ∈ TrainingExamples
-                       Calculate network output y p = wp q p
-                       w = w + η(t p − y p )q p
-              Until w converges
+  D ELTA L EARNING I NCREMENTAL (TrainingExamples, η)
+  Initialize all weights wj randomly
+  Repeat
+  For all (q p ,  p ) ∈ TrainingExamples
+  Calculate network output y p = wp q p
+  w = w + η(t p − y p )q p
+  Until w converges
 
 
 Fig. 9.17 Incremental variant of the delta rule
 
 
-   We see that the algorithm is still not really incremental because the weight
+  We see tha  he algorithm is still not really incremental because the weight
 changes only occur after all training examples have been applied once. We can
-correct this deﬁciency by directly changing the weights (incremental gradient
+correc  his deﬁciency by directly changing the weights (incremental gradient
 descent) after every training example (Fig. 9.17), which, strictly speaking, is no
 longer a correct implementation of the delta rule.
 
@@ -417,7 +410,7 @@ longer a correct implementation of the delta rule.
 
 The learning rule for perceptrons introduced in Sect. 8.2.1, the least squares
 method, and the delta rule can be used to generate linear functions from data. For
-perceptrons however, in contrast to the other methods, a classiﬁer for linearly
+perceptrons however, in contras  o the other methods, a classiﬁer for linearly
 separable classes is learned through the threshold decision. The other two methods,
 however, generate a linear approximation to the data. As shown in Sect. 9.4.2, a
 classiﬁer can be generated from the linear mapping, if desired, by application of a

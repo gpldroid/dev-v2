@@ -13,7 +13,7 @@ algorithm to complete its job.
 
 Convolutional neural networks filter information across multiple layers, training
 the parameters of their convolutions (kinds of image filters); thus they can filter
-out only the features relevant to the images and the tasks they’re trained to per-
+out only the features relevan  o the images and the tasks they’re trained to per-
 form. Other special layers, called pooling layers, help the neural net catch these
 features in the case of translation (they appear in unusual parts of the image) or
 rotation.
@@ -28,7 +28,7 @@ features for classification purpose. The pretrained network lets you input your
 images and obtain a large number of values that correspond to a score on a certain
 kind of feature previously learned by the network as an output. The features may
 correspond to a certain shape or texture. What matters to your machine learning
-objectives is that the most revealing features for your purpose are among those
+objectives is tha  he most revealing features for your purpose are among those
 produced by the pretrained network, so you must choose the right features by mak-
 ing a selection using another neural network, an SVM, or a simple regression model.
 
@@ -47,73 +47,71 @@ you can apply a simple process using Scikit-image, as shown here:
 
 
 
-                                          CHAPTER 19 Classifying Images          339
-
+  CHAPTER 19 Classifying Images  339
 
 [PAGE 354]
-                    plt.plot(contour[:, 1], contour[:, 0], linewidth=2)
-                plt.axis('image')
-                plt.show()
+plt.plot(contour[:, 1], contour[:, 0], linewidth=2)
+  plt.axis('image')
+  plt.show()
 
-              You can read more about finding contours and other algorithms for feature
-              extraction (histograms; corner and blob detection) in the tutorials at http://
-              scikit-image.org/docs/dev/auto_examples/.
+  You can read more about finding contours and other algorithms for feature
+  extraction (histograms; corner and blob detection) in the tutorials at http://
+  scikit-image.org/docs/dev/auto_examples/.
 
 
 
 
 Recognizing Faces Using Eigenfaces
-              The capability to recognize a face in the crowd has become an essential tool for
-              many professions. For example, both the military and law enforcement rely on it
-              heavily. Of course, facial recognition has uses for security and other needs as well.
-              This example looks at facial recognition in a more general sense. You may have
-              wondered how social networks manage to tag images with the appropriate label or
-              name. The following example demonstrates how to perform this task by creating
-              the right features using eigenfaces.
+  The capability to recognize a face in the crowd has become an essential tool for
+  many professions. For example, both the military and law enforcement rely on it
+  heavily. Of course, facial recognition has uses for security and other needs as well.
+  This example looks at facial recognition in a more general sense. You may have
+  wondered how social networks manage to tag images with the appropriate label or
+  name. The following example demonstrates how to perform this task by creating
+  he right features using eigenfaces.
 
-              Eigenfaces is an approach to facial recognition based on the overall appearance of
-              a face, not on its particular details. By means of technique that can intercept and
-              reshape the variance present in the image, the reshaped information is treated
-              like the DNA of a face, thus allowing recovery of similar faces (because they have
-              similar variances) in a host of facial images. It’s a less effective technique than
-              extracting features from the details of an image, yet it works, and you can imple-
-              ment it quickly on your computer. This approach demonstrates how machine
-              learning can operate with raw pixels, but it’s more effective when you change
-              image data into another kind of data. You can learn more about eigenfaces at
-              https://en.wikipedia.org/wiki/Eigenface or by trying the tutorial that
-              explores variance decompositions in Scikit-learn at http://scikit-learn.org/
-              stable/auto_examples/decomposition/plot_faces_decomposition.html.
+  Eigenfaces is an approach to facial recognition based on the overall appearance of
+  a face, not on its particular details. By means of technique that can intercept and
+  reshape the variance present in the image, the reshaped information is treated
+  like the DNA of a face, thus allowing recovery of similar faces (because they have
+  similar variances) in a host of facial images. It’s a less effective technique than
+  extracting features from the details of an image, yet it works, and you can imple-
+  ment it quickly on your computer. This approach demonstrates how machine
+  learning can operate with raw pixels, but it’s more effective when you change
+  image data into another kind of data. You can learn more about eigenfaces at
+  https://en.wikipedia.org/wiki/Eigenface or by trying the tutorial that
+  explores variance decompositions in Scikit-learn at http://scikit-learn.org/
+  stable/auto_examples/decomposition/plot_faces_decomposition.html.
 
-              In this example, you use eigenfaces to associate images present in a training set
-              with those in a test set, initially using some simple statistical measures.
+  In this example, you use eigenfaces to associate images present in a training set
+  with those in a test set, initially using some simple statistical measures.
 
-                import numpy as np
-                from sklearn.datasets import fetch_olivetti_faces
-                dataset = fetch_olivetti_faces(shuffle=True,
-                                               random_state=101)
-                train_faces = dataset.data[:350,:]
-                test_faces = dataset.data[350:,:]
-                train_answers = dataset.target[:350]
-                test_answers = dataset.target[350:]
+  import numpy as np
+  from sklearn.datasets import fetch_olivetti_faces
+  dataset = fetch_olivetti_faces(shuffle=True,
+  random_state=101)
+  rain_faces = dataset.data[:350,:]
+  est_faces = dataset.data[350:,:]
+  rain_answers = dataset.target[:350]
+  est_answers = dataset.target[350:]
 
 
 
-340   PART 5 Applying Learning to Real Problems
-
+340  PART 5 Applying Learning to Real Problems
 
 [PAGE 355]
 The example begins by using the Olivetti faces dataset, a public domain set of
 images readily available from Scikit-learn. For this experiment, the code divides
 the set of labeled images into a training and a test set. You need to pretend that
 you know the labels of the training set but don’t know anything from the test set.
-As a result, you want to associate images from the test set to the most similar
+As a result, you wan  o associate images from the test se  o the most similar
 image from the training set.
 
   print (dataset.DESCR)
 
 The Olivetti dataset consists of 400 photos taken from 40 people (so there are 10
-photos of each person). Even though the photos represent the same person, each
-photo has been taken at different times during the day, with different light and
+photos of each person). Even though the photos represen  he same person, each
+photo has been taken at differen  imes during the day, with different light and
 facial expressions or details (for example, with glasses and without). The images
 are 64 x 64 pixels, so unfolding all the pixels into features creates a dataset made
 of 400 cases and 4,096 variables. It seems like a high number of features, and
@@ -123,11 +121,11 @@ manageable number.
   from sklearn.decomposition import RandomizedPCA
   n_components = 25
   Rpca = RandomizedPCA(n_components=n_components,
-              whiten=True,
-              random_state=101).fit(train_faces)
+  whiten=True,
+  random_state=101).fit(train_faces)
   print ('Explained variance by %i components: %0.3f' %
-         (n_components,
-          np.sum(Rpca.explained_variance_ratio_)))
+  (n_components,
+  np.sum(Rpca.explained_variance_ratio_)))
   compressed_train_faces = Rpca.transform(train_faces)
   compressed_test_faces = Rpca.transform(test_faces)
 
@@ -144,252 +142,247 @@ discussed. The resulting decomposition uses 25 components, which is about
   import matplotlib.pyplot as plt
   photo = 17 # This is the photo in the test set
   print ('We are looking for face id=%i'
-         % test_answers[photo])
+  % test_answers[photo])
   plt.subplot(1, 2, 1)
   plt.axis('off')
 
 
-                                         CHAPTER 19 Classifying Images         341
-
+  CHAPTER 19 Classifying Images  341
 
 [PAGE 356]
-                         plt.title('Unknown face '+str(photo)+' in test set')
-                         plt.imshow(test_faces[photo].reshape(64,64),
-                                    cmap=plt.cm.gray, interpolation='nearest')
-                         plt.show()
+plt.title('Unknown face '+str(photo)+' in test set')
+  plt.imshow(test_faces[photo].reshape(64,64),
+  cmap=plt.cm.gray, interpolation='nearest')
+  plt.show()
 
-                       Figure 19-4 shows the chosen photo, subject number 34, from the test set.
-
-
+  Figure 19-4 shows the chosen photo, subject number 34, from the test set.
 
 
-      FIGURE 19-4:
-      The example
+
+
+  FIGURE 19-4:
+  The example
 application would
 like to find similar
-            photos.
+  photos.
 
 
 
-                       After the decomposition of the test set, the example takes the data relative only to
-                       photo 17 and subtracts it from the decomposition of the training set. Now the
-                       training set is made of differences with respect to the example photo. The code
-                       squares them (to remove negative values) and sums them by row, which results in
-                       a series of summed errors. The most similar photos are the ones with the least
-                       squared errors, that is, the ones whose differences are the least.
+  After the decomposition of the test set, the example takes the data relative only to
+  photo 17 and subtracts it from the decomposition of the training set. Now the
+  raining set is made of differences with respec  o the example photo. The code
+  squares them (to remove negative values) and sums them by row, which results in
+  a series of summed errors. The most similar photos are the ones with the least
+  squared errors, that is, the ones whose differences are the least.
 
-                         #Just the vector of value components of our photo
-                         mask = compressed_test_faces[photo,]
-                         squared_errors = np.sum((compressed_train_faces –
-                                                  mask)**2,axis=1)
-                         minimum_error_face = np.argmin(squared_errors)
-                         most_resembling = list(np.where(squared_errors < 20)[0])
-                         print ('Best resembling face in train test: %i' %
-                                train_answers[minimum_error_face])
-                         Best resembling face in train test: 34
+  #Jus  he vector of value components of our photo
+  mask = compressed_test_faces[photo,]
+  squared_errors = np.sum((compressed_train_faces –
+  mask)**2,axis=1)
+  minimum_error_face = np.argmin(squared_errors)
+  most_resembling = list(np.where(squared_errors < 20)[0])
+  print ('Best resembling face in train test: %i' %
+  rain_answers[minimum_error_face])
+  Best resembling face in train test: 34
 
-                       As it did before, the code can now display photo 17, which is the photo that best
-                       resembles images from the train set. Figure 19-5 shows typical output from this
-                       example.
+  As it did before, the code can now display photo 17, which is the photo that best
+  resembles images from the train set. Figure 19-5 shows typical output from this
+  example.
 
-                         import matplotlib.pyplot as plt
-                         plt.subplot(2, 2, 1)
-                         plt.axis('off')
-                         plt.title('Unknown face '+str(photo)+' in test set')
-
-
+  import matplotlib.pyplot as plt
+  plt.subplot(2, 2, 1)
+  plt.axis('off')
+  plt.title('Unknown face '+str(photo)+' in test set')
 
 
-342       PART 5 Applying Learning to Real Problems
 
+
+342  PART 5 Applying Learning to Real Problems
 
 [PAGE 357]
-                       plt.imshow(test_faces[photo].reshape(64,64),
-                                  cmap=plt.cm.gray, interpolation='nearest')
-                       for k,m in enumerate(most_resembling[:3]):
-                          plt.subplot(2, 2, 2+k)
-                          plt.title('Match in train set no. '+str(m))
-                          plt.axis('off')
-                          plt.imshow(train_faces[m].reshape(64,64),
-                                     cmap=plt.cm.gray, interpolation='nearest')
-                       plt.show()
+plt.imshow(test_faces[photo].reshape(64,64),
+  cmap=plt.cm.gray, interpolation='nearest')
+  for k,m in enumerate(most_resembling[:3]):
+  plt.subplot(2, 2, 2+k)
+  plt.title('Match in train set no. '+str(m))
+  plt.axis('off')
+  plt.imshow(train_faces[m].reshape(64,64),
+  cmap=plt.cm.gray, interpolation='nearest')
+  plt.show()
 
 
 
 
-     FIGURE 19-5:
+  FIGURE 19-5:
 The output shows
-  the results that
+  he results that
 resemble the test
-          image.
+  image.
 
 
 
-                     Even though the most similar photo is similar (it’s just scaled slightly differently),
-                     the other two photos are quite different. However, even though those photos don’t
-                     match the test image as well, they really do show the same person as in photo 17.
+  Even though the most similar photo is similar (it’s just scaled slightly differently),
+  he other two photos are quite different. However, even though those photos don’t
+  match the test image as well, they really do show the same person as in photo 17.
 
 
 
 
 Classifying Images
-                     This section adds to your knowledge of facial recognition, this time applying a
-                     learning algorithm to a complex set of images, called the Labeled Faces in the Wild
-                     dataset that contains images of famous people collected over the Internet: http://
-                     scikit-learn.org/stable/datasets/labeled_faces.html. You must download
-                     the dataset from the Internet, using the Scikit-learn package in Python. The pack-
-                     age mainly contains photos of well-known politicians.
+  This section adds to your knowledge of facial recognition, this time applying a
+  learning algorithm to a complex set of images, called the Labeled Faces in the Wild
+  datase  hat contains images of famous people collected over the Internet: http://
+  scikit-learn.org/stable/datasets/labeled_faces.html. You must download
+  he dataset from the Internet, using the Scikit-learn package in Python. The pack-
+  age mainly contains photos of well-known politicians.
 
-                       import warnings
-                       warnings.filterwarnings("ignore")
+  import warnings
+  warnings.filterwarnings("ignore")
 
 
 
-                                                               CHAPTER 19 Classifying Images          343
-
+  CHAPTER 19 Classifying Images  343
 
 [PAGE 358]
-                from sklearn.datasets import fetch_lfw_people
-                lfw_people = fetch_lfw_people(min_faces_per_person=60,
-                                              resize=0.4)
-                X = lfw_people.data
-                y = lfw_people.target
-                target_names = [lfw_people.target_names[a] for a in y]
-                n_samples, h, w = lfw_people.images.shape
-                from collections import Counter
-                for name, count in Counter(target_names).items():
-                    print ("%20s %i" % (name, count))
+from sklearn.datasets import fetch_lfw_people
+  lfw_people = fetch_lfw_people(min_faces_per_person=60,
+  resize=0.4)
+  X = lfw_people.data
+  y = lfw_people.target
+  arget_names = [lfw_people.target_names[a] for a in y]
+  n_samples, h, w = lfw_people.images.shape
+  from collections import Counter
+  for name, count in Counter(target_names).items():
+  print ("%20s %i" % (name, count))
 
-                         Ariel Sharon 77
-                    Junichiro Koizumi 60
-                         Colin Powell 236
-                    Gerhard Schroeder 109
-                           Tony Blair 144
-                          Hugo Chavez 71
-                        George W Bush 530
-                      Donald Rumsfeld 121
+  Ariel Sharon 77
+  Junichiro Koizumi 60
+  Colin Powell 236
+  Gerhard Schroeder 109
+  Tony Blair 144
+  Hugo Chavez 71
+  George W Bush 530
+  Donald Rumsfeld 121
 
-              As an example of dataset variety, after dividing the examples into training and
-              test sets, you can display a sample of pictures from both sets depicting Jun’Ichiro
-              Koizumi, Prime Minister of Japan from 2001 to 2006. Figure 19-6 shows the
-              ­output of the following code.
+  As an example of dataset variety, after dividing the examples into training and
+  est sets, you can display a sample of pictures from both sets depicting Jun’Ichiro
+  Koizumi, Prime Minister of Japan from 2001 to 2006. Figure 19-6 shows the
+  ­output of the following code.
 
-                from sklearn.cross_validation import
-                   StratifiedShuffleSplit
-                train, test = list(StratifiedShuffleSplit(target_names,
-                            n_iter=1, test_size=0.1, random_state=101))[0]
+  from sklearn.cross_validation import
+  StratifiedShuffleSplit
+  rain, test = list(StratifiedShuffleSplit(target_names,
+  n_iter=1, test_size=0.1, random_state=101))[0]
 
-                plt.subplot(1, 4, 1)
-                plt.axis('off')
-                for k,m in enumerate(X[train][y[train]==6][:4]):
-                    plt.subplot(1, 4, 1+k)
-                    if k==0:
-                        plt.title('Train set')
-                    plt.axis('off')
-                    plt.imshow(m.reshape(50,37),
-                                cmap=plt.cm.gray, interpolation='nearest')
-                plt.show()
+  plt.subplot(1, 4, 1)
+  plt.axis('off')
+  for k,m in enumerate(X[train][y[train]==6][:4]):
+  plt.subplot(1, 4, 1+k)
+  if k==0:
+  plt.title('Train set')
+  plt.axis('off')
+  plt.imshow(m.reshape(50,37),
+  cmap=plt.cm.gray, interpolation='nearest')
+  plt.show()
 
-                for k,m in enumerate(X[test][y[test]==6][:4]):
-                    plt.subplot(1, 4, 1+k)
-                    if k==0:
-                        plt.title('Test set')
+  for k,m in enumerate(X[test][y[test]==6][:4]):
+  plt.subplot(1, 4, 1+k)
+  if k==0:
+  plt.title('Test set')
 
 
-344   PART 5 Applying Learning to Real Problems
-
+344  PART 5 Applying Learning to Real Problems
 
 [PAGE 359]
-                            plt.axis('off')
-                            plt.imshow(m.reshape(50,37),
-                                       cmap=plt.cm.gray, interpolation='nearest')
-                        plt.show()
+plt.axis('off')
+  plt.imshow(m.reshape(50,37),
+  cmap=plt.cm.gray, interpolation='nearest')
+  plt.show()
 
 
 
 
-     FIGURE 19-6:
-   Examples from
-  the training and
+  FIGURE 19-6:
+  Examples from
+  he training and
 test sets do differ
-       in pose and
-       expression.
+  in pose and
+  expression.
 
 
 
-                      As you can see, the photos have quite a few variations, even among photos of the
-                      same person, which makes the task challenging: expression, pose, different light,
-                      and quality of the photo. For this reason, the example that follows applies the
-                      eigenfaces method described in the previous section, using different kinds of
-                      decompositions and reducing the initial large vector of pixel features (1850) to a
-                      simpler set of 150 features. The example uses PCA, the variance decomposition
-                      technique; Non-Negative Matrix Factorization (NMF), a technique for decompos-
-                      ing images into only positive features; and FastIca, an algorithm for Independent
-                      Component Analysis, an analysis that extracts signals from noise and other sepa-
-                      rated signals (the algorithm is successful at handling problems like the cocktail
-                      party problem described at https://en.wikipedia.org/wiki/Cocktail_party_
-                      effect).
+  As you can see, the photos have quite a few variations, even among photos of the
+  same person, which makes the task challenging: expression, pose, different light,
+  and quality of the photo. For this reason, the example that follows applies the
+  eigenfaces method described in the previous section, using different kinds of
+  decompositions and reducing the initial large vector of pixel features (1850) to a
+  simpler set of 150 features. The example uses PCA, the variance decomposition
+  echnique; Non-Negative Matrix Factorization (NMF), a technique for decompos-
+  ing images into only positive features; and FastIca, an algorithm for Independent
+  Component Analysis, an analysis that extracts signals from noise and other sepa-
+  rated signals (the algorithm is successful at handling problems like the cocktail
+  party problem described at https://en.wikipedia.org/wiki/Cocktail_party_
+  effect).
 
-                        from sklearn import decomposition
-                        n_components = 50
-                        pca = decomposition.RandomizedPCA(
-                                  n_components=n_components,
-                                  whiten=True).fit(X[train,:])
-                        nmf = decomposition.NMF(n_components=n_components,
-                                                init='nndsvda',
-                                                tol=5e-3).fit(X[train,:])
+  from sklearn import decomposition
+  n_components = 50
+  pca = decomposition.RandomizedPCA(
+  n_components=n_components,
+  whiten=True).fit(X[train,:])
+  nmf = decomposition.NMF(n_components=n_components,
+  init='nndsvda',
+  ol=5e-3).fit(X[train,:])
 
 
-                                                              CHAPTER 19 Classifying Images        345
-
+  CHAPTER 19 Classifying Images  345
 
 [PAGE 360]
-                fastica = decomposition.FastICA(n_components=n_components,
-                                              whiten=True).fit(X[train,:])
-                eigenfaces = pca.components_.reshape((n_components, h, w))
-                X_dec = np.column_stack((pca.transform(X[train,:]),
-                        nmf.transform(X[train,:]),
-                        fastica.transform(X[train,:])))
-                Xt_dec = np.column_stack((pca.transform(X[test,:]),
-                        nmf.transform(X[test,:]),
-                        fastica.transform(X[test,:])))
-                y_dec = y[train]
-                yt_dec = y[test]
+fastica = decomposition.FastICA(n_components=n_components,
+  whiten=True).fit(X[train,:])
+  eigenfaces = pca.components_.reshape((n_components, h, w))
+  X_dec = np.column_stack((pca.transform(X[train,:]),
+  nmf.transform(X[train,:]),
+  fastica.transform(X[train,:])))
+  Xt_dec = np.column_stack((pca.transform(X[test,:]),
+  nmf.transform(X[test,:]),
+  fastica.transform(X[test,:])))
+  y_dec = y[train]
+  yt_dec = y[test]
 
-              After extracting and concatenating the image decompositions into a new training
-              and test set of data examples, the code applies a grid search for the best combina-
-              tions of parameters for a classification support vector machine (the topic of
-              Chapter 17) to perform a correct problem classification.
+  After extracting and concatenating the image decompositions into a new training
+  and test set of data examples, the code applies a grid search for the best combina-
+  ions of parameters for a classification support vector machine (the topic of
+  Chapter 17) to perform a correct problem classification.
 
-                from sklearn.grid_search import GridSearchCV
-                from sklearn.svm import SVC
-                param_grid = {'C': [0.1, 1.0, 10.0, 100.0, 1000.0],
-                              'gamma': [0.0001, 0.001, 0.01, 0.1], }
-                clf = GridSearchCV(SVC(kernel='rbf'), param_grid)
-                clf = clf.fit(X_dec, y_dec)
-                print ("Best parameters: %s" % clf.best_params_)
+  from sklearn.grid_search import GridSearchCV
+  from sklearn.svm import SVC
+  param_grid = {'C': [0.1, 1.0, 10.0, 100.0, 1000.0],
+  'gamma': [0.0001, 0.001, 0.01, 0.1], }
+  clf = GridSearchCV(SVC(kernel='rbf'), param_grid)
+  clf = clf.fit(X_dec, y_dec)
+  print ("Best parameters: %s" % clf.best_params_)
 
-                Best parameters: {'gamma': 0.01, 'C': 100.0}
+  Best parameters: {'gamma': 0.01, 'C': 100.0}
 
-              After finding the best parameters, the code checks for accuracy — the percentage
-              of correct answers in the test set — and obtains an estimate of about 0.82 (the
-              measure may change when you run the code on your computer).
+  After finding the best parameters, the code checks for accuracy — the percentage
+  of correct answers in the test set — and obtains an estimate of about 0.82 (the
+  measure may change when you run the code on your computer).
 
-                from sklearn.metrics import accuracy_score
-                solution = clf.predict(Xt_dec)
-                print("Achieved accuracy: %0.3f"
-                      % accuracy_score(yt_dec, solution))
+  from sklearn.metrics import accuracy_score
+  solution = clf.predict(Xt_dec)
+  print("Achieved accuracy: %0.3f"
+  % accuracy_score(yt_dec, solution))
 
-                Achieved accuracy: 0.815
+  Achieved accuracy: 0.815
 
-              More interestingly, you can ask for a confusion matrix that shows the correct classes
-              along the rows and the predictions in the columns. When a character in a row has
-              counts in columns different from its row number, the code has mistakenly attrib-
-              uted one of the photos to someone else. In the case of the former Prime Minister of
-              Japan, the example actually gets a perfect score (notice that the output shows a 6 in
-              row 6, column 6, and zeroes in the remainder of the entries for that row).
-
-
+  More interestingly, you can ask for a confusion matrix that shows the correct classes
+  along the rows and the predictions in the columns. When a character in a row has
+  counts in columns different from its row number, the code has mistakenly attrib-
+  uted one of the photos to someone else. In the case of the former Prime Minister of
+  Japan, the example actually gets a perfect score (notice tha  he output shows a 6 in
+  row 6, column 6, and zeroes in the remainder of the entries for that row).
 
 
-346   PART 5 Applying Learning to Real Problems
+
+
+346  PART 5 Applying Learning to Real Problems

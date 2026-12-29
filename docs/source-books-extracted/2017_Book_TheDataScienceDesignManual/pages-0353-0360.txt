@@ -1,5 +1,5 @@
 [PAGE 353]
-338                CHAPTER 10. DISTANCE AND NETWORK METHODS
+338  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
@@ -8,28 +8,28 @@ Figure 10.18: Four distance measures for identifying the nearest pair of cluster
 
 
 
-      ucts in a store, to build a taxonomy of clusters. Now a new part comes
-      along. What category should it be classified under?
-      For k-means, each of the c clusters are categorized by their centroid, so
-      classifying a new item q reduces to computing the distance between q and
-      all c centroids to identify the nearest cluster. A hierarchical tree provides a
-      potentially faster method. Suppose we have precomputed the centroids of
-      all the leaves on the left and right subtrees beneath each node. Identifying
-      the right position in the hierarchy for a new item q starts by comparing
-      q to the centroids of the root’s left and right subtrees. The nearest of the
-      two centroids to q defines the appropriate side of the tree, so we resume
-      the search there one level down. This search takes time proportional to
-      the height of the tree, instead of the number of leaves. This is typically
-      an improvement from n to log n, which is much better.
+  ucts in a store, to build a taxonomy of clusters. Now a new part comes
+  along. What category should it be classified under?
+  For k-means, each of the c clusters are categorized by their centroid, so
+  classifying a new item q reduces to computing the distance between q and
+  all c centroids to identify the nearest cluster. A hierarchical tree provides a
+  potentially faster method. Suppose we have precomputed the centroids of
+  all the leaves on the left and right subtrees beneath each node. Identifying
+  he right position in the hierarchy for a new item q starts by comparing
+  q to the centroids of the root’s left and right subtrees. The nearest of the
+  wo centroids to q defines the appropriate side of the tree, so we resume
+  he search there one level down. This search takes time proportional to
+  he height of the tree, instead of the number of leaves. This is typically
+  an improvement from n to log n, which is much better.
 
-    Understand that binary merging trees can be drawn in many different ways
+  Understand that binary merging trees can be drawn in many different ways
 that reflect exactly the same structure, because there is no inherent notion of
-which is the left child and which is the right child. This means that there are
+which is the left child and which is the right child. This means tha  here are
 2n−1 distinct permutations of the n leaves possible, by flipping the direction of
 any subset of the n − 1 internal nodes in the tree. Realize this when trying to
 read such a taxonomy: two items which look far away in left-right order might
 well have been neighbors had this flipping been done in a different way. And
-the rightmost node of the left subtree might be next to the leftmost node in the
+the rightmost node of the left subtree might be nex  o the leftmost node in the
 right subtree, even though they are really quite far apart in the taxonomy.
 
 Building Agglomerative Cluster Trees
@@ -37,131 +37,128 @@ The basic agglomerative clustering algorithm is simple enough to be described
 in two sentences. Initially, each item is assigned to its own cluster. Merge the
 two closest clusters into one by putting a root over them, and repeat until only
 one cluster remains.
-    All that remains is to specify how to compute the distance between clusters.
+  All that remains is to specify how to compute the distance between clusters.
 When the clusters contain single items, the answer is easy: use your favorite
-distance metric like L2 . But there are several reasonable answers for the distance
-
+distance metric like L2 . Bu  here are several reasonable answers for the distance
 
 [PAGE 354]
-10.5. CLUSTERING                                                                  339
+10.5. CLUSTERING  339
 
 
 
 
-Figure 10.19: Single linkage clustering is equivalent to finding the minimum
+Figure 10.19: Single linkage clustering is equivalen  o finding the minimum
 spanning tree of a network.
-              v1
-          1
-    v2                                 4
-          2                            3
-                       4
-              v3               v5      2
-          3                            1
+  v1
+  1
+  v2  4
+  2  3
+  4
+  v3  v5  2
+  3  1
 
-    v4                                         v1         v2      v3    v4   v5
+  v4  v1  v2  v3  v4  v5
 
 Figure 10.20: Kruskal’s algorithm for minimum spanning tree is indeed single-
 linkage agglomerative clustering, as shown by the cluster tree on right.
 
 
-between two non-trivial clusters, which lead to different trees on the same input,
+between two non-trivial clusters, which lead to differen  rees on the same input,
 and can have a profound impact on the shape of the resulting clusters. The
 leading candidates, illustrated in Figure 10.18, are:
 
-   • Nearest neighbor (single link): Here the distance between clusters C1 and
-     C2 is defined by the closest pair of points spanning them:
+  • Nearest neighbor (single link): Here the distance between clusters C1 and
+  C2 is defined by the closest pair of points spanning them:
 
-                               d(C1 , C2 ) =        min     ||x − y||
-                                               x∈C1 ,y∈C2
+  d(C1 , C2 ) =  min  ||x − y||
+  x∈C1 ,y∈C2
 
-         Using this metric is called single link clustering, because the decision to
-         merge is based solely on the single closest link between the clusters.
-         The minimum spanning tree of a graph G is tree drawn from the edges
-         of G connecting all vertices at lowest total cost. Agglomerative clustering
-         with the single link criteria is essentially the same as Kruskal’s algorithm,
-         which creates the minimum spanning tree (MST) of a graph by repeatedly
-         adding the lowest weight edge remaining which does not create a cycle in
-         the emerging tree.
-
+  Using this metric is called single link clustering, because the decision to
+  merge is based solely on the single closest link between the clusters.
+  The minimum spanning tree of a graph G is tree drawn from the edges
+  of G connecting all vertices at lowes  otal cost. Agglomerative clustering
+  with the single link criteria is essentially the same as Kruskal’s algorithm,
+  which creates the minimum spanning tree (MST) of a graph by repeatedly
+  adding the lowest weight edge remaining which does not create a cycle in
+  he emerging tree.
 
 [PAGE 355]
-340                  CHAPTER 10. DISTANCE AND NETWORK METHODS
+340  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
-        The connection between the MST (with n nodes and n − 1 edges) and
-        the cluster tree (with n leaves, n − 1 internal nodes, and 2n − 2 edges) is
-        somewhat subtle: the order of insertion edges in the MST from smallest
-        to largest describes the order of merging in the cluster tree, as shown in
-        Figure 10.20.
-        The Platonic ideal of clusters are as compact circular regions, which gen-
-        erally radiate out from centroids, as in k-means clustering. By contrast,
-        single-link clustering tends to create relatively long, skinny clusters, be-
-        cause the merging decision is based only on the nearness of boundary
-        points. Single link clustering is fast, but tends to be error prone, as out-
-        lier points can easily suck two well-defined clusters together.
-      • Average link: Here we compute distance between all pairs of cluster-
-        spanning points, and average them for a more robust merging criteria
-        than single-link:
-                                            1      X X
-                          d(C1 , C2 ) =                ||x − y||
-                                        |C1 ||C2 |
-                                                   x∈C1 y∈C2
+  The connection between the MST (with n nodes and n − 1 edges) and
+  he cluster tree (with n leaves, n − 1 internal nodes, and 2n − 2 edges) is
+  somewhat subtle: the order of insertion edges in the MST from smallest
+  o largest describes the order of merging in the cluster tree, as shown in
+  Figure 10.20.
+  The Platonic ideal of clusters are as compact circular regions, which gen-
+  erally radiate out from centroids, as in k-means clustering. By contrast,
+  single-link clustering tends to create relatively long, skinny clusters, be-
+  cause the merging decision is based only on the nearness of boundary
+  points. Single link clustering is fast, bu  ends to be error prone, as out-
+  lier points can easily suck two well-defined clusters together.
+  • Average link: Here we compute distance between all pairs of cluster-
+  spanning points, and average them for a more robust merging criteria
+  han single-link:
+  1  X X
+  d(C1 , C2 ) =  ||x − y||
+  |C1 ||C2 |
+  x∈C1 y∈C2
 
-        This will tend to avoid the skinny clusters of single-link, but at a greater
-        computational cost. The straightforward implementation of average link
-        clustering is O(n3 ), because each of the n merges will potentially require
-        touching O(n2 ) edges to recompute the nearest remaining cluster. This is
-        n times slower than single link clustering, which can be implemented in
-        O(n2 ) time.
-      • Nearest centroid: Here we maintain the centroid of each cluster, and
-        merge the cluster-pair with the closest centroids. This has two main ad-
-        vantages. First, it tends to produce clusters similar to average link, be-
-        cause outlier points in a cluster get overwhelmed as the cluster size (num-
-        ber of points) increases. Second, it is much faster to compare the centroids
-        of the two clusters than test all |C1 ||C2 | point-pairs in the simplest imple-
-        mentation. Of course, centroids can only be computed for records with all
-        numerical values, but the algorithm can be adapted to use the centermost
-        point in each cluster (medioid) as a representative in the general case.
-      • Furthest link: Here the cost of merging two clusters is the farthest pair
-        of points between them:
-                               d(C1 , C2 ) =     max        ||x − y||
-                                               x∈C1 ,y∈C2
+  This will tend to avoid the skinny clusters of single-link, but at a greater
+  computational cost. The straightforward implementation of average link
+  clustering is O(n3 ), because each of the n merges will potentially require
+  ouching O(n2 ) edges to recompute the nearest remaining cluster. This is
+  n times slower than single link clustering, which can be implemented in
+  O(n2 ) time.
+  • Nearest centroid: Here we maintain the centroid of each cluster, and
+  merge the cluster-pair with the closest centroids. This has two main ad-
+  vantages. First, i  ends to produce clusters similar to average link, be-
+  cause outlier points in a cluster get overwhelmed as the cluster size (num-
+  ber of points) increases. Second, it is much faster to compare the centroids
+  of the two clusters than test all |C1 ||C2 | point-pairs in the simplest imple-
+  mentation. Of course, centroids can only be computed for records with all
+  numerical values, bu  he algorithm can be adapted to use the centermost
+  point in each cluster (medioid) as a representative in the general case.
+  • Furthest link: Here the cost of merging two clusters is the farthest pair
+  of points between them:
+  d(C1 , C2 ) =  max  ||x − y||
+  x∈C1 ,y∈C2
 
-        This sounds like madness, but this is the criteria which works hardest to
-        keep clusters round, by penalizing mergers with distant outlier elements.
-    Which of these is best? As always in this business, it depends. For very
+  This sounds like madness, bu  his is the criteria which works hardes  o
+  keep clusters round, by penalizing mergers with distant outlier elements.
+  Which of these is best? As always in this business, it depends. For very
 large data sets, we are most concerned with using the fastest algorithms , which
 are typically single linkage or nearest centroid with appropriate data structures.
 For small to modest-sized data sets, we are most concerned with quality, making
 more robust methods attractive.
 
-
 [PAGE 356]
-10.5. CLUSTERING                                                               341
+10.5. CLUSTERING  341
 
-10.5.3     Comparing Clusterings
+10.5.3  Comparing Clusterings
 It is a common practice to try several clustering algorithms on the same data
 set, and use the one which looks best for our purposes. The clusterings produced
 by two different algorithms should be fairly similar if both algorithms are doing
-reasonable things, but it is often of interest to measure exactly how similar
+reasonable things, but it is often of interes  o measure exactly how similar
 they are. This means we need to define a similarity or distance measure on
 clusterings.
-    Every cluster is defined by a subset of items, be they points or records. The
+  Every cluster is defined by a subset of items, be they points or records. The
 Jaccard similarity J(s1 , s2 ) of sets s1 and s2 is defined as the ratio of their
 intersection and union:
-                                              |s1 ∩ s2 |
-                                J(s1 , s2 ) =
-                                              |s1 ∪ s2 |
+  |s1 ∩ s2 |
+  J(s1 , s2 ) =
+  |s1 ∪ s2 |
 Because the intersection of two sets is always no bigger than the union of their
 elements, 0 ≤ J(s1 , s2 ) ≤ 1. Jaccard similarity is a generally useful measure to
 know about, for example, in comparing the similarity of the k nearest neighbors
 of a point under two different distance metrics, or how often the top elements
 by one criteria match the top elements by a different metric.
-    This similarity measure can be turned into a proper distance metric d(s1 , s2 )
+  This similarity measure can be turned into a proper distance metric d(s1 , s2 )
 called the Jaccard distance, where
-                             d(s1 , s2 ) = 1 − J(s1 , s2 )
+  d(s1 , s2 ) = 1 − J(s1 , s2 )
 This distance function only takes on values between 0 and 1, but satisfies all of
 the properties of a metric, including the triangle inequality.
-    Each clustering is described by a partition of the universal set, and may
+  Each clustering is described by a partition of the universal set, and may
 have many parts. The Rand index is a natural measure of similarity between
 two clusterings c1 and c2 . If the clusterings are compatible, then any pair of
 items in the same subset of c1 should be in the same subset of c2 , and any pairs
@@ -169,7 +166,7 @@ in different clusters of c1 should be separated in c2 . The Rand index counts th
 number  of such consistent pairs of items, and divides it by the total number of
 pairs n2 to create a ratio from 0 to 1, where 1 denotes identical clusterings.
 
-10.5.4     Similarity Graphs and Cut-Based Clustering
+10.5.4  Similarity Graphs and Cut-Based Clustering
 Recall our initial discussion of clustering, where I asked asked how many clusters
 you saw in the point set repeated in Figure 10.21. To come up with the reason-
 able answer of nine clusters, your internal clustering algorithm had to manage
@@ -178,14 +175,13 @@ avoid merging two lines that move suspiciously close to each other. k-means
 doesn’t have a chance of doing this, as shown in Figure 10.21 (left), because
 it always seeks circular clusters and is happy to split long stringy clusters. Of
 the agglomerative clustering procedures, only single-link with exactly the right
-threshold might have a chance to do the right thing, but it is easily fooled into
+threshold might have a chance to do the righ  hing, but it is easily fooled into
 merging two clusters by a single close point pair.
-    Clusters are not always round. Recognizing those that are not requires a
+  Clusters are not always round. Recognizing those that are not requires a
 high-enough density of points that are sufficiently contiguous that we are not
 
-
 [PAGE 357]
-342                CHAPTER 10. DISTANCE AND NETWORK METHODS
+342  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
@@ -196,34 +192,33 @@ clusters here that k-means cannot.
 
 tempted to cut a cluster in two. We seek clusters that are connected in an
 appropriate similarity graph.
-     An n × n similarity matrix S scores how much alike each pair of elements pi
+  An n × n similarity matrix S scores how much alike each pair of elements pi
 and pj are. Similarity is essentially the inverse of distance: when pi is close to
 pj , then the item associated with pi must be similar to that of pj . It is natural
 to measure similarity on a scale from 0 to 1, where 0 represents completely
 different and 1 means identical. This can be realized by making S[i, j] an inverse
 exponential function of distance, regulated by a parameter β:
 
-                               S[i, j] = e−β||pi −pj ||
+  S[i, j] = e−β||pi −pj ||
 
 This works because e0 = 1 and e−x = 1/ex → 0 as x → ∞.
-    A similarity graph has a weighted edge (i, j) between each pair of vertices i
+  A similarity graph has a weighted edge (i, j) between each pair of vertices i
 and j reflecting the similar of pi and pj . This is exactly the similarity matrix
 described above. However, we can make this graph sparse by setting all small
-terms (S[i, j] ≤ t for some threshold t) to zero. This greatly reduces the number
+terms (S[i, j] ≤  for some threshold t) to zero. This greatly reduces the number
 of edges in the graph. We can even turn it into an unweighted graph by setting
-the weight to 1 for all S[i, j] > t.
+the weigh  o 1 for all S[i, j] > t.
 
 Cuts in Graphs
 Real clusters in similarity graphs have the appearance of being dense regions
 which are only loosely connected to the rest of graph. A cluster C has a weight
 which is a function of the edges within the cluster:
-                                      XX
-                             W (C) =          S[i, j]
-                                        x∈C y∈C
-
+  XX
+  W (C) =  S[i, j]
+  x∈C y∈C
 
 [PAGE 358]
-10.5. CLUSTERING                                                                343
+10.5. CLUSTERING  343
 
 
 
@@ -237,9 +232,9 @@ edges who have one vertex in C and the other in the rest of the graph (V − C).
 The weight of this cut W 0 (C) is defined:
 
 
-                                       X X
-                           W 0 (C) =                S[i, j]
-                                       x∈C y∈V −C
+  X X
+  W 0 (C) =  S[i, j]
+  x∈C y∈V −C
 
 
 
@@ -248,100 +243,98 @@ Ideally clusters will have a high weight W (C) but a small cut W 0 (C), as shown
 in Figure 10.22. The conductance of cluster C is the ratio of cut weight over
 internal weight (W 0 (C)/W (C)), with better clusters having lower conductance.
 
-   Finding low conductance clusters is a challenge. Help comes, surprisingly,
+  Finding low conductance clusters is a challenge. Help comes, surprisingly,
 from linear algebra. The similarity matrix S is a symmetric matrix, meaning
 that it has an eigenvalue decomposition as discussed in Section 8.5. We saw
-that the leading eigenvector results in a blocky approximation to S, with the
+tha  he leading eigenvector results in a blocky approximation to S, with the
 contribution of additional eigenvectors gradually improving the approximation.
 Dropping the smallest eigenvectors removes either details or noise, depending
 upon the interpretation.
 
-    Note that the ideal similarity matrix is a blocky matrix, because within each
+  Note tha  he ideal similarity matrix is a blocky matrix, because within each
 cluster we expect a dense connection of highly-similar pairs, with little cross talk
 to vertices of other clusters. This suggests using the eigenvectors of S to define
 robust features to cluster the vertices on. Performing k-means clustering on this
 transformed feature space will recover good clusters.
 
-    This approach is called spectral clustering. We construct an appropriately
+  This approach is called spectral clustering. We construct an appropriately
 normalized similarity matrix called the Laplacian, whereP L = D − S and D
-is the degree-weighted identity matrix, so D[i, i] =      j S[i, j]. The k most
+is the degree-weighted identity matrix, so D[i, i] =  j S[i, j]. The k most
 important eigenvectors of L define an n × k feature matrix. Curiously, the most
-valuable eigenvectors for clustering here turn out to have the smallest non-zero
+valuable eigenvectors for clustering here turn ou  o have the smallest non-zero
 eigenvalues, due to special properties of the Laplacian matrix. Performing k-
 means clustering in this feature space generates highly connected clusters.
 
-
 [PAGE 359]
-344                CHAPTER 10. DISTANCE AND NETWORK METHODS
+344  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
  Take-Home Lesson: What is the right clustering algorithm to use for your data?
  There are many possibilities to consider, but your most important decisions are:
 
-      • What is the right distance function to use?
-      • What are you doing to properly normalize your variables?
-      • Do your clusters look sensible to you when appropriately visualized? Un-
-        derstand that clustering is never perfect, because the algorithm can’t read
-        your mind. But is it good enough?
+  • What is the right distance function to use?
+  • What are you doing to properly normalize your variables?
+  • Do your clusters look sensible to you when appropriately visualized? Un-
+  derstand that clustering is never perfect, because the algorithm can’t read
+  your mind. But is it good enough?
 
 
 
 
-10.6       War Story: Cluster Bombing
-My host at the research labs of a major media/tech company during my sabbat-
+10.6  War Story: Cluster Bombing
+My host a  he research labs of a major media/tech company during my sabbat-
 ical was Amanda Stent, the leader of their natural language processing (NLP)
 group. She is exceptionally efficient, excessively polite, and generally imper-
 turbable. But with enough provocation she can get her dander up, and I heard
 the exasperation in her voice when she muttered “Product people!”
-     Part of her mission at the lab was to interface with company product groups
+  Part of her mission a  he lab was to interface with company product groups
 which needed expertise in language technologies. The offenders here were with
-the news product, responsible for showing users recent articles of interest to
+the news product, responsible for showing users recent articles of interes  o
 them. The article clustering module was an important part of this effort, because
-it grouped together all articles written about the same story/event. Users did
-not want to read ten different articles about the same baseball game or Internet
+it grouped together all articles written abou  he same story/event. Users did
+not wan  o read ten different articles abou  he same baseball game or Internet
 meme. Showing users repeated stories from a single article cluster proved highly
 annoying, and chased them away from our site.
-     But article clustering only helps when the clusters themselves are accurate.
-     “This is the third time they have come to me complaining about the clus-
+  But article clustering only helps when the clusters themselves are accurate.
+  “This is the third time they have come to me complaining abou  he clus-
 tering. They never give me specific examples of what is wrong, just complaints
-that the clusters are not good enough. They keep sending me links to postings
+tha  he clusters are not good enough. They keep sending me links to postings
 they find on Stack Overflow about new clustering algorithms, and ask if we
 should be using these instead.”
-     I agreed to talk to them for her.
-     First, I made sure that the product people understood that clustering is an
+  I agreed to talk to them for her.
+  First, I made sure tha  he product people understood that clustering is an
 ill-defined problem, and that no matter what algorithm they used, there were
-going to be occasional mistakes that they would have to live with. This didn’t
-mean that there wasn’t any room for improvement over their current clustering
-algorithm, but that they would have to temper any dreams of perfection.
-     Second, I told them that we could not hope to fix the problem until we
+going to be occasional mistakes tha  hey would have to live with. This didn’t
+mean tha  here wasn’t any room for improvement over their current clustering
+algorithm, bu  ha  hey would have to temper any dreams of perfection.
+  Second, I told them that we could not hope to fix the problem until we
 were given clear examples of what exactly was going wrong. I asked them for
 twenty examples of article pairs which were co-clustered by the algorithm, but
 should not have been. And another twenty examples of article pairs which
-naturally belonged in the same cluster, yet this similarity was not recognized
+naturally belonged in the same cluster, ye  his similarity was not recognized
 by the algorithm.
 
-
 [PAGE 360]
-10.7. CHAPTER NOTES                                                               345
+10.7. CHAPTER NOTES  345
 
-    This had the desired effect. They readily agreed that my requests were
+  This had the desired effect. They readily agreed that my requests were
 sensible, and necessary to diagnose the problem. They told me they would get
-right on top of it. But this required work from their end, and everyone is busy
-with too many things. So I never heard back from them again, and was left to
+right on top of it. Bu  his required work from their end, and everyone is busy
+with too many things. So I never heard back from them again, and was lef  o
 spend the rest of my sabbatical in a productive peace.
-    Months later, Amanda told me she had again spoken with the product peo-
-ple. Someone had discovered that their clustering module was only using the
+  Months later, Amanda told me she had again spoken with the product peo-
+ple. Someone had discovered tha  heir clustering module was only using the
 words from the headlines as features, and ignoring the entire contents of the
 actual article. There was nothing wrong with the algorithm per-se, only with
 the features, and it worked much better soon as it was given a richer feature
 set.
-    What are the morals of this tale? A man has got to know his limitations,
+  What are the morals of this tale? A man has go  o know his limitations,
 and so does a clustering algorithm. Go to Google News right now, and carefully
 study the article clusters. If you have a discerning eye you will find several small
-errors, and maybe something really embarrassing. But the more amazing thing
+errors, and maybe something really embarrassing. Bu  he more amazing thing
 is how well this works in the big picture, that you can produce an informative,
 non-redundant news feed algorithmically from thousands of different sources.
 Effective clustering is never perfect, but can be immensely valuable.
-    The second moral is that feature engineering and distance functions matter
+  The second moral is that feature engineering and distance functions matter
 in clustering much more than the specific algorithmic approach. Those prod-
 uct people dreamed of a high-powered algorithm which would solve all their
 problems, yet were only clustering on the headlines. Headlines are designed to
@@ -351,20 +344,20 @@ Dead” would be impossible to link to more sober ledes associated with the same
 stories.
 
 
-10.7       Chapter Notes
+10.7  Chapter Notes
 Distance computations are a basis of the field of computational geometry, the
 study of algorithms and data structures for manipulating point sets. Excellent
 introductions to computational geometry include [O’R01, dBvKOS00].
-    Samet [Sam06] is the best reference on kd-trees and other spatial data struc-
+  Samet [Sam06] is the best reference on kd-trees and other spatial data struc-
 tures for nearest neighbor search. All major (and many minor) variants are de-
 veloped in substantial detail. A shorter survey [Sam05] is also available. Indyk
 [Ind04] ably surveys recent results in approximate nearest neighbor search in
 high dimensions, based on random projection methods.
-    Graph theory is the study of the abstract properties of graphs, with West
+  Graph theory is the study of the abstract properties of graphs, with West
 [Wes00] serving as an excellent introduction. Networks represent empirical
-connections between real-world entities for encoding information about them.
+connections between real-world entities for encoding information abou  hem.
 Easley and Kleinberg [EK10] discuss the foundations of a science of networks in
 society.
-    Clustering, also known as cluster analysis, is a classical topic in statistics and
-computer science. Representative treatments include Everitt et al. [ELLS11] and
+  Clustering, also known as cluster analysis, is a classical topic in statistics and
+computer science. Representative treatments include Everi  et al. [ELLS11] and
 James et al. [JWHT13].

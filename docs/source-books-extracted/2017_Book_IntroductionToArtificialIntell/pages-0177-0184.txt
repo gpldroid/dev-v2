@@ -1,21 +1,21 @@
 [PAGE 177]
-164                                                            7   Reasoning with Uncertainty
+164  7  Reasoning with Uncertainty
 
 
-       1 var Alarm{t,f}, Burglary{t,f}, Earthquake{t,f}, John{t,f}, Mary{t,f};
-       2
-       3 P([Earthquake=t]) = 0.002;
-       4 P([Burglary=t]) = 0.001;
-       5 P([Alarm=t] | [Burglary=t] AND [Earthquake=t]) = 0.95;
-       6 P([Alarm=t] | [Burglary=t] AND [Earthquake=f]) = 0.94;
-       7 P([Alarm=t] | [Burglary=f] AND [Earthquake=t]) = 0.29;
-       8 P([Alarm=t] | [Burglary=f] AND [Earthquake=f]) = 0.001;
-       9 P([John=t] | [Alarm=t]) = 0.90;
-      10 P([John=t] | [Alarm=f]) = 0.05;
-      11 P([Mary=t] | [Alarm=t]) = 0.70;
-      12 P([Mary=t] | [Alarm=f]) = 0.01;
-      13
-      14 QP([Burglary=t] | [John=t] AND [Mary=t]);
+  1 var Alarm{t,f}, Burglary{t,f}, Earthquake{t,f}, John{t,f}, Mary{t,f};
+  2
+  3 P([Earthquake=t]) = 0.002;
+  4 P([Burglary=t]) = 0.001;
+  5 P([Alarm=t] | [Burglary=t] AND [Earthquake=t]) = 0.95;
+  6 P([Alarm=t] | [Burglary=t] AND [Earthquake=f]) = 0.94;
+  7 P([Alarm=t] | [Burglary=f] AND [Earthquake=t]) = 0.29;
+  8 P([Alarm=t] | [Burglary=f] AND [Earthquake=f]) = 0.001;
+  9 P([John=t] | [Alarm=t]) = 0.90;
+  10 P([John=t] | [Alarm=f]) = 0.05;
+  11 P([Mary=t] | [Alarm=t]) = 0.70;
+  12 P([Mary=t] | [Alarm=f]) = 0.01;
+  13
+  14 QP([Burglary=t] | [John=t] AND [Mary=t]);
 
 
 
@@ -25,7 +25,7 @@ Fig. 7.12 PIT input for the alarm example
 
 
 
-Fig. 7.13 The user interface of JavaBayes: left the graphical editor and right the console where
+Fig. 7.13 The user interface of JavaBayes: lef  he graphical editor and righ  he console where
 the answers are given as output
 
 
@@ -34,20 +34,19 @@ probabilities and queries as input and calculate correct results. It can be show
 [Sch96], that on input of CPTs or equivalent rules, the MaxEnt principle implies the
 same conditional independences and thus also the same answers as a Bayesian
 network. Bayesian networks are thus a special case of MaxEnt.
-   Next we will look at JavaBayes [Coz98], a classic system also freely available
+  Next we will look at JavaBayes [Coz98], a classic system also freely available
 on the Internet with the graphical interface shown in Fig. 7.13. With the graphical
 network editor, nodes and edges can be manipulated and the values in the CPTs
 edited. Furthermore, the values of variables can be assigned with “Observe” and the
 values of other variables called up with “Query”. The answers to queries then
 appear in the console window.
-   The professional, commercial system Hugin is signiﬁcantly more powerful and
+  The professional, commercial system Hugin is signiﬁcantly more powerful and
 convenient. For example, Hugin can use continuous variables in addition to discrete
 variables. It can also learn Bayesian networks, that is, generate the network fully
 automatically from statistical data (see Sect. 8.5).
 
-
 [PAGE 178]
-7.4 Reasoning with Bayesian Networks                                                           165
+7.4 Reasoning with Bayesian Networks  165
 
 7.4.6 Development of Bayesian Networks
 
@@ -55,10 +54,10 @@ A compact Bayesian network is very clear and signiﬁcantly more informative for
 the reader than a full probability distribution. Furthermore, it requires much less
 memory. For the variables v1 ; . . . ; vn with jv1 j; . . . ; jvn j different values each, the
 distribution has a total of
-                                            n
-                                            Y
-                                                    jvi j         1
-                                             i¼1
+  n
+  Y
+  jvi j  1
+  i¼1
 
 
 independent entries. In the alarm example the variables are all binary. Thus for all
@@ -67,25 +66,25 @@ calculate the number of independent entries for the Bayesian network, the total
 number of all entries of all CPTs must be determined. For a node vi with ki parent
 nodes ei1 ; . . . ; eiki , the associated CPT has
 
-                                                            ki
-                                                            Y
-                                       ðjvi j       1Þ            jeij j
-                                                            j¼1
+  ki
+  Y
+  ðjvi j  1Þ  jeij j
+  j¼1
 
 
 entries. Then all CPTs in the network together have
 
-                                     n
-                                     X                       k
-                                                             Y i
+  n
+  X  k
+  Y i
 
-                                           ðjvi j      1Þ             jeij j               ð7:24Þ
-                                     i¼1                     j¼1
+  ðjvi j  1Þ  jeij j  ð7:24Þ
+  i¼1  j¼1
 
 
 entries.18 For the alarm example the result is then
 
-                                   2 þ 2 þ 4 þ 1 þ 1 ¼ 10
+  2 þ 2 þ 4 þ 1 þ 1 ¼ 10
 
 independent entries which uniquely describe the network. The comparison in
 memory complexity between the full distribution and the Bayesian network
@@ -93,7 +92,7 @@ becomes clearer when we assume that all n variables have the same number b of
 values and each node has k parent nodes. Then (7.24) can be simpliﬁed and all
 CPTs together have n(b − 1)bk entries. The full distribution contains bn − 1 entries.
 A signiﬁcant gain is only made then if the average number of parent nodes is much
-smaller than the number of variables. This means that the nodes are only locally
+smaller than the number of variables. This means tha  he nodes are only locally
 connected. Because of the local connection, the network becomes modularized,
 which—as in software engineering—leads to a reduction in complexity. In the
 alarm example the alarm node separates the nodes Bur and Ear from the nodes
@@ -104,9 +103,8 @@ J and M. We can also see this clearly in the LEXMED example.
 the value 1 because the CPT for nodes without ancestors contains, with its a priori probability,
 exactly one value.
 
-
 [PAGE 179]
-166                                                             7   Reasoning with Uncertainty
+166  7  Reasoning with Uncertainty
 
 
 
@@ -119,21 +117,20 @@ The LEXMED system described in Sect. 7.3 can also be modeled as a Bayesian
 network. By making the outer, thinly-drawn lines directed (giving them arrows), the
 independence graph in Fig. 7.8 on page 151 can be interpreted as a Bayesian
 network. The resulting network is shown in Fig. 7.14.
-    In Sect. 7.3.2 the size of the distribution for LEXMED was calculated as the value
+  In Sect. 7.3.2 the size of the distribution for LEXMED was calculated as the value
 20 643 839. The Bayesian network on the other hand can be fully described with
 only 521 values. This value can be determined by entering the variables from
 Fig. 7.14 into (7.24) on page 165. In the order (Leuko, TRek, Gua, Age, Reb,
 Sono, Tapp, BowS, Sex, P4Q, P1Q, P2Q, RecP, Urin, P3Q, Diag4) we calculate
- Xn             Yki
-     ðjvi j 1Þ      jeij j ¼ 6  6  4 þ 5  4 þ 2  4 þ 9  7  4 þ 1  3  4 þ 1  4 þ 1  2  4
- i¼1            j¼1
+ Xn  Yki
+  ðjvi j 1Þ  jeij j ¼ 6  6  4 þ 5  4 þ 2  4 þ 9  7  4 þ 1  3  4 þ 1  4 þ 1  2  4
+ i¼1  j¼1
 
-                            þ3  3  4þ1  4þ1  4  2þ1  4  2þ1  4þ1  4þ1  4
-                            þ 1  4 þ 1 ¼ 521:
-
+  þ3  3  4þ1  4þ1  4  2þ1  4  2þ1  4þ1  4þ1  4
+  þ 1  4 þ 1 ¼ 521:
 
 [PAGE 180]
-7.4 Reasoning with Bayesian Networks                                                 167
+7.4 Reasoning with Bayesian Networks  167
 
 
 This example demonstrates that it is practically impossible to build a full distri-
@@ -142,15 +139,15 @@ values on the other hand is still manageable.
 Causality and Network Structure
 Construction of a Bayesian network usually proceeds in two stages.
 1. Design of the network structure: This step is usually performed manually and
-    will be described in the following.
+  will be described in the following.
 2. Entering the probabilities in the CPTs: Manually entering the values in the case
-    of many variables is very tedious. If (as for example with LEXMED) a database is
-    available, this step can be automated through estimating the CPT entries by
-    counting frequencies.
+  of many variables is very tedious. If (as for example with LEXMED) a database is
+  available, this step can be automated through estimating the CPT entries by
+  counting frequencies.
 We will now describe the construction of the network in the alarm example (see
-Fig. 7.15). At the beginning we know the two causes Burglary and Earthquake and
+Fig. 7.15). A  he beginning we know the two causes Burglary and Earthquake and
 the two symptoms John and Mary. However, because John and Mary do not directly
-react to a burglar or earthquake, rather only to the alarm, it is appropriate to add this
+reac  o a burglar or earthquake, rather only to the alarm, it is appropriate to add this
 as an additional variable which is not observable by Bob. The process of adding
 edges starts with the causes, that is, with the variables that have no parent nodes.
 First we choose Burglary and next Earthquake. Now we must check whether
@@ -160,16 +157,16 @@ Earthquake, these variables are chosen next and an edge is added from both Bur-
 glary and Earthquake to Alarm. Then we choose John. Because Alarm and John are
 not independent, an edge is added from alarm to John. The same is true for Mary.
 Now we must check whether John is conditionally independent of Burglary given
-Alarm. If this is not the case, then another edge must be inserted from Burglary to
+Alarm. If this is no  he case, then another edge must be inserted from Burglary to
 John. We must also check whether edges are needed from Earthquake to John and
 from Burglary or Earthquake to Mary. Because of conditional independence, these
 four edges are not necessary. Edges between John and Mary are also unnecessary
 because John and Mary are conditionally independent given Alarm.
-   The structure of the Bayesian network heavily depends on the chosen variable
-ordering. If the order of variables is chosen to reflect the causal relationship
+  The structure of the Bayesian network heavily depends on the chosen variable
+ordering. If the order of variables is chosen to reflec  he causal relationship
 beginning with the causes and proceeding to the diagnosis variables, then the result
 will be a simple network. Otherwise the network may contain signiﬁcantly more
-edges. Such non-causal networks are often very difﬁcult to understand and have a
+edges. Such non-causal networks are often very difﬁcul  o understand and have a
 higher complexity for reasoning. The reader may refer to Exercise 7.11 on
 page 173 for better understanding.
 
@@ -178,9 +175,8 @@ page 173 for better understanding.
 
 Fig. 7.15 Stepwise construction of the alarm network considering causality
 
-
 [PAGE 181]
-168                                                                        7   Reasoning with Uncertainty
+168  7  Reasoning with Uncertainty
 
 
 
@@ -195,13 +191,13 @@ independent (middle, right)
 As we have seen in the previous section, no edge is added to a Bayesian network
 between two variables A and B when A and B are independent or conditionally
 independent given a third variable C. This situation is represented in Fig. 7.16.
-   We now require the Bayesian network to have no cycles and we assume that the
+  We now require the Bayesian network to have no cycles and we assume tha  he
 variables are numbered such that no variable has a lower number than any variable
 that precedes it. This is always possible when the network has no cycles.19 Then,
 when using all conditional independencies, we have
 
 
-                          PðXn jX1 ; . . .; Xn 1 Þ ¼ PðXn jParentsðXn ÞÞ:
+  PðXn jX1 ; . . .; Xn 1 Þ ¼ PðXn jParentsðXn ÞÞ:
 
 
 This equation thus is a proposition that an arbitrary variable Xi in a Bayesian
@@ -210,32 +206,31 @@ somewhat more general proposition depicted in Fig. 7.17 on page 169 can be state
 compactly as
 
 
-     Theorem 7.6 A node in a Bayesian network is conditionally independent
-     from all non-successor nodes, given its parents.
+  Theorem 7.6 A node in a Bayesian network is conditionally independent
+  from all non-successor nodes, given its parents.
 
 
-     Now we are able to greatly simplify the chain rule ((7.1) on page 132):
-                                n
-                                Y                                 n
-                                                                  Y
-        PðX1 ; . . . ; Xn Þ ¼         PðXi jX1 . . . ; Xi 1 Þ ¼         PðXi jParentsðXi ÞÞ:      ð7:25Þ
-                                i¼1                               i¼1
+  Now we are able to greatly simplify the chain rule ((7.1) on page 132):
+  n
+  Y  n
+  Y
+  PðX1 ; . . . ; Xn Þ ¼  PðXi jX1 . . . ; Xi 1 Þ ¼  PðXi jParentsðXi ÞÞ:  ð7:25Þ
+  i¼1  i¼1
 
 
 Using this rule we could, for example, write (7.22) on page 162 directly
 
-                         PðJ; Bur; AlÞ ¼ PðJjAlÞ PðAljBurÞ PðBurÞ:
+  PðJ; Bur; AlÞ ¼ PðJjAlÞ PðAljBurÞ PðBurÞ:
 
-   We now know the most important concepts and foundations of Bayesian
+  We now know the most important concepts and foundations of Bayesian
 networks. Let us summarize them [Jen01]:
 
 19
   If for example three nodes X1, X2, X3 form a cycle, then there are the edges (X1, X2), (X2, X3) and
 (X3, X1) where X1 has X3 as a successor.
 
-
 [PAGE 182]
-7.4 Reasoning with Bayesian Networks                                             169
+7.4 Reasoning with Bayesian Networks  169
 
 Fig. 7.17 Example of
 conditional independence in a
@@ -248,46 +243,45 @@ independent of A
 
 
 
-   Deﬁnition 7.7 A Bayesian network is deﬁned by:
-   • A set of variables and a set of directed edges between these variables.
-   • Each variable has ﬁnitely many possible values.
-   • The variables together with the edges form a directed acyclic graph
-     (DAG). A DAG is a graph without cycles, that is, without paths of the
-     form (A, … , A).
-   • For every variable A the CPT (that is, the table of conditional probabilities
-     P(A|Parents(A))) is given.
+  Deﬁnition 7.7 A Bayesian network is deﬁned by:
+  • A set of variables and a set of directed edges between these variables.
+  • Each variable has ﬁnitely many possible values.
+  • The variables together with the edges form a directed acyclic graph
+  (DAG). A DAG is a graph without cycles, that is, without paths of the
+  form (A, … , A).
+  • For every variable A the CPT (that is, the table of conditional probabilities
+  P(A|Parents(A))) is given.
 
-   Two variables A and B are called conditionally independent given C if
-   PðA; BjCÞ ¼ PðAjCÞ  PðBjCÞ or, equivalently, if PðAjB; CÞ ¼ PðAjCÞ.
-   Besides the foundational rules of computation for probabilities, the following
-   rules are also true:
-                                    PðBjAÞPðAÞ
-   Bayes’ Theorem: PðAjBÞ ¼ PðBÞ
-   Marginalization: PðBÞ ¼ PðA; BÞ þ Pð:A; BÞ ¼ PðBjAÞ  PðAÞ þ PðBj:AÞ 
-                      Pð:AÞ
-   Conditioning: P(A|B) = ∑c P (A|B, C = c) P (C = c|B)
-   A variable in a Bayesian network is conditionally independent of all
-   non-successor variables given its parent variables. If X1, … , Xn−1 are no
-   successors of Xn, we have P(Xn|X1, … , Xn−1) = P(Xn|Parents(Xn)). This con-
-   dition must be honored during the construction of a network.
-   During construction of a Bayesian network the variables should be ordered
-   according to causality. First the causes, then the hidden variables, and the
-   diagnosis variables last.
-   Chain rule: PðX1 ; . . . ; Xn Þ ¼ ni¼1 PðXi jParentsðXi ÞÞ
-                                      Q
-
+  Two variables A and B are called conditionally independent given C if
+  PðA; BjCÞ ¼ PðAjCÞ  PðBjCÞ or, equivalently, if PðAjB; CÞ ¼ PðAjCÞ.
+  Besides the foundational rules of computation for probabilities, the following
+  rules are also true:
+  PðBjAÞPðAÞ
+  Bayes’ Theorem: PðAjBÞ ¼ PðBÞ
+  Marginalization: PðBÞ ¼ PðA; BÞ þ Pð:A; BÞ ¼ PðBjAÞ  PðAÞ þ PðBj:AÞ 
+  Pð:AÞ
+  Conditioning: P(A|B) = ∑c P (A|B, C = c) P (C = c|B)
+  A variable in a Bayesian network is conditionally independent of all
+  non-successor variables given its parent variables. If X1, … , Xn−1 are no
+  successors of Xn, we have P(Xn|X1, … , Xn−1) = P(Xn|Parents(Xn)). This con-
+  dition must be honored during the construction of a network.
+  During construction of a Bayesian network the variables should be ordered
+  according to causality. Firs  he causes, then the hidden variables, and the
+  diagnosis variables last.
+  Chain rule: PðX1 ; . . . ; Xn Þ ¼ ni¼1 PðXi jParentsðXi ÞÞ
+  Q
 
 [PAGE 183]
-170                                                      7   Reasoning with Uncertainty
+170  7  Reasoning with Uncertainty
 
-   In [Pea88] and [Jen01] the term d-separation is introduced for Bayesian net-
+  In [Pea88] and [Jen01] the term d-separation is introduced for Bayesian net-
 works, from which a theorem similar to Theorem 7.6 on page 168 follows. We will
 refrain from introducing this term and thereby reach a somewhat simpler, though
 not a theoretically as clean representation.
 
 
 
-7.5    Summary
+7.5  Summary
 
 In a way that reflects the prolonged, sustained trend toward probabilistic systems,
 we have introduced probabilistic logic for reasoning with uncertain knowledge.
@@ -296,29 +290,29 @@ or probability intervals—we chose the natural, if unusual approach via the met
 of maximum entropy as an entry point and showed how we can model
 non-monotonic reasoning with this method. Bayesian networks were then intro-
 duced as a special case of the MaxEnt method.
-   Why are Bayesian networks a special case of MaxEnt? When building a
+  Why are Bayesian networks a special case of MaxEnt? When building a
 Bayesian network, assumptions about independence are made which are unneces-
 sary for the MaxEnt method. Furthermore, when building a Bayesian network, all
 CPTs must be completely ﬁlled in so that a complete probability distribution can be
 constructed. Otherwise reasoning is restricted or impossible. With MaxEnt, on the
 other hand, the developer can formulate all the knowledge he has at his disposal in
-the form of probabilities. MaxEnt then completes the model and generates the
+the form of probabilities. MaxEn  hen completes the model and generates the
 distribution. Even if (for example when interviewing an expert) only vague
 propositions are available, this can be suitably modeled. A proposition such as
 “I am pretty sure that A is true.” can for example be modeled using P(A) 2 [0.6, 1]
 as a probability interval. When building a Bayesian network, a concrete value must
-be given for the probability, if necessary by guessing. This means, however, that the
+be given for the probability, if necessary by guessing. This means, however, tha  he
 expert or the developer put ad hoc information into the system. One further
 advantage of MaxEnt is the possibility of formulating (almost) arbitrary proposi-
 tions. For Bayesian networks the CPTs must be ﬁlled.
-   The freedom that the developer has when modeling with MaxEnt can be a
-disadvantage (especially for a beginner) because, in contrast to the Bayesian
+  The freedom tha  he developer has when modeling with MaxEnt can be a
+disadvantage (especially for a beginner) because, in contras  o the Bayesian
 approach, it is not necessarily clear what knowledge should be modeled. When
 modeling with Bayesian networks the approach is quite clear: according to causal
 dependencies, from the causes to the effects, one edge after the other is entered into
-the network by testing conditional independence.20 At the end all CPTs are ﬁlled
+the network by testing conditional independence.20 A  he end all CPTs are ﬁlled
 with values.
-   However, the following interesting combinations of the two methods are pos-
+  However, the following interesting combinations of the two methods are pos-
 sible: we begin by building a network according to the Bayesian methodology,
 enter all the edges accordingly and then ﬁll the CPTs with values. Should certain
 values for the CPTs be unavailable, then they can be replaced with intervals or
@@ -327,39 +321,38 @@ by other probabilistic logic formulas. Naturally such a network—or better: a r
 20
  This is also not always quite so simple.
 
-
 [PAGE 184]
-7.5 Summary                                                                                   171
+7.5 Summary  171
 
-set—no longer has the special semantics of a Bayesian network. It must then be
+set—no longer has the special semantics of a Bayesian network. It mus  hen be
 processed and completed by a MaxEnt system.
-   The ability to use MaxEnt with arbitrary rule sets has a downside, though.
+  The ability to use MaxEnt with arbitrary rule sets has a downside, though.
 Similarly to the situation in logic, such rule sets can be inconsistent. For example,
 the two rules P(A) = 0.7 and P(A) = 0.8 are inconsistent. While the MaxEnt system
 PIT for example can recognize the inconsistency, if cannot give a hint about how to
 remove the problem.
-   We introduced the medical expert system LEXMED, a classic application for rea-
+  We introduced the medical expert system LEXMED, a classic application for rea-
 soning with uncertain knowledge, and showed how it can be modeled and imple-
 mented using MaxEnt and Bayesian networks, and how these tools can replace the
-well-established, but too weak linear scoring systems used in medicine.21
-   In the LEXMED example we showed that it is possible to build an expert system
+well-established, bu  oo weak linear scoring systems used in medicine.21
+  In the LEXMED example we showed that it is possible to build an expert system
 for reasoning under uncertainty that is capable of discovering (learning) knowledge
 from the data in a database. We will give more insight into the methods of learning
 of Bayesian networks in Chap. 8, after the necessary foundations for machine
 learning have been laid.
-   Today Bayesian reasoning is a large, independent ﬁeld, which we can only
-briefly describe here. We have completely left out the handling of continuous
+  Today Bayesian reasoning is a large, independent ﬁeld, which we can only
+briefly describe here. We have completely left ou  he handling of continuous
 variables. For the case of normally distributed random variables there are proce-
 dures and systems. For arbitrary distributions, however, the computational com-
 plexity is a big problem. In addition to the directed networks that are heavily based
 on causality, there are also undirected networks. Connected with this is a discussion
-about the meaning and usefulness of causality in Bayesian networks. The interested
-reader is directed to excellent textbooks such as [Pea88, Jen01, Whi96, DHS01], as
+abou  he meaning and usefulness of causality in Bayesian networks. The interested
+reader is directed to excellen  extbooks such as [Pea88, Jen01, Whi96, DHS01], as
 well as the proceedings of the annual conference of the Association for Uncertainty
 in Artiﬁcial Intelligence (AUAI) (www.auai.org).
 
 
-7.6    Exercises
+7.6  Exercises
 
 Exercise 7.1 Prove the proposition from Theorem 7.1 on page 129.
 
@@ -368,12 +361,12 @@ harvest of peas. For every pea pod he picks he measures its length xi in centime
 and its weight yi in grams. He divides the peas into two classes, the good and the
 bad (empty pods). The measured data (xi, yi) are
 
-                       x 1 2 2 3 3 4 4 5 6                                 x 4 6 6 7
-      good peas:                                            bad peas:
-                       y 2 3 4 4 5 5 6 6 6                                 y 2 2 3 3
+  x 1 2 2 3 3 4 4 5 6  x 4 6 6 7
+  good peas:  bad peas:
+  y 2 3 4 4 5 5 6 6 6  y 2 2 3 3
 
 
 21
-  In Sect. 8.7 and in Exercise 8.17 on page 242 we will show that the scores are equivalent to the
+  In Sect. 8.7 and in Exercise 8.17 on page 242 we will show tha  he scores are equivalen  o the
 special case naive Bayes, that is, to the assumption that all symptoms are conditionally
 independent given the diagnosis.

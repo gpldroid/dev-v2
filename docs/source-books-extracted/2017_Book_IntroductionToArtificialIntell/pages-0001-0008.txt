@@ -12,7 +12,6 @@ to Artificial
 Intelligence
 Second Edition
 
-
 [PAGE 2]
 Undergraduate Topics in Computer Science
 
@@ -29,7 +28,6 @@ Hanne Riis Nielson, Technical University of Denmark, Kongens Lyngby, Denmark
 Steven Skiena, Stony Brook University, Stony Brook, USA
 Iain Stewart, University of Durham, Durham, UK
 
-
 [PAGE 3]
 Undergraduate Topics in Computer Science (UTiCS) delivers high-quality instruc-
 tional content for undergraduates studying in all areas of computing and information
@@ -40,8 +38,7 @@ established experts in their ﬁelds, reviewed by an international advisory boar
 contain numerous examples and problems. Many include fully worked solutions.
 
 
-More information about this series at http://www.springer.com/series/7592
-
+More information abou  his series at http://www.springer.com/series/7592
 
 [PAGE 4]
 Wolfgang Ertel
@@ -64,7 +61,6 @@ With illustrations by Florian Mast
 
 123
 
-
 [PAGE 5]
 Wolfgang Ertel
 Hochschule Ravensburg-Weingarten
@@ -74,16 +70,16 @@ Germany
 
 
 
-ISSN 1863-7310                   ISSN 2197-1781 (electronic)
+ISSN 1863-7310  ISSN 2197-1781 (electronic)
 Undergraduate Topics in Computer Science
-ISBN 978-3-319-58486-7           ISBN 978-3-319-58487-4 (eBook)
+ISBN 978-3-319-58486-7  ISBN 978-3-319-58487-4 (eBook)
 DOI 10.1007/978-3-319-58487-4
 
 Library of Congress Control Number: 2017943187
 
 1st edition: © Springer-Verlag London Limited 2011
 2nd edition: © Springer International Publishing AG 2017
-This work is subject to copyright. All rights are reserved by the Publisher, whether the whole or part
+This work is subjec  o copyright. All rights are reserved by the Publisher, whether the whole or part
 of the material is concerned, speciﬁcally the rights of translation, reprinting, reuse of illustrations,
 recitation, broadcasting, reproduction on microﬁlms or in any other physical way, and transmission
 or information storage and retrieval, electronic adaptation, computer software, or by similar or dissimilar
@@ -91,9 +87,9 @@ methodology now known or hereafter developed.
 The use of general descriptive names, registered names, trademarks, service marks, etc. in this
 publication does not imply, even in the absence of a speciﬁc statement, that such names are exempt from
 the relevant protective laws and regulations and therefore free for general use.
-The publisher, the authors and the editors are safe to assume that the advice and information in this
-book are believed to be true and accurate at the date of publication. Neither the publisher nor the
-authors or the editors give a warranty, express or implied, with respect to the material contained herein or
+The publisher, the authors and the editors are safe to assume tha  he advice and information in this
+book are believed to be true and accurate a  he date of publication. Neither the publisher nor the
+authors or the editors give a warranty, express or implied, with respec  o the material contained herein or
 for any errors or omissions that may have been made. The publisher remains neutral with regard to
 jurisdictional claims in published maps and institutional afﬁliations.
 
@@ -103,7 +99,6 @@ This Springer imprint is published by Springer Nature
 The registered company is Springer International Publishing AG
 The registered company address is: Gewerbestrasse 11, 6330 Cham, Switzerland
 
-
 [PAGE 6]
 Preface to the Second Edition
 
@@ -112,51 +107,49 @@ Preface to the Second Edition
 
 After 60 years, Artiﬁcial Intelligence (AI) has now reached industry and the con-
 sciousness of the population. The impressive successes and new AI methods are
-now so relevant that they should be taught even in a basic course. In about 30 new
+now so relevan  ha  hey should be taught even in a basic course. In about 30 new
 pages, I report mainly on deep learning, a consistent further development of neural
 networks, which ﬁnally enables image processing systems to recognize almost any
 object in pixel images. Among other beneﬁts, this lead to the ﬁrst computer pro-
 gram that could beat one of the world’s best Go players.
-   In the new section on Deep Learning, we must not leave out a short report about
-the fascinating new subarea of creativity. For the ﬁrst time neural networks can
+  In the new section on Deep Learning, we must not leave out a short report about
+the fascinating new subarea of creativity. For the ﬁrs  ime neural networks can
 creatively generate texts, music pieces, and even paintings in the style of the old
 masters. These achievements are based on many years of research on neural net-
 works and machine learning. Practical AI has developed into an engineering dis-
 cipline in which programs are developed in large industrial teams by experts from
 various specializations.
-   Self-driving cars, service robots, and smart homes—which are all applications of
+  Self-driving cars, service robots, and smart homes—which are all applications of
 AI—will greatly change our lives. However, in addition to great rays of hope, there
 will be a dark side. Though we live in a time of rapid technological progress, we
-have long since exceeded the limits of growth. We must therefore think about
+have long since exceeded the limits of growth. We mus  herefore think about
 sustainability when implementing each new invention. In Chap. 1, I would like to
-give you some food for thought about this topic.
-   Other new additions to the book include a section on performance evaluation of
+give you some food for thought abou  his topic.
+  Other new additions to the book include a section on performance evaluation of
 clustering algorithms and two practical examples explaining Bayes’ theorem and its
 relevance in everyday life. Finally, in a section on search algorithms, we analyze the
 cycle check, explain route planning for car navigation systems, and briefly intro-
 duce Monte Carlo Tree Search.
-   All known errors have been corrected and updates have been made in many
+  All known errors have been corrected and updates have been made in many
 places.
-   I would like to sincerely thank the readers who have given me feedback and all
+  I would like to sincerely thank the readers who have given me feedback and all
 those who contributed to this new edition through proofreading and suggestions.
 
 
 
 
-                                                                                    v
-
+  v
 
 [PAGE 7]
-vi                                                      Preface to the Second Edition
+vi  Preface to the Second Edition
 
 I would especially like to thank Adrian Batzill for the route planning measurements
 and graphs, as well as Nate Black, Nicole Dathe, Markus Schneider, Robin Leh-
 mann, Ankita Agrawal, Wenzel Massag, Lars Berge, Jonas Lang, and Richard
 Cubek.
 
-Ravensburg                                                          Wolfgang Ertel
+Ravensburg  Wolfgang Ertel
 March 2017
-
 
 [PAGE 8]
 Preface to the First Edition
@@ -170,34 +163,34 @@ way to this goal are not ﬁrmly set, which has resulted in AI consisting of a
 multitude of subdisciplines today. The difﬁculty in an introductory AI course lies in
 conveying as many branches as possible without losing too much depth and
 precision.
-   Russell and Norvig’s book [RN10] is more or less the standard introduction into
+  Russell and Norvig’s book [RN10] is more or less the standard introduction into
 AI. However, since this book has 1,152 pages, and since it is too extensive and
 costly for most students, the requirements for writing this book were clear: it should
 be an accessible introduction to modern AI for self-study or as the foundation of a
 four-hour lecture, with at most 300 pages. The result is in front of you.
-   In the space of 300 pages, a ﬁeld as extensive as AI cannot be fully covered. To
+  In the space of 300 pages, a ﬁeld as extensive as AI cannot be fully covered. To
 avoid turning the book into a table of contents, I have attempted to go into some
 depth and to introduce concrete algorithms and applications in each of the following
 branches: agents, logic, search, reasoning with uncertainty, machine learning, and
 neural networks.
-   The ﬁelds of image processing, fuzzy logic, and natural language processing are
+  The ﬁelds of image processing, fuzzy logic, and natural language processing are
 not covered in detail. The ﬁeld of image processing, which is important for all of
 computer science, is a stand-alone discipline with very good textbooks, such as
 [GW08]. Natural language processing has a similar status. In recognizing and
 generating text and spoken language, methods from logic, probabilistic reasoning,
 and neural networks are applied. In this sense this ﬁeld is part of AI. On the other
 hand, computer linguistics is its own extensive branch of computer science and has
-much in common with formal languages. In this book we will point to such
+much in common with formal languages. In this book we will poin  o such
 appropriate systems in several places, but not give a systematic introduction. For a
 ﬁrst introduction in this ﬁeld, we refer to Chaps. 22 and 23 in [RN10]. Fuzzy logic,
-or fuzzy set theory, has developed into a branch of control theory due to its primary
+or fuzzy se  heory, has developed into a branch of control theory due to its primary
 application in automation technology and is covered in the corresponding books
 and lectures. Therefore we will forego an introduction here.
-   The dependencies between chapters of the book are coarsely sketched in the
+  The dependencies between chapters of the book are coarsely sketched in the
 graph shown below. To keep it simple, Chap. 1, with the fundamental introduction
 for all further chapters, is left out. As an example, the thicker arrow from 2 to 3
 means that propositional logic is a prerequisite for understanding predicate logic.
 
 
 
-                                                                                   vii
+  vii

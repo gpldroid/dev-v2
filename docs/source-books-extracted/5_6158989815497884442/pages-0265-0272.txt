@@ -1,101 +1,99 @@
 [PAGE 265]
-        When working with real data, you rarely have a ground truth to check. Trust your
-        intuition and the cluster quality measures if you can’t rely on a test. If you’re not
-        satisfied with the solutions, look for ways to add and remove one or more of your
-        features.
+When working with real data, you rarely have a ground truth to check. Trust your
+  intuition and the cluster quality measures if you can’t rely on a test. If you’re not
+  satisfied with the solutions, look for ways to add and remove one or more of your
+  features.
 
 
 
 
 Searching for Classification by
 K-Nearest Neighbors
-        No matter if the problem is to guess a number or a class, the idea behind the
-        learning strategy of the K-Nearest Neighbors (KNN) algorithm is always the same.
-        The algorithm finds the most similar observations to the one you have to predict
-        and from which you derive a good intuition of the possible answer by averaging
-        the neighboring values, or by picking the most frequent answer class among them.
+  No matter if the problem is to guess a number or a class, the idea behind the
+  learning strategy of the K-Nearest Neighbors (KNN) algorithm is always the same.
+  The algorithm finds the most similar observations to the one you have to predict
+  and from which you derive a good intuition of the possible answer by averaging
+  he neighboring values, or by picking the most frequent answer class among them.
 
-        The learning strategy in a KNN is more like memorization. It’s just like remem-
-        bering what the answer should be when the question has certain characteristics
-        (based on circumstances or past examples) rather than really knowing the answer,
-        because you understand the question by means of specific classification rules. In
-        a sense, KNN is often defined as a lazy algorithm because no real learning is done
-        at the training time, just data recording.
+  The learning strategy in a KNN is more like memorization. It’s just like remem-
+  bering wha  he answer should be when the question has certain characteristics
+  (based on circumstances or past examples) rather than really knowing the answer,
+  because you understand the question by means of specific classification rules. In
+  a sense, KNN is often defined as a lazy algorithm because no real learning is done
+  a  he training time, just data recording.
 
-        Being a lazy algorithm implies that KNN is quite fast at training but very slow at
-        predicting. (Most of the searching activities and calculations on the neighbors is
-        done at that time.) It also implies that the algorithm is quite memory intensive
-        because you have to store your dataset in memory (which means that there’s a
-        limit to possible applications when dealing with big data). Ideally, KNN can make
-        the difference when you’re working on classification and you have many labels to
-        deal with (for instance, when a software agent posts a tag on a social network or
-        when proposing a selling recommendation). KNN can easily deal with hundreds of
-        labels, whereas other learning algorithms have to specify a different model for
-        each label.
+  Being a lazy algorithm implies that KNN is quite fast a  raining but very slow at
+  predicting. (Most of the searching activities and calculations on the neighbors is
+  done a  ha  ime.) It also implies tha  he algorithm is quite memory intensive
+  because you have to store your dataset in memory (which means tha  here’s a
+  limi  o possible applications when dealing with big data). Ideally, KNN can make
+  he difference when you’re working on classification and you have many labels to
+  deal with (for instance, when a software agent posts a tag on a social network or
+  when proposing a selling recommendation). KNN can easily deal with hundreds of
+  labels, whereas other learning algorithms have to specify a different model for
+  each label.
 
-        Usually, KNN works out the neighbors of an observation after using a measure of
-        distance such as Euclidean (the most common choice) or Manhattan (works better
-        when you have many redundant features in your data). No absolute rules exist
-        concerning what distance measure is best to use. It really depends on the imple-
-        mentation you have. You also have to test each distance as a distinct hypothesis
-        and verify by cross-validation as to which measure works better with the problem
-        you’re solving.
-
-
+  Usually, KNN works ou  he neighbors of an observation after using a measure of
+  distance such as Euclidean (the most common choice) or Manhattan (works better
+  when you have many redundant features in your data). No absolute rules exist
+  concerning what distance measure is bes  o use. It really depends on the imple-
+  mentation you have. You also have to test each distance as a distinct hypothesis
+  and verify by cross-validation as to which measure works better with the problem
+  you’re solving.
 
 
-                                               CHAPTER 14 Leveraging Similarity         251
 
+
+  CHAPTER 14 Leveraging Similarity  251
 
 [PAGE 266]
 Leveraging the Correct K Parameter
-              The k parameter is the one you can work on tuning to make a KNN algorithm per-
-              form well in prediction and regression. The following sections describe how to use
-              the k parameter to tune the KNN algorithm.
+  The k parameter is the one you can work on tuning to make a KNN algorithm per-
+  form well in prediction and regression. The following sections describe how to use
+  he k parameter to tune the KNN algorithm.
 
 
 
-              Understanding the k parameter
-              The k value, an integer number, is the number of neighbors that the algorithm has
-              to consider in order to figure out an answer. The smaller the k parameter, the
-              more the algorithm will adapt to the data you are presenting, risking overfitting
-              but nicely fitting complex separating boundaries between classes. The larger the k
-              parameter, the more it abstracts from the ups and downs of real data, which
-              derives nicely smoothed curves between classes in data, but does so at the expense
-              of accounting for irrelevant examples.
+  Understanding the k parameter
+  The k value, an integer number, is the number of neighbors tha  he algorithm has
+  o consider in order to figure out an answer. The smaller the k parameter, the
+  more the algorithm will adap  o the data you are presenting, risking overfitting
+  but nicely fitting complex separating boundaries between classes. The larger the k
+  parameter, the more it abstracts from the ups and downs of real data, which
+  derives nicely smoothed curves between classes in data, but does so a  he expense
+  of accounting for irrelevant examples.
 
-              As a rule of thumb, first try the nearest integer of the square root of the number
-              of examples available as a k parameter in KNN. For instance, if you have 1,000
-              examples, start with k = 31 and then decrease the value in a grid search backed up
-              by cross-validation.
+  As a rule of thumb, firs  ry the nearest integer of the square root of the number
+  of examples available as a k parameter in KNN. For instance, if you have 1,000
+  examples, start with k = 31 and then decrease the value in a grid search backed up
+  by cross-validation.
 
-              Using irrelevant or unsuitable examples is a risk that a KNN algorithm takes as the
-              number of examples it uses for its distance function increases. The previous illus-
-              tration of the problem of data dimensions shows how to compute a well-ordered
-              data space as a library in which you could look for similar books in the same book-
-              shelf, bookcase, and section. However, things won’t look so easy when the library
-              has more than one floor. At that point, books upstairs and downstairs are not
-              necessarily similar; therefore, being near but on a different floor won’t assure that
-              the books are similar. Adding more dimensions weakens the role of useful ones,
-              but that is just the beginning of your trouble.
+  Using irrelevant or unsuitable examples is a risk that a KNN algorithm takes as the
+  number of examples it uses for its distance function increases. The previous illus-
+  ration of the problem of data dimensions shows how to compute a well-ordered
+  data space as a library in which you could look for similar books in the same book-
+  shelf, bookcase, and section. However, things won’t look so easy when the library
+  has more than one floor. A  hat point, books upstairs and downstairs are not
+  necessarily similar; therefore, being near but on a different floor won’t assure that
+  he books are similar. Adding more dimensions weakens the role of useful ones,
+  bu  hat is jus  he beginning of your trouble.
 
-              Now imagine having more than the three dimensions in daily life (four if you con-
-              sider time). The more dimensions, the more space you gain in your library. (As in
-              geometry, you multiply dimensions to get an idea of the volume.) At a certain
-              point, you will have so much space that your books will fit easily with space left
-              over. For instance, if you have 20 binary variables representing your library, you
-              could have 2 raised to the 20th power combinations; that is, 1,048,576 possible
-              different bookcases. It’s great to have a million bookcases, but if you don’t have a
-              million books to fill them, most of your library will be empty. So you obtain a book
-              and then look for similar books to place it with. All your nearby bookcases are
-              actually empty, so you have to go far before finding another nonempty bookcase.
-              Think about it: You start with The Hitchhiker’s Guide to the Galaxy and end up having
-              a book on gardening as its nearest neighbor. This is the curse of dimensionality.
-              The more dimensions, the more likely you are to experience some false similarity,
-              misunderstanding far for near.
+  Now imagine having more than the three dimensions in daily life (four if you con-
+  sider time). The more dimensions, the more space you gain in your library. (As in
+  geometry, you multiply dimensions to get an idea of the volume.) At a certain
+  point, you will have so much space that your books will fit easily with space left
+  over. For instance, if you have 20 binary variables representing your library, you
+  could have 2 raised to the 20th power combinations; that is, 1,048,576 possible
+  different bookcases. It’s grea  o have a million bookcases, but if you don’t have a
+  million books to fill them, most of your library will be empty. So you obtain a book
+  and then look for similar books to place it with. All your nearby bookcases are
+  actually empty, so you have to go far before finding another nonempty bookcase.
+  Think about it: You start with The Hitchhiker’s Guide to the Galaxy and end up having
+  a book on gardening as its nearest neighbor. This is the curse of dimensionality.
+  The more dimensions, the more likely you are to experience some false similarity,
+  misunderstanding far for near.
 
-252   PART 4 Learning from Smart and Big Data
-
+252  PART 4 Learning from Smart and Big Data
 
 [PAGE 267]
 Using the right-sized k parameters alleviates the problem because the more
@@ -113,9 +111,9 @@ KNN is an algorithm that’s sensitive to outliers. Neighbors on the boundaries 
 your data cloud in the data space could be outlying examples, causing your predic-
 tions to become erratic. You need to clean your data before using it. Running a
 K-means first can help you identify outliers gathered into groups of their own.
-(Outliers love to stay in separate groups; you can view them as the hermit types in
+(Outliers love to stay in separate groups; you can view them as the hermi  ypes in
 your data.) Also, keeping your neighborhood large can help you minimize (but
-sometimes not avoid completely) the problem at the expense of a lower fit to the
+sometimes not avoid completely) the problem a  he expense of a lower fi  o the
 data (more bias than overfitting).
 
 
@@ -129,7 +127,7 @@ There’s also another R library, FNN (https://cran.r-project.org/web/
 packages/FNN/index.html), which contains one KNN variant for classification
 and another for regression problems. The peculiarity of the FNN functions is that
 they can deal with the complexity of distance computations using different algo-
-rithms, but the Euclidean distance is the only distance available.
+rithms, bu  he Euclidean distance is the only distance available.
 
 The following R code experiment uses the cross-validated KNN from the library
 class. It looks for the best k value by cross-validation and then tests it on an out-
@@ -146,60 +144,58 @@ learning phase.
 
 
 
-                                       CHAPTER 14 Leveraging Similarity         253
-
+  CHAPTER 14 Leveraging Similarity  253
 
 [PAGE 268]
-                # in a loop we try values of k ranging from 1 to 15
-                for (h in 1:15) {
+# in a loop we try values of k ranging from 1 to 15
+  for (h in 1:15) {
 
-                    in_sample_pred <- knn.cv(train=features[-out_of_sample,],
-                                             cl=answer[-out_of_sample],
-                                           k = h, l = 0, prob = FALSE, use.all = 		
-                    		        TRUE)
-                    # After getting the cross-validated predictions,
-                    # we calculate the accuracy
-                    accuracy <- sum(answer[-out_of_sample]==in_sample_pred) /
-                      length(answer[-out_of_sample])
-                    # We print the result
-                    print (paste("for k=",h," accuracy is:",accuracy))
-                }
+  in_sample_pred <- knn.cv(train=features[-out_of_sample,],
+  cl=answer[-out_of_sample],
+  k = h, l = 0, prob = FALSE, use.all = 		
+  		  TRUE)
+  # After getting the cross-validated predictions,
+  # we calculate the accuracy
+  accuracy <- sum(answer[-out_of_sample]==in_sample_pred) /
+  length(answer[-out_of_sample])
+  # We prin  he result
+  print (paste("for k=",h," accuracy is:",accuracy))
+  }
 
-                [1] "for k= 1 accuracy is: 0.952"
-                [1] "for k= 2 accuracy is: 0.968"
-                [1] "for k= 3 accuracy is: 0.96"
-                [1] "for k= 4 accuracy is: 0.96"
-                [1] "for k= 5 accuracy is: 0.952"
-                [1] "for k= 6 accuracy is: 0.952"
-                [1] "for k= 7 accuracy is: 0.968"
-                [1] "for k= 8 accuracy is: 0.968"
-                [1] "for k= 9 accuracy is: 0.968"
-                [1] "for k= 10 accuracy is: 0.968"
-                [1] "for k= 11 accuracy is: 0.976"
-                [1] "for k= 12 accuracy is: 0.968"
-                [1] "for k= 13 accuracy is: 0.968"
-                [1] "for k= 14 accuracy is: 0.968"
-                [1] "for k= 15 accuracy is: 0.96"
+  [1] "for k= 1 accuracy is: 0.952"
+  [1] "for k= 2 accuracy is: 0.968"
+  [1] "for k= 3 accuracy is: 0.96"
+  [1] "for k= 4 accuracy is: 0.96"
+  [1] "for k= 5 accuracy is: 0.952"
+  [1] "for k= 6 accuracy is: 0.952"
+  [1] "for k= 7 accuracy is: 0.968"
+  [1] "for k= 8 accuracy is: 0.968"
+  [1] "for k= 9 accuracy is: 0.968"
+  [1] "for k= 10 accuracy is: 0.968"
+  [1] "for k= 11 accuracy is: 0.976"
+  [1] "for k= 12 accuracy is: 0.968"
+  [1] "for k= 13 accuracy is: 0.968"
+  [1] "for k= 14 accuracy is: 0.968"
+  [1] "for k= 15 accuracy is: 0.96"
 
-                out_sample_pred <- knn(train=features[-out_of_sample,],
-                                       test=features[out_of_sample,],
-                                       cl=answer[-out_of_sample], k = 11,
-                                       l = 0, prob = TRUE, use.all = TRUE)
+  out_sample_pred <- knn(train=features[-out_of_sample,],
+  est=features[out_of_sample,],
+  cl=answer[-out_of_sample], k = 11,
+  l = 0, prob = TRUE, use.all = TRUE)
 
-                print (table(answer[out_of_sample], out_sample_pred))
-                            out_sample_pred
-                             setosa versicolor virginica
-                             setosa versicolor virginica
+  print (table(answer[out_of_sample], out_sample_pred))
+  out_sample_pred
+  setosa versicolor virginica
+  setosa versicolor virginica
 
-                    setosa          7            0       0
-                    versicolor      0           10       1
-                    virginica       0            0       7
-
-
+  setosa  7  0  0
+  versicolor  0  10  1
+  virginica  0  0  7
 
 
-254   PART 4 Learning from Smart and Big Data
 
+
+254  PART 4 Learning from Smart and Big Data
 
 [PAGE 269]
 The cross-validated search indicates that setting k to value 11 scores the best
@@ -217,29 +213,29 @@ centric circles, as shown in Figure 14-5.
   import numpy as np
   from sklearn.datasets import make_circles, make_blobs
   strange_data = make_circles(n_samples=500, shuffle=True,
-                               noise=0.15, random_state=101,
-                               factor=0.5)
+  noise=0.15, random_state=101,
+  factor=0.5)
   center = make_blobs(n_samples=100, n_features=2,
-                      centers=1, cluster_std=0.1,
-                      center_box=(0, 0))
-  first_half    = np.row_stack((strange_data[0][:250,:],
-                  center[0][:50,:]))
+  centers=1, cluster_std=0.1,
+  center_box=(0, 0))
+  first_half  = np.row_stack((strange_data[0][:250,:],
+  center[0][:50,:]))
   first_labels = np.append(strange_data[1][:250],
-                  np.array([0]*50))
-  second_half   = np.row_stack((strange_data[0][250:,:],
-                  center[0][50:,:]))
+  np.array([0]*50))
+  second_half  = np.row_stack((strange_data[0][250:,:],
+  center[0][50:,:]))
   second_labels = np.append(strange_data[1][250:],
-                  np.array([0]*50))
+  np.array([0]*50))
 
   %matplotlib inline
   import matplotlib.pyplot as plt
   plt.scatter(first_half[:,0], first_half[:,1], s=2**7,
-      c=first_labels, edgecolors='white',
-              alpha=0.85, cmap='winter')
+  c=first_labels, edgecolors='white',
+  alpha=0.85, cmap='winter')
   plt.grid() # adds a grid
   plt.show() # Showing the result
 
-After having built the dataset, you can test the experiment by setting the classifi-
+After having buil  he dataset, you can tes  he experiment by setting the classifi-
 cation algorithm to learn the patterns in data after fixing a neighborhood of 3 and
 set weights to be uniform (Scikit-learn allows you to weight less distant observa-
 tions when it’s time to average them or pick the most frequent observations), and
@@ -250,54 +246,52 @@ or Chebyshev, as shown in this Python code.
 
 
 
-                                      CHAPTER 14 Leveraging Similarity         255
-
+  CHAPTER 14 Leveraging Similarity  255
 
 [PAGE 270]
-    FIGURE 14-5:
-   The bull’s-eye
-        dataset, a
+FIGURE 14-5:
+  The bull’s-eye
+  dataset, a
  nonlinear cloud
  of points that is
-difficult to learn.
+difficul  o learn.
 
 
 
-                      from sklearn.neighbors import KNeighborsClassifier
-                      from sklearn.metrics import accuracy_score
-                      kNN = KNeighborsClassifier(n_neighbors=3,
-                                                 weights='uniform',
-                                                 algorithm='auto',
-                                                 metric='euclidean')
-                      kNN.fit(first_half,first_labels)
-                      print ("Learning accuracy score:%0.3f" %
-                             accuracy_score(y_true=second_labels,
-                                            y_pred=kNN.predict(second_half)))
+  from sklearn.neighbors import KNeighborsClassifier
+  from sklearn.metrics import accuracy_score
+  kNN = KNeighborsClassifier(n_neighbors=3,
+  weights='uniform',
+  algorithm='auto',
+  metric='euclidean')
+  kNN.fit(first_half,first_labels)
+  print ("Learning accuracy score:%0.3f" %
+  accuracy_score(y_true=second_labels,
+  y_pred=kNN.predict(second_half)))
 
-                      Learning accuracy score:0.937
-
-
+  Learning accuracy score:0.937
 
 
-256      PART 4 Learning from Smart and Big Data
 
+
+256  PART 4 Learning from Smart and Big Data
 
 [PAGE 271]
-                                         IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                         Illustrating linear models for
-                                         regression and classification
+  Illustrating linear models for
+  regression and classification
 
-                                         Preparing the right data for linear
-                                         models
+  Preparing the right data for linear
+  models
 
-                                         Limiting the influence of less useful
-                                         and redundant variables
+  Limiting the influence of less useful
+  and redundant variables
 
-                                         Selecting effective feature subsets
+  Selecting effective feature subsets
 
-                                         Learning from big data by stochastic
-                                         gradient descent
+  Learning from big data by stochastic
+  gradient descent
 
 
 
@@ -306,73 +300,72 @@ Chapter 15
 Working with
 Linear Models
 the Easy Way
-     Y
-            ou can’t complete an overview of basic machine learning algorithms with-
-            out discovering the linear models family, a common and excellent type of
-            starting algorithm to use when trying to make predictions from data. Linear
-     models comprise a wide family of models derived from statistical science, although
-     just two of them, linear regression and logistic regression, are frequently men-
-     tioned and used.
+  Y
+  ou can’t complete an overview of basic machine learning algorithms with-
+  out discovering the linear models family, a common and excellen  ype of
+  starting algorithm to use when trying to make predictions from data. Linear
+  models comprise a wide family of models derived from statistical science, although
+  jus  wo of them, linear regression and logistic regression, are frequently men-
+  ioned and used.
 
-     Statisticians, econometricians, and scientists from many disciplines have long
-     used linear models to confirm their theories by means of data validation and to
-     obtain practical predictions. You can find an impressive number of books and
-     papers about this family of models stocked in libraries and universities. This mass
-     of literature discusses many applications as well as the sophisticated tests and
-     statistical measures devised to check and validate the applicability of linear mod-
-     els to many types of data problems in detail.
+  Statisticians, econometricians, and scientists from many disciplines have long
+  used linear models to confirm their theories by means of data validation and to
+  obtain practical predictions. You can find an impressive number of books and
+  papers abou  his family of models stocked in libraries and universities. This mass
+  of literature discusses many applications as well as the sophisticated tests and
+  statistical measures devised to check and validate the applicability of linear mod-
+  els to many types of data problems in detail.
 
 
-                     CHAPTER 15 Working with Linear Models the Easy Way            257
-
+  CHAPTER 15 Working with Linear Models the Easy Way  257
 
 [PAGE 272]
-              Machine learning adherents adopted linear models early. However, because learn-
-              ing from data is such a practical discipline, machine learning separates linear
-              models from everything related to statistics and keeps only the mathematical
-              ­formulations. Statistics powers the models using stochastic descent — the opti-
-               mization procedure discussed in Chapter 10. The result is a solution that works
-               effectively with most learning problems (although preparing the data requires
-               some effort). Linear models are easy to understand, fast to create, a piece of cake
-               to implement from scratch, and, by using some easy tricks, they work even with
-               big data problems. If you can master linear and logistic regression, you really
-               have the equivalent of a Swiss Army knife for machine learning that can’t do
-               everything perfectly but can serve you promptly and with excellent results in
-               many occurrences.
+Machine learning adherents adopted linear models early. However, because learn-
+  ing from data is such a practical discipline, machine learning separates linear
+  models from everything related to statistics and keeps only the mathematical
+  ­formulations. Statistics powers the models using stochastic descent — the opti-
+  mization procedure discussed in Chapter 10. The result is a solution that works
+  effectively with most learning problems (although preparing the data requires
+  some effort). Linear models are easy to understand, fas  o create, a piece of cake
+  o implement from scratch, and, by using some easy tricks, they work even with
+  big data problems. If you can master linear and logistic regression, you really
+  have the equivalent of a Swiss Army knife for machine learning that can’t do
+  everything perfectly but can serve you promptly and with excellent results in
+  many occurrences.
 
 
 
 
 Starting to Combine Variables
-              Regression boasts a long history in different domains: statistics, economics, psy-
-              chology, social sciences, and political sciences. Apart from being capable of a large
-              range of predictions involving numeric values, binary and multiple classes, prob-
-              abilities, and count data, linear regression also helps you to understand group
-              differences, model consumer preferences, and quantify the importance of a fea-
-              ture in a model.
+  Regression boasts a long history in different domains: statistics, economics, psy-
+  chology, social sciences, and political sciences. Apart from being capable of a large
+  range of predictions involving numeric values, binary and multiple classes, prob-
+  abilities, and count data, linear regression also helps you to understand group
+  differences, model consumer preferences, and quantify the importance of a fea-
+  ure in a model.
 
-              Stripped of most of its statistical properties, regression remains a simple, under-
-              standable, yet effective algorithm for the prediction of values and classes. Fast to
-              train, easy to explain to nontechnical people, and simple to implement in any
-              programming language, linear and logistic regression are the first choice of most
-              machine learning practitioners when building models to compare with more
-              sophisticated solutions. People also use them to figure out the key features in a
-              problem, to experiment, and to obtain insight into feature creation.
+  Stripped of most of its statistical properties, regression remains a simple, under-
+  standable, yet effective algorithm for the prediction of values and classes. Fas  o
+  rain, easy to explain to nontechnical people, and simple to implement in any
+  programming language, linear and logistic regression are the first choice of most
+  machine learning practitioners when building models to compare with more
+  sophisticated solutions. People also use them to figure ou  he key features in a
+  problem, to experiment, and to obtain insight into feature creation.
 
-              Linear regression works by combining through numeric feature summation. Add-
-              ing a constant number, called the bias, completes the summation. The bias repre-
-              sents the prediction baseline when all the features have values of zero. Bias can
-              play an important role in producing default predictions, especially when some of
-              your features are missing (and so have a zero value). Here’s the common formula
-              for a linear regression:
+  Linear regression works by combining through numeric feature summation. Add-
+  ing a constant number, called the bias, completes the summation. The bias repre-
+  sents the prediction baseline when all the features have values of zero. Bias can
+  play an important role in producing default predictions, especially when some of
+  your features are missing (and so have a zero value). Here’s the common formula
+  for a linear regression:
 
-                   y    X
+  y  X
 
-              In this expression, y is the vector of the response values. Possible response vectors
-              are the prices of houses in a city or the sales of a product, which is simply any
-              answer that is numeric, such as a measure or a quantity. The X symbol states the
-              matrix of features to use to guess the y vector. X is a matrix that contains only
+  In this expression, y is the vector of the response values. Possible response vectors
+  are the prices of houses in a city or the sales of a product, which is simply any
+  answer that is numeric, such as a measure or a quantity. The X symbol states the
+  matrix of features to use to guess the y vector. X is a matrix that contains only
 
 
 
-258   PART 4 Learning from Smart and Big Data
+258  PART 4 Learning from Smart and Big Data

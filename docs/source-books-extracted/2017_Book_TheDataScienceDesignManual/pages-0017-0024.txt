@@ -1,298 +1,292 @@
 [PAGE 17]
-xvi                                                                      CONTENTS
+xvi  CONTENTS
 
-            9.7.4 Partition Functions and Multinomial Regression . . . . . 299
-      9.8   Chapter Notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . 300
-      9.9   Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 301
+  9.7.4 Partition Functions and Multinomial Regression . . . . . 299
+  9.8  Chapter Notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . 300
+  9.9  Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 301
 
-10 Distance and Network Methods                                                  303
-   10.1 Measuring Distances . . . . . . . . . . . . . . . . . . . . . . . . . 303
-        10.1.1 Distance Metrics . . . . . . . . . . . . . . . . . . . . . . . 304
-        10.1.2 The Lk Distance Metric . . . . . . . . . . . . . . . . . . . 305
-        10.1.3 Working in Higher Dimensions . . . . . . . . . . . . . . . 307
-        10.1.4 Dimensional Egalitarianism . . . . . . . . . . . . . . . . . 308
-        10.1.5 Points vs. Vectors . . . . . . . . . . . . . . . . . . . . . . 309
-        10.1.6 Distances between Probability Distributions . . . . . . . . 310
-   10.2 Nearest Neighbor Classification . . . . . . . . . . . . . . . . . . . 311
-        10.2.1 Seeking Good Analogies . . . . . . . . . . . . . . . . . . . 312
-        10.2.2 k-Nearest Neighbors . . . . . . . . . . . . . . . . . . . . . 313
-        10.2.3 Finding Nearest Neighbors . . . . . . . . . . . . . . . . . 315
-        10.2.4 Locality Sensitive Hashing . . . . . . . . . . . . . . . . . . 317
-   10.3 Graphs, Networks, and Distances . . . . . . . . . . . . . . . . . . 319
-        10.3.1 Weighted Graphs and Induced Networks . . . . . . . . . . 320
-        10.3.2 Talking About Graphs . . . . . . . . . . . . . . . . . . . . 321
-        10.3.3 Graph Theory . . . . . . . . . . . . . . . . . . . . . . . . 323
-   10.4 PageRank . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 325
-   10.5 Clustering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 327
-        10.5.1 k-means Clustering . . . . . . . . . . . . . . . . . . . . . . 330
-        10.5.2 Agglomerative Clustering . . . . . . . . . . . . . . . . . . 336
-        10.5.3 Comparing Clusterings . . . . . . . . . . . . . . . . . . . . 341
-        10.5.4 Similarity Graphs and Cut-Based Clustering . . . . . . . 341
-   10.6 War Story: Cluster Bombing . . . . . . . . . . . . . . . . . . . . 344
-   10.7 Chapter Notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . 345
-   10.8 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 346
+10 Distance and Network Methods  303
+  10.1 Measuring Distances . . . . . . . . . . . . . . . . . . . . . . . . . 303
+  10.1.1 Distance Metrics . . . . . . . . . . . . . . . . . . . . . . . 304
+  10.1.2 The Lk Distance Metric . . . . . . . . . . . . . . . . . . . 305
+  10.1.3 Working in Higher Dimensions . . . . . . . . . . . . . . . 307
+  10.1.4 Dimensional Egalitarianism . . . . . . . . . . . . . . . . . 308
+  10.1.5 Points vs. Vectors . . . . . . . . . . . . . . . . . . . . . . 309
+  10.1.6 Distances between Probability Distributions . . . . . . . . 310
+  10.2 Nearest Neighbor Classification . . . . . . . . . . . . . . . . . . . 311
+  10.2.1 Seeking Good Analogies . . . . . . . . . . . . . . . . . . . 312
+  10.2.2 k-Nearest Neighbors . . . . . . . . . . . . . . . . . . . . . 313
+  10.2.3 Finding Nearest Neighbors . . . . . . . . . . . . . . . . . 315
+  10.2.4 Locality Sensitive Hashing . . . . . . . . . . . . . . . . . . 317
+  10.3 Graphs, Networks, and Distances . . . . . . . . . . . . . . . . . . 319
+  10.3.1 Weighted Graphs and Induced Networks . . . . . . . . . . 320
+  10.3.2 Talking About Graphs . . . . . . . . . . . . . . . . . . . . 321
+  10.3.3 Graph Theory . . . . . . . . . . . . . . . . . . . . . . . . 323
+  10.4 PageRank . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 325
+  10.5 Clustering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 327
+  10.5.1 k-means Clustering . . . . . . . . . . . . . . . . . . . . . . 330
+  10.5.2 Agglomerative Clustering . . . . . . . . . . . . . . . . . . 336
+  10.5.3 Comparing Clusterings . . . . . . . . . . . . . . . . . . . . 341
+  10.5.4 Similarity Graphs and Cut-Based Clustering . . . . . . . 341
+  10.6 War Story: Cluster Bombing . . . . . . . . . . . . . . . . . . . . 344
+  10.7 Chapter Notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . 345
+  10.8 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 346
 
-11 Machine Learning                                                             351
-   11.1 Naive Bayes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 354
-        11.1.1 Formulation . . . . . . . . . . . . . . . . . . . . . . . . . . 354
-        11.1.2 Dealing with Zero Counts (Discounting) . . . . . . . . . . 356
-   11.2 Decision Tree Classifiers . . . . . . . . . . . . . . . . . . . . . . . 357
-        11.2.1 Constructing Decision Trees . . . . . . . . . . . . . . . . . 359
-        11.2.2 Realizing Exclusive Or . . . . . . . . . . . . . . . . . . . . 361
-        11.2.3 Ensembles of Decision Trees . . . . . . . . . . . . . . . . . 362
-   11.3 Boosting and Ensemble Learning . . . . . . . . . . . . . . . . . . 363
-        11.3.1 Voting with Classifiers . . . . . . . . . . . . . . . . . . . . 363
-        11.3.2 Boosting Algorithms . . . . . . . . . . . . . . . . . . . . . 364
-   11.4 Support Vector Machines . . . . . . . . . . . . . . . . . . . . . . 366
-        11.4.1 Linear SVMs . . . . . . . . . . . . . . . . . . . . . . . . . 369
-        11.4.2 Non-linear SVMs . . . . . . . . . . . . . . . . . . . . . . . 369
-        11.4.3 Kernels . . . . . . . . . . . . . . . . . . . . . . . . . . . . 371
-
+11 Machine Learning  351
+  11.1 Naive Bayes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 354
+  11.1.1 Formulation . . . . . . . . . . . . . . . . . . . . . . . . . . 354
+  11.1.2 Dealing with Zero Counts (Discounting) . . . . . . . . . . 356
+  11.2 Decision Tree Classifiers . . . . . . . . . . . . . . . . . . . . . . . 357
+  11.2.1 Constructing Decision Trees . . . . . . . . . . . . . . . . . 359
+  11.2.2 Realizing Exclusive Or . . . . . . . . . . . . . . . . . . . . 361
+  11.2.3 Ensembles of Decision Trees . . . . . . . . . . . . . . . . . 362
+  11.3 Boosting and Ensemble Learning . . . . . . . . . . . . . . . . . . 363
+  11.3.1 Voting with Classifiers . . . . . . . . . . . . . . . . . . . . 363
+  11.3.2 Boosting Algorithms . . . . . . . . . . . . . . . . . . . . . 364
+  11.4 Support Vector Machines . . . . . . . . . . . . . . . . . . . . . . 366
+  11.4.1 Linear SVMs . . . . . . . . . . . . . . . . . . . . . . . . . 369
+  11.4.2 Non-linear SVMs . . . . . . . . . . . . . . . . . . . . . . . 369
+  11.4.3 Kernels . . . . . . . . . . . . . . . . . . . . . . . . . . . . 371
 
 [PAGE 18]
-CONTENTS                                                                        xvii
+CONTENTS  xvii
 
-   11.5 Degrees of Supervision . . . . . . . . . . . . . . . . . . . . . . . . 372
-        11.5.1 Supervised Learning . . . . . . . . . . . . . . . . . . . . . 372
-        11.5.2 Unsupervised Learning . . . . . . . . . . . . . . . . . . . . 372
-        11.5.3 Semi-supervised Learning . . . . . . . . . . . . . . . . . . 374
-        11.5.4 Feature Engineering . . . . . . . . . . . . . . . . . . . . . 375
-   11.6 Deep Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . 377
-        11.6.1 Networks and Depth . . . . . . . . . . . . . . . . . . . . . 378
-        11.6.2 Backpropagation . . . . . . . . . . . . . . . . . . . . . . . 382
-        11.6.3 Word and Graph Embeddings . . . . . . . . . . . . . . . . 383
-   11.7 War Story: The Name Game . . . . . . . . . . . . . . . . . . . . 385
-   11.8 Chapter Notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . 387
-   11.9 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 388
+  11.5 Degrees of Supervision . . . . . . . . . . . . . . . . . . . . . . . . 372
+  11.5.1 Supervised Learning . . . . . . . . . . . . . . . . . . . . . 372
+  11.5.2 Unsupervised Learning . . . . . . . . . . . . . . . . . . . . 372
+  11.5.3 Semi-supervised Learning . . . . . . . . . . . . . . . . . . 374
+  11.5.4 Feature Engineering . . . . . . . . . . . . . . . . . . . . . 375
+  11.6 Deep Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . 377
+  11.6.1 Networks and Depth . . . . . . . . . . . . . . . . . . . . . 378
+  11.6.2 Backpropagation . . . . . . . . . . . . . . . . . . . . . . . 382
+  11.6.3 Word and Graph Embeddings . . . . . . . . . . . . . . . . 383
+  11.7 War Story: The Name Game . . . . . . . . . . . . . . . . . . . . 385
+  11.8 Chapter Notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . 387
+  11.9 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 388
 
-12 Big Data: Achieving Scale                                                    391
-   12.1 What is Big Data? . . . . . . . . . . . . . . . . . . . . . . . . . . 392
-        12.1.1 Big Data as Bad Data . . . . . . . . . . . . . . . . . . . . 392
-        12.1.2 The Three Vs . . . . . . . . . . . . . . . . . . . . . . . . . 394
-   12.2 War Story: Infrastructure Matters . . . . . . . . . . . . . . . . . 395
-   12.3 Algorithmics for Big Data . . . . . . . . . . . . . . . . . . . . . . 397
-        12.3.1 Big Oh Analysis . . . . . . . . . . . . . . . . . . . . . . . 397
-        12.3.2 Hashing . . . . . . . . . . . . . . . . . . . . . . . . . . . . 399
-        12.3.3 Exploiting the Storage Hierarchy . . . . . . . . . . . . . . 401
-        12.3.4 Streaming and Single-Pass Algorithms . . . . . . . . . . . 402
-   12.4 Filtering and Sampling . . . . . . . . . . . . . . . . . . . . . . . . 403
-        12.4.1 Deterministic Sampling Algorithms . . . . . . . . . . . . . 404
-        12.4.2 Randomized and Stream Sampling . . . . . . . . . . . . . 406
-   12.5 Parallelism . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 406
-        12.5.1 One, Two, Many . . . . . . . . . . . . . . . . . . . . . . . 407
-        12.5.2 Data Parallelism . . . . . . . . . . . . . . . . . . . . . . . 409
-        12.5.3 Grid Search . . . . . . . . . . . . . . . . . . . . . . . . . . 409
-        12.5.4 Cloud Computing Services . . . . . . . . . . . . . . . . . . 410
-   12.6 MapReduce . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 410
-        12.6.1 Map-Reduce Programming . . . . . . . . . . . . . . . . . 412
-        12.6.2 MapReduce under the Hood . . . . . . . . . . . . . . . . . 414
-   12.7 Societal and Ethical Implications . . . . . . . . . . . . . . . . . . 416
-   12.8 Chapter Notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . 419
-   12.9 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 419
+12 Big Data: Achieving Scale  391
+  12.1 What is Big Data? . . . . . . . . . . . . . . . . . . . . . . . . . . 392
+  12.1.1 Big Data as Bad Data . . . . . . . . . . . . . . . . . . . . 392
+  12.1.2 The Three Vs . . . . . . . . . . . . . . . . . . . . . . . . . 394
+  12.2 War Story: Infrastructure Matters . . . . . . . . . . . . . . . . . 395
+  12.3 Algorithmics for Big Data . . . . . . . . . . . . . . . . . . . . . . 397
+  12.3.1 Big Oh Analysis . . . . . . . . . . . . . . . . . . . . . . . 397
+  12.3.2 Hashing . . . . . . . . . . . . . . . . . . . . . . . . . . . . 399
+  12.3.3 Exploiting the Storage Hierarchy . . . . . . . . . . . . . . 401
+  12.3.4 Streaming and Single-Pass Algorithms . . . . . . . . . . . 402
+  12.4 Filtering and Sampling . . . . . . . . . . . . . . . . . . . . . . . . 403
+  12.4.1 Deterministic Sampling Algorithms . . . . . . . . . . . . . 404
+  12.4.2 Randomized and Stream Sampling . . . . . . . . . . . . . 406
+  12.5 Parallelism . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 406
+  12.5.1 One, Two, Many . . . . . . . . . . . . . . . . . . . . . . . 407
+  12.5.2 Data Parallelism . . . . . . . . . . . . . . . . . . . . . . . 409
+  12.5.3 Grid Search . . . . . . . . . . . . . . . . . . . . . . . . . . 409
+  12.5.4 Cloud Computing Services . . . . . . . . . . . . . . . . . . 410
+  12.6 MapReduce . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 410
+  12.6.1 Map-Reduce Programming . . . . . . . . . . . . . . . . . 412
+  12.6.2 MapReduce under the Hood . . . . . . . . . . . . . . . . . 414
+  12.7 Societal and Ethical Implications . . . . . . . . . . . . . . . . . . 416
+  12.8 Chapter Notes . . . . . . . . . . . . . . . . . . . . . . . . . . . . 419
+  12.9 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 419
 
-13 Coda                                                                          423
-   13.1 Get a Job! . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 423
-   13.2 Go to Graduate School! . . . . . . . . . . . . . . . . . . . . . . . 424
-   13.3 Professional Consulting Services . . . . . . . . . . . . . . . . . . 425
+13 Coda  423
+  13.1 Get a Job! . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 423
+  13.2 Go to Graduate School! . . . . . . . . . . . . . . . . . . . . . . . 424
+  13.3 Professional Consulting Services . . . . . . . . . . . . . . . . . . 425
 
-14 Bibliography                                                                427
-
+14 Bibliography  427
 
 [PAGE 19]
 Chapter 1
 
 What is Data Science?
 
-      The purpose of computing is insight, not numbers.
-                                              – Richard W. Hamming
+  The purpose of computing is insight, not numbers.
+  – Richard W. Hamming
 
 
 What is data science? Like any emerging field, it hasn’t been completely defined
-yet, but you know enough about it to be interested or else you wouldn’t be
+yet, but you know enough about i  o be interested or else you wouldn’t be
 reading this book.
-    I think of data science as lying at the intersection of computer science, statis-
+  I think of data science as lying a  he intersection of computer science, statis-
 tics, and substantive application domains. From computer science comes ma-
 chine learning and high-performance computing technologies for dealing with
 scale. From statistics comes a long tradition of exploratory data analysis, sig-
 nificance testing, and visualization. From application domains in business and
 the sciences comes challenges worthy of battle, and evaluation standards to
 assess when they have been adequately conquered.
-    But these are all well-established fields. Why data science, and why now? I
+  Bu  hese are all well-established fields. Why data science, and why now? I
 see three reasons for this sudden burst of activity:
-    • New technology makes it possible to capture, annotate, and store vast
-      amounts of social media, logging, and sensor data. After you have amassed
-      all this data, you begin to wonder what you can do with it.
-    • Computing advances make it possible to analyze data in novel ways and at
-      ever increasing scales. Cloud computing architectures give even the little
-      guy access to vast power when they need it. New approaches to machine
-      learning have lead to amazing advances in longstanding problems, like
-      computer vision and natural language processing.
-    • Prominent technology companies (like Google and Facebook) and quan-
-      titative hedge funds (like Renaissance Technologies and TwoSigma) have
-      proven the power of modern data analytics. Success stories applying data
-      to such diverse areas as sports management (Moneyball [Lew04]) and elec-
-      tion forecasting (Nate Silver [Sil12]) have served as role models to bring
-      data science to a large popular audience.
+  • New technology makes it possible to capture, annotate, and store vast
+  amounts of social media, logging, and sensor data. After you have amassed
+  all this data, you begin to wonder what you can do with it.
+  • Computing advances make it possible to analyze data in novel ways and at
+  ever increasing scales. Cloud computing architectures give even the little
+  guy access to vast power when they need it. New approaches to machine
+  learning have lead to amazing advances in longstanding problems, like
+  computer vision and natural language processing.
+  • Prominen  echnology companies (like Google and Facebook) and quan-
+  itative hedge funds (like Renaissance Technologies and TwoSigma) have
+  proven the power of modern data analytics. Success stories applying data
+  o such diverse areas as sports management (Moneyball [Lew04]) and elec-
+  ion forecasting (Nate Silver [Sil12]) have served as role models to bring
+  data science to a large popular audience.
 
-                                              1
+  1
 © The Author(s) 2017
 S.S. Skiena, The Data Science Design Manual,
 Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_1
 
-
 [PAGE 20]
-2                                  CHAPTER 1. WHAT IS DATA SCIENCE?
+2  CHAPTER 1. WHAT IS DATA SCIENCE?
 
-    This introductory chapter has three missions. First, I will try to explain how
+  This introductory chapter has three missions. First, I will try to explain how
 good data scientists think, and how this differs from the mindset of traditional
 programmers and software developers. Second, we will look at data sets in terms
-of the potential for what they can be used for, and learn to ask the broader
+of the potential for wha  hey can be used for, and learn to ask the broader
 questions they are capable of answering. Finally, I introduce a collection of
-data analysis challenges that will be used throughout this book as motivating
+data analysis challenges that will be used throughou  his book as motivating
 examples.
 
 
-1.1      Computer Science, Data Science, and Real
-         Science
+1.1  Computer Science, Data Science, and Real
+  Science
 Computer scientists, by nature, don’t respect data. They have traditionally
-been taught that the algorithm was the thing, and that data was just meat to
+been taugh  ha  he algorithm was the thing, and that data was just mea  o
 be passed through a sausage grinder.
-    So to qualify as an effective data scientist, you must first learn to think like
+  So to qualify as an effective data scientist, you must first learn to think like
 a real scientist. Real scientists strive to understand the natural world, which
 is a complicated and messy place. By contrast, computer scientists tend to
 build their own clean and organized virtual worlds and live comfortably within
 them. Scientists obsess about discovering things, while computer scientists in-
 vent rather than discover.
-    People’s mindsets strongly color how they think and act, causing misunder-
+  People’s mindsets strongly color how they think and act, causing misunder-
 standings when we try to communicate outside our tribes. So fundamental are
 these biases that we are often unaware we have them. Examples of the cultural
 differences between computer science and real science include:
 
-    • Data vs. method centrism: Scientists are data driven, while computer
-      scientists are algorithm driven. Real scientists spend enormous amounts
-      of effort collecting data to answer their question of interest. They invent
-      fancy measuring devices, stay up all night tending to experiments, and
-      devote most of their thinking to how to get the data they need.
-      By contrast, computer scientists obsess about methods: which algorithm
-      is better than which other algorithm, which programming language is best
-      for a job, which program is better than which other program. The details
-      of the data set they are working on seem comparably unexciting.
+  • Data vs. method centrism: Scientists are data driven, while computer
+  scientists are algorithm driven. Real scientists spend enormous amounts
+  of effort collecting data to answer their question of interest. They invent
+  fancy measuring devices, stay up all nigh  ending to experiments, and
+  devote most of their thinking to how to ge  he data they need.
+  By contrast, computer scientists obsess about methods: which algorithm
+  is better than which other algorithm, which programming language is best
+  for a job, which program is better than which other program. The details
+  of the data se  hey are working on seem comparably unexciting.
 
-    • Concern about results: Real scientists care about answers. They analyze
-      data to discover something about how the world works. Good scientists
-      care about whether the results make sense, because they care about what
-      the answers mean.
-      By contrast, bad computer scientists worry about producing plausible-
-      looking numbers. As soon as the numbers stop looking grossly wrong,
-      they are presumed to be right. This is because they are personally less
-      invested in what can be learned from a computation, as opposed to getting
-      it done quickly and efficiently.
-
+  • Concern about results: Real scientists care about answers. They analyze
+  data to discover something about how the world works. Good scientists
+  care about whether the results make sense, because they care about what
+  he answers mean.
+  By contrast, bad computer scientists worry about producing plausible-
+  looking numbers. As soon as the numbers stop looking grossly wrong,
+  hey are presumed to be right. This is because they are personally less
+  invested in what can be learned from a computation, as opposed to getting
+  it done quickly and efficiently.
 
 [PAGE 21]
-1.1. COMPUTER SCIENCE, DATA SCIENCE, AND REAL SCIENCE                               3
+1.1. COMPUTER SCIENCE, DATA SCIENCE, AND REAL SCIENCE  3
 
-   • Robustness: Real scientists are comfortable with the idea that data has
-     errors. In general, computer scientists are not. Scientists think a lot about
-     possible sources of bias or error in their data, and how these possible prob-
-     lems can effect the conclusions derived from them. Good programmers use
-     strong data-typing and parsing methodologies to guard against formatting
-     errors, but the concerns here are different.
-      Becoming aware that data can have errors is empowering. Computer
-      scientists chant “garbage in, garbage out” as a defensive mantra to ward
-      off criticism, a way to say that’s not my job. Real scientists get close
-      enough to their data to smell it, giving it the sniff test to decide whether
-      it is likely to be garbage.
+  • Robustness: Real scientists are comfortable with the idea that data has
+  errors. In general, computer scientists are not. Scientists think a lot about
+  possible sources of bias or error in their data, and how these possible prob-
+  lems can effec  he conclusions derived from them. Good programmers use
+  strong data-typing and parsing methodologies to guard against formatting
+  errors, bu  he concerns here are different.
+  Becoming aware that data can have errors is empowering. Computer
+  scientists chant “garbage in, garbage out” as a defensive mantra to ward
+  off criticism, a way to say that’s not my job. Real scientists get close
+  enough to their data to smell it, giving i  he sniff tes  o decide whether
+  it is likely to be garbage.
 
-   • Precision: Nothing is ever completely true or false in science, while every-
-     thing is either true or false in computer science or mathematics.
-      Generally speaking, computer scientists are happy printing floating point
-      numbers to as many digits as possible: 8/13 = 0.61538461538. Real
-      scientists will use only two significant digits: 8/13 ≈ 0.62. Computer
-      scientists care what a number is, while real scientists care what it means.
+  • Precision: Nothing is ever completely true or false in science, while every-
+  hing is either true or false in computer science or mathematics.
+  Generally speaking, computer scientists are happy printing floating point
+  numbers to as many digits as possible: 8/13 = 0.61538461538. Real
+  scientists will use only two significant digits: 8/13 ≈ 0.62. Computer
+  scientists care what a number is, while real scientists care what it means.
 
-    Aspiring data scientists must learn to think like real scientists. Your job is
-going to be to turn numbers into insight. It is important to understand the why
+  Aspiring data scientists must learn to think like real scientists. Your job is
+going to be to turn numbers into insight. It is importan  o understand the why
 as much as the how.
-    To be fair, it benefits real scientists to think like data scientists as well. New
+  To be fair, it benefits real scientists to think like data scientists as well. New
 experimental technologies enable measuring systems on vastly greater scale than
 ever possible before, through technologies like full-genome sequencing in biology
 and full-sky telescope surveys in astronomy. With new breadth of view comes
 new levels of vision.
-    Traditional hypothesis-driven science was based on asking specific questions
+  Traditional hypothesis-driven science was based on asking specific questions
 of the world and then generating the specific data needed to confirm or deny
 it. This is now augmented by data-driven science, which instead focuses on
 generating data on a previously unheard of scale or resolution, in the belief that
 new discoveries will come as soon as one is able to look at it. Both ways of
-thinking will be important to us:
+thinking will be importan  o us:
 
-   • Given a problem, what available data will help us answer it?
+  • Given a problem, what available data will help us answer it?
 
-   • Given a data set, what interesting problems can we apply it to?
-
-
+  • Given a data set, what interesting problems can we apply i  o?
 
 
-   There is another way to capture this basic distinction between software en-
+
+
+  There is another way to capture this basic distinction between software en-
 gineering and data science. It is that software developers are hired to build
 systems, while data scientists are hired to produce insights.
-   This may be a point of contention for some developers. There exist an
+  This may be a point of contention for some developers. There exist an
 important class of engineers who wrangle the massive distributed infrastructures
 necessary to store and analyze, say, financial transaction or social media data
 
-
 [PAGE 22]
-4                                   CHAPTER 1. WHAT IS DATA SCIENCE?
+4  CHAPTER 1. WHAT IS DATA SCIENCE?
 
 on a full Facebook or Twitter-level of scale. Indeed, I will devote Chapter 12
 to the distinctive challenges of big data infrastructures. These engineers are
 building tools and systems to support data science, even though they may not
 personally mine the data they wrangle. Do they qualify as data scientists?
-    This is a fair question, one I will finesse a bit so as to maximize the poten-
-tial readership of this book. But I do believe that the better such engineers
+  This is a fair question, one I will finesse a bit so as to maximize the poten-
+tial readership of this book. But I do believe tha  he better such engineers
 understand the full data analysis pipeline, the more likely they will be able to
 build powerful tools capable of providing important insights. A major goal of
 this book is providing big data engineers with the intellectual tools to think like
 big data scientists.
 
 
-1.2      Asking Interesting Questions from Data
-Good data scientists develop an inherent curiosity about the world around them,
+1.2  Asking Interesting Questions from Data
+Good data scientists develop an inherent curiosity abou  he world around them,
 particularly in the associated domains and applications they are working on.
 They enjoy talking shop with the people whose data they work with. They ask
-them questions: What is the coolest thing you have learned about this field?
+them questions: What is the cooles  hing you have learned abou  his field?
 Why did you get interested in it? What do you hope to learn by analyzing your
 data set? Data scientists always ask questions.
-    Good data scientists have wide-ranging interests. They read the newspaper
+  Good data scientists have wide-ranging interests. They read the newspaper
 every day to get a broader perspective on what is exciting. They understand that
 the world is an interesting place. Knowing a little something about everything
 equips them to play in other people’s backyards. They are brave enough to get
-out of their comfort zones a bit, and driven to learn more once they get there.
-    Software developers are not really encouraged to ask questions, but data
+out of their comfort zones a bit, and driven to learn more once they ge  here.
+  Software developers are not really encouraged to ask questions, but data
 scientists are. We ask questions like:
 
-    • What things might you be able to learn from a given data set?
+  • Wha  hings might you be able to learn from a given data set?
 
-    • What do you/your people really want to know about the world?
+  • What do you/your people really wan  o know abou  he world?
 
-    • What will it mean to you once you find out?
+  • What will it mean to you once you find out?
 
-    Computer scientists traditionally do not really appreciate data. Think about
+  Computer scientists traditionally do not really appreciate data. Think about
 the way algorithm performance is experimentally measured. Usually the pro-
-gram is run on “random data” to see how long it takes. They rarely even look
-at the results of the computation, except to verify that it is correct and efficient.
+gram is run on “random data” to see how long i  akes. They rarely even look
+a  he results of the computation, excep  o verify that it is correct and efficient.
 Since the “data” is meaningless, the results cannot be important. In contrast,
 real data sets are a scarce resource, which required hard work and imagination
 to obtain.
-    Becoming a data scientist requires learning to ask questions about data, so
+  Becoming a data scientist requires learning to ask questions about data, so
 let’s practice. Each of the subsections below will introduce an interesting data
 set. After you understand what kind of information is available, try to come
 up with, say, five interesting questions you might explore/answer with access to
 this data set.
 
-
 [PAGE 23]
-1.2. ASKING INTERESTING QUESTIONS FROM DATA                                     5
+1.2. ASKING INTERESTING QUESTIONS FROM DATA  5
 
 
 
@@ -301,33 +295,32 @@ Figure 1.1: Statistical information on the performance of Babe Ruth can be
 found at http://www.baseball-reference.com.
 
 
-   The key is thinking broadly: the answers to big, general questions often lie
+  The key is thinking broadly: the answers to big, general questions often lie
 buried in highly-specific data sets, which were by no means designed to contain
 them.
 
-1.2.1    The Baseball Encyclopedia
+1.2.1  The Baseball Encyclopedia
 Baseball has long had an outsized importance in the world of data science. This
 sport has been called the national pastime of the United States; indeed, French
 historian Jacques Barzun observed that “Whoever wants to know the heart and
 mind of America had better learn baseball.” I realize that many readers are not
 American, and even those that are might be completely disinterested in sports.
 But stick with me for a while.
-    What makes baseball important to data science is its extensive statistical
+  What makes baseball importan  o data science is its extensive statistical
 record of play, dating back for well over a hundred years. Baseball is a sport of
-discrete events: pitchers throw balls and batters try to hit them – that naturally
+discrete events: pitchers throw balls and batters try to hi  hem – that naturally
 lends itself to informative statistics. Fans get immersed in these statistics as chil-
-dren, building their intuition about the strengths and limitations of quantitative
+dren, building their intuition abou  he strengths and limitations of quantitative
 analysis. Some of these children grow up to become data scientists. Indeed, the
 success of Brad Pitt’s statistically-minded baseball team in the movie Moneyball
 remains the American public’s most vivid contact with data science.
-    This historical baseball record is available at http://www.baseball-reference.
+  This historical baseball record is available at http://www.baseball-reference.
 com. There you will find complete statistical data on the performance of every
 player who even stepped on the field. This includes summary statistics of each
-season’s batting, pitching, and fielding record, plus information about teams
-
+season’s batting, pitching, and fielding record, plus information abou  eams
 
 [PAGE 24]
-6                                  CHAPTER 1. WHAT IS DATA SCIENCE?
+6  CHAPTER 1. WHAT IS DATA SCIENCE?
 
 
 
@@ -337,31 +330,31 @@ able at http://www.baseball-reference.com.
 
 
 and awards as shown in Figure 1.1.
-     But more than just statistics, there is metadata on the life and careers of all
+  But more than just statistics, there is metadata on the life and careers of all
 the people who have ever played major league baseball, as shown in Figure 1.2.
-We get the vital statistics of each player (height, weight, handedness) and their
+We ge  he vital statistics of each player (height, weight, handedness) and their
 lifespan (when/where they were born and died). We also get salary information
 (how much each player got paid every season) and transaction data (how did
-they get to be the property of each team they played for).
-     Now, I realize that many of you do not have the slightest knowledge of or
+they ge  o be the property of each team they played for).
+  Now, I realize that many of you do not have the slightest knowledge of or
 interest in baseball. This sport is somewhat reminiscent of cricket, if that helps.
 But remember that as a data scientist, it is your job to be interested in the
 world around you. Think of this as chance to learn something.
-     So what interesting questions can you answer with this baseball data set?
+  So what interesting questions can you answer with this baseball data set?
 Try to write down five questions before moving on. Don’t worry, I will wait here
 for you to finish.
 
 
 
-    The most obvious types of questions to answer with this data are directly
+  The most obvious types of questions to answer with this data are directly
 related to baseball:
 
-    • How can we best measure an individual player’s skill or value?
-    • How fairly do trades between teams generally work out?
-    • What is the general trajectory of player’s performance level as they mature
-      and age?
-    • To what extent does batting performance correlate with position played?
-      For example, are outfielders really better hitters than infielders?
+  • How can we best measure an individual player’s skill or value?
+  • How fairly do trades between teams generally work out?
+  • What is the general trajectory of player’s performance level as they mature
+  and age?
+  • To what extent does batting performance correlate with position played?
+  For example, are outfielders really better hitters than infielders?
 
-   These are interesting questions. But even more interesting are questions
+  These are interesting questions. But even more interesting are questions
 about demographic and social issues. Almost 20,000 major league baseball play-

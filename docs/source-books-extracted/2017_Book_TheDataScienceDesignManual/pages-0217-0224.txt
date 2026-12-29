@@ -3,100 +3,98 @@ Chapter 7
 
 Mathematical Models
 
-      All models are wrong, but some models are useful.
-                                              – George Box
+  All models are wrong, but some models are useful.
+  – George Box
 
 
 So far in this book, a variety of tools have been developed to manipulate and
 interpret data. But we haven’t really dealt with modeling, which is the process of
 encapsulating information into a tool which can forecast and make predictions.
-    Predictive models are structured around some idea of what causes future
-events to happen. Extrapolating from recent trends and observations assumes
-a world view that the future will be like the past. More sophisticated models,
+  Predictive models are structured around some idea of what causes future
+events to happen. Extrapolating from recen  rends and observations assumes
+a world view tha  he future will be like the past. More sophisticated models,
 such as the laws of physics, provide principled notions of causation; fundamental
 explanations of why things happen.
-    This chapter will concentrate on designing and validating models. Effectively
+  This chapter will concentrate on designing and validating models. Effectively
 formulating models requires a detailed understanding of the space of possible
 choices.
-    Accurately evaluating the performance of a model can be surprisingly hard,
-but it is essential for knowing how to interpret the resulting predictions. The
-best forecasting system is not necessarily the most accurate one, but the model
+  Accurately evaluating the performance of a model can be surprisingly hard,
+but it is essential for knowing how to interpre  he resulting predictions. The
+best forecasting system is not necessarily the most accurate one, bu  he model
 with the best sense of its boundaries and limitations.
 
 
-7.1       Philosophies of Modeling
+7.1  Philosophies of Modeling
 Engineers and scientists are often leery of the p-word (philosophy). But it pays
 to think in some fundamental way about what we are trying to do, and why.
 Recall that people turn to data scientists for wisdom, instead of programs.
-    In this section, we will turn to different ways of thinking about models to
+  In this section, we will turn to different ways of thinking about models to
 help shape the way we build them.
 
-7.1.1      Occam’s Razor
+7.1.1  Occam’s Razor
 Occam’s razor is the philosophical principle that “the simplest explanation is
 
-                                             201
+  201
 © The Author(s) 2017
 S.S. Skiena, The Data Science Design Manual,
 Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_7
 
-
 [PAGE 218]
-202                                  CHAPTER 7. MATHEMATICAL MODELS
+202  CHAPTER 7. MATHEMATICAL MODELS
 
 the best explanation.” According to William of Occam, a 13th-century theolo-
 gian, given two models or theories which do an equally accurate job of making
 predictions, we should opt for the simpler one as sounder and more robust. It
 is more likely to be making the right decision for the right reasons.
-    Occam’s notion of simpler generally refers to reducing the number of assump-
-tions employed in developing the model. With respect to statistical modeling,
+  Occam’s notion of simpler generally refers to reducing the number of assump-
+tions employed in developing the model. With respec  o statistical modeling,
 Occam’s razor speaks to the need to minimize the parameter count of a model.
 Overfitting occurs when a model tries too hard to achieve accurate performance
-on its training data. This happens when there are so many parameters that the
+on its training data. This happens when there are so many parameters tha  he
 model can essentially memorize its training set, instead of generalizing appro-
 priately to minimize the effects of error and outliers.
-    Overfit models tend to perform extremely well on training data, but much
-less accurately on independent test data. Invoking Occam’s razor requires that
+  Overfit models tend to perform extremely well on training data, but much
+less accurately on independen  est data. Invoking Occam’s razor requires that
 we have a meaningful way to evaluate how accurately our models are performing.
-    Simplicity is not an absolute virtue, when it leads to poor performance. Deep
+  Simplicity is not an absolute virtue, when it leads to poor performance. Deep
 learning is a powerful technique for building models with millions of parameters,
 which we will discuss in Section 11.6. Despite the danger of overfitting, these
 models perform extremely well on a variety of complex tasks. Occam would have
-been suspicious of such models, but come to accept those that have substantially
+been suspicious of such models, but come to accep  hose that have substantially
 more predictive power than the alternatives.
-    Appreciate the inherent trade-off between accuracy and simplicity. It is
+  Appreciate the inheren  rade-off between accuracy and simplicity. It is
 almost always possible to “improve” the performance of any model by kludging-
 on extra parameters and rules to govern exceptions. Complexity has a cost, as
 explicitly captured in machine learning methods like LASSO/ridge regression.
 These techniques employ penalty functions to minimize the features used in the
 model.
- Take-Home Lesson: Accuracy is not the best metric to use in judging the
+ Take-Home Lesson: Accuracy is no  he best metric to use in judging the
  quality of a model. Simpler models tend to be more robust and understandable
  than complicated alternatives. Improved performance on specific tests is often
  more attributable to variance or overfitting than insight.
 
 
 
-7.1.2       Bias–Variance Trade-Offs
+7.1.2  Bias–Variance Trade-Offs
 This tension between model complexity and performance shows up in the sta-
 tistical notion of the bias–variance trade-off:
-      • Bias is error from incorrect assumptions built into the model, such as
-        restricting an interpolating function to be linear instead of a higher-order
-        curve.
-      • Variance is error from sensitivity to fluctuations in the training set. If our
-        training set contains sampling or measurement error, this noise introduces
-        variance into the resulting model.
-    Errors of bias produce underfit models. They do not fit the training data as
+  • Bias is error from incorrect assumptions built into the model, such as
+  restricting an interpolating function to be linear instead of a higher-order
+  curve.
+  • Variance is error from sensitivity to fluctuations in the training set. If our
+  raining set contains sampling or measurement error, this noise introduces
+  variance into the resulting model.
+  Errors of bias produce underfit models. They do not fi  he training data as
 tightly as possible, were they allowed the freedom to do so. In popular discourse,
 
-
 [PAGE 219]
-7.1. PHILOSOPHIES OF MODELING                                                           203
+7.1. PHILOSOPHIES OF MODELING  203
 
 I associate the word “bias” with prejudice, and the correspondence is fairly apt:
 an apriori assumption that one group is inferior to another will result in less
 accurate predictions than an unbiased one. Models that perform lousy on both
 training and testing data are underfit.
-    Errors of variance result in overfit models: their quest for accuracy causes
+  Errors of variance result in overfit models: their quest for accuracy causes
 them to mistake noise for signal, and they adjust so well to the training data
 that noise leads them astray. Models that do much better on testing data than
 training data are overfit.1
@@ -107,158 +105,155 @@ training data are overfit.1
 
 
 
-7.1.3     What Would Nate Silver Do?
+7.1.3  What Would Nate Silver Do?
 Nate Silver is perhaps the most prominent public face of data science today. A
 quantitative fellow who left a management consulting job to develop baseball
 forecasting methods, he rose to fame through his election forecast website http:
 //www.fivethirtyeight.com. Here he used quantitative methods to analyze
-poll results to predict the results of U.S. presidential elections. In the 2008
+poll results to predic  he results of U.S. presidential elections. In the 2008
 election, he accurately called the winner of 49 of the 50 states, and improved
 in 2012 to bag 50 out of 50. The results of the 2016 election proved a shock
 to just about everyone, but alone among public commentators Nate Silver had
 identified a substantial chance of Trump winning the electoral college while
 losing the popular vote. This indeed proved to be the case.
-    Silver wrote an excellent book The Signal and the Noise: Why so many
+  Silver wrote an excellent book The Signal and the Noise: Why so many
 predictions fail – but some don’t [Sil12]. There he writes sensibly about state-
 of-the-art forecasting in several fields, including sports, weather and earthquake
 prediction, and financial modeling. He outlines principles for effective modeling,
 including:
 
-    • Think probabilistically: Forecasts which make concrete statements are
-      less meaningful than those that are inherently probabilistic. A forecast
-      that Trump has only 28.3% chance of winning is more meaningful than
-      one that categorically states that he will lose.
-      The real world is an uncertain place, and successful models recognize this
-      uncertainty. There are always a range of possible outcomes that can occur
-      with slight perturbations of reality, and this should be captured in your
-      model. Forecasts of numerical quantities should not be single numbers, but
-      instead report probability distributions. Specifying a standard deviation
-      σ along with the mean prediction µ suffices to describe such a distribution,
-      particularly if it is assumed to be normal.
-   1 To complete this taxonomy, models that do better on testing data than the training data
+  • Think probabilistically: Forecasts which make concrete statements are
+  less meaningful than those that are inherently probabilistic. A forecast
+  hat Trump has only 28.3% chance of winning is more meaningful than
+  one that categorically states that he will lose.
+  The real world is an uncertain place, and successful models recognize this
+  uncertainty. There are always a range of possible outcomes that can occur
+  with slight perturbations of reality, and this should be captured in your
+  model. Forecasts of numerical quantities should not be single numbers, but
+  instead report probability distributions. Specifying a standard deviation
+  σ along with the mean prediction µ suffices to describe such a distribution,
+  particularly if it is assumed to be normal.
+  1 To complete this taxonomy, models that do better on testing data than the training data
 
 are said to be cheating.
 
-
 [PAGE 220]
-204                                 CHAPTER 7. MATHEMATICAL MODELS
+204  CHAPTER 7. MATHEMATICAL MODELS
 
-        Several of the machine learning techniques we will study naturally provide
-        probabilistic answers. Logistic regression provides a confidence along with
-        each classification it makes. Methods that vote among the labels of the
-        k nearest neighbors define a natural confidence measure, based on the
-        consistency of the labels in the neighborhood. Collecting ten of eleven
-        votes for blue means something stronger than seven out of eleven.
+  Several of the machine learning techniques we will study naturally provide
+  probabilistic answers. Logistic regression provides a confidence along with
+  each classification it makes. Methods that vote among the labels of the
+  k nearest neighbors define a natural confidence measure, based on the
+  consistency of the labels in the neighborhood. Collecting ten of eleven
+  votes for blue means something stronger than seven out of eleven.
 
-      • Change your forecast in response to new information: Live models are
-        much more interesting than dead ones. A model is live if it is contin-
-        ually updating predictions in response to new information. Building an
-        infrastructure that maintains a live model is more intricate than that of a
-        one-off computation, but much more valuable.
-        Live models are more intellectually honest than dead ones. Fresh informa-
-        tion should change the result of any forecast. Scientists should be open to
-        changing opinions in response to new data: indeed, this is what separates
-        scientists from hacks and trolls.
-        Dynamically-changing forecasts provide excellent opportunities to evalu-
-        ate your model. Do they ultimately converge on the correct answer? Does
-        uncertainty diminish as the event approaches? Any live model should track
-        and display its predictions over time, so the viewer can gauge whether
-        changes accurately reflected the impact of new information.
+  • Change your forecast in response to new information: Live models are
+  much more interesting than dead ones. A model is live if it is contin-
+  ually updating predictions in response to new information. Building an
+  infrastructure that maintains a live model is more intricate than that of a
+  one-off computation, but much more valuable.
+  Live models are more intellectually hones  han dead ones. Fresh informa-
+  ion should change the result of any forecast. Scientists should be open to
+  changing opinions in response to new data: indeed, this is what separates
+  scientists from hacks and trolls.
+  Dynamically-changing forecasts provide excellent opportunities to evalu-
+  ate your model. Do they ultimately converge on the correct answer? Does
+  uncertainty diminish as the event approaches? Any live model should track
+  and display its predictions over time, so the viewer can gauge whether
+  changes accurately reflected the impact of new information.
 
-      • Look for consensus: A good forecast comes from multiple distinct sources
-        of evidence. Data should derive from as many different sources as possible.
-        Ideally, multiple models should be built, each trying to predict the same
-        thing in different ways. You should have an opinion as to which model is
-        the best, but be concerned when it substantially differs from the herd.
-        Often third parties produce competing forecasts, which you can monitor
-        and compare against. Being different doesn’t mean that you are wrong,
-        but it does provide a reality check. Who has been doing better lately?
-        What explains the differences in the forecast? Can your model be im-
-        proved?
-        Google’s Flu Trends forecasting model predicted disease outbreaks by
-        monitoring key words on search: a surge in people looking for aspirin or
-        fever might suggest that illness is spreading. Google’s forecasting model
-        proved quite consistent with the Center for Disease Control’s (CDC) statis-
-        tics on actual flu cases for several years, until they embarrassingly went
-        astray.
-        The world changes. Among the changes was that Google’s search interface
-        began to suggest search queries in response to a user’s history. When of-
-        fered the suggestion, many more people started searching for aspirin after
-        searching for fever. And the old model suddenly wasn’t accurate any-
-        more. Google’s sins lay in not monitoring its performance and adjusting
-        over time.
-
+  • Look for consensus: A good forecast comes from multiple distinct sources
+  of evidence. Data should derive from as many different sources as possible.
+  Ideally, multiple models should be built, each trying to predic  he same
+  hing in different ways. You should have an opinion as to which model is
+  he best, but be concerned when it substantially differs from the herd.
+  Often third parties produce competing forecasts, which you can monitor
+  and compare against. Being different doesn’t mean that you are wrong,
+  but it does provide a reality check. Who has been doing better lately?
+  What explains the differences in the forecast? Can your model be im-
+  proved?
+  Google’s Flu Trends forecasting model predicted disease outbreaks by
+  monitoring key words on search: a surge in people looking for aspirin or
+  fever might sugges  hat illness is spreading. Google’s forecasting model
+  proved quite consistent with the Center for Disease Control’s (CDC) statis-
+  ics on actual flu cases for several years, until they embarrassingly went
+  astray.
+  The world changes. Among the changes was that Google’s search interface
+  began to suggest search queries in response to a user’s history. When of-
+  fered the suggestion, many more people started searching for aspirin after
+  searching for fever. And the old model suddenly wasn’t accurate any-
+  more. Google’s sins lay in not monitoring its performance and adjusting
+  over time.
 
 [PAGE 221]
-7.2. A TAXONOMY OF MODELS                                                        205
+7.2. A TAXONOMY OF MODELS  205
 
-      Certain machine learning methods explicitly strive for consensus. Boosting
-      algorithms combine large numbers of weak classifiers to produce a strong
-      one. Ensemble decision tree methods build many independent classifiers,
-      and vote among them to make the best decision. Such methods can have
-      a robustness which eludes more single-track models.
-   • Employ Baysian reasoning: Bayes’ theorem has several interpretations,
-     but perhaps most cogently provides a way to calculate how probabilities
-     change in response to new evidence. When stated as
-                                            P (B|A)P (A)
-                                P (A|B) =
-                                                P (B)
-      it provides a way to calculate how the probability of event A changes in
-      response to new evidence B.
-      Applying Bayes’ theorem requires a prior probability P (A), the likelihood
-      of event A before knowing the status of a particular event B. This might
-      be the result of running a classifier to predict the status of A from other
-      features, or background knowledge about event frequencies in a popula-
-      tion. Without a good estimate for this prior, it is very difficult to know
-      how seriously to take the classifier.
-      Suppose A is the event that person x is actually a terrorist, and B is
-      the result of a feature-based classifier that decides if x looks like a terror-
-      ist. When trained/evaluated on a data set of 1,000 people, half of whom
-      were terrorists, the classifier achieved an enviable accuracy of, say, 90%.
-      The classifier now says that Skiena looks like a terrorist. What is the
-      probability that Skiena really is a terrorist?
-      The key insight here is that the prior probability of “x is a terrorist” is
-      really, really low. If there are a hundred terrorists operating in the United
-      States, then P (A) = 100/300, 000, 000 = 3.33 × 10−7 . The probability of
-      the terrorist detector saying yes, P (B) = 0.5, while the probability of the
-      detector being right when it says yes P (B|A) = 0.9. Multiplying this out
-      gives a still very tiny probability that I am a bad guy,
-                          P (B|A)P (A)   (0.9)(3.33 × 10−7 )
-              P (A|B) =                =                     = 6 × 10−7
-                              P (B)             (0.5)
-      although admittedly now greater than that of a random citizen.
-      Factoring in prior probabilities is essential to getting the right interpreta-
-      tion from this classifier. Bayesian reasoning starts from the prior distribu-
-      tion, then weighs further evidence by how strongly it should impact the
-      probability of the event.
+  Certain machine learning methods explicitly strive for consensus. Boosting
+  algorithms combine large numbers of weak classifiers to produce a strong
+  one. Ensemble decision tree methods build many independent classifiers,
+  and vote among them to make the best decision. Such methods can have
+  a robustness which eludes more single-track models.
+  • Employ Baysian reasoning: Bayes’ theorem has several interpretations,
+  but perhaps most cogently provides a way to calculate how probabilities
+  change in response to new evidence. When stated as
+  P (B|A)P (A)
+  P (A|B) =
+  P (B)
+  it provides a way to calculate how the probability of event A changes in
+  response to new evidence B.
+  Applying Bayes’ theorem requires a prior probability P (A), the likelihood
+  of event A before knowing the status of a particular event B. This might
+  be the result of running a classifier to predic  he status of A from other
+  features, or background knowledge about event frequencies in a popula-
+  ion. Without a good estimate for this prior, it is very difficul  o know
+  how seriously to take the classifier.
+  Suppose A is the even  hat person x is actually a terrorist, and B is
+  he result of a feature-based classifier that decides if x looks like a terror-
+  ist. When trained/evaluated on a data set of 1,000 people, half of whom
+  were terrorists, the classifier achieved an enviable accuracy of, say, 90%.
+  The classifier now says that Skiena looks like a terrorist. What is the
+  probability that Skiena really is a terrorist?
+  The key insight here is tha  he prior probability of “x is a terrorist” is
+  really, really low. If there are a hundred terrorists operating in the United
+  States, then P (A) = 100/300, 000, 000 = 3.33 × 10−7 . The probability of
+  he terrorist detector saying yes, P (B) = 0.5, while the probability of the
+  detector being right when it says yes P (B|A) = 0.9. Multiplying this out
+  gives a still very tiny probability that I am a bad guy,
+  P (B|A)P (A)  (0.9)(3.33 × 10−7 )
+  P (A|B) =  =  = 6 × 10−7
+  P (B)  (0.5)
+  although admittedly now greater than that of a random citizen.
+  Factoring in prior probabilities is essential to getting the right interpreta-
+  ion from this classifier. Bayesian reasoning starts from the prior distribu-
+  ion, then weighs further evidence by how strongly it should impac  he
+  probability of the event.
 
 
-7.2     A Taxonomy of Models
+7.2  A Taxonomy of Models
 Models come in, well, many different models. Part of developing a philosophy
 of modeling is understanding your available degrees of freedom in design and
 
-
 [PAGE 222]
-206                                CHAPTER 7. MATHEMATICAL MODELS
+206  CHAPTER 7. MATHEMATICAL MODELS
 
 implementation. In this section, we will look at model types along several differ-
 ent dimensions, reviewing the primary technical issues which arise to distinguish
 each class.
 
-7.2.1     Linear vs. Non-Linear Models
+7.2.1  Linear vs. Non-Linear Models
 Linear models are governed by equations that weigh each feature variable by a
 coefficient reflecting its importance, and sum up these values to produce a score.
 Powerful machine learning techniques, such as linear regression, can be used to
-identify the best possible coefficients to fit training data, yielding very effective
+identify the best possible coefficients to fi  raining data, yielding very effective
 models.
-    But generally speaking, the world is not linear. Richer mathematical descrip-
+  But generally speaking, the world is not linear. Richer mathematical descrip-
 tions include higher-order polynomials, logarithms, and exponentials. These
-permit models that fit training data much more tightly than linear functions
+permit models that fi  raining data much more tightly than linear functions
 can. Generally speaking, it is much harder to find the best possible coefficients
 to fit non-linear models. But we don’t have to find the best possible fit: deep
 learning methods, based on neural networks, offer excellent performance despite
 inherent difficulties in optimization.
-    Modeling cowboys often sneer in contempt at the simplicity of linear models.
+  Modeling cowboys often sneer in contempt a  he simplicity of linear models.
 But linear models offer substantial benefits. They are readily understandable,
 generally defensible, easy to build, and avoid overfitting on modest-sized data
 sets. Occam’s razor tells us that “the simplest explanation is the best explana-
@@ -266,29 +261,28 @@ tion.” I am generally happier with a robust linear model, yielding an accuracy
 of x%, than a complex non-linear beast only a few percentage points better on
 limited testing data.
 
-7.2.2     Blackbox vs. Descriptive Models
+7.2.2  Blackbox vs. Descriptive Models
 Black boxes are devices that do their job, but in some unknown manner. Stuff
 goes in and stuff comes out, but how the sausage is made is completely impen-
 etrable to outsiders.
-    By contrast, we prefer models that are descriptive, meaning they provide
+  By contrast, we prefer models that are descriptive, meaning they provide
 some insight into why they are making their decisions. Theory-driven models are
 generally descriptive, because they are explicit implementations of a particular
-well-developed theory. If you believe the theory, you have a reason to trust the
+well-developed theory. If you believe the theory, you have a reason to trus  he
 underlying model, and any resulting predictions.
-    Certain machine learning models prove less opaque than others. Linear
+  Certain machine learning models prove less opaque than others. Linear
 regression models are descriptive, because one can see exactly which variables
 receive the most weight, and measure how much they contribute to the resulting
 prediction. Decision tree models enable you to follow the exact decision path
 used to make a classification. “Our model denied you a home mortgage because
 your income is less than $10,000 per year, you have greater than $50,000 in
 credit card debt, and you have been unemployed over the past year.”
-    But the unfortunate truth is that blackbox modeling techniques such as
+  Bu  he unfortunate truth is that blackbox modeling techniques such as
 deep learning can be extremely effective. Neural network models are generally
-completely opaque as to why they do what they do. Figure 7.1 makes this
-
+completely opaque as to why they do wha  hey do. Figure 7.1 makes this
 
 [PAGE 223]
-7.2. A TAXONOMY OF MODELS                                                       207
+7.2. A TAXONOMY OF MODELS  207
 
 
 
@@ -300,25 +294,25 @@ of-the-art Deep Learning neural networks, each with a confidence greater than
 
 clear. It shows images which were very carefully constructed to fool state-of-
 the-art neural networks. They succeeded brilliantly. The networks in question
-had ≥ 99.6% confidence that they had found the right label for every image in
+had ≥ 99.6% confidence tha  hey had found the right label for every image in
 Figure 7.1.
-    The scandal here is not that the network got the labels wrong on these
+  The scandal here is no  ha  he network go  he labels wrong on these
 perverse images, for these recognizers are very impressive systems. Indeed, they
 were much more accurate than dreamed possible only a year or two before. The
-problem is that the creators of these classifiers had no idea why their programs
-made such terrible errors, or how they could prevent them in the future.
-    A similar story is told of a system built for the military to distinguish images
+problem is tha  he creators of these classifiers had no idea why their programs
+made such terrible errors, or how they could preven  hem in the future.
+  A similar story is told of a system built for the military to distinguish images
 of cars from trucks. It performed well in training, but disastrously in the field.
-Only later was it realized that the training images for cars were shot on a sunny
+Only later was it realized tha  he training images for cars were shot on a sunny
 day and those of trucks on a cloudy day, so the system had learned to link the
 sky in the background with the class of the vehicle.
-    Tales like these highlight why visualizing the training data and using descrip-
+  Tales like these highlight why visualizing the training data and using descrip-
 tive models can be so important. You must be convinced that your model has
 the information it needs to make the decisions you are asking of it, particularly
 in situations where the stakes are high.
 
 
-7.2.3     First-Principle vs. Data-Driven Models
+7.2.3  First-Principle vs. Data-Driven Models
 First-principle models are based on a belief of how the system under investi-
 gation really works. It might be a theoretical explanation, like Newton’s laws
 of motion. Such models can employ the full weight of classical mathematics:
@@ -328,53 +322,52 @@ reasoning from an understanding of the domain: voters are unhappy if the
 economy is bad, therefore variables which measure the state of the economy
 should help us predict who will win the election.
 
-
 [PAGE 224]
-208                                CHAPTER 7. MATHEMATICAL MODELS
+208  CHAPTER 7. MATHEMATICAL MODELS
 
-    In contrast, data-driven models are based on observed correlations between
+  In contrast, data-driven models are based on observed correlations between
 input parameters and outcome variables. The same basic model might be used
-to predict tomorrow’s weather or the price of a given stock, differing only on the
+to predic  omorrow’s weather or the price of a given stock, differing only on the
 data it was trained on. Machine learning methods make it possible to build an
 effective model on a domain one knows nothing about, provided we are given a
 good enough training set.
-    Because this is a book on data science, you might infer that my heart lies
-more on the side of data-driven models. But this isn’t really true. Data science is
+  Because this is a book on data science, you might infer that my heart lies
+more on the side of data-driven models. Bu  his isn’t really true. Data science is
 also about science, and things that happen for understandable reasons. Models
 which ignore this are doomed to fail embarrassingly in certain circumstances.
-    There is an alternate way to frame this discussion, however. Ad hoc models
+  There is an alternate way to frame this discussion, however. Ad hoc models
 are built using domain-specific knowledge to guide their structure and design.
-These tend to be brittle in response to changing conditions, and difficult to
+These tend to be brittle in response to changing conditions, and difficul  o
 apply to new tasks. In contrast, machine learning models for classification
 and regression are general, because they employ no problem-specific ideas, only
-specific data. Retrain the models on fresh data, and they adapt to changing
+specific data. Retrain the models on fresh data, and they adap  o changing
 conditions. Train them on a different data set, and they can do something
 completely different. By this rubric, general models sound much better than ad
 hoc ones.
-    The truth is that the best models are a mixture of both theory and data. It
-is important to understand your domain as deeply as possible, while using the
+  The truth is tha  he best models are a mixture of both theory and data. It
+is importan  o understand your domain as deeply as possible, while using the
 best data you can in order to fit and evaluate your models.
 
 
-7.2.4      Stochastic vs. Deterministic Models
+7.2.4  Stochastic vs. Deterministic Models
 Demanding a single deterministic “prediction” from a model can be a fool’s
 errand. The world is a complex place of many realities, with events that gener-
 ally would not unfold in exactly the same way if time could be run over again.
 Good forecasting models incorporate such thinking, and produce probability
 distributions over all possible events.
-    Stochastic is a fancy word meaning “randomly determined.” Techniques
+  Stochastic is a fancy word meaning “randomly determined.” Techniques
 that explicitly build some notion of probability into the model include logistic
-regression and Monte Carlo simulation. It is important that your model observe
+regression and Monte Carlo simulation. It is importan  hat your model observe
 the basic properties of probabilities, including:
 
-      • Each probability is a value between 0 and 1: Scores that are not con-
-        strained to be in this range do not directly estimate probabilities. The
-        solution is often to put the values through a logit function (see Section
-        4.4.1) to turn them into probabilities in a principled way.
+  • Each probability is a value between 0 and 1: Scores that are not con-
+  strained to be in this range do not directly estimate probabilities. The
+  solution is often to pu  he values through a logit function (see Section
+  4.4.1) to turn them into probabilities in a principled way.
 
-      • That they must sum to 1: Independently generating values between 0
-        and 1 does not mean that they together add up to a unit probability, over
-        the full event space. The solution here is to scale these values so that
-        they do, by dividing each by the partition function. See Section 9.7.4.
-        Alternately, rethink your model to understand why they didn’t add up in
-        the first place.
+  • Tha  hey must sum to 1: Independently generating values between 0
+  and 1 does not mean tha  hey together add up to a unit probability, over
+  he full event space. The solution here is to scale these values so that
+  hey do, by dividing each by the partition function. See Section 9.7.4.
+  Alternately, rethink your model to understand why they didn’t add up in
+  he first place.

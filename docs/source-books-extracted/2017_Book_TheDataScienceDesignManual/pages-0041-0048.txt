@@ -1,361 +1,354 @@
 [PAGE 41]
-1.9. EXERCISES                                                                      23
+1.9. EXERCISES  23
 
-    The potential of ride-sharing systems in New York was studied by Santi et.
+  The potential of ride-sharing systems in New York was studied by Santi et.
 al. [SRS+ 14], who showed that almost 95% of the trips could have been shared
 with no more than five minutes delay per trip.
-    The Lydia system for sentiment analysis is described in [GSS07]. Methods
+  The Lydia system for sentiment analysis is described in [GSS07]. Methods
 to identify changes in word meaning through analysis of historical text corpora
 like Google Ngram are reported in [KARPS15].
 
 
-1.9      Exercises
+1.9  Exercises
 Identifying Data Sets
- 1-1. [3] Identify where interesting data sets relevant to the following domains can be
-      found on the web:
-       (a) Books.
-       (b) Horse racing.
-       (c) Stock prices.
-       (d) Risks of diseases.
-       (e) Colleges and universities.
-       (f) Crime rates.
-       (g) Bird watching.
-      For each of these data sources, explain what you must do to turn this data into
-      a usable format on your computer for analysis.
+ 1-1. [3] Identify where interesting data sets relevan  o the following domains can be
+  found on the web:
+  (a) Books.
+  (b) Horse racing.
+  (c) Stock prices.
+  (d) Risks of diseases.
+  (e) Colleges and universities.
+  (f) Crime rates.
+  (g) Bird watching.
+  For each of these data sources, explain what you must do to turn this data into
+  a usable format on your computer for analysis.
  1-2. [3] Propose relevant data sources for the following The Quant Shop prediction
-      challenges. Distinguish between sources of data that you are sure somebody must
-      have, and those where the data is clearly available to you.
-       (a) Miss Universe.
-       (b) Movie gross.
-       (c) Baby weight.
-       (d) Art auction price.
-       (e) White Christmas.
-       (f) Football champions.
-       (g) Ghoul pool.
-       (h) Gold/oil prices.
+  challenges. Distinguish between sources of data that you are sure somebody must
+  have, and those where the data is clearly available to you.
+  (a) Miss Universe.
+  (b) Movie gross.
+  (c) Baby weight.
+  (d) Art auction price.
+  (e) White Christmas.
+  (f) Football champions.
+  (g) Ghoul pool.
+  (h) Gold/oil prices.
  1-3. [3] Visit http://data.gov, and identify five data sets that sound interesting to
-      you. For each write a brief description, and propose three interesting things you
-      might do with them.
+  you. For each write a brief description, and propose three interesting things you
+  might do with them.
 
 Asking Questions
  1-4. [3] For each of the following data sources, propose three interesting questions
-      you can answer by analyzing them:
+  you can answer by analyzing them:
 
-       (a) Credit card billing data.
-
+  (a) Credit card billing data.
 
 [PAGE 42]
-24                                   CHAPTER 1. WHAT IS DATA SCIENCE?
+24  CHAPTER 1. WHAT IS DATA SCIENCE?
 
-       (b) Click data from http://www.Amazon.com.
-       (c) White Pages residential/commercial telephone directory.
+  (b) Click data from http://www.Amazon.com.
+  (c) White Pages residential/commercial telephone directory.
 
  1-5. [5] Visit Entrez, the National Center for Biotechnology Information (NCBI)
-      portal. Investigate what data sources are available, particularly the Pubmed
-      and Genome resources. Propose three interesting projects to explore with each
-      of them.
- 1-6. [5] You would like to conduct an experiment to establish whether your friends
-      prefer the taste of regular Coke or Diet Coke. Briefly outline a design for such
-      a study.
- 1-7. [5] You would like to conduct an experiment to see whether students learn better
-      if they study without any music, with instrumental music, or with songs that
-      have lyrics. Briefly outline the design for such a study.
+  portal. Investigate what data sources are available, particularly the Pubmed
+  and Genome resources. Propose three interesting projects to explore with each
+  of them.
+ 1-6. [5] You would like to conduct an experimen  o establish whether your friends
+  prefer the taste of regular Coke or Diet Coke. Briefly outline a design for such
+  a study.
+ 1-7. [5] You would like to conduct an experimen  o see whether students learn better
+  if they study without any music, with instrumental music, or with songs that
+  have lyrics. Briefly outline the design for such a study.
  1-8. [5] Traditional polling operations like Gallup use a procedure called random digit
-      dialing, which dials random strings of digits instead of picking phone numbers
-      from the phone book. Suggest why such polls are conducted using random digit
-      dialing.
+  dialing, which dials random strings of digits instead of picking phone numbers
+  from the phone book. Suggest why such polls are conducted using random digit
+  dialing.
 
 Implementation Projects
  1-9. [5] Write a program to scrape the best-seller rank for a book on Amazon.com.
-      Use this to plot the rank of all of Skiena’s books over time. Which one of these
-      books should be the next item that you purchase? Do you have friends for whom
-      they would make a welcome and appropriate gift? :-)
+  Use this to plo  he rank of all of Skiena’s books over time. Which one of these
+  books should be the next item that you purchase? Do you have friends for whom
+  hey would make a welcome and appropriate gift? :-)
 1-10. [5] For your favorite sport (baseball, football, basketball, cricket, or soccer)
-      identify a data set with the historical statistical records for all major partici-
-      pants. Devise and implement a ranking system to identify the best player at
-      each position.
+  identify a data set with the historical statistical records for all major partici-
+  pants. Devise and implement a ranking system to identify the best player at
+  each position.
 
 Interview Questions
 1-11. [3] For each of the following questions: (1) produce a quick guess based only on
-      your understanding of the world, and then (2) use Google to find supportable
-      numbers to produce a more principled estimate from. How much did your two
-      estimates differ by?
-       (a) How many piano tuners are there in the entire world?
-       (b) How much does the ice in a hockey rink weigh?
-       (c) How many gas stations are there in the United States?
-       (d) How many people fly in and out of LaGuardia Airport every day?
-       (e) How many gallons of ice cream are sold in the United States each year?
-       (f) How many basketballs are purchased by the National Basketball Associa-
-           tion (NBA) each year?
-       (g) How many fish are there in all the world’s oceans?
-       (h) How many people are flying in the air right now, all over the world?
-        (i) How many ping-pong balls can fit in a large commercial jet?
-        (j) How many miles of paved road are there in your favorite country?
-
+  your understanding of the world, and then (2) use Google to find supportable
+  numbers to produce a more principled estimate from. How much did your two
+  estimates differ by?
+  (a) How many piano tuners are there in the entire world?
+  (b) How much does the ice in a hockey rink weigh?
+  (c) How many gas stations are there in the United States?
+  (d) How many people fly in and out of LaGuardia Airport every day?
+  (e) How many gallons of ice cream are sold in the United States each year?
+  (f) How many basketballs are purchased by the National Basketball Associa-
+  ion (NBA) each year?
+  (g) How many fish are there in all the world’s oceans?
+  (h) How many people are flying in the air right now, all over the world?
+  (i) How many ping-pong balls can fit in a large commercial jet?
+  (j) How many miles of paved road are there in your favorite country?
 
 [PAGE 43]
-1.9. EXERCISES                                                                       25
+1.9. EXERCISES  25
 
-       (k) How many dollar bills are sitting in the wallets of all people at Stony Brook
-           University?
-       (l) How many gallons of gasoline does a typical gas station sell per day?
-      (m) How many words are there in this book?
-       (n) How many cats live in New York city?
-       (o) How much would it cost to fill a typical car’s gas tank with Starbuck’s
-           coffee?
-       (p) How much tea is there in China?
-       (q) How many checking accounts are there in the United States?
+  (k) How many dollar bills are sitting in the wallets of all people at Stony Brook
+  University?
+  (l) How many gallons of gasoline does a typical gas station sell per day?
+  (m) How many words are there in this book?
+  (n) How many cats live in New York city?
+  (o) How much would it cos  o fill a typical car’s gas tank with Starbuck’s
+  coffee?
+  (p) How much tea is there in China?
+  (q) How many checking accounts are there in the United States?
 1-12. [3] What is the difference between regression and classification?
 1-13. [8] How would you build a data-driven recommendation system? What are the
-      limitations of this approach?
+  limitations of this approach?
 1-14. [3] How did you become interested in data science?
 1-15. [3] Do you think data science is an art or a science?
 
 Kaggle Challenges
 1-16. Who survived the shipwreck of the Titanic?
-      https://www.kaggle.com/c/titanic
+  https://www.kaggle.com/c/titanic
 1-17. Where is a particular taxi cab going?
-      https://www.kaggle.com/c/pkdd-15-predict-taxi-service-trajectory-i
+  https://www.kaggle.com/c/pkdd-15-predict-taxi-service-trajectory-i
 1-18. How long will a given taxi trip take?
-      https://www.kaggle.com/c/pkdd-15-taxi-trip-time-prediction-ii
-
+  https://www.kaggle.com/c/pkdd-15-taxi-trip-time-prediction-ii
 
 [PAGE 44]
 Chapter 2
 
 Mathematical Preliminaries
 
-      A data scientist is someone who knows more statistics than a com-
-      puter scientist and more computer science than a statistician.
-                                              – Josh Blumenstock
+  A data scientist is someone who knows more statistics than a com-
+  puter scientist and more computer science than a statistician.
+  – Josh Blumenstock
 
 
 You must walk before you can run. Similarly, there is a certain level of mathe-
 matical maturity which is necessary before you should be trusted to do anything
 meaningful with numerical data.
-    In writing this book, I have assumed that the reader has had some degree
+  In writing this book, I have assumed tha  he reader has had some degree
 of exposure to probability and statistics, linear algebra, and continuous math-
-ematics. I have also assumed that they have probably forgotten most of it, or
+ematics. I have also assumed tha  hey have probably forgotten most of it, or
 perhaps didn’t always see the forest (why things are important, and how to use
 them) for the trees (all the details of definitions, proofs, and operations).
-    This chapter will try to refresh your understanding of certain basic math-
+  This chapter will try to refresh your understanding of certain basic math-
 ematical concepts. Follow along with me, and pull out your old textbooks if
 necessary for future reference. Deeper concepts will be introduced later in the
 book when we need them.
 
 
-2.1       Probability
-Probability theory provides a formal framework for reasoning about the likeli-
+2.1  Probability
+Probability theory provides a formal framework for reasoning abou  he likeli-
 hood of events. Because it is a formal discipline, there are a thicket of associated
 definitions to instantiate exactly what we are reasoning about:
 
-    • An experiment is a procedure which yields one of a set of possible out-
-      comes. As our ongoing example, consider the experiment of tossing two
-      six-sided dice, one red and one blue, with each face baring a distinct inte-
-      ger {1, . . . , 6}.
+  • An experiment is a procedure which yields one of a set of possible out-
+  comes. As our ongoing example, consider the experiment of tossing two
+  six-sided dice, one red and one blue, with each face baring a distinct inte-
+  ger {1, . . . , 6}.
 
-    • A sample space S is the set of possible outcomes of an experiment. In our
+  • A sample space S is the set of possible outcomes of an experiment. In our
 
-                                              27
+  27
 © The Author(s) 2017
 S.S. Skiena, The Data Science Design Manual,
 Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_2
 
-
 [PAGE 45]
-28                              CHAPTER 2. MATHEMATICAL PRELIMINARIES
+28  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
-       dice example, there are 36 possible outcomes, namely
-       S = {(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6),
-              (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
-              (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)}.
+  dice example, there are 36 possible outcomes, namely
+  S = {(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6),
+  (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
+  (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)}.
 
 
 
-     • An event E is a specified subset of the outcomes of an experiment. The
-       event that the sum of the dice equals 7 or 11 (the conditions to win at
-       craps on the first roll) is the subset
-                   E = {(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1), (5, 6), (6, 5)}.
+  • An event E is a specified subset of the outcomes of an experiment. The
+  even  ha  he sum of the dice equals 7 or 11 (the conditions to win at
+  craps on the first roll) is the subset
+  E = {(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1), (5, 6), (6, 5)}.
 
-     • The probability of an outcome s, denoted p(s) is a number with the two
-       properties:
-          – For each outcome s in sample space S, 0 ≤ p(s) ≤ 1.
-                                                                 P
-          – The sum of probabilities of all outcomes adds to one: s∈S p(s) = 1.
-       If we assume two distinct fair dice, the probability p(s) = (1/6) × (1/6) =
-       1/36 for all outcomes s ∈ S.
-     • The probability of an event E is the sum of the probabilities of the out-
-       comes of the experiment. Thus
-                                           X
-                                   p(E) =     p(s).
-                                                         s∈E
+  • The probability of an outcome s, denoted p(s) is a number with the two
+  properties:
+  – For each outcome s in sample space S, 0 ≤ p(s) ≤ 1.
+  P
+  – The sum of probabilities of all outcomes adds to one: s∈S p(s) = 1.
+  If we assume two distinct fair dice, the probability p(s) = (1/6) × (1/6) =
+  1/36 for all outcomes s ∈ S.
+  • The probability of an event E is the sum of the probabilities of the out-
+  comes of the experiment. Thus
+  X
+  p(E) =  p(s).
+  s∈E
 
-       An alternate formulation is in terms of the complement of the event Ē,
-       the case when E does not occur. Then
-                                             P (E) = 1 − P (Ē).
-       This is useful, because often it is easier to analyze P (Ē) than P (E) di-
-       rectly.
-     • A random variable V is a numerical function on the outcomes of a proba-
-       bility space. The function “sum the values of two dice” (V ((a, b)) = a + b)
-       produces an integer result between 2 and 12. This implies a probabil-
-       ity distribution of the values of the random variable. The probability
-       P (V (s) = 7) = 1/6, as previously shown, while P (V (s) = 12) = 1/36.
-     • The expected value of a random variable V defined on a sample space S,
-       E(V ) is defined                 X
-                                E(V ) =    p(s) · V (s).
-                                                     s∈S
+  An alternate formulation is in terms of the complement of the event Ē,
+  he case when E does not occur. Then
+  P (E) = 1 − P (Ē).
+  This is useful, because often it is easier to analyze P (Ē) than P (E) di-
+  rectly.
+  • A random variable V is a numerical function on the outcomes of a proba-
+  bility space. The function “sum the values of two dice” (V ((a, b)) = a + b)
+  produces an integer result between 2 and 12. This implies a probabil-
+  ity distribution of the values of the random variable. The probability
+  P (V (s) = 7) = 1/6, as previously shown, while P (V (s) = 12) = 1/36.
+  • The expected value of a random variable V defined on a sample space S,
+  E(V ) is defined  X
+  E(V ) =  p(s) · V (s).
+  s∈S
 
-    All this you have presumably seen before. But it provides the language we
+  All this you have presumably seen before. But it provides the language we
 will use to connect between probability and statistics. The data we see usually
 comes from measuring properties of observed events. The theory of probability
 and statistics provides the tools to analyze this data.
 
-
 [PAGE 46]
-2.1. PROBABILITY                                                               29
+2.1. PROBABILITY  29
 
-2.1.1    Probability vs. Statistics
+2.1.1  Probability vs. Statistics
 Probability and statistics are related areas of mathematics which concern them-
 selves with analyzing the relative frequency of events. Still, there are funda-
 mental differences in the way they see the world:
 
-   • Probability deals with predicting the likelihood of future events, while
-     statistics involves the analysis of the frequency of past events.
+  • Probability deals with predicting the likelihood of future events, while
+  statistics involves the analysis of the frequency of past events.
 
-   • Probability is primarily a theoretical branch of mathematics, which studies
-     the consequences of mathematical definitions. Statistics is primarily an
-     applied branch of mathematics, which tries to make sense of observations
-     in the real world.
+  • Probability is primarily a theoretical branch of mathematics, which studies
+  he consequences of mathematical definitions. Statistics is primarily an
+  applied branch of mathematics, which tries to make sense of observations
+  in the real world.
 
-    Both subjects are important, relevant, and useful. But they are different, and
+  Both subjects are important, relevant, and useful. Bu  hey are different, and
 understanding the distinction is crucial in properly interpreting the relevance
 of mathematical evidence. Many a gambler has gone to a cold and lonely grave
 for failing to make the proper distinction between probability and statistics.
-    This distinction will perhaps become clearer if we trace the thought process
+  This distinction will perhaps become clearer if we trace the thought process
 of a mathematician encountering her first craps game:
 
-   • If this mathematician were a probabilist, she would see the dice and think
-     “Six-sided dice? Each side of the dice is presumably equally likely to land
-     face up. Now assuming that each face comes up with probability 1/6, I
-     can figure out what my chances are of crapping out.”
+  • If this mathematician were a probabilist, she would see the dice and think
+  “Six-sided dice? Each side of the dice is presumably equally likely to land
+  face up. Now assuming that each face comes up with probability 1/6, I
+  can figure out what my chances are of crapping out.”
 
-   • If instead a statistician wandered by, she would see the dice and think
-     “How do I know that they are not loaded? I’ll watch a while, and keep
-     track of how often each number comes up. Then I can decide if my ob-
-     servations are consistent with the assumption of equal-probability faces.
-     Once I’m confident enough that the dice are fair, I’ll call a probabilist to
-     tell me how to bet.”
+  • If instead a statistician wandered by, she would see the dice and think
+  “How do I know tha  hey are not loaded? I’ll watch a while, and keep
+  rack of how often each number comes up. Then I can decide if my ob-
+  servations are consistent with the assumption of equal-probability faces.
+  Once I’m confident enough tha  he dice are fair, I’ll call a probabilis  o
+  ell me how to bet.”
 
-    In summary, probability theory enables us to find the consequences of a
-given ideal world, while statistical theory enables us to measure the extent to
-which our world is ideal. This constant tension between theory and practice is
+  In summary, probability theory enables us to find the consequences of a
+given ideal world, while statistical theory enables us to measure the exten  o
+which our world is ideal. This constan  ension between theory and practice is
 why statisticians prove to be a tortured group of individuals compared with the
 happy-go-lucky probabilists.
-    Modern probability theory first emerged from the dice tables of France in
+  Modern probability theory first emerged from the dice tables of France in
 1654. Chevalier de Méré, a French nobleman, wondered whether the player or
 the house had the advantage in a particular betting game.1 In the basic version,
 the player rolls four dice, and wins provided none of them are a 6. The house
 collects on the even money bet if at least one 6 appears.
-    De Méré brought this problem to the attention of the French mathematicians
+  De Méré brough  his problem to the attention of the French mathematicians
 Blaise Pascal and Pierre de Fermat, most famous as the source of Fermat’s Last
-Theorem. Together, these men worked out the basics of probability theory,
+Theorem. Together, these men worked ou  he basics of probability theory,
   1 He really shouldn’t have wondered. The house always has the advantage.
 
-
 [PAGE 47]
-30                            CHAPTER 2. MATHEMATICAL PRELIMINARIES
+30  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
-     S                           S                                    S
-
-
-            A                                                                 A        B
+  S  S  S
 
 
+  A  A  B
 
 
-           A                             A\B                                  A[B
+
+
+  A  A\B  A[B
 Figure 2.1: Venn diagrams illustrating set difference (left), intersection (middle),
 and union (right).
 
 
-along the way establishing that the house wins this dice game with probability
+along the way establishing tha  he house wins this dice game with probability
 p = 1 − (5/6)4 ≈ 0.517, where the probability p = 0.5 would denote a fair game
 where the house wins exactly half the time.
 
-2.1.2      Compound Events and Independence
+2.1.2  Compound Events and Independence
 We will be interested in complex events computed from simpler events A and B
 on the same set of outcomes. Perhaps event A is that at least one of two dice
 be an even number, while event B denotes rolling a total of either 7 or 11. Note
-that there exist certain outcomes of A which are not outcomes of B, specifically
+tha  here exist certain outcomes of A which are not outcomes of B, specifically
 
-     A − B = {(1, 2), (1, 4), (2, 1), (2, 2), (2, 3), (2, 4), (2, 6), (3, 2), (3, 6), (4, 1),
-                  (4, 2), (4, 4), (4, 5), (4, 6), (5, 4), (6, 2), (6, 3), (6, 4), (6, 6)}.
+  A − B = {(1, 2), (1, 4), (2, 1), (2, 2), (2, 3), (2, 4), (2, 6), (3, 2), (3, 6), (4, 1),
+  (4, 2), (4, 4), (4, 5), (4, 6), (5, 4), (6, 2), (6, 3), (6, 4), (6, 6)}.
 
 This is the set difference operation. Observe that here B − A = {}, because
 every pair adding to 7 or 11 must contain one odd and one even number.
-    The outcomes in common between both events A and B are called the in-
+  The outcomes in common between both events A and B are called the in-
 tersection, denoted A ∩ B. This can be written as
 
-                                     A ∩ B = A − (S − B).
+  A ∩ B = A − (S − B).
 
 Outcomes which appear in either A or B are called the union, denoted A ∪ B.
 With the complement operation Ā = S −A, we get a rich language for combining
 events, shown in Figure 2.1. We can readily compute the probability of any of
 these sets by summing the probabilities of the outcomes in the defined sets.
-   The events A and B are independent if and only if
+  The events A and B are independent if and only if
 
-                                 P (A ∩ B) = P (A) × P (B).
+  P (A ∩ B) = P (A) × P (B).
 
-This means that there is no special structure of outcomes shared between events
+This means tha  here is no special structure of outcomes shared between events
 A and B. Assuming that half of the students in my class are female, and half
-the students in my class are above average, we would expect that a quarter of
+the students in my class are above average, we would expec  hat a quarter of
 my students are both female and above average if the events are independent.
 
-
 [PAGE 48]
-2.1. PROBABILITY                                                                31
+2.1. PROBABILITY  31
 
-   Probability theorists love independent events, because it simplifies their cal-
+  Probability theorists love independent events, because it simplifies their cal-
 culations. But data scientists generally don’t. When building models to predict
 the likelihood of some future event B, given knowledge of some previous event
 A, we want as strong a dependence of B on A as possible.
-   Suppose I always use an umbrella if and only if it is raining. Assume that
+  Suppose I always use an umbrella if and only if it is raining. Assume that
 the probability it is raining here (event B) is, say, p = 1/5. This implies the
 probability that I am carrying my umbrella (event A) is q = 1/5. But even
 more, if you know the state of the rain you know exactly whether I have my
 umbrella. These two events are perfectly correlated.
-   By contrast, suppose the events were independent. Then
-                              P (A ∩ B)   P (A)P (B)
-                  P (A|B) =             =            = P (A)
-                                P (B)        P (B)
+  By contrast, suppose the events were independent. Then
+  P (A ∩ B)  P (A)P (B)
+  P (A|B) =  =  = P (A)
+  P (B)  P (B)
 and whether it is raining has absolutely no impact on whether I carry my pro-
 tective gear.
-    Correlations are the driving force behind predictive models, so we will discuss
-how to measure them and what they mean in Section 2.3.
+  Correlations are the driving force behind predictive models, so we will discuss
+how to measure them and wha  hey mean in Section 2.3.
 
-2.1.3    Conditional Probability
+2.1.3  Conditional Probability
 When two events are correlated, there is a dependency between them which
 makes calculations more difficult. The conditional probability of A given B,
 P (A|B) is defined:
-                                        P (A ∩ B)
-                              P (A|B) =
-                                           P (B)
-   Recall the dice rolling events from Section 2.1.2, namely:
-   • Event A is that at least one of two dice be an even number.
-   • Event B is the sum of the two dice is either a 7 or an 11.
-    Observe that P (A|B) = 1, because any roll summing to an odd value must
+  P (A ∩ B)
+  P (A|B) =
+  P (B)
+  Recall the dice rolling events from Section 2.1.2, namely:
+  • Event A is that at least one of two dice be an even number.
+  • Event B is the sum of the two dice is either a 7 or an 11.
+  Observe that P (A|B) = 1, because any roll summing to an odd value must
 consist of one even and one odd number. Thus A ∩ B = B, analogous to the
 umbrella case above. For P (B|A), note that P (A ∩ B) = 9/36 and P (A) =
 25/36, so P (B|A) = 9/25.
-    Conditional probability will be important to us, because we are interested in
+  Conditional probability will be importan  o us, because we are interested in
 the likelihood of an event A (perhaps that a particular piece of email is spam)
 as a function of some evidence B (perhaps the distribution of words within the
 document). Classification problems generally reduce to computing conditional
 probabilities, in one way or another.
-    Our primary tool to compute conditional probabilities will be Bayes theorem,
+  Our primary tool to compute conditional probabilities will be Bayes theorem,
 which reverses the direction of the dependencies:
-                                        P (A|B)P (B)
-                            P (B|A) =
-                                            P (A)
+  P (A|B)P (B)
+  P (B|A) =
+  P (A)
 Often it proves easier to compute probabilities in one direction than another, as
 in this problem. By Bayes theorem P (B|A) = (1·9/36)/(25/36) = 9/25, exactly

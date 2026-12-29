@@ -1,6 +1,6 @@
 [PAGE 185]
 From a mathematical perspective, you can express the representation process in
-machine learning using the equivalent term mapping. Mapping happens when you
+machine learning using the equivalen  erm mapping. Mapping happens when you
 discover the construction of a function by observing its outputs. A successful
 mapping in machine learning is similar to a child internalizing the idea of an
 object. She understands the abstract rules derived from the facts of the world in
@@ -11,34 +11,34 @@ Such a representation (abstract rules derived from real-world facts) is possible
 because the learning algorithm has many internal parameters (constituted of vec-
 tors and matrices of values), which equate to the algorithm’s memory for ideas
 that are suitable for its mapping activity that connects features to response
-classes. The dimensions and type of internal parameters delimit the kind of target
+classes. The dimensions and type of internal parameters delimi  he kind of target
 functions that an algorithm can learn. An optimization engine in the algorithm
-changes parameters from their initial values during learning to represent the tar-
+changes parameters from their initial values during learning to represen  he tar-
 get’s hidden function.
 
 During optimization, the algorithm searches among the possible variants of its
 parameter combinations in order to find the best one that allows the correct
 mapping between the features and classes during training. This process evaluates
-many potential candidate target functions from among those that the learning
-algorithm can guess. The set of all the potential functions that the learning algo-
+many potential candidate target functions from among those tha  he learning
+algorithm can guess. The set of all the potential functions tha  he learning algo-
 rithm can figure out is called the hypothesis space. You can call the resulting clas-
 sifier with all its set parameters a hypothesis, a way in machine learning to say that
 the algorithm has set parameters to replicate the target function and is now ready
 to work out correct classifications (a fact demonstrated later).
 
 The hypothesis space must contain all the parameter variants of all the machine
-learning algorithms that you want to try to map to an unknown function when
+learning algorithms that you wan  o try to map to an unknown function when
 solving a classification problem. Different algorithms can have different hypoth-
-esis spaces. What really matters is that the hypothesis space contains the target
+esis spaces. What really matters is tha  he hypothesis space contains the target
 function (or its approximation, which is a different but similar function).
 
-You can imagine this phase as the time when a child, in an effort to figure out her
+You can imagine this phase as the time when a child, in an effor  o figure out her
 own idea of a tree, experiments with many different creative ideas by assembling
 her own knowledge and experiences (an analogy for the given features). Natu-
 rally, the parents are involved in this phase, and they provide relevant environ-
 mental inputs. In machine learning, someone has to provide the right learning
 algorithms, supply some nonlearnable parameters (called hyper-parameters),
-choose a set of examples to learn from, and select the features that accompany the
+choose a set of examples to learn from, and selec  he features that accompany the
 examples. Just as a child can’t always learn to distinguish between right and
 wrong if left alone in the world, so machine learning algorithms need human
 beings to learn successfully.
@@ -46,334 +46,327 @@ beings to learn successfully.
 
 
 
-                                 CHAPTER 10 Descending the Right Curve            171
-
+  CHAPTER 10 Descending the Right Curve  171
 
 [PAGE 186]
-                      Even after completing the learning process, a machine learning classifier often
-                      can’t univocally map the examples to the target classification function because
-                      many false and erroneous mappings are also possible, as shown in Figure 10-1. In
-                      many cases, the algorithm lacks enough data points to discover the right function.
-                      Noise mixed with the data can also cause problems, as shown in Figure 10-2.
+Even after completing the learning process, a machine learning classifier often
+  can’t univocally map the examples to the target classification function because
+  many false and erroneous mappings are also possible, as shown in Figure 10-1. In
+  many cases, the algorithm lacks enough data points to discover the right function.
+  Noise mixed with the data can also cause problems, as shown in Figure 10-2.
 
 
 
 
-      FIGURE 10-1:
+  FIGURE 10-1:
 A lack of evidence
  makes it hard to
   map back to the
-   target function.
+  arget function.
 
 
 
 
-      FIGURE 10-2:
+  FIGURE 10-2:
  Noise can cause
   mismatches in
  the data points.
 
 
 
-                      Noise in real-world data is the norm. Many extraneous factors and errors that
-                      occur when recording data distort the values of the features. A good machine
-                      learning algorithm should distinguish the signals that can map back to the target
-                      function from extraneous noise.
+  Noise in real-world data is the norm. Many extraneous factors and errors that
+  occur when recording data distor  he values of the features. A good machine
+  learning algorithm should distinguish the signals that can map back to the target
+  function from extraneous noise.
 
 
 
 
-172      PART 3 Getting Started with the Math Basics
-
+172  PART 3 Getting Started with the Math Basics
 
 [PAGE 187]
 Exploring Cost Functions
-       The driving force behind optimization in machine learning is the response from a
-       function internal to the algorithm, called the cost function. You may see other terms
-       used in some contexts, such as loss function, objective function, scoring function, or
-       error function, but the cost function is an evaluation function that measures how
-       well the machine learning algorithm maps the target function that it’s striving
-       to guess. In addition, a cost function determines how well a machine learning
-       algorithm performs in a supervised prediction or an unsupervised optimization
-       problem.
+  The driving force behind optimization in machine learning is the response from a
+  function internal to the algorithm, called the cost function. You may see other terms
+  used in some contexts, such as loss function, objective function, scoring function, or
+  error function, bu  he cost function is an evaluation function that measures how
+  well the machine learning algorithm maps the target function that it’s striving
+  o guess. In addition, a cost function determines how well a machine learning
+  algorithm performs in a supervised prediction or an unsupervised optimization
+  problem.
 
-       The evaluation function works by comparing the algorithm predictions against
-       the actual outcome recorded from the real world. Comparing a prediction against
-       its real value using a cost function determines the algorithm’s error level. Because
-       it’s a mathematical formulation, the cost function expresses the error level in a
-       numerical form, thereby keeping errors low. The cost function transmits what is
-       actually important and meaningful for your purposes to the learning algorithm.
-       As a result, you must choose, or accurately define, the cost function based on an
-       understanding of the problem you want to solve or the level of achievement you
-       want to reach.
+  The evaluation function works by comparing the algorithm predictions against
+  he actual outcome recorded from the real world. Comparing a prediction against
+  its real value using a cost function determines the algorithm’s error level. Because
+  it’s a mathematical formulation, the cost function expresses the error level in a
+  numerical form, thereby keeping errors low. The cost function transmits what is
+  actually important and meaningful for your purposes to the learning algorithm.
+  As a result, you must choose, or accurately define, the cost function based on an
+  understanding of the problem you wan  o solve or the level of achievement you
+  wan  o reach.
 
-       As an example, when considering stock market forecasting, the cost function
-       expresses the importance of avoiding incorrect predictions. In this case, you want
-       to make money by avoiding big losses. In forecasting sales, the concern is differ-
-       ent because you need to reduce the error in common and frequent situations, not
-       in the rare and exceptional ones, so you use a different cost function.
+  As an example, when considering stock market forecasting, the cost function
+  expresses the importance of avoiding incorrect predictions. In this case, you want
+  o make money by avoiding big losses. In forecasting sales, the concern is differ-
+  ent because you need to reduce the error in common and frequent situations, not
+  in the rare and exceptional ones, so you use a different cost function.
 
-       When the problem is to predict who will likely become ill from a certain disease,
-       you prize algorithms that can score a high probability of singling out people who
-       have the same characteristics and actually did become ill later. Based on the sever-
-       ity of the illness, you may also prefer that the algorithm wrongly chooses some
-       people who don’t get ill after all rather than miss the people who actually do get ill.
+  When the problem is to predict who will likely become ill from a certain disease,
+  you prize algorithms that can score a high probability of singling out people who
+  have the same characteristics and actually did become ill later. Based on the sever-
+  ity of the illness, you may also prefer tha  he algorithm wrongly chooses some
+  people who don’t get ill after all rather than miss the people who actually do get ill.
 
-       The cost function is what truly drives the success of a machine learning applica-
-       tion. It’s as critical to the learning process as representation (the capability to
-       approximate certain mathematical functions) and optimization (how the machine
-       learning algorithms set their internal parameters). Most algorithms optimize
-       their own cost function, and you have little choice but to apply them as they are.
-       Some algorithms allow you to choose among a certain number of possible func-
-       tions, providing more flexibility. When an algorithm uses a cost function directly
-       in the optimization process, the cost function is used internally. Given that algo-
-       rithms are set to work with certain cost functions, the optimization objective may
-       differ from your desired objective. In such a case, you measure the results using
-
-
+  The cost function is wha  ruly drives the success of a machine learning applica-
+  ion. It’s as critical to the learning process as representation (the capability to
+  approximate certain mathematical functions) and optimization (how the machine
+  learning algorithms se  heir internal parameters). Most algorithms optimize
+  heir own cost function, and you have little choice bu  o apply them as they are.
+  Some algorithms allow you to choose among a certain number of possible func-
+  ions, providing more flexibility. When an algorithm uses a cost function directly
+  in the optimization process, the cost function is used internally. Given that algo-
+  rithms are se  o work with certain cost functions, the optimization objective may
+  differ from your desired objective. In such a case, you measure the results using
 
 
-                                        CHAPTER 10 Descending the Right Curve            173
 
+
+  CHAPTER 10 Descending the Right Curve  173
 
 [PAGE 188]
-               an external cost function that, for clarity of terminology, you call an error function
-               or loss function (if it has to be minimized) or a scoring function (if it has to be
-               maximized).
+an external cost function that, for clarity of terminology, you call an error function
+  or loss function (if it has to be minimized) or a scoring function (if it has to be
+  maximized).
 
-               With respect to your target, a good practice is to define the cost function that
-               works the best in solving your problem, and then to figure out which algorithms
-               work best in optimizing it to define the hypothesis space you want to test. When
-               you work with algorithms that don’t allow the cost function you want, you can
-               still indirectly influence their optimization process by fixing their hyper-parameters
-               and selecting your input features with respect to your cost function. Finally, when
-               you’ve gathered all the algorithm results, you evaluate them by using your chosen
-               cost function and then decide on the final hypothesis with the best result from
-               your chosen error function.
+  With respec  o your target, a good practice is to define the cost function that
+  works the best in solving your problem, and then to figure out which algorithms
+  work best in optimizing i  o define the hypothesis space you wan  o test. When
+  you work with algorithms that don’t allow the cost function you want, you can
+  still indirectly influence their optimization process by fixing their hyper-parameters
+  and selecting your input features with respec  o your cost function. Finally, when
+  you’ve gathered all the algorithm results, you evaluate them by using your chosen
+  cost function and then decide on the final hypothesis with the best result from
+  your chosen error function.
 
-               When an algorithm learns from data, the cost function guides the optimization
-               process by pointing out the changes in the internal parameters that are the most
-               beneficial for making better predictions. The optimization continues as the cost
-               function response improves iteration by iteration. When the response stalls or
-               worsens, it’s time to stop tweaking the algorithm’s parameters because the algo-
-               rithm isn’t likely to achieve better prediction results from there on. When the
-               algorithm works on new data and makes predictions, the cost function helps you
-               evaluate whether it’s working properly and is indeed effective.
+  When an algorithm learns from data, the cost function guides the optimization
+  process by pointing ou  he changes in the internal parameters that are the most
+  beneficial for making better predictions. The optimization continues as the cost
+  function response improves iteration by iteration. When the response stalls or
+  worsens, it’s time to stop tweaking the algorithm’s parameters because the algo-
+  rithm isn’t likely to achieve better prediction results from there on. When the
+  algorithm works on new data and makes predictions, the cost function helps you
+  evaluate whether it’s working properly and is indeed effective.
 
-               Deciding on the cost function is an underrated activity in machine learning. It’s a
-               fundamental task because it determines how the algorithm behaves after learning
-               and how it handles the problem you want to solve. Never rely on default options,
-               but always ask yourself what you want to achieve using machine learning and
-               check what cost function can best represent the achievement.
+  Deciding on the cost function is an underrated activity in machine learning. It’s a
+  fundamental task because it determines how the algorithm behaves after learning
+  and how it handles the problem you wan  o solve. Never rely on default options,
+  but always ask yourself what you wan  o achieve using machine learning and
+  check what cost function can best represen  he achievement.
 
-               In Part 4, you find out about some machine learning algorithms, and in Part 5, you
-               see how to apply theory to real problems, introducing classification problems for
-               scoring text and sentiments. If you need to pick a cost function, machine learning
-               explanations and examples introduce a range of error functions for regression and
-               classification, comprising root mean squared errors, log loss, accuracy, precision,
-               recall, and area under the curve (AUC). (Don’t worry if these terms aren’t quite
-               clear right now; they’re explained in detail in Parts 4 and 5.)
+  In Part 4, you find out about some machine learning algorithms, and in Part 5, you
+  see how to apply theory to real problems, introducing classification problems for
+  scoring text and sentiments. If you need to pick a cost function, machine learning
+  explanations and examples introduce a range of error functions for regression and
+  classification, comprising root mean squared errors, log loss, accuracy, precision,
+  recall, and area under the curve (AUC). (Don’t worry if these terms aren’t quite
+  clear right now; they’re explained in detail in Parts 4 and 5.)
 
 
 
 
 Descending the Error Curve
-               The gradient descent algorithm offers a perfect example of how machine learning
-               works, and it sums up the concepts expressed so far in the book because you can
-               provide it with an intuitive image, not just a mathematical formulation. Moreover,
+  The gradient descent algorithm offers a perfect example of how machine learning
+  works, and it sums up the concepts expressed so far in the book because you can
+  provide it with an intuitive image, not just a mathematical formulation. Moreover,
 
 
 
-174   PART 3 Getting Started with the Math Basics
-
+174  PART 3 Getting Started with the Math Basics
 
 [PAGE 189]
-                     though it is just one of many possible methods, gradient descent is a widely used
-                     approach that’s applied to a series of machine learning algorithms presented in
-                     the book, such as linear models, neural networks, and gradient boosting machines.
+hough it is just one of many possible methods, gradient descent is a widely used
+  approach that’s applied to a series of machine learning algorithms presented in
+  he book, such as linear models, neural networks, and gradient boosting machines.
 
-                     Gradient descent works out a solution by starting from a random solution when
-                     given a set of parameters (a data matrix made of features and a response). It then
-                     proceeds in various iterations using the feedback from the cost function, thus
-                     changing its parameters with values that gradually improve the initial random
-                     solution and lower the error. Even though the optimization may take a large num-
-                     ber of iterations before reaching a good mapping, it relies on changes that improve
-                     the response cost function most (lower error) during each iteration. Figure 10-3
-                     shows an example of a complex optimization process with many local minima
-                     (the minimum points on the curve marked with letters) where the process can get
-                     stuck (it no longer continues after the deep minimum marked with an asterisk)
-                     and cannot continue its descent.
-
-
+  Gradient descent works out a solution by starting from a random solution when
+  given a set of parameters (a data matrix made of features and a response). I  hen
+  proceeds in various iterations using the feedback from the cost function, thus
+  changing its parameters with values that gradually improve the initial random
+  solution and lower the error. Even though the optimization may take a large num-
+  ber of iterations before reaching a good mapping, it relies on changes that improve
+  he response cost function most (lower error) during each iteration. Figure 10-3
+  shows an example of a complex optimization process with many local minima
+  (the minimum points on the curve marked with letters) where the process can get
+  stuck (it no longer continues after the deep minimum marked with an asterisk)
+  and cannot continue its descent.
 
 
-     FIGURE 10-3:
-     A plotting of
+
+
+  FIGURE 10-3:
+  A plotting of
   parameter data
-      against the
+  agains  he
 output of the cost
-        function.
+  function.
 
 
 
-                     You can visualize the optimization process as a walk in high mountains, with the
-                     parameters being the different paths to descend to the valley. A gradient descent
-                     optimization occurs at each step. At each iteration, the algorithm chooses the path
-                     that reduces error the most, regardless of the direction taken. The idea is that if
-                     steps aren’t too large (causing the alogorithm to jump over the target), always
-                     following the most downward direction will result in finding the lowest place.
-                     Unfortunately, this result doesn’t always occur because the algorithm can arrive at
-                     intermediate valleys, creating the illusion that it has reached the target. However,
-                     in most cases, gradient descent leads the machine learning algorithm to discover
-                     the right hypothesis for successfully mapping the problem. Figure 10-4 shows
-                     how a different starting point can make the difference. Starting point x1 ends
-                     toward a local minimum, whereas points x2 and x3 reach the global minimum.
+  You can visualize the optimization process as a walk in high mountains, with the
+  parameters being the different paths to descend to the valley. A gradient descent
+  optimization occurs at each step. At each iteration, the algorithm chooses the path
+  hat reduces error the most, regardless of the direction taken. The idea is that if
+  steps aren’  oo large (causing the alogorithm to jump over the target), always
+  following the most downward direction will result in finding the lowest place.
+  Unfortunately, this result doesn’t always occur because the algorithm can arrive at
+  intermediate valleys, creating the illusion that it has reached the target. However,
+  in most cases, gradient descent leads the machine learning algorithm to discover
+  he right hypothesis for successfully mapping the problem. Figure 10-4 shows
+  how a different starting point can make the difference. Starting point x1 ends
+  oward a local minimum, whereas points x2 and x3 reach the global minimum.
 
 
 
 
-                                                     CHAPTER 10 Descending the Right Curve          175
-
+  CHAPTER 10 Descending the Right Curve  175
 
 [PAGE 190]
-      FIGURE 10-4:
+FIGURE 10-4:
   Visualizing the
 effect of starting
-         point on
-        outcome.
+  point on
+  outcome.
 
 
 
-                     In an optimization process, you distinguish between different optimization out-
-                     comes. You can have a global minimum that’s truly the minimum error from the
-                     cost function, and you can have many local minima — solutions that seem to pro-
-                     duce the minimum error but actually don’t (the intermediate valleys where the
-                     algorithm gets stuck). As a remedy, given the optimization process’s random ini-
-                     tialization, running the optimization many times is good practice. This means
-                     trying different sequences of descending paths and not getting stuck in the same
-                     local minimum.
-
-
-
-
-                     MARKETING IN THE MOMENT
-                     WITH ROCKET FUEL
-                     Online machine learning is more common than you may think. The constant flow of
-                     information available on the Internet increases as the world becomes more digitized.
-                     One of the more interesting applications that feature online machine learning is Rocket
-                     Fuel (http://rocketfuel.com/), which provides a useful and unique programmatic
-                     trading platform.
-
-                     Programmatic trading involves buying large amounts of goods or services automatically
-                     based on a combination of machine-based transactions, algorithms, and data. When
-                     used for advertising, the sector in which Rocket Fuel operates, the object of program-
-                     matic trading is to align the selling side, represented by online publishers (websites on
-                     which the advertising is placed), to the buying side, represented by advertisers and
-                     advertising agencies. This approach helps advertising to reach people who are inter-
-                     ested in it (http://rocketfuel.com/programmatic-marketing-platform/).
+  In an optimization process, you distinguish between different optimization out-
+  comes. You can have a global minimum that’s truly the minimum error from the
+  cost function, and you can have many local minima — solutions that seem to pro-
+  duce the minimum error but actually don’t (the intermediate valleys where the
+  algorithm gets stuck). As a remedy, given the optimization process’s random ini-
+  ialization, running the optimization many times is good practice. This means
+  rying different sequences of descending paths and not getting stuck in the same
+  local minimum.
 
 
 
 
-176      PART 3 Getting Started with the Math Basics
+  MARKETING IN THE MOMENT
+  WITH ROCKET FUEL
+  Online machine learning is more common than you may think. The constant flow of
+  information available on the Internet increases as the world becomes more digitized.
+  One of the more interesting applications that feature online machine learning is Rocket
+  Fuel (http://rocketfuel.com/), which provides a useful and unique programmatic
+  rading platform.
 
+  Programmatic trading involves buying large amounts of goods or services automatically
+  based on a combination of machine-based transactions, algorithms, and data. When
+  used for advertising, the sector in which Rocket Fuel operates, the object of program-
+  matic trading is to align the selling side, represented by online publishers (websites on
+  which the advertising is placed), to the buying side, represented by advertisers and
+  advertising agencies. This approach helps advertising to reach people who are inter-
+  ested in it (http://rocketfuel.com/programmatic-marketing-platform/).
+
+
+
+
+176  PART 3 Getting Started with the Math Basics
 
 [PAGE 191]
-       Rocket Fuel relies on Real Time Bidding (RTB) platforms (see http://acuityads.com/
-       real-time-bidding/ and http://digiday.com/platforms/what-is-real-
-       time-bidding/) as a smart approach that uses machine learning to connect the dots.
-       Machine learning determines how best to match the audience of a website to a specific
-       piece of advertising.
+Rocket Fuel relies on Real Time Bidding (RTB) platforms (see http://acuityads.com/
+  real-time-bidding/ and http://digiday.com/platforms/what-is-real-
+  ime-bidding/) as a smart approach that uses machine learning to connec  he dots.
+  Machine learning determines how bes  o match the audience of a website to a specific
+  piece of advertising.
 
-       The machine learning part of this approach relies on linear and logistic regressions, as
-       well as neural networks trained with online learning (because information flow on the
-       web is continuous, and the advertising scenery is changeable). The algorithms deter-
-       mine whether a person will accept a particular piece of advertising based on the huge
-       amount of data that the person produces online, such as interests hinted at by website
-       behaviors and social networks (see http://www.pnas.org/content/110/15/5802.
-       full), site-provided social and demographic information, and e-commerce website
-       preferences and intentions. For instance, by using machine learning techniques, Rocket
-       Fuel can determine the right moment to offer a person information on a product or a
-       service (http://info.rocketfuel.com/marketing-in-the-moment), thus optimiz-
-       ing communication between companies and consumers without wasting efforts and
-       attention.
+  The machine learning part of this approach relies on linear and logistic regressions, as
+  well as neural networks trained with online learning (because information flow on the
+  web is continuous, and the advertising scenery is changeable). The algorithms deter-
+  mine whether a person will accept a particular piece of advertising based on the huge
+  amount of data tha  he person produces online, such as interests hinted at by website
+  behaviors and social networks (see http://www.pnas.org/content/110/15/5802.
+  full), site-provided social and demographic information, and e-commerce website
+  preferences and intentions. For instance, by using machine learning techniques, Rocket
+  Fuel can determine the right momen  o offer a person information on a product or a
+  service (http://info.rocketfuel.com/marketing-in-the-moment), thus optimiz-
+  ing communication between companies and consumers without wasting efforts and
+  attention.
 
 
 
 
 Updating by Mini-Batch and Online
-       Machine learning boils down to an optimization problem in which you look for a
-       global minimum given a certain cost function. Consequently, working out an opti-
-       mization using all the data available is clearly an advantage, because it allows
-       checking, iteration by iteration, to determine the amount of minimization with
-       respect to all the data. That’s the reason that most machine learning algorithms
-       prefer to use all data available, and they want it accessible inside the computer
-       memory.
+  Machine learning boils down to an optimization problem in which you look for a
+  global minimum given a certain cost function. Consequently, working out an opti-
+  mization using all the data available is clearly an advantage, because it allows
+  checking, iteration by iteration, to determine the amount of minimization with
+  respec  o all the data. That’s the reason that most machine learning algorithms
+  prefer to use all data available, and they want it accessible inside the computer
+  memory.
 
-       Learning techniques based on statistical algorithms use calculus and matrix alge-
-       bra, and they need all data in memory. Simpler algorithms, such as those based on
-       a step-by-step search of the next best solution by proceeding iteration by itera-
-       tion through partial solution (such as the gradient descent discussed in the previ-
-       ous section), can gain an advantage when developing a hypothesis based on all
-       data because they can catch weaker signals on the spot and avoid being fooled by
-       noise in data.
+  Learning techniques based on statistical algorithms use calculus and matrix alge-
+  bra, and they need all data in memory. Simpler algorithms, such as those based on
+  a step-by-step search of the next best solution by proceeding iteration by itera-
+  ion through partial solution (such as the gradient descent discussed in the previ-
+  ous section), can gain an advantage when developing a hypothesis based on all
+  data because they can catch weaker signals on the spot and avoid being fooled by
+  noise in data.
 
-       When operating with data within the limits of the computer’s memory (assuming
-       about 4GB or 8GB ), you’re working in core memory. You can solve most machine
-       learning problems using this approach. Algorithms that work with core memory
-       are called batch algorithms because, as in a factory where machines process single
-
-
+  When operating with data within the limits of the computer’s memory (assuming
+  about 4GB or 8GB ), you’re working in core memory. You can solve most machine
+  learning problems using this approach. Algorithms that work with core memory
+  are called batch algorithms because, as in a factory where machines process single
 
 
-                                          CHAPTER 10 Descending the Right Curve               177
 
+
+  CHAPTER 10 Descending the Right Curve  177
 
 [PAGE 192]
-               batches of materials, such algorithms learn to handle and predict a single data
-               batch at a time, represented by a data matrix.
+batches of materials, such algorithms learn to handle and predict a single data
+  batch at a time, represented by a data matrix.
 
-               However, sometimes data can’t fit into core memory because it’s too big. Data
-               derived from the web is a typical example of information that can’t fit easily into
-               memory. In addition, data generated from sensors, tracking devices, satellites,
-               and video monitoring are often problematic because of their dimensions when
-               compared to computer RAM; however, they can be stored easily onto a hard disk,
-               given the availability of cheap and large storage devices that easily hold terabytes
-               of data.
+  However, sometimes data can’t fit into core memory because it’s too big. Data
+  derived from the web is a typical example of information that can’t fit easily into
+  memory. In addition, data generated from sensors, tracking devices, satellites,
+  and video monitoring are often problematic because of their dimensions when
+  compared to computer RAM; however, they can be stored easily onto a hard disk,
+  given the availability of cheap and large storage devices that easily hold terabytes
+  of data.
 
-               A few strategies can save the day when data is too big to fit into the standard
-               memory of a single computer. A first solution you can try is to subsample. Data is
-               reshaped by a selection of cases (and sometimes even features) based on statistical
-               sampling into a more manageable, yet reduced, data matrix. Clearly, reducing the
-               amount of data can’t always provide exactly the same results as when globally ana-
-               lyzing it. Working on less than the available data can even produce less powerful
-               models. Yet, if subsampling is executed properly, the approach can generate almost
-               equivalent and still reliable results. A successful subsampling must correctly use
-               statistical sampling, by employing random or stratified sample drawings.
+  A few strategies can save the day when data is too big to fit into the standard
+  memory of a single computer. A first solution you can try is to subsample. Data is
+  reshaped by a selection of cases (and sometimes even features) based on statistical
+  sampling into a more manageable, yet reduced, data matrix. Clearly, reducing the
+  amount of data can’t always provide exactly the same results as when globally ana-
+  lyzing it. Working on less than the available data can even produce less powerful
+  models. Yet, if subsampling is executed properly, the approach can generate almost
+  equivalent and still reliable results. A successful subsampling must correctly use
+  statistical sampling, by employing random or stratified sample drawings.
 
-               In random sampling, you create a sample by randomly choosing the examples that
-               appear as part of the sample. The larger the sample, the more likely the sample
-               will resemble the original structure and variety of data, but even with few drawn
-               examples, the results are often acceptable, both in terms of representation of the
-               original data and for machine learning purposes.
+  In random sampling, you create a sample by randomly choosing the examples that
+  appear as part of the sample. The larger the sample, the more likely the sample
+  will resemble the original structure and variety of data, but even with few drawn
+  examples, the results are often acceptable, both in terms of representation of the
+  original data and for machine learning purposes.
 
-               In stratified sampling, you control the final distribution of the target variable or
-               of certain features in data that you deem critical for successfully replicating the
-               characteristics of your complete data. A classic example is to draw a sample in a
-               classroom made up of different proportions of males and females in order to
-               guess the average height. If females are, on average, shorter than and in smaller
-               proportion to males, you want to draw a sample that replicates the same propor-
-               tion in order to obtain a reliable estimate of the average height. If you sample
-               only males by mistake, you’ll overestimate the average height. Using prior insight
-               with sampling (such as knowing that gender can matter in height guessing) helps
-               a lot in obtaining samples that are suitable for machine learning, as explained in
-               Chapter 11.
+  In stratified sampling, you control the final distribution of the target variable or
+  of certain features in data that you deem critical for successfully replicating the
+  characteristics of your complete data. A classic example is to draw a sample in a
+  classroom made up of different proportions of males and females in order to
+  guess the average height. If females are, on average, shorter than and in smaller
+  proportion to males, you wan  o draw a sample that replicates the same propor-
+  ion in order to obtain a reliable estimate of the average height. If you sample
+  only males by mistake, you’ll overestimate the average height. Using prior insight
+  with sampling (such as knowing that gender can matter in height guessing) helps
+  a lot in obtaining samples that are suitable for machine learning, as explained in
+  Chapter 11.
 
-               After you choose a sampling strategy, you have to draw a subsample of enough
-               examples, given your memory limitations, to represent the variety of data. Data
-               with high dimensionality, characterized by many cases and many features, is
-
-
+  After you choose a sampling strategy, you have to draw a subsample of enough
+  examples, given your memory limitations, to represen  he variety of data. Data
+  with high dimensionality, characterized by many cases and many features, is
 
 
-178   PART 3 Getting Started with the Math Basics
+
+
+178  PART 3 Getting Started with the Math Basics

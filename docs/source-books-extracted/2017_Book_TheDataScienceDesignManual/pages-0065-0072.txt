@@ -1,73 +1,72 @@
 [PAGE 65]
-48                       CHAPTER 2. MATHEMATICAL PRELIMINARIES
+48  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
 I present in The Algorithm Design Manual [Ski08]. Logarithms are indeed very
 useful things.
 
-2.4.1    Logarithms and Multiplying Probabilities
+2.4.1  Logarithms and Multiplying Probabilities
 Logarithms were first invented as an aide to computation, by reducing the prob-
 lem of multiplication to that of addition. In particular, to compute the product
 p = x · y, we could compute the sum of the logarithms s = logb x + logb y and
 then take the inverse of the logarithm (i.e. raising b to the sth power) to get p,
 because:
-                            p = x · y = b(logb x+logb y) .
+  p = x · y = b(logb x+logb y) .
 This is the trick that powered the mechanical slide rules that geeks used in the
 days before pocket calculators.
-   However, this idea remains important today, particularly when multiplying
+  However, this idea remains importan  oday, particularly when multiplying
 long chains of probabilities. Probabilities are small numbers. Thus multiplying
 long chains of probability yield very small numbers that govern the chances of
 very rare events. There are serious numerical stability problems with floating
 point multiplication on real computers. Numerical errors will creep in, and will
 eventually overwhelm the true value of small-enough numbers.
-   Summing the logarithms of probabilities is much more numerically stable
+  Summing the logarithms of probabilities is much more numerically stable
 than multiplying them, but yields an equivalent result because:
-                      n
-                      Y                           n
-                                                  X
-                            pi = bP , where P =         logb (pi ).
-                      i=1                         i=1
+  n
+  Y  n
+  X
+  pi = bP , where P =  logb (pi ).
+  i=1  i=1
 
 We can raise our sum to an exponential if we need the real probability, but
 usually this is not necessary. When we just need to compare two probabilities
 to decide which one is larger we can safely stay in log world, because bigger
 logarithms correspond to bigger probabilities.
-    There is one quirk to be aware of. Recall that the log 2 ( 12 ) = −1. The
+  There is one quirk to be aware of. Recall tha  he log 2 ( 12 ) = −1. The
 logarithms of probabilities are all negative numbers except for log(1) = 0. This
 is the reason why equations with logs of probabilities often feature negative
 signs in strange places. Be on the lookout for them.
 
-2.4.2    Logarithms and Ratios
+2.4.2  Logarithms and Ratios
 Ratios are quantities of the form a/b. They occur often in data sets either as
 elementary features or values derived from feature pairs. Ratios naturally occur
 in normalizing data for conditions (i.e. weight after some treatment over the
 initial weight) or time (i.e. today’s price over yesterday’s price).
-    But ratios behave differently when reflecting increases than decreases. The
+  But ratios behave differently when reflecting increases than decreases. The
 ratio 200/100 is 200% above baseline, but 100/200 is only 50% below despite
 being a similar magnitude change. Thus doing things like averaging ratios is
 committing a statistical sin. Do you really want a doubling followed by a halving
 to average out as an increase, as opposed to a neutral change?
 
-
 [PAGE 66]
-2.4. LOGARITHMS                                                                         49
+2.4. LOGARITHMS  49
 
 
 
-   7UM917                                       7UM917
+  7UM917  7UM917
 
 
 
-   7UM918                                       7UM918
+  7UM918  7UM918
 
 
 
-     6K9P5                                       6K9P5
+  6K9P5  6K9P5
 
 
 
-     6K448                                       6K448
+  6K448  6K448
 
-             0   2   4   6   8   10   12   14            −3   −2   −1   0   1   2   3
+  0  2  4  6  8  10  12  14  −3  −2  −1  0  1  2  3
 
 
 
@@ -77,12 +76,12 @@ relative to large ratios (left). Plotting the logarithms of ratios better repres
 the underlying data (right).
 
 
-    One solution here would have been to use the geometric mean. But better is
-taking the logarithm of these ratios, so that they yield equal displacement, since
-log2 2 = 1 and log2 (1/2) = −1. We get the extra bonus that a unit ratio maps
+  One solution here would have been to use the geometric mean. But better is
+taking the logarithm of these ratios, so tha  hey yield equal displacement, since
+log2 2 = 1 and log2 (1/2) = −1. We ge  he extra bonus that a unit ratio maps
 to zero, so positive and negative numbers correspond to improper and proper
 ratios, respectively.
-    A rookie mistake my students often make involves plotting the value of ratios
+  A rookie mistake my students often make involves plotting the value of ratios
 instead of their logarithms. Figure 2.12 (left) is a graph from a student paper,
 showing the ratio of new score over old score on data over 24 hours (each red
 dot is the measurement for one hour) on four different data sets (each given a
@@ -91,49 +90,48 @@ same result. Now try to read this graph: it isn’t easy because the points on t
 left side of the line are cramped together in a narrow strip. What jumps out at
 you are the outliers. Certainly the new algorithm does terrible on 7UM917 in
 the top row: that point all the way to the right is a real outlier.
-    Except that it isn’t. Now look at Figure 2.12 (right), where we plot the
+  Excep  hat it isn’t. Now look at Figure 2.12 (right), where we plo  he
 logarithms of the ratios. The space devoted to left and right of the black line
-can now be equal. And it shows that this point wasn’t really such an outlier at
+can now be equal. And it shows tha  his point wasn’t really such an outlier at
 all. The magnitude of improvement of the leftmost points is much greater than
 that of the rightmost points. This plot reveals that new algorithm generally
 makes things better, only because we are showing logs of ratios instead of the
 ratios themselves.
 
-2.4.3        Logarithms and Normalizing Skewed Distributions
+2.4.3  Logarithms and Normalizing Skewed Distributions
 Variables which follow symmetric, bell-shaped distributions tend to be nice as
 features in models. They show substantial variation, so they can be used to
 discriminate between things, but not over such a wide range that outliers are
 overwhelming.
-    But not every distribution is symmetric. Consider the one in Figure 2.13
-
+  But not every distribution is symmetric. Consider the one in Figure 2.13
 
 [PAGE 67]
-50                           CHAPTER 2. MATHEMATICAL PRELIMINARIES
+50  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
-                      Linear scale                                    Logarithmic scale
-      1.4                                         1.4
-
-
-      1.2                                         1.2
+  Linear scale  Logarithmic scale
+  1.4  1.4
 
 
-      1.0                                         1.0
+  1.2  1.2
 
 
-      0.8                                         0.8
+  1.0  1.0
 
 
-      0.6                                         0.6
+  0.8  0.8
 
 
-      0.4                                         0.4
+  0.6  0.6
 
 
-      0.2                                         0.2
+  0.4  0.4
 
 
-      0.0                                         0.0
-            0   200   400      600   800   1000     0.0   0.5   1.0    1.5   2.0   2.5    3.0   3.5   4.0
+  0.2  0.2
+
+
+  0.0  0.0
+  0  200  400  600  800  1000  0.0  0.5  1.0  1.5  2.0  2.5  3.0  3.5  4.0
 
 
 
@@ -148,11 +146,11 @@ laws, in Section 5.1.5. Wealth is representative of such a distribution, where
 the poorest human has zero or perhaps negative wealth, the average person
 (optimistically) is in the thousands of dollars, and Bill Gates is pushing $100
 billion as of this writing.
-    We need a normalization to convert such distributions into something easier
+  We need a normalization to convert such distributions into something easier
 to deal with. To ring the bell of a power law distribution we need something
 non-linear, that reduces large values to a disproportionate degree compared to
 more modest values.
-    The logarithm is the transformation of choice for power law variables. Hit
+  The logarithm is the transformation of choice for power law variables. Hit
 your long-tailed distribution with a log and often good things happen. The
 distribution in Figure 2.13 happened to be the log normal distribution, so taking
 the logarithm yielded a perfect bell-curve on right. Taking the logarithm of
@@ -160,67 +158,66 @@ variables with a power law distribution brings them more in line with traditiona
 distributions. For example, as an upper-middle class professional, my wealth is
 roughly the same number of logs from my starving students as I am from Bill
 Gates!
-    Sometimes taking the logarithm proves too drastic a hit, and a less dramatic
+  Sometimes taking the logarithm proves too drastic a hit, and a less dramatic
 non-linear transformation like the square root works better to normalize a dis-
 tribution. The acid test is to plot a frequency distribution of the transformed
 values and see if it looks bell-shaped: grossly-symmetric, with a bulge in the
 middle. That is when you know you have the right function.
 
 
-2.5         War Story: Fitting Designer Genes
+2.5  War Story: Fitting Designer Genes
 The word bioinformatician is life science speak for “data scientist,” the prac-
 titioner of an emerging discipline which studies massive collections of DNA
 sequence data looking for patterns. Sequence data is very interesting to work
 
-
 [PAGE 68]
-2.5. WAR STORY: FITTING DESIGNER GENES                                         51
+2.5. WAR STORY: FITTING DESIGNER GENES  51
 
 with, and I have played bioinformatician in research projects since the very
 beginnings of the human genome project.
-    DNA sequences are strings on the four letter alphabet {A, C, G, T }. Proteins
+  DNA sequences are strings on the four letter alphabet {A, C, G, T }. Proteins
 form the stuff that we are physically constructed from, and are composed of
-strings of 20 different types of molecular units, called amino acids. Genes are
+strings of 20 differen  ypes of molecular units, called amino acids. Genes are
 the DNA sequences which describe exactly how to make specific proteins, with
 the units each described by a triplet of {A, C, G, T }s called codons.
-    For our purposes, it suffices to know that there are a huge number of possible
+  For our purposes, it suffices to know tha  here are a huge number of possible
 DNA sequences describing genes which could code for any particular desired
 protein sequence. But only one of them is used. My biologist collaborators and
 I wanted to know why.
-    Originally, it was assumed that all of these different synonymous encodings
+  Originally, it was assumed that all of these different synonymous encodings
 were essentially identical, but statistics performed on sequence data made it
 clear that certain codons are used more often than others. The biological con-
 clusion is that “codons matter,” and there are good biological reasons why this
 should be.
-    We became interested in whether “neighboring pairs of codon matter.” Per-
+  We became interested in whether “neighboring pairs of codon matter.” Per-
 haps certain pairs of triples are like oil and water, and hate to mix. Certain
 letter pairs in English have order preferences: you see the bigram gh far more
 often than hg. Maybe this is true of DNA as well? If so, there would be pairs
 of triples which should be underrepresented in DNA sequence data.
-    To test this, we needed a score comparing the number of times we actually
-see a particular triple (say x = CAT ) next to another particular triple (say
+  To tes  his, we needed a score comparing the number of times we actually
+see a particular triple (say x = CAT ) nex  o another particular triple (say
 y = GAG) to what we would expect by chance. Let F (xy) be the frequency
 of xy, number of times we actually see codon x followed by codon y in the
 DNA sequence database. These codons code for specific amino acids, say a
 and b respectively. For amino acid a, the probability that it will be coded by
 x is P (x) = F (x)/F (a), and similarly P (y) = F (y)/F (b). Then the expected
 number of times of seeing xy is
-                                                     
-                                         F (x)    F (y)
-                     Expected(xy) =                       F (ab)
-                                         F (a)    F (b)
+      
+  F (x)  F (y)
+  Expected(xy) =  F (ab)
+  F (a)  F (b)
 
-    Based on this, we can compute a codon pair score for any given hexamer xy
+  Based on this, we can compute a codon pair score for any given hexamer xy
 as follows:
-                                                                   
-                                        
-                            Observed(xy)               F (xy)
-            CP S(xy) = ln                  = ln  F (x)F (y)        
-                            Expected(xy)                     F (ab)
-                                                     F (a)F (b)
+    
+    
+  Observed(xy)  F (xy)
+  CP S(xy) = ln  = ln  F (x)F (y)  
+  Expected(xy)  F (ab)
+  F (a)F (b)
 
 
-    Taking the logarithm of this ratio produced very nice properties. Most im-
+  Taking the logarithm of this ratio produced very nice properties. Most im-
 portantly, the sign of the score distinguished over-represented pairs from under-
 represented pairs. Because the magnitudes were symmetric (+1 was just as
 impressive as −1) we could add or average these scores in a sensible way to give
@@ -228,9 +225,8 @@ a score for each gene. We used these scores to design genes that should be bad
 for viruses, which gave an exciting new technology for making vaccines. See the
 chapter notes (Section 2.6) for more details.
 
-
 [PAGE 69]
-52                      CHAPTER 2. MATHEMATICAL PRELIMINARIES
+52  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
 
 
@@ -242,166 +238,163 @@ the most avoided patterns are all very low complexity, like runs of a single bas
 (right)
 
 
-    Knowing that certain pairs of codons were bad did not explain why they were
+  Knowing that certain pairs of codons were bad did not explain why they were
 bad. But by computing two related scores (details unimportant) and sorting
 the triplets based on them, as shown in Figure 2.14, certain patterns popped
 out. Do you notice the patterns? All the bad sequences on the left contain
-T AG, which turns out to be a special codon that tells the gene to stop. And
+T AG, which turns ou  o be a special codon tha  ells the gene to stop. And
 all the bad sequences on the right consist of C and G in very simple repetitive
 sequences. These explain biologically why patterns are avoided by evolution,
 meaning we discovered something very meaningful about life.
-    There are two take-home lessons from this story. First, developing numerical
+  There are two take-home lessons from this story. First, developing numerical
 scoring functions which highlight specific aspects of items can be very useful
 to reveal patterns. Indeed, Chapter 4 will focus on the development of such
 systems. Second, hitting such quantities with a logarithm can make them even
 more useful, enabling us to see the forest for the trees.
 
 
-2.6     Chapter Notes
+2.6  Chapter Notes
 There are many excellent introductions to probability theory available, including
 [Tij12, BT08]. The same goes for elementary statistics, with good introductory
 texts including [JWHT13, Whe13]. The brief history of probability theory in
 this chapter is based on Weaver [Wea82].
-    In its strongest form, the efficient market hypothesis states that the stock
+  In its strongest form, the efficient market hypothesis states tha  he stock
 market is essentially unpredictable using public information. My personal advice
-is that you should invest in index funds that do not actively try to predict the
+is that you should invest in index funds that do not actively try to predic  he
 direction of the market. Malkiel’s A Random Walk Down Wall Street [Mal99]
 
-
 [PAGE 70]
-2.7. EXERCISES                                                                    53
+2.7. EXERCISES  53
 
-is an excellent introduction to such investment thinking.
-    The Fast Fourier Transform (FFT) provides an O(n log n) time algorithm to
+is an excellent introduction to such investmen  hinking.
+  The Fast Fourier Transform (FFT) provides an O(n log n) time algorithm to
 compute the full autocorrelation function of an n-element sequence, where the
 straightforward computation of n correlations takes O(n2 ). Bracewell [Bra99]
 and Brigham [Bri88] are excellent introductions to Fourier transforms and the
 FFT. See also the exposition in Press et.al. [PFTV07].
-    The comic strip in Figure 2.10 comes from Randall Munroe’s webcomic xkcd,
+  The comic strip in Figure 2.10 comes from Randall Munroe’s webcomic xkcd,
 specifically https://xkcd.com/552, and is reprinted with permission.
-    The war story of Section 2.5 revolves around our work on how the phe-
+  The war story of Section 2.5 revolves around our work on how the phe-
 nomenon of codon pair bias affects gene translation. Figure 2.14 comes from
 my collaborator Justin Gardin. See [CPS+ 08, MCP+ 10, Ski12] for discussions
 of how we exploited codon pair bias to design vaccines for viral diseases like
 polio and the flu.
 
 
-2.7      Exercises
+2.7  Exercises
 Probability
  2-1. [3] Suppose that 80% of people like peanut butter, 89% like jelly, and 78% like
-      both. Given that a randomly sampled person likes peanut butter, what is the
-      probability that she also likes jelly?
+  both. Given that a randomly sampled person likes peanut butter, what is the
+  probability that she also likes jelly?
  2-2. [3] Suppose that P (A) = 0.3 and P (B) = 0.7.
-        (a) Can you compute P (A and B) if you only know P (A) and P (B)?
-       (b) Assuming that events A and B arise from independent random processes:
-              • What is P (A and B)?
-              • What is P (A or B)?
-              • What is P (A|B)?
+  (a) Can you compute P (A and B) if you only know P (A) and P (B)?
+  (b) Assuming that events A and B arise from independent random processes:
+  • What is P (A and B)?
+  • What is P (A or B)?
+  • What is P (A|B)?
  2-3. [3] Consider a game where your score is the maximum value from two dice.
-      Compute the probability of each event from {1, . . . , 6}.
- 2-4. [8] Prove that the cumulative distribution function of the maximum of a pair of
-      values drawn from random variable X is the square of the original cumulative
-      distribution function of X.
+  Compute the probability of each event from {1, . . . , 6}.
+ 2-4. [8] Prove tha  he cumulative distribution function of the maximum of a pair of
+  values drawn from random variable X is the square of the original cumulative
+  distribution function of X.
  2-5. [5] If two binary random variables X and Y are independent, are X̄ (the com-
-      plement of X) and Y also independent? Give a proof or a counterexample.
+  plement of X) and Y also independent? Give a proof or a counterexample.
 
 Statistics
  2-6. [3] Compare each pair of distributions to decide which one has the greater
-      mean and the greater standard deviation. You do not need to calculate the
-      actual values of µ and σ, just how they compare with each other.
-        (a)    i. 3, 5, 5, 5, 8, 11, 11, 11, 13.
-              ii. 3, 5, 5, 5, 8, 11, 11, 11, 20.
-       (b)     i. −20, 0, 0, 0, 15, 25, 30, 30.
-              ii. −40, 0, 0, 0, 15, 25, 30, 30.
-
+  mean and the greater standard deviation. You do not need to calculate the
+  actual values of µ and σ, just how they compare with each other.
+  (a)  i. 3, 5, 5, 5, 8, 11, 11, 11, 13.
+  ii. 3, 5, 5, 5, 8, 11, 11, 11, 20.
+  (b)  i. −20, 0, 0, 0, 15, 25, 30, 30.
+  ii. −40, 0, 0, 0, 15, 25, 30, 30.
 
 [PAGE 71]
-54                          CHAPTER 2. MATHEMATICAL PRELIMINARIES
+54  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
-       (c)    i. 0, 2, 4, 6, 8, 10.
-             ii. 20, 22, 24, 26, 28, 30.
-       (d)    i. 100, 200, 300, 400, 500.
-             ii. 0, 50, 300, 550, 600.
+  (c)  i. 0, 2, 4, 6, 8, 10.
+  ii. 20, 22, 24, 26, 28, 30.
+  (d)  i. 100, 200, 300, 400, 500.
+  ii. 0, 50, 300, 550, 600.
  2-7. [3] Construct a probability distribution where none of the mass lies within one
-      σ of the mean.
+  σ of the mean.
  2-8. [3] How does the arithmetic and geometric mean compare on random integers?
- 2-9. [3] Show that the arithmetic mean equals the geometric mean when all terms
-      are the same.
+ 2-9. [3] Show tha  he arithmetic mean equals the geometric mean when all terms
+  are the same.
 
 Correlation Analysis
 2-10. [3] True or false: a correlation coefficient of −0.9 indicates a stronger linear
-      relationship than a correlation coefficient of 0.5. Explain why.
+  relationship than a correlation coefficient of 0.5. Explain why.
 2-11. [3] What would be the correlation coefficient between the annual salaries of
-      college and high school graduates at a given company, if for each possible job
-      title the college graduates always made:
-       (a) $5,000 more than high school grads?
-       (b) 25% more than high school grads?
-       (c) 15% less than high school grads?
+  college and high school graduates at a given company, if for each possible job
+  itle the college graduates always made:
+  (a) $5,000 more than high school grads?
+  (b) 25% more than high school grads?
+  (c) 15% less than high school grads?
 2-12. [3] What would be the correlation between the ages of husbands and wives if
-      men always married woman who were:
-       (a) Three years younger than themselves?
-       (b) Two years older than themselves?
-       (c) Half as old as themselves?
+  men always married woman who were:
+  (a) Three years younger than themselves?
+  (b) Two years older than themselves?
+  (c) Half as old as themselves?
 2-13. [5] Use data or literature found in a Google search to estimate/measure the
-      strength of the correlation between:
-       (a) Hits and walks scored for hitters in baseball.
-       (b) Hits and walks allowed by pitchers in baseball.
+  strength of the correlation between:
+  (a) Hits and walks scored for hitters in baseball.
+  (b) Hits and walks allowed by pitchers in baseball.
 2-14. [5] Compute the Pearson and Spearman Rank correlations for uniformly drawn
-      samples of points (x, xk ). How do these values change as a function of increasing
-      k?
+  samples of points (x, xk ). How do these values change as a function of increasing
+  k?
 
 Logarithms
-2-15. [3] Show that the logarithm of any number less than 1 is negative.
-2-16. [3] Show that the logarithm of zero is undefined.
+2-15. [3] Show tha  he logarithm of any number less than 1 is negative.
+2-16. [3] Show tha  he logarithm of zero is undefined.
 2-17. [5] Prove that
-                                       x · y = b(logb x+logb y)
+  x · y = b(logb x+logb y)
 2-18. [5] Prove the correctness of the formula for changing a base-b logarithm to base-
-      a, that
-                                 loga (x) = logb (x)/ logb (a).
-
+  a, that
+  loga (x) = logb (x)/ logb (a).
 
 [PAGE 72]
-2.7. EXERCISES                                                                          55
+2.7. EXERCISES  55
 
 Implementation Projects
 2-19. [3] Find some interesting data sets, and compare how similar their means and
-      medians are. What are the distributions where the mean and median differ on
-      the most?
+  medians are. What are the distributions where the mean and median differ on
+  he most?
 2-20. [3] Find some interesting data sets and search all pairs for interesting correla-
-      tions. Perhaps start with what is available at http://www.data-manual.com/
-      data. What do you find?
+  ions. Perhaps start with what is available at http://www.data-manual.com/
+  data. What do you find?
 
 Interview Questions
 2-21. [3] What is the probability of getting exactly k heads on n tosses, where the
-      coin has a probability of p in coming up heads on each toss? What about k or
-      more heads?
-2-22. [5] Suppose that the probability of getting a head on the ith toss of an ever-
-      changing coin is f (i). How would you efficiently compute the probability of
-      getting exactly k heads in n tosses?
+  coin has a probability of p in coming up heads on each toss? What about k or
+  more heads?
+2-22. [5] Suppose tha  he probability of getting a head on the ith toss of an ever-
+  changing coin is f (i). How would you efficiently compute the probability of
+  getting exactly k heads in n tosses?
 2-23. [5] At halftime of a basketball game you are offered two possible challenges:
-       (a) Take three shots, and make at least two of them.
-       (b) Take eight shots, and make at least five of them.
-      Which challenge should you pick to have a better chance of winning the game?
+  (a) Take three shots, and make at leas  wo of them.
+  (b) Take eight shots, and make at least five of them.
+  Which challenge should you pick to have a better chance of winning the game?
 2-24. [3] Tossing a coin ten times resulted in eight heads and two tails. How would
-      you analyze whether a coin is fair? What is the p-value?
+  you analyze whether a coin is fair? What is the p-value?
 2-25. [5] Given a stream of n numbers, show how to select one uniformly at random
-      using only constant storage. What if you don’t know n in advance?
-2-26. [5] A k-streak starts at toss i in a sequence of n coin flips when the outcome of the
-      ith flip and the next k − 1 flips are identical. For example, sequence HTTTHH
-      contains 2-streaks starting at the second, third, and fifth tosses. What are the
-      expected number of k-streaks that you will see in n tosses of a fair coin ?
+  using only constant storage. What if you don’t know n in advance?
+2-26. [5] A k-streak starts a  oss i in a sequence of n coin flips when the outcome of the
+  ith flip and the next k − 1 flips are identical. For example, sequence HTTTHH
+  contains 2-streaks starting a  he second, third, and fifth tosses. What are the
+  expected number of k-streaks that you will see in n tosses of a fair coin ?
 2-27. [5] A person randomly types an eight-digit number into a pocket calculator.
-      What is the probability that the number looks the same even if the calculator
-      is turned upside down?
+  What is the probability tha  he number looks the same even if the calculator
+  is turned upside down?
 2-28. [3] You play a dice rolling game where you have two choices:
-       (a) Roll the dice once and get rewarded with a prize equal to the outcome
-           number (e.g, $3 for number “3”) and then stop the game.
-       (b) You can reject the first reward according to its outcome and roll the dice
-           a second time, and get rewarded in the same way.
-      Which strategy should you choose to maximize your reward? That is, for what
-      outcomes of the first roll should you chose to play the second game? What is
-      the statistical expectation of reward if you choose the second strategy?
+  (a) Roll the dice once and get rewarded with a prize equal to the outcome
+  number (e.g, $3 for number “3”) and then stop the game.
+  (b) You can rejec  he first reward according to its outcome and roll the dice
+  a second time, and get rewarded in the same way.
+  Which strategy should you choose to maximize your reward? That is, for what
+  outcomes of the first roll should you chose to play the second game? What is
+  he statistical expectation of reward if you choose the second strategy?
 2-29. [3] What is A/B testing and how does it work?
 2-30. [3] What is the difference between statistical independence and correlation?
 2-31. [3] We often say that correlation does not imply causation. What does this
-      mean?
+  mean?

@@ -1,15 +1,15 @@
 [PAGE 137]
-124                                             6   Search, Games and Problem Solving
+124  6  Search, Games and Problem Solving
 
-Exercise 6.14 What is the relationship between the picture of the couple at the
+Exercise 6.14 What is the relationship between the picture of the couple a  he
 canyon from Fig. 6.13 on page 105 and admissible heuristics?
-Exercise 6.15 Show that the heuristics h1 and h2 for the 8-puzzle from Sect. 6.3.4
+Exercise 6.15 Show tha  he heuristics h1 and h2 for the 8-puzzle from Sect. 6.3.4
 are admissible.
 Exercise 6.16
 (a) The search tree for a two-player game is given in Fig. 6.23 with the ratings of
-    all leaf nodes. Use minimax search with a-b pruning from left to right. Cross
-    out all nodes that are not visited and give the optimal resulting rating for each
-    inner node. Mark the chosen path.
+  all leaf nodes. Use minimax search with a-b pruning from lef  o right. Cross
+  out all nodes that are not visited and give the optimal resulting rating for each
+  inner node. Mark the chosen path.
 (b) Test yourself using P. Winston’s applet [Win].
 
 
@@ -17,13 +17,12 @@ Exercise 6.16
 
 Fig. 6.23 Minimax search tree
 
-
 [PAGE 138]
 Reasoning with Uncertainty
-                                                                                               7
+  7
 
 
-We have already shown in Chap. 4 with the Tweety problem that two-value logic
+We have already shown in Chap. 4 with the Tweety problem tha  wo-value logic
 leads to problems in everyday reasoning. In this example, the statements Tweety is a
 penguin, Penguins are birds, and All birds can fly lead to the (semantically
 incorrect) inference Tweety can fly. Probability theory provides a language in which
@@ -32,7 +31,7 @@ it. Probability theory is a proven method we can use here because the uncertaint
 about whether birds can fly can be modeled well by a probability value. We will
 show, that statements such as 99% of all birds can fly, together with probabilistic
 logic, lead to correct inferences.
-    Reasoning under uncertainty with limited resources plays a big role in everyday
+  Reasoning under uncertainty with limited resources plays a big role in everyday
 situations and also in many technical applications of AI. In these areas heuristic
 processes are very important, as we have already discussed in Chap. 6. For example,
 we use heuristic techniques when looking for a parking space in city trafﬁc. Heuristics
@@ -41,35 +40,34 @@ incomplete knowledge, as shown in the following example. A pedestrian crosses th
 street and an auto quickly approaches. To prevent a serious accident, the pedestrian
 must react quickly. He is not capable of worrying about complete information about
 the state of the world, which he would need for the search algorithms discussed in
-Chap. 6. He must therefore come to an optimal decision under the given constraints
+Chap. 6. He mus  herefore come to an optimal decision under the given constraints
 (little time and little, potentially uncertain knowledge). If he thinks too long, it will be
 dangerous. In this and many similar situations (see Fig. 7.1 on page 126), a method
 for reasoning with uncertain and incomplete knowledge is needed.
-    We want to investigate the various possibilities of reasoning under uncertainty in
+  We wan  o investigate the various possibilities of reasoning under uncertainty in
 a simple medical diagnosis example. If a patient experiences pain in the right lower
 abdomen and a raised white blood cell (leukocyte) count, this raises the suspicion
 that it might be appendicitis. We model this relationship using propositional logic
 with the formula
 
-          Stomach pain right lower ^ Leukocytes [ 10000 ! Appendicitis
+  Stomach pain right lower ^ Leukocytes [ 10000 ! Appendicitis
 
 
-© Springer International Publishing AG 2017                                             125
+© Springer International Publishing AG 2017  125
 W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
 in Computer Science, DOI 10.1007/978-3-319-58487-4_7
 
-
 [PAGE 139]
-126                                                          7   Reasoning with Uncertainty
+126  7  Reasoning with Uncertainty
 
 
 
 
-Fig. 7.1 “Let’s just sit back and think about what to do!”
+Fig. 7.1 “Let’s just sit back and think about wha  o do!”
 
 If we then know that
 
-                   Stomach pain right lower ^ Leukocytes [ 10000
+  Stomach pain right lower ^ Leukocytes [ 10000
 
 is true, then we can use modus ponens to derive Appendicitis. This model is clearly
 too coarse. In 1976, Shortliffe and Buchanan recognized this when building their
@@ -79,17 +77,16 @@ A rule A → B is assigned a certainty factor β. The semantic of a rule A → �
 deﬁned via the conditional probability P (B | A) ¼ β. In the above example, the rule
 could then read
 
-        Stomach pain right lower ^ Leukocytes [ 10000 !0:6 Appendicitis:
+  Stomach pain right lower ^ Leukocytes [ 10000 !0:6 Appendicitis:
 
 For reasoning with this kind of formulas, they used a calculus for connecting the
-factors of rules. It turned out, however, that with this calculus inconsistent results
+factors of rules. I  urned out, however, that with this calculus inconsistent results
 could be derived.
 
-
 [PAGE 140]
-7   Reasoning with Uncertainty                                                    127
+7  Reasoning with Uncertainty  127
 
-   As discussed in Chap. 4, there were also attempts to solve this problem by using
+  As discussed in Chap. 4, there were also attempts to solve this problem by using
 non-monotonic logic and default logic, which, however, were unsuccessful in the
 end. The Dempster–Schäfer theory assigns a belief function Bel(A) to a logical
 proposition A, whose value gives the degree of evidence for the truth of A. But even
@@ -97,14 +94,14 @@ this formalism has weaknesses, which is shown in [Pea88] using a variant of the
 Tweety example. Even fuzzy logic, which above all is successful in control theory,
 demonstrates considerable weaknesses when reasoning under uncertainty in more
 complex applications [Elk93].
-   Since about the mid-1980s, probability theory has had more and more influence in
+  Since abou  he mid-1980s, probability theory has had more and more influence in
 AI [Pea88, Che85, Whi96, Jen01]. In the ﬁeld of reasoning with Bayesian networks,
 or subjective probability, it has secured itself a ﬁrm place among successful
 AI techniques. Rather than implication as it is known in logic (material implication),
 conditional probability is used here, which models everyday causal reasoning sig-
-niﬁcantly better. Reasoning with probability proﬁts heavily from the fact that
+niﬁcantly better. Reasoning with probability proﬁts heavily from the fac  hat
 probability theory is a hundreds of years old, well-established branch of mathematics.
-   In this chapter we will select an elegant, but for an instruction book somewhat
+  In this chapter we will select an elegant, but for an instruction book somewhat
 unusual, entry point into this ﬁeld. After a short introduction to the most important
 foundations needed here for reasoning with probability, we will begin with a
 simple, but important example for reasoning with uncertain and incomplete
@@ -116,12 +113,12 @@ the two methods.
 
 
 
-7.1    Computing with Probabilities
+7.1  Computing with Probabilities
 
 The reader who is familiar with probability theory can skip this section. For
 everyone else we will give a quick ramp-up and recommend a few appropriate
 textbooks such as [Ros09, FPP07].
-   Probability is especially well-suited for modeling reasoning under uncertainty.
+  Probability is especially well-suited for modeling reasoning under uncertainty.
 One reason for this is that probabilities are intuitively easy to interpret, which can
 be seen in the following elementary example.
 Example 7.1 For a single roll of a gaming die (experiment), the probability of the
@@ -129,32 +126,31 @@ event “rolling a six” equals 1/6, whereas the probability of the occurrence 
 an odd number” is equal to 1/2.
 
 
-    Deﬁnition 7.1 Let Ω be the ﬁnite set of events for an experiment. Each event
-    ω 2 Ω represents a possible outcome of the experiment. If these events wi 2 Ω
-    mutually exclude each other, but cover all possible outcomes of the attempt,
-    then they are called elementary events.
-
+  Deﬁnition 7.1 Let Ω be the ﬁnite set of events for an experiment. Each event
+  ω 2 Ω represents a possible outcome of the experiment. If these events wi 2 Ω
+  mutually exclude each other, but cover all possible outcomes of the attempt,
+  hen they are called elementary events.
 
 [PAGE 141]
-128                                                        7   Reasoning with Uncertainty
+128  7  Reasoning with Uncertainty
 
 
 Example 7.2 For a single roll of one gaming die
 
-                                 X ¼ f1; 2; 3; 4; 5; 6g
+  X ¼ f1; 2; 3; 4; 5; 6g
 
 because no two of these events can happen simultaneously. Rolling an even number
 ({2, 4, 6}) is therefore not an elementary event, nor is rolling a number smaller than
-ﬁve ({1, 2, 3, 4}) because {2, 4, 6} \ {1, 2, 3, 4} ¼ {2, 4} 6¼ ;.
+ﬁve ({1, 2, 3, 4}) because {2, 4, 6}  {1, 2, 3, 4} ¼ {2, 4} 6¼ ;.
 
-   Given two events A and B, A [ B is also an event. Ω itself is denoted the certain
+  Given two events A and B, A [ B is also an event. Ω itself is denoted the certain
 event, and the empty set ; the impossible event.
-   In the following we will use the propositional logic notation for set opera-
-tions. That is, for the set A \ B we write A ∧ B. This is not only a syntactic
+  In the following we will use the propositional logic notation for set opera-
+tions. That is, for the set A  B we write A ∧ B. This is not only a syntactic
 transformation, rather it is also semantically correct because the intersection of two
 sets is deﬁned as
 
-                             x 2 A \ B , x 2 A ^ x 2 B:
+  x 2 A  B , x 2 A ^ x 2 B:
 
 
 Because this is the semantic of A ∧ B, we can and will use this notation. This is also
@@ -162,13 +158,13 @@ true for the other set operations union and complement, and we will, as shown in
 the following table, use the propositional logic notation for them as well.
 
 
-        Set notation       Propositional logic       Description
-           A\B                   A^B                 intersection / and
-           A[B                   A_B                 union / or
-            
-            A                     :A                 complement / negation
-             X                      t                certain event / true
-             ;                      f                impossible event / false
+  Set notation  Propositional logic  Description
+  A\B  A^B  intersection / and
+  A[B  A_B  union / or
+  
+  A  :A  complement / negation
+  X  certain event / true
+  ;  f  impossible event / false
 
 
 
@@ -179,84 +175,82 @@ here. The variable face_number for a dice roll is discrete with the values 1, 2,
 
   Pðface number 2 f5; 6gÞ ¼ Pðface number ¼ 5 _ face number ¼ 6Þ ¼ 1=3:
 
-   The concept of probability is supposed to give us a description as objective as
-possible of our “belief” or “conviction” about the outcome of an experiment. All
+  The concept of probability is supposed to give us a description as objective as
+possible of our “belief” or “conviction” abou  he outcome of an experiment. All
 numbers in the interval [0,1] should be possible, where 0 is the probability of the
 impossible event and 1 the probability of the certain event. We come to this from
 the following deﬁnition.
 
-
 [PAGE 142]
-7.1 Computing with Probabilities                                                    129
+7.1 Computing with Probabilities  129
 
 
 
-   Deﬁnition 7.2 Let Ω = {ω1, ω2, … , ωn} be ﬁnite. There is no preferred
-   elementary event, which means that we assume a symmetry related to the
-   frequency of how often each elementary event appears. The probability
-   P(A) of the event A is then
+  Deﬁnition 7.2 Let Ω = {ω1, ω2, … , ωn} be ﬁnite. There is no preferred
+  elementary event, which means that we assume a symmetry related to the
+  frequency of how often each elementary event appears. The probability
+  P(A) of the event A is then
 
-                          jAj Number of favorable cases for A
-                 PðAÞ ¼       ¼                               :
-                          jXj   Number of possible cases
-
-
+  jAj Number of favorable cases for A
+  PðAÞ ¼  ¼  :
+  jXj  Number of possible cases
 
 
-    It follows immediately that every elementary event has the probability 1/|Ω|. The
-requirement that elementary events have equal probability is called the Laplace
+
+
+  It follows immediately that every elementary event has the probability 1/|Ω|. The
+requiremen  hat elementary events have equal probability is called the Laplace
 assumption and the probabilities calculated thereby are called Laplace probabili-
 ties. This deﬁnition hits its limit when the number of elementary events becomes
 inﬁnite. Because we are only looking at ﬁnite event spaces here, though, this does
 not present a problem. To describe events we use variables with the appropriate
 number of values. For example, a variable eye_color can take on the values green,
 blue, brown. eye_color ¼ blue then describes an event because we are dealing with
-a proposition with the truth values t or f. For binary (boolean) variables, the variable
+a proposition with the truth values  or f. For binary (boolean) variables, the variable
 itself is already a proposition. Here it is enough, for example, to write P(JohnCalls)
 instead of P(JohnCalls ¼ t).
 
 Example 7.3 By this deﬁnition, the probability of rolling an even number is
 
-                                                 jf2; 4; 6gj       3 1
-            Pðface number 2 f2; 4; 6gÞ ¼                          ¼ ¼ :
-                                              jf1; 2; 3; 4; 5; 6gj 6 2
+  jf2; 4; 6gj  3 1
+  Pðface number 2 f2; 4; 6gÞ ¼  ¼ ¼ :
+  jf1; 2; 3; 4; 5; 6gj 6 2
 
 
-   The following important rules follow directly from the deﬁnition.
+  The following important rules follow directly from the deﬁnition.
 
 
-   Theorem 7.1
-   1. P(Ω) = 1.
-   2. P(;) = 0, which means that the impossible event has a probability of 0.
-   3. For pairwise exclusive events A and B it is true that P(A ∨ B) = P(A) + P(B).
-   4. For two complementary events A and ¬A it is true that P(A) + P(¬A) = 1.
-   5. For arbitrary events A and B it is true that P(A ∨ B) = P(A) + P(B) −
-      P(A ∧ B).
-   6. For A  B it is true that P(A) ≤ P(B).
-   7. If A1 ; . . . ; An are the elementary events, then ni¼1 PðAi Þ ¼ 1 (normal-
-                                                         P
-      ization condition).
-
+  Theorem 7.1
+  1. P(Ω) = 1.
+  2. P(;) = 0, which means tha  he impossible event has a probability of 0.
+  3. For pairwise exclusive events A and B it is true that P(A ∨ B) = P(A) + P(B).
+  4. For two complementary events A and ¬A it is true that P(A) + P(¬A) = 1.
+  5. For arbitrary events A and B it is true that P(A ∨ B) = P(A) + P(B) −
+  P(A ∧ B).
+  6. For A  B it is true that P(A) ≤ P(B).
+  7. If A1 ; . . . ; An are the elementary events, then ni¼1 PðAi Þ ¼ 1 (normal-
+  P
+  ization condition).
 
 [PAGE 143]
-130                                                             7   Reasoning with Uncertainty
+130  7  Reasoning with Uncertainty
 
 
-   The expression P(A ∧ B) or equivalently P(A, B) stands for the probability of the
+  The expression P(A ∧ B) or equivalently P(A, B) stands for the probability of the
 events A ∧ B. We are often interested in the probabilities of all elementary events,
 that is, of all combinations of all values of the variables A and B. For the binary
 variables A and B these are P(A, B), P(A,¬B), P(¬A, B), P(¬A, ¬B). We call the vector
 
-                      ðPðA; BÞ; PðA; :BÞ; Pð:A; BÞ; Pð:A; :BÞÞ
+  ðPðA; BÞ; PðA; :BÞ; Pð:A; BÞ; Pð:A; :BÞÞ
 
 consisting of these four values a distribution or joint probability distribution of the
 variables A and B. A shorthand for this is P(A, B). The distribution in the case of
 two variables can be nicely visualized in the form of a table (matrix), represented
 as follows:
 
-                 P(A, B)             B¼w                   B¼f
-                 A¼w                 P (A, B)              P (A, ¬B)
-                 A¼f                 P (¬A, B)             P (¬A, ¬B)
+  P(A, B)  B¼w  B¼f
+  A¼w  P (A, B)  P (A, ¬B)
+  A¼f  P (¬A, B)  P (¬A, ¬B)
 
 
 For the d variables X1 ; . . . ; Xd with n values each, the distribution has the values
@@ -273,74 +267,73 @@ Example 7.4 On Landsdowne street in Boston, the speed of 100 vehicles is mea-
 sured. For each measurement it is also noted whether the driver is a student.
 The results are
 
-Event                                              Frequency            Relative frequency
-Vehicle observed                                   100                  1
-Driver is a student (S)                             30                  0.3
-Speed too high (G)                                  10                  0.1
-Driver is a student and speeding (S ∧ G)             5                  0.05
+Even  Frequency  Relative frequency
+Vehicle observed  100  1
+Driver is a student (S)  30  0.3
+Speed too high (G)  10  0.1
+Driver is a student and speeding (S ∧ G)  5  0.05
 
-   We pose the question: Do students speed more frequently than the average
+  We pose the question: Do students speed more frequently than the average
 person, or than non-students?1
 
 
 
 1
  The computed probabilities can only be used for continued propositions if the measured sample
-(100 vehicles) is representative. Otherwise only propositions about the observed 100 vehicles can
+(100 vehicles) is representative. Otherwise only propositions abou  he observed 100 vehicles can
 be made.
 
-
 [PAGE 144]
-7.1 Computing with Probabilities                                               131
+7.1 Computing with Probabilities  131
 
-   The answer is given by the probability
-
-
-                    jDriver is a student and speedingj   5  1
-         PðGjSÞ ¼                                      ¼   ¼  0:17
-                           jDriver is a studentj         30 6
+  The answer is given by the probability
 
 
-for speeding under the condition that the driver is a student. This is obviously
+  jDriver is a student and speedingj  5  1
+  PðGjSÞ ¼  ¼  ¼  0:17
+  jDriver is a studentj  30 6
+
+
+for speeding under the condition tha  he driver is a student. This is obviously
 different from the a priori probability P(G) = 0.1 for speeding. For the a priori
 probability, the event space is not limited by additional conditions.
 
 
-   Deﬁnition 7.3 For two events A and B, the probability P(A|B) for A under
-   the condition B (conditional probability) is deﬁned by
+  Deﬁnition 7.3 For two events A and B, the probability P(A|B) for A under
+  he condition B (conditional probability) is deﬁned by
 
-                                              PðA ^ BÞ
-                                   PðAjBÞ ¼            :
-                                                PðBÞ
+  PðA ^ BÞ
+  PðAjBÞ ¼  :
+  PðBÞ
 
 
 
-   In Example 7.4 we see that in the case of a ﬁnite event space, the conditional
+  In Example 7.4 we see that in the case of a ﬁnite event space, the conditional
 probability P(A|B) can be understood as the probability of A ∧ B when we only
-look at the event B, that is, as
+look a  he event B, that is, as
 
-                                               jA ^ Bj
-                                   PðAjBÞ ¼            :
-                                                 jBj
+  jA ^ Bj
+  PðAjBÞ ¼  :
+  jBj
 
 
 This formula can be easily derived using Deﬁnition 7.2 on page 129
 
-                                                 jA^Bj
-                                    PðA ^ BÞ   jXj   jA ^ Bj
-                      PðAjBÞ ¼               ¼ jBj ¼         :
-                                      PðBÞ             jBj
-                                                  jXj
+  jA^Bj
+  PðA ^ BÞ  jXj  jA ^ Bj
+  PðAjBÞ ¼  ¼ jBj ¼  :
+  PðBÞ  jBj
+  jXj
 
 
 
 
-   Deﬁnition 7.4 If, for two events A and B,
+  Deﬁnition 7.4 If, for two events A and B,
 
-                                    PðAjBÞ ¼ PðAÞ;
+  PðAjBÞ ¼ PðAÞ;
 
-   then these events are called independent.
+  hen these events are called independent.
 
 
-   Thus A and B are independent if the probability of the event A is not influenced
+  Thus A and B are independent if the probability of the event A is not influenced
 by the event B.

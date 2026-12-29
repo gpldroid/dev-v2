@@ -1,212 +1,208 @@
 [PAGE 321]
-                     The RBF works in a simple but smart way. It creates a margin around every sup-
-                     port vector — drawing bubbles in the feature space, as shown in Figure 17-3.
-                     Then, according to the gamma hyper-parameter value, it expands or restricts the
-                     volume of the bubbles so that they fuse with each other and shape classification
-                     areas. The gamma value plays the role of the radius of all the bubbles that RBF cre-
-                     ated. The resulting margin and the hyperplane passing through it will conse-
-                     quently show very curvy boundaries, demonstrating that it can be quite flexible,
-                     as in the examples provided by Figure 17-3.
+The RBF works in a simple but smart way. It creates a margin around every sup-
+  port vector — drawing bubbles in the feature space, as shown in Figure 17-3.
+  Then, according to the gamma hyper-parameter value, it expands or restricts the
+  volume of the bubbles so tha  hey fuse with each other and shape classification
+  areas. The gamma value plays the role of the radius of all the bubbles that RBF cre-
+  ated. The resulting margin and the hyperplane passing through it will conse-
+  quently show very curvy boundaries, demonstrating that it can be quite flexible,
+  as in the examples provided by Figure 17-3.
 
 
 
 
-     FIGURE 17-3:
-     An RBF kernel
+  FIGURE 17-3:
+  An RBF kernel
  that uses diverse
 hyper-parameters
-  to create unique
-    SVM solutions.
+  o create unique
+  SVM solutions.
 
 
-                     The RBF kernel can adapt itself to different learning strategies, resulting in a
-                     bended hyperplane when C, the error cost, is high, and creating a smoother curve
-                     line when C is low. It can also fit complex shapes, such as the bull’s eye, when a
-                     class is placed inside another. All this flexibility comes at the expense of a larger
-                     estimate variance, but it also detects complex classification rules that other algo-
-                     rithms may fail to find.
+  The RBF kernel can adapt itself to different learning strategies, resulting in a
+  bended hyperplane when C, the error cost, is high, and creating a smoother curve
+  line when C is low. It can also fit complex shapes, such as the bull’s eye, when a
+  class is placed inside another. All this flexibility comes a  he expense of a larger
+  estimate variance, but it also detects complex classification rules that other algo-
+  rithms may fail to find.
 
-                     When tuning an RBF kernel, first fix C, the error cost, to define a bended separat-
-                     ing hyperplane; then tune gamma to make the margin shape rough and broken
-                     when the hyper-parameter gamma is low or regular and fused into large bubble-
-                     shaped areas when it is high.
+  When tuning an RBF kernel, first fix C, the error cost, to define a bended separat-
+  ing hyperplane; then tune gamma to make the margin shape rough and broken
+  when the hyper-parameter gamma is low or regular and fused into large bubble-
+  shaped areas when it is high.
 
-                     The polynomial and sigmoid kernels aren’t as adaptable as RBF, thus showing
-                     more bias, yet they are both nonlinear transformations of the separating hyper-
-                     plane. If the sigmoid features a single bend, the polynomial function can have as
-                     many bends or separated hyperplanes as its set degree. The higher the degree, the
-                     longer it takes to compute.
+  The polynomial and sigmoid kernels aren’t as adaptable as RBF, thus showing
+  more bias, ye  hey are both nonlinear transformations of the separating hyper-
+  plane. If the sigmoid features a single bend, the polynomial function can have as
+  many bends or separated hyperplanes as its set degree. The higher the degree, the
+  longer i  akes to compute.
 
-                     You have many shape values to fix when using the sigmoid and polynomial ker-
-                     nels: gamma and coef0 for both and degree for polynomial. Because determining
-                     the effects that different values have on these parameters is difficult, you need to
-                     test different value combinations, using a grid search, for instance, and evaluate
-                     the results on a practical basis. Figure 17-4 provides visual representations of
-                     what you can do with the polynomial and the sigmoid kernels.
-
-
+  You have many shape values to fix when using the sigmoid and polynomial ker-
+  nels: gamma and coef0 for both and degree for polynomial. Because determining
+  he effects that different values have on these parameters is difficult, you need to
+  est different value combinations, using a grid search, for instance, and evaluate
+  he results on a practical basis. Figure 17-4 provides visual representations of
+  what you can do with the polynomial and the sigmoid kernels.
 
 
-                          CHAPTER 17 Going a Step beyond Using Support Vector Machines               307
 
+
+  CHAPTER 17 Going a Step beyond Using Support Vector Machines  307
 
 [PAGE 322]
-    FIGURE 17-4:
+FIGURE 17-4:
   A sigmoid (left)
 and a polynomial
-    kernel (right)
-   applied to the
-      same data.
+  kernel (right)
+  applied to the
+  same data.
 
 
 
-                     In spite of the possibility of creating your own kernel function, most data prob-
-                     lems are easily solved using the RBF. Simply look for the right combination C and
-                     gamma by trying different values systematically until you achieve a best result for
-                     your validation set or cross-validation procedure.
+  In spite of the possibility of creating your own kernel function, most data prob-
+  lems are easily solved using the RBF. Simply look for the right combination C and
+  gamma by trying different values systematically until you achieve a best result for
+  your validation set or cross-validation procedure.
 
 
 
 
 Illustrating Hyper-Parameters
-                     Although SVMs are complex learning algorithms, they are versatile and easy to
-                     use when implemented by a Python class or an R function. Interestingly, both
-                     Scikit-learn and the R e1071 libraries (developed by the TU Wien E1071 group on
-                     probability theory) rely on the same external C++ library (with a C API to interface
-                     with other languages) developed at the National Taiwan University. You can find
-                     more on the shared LIBSVM for SVM classification and regression at http://www.
-                     csie.ntu.edu.tw/~cjlin/libsvm/. The Python implementation also uses the
-                     LIBLINEAR C library from the same authors at Taiwan University, which special-
-                     izes in classification problems using linear methods on large and sparse datasets
-                     (see more at http://www.csie.ntu.edu.tw/~cjlin/liblinear/).
+  Although SVMs are complex learning algorithms, they are versatile and easy to
+  use when implemented by a Python class or an R function. Interestingly, both
+  Scikit-learn and the R e1071 libraries (developed by the TU Wien E1071 group on
+  probability theory) rely on the same external C++ library (with a C API to interface
+  with other languages) developed a  he National Taiwan University. You can find
+  more on the shared LIBSVM for SVM classification and regression at http://www.
+  csie.ntu.edu.tw/~cjlin/libsvm/. The Python implementation also uses the
+  LIBLINEAR C library from the same authors at Taiwan University, which special-
+  izes in classification problems using linear methods on large and sparse datasets
+  (see more at http://www.csie.ntu.edu.tw/~cjlin/liblinear/).
 
-                     Because both Python and R wrap the same C library, they offer the same function-
-                     ality with the same hyper-parameters. Tables 17-1 and 17-2 show a complete
-                     overview of both classification and regression SVM across the two languages.
+  Because both Python and R wrap the same C library, they offer the same function-
+  ality with the same hyper-parameters. Tables 17-1 and 17-2 show a complete
+  overview of both classification and regression SVM across the two languages.
 
 
 
-TABLE 17-1           Software Implementations for Classification
- Python/R implementation             Purpose                            Hyper-parameters
+TABLE 17-1  Software Implementations for Classification
+ Python/R implementation  Purpose  Hyper-parameters
 
- Python: sklearn.svm.SVC             The LIBSVM implementation for      C (cost in R), kernel, degree,
-                                     binary and multiclass linear and   gamma, coef0
- R: svm(type= “C-classification”)    kernel classification
+ Python: sklearn.svm.SVC  The LIBSVM implementation for  C (cost in R), kernel, degree,
+  binary and multiclass linear and  gamma, coef0
+ R: svm(type= “C-classification”)  kernel classification
 
- Python: sklearn.svm.NuSVC           Same as above                      nu, kernel, degree, gamma. coef0
+ Python: sklearn.svm.NuSVC  Same as above  nu, kernel, degree, gamma. coef0
 
  R: svm(type=”nu-classification”)
 
 
 
 
-308      PART 4 Learning from Smart and Big Data
-
+308  PART 4 Learning from Smart and Big Data
 
 [PAGE 323]
- Python/R implementation             Purpose                               Hyper-parameters
+Python/R implementation  Purpose  Hyper-parameters
 
- Python: sklearn.svm.                Unsupervised detection                nu, kernel, degree, gamma, coef0
- OneClassSVM                         of outliers
+ Python: sklearn.svm.  Unsupervised detection  nu, kernel, degree, gamma, coef0
+ OneClassSVM  of outliers
 
  R: svm(type=”one-classification”)
 
- Python: sklearn.svm.LinearSVC       Based on LIBLINEAR, it is a binary    Penalty, loss, C (cost in R)
-                                     and multiclass linear classifier
+ Python: sklearn.svm.LinearSVC  Based on LIBLINEAR, it is a binary  Penalty, loss, C (cost in R)
+  and multiclass linear classifier
 
 
 
-TABLE 17-2          Regression Implementations
- Class                               Purpose                              Hyper-parameters
+TABLE 17-2  Regression Implementations
+ Class  Purpose  Hyper-parameters
 
- Python: sklearn.svm.SVR             The LIBSVM implementation            C (cost in R), kernel, degree,
-                                     for regression                       gamma, epsilon, coef0
+ Python: sklearn.svm.SVR  The LIBSVM implementation  C (cost in R), kernel, degree,
+  for regression  gamma, epsilon, coef0
  R: svm(type=”eps-regression”)
 
- Python: sklearn.svm.NuSVR           Same as preceding item               nu, C (cost in R), kernel, degree,
-                                                                          gamma, coef0
+ Python: sklearn.svm.NuSVR  Same as preceding item  nu, C (cost in R), kernel, degree,
+  gamma, coef0
  R: svm(type=”nu-regression”)
 
 
 
-                    In previous sections, the chapter discusses most of the hyper-parameters, such as
-                    C, kernel, gamma, and degree, when describing how an SVM algorithm works in
-                    its basic formulation and with kernels. You may be surprised to find that two new
-                    SVM versions exist for both classification and regression algorithms; one of them
-                    is based on the Nu hyper-parameter. The only differences with the Nu version are
-                    the parameters it takes and the use of a slightly different algorithm. Using either
-                    SVM version gets the same results, so you normally choose the non-Nu version.
+  In previous sections, the chapter discusses most of the hyper-parameters, such as
+  C, kernel, gamma, and degree, when describing how an SVM algorithm works in
+  its basic formulation and with kernels. You may be surprised to find tha  wo new
+  SVM versions exist for both classification and regression algorithms; one of them
+  is based on the Nu hyper-parameter. The only differences with the Nu version are
+  he parameters i  akes and the use of a slightly different algorithm. Using either
+  SVM version gets the same results, so you normally choose the non-Nu version.
 
-                    Python also offers a linear version of SVM, LinearSVC, which is more like the lin-
-                    ear regression model than an SVC. It also permits regularization and provides a
-                    fast SVM classification that works well with sparse textual matrices. You see this
-                    implementation again in Part 5 when dealing with text classification.
+  Python also offers a linear version of SVM, LinearSVC, which is more like the lin-
+  ear regression model than an SVC. It also permits regularization and provides a
+  fast SVM classification that works well with sparse textual matrices. You see this
+  implementation again in Part 5 when dealing with text classification.
 
 
 
 
 Classifying and Estimating with SVM
-                    As an example of how you can use an SVM to work out a complex problem, this
-                    section demonstrates a handwritten recognition task and solves it using a nonlin-
-                    ear kernel, the RBF. The SVM algorithm learns from the digits dataset available
-                    from the module datasets in the Scikit-learn package. The digits dataset contains
-                    a series of 8-x-8 grayscale pixel images of handwritten numbers ranging from
-                    0 to 9. The problem is quite simple when compared to many problems that image
-                    recognition engines solve today, but it helps you grasp the potential of the
+  As an example of how you can use an SVM to work out a complex problem, this
+  section demonstrates a handwritten recognition task and solves it using a nonlin-
+  ear kernel, the RBF. The SVM algorithm learns from the digits dataset available
+  from the module datasets in the Scikit-learn package. The digits dataset contains
+  a series of 8-x-8 grayscale pixel images of handwritten numbers ranging from
+  0 to 9. The problem is quite simple when compared to many problems that image
+  recognition engines solve today, but it helps you grasp the potential of the
 
 
 
 
-                           CHAPTER 17 Going a Step beyond Using Support Vector Machines                        309
-
+  CHAPTER 17 Going a Step beyond Using Support Vector Machines  309
 
 [PAGE 324]
-                     learning approach. Even though the example relies on Python, you could create a
-                     similar example using R because both languages rely on the same LIBSVM library
-                     working behind the scenes. The example output appears in Figure 17-5.
+learning approach. Even though the example relies on Python, you could create a
+  similar example using R because both languages rely on the same LIBSVM library
+  working behind the scenes. The example output appears in Figure 17-5.
 
-                       import matplotlib.pyplot as plt
-                       import matplotlib as mpl
-                       from sklearn.datasets import load_digits
-                       import numpy as np
-                       import random
+  import matplotlib.pyplot as plt
+  import matplotlib as mpl
+  from sklearn.datasets import load_digits
+  import numpy as np
+  import random
 
-                       digits = load_digits()
-                       X,y = digits.data, digits.target
+  digits = load_digits()
+  X,y = digits.data, digits.target
 
-                       %matplotlib inline
-                       random_examples = [random.randint(0,len(digits.images))
-                                          for i in range(10)]
-                       for n,number in enumerate(random_examples):
-                           plt.subplot(2, 5, n+1)
-                           plt.imshow(digits.images[number],cmap='binary',
-                                      interpolation='none', extent=[0,8,0,8])
-                           plt.grid()
-                       plt.show()
-
-
+  %matplotlib inline
+  random_examples = [random.randint(0,len(digits.images))
+  for i in range(10)]
+  for n,number in enumerate(random_examples):
+  plt.subplot(2, 5, n+1)
+  plt.imshow(digits.images[number],cmap='binary',
+  interpolation='none', extent=[0,8,0,8])
+  plt.grid()
+  plt.show()
 
 
-      FIGURE 17-5:
+
+
+  FIGURE 17-5:
   A sample from
-      the MNIST
+  he MNIST
 handwritten digit
 dataset provided
   by Scikit-learn.
 
 
 
-                     The example code randomly prints a few samples so that you can see an example
-                     of the different handwritten styles found in the dataset. Your printed examples
-                     may differ from those found in the book. The code renders the graphic informa-
-                     tion from a series of numbers, placed on a vector, each one pointing to a pixel in
-                     the image. The algorithm learns that if certain pixels activate together, the repre-
-                     sented image corresponds to a particular number.
+  The example code randomly prints a few samples so that you can see an example
+  of the different handwritten styles found in the dataset. Your printed examples
+  may differ from those found in the book. The code renders the graphic informa-
+  ion from a series of numbers, placed on a vector, each one pointing to a pixel in
+  he image. The algorithm learns that if certain pixels activate together, the repre-
+  sented image corresponds to a particular number.
 
 
 
-310      PART 4 Learning from Smart and Big Data
-
+310  PART 4 Learning from Smart and Big Data
 
 [PAGE 325]
 This example demonstrates the idea espoused by the Analogizers tribe: Certain
@@ -220,7 +216,7 @@ in a space made of features. Then SVMs works on similarity, associating points
 and patterns based on distance.
 
 To verify the results from the model correctly, you first extract 30 percent of the
-examples to use as a test set (an out-of-sample). You also want to prepare the
+examples to use as a test set (an out-of-sample). You also wan  o prepare the
 features by rescaling them in the range from –1 to +1 to ease the SVM computa-
 tions. The algorithm first learns the parameters from the transformation of the
 training set alone and only after they are applied to the test set so that you avoid
@@ -236,12 +232,12 @@ ness of the representation by the machine learning algorithm, the example uses
 the accuracy score (the percentage of correct guesses) as a measure of how good
 the model is).
 
-  from sklearn.cross_validation import train_test_split
+  from sklearn.cross_validation impor  rain_test_split
   from sklearn.cross_validation import cross_val_score
   from sklearn.preprocessing import MinMaxScaler
   # We keep 30% random examples for test
   X_train, X_test, y_train, y_test = train_test_split(X,
-                      y, test_size=0.3, random_state=101)
+  y, test_size=0.3, random_state=101)
   # We scale the data in the range [-1,1]
   scaling = MinMaxScaler(feature_range=(-1, 1)).fit(X_train)
   X_train = scaling.transform(X_train)
@@ -250,107 +246,104 @@ the model is).
   from sklearn.svm import SVC
   svm = SVC()
   cv_performance = cross_val_score(svm, X_train, y_train,
-                                   cv=10)
-  test_performance = svm.fit(X_train, y_train).score(X_test,
-                                                     y_test)
+  cv=10)
+  est_performance = svm.fit(X_train, y_train).score(X_test,
+  y_test)
 
 
 
 
-      CHAPTER 17 Going a Step beyond Using Support Vector Machines              311
-
+  CHAPTER 17 Going a Step beyond Using Support Vector Machines  311
 
 [PAGE 326]
-                 print ('Cross-validation accuracy score: %0.3f,'
-                        ' test accuracy score: %0.3f'
-                        % (np.mean(cv_performance),test_performance))
+print ('Cross-validation accuracy score: %0.3f,'
+  ' test accuracy score: %0.3f'
+  % (np.mean(cv_performance),test_performance))
 
-                 Cross-validation accuracy score: 0.981,
-                  test accuracy score: 0.985
+  Cross-validation accuracy score: 0.981,
+  est accuracy score: 0.985
 
-               After having verified the cross-validation score using the default hyper-
-               parameters, the code uses a systematic search to look for better settings that could
-               provide a larger number of exact answers. During the search, the code tests dif-
-               ferent combinations of linear and RBF together with C and gamma parameters.
-               (This example can require a long time to run.)
+  After having verified the cross-validation score using the default hyper-
+  parameters, the code uses a systematic search to look for better settings that could
+  provide a larger number of exact answers. During the search, the code tests dif-
+  ferent combinations of linear and RBF together with C and gamma parameters.
+  (This example can require a long time to run.)
 
-                 from sklearn.grid_search import GridSearchCV
-                 import numpy as np
-                 learning_algo = SVC(kernel='linear', random_state=101)
-                 search_space = [{'kernel': ['linear'],
-                                  'C': np.logspace(-3, 3, 7)},
-                                 {'kernel': ['rbf'],
-                                  'C':np.logspace(-3, 3, 7),
-                                  'gamma': np.logspace(-3, 2, 6)}]
-                 gridsearch = GridSearchCV(learning_algo,
-                                           param_grid=search_space,
-                                           refit=True, cv=10)
-                 gridsearch.fit(X_train,y_train)
-                 print ('Best parameter: %s'
-                        % str(gridsearch.best_params_))
-                 cv_performance = gridsearch.best_score_
-                 test_performance = gridsearch.score(X_test, y_test)
-                 print ('Cross-validation accuracy score: %0.3f,'
-                        ' test accuracy score: %0.3f'
-                        % (cv_performance,test_performance))
+  from sklearn.grid_search import GridSearchCV
+  import numpy as np
+  learning_algo = SVC(kernel='linear', random_state=101)
+  search_space = [{'kernel': ['linear'],
+  'C': np.logspace(-3, 3, 7)},
+  {'kernel': ['rbf'],
+  'C':np.logspace(-3, 3, 7),
+  'gamma': np.logspace(-3, 2, 6)}]
+  gridsearch = GridSearchCV(learning_algo,
+  param_grid=search_space,
+  refit=True, cv=10)
+  gridsearch.fit(X_train,y_train)
+  print ('Best parameter: %s'
+  % str(gridsearch.best_params_))
+  cv_performance = gridsearch.best_score_
+  est_performance = gridsearch.score(X_test, y_test)
+  print ('Cross-validation accuracy score: %0.3f,'
+  ' test accuracy score: %0.3f'
+  % (cv_performance,test_performance))
 
-                 Best parameter: {'kernel': 'rbf', 'C': 1.0,
-                                  'gamma': 0.10000000000000001}
-                 Cross-validation accuracy score: 0.988,
-                    test accuracy score: 0.987
+  Best parameter: {'kernel': 'rbf', 'C': 1.0,
+  'gamma': 0.10000000000000001}
+  Cross-validation accuracy score: 0.988,
+  est accuracy score: 0.987
 
-               The computations may take a few minutes, after which the computer reports the
-               best kernel, C, and gamma parameters, together with an improved CV score reach-
-               ing almost 99 percent accuracy. The accuracy is high, indicating that the com-
-               puter can almost distinguish all the different ways to write numbers from 0 to 9.
-               As a final output, the code prints the numbers that the SVM wrongly predicted in
-               the test set (see Figure 17-6). As humans, we might wonder whether we would
-               have performed better than the machine learning algorithm did.
+  The computations may take a few minutes, after which the computer reports the
+  best kernel, C, and gamma parameters, together with an improved CV score reach-
+  ing almost 99 percent accuracy. The accuracy is high, indicating tha  he com-
+  puter can almost distinguish all the different ways to write numbers from 0 to 9.
+  As a final output, the code prints the numbers tha  he SVM wrongly predicted in
+  he test set (see Figure 17-6). As humans, we might wonder whether we would
+  have performed better than the machine learning algorithm did.
 
 
-312   PART 4 Learning from Smart and Big Data
-
+312  PART 4 Learning from Smart and Big Data
 
 [PAGE 327]
-                       prediction = gridsearch.predict(X_test)
-                       wrong_prediction = (prediction!=y_test)
-                       test_digits = scaling.inverse_transform(X_test)
-                       for n,(number,yp,yt) in enumerate(zip(
-                           scaling.inverse_transform(X_test)[wrong_prediction],
-                           prediction[wrong_prediction],
-                               y_test[wrong_prediction])):
-                           plt.subplot(2, 5, n+1)
-                           plt.imshow(number.reshape((8,8)),cmap='binary',
-                                      interpolation='none',
-                                      extent=[0,8,0,8])
-                           plt.title('pred:'+str(yp)+"!="+str(yt))
-                           plt.grid()
-                       plt.show()
+prediction = gridsearch.predict(X_test)
+  wrong_prediction = (prediction!=y_test)
+  est_digits = scaling.inverse_transform(X_test)
+  for n,(number,yp,yt) in enumerate(zip(
+  scaling.inverse_transform(X_test)[wrong_prediction],
+  prediction[wrong_prediction],
+  y_test[wrong_prediction])):
+  plt.subplot(2, 5, n+1)
+  plt.imshow(number.reshape((8,8)),cmap='binary',
+  interpolation='none',
+  extent=[0,8,0,8])
+  plt.title('pred:'+str(yp)+"!="+str(yt))
+  plt.grid()
+  plt.show()
 
 
 
 
-     FIGURE 17-6:
+  FIGURE 17-6:
  The handwritten
-numbers that the
-    SVM with RBF
-   kernel couldn’t
+numbers tha  he
+  SVM with RBF
+  kernel couldn’t
   guess correctly.
 
 
 
-                     The numbers that the algorithm got wrong are particularly difficult to guess, and
-                     it’s no wonder that it couldn’t get them all right. Also remember that the dataset
-                     provided by Scikit-learn is just a portion of the real MNIST dataset, which is avail-
-                     able at the website http://yann.lecun.com/exdb/mnist/. The full dataset con-
-                     sists of 60,000 training examples and 10,000 test examples. Using the same SVC
-                     algorithm and the same settings, the SVC can learn the original dataset, allowing
-                     the computer to read any handwritten number you present.
+  The numbers tha  he algorithm got wrong are particularly difficul  o guess, and
+  it’s no wonder that it couldn’t ge  hem all right. Also remember tha  he dataset
+  provided by Scikit-learn is just a portion of the real MNIST dataset, which is avail-
+  able a  he website http://yann.lecun.com/exdb/mnist/. The full dataset con-
+  sists of 60,000 training examples and 10,000 test examples. Using the same SVC
+  algorithm and the same settings, the SVC can learn the original dataset, allowing
+  he computer to read any handwritten number you present.
 
 
 
 
-                           CHAPTER 17 Going a Step beyond Using Support Vector Machines              313
-
+  CHAPTER 17 Going a Step beyond Using Support Vector Machines  313
 
 [PAGE 328]

@@ -1,109 +1,106 @@
 [PAGE 57]
-        Eventually, someone will be able to describe a problem in sufficient detail that a
-        specialized program can create the necessary algorithm using an appropriate
-        language. In other words, average people will eventually begin creating new
-        machine learning environments based on ideas they have and want to try. As with
-        creating machine learning tasks, people who create future environments will be
-        experts in their particular craft, rather than be computer scientists or data scien-
-        tists. Solving the science of machine learning will eventually turn into an engi-
-        neering exercise that will give anyone with a good idea the required access.
+Eventually, someone will be able to describe a problem in sufficient detail that a
+  specialized program can create the necessary algorithm using an appropriate
+  language. In other words, average people will eventually begin creating new
+  machine learning environments based on ideas they have and wan  o try. As with
+  creating machine learning tasks, people who create future environments will be
+  experts in their particular craft, rather than be computer scientists or data scien-
+  ists. Solving the science of machine learning will eventually turn into an engi-
+  neering exercise that will give anyone with a good idea the required access.
 
 
 
 
 Avoiding the Potential Pitfalls of
 Future Technologies
-        Any new technology comes with potential pitfalls. The higher the expectations for
-        that technology, the more severe the pitfalls become. Unrealistic expectations
-        cause all sorts of problems with machine learning because people think that what
-        they see in movies is what they’ll get in the real world. It’s essential to remember
-        the basic concepts presented in Chapter 1 — that machine learning algorithms
-        currently can’t feel, think independently, or create anything. Unlike those movie
-        AIs, a machine learning algorithm does precisely what you expect it to do, nothing
-        more. Of course, some of the results are amazing, but keeping expectations in line
-        with what the actual technology can do is important. Otherwise, you’ll promise
-        something that the technology can never deliver, and those adherents whom you
-        were expecting will go looking for the next big thing.
+  Any new technology comes with potential pitfalls. The higher the expectations for
+  ha  echnology, the more severe the pitfalls become. Unrealistic expectations
+  cause all sorts of problems with machine learning because people think that what
+  hey see in movies is wha  hey’ll get in the real world. It’s essential to remember
+  he basic concepts presented in Chapter 1 — that machine learning algorithms
+  currently can’t feel, think independently, or create anything. Unlike those movie
+  AIs, a machine learning algorithm does precisely what you expect i  o do, nothing
+  more. Of course, some of the results are amazing, but keeping expectations in line
+  with wha  he actual technology can do is important. Otherwise, you’ll promise
+  something tha  he technology can never deliver, and those adherents whom you
+  were expecting will go looking for the next big thing.
 
-        In fact, the uses for machine learning today are quite narrow. As described in
-        the article at https://www.linkedin.com/pulse/machine-learning-its-hard-
-        problems-valuable-toby-coppel, narrow AI, such as the business use of AI to
-        gain insights into huge datasets, relies on well-understood techniques that com-
-        panies have started to employ recently. The machine can’t infer anything, which
-        limits the use of the machine to the task for which the developer or data scientist
-        designed it. In fact, a good analogy for today’s algorithms is that they’re like a
-        tailored shirt (see the article at http://www.computerworld.com/article/
-        3006525/cloud-computing/why-microsofts-data-chief-thinks-machine-
-        learning-tools-are-like-­tailored-shirts.html for more details). You need
-        specialized skills to create an algorithm that is tailored to meet specific needs
-        today, but the future could see algorithms that can tackle nearly any task. Compa-
-        nies that rely on narrow AI need to exercise care in how they develop products or
-        services. A change in product or service offerings might place the data used for the
-        machine learning environment outside the learner algorithm’s domain, reducing
-        the output of the machine learning algorithm to gibberish (or at least making it
-        unreliable).
+  In fact, the uses for machine learning today are quite narrow. As described in
+  he article at https://www.linkedin.com/pulse/machine-learning-its-hard-
+  problems-valuable-toby-coppel, narrow AI, such as the business use of AI to
+  gain insights into huge datasets, relies on well-understood techniques that com-
+  panies have started to employ recently. The machine can’t infer anything, which
+  limits the use of the machine to the task for which the developer or data scientist
+  designed it. In fact, a good analogy for today’s algorithms is tha  hey’re like a
+  ailored shirt (see the article at http://www.computerworld.com/article/
+  3006525/cloud-computing/why-microsofts-data-chief-thinks-machine-
+  learning-tools-are-like-­tailored-shirts.html for more details). You need
+  specialized skills to create an algorithm that is tailored to meet specific needs
+  oday, bu  he future could see algorithms that can tackle nearly any task. Compa-
+  nies that rely on narrow AI need to exercise care in how they develop products or
+  services. A change in product or service offerings might place the data used for the
+  machine learning environment outside the learner algorithm’s domain, reducing
+  he output of the machine learning algorithm to gibberish (or at least making it
+  unreliable).
 
 
 
-                                        CHAPTER 3 Having a Glance at the Future         43
-
+  CHAPTER 3 Having a Glance a  he Future  43
 
 [PAGE 58]
-              STARTS AND STOPS IN AI USAGE
-              AI has had quite a few stops and starts. During its less intense periods, mainly from 1974
-              to 1980 and again from 1987 to 1993 (plus several smaller episodes), AI experienced
-              what has been called an AI winter, when investors have withdrawn funds from previous
-              investments in AI and machine learning because of disappointments in the practical
-              application of the technology. Part of the problem was the hype created by the press.
+STARTS AND STOPS IN AI USAGE
+  AI has had quite a few stops and starts. During its less intense periods, mainly from 1974
+  o 1980 and again from 1987 to 1993 (plus several smaller episodes), AI experienced
+  what has been called an AI winter, when investors have withdrawn funds from previous
+  investments in AI and machine learning because of disappointments in the practical
+  application of the technology. Part of the problem was the hype created by the press.
 
-              For instance, in 1966, investors expressed disappointment over the failure of machine
-              translation. Originally, everyone expected translation to work well within in a few years.
-              Translation is now a reality thanks to Google and Microsoft after about 50 years. DARPA
-              and private companies reduced investment in the 1970s and 1980s because the algo-
-              rithms of the time didn’t match the high expectations that mainly nonexperts formulated.
+  For instance, in 1966, investors expressed disappointment over the failure of machine
+  ranslation. Originally, everyone expected translation to work well within in a few years.
+  Translation is now a reality thanks to Google and Microsoft after about 50 years. DARPA
+  and private companies reduced investment in the 1970s and 1980s because the algo-
+  rithms of the time didn’t match the high expectations that mainly nonexperts formulated.
 
-              Thanks to the possible advancements proposed by key publications of eminent scholars
-              and experts like Prof. Geoffrey Hinton, AI winter ended every time, creating an opening
-              to a new spring in research and development of AI technologies. However, new winters
-              may be ahead of us. Though the hype cycles of a technology may be great because they
-              provide needed funds, practical and fact-based evaluation should conduct expectations
-              for new complex and revolutionary technologies such as AI and machine learning.
-
-
-
-
-              Deep learning, a technique that allows the machine to choose inputs by using mul-
-              tiple processing layers to analyze complex structures, is the next step in the pro-
-              cess of employing AI in practical ways, but few companies currently employ it and
-              it requires a huge amount of computing power to perform practical tasks. The
-              Deep Learning site (http://deeplearning.net/) provides you with resources for
-              working with deep learning in case you want to do so. This site offers articles,
-              tutorials, example code, and other information that you need to understand deep
-              learning better. Although you might think that everyone uses deep learning today,
-              it’s actually a future technology that a few companies choose to embrace even
-              though it isn’t perfected (or anywhere near perfected) at this point.
-
-              Using machine learning in an organization also requires that you hire people with
-              the right set of skills and create a team. Machine learning in the corporate envi-
-              ronment, where results mean an improvement in the bottom line, is relatively
-              new. Companies face challenges in getting the right team together, developing a
-              reasonable set of goals, and then actually accomplishing those goals. To attract a
-              world-class team, your company has to offer a problem that’s exciting enough to
-              entice the people needed from other organizations. It isn’t an easy task, and you
-              need to think about it as part of defining the goals for creating a machine learning
-              environment.
+  Thanks to the possible advancements proposed by key publications of eminent scholars
+  and experts like Prof. Geoffrey Hinton, AI winter ended every time, creating an opening
+  o a new spring in research and development of AI technologies. However, new winters
+  may be ahead of us. Though the hype cycles of a technology may be great because they
+  provide needed funds, practical and fact-based evaluation should conduct expectations
+  for new complex and revolutionary technologies such as AI and machine learning.
 
 
 
 
-44   PART 1 Introducing How Machines Learn
+  Deep learning, a technique that allows the machine to choose inputs by using mul-
+  iple processing layers to analyze complex structures, is the next step in the pro-
+  cess of employing AI in practical ways, but few companies currently employ it and
+  it requires a huge amount of computing power to perform practical tasks. The
+  Deep Learning site (http://deeplearning.net/) provides you with resources for
+  working with deep learning in case you wan  o do so. This site offers articles,
+  utorials, example code, and other information that you need to understand deep
+  learning better. Although you migh  hink that everyone uses deep learning today,
+  it’s actually a future technology that a few companies choose to embrace even
+  hough it isn’t perfected (or anywhere near perfected) a  his point.
 
+  Using machine learning in an organization also requires that you hire people with
+  he right set of skills and create a team. Machine learning in the corporate envi-
+  ronment, where results mean an improvement in the bottom line, is relatively
+  new. Companies face challenges in getting the righ  eam together, developing a
+  reasonable set of goals, and then actually accomplishing those goals. To attract a
+  world-class team, your company has to offer a problem that’s exciting enough to
+  entice the people needed from other organizations. It isn’t an easy task, and you
+  need to think about it as part of defining the goals for creating a machine learning
+  environment.
+
+
+
+
+44  PART 1 Introducing How Machines Learn
 
 [PAGE 59]
 2
 Preparing Your
 Learning Tools
-
 
 [PAGE 60]
 IN THIS PART . . .
@@ -118,18 +115,17 @@ Performing basic Python tasks
 
 Working with other machine learning tools
 
-
 [PAGE 61]
-                                         IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                         Determining which R distribution
-                                         to use
+  Determining which R distribution
+  o use
 
-                                         Performing an R installation on
-                                         Windows, Linux, and Mac OS X
+  Performing an R installation on
+  Windows, Linux, and Mac OS X
 
-                                         Obtaining and installing the source
-                                         code and datasets for this book
+  Obtaining and installing the source
+  code and datasets for this book
 
 
 
@@ -137,174 +133,171 @@ Working with other machine learning tools
 Chapter 4
 Installing an R
 Distribution
-     T
-            his book relies on two languages to demonstrate machine learning. Of
-            course, many other languages are available to use, but these two languages,
-            R and Python, provide the best resources and capabilities for studying and
-     working with machine learning examples. In addition, industry uses these two
-     languages the most as well. The first section of this chapter discusses some of the
-     R distributions you might consider using to meet specific machine learning needs.
-     The chapter also helps you understand why the book uses the particular R distri-
-     bution that it does.
+  T
+  his book relies on two languages to demonstrate machine learning. Of
+  course, many other languages are available to use, bu  hese two languages,
+  R and Python, provide the best resources and capabilities for studying and
+  working with machine learning examples. In addition, industry uses these two
+  languages the most as well. The first section of this chapter discusses some of the
+  R distributions you might consider using to meet specific machine learning needs.
+  The chapter also helps you understand why the book uses the particular R distri-
+  bution that it does.
 
-     In addition, you find out how to install R on your system in this chapter (assuming
-     that you use Linux, Mac OS X, or Windows as a platform).
+  In addition, you find out how to install R on your system in this chapter (assuming
+  hat you use Linux, Mac OS X, or Windows as a platform).
 
-     The next chapter gives you some basic information on how R works to make
-     ­following the examples easier. This book can’t provide you with a full-fledged R
-      tutorial (another whole book would be needed to perform that task), so the next
-      chapter is more of an overview designed to help you get started quickly.
+  The next chapter gives you some basic information on how R works to make
+  ­following the examples easier. This book can’t provide you with a full-fledged R
+  utorial (another whole book would be needed to perform tha  ask), so the next
+  chapter is more of an overview designed to help you get started quickly.
 
-     Chapters 6 and 7 help you install and obtain an overview of Python. You need both
-     languages to complete all the examples in the book because the examples rely on
-     the best language for the task. In other words, by following the examples in this
-     book, you not only discover how to perform machine learning tasks but also gain
-     insights into which language works best for a particular task.
+  Chapters 6 and 7 help you install and obtain an overview of Python. You need both
+  languages to complete all the examples in the book because the examples rely on
+  he best language for the task. In other words, by following the examples in this
+  book, you not only discover how to perform machine learning tasks but also gain
+  insights into which language works best for a particular task.
 
 
-                                       CHAPTER 4 Installing an R Distribution       47
-
+  CHAPTER 4 Installing an R Distribution  47
 
 [PAGE 62]
-               Even if you choose not to install R using the procedures in this chapter, you do
-               need to follow the procedures found in the last section of the chapter. These pro-
-               cedures help you to install the example source code and datasets used in this book.
-               If you don’t install these resources, you’ll find it much more difficult to follow the
-               text. Using the downloadable source code is a great idea because it helps you focus
-               on discovering how machine learning works, rather than waste time writing
-               error-free code. You can always recreate the examples manually later to practice
-               your new-found skills, but using the downloadable source code (found at http://
-               www.dummies.com/extras/machinelearning) during the first pass will greatly
-               enhance the learning experience.
+Even if you choose no  o install R using the procedures in this chapter, you do
+  need to follow the procedures found in the last section of the chapter. These pro-
+  cedures help you to install the example source code and datasets used in this book.
+  If you don’t install these resources, you’ll find it much more difficul  o follow the
+  ext. Using the downloadable source code is a great idea because it helps you focus
+  on discovering how machine learning works, rather than waste time writing
+  error-free code. You can always recreate the examples manually later to practice
+  your new-found skills, but using the downloadable source code (found at http://
+  www.dummies.com/extras/machinelearning) during the first pass will greatly
+  enhance the learning experience.
 
 
 
 
 Choosing an R Distribution with Machine
 Learning in Mind
-               R is a combination of an environment and a language. It’s a form of the S pro-
-               gramming language, which John Chambers originally created at Bell Laboratories
-               to make working with statistics easier. Rick Becker and Allan Wilks eventually
-               added to the S programming language as well. The goal of the R language is to
-               turn ideas into software quickly and easily. In other words, R is a language
-               designed to help someone who doesn’t have much programming experience ­create
-               code without a huge learning curve. This book uses R instead of S because R is a
-               freely downloadable product that can run most S code without modification; in
-               contrast, you have to pay for S. Given the examples used in the book, R is a great
-               choice. You can read more about R in general at https://www.r-project.org/
-               about.html.
+  R is a combination of an environment and a language. It’s a form of the S pro-
+  gramming language, which John Chambers originally created at Bell Laboratories
+  o make working with statistics easier. Rick Becker and Allan Wilks eventually
+  added to the S programming language as well. The goal of the R language is to
+  urn ideas into software quickly and easily. In other words, R is a language
+  designed to help someone who doesn’t have much programming experience ­create
+  code without a huge learning curve. This book uses R instead of S because R is a
+  freely downloadable produc  hat can run most S code without modification; in
+  contrast, you have to pay for S. Given the examples used in the book, R is a great
+  choice. You can read more about R in general at https://www.r-project.org/
+  about.html.
 
-               You don’t want to make sweeping generalizations about the languages used for
-               machine learning. Both R and Python are popular languages for different reasons.
-               Articles such as “In data science, the R language is swallowing Python” (http://
-               www.infoworld.com/article/2951779/application-development/in-data-
-               science-the-r-language-is-swallowing-python.html) initially seem to say
-               that R is becoming more popular for some reason. The author wisely backs away
-               from this statement by pointing out that R is best used for statistical purposes and
-               Python is a better general-purpose language. The best developers always have an
-               assortment of programming tools in their tool belts to make performing tasks
-               easier. Languages address developer needs, so you need to use the right language
-               for the job. After all, all languages ultimately become machine code that a proces-
-               sor understands — a language that few developers understand any longer because
-               high-level programming languages make development easier.
-
-
+  You don’t wan  o make sweeping generalizations abou  he languages used for
+  machine learning. Both R and Python are popular languages for different reasons.
+  Articles such as “In data science, the R language is swallowing Python” (http://
+  www.infoworld.com/article/2951779/application-development/in-data-
+  science-the-r-language-is-swallowing-python.html) initially seem to say
+  hat R is becoming more popular for some reason. The author wisely backs away
+  from this statement by pointing ou  hat R is best used for statistical purposes and
+  Python is a better general-purpose language. The best developers always have an
+  assortment of programming tools in their tool belts to make performing tasks
+  easier. Languages address developer needs, so you need to use the right language
+  for the job. After all, all languages ultimately become machine code that a proces-
+  sor understands — a language that few developers understand any longer because
+  high-level programming languages make development easier.
 
 
-48   PART 2 Preparing Your Learning Tools
 
+
+48  PART 2 Preparing Your Learning Tools
 
 [PAGE 63]
-       You can get a basic copy of R from the Comprehensive R Archive Network (CRAN)
-       site at https://cran.r-project.org/. The site provides both source code ver-
-       sions and compiled versions of the R distribution for various platforms. Unless
-       you plan to make your own changes to the basic R support or want to delve into
-       how R works, getting the compiled version is always better. If you use RStudio, as
-       suggested in the next paragraph, you must also download and install a copy of R.
+You can get a basic copy of R from the Comprehensive R Archive Network (CRAN)
+  site at https://cran.r-project.org/. The site provides both source code ver-
+  sions and compiled versions of the R distribution for various platforms. Unless
+  you plan to make your own changes to the basic R support or wan  o delve into
+  how R works, getting the compiled version is always better. If you use RStudio, as
+  suggested in the next paragraph, you must also download and install a copy of R.
 
-       This book uses the Desktop version of RStudio (https://www.rstudio.com/
-        products/rstudio/#Desktop) to make the task of working with R even easier.
-       This product is a free download, and you can get it in Linux (Debian/Ubuntu,
-       ­RedHat/CentOS, and SUSE Linux), Mac, and Windows versions. The book doesn’t
-        use the advanced features found in the paid version of the product, nor will you
-        require the RStudio Server features.
+  This book uses the Desktop version of RStudio (https://www.rstudio.com/
+  products/rstudio/#Desktop) to make the task of working with R even easier.
+  This product is a free download, and you can get it in Linux (Debian/Ubuntu,
+  ­RedHat/CentOS, and SUSE Linux), Mac, and Windows versions. The book doesn’t
+  use the advanced features found in the paid version of the product, nor will you
+  require the RStudio Server features.
 
-       You can try other R distributions if you find that you don’t like RStudio. The most
-       common alternative distributions are StatET (http://www.walware.de/goto/­
-       statet), Red-R (http://decisionstats.com/2010/09/28/red-r-1-8-groovy-
-       gui/ or http://www.red-r.org/), and Rattle (http://rattle.togaware.com/).
-       All of them are good products, but RStudio appears to have the strongest following
-       and is the simplest product to use. You can read discussions about the various
-       choices online at places such as https://www.quora.com/What-are-the-best-
-       choices-for-an-R-IDE. If you use an alternative distribution, the screenshots in
-       the book won’t match what you see onscreen, and the downloadable source code
-       files may not load without error (but should still work with minor touchups).
+  You can try other R distributions if you find that you don’t like RStudio. The most
+  common alternative distributions are StatET (http://www.walware.de/goto/­
+  statet), Red-R (http://decisionstats.com/2010/09/28/red-r-1-8-groovy-
+  gui/ or http://www.red-r.org/), and Rattle (http://rattle.togaware.com/).
+  All of them are good products, but RStudio appears to have the strongest following
+  and is the simplest produc  o use. You can read discussions abou  he various
+  choices online at places such as https://www.quora.com/What-are-the-best-
+  choices-for-an-R-IDE. If you use an alternative distribution, the screenshots in
+  he book won’t match what you see onscreen, and the downloadable source code
+  files may not load without error (but should still work with minor touchups).
 
 
 
 
 Installing R on Windows
-       Windows doesn’t come with R installed. Before you can install RStudio, you must
-       install a copy of R on your system. RStudio comes with a graphical installation
-       application for Windows, so getting a good install means using a wizard, much as
-       you would for any other installation. Of course, you need a copy of the installation
-       file before you begin, and you can find the required download information in the
-       “Choosing an R Distribution with Machine Learning in Mind” section, earlier in
-       this chapter. The following procedure should work fine on any Windows system:
+  Windows doesn’t come with R installed. Before you can install RStudio, you must
+  install a copy of R on your system. RStudio comes with a graphical installation
+  application for Windows, so getting a good install means using a wizard, much as
+  you would for any other installation. Of course, you need a copy of the installation
+  file before you begin, and you can find the required download information in the
+  “Choosing an R Distribution with Machine Learning in Mind” section, earlier in
+  his chapter. The following procedure should work fine on any Windows system:
 
-       1. Locate the downloaded copy of R on your system.
-            The name of this file varies, but it normally appears as R-3.2.3-win.exe. The
-            version number appears as part of the filename. In this case, the filename tells
-            you that you’ve downloaded version 3.2.3, which is the version of R used for
-            this book. Using a different version of R could cause problems with the
-            downloadable source code.
-
-
+  1. Locate the downloaded copy of R on your system.
+  The name of this file varies, but it normally appears as R-3.2.3-win.exe. The
+  version number appears as part of the filename. In this case, the filename tells
+  you that you’ve downloaded version 3.2.3, which is the version of R used for
+  his book. Using a different version of R could cause problems with the
+  downloadable source code.
 
 
-                                            CHAPTER 4 Installing an R Distribution             49
 
+
+  CHAPTER 4 Installing an R Distribution  49
 
 [PAGE 64]
-                       2. Double-click the installation file.
-                            You see the Select Setup Language dialog box, shown in Figure 4-1.
+2. Double-click the installation file.
+  You see the Select Setup Language dialog box, shown in Figure 4-1.
 
 
 
 
-       FIGURE 4-1:
-          Choose a
+  FIGURE 4-1:
+  Choose a
   language to use
-           for the R
+  for the R
 installation script.
 
 
 
-                       3. Choose a language from the list and then click OK.
-                            You see the Setup dialog box, shown in Figure 4-2. The content of this dialog
-                            box differs with the version of R you install. However, the main consideration is
-                            that you install version 3.2.3, as shown in the figure.
+  3. Choose a language from the list and then click OK.
+  You see the Setup dialog box, shown in Figure 4-2. The content of this dialog
+  box differs with the version of R you install. However, the main consideration is
+  hat you install version 3.2.3, as shown in the figure.
 
 
 
 
-       FIGURE 4-2:
-   Verify that you
+  FIGURE 4-2:
+  Verify that you
 install the correct
-     version of R.
+  version of R.
 
 
 
-                       4. Click Next.
-                            You see a licensing information dialog box.
+  4. Click Next.
+  You see a licensing information dialog box.
 
-                       5. Read the licensing information and then click Next.
-                            The wizard asks where you want to install R, as shown in Figure 4-3. The book
-                            assumes that you use the default installation location. If you use another
-                            location, you may need to modify procedures later in the book to work with
-                            your setup.
-
-
+  5. Read the licensing information and then click Next.
+  The wizard asks where you wan  o install R, as shown in Figure 4-3. The book
+  assumes that you use the default installation location. If you use another
+  location, you may need to modify procedures later in the book to work with
+  your setup.
 
 
-50      PART 2 Preparing Your Learning Tools
+
+
+50  PART 2 Preparing Your Learning Tools

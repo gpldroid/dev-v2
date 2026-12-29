@@ -1,79 +1,77 @@
 [PAGE 121]
-    FIGURE 6-13:
+FIGURE 6-13:
 The files that you
-  want to add to
-  the repository
+  wan  o add to
+  he repository
 appear as part of
   an upload list.
 
 
 
-                     data, and you use them in the examples to perform a variety of tasks. The follow-
-                     ing list provides a quick overview of the function used to import each of the data-
-                     sets into your Python code:
+  data, and you use them in the examples to perform a variety of tasks. The follow-
+  ing list provides a quick overview of the function used to import each of the data-
+  sets into your Python code:
 
 
-                      »» load_boston(): Regression analysis with the Boston house-prices dataset
-                      »» load_iris(): Classification with the iris dataset
-                      »» load_diabetes(): Regression with the diabetes dataset
-                      »» load_digits([n_class]): Classification with the digits dataset
-                      »» fetch_20newsgroups(subset='train'): Data from 20 newsgroups
-                      »» fetch_olivetti_faces(): Olivetti faces dataset from AT&T
-                     The technique for loading each of these datasets is the same across examples. The
-                     following example shows how to load the Boston house-prices dataset. You can
-                     find the code in the ML4D; 06; Dataset Load.ipynb notebook.
+  »» load_boston(): Regression analysis with the Boston house-prices dataset
+  »» load_iris(): Classification with the iris dataset
+  »» load_diabetes(): Regression with the diabetes dataset
+  »» load_digits([n_class]): Classification with the digits dataset
+  »» fetch_20newsgroups(subset='train'): Data from 20 newsgroups
+  »» fetch_olivetti_faces(): Olivetti faces dataset from AT&T
+  The technique for loading each of these datasets is the same across examples. The
+  following example shows how to load the Boston house-prices dataset. You can
+  find the code in the ML4D; 06; Dataset Load.ipynb notebook.
 
-                       from sklearn.datasets import load_boston
-                       Boston = load_boston()
-                       print Boston.data.shape
+  from sklearn.datasets import load_boston
+  Boston = load_boston()
+  print Boston.data.shape
 
-                     To see how the code works, click Run Cell. The output from the print call is
-                     (506L, 13L). You can see the output shown in Figure 6-14.
-
-
+  To see how the code works, click Run Cell. The output from the print call is
+  (506L, 13L). You can see the output shown in Figure 6-14.
 
 
-                                                  CHAPTER 6 Installing a Python Distribution       107
 
+
+  CHAPTER 6 Installing a Python Distribution  107
 
 [PAGE 122]
-      FIGURE 6-14:
+FIGURE 6-14:
 The Boston object
-     contains the
+  contains the
   loaded dataset.
 
 
 
 
-108      PART 2 Preparing Your Learning Tools
-
+108  PART 2 Preparing Your Learning Tools
 
 [PAGE 123]
-                                          IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                          Performing tasks with numbers and
-                                          logic
+  Performing tasks with numbers and
+  logic
 
-                                          Interacting with strings
+  Interacting with strings
 
-                                          Working with dates
+  Working with dates
 
-                                          Packaging tasks using functions
+  Packaging tasks using functions
 
-                                          Making decisions and repeating
-                                          tasks
+  Making decisions and repeating
+  asks
 
-                                          Managing data using sets, lists, and
-                                          tuples
+  Managing data using sets, lists, and
+  uples
 
-                                          Accessing individual items using
-                                          iterators
+  Accessing individual items using
+  iterators
 
-                                          Making data easier to access using
-                                          indexed storage
+  Making data easier to access using
+  indexed storage
 
-                                          Packaging code elements using
-                                          modules
+  Packaging code elements using
+  modules
 
 
 
@@ -81,89 +79,87 @@ The Boston object
 Chapter 7
 Coding in Python
 Using Anaconda
-     C
-            hapter 6 helps you create a Python installation that you can use for a variety
-            of purposes, including machine learning and data science. This chapter’s
-            focus is on providing a good overview of how Python works as a language
-     as well as to solve machine learning problems. If you already know Python, you
-     might be able to skip this chapter and move on to the next one. It might be best,
-     however, to at least skim this chapter and test some of the examples, just to be
-     sure that you have a good installation.
+  C
+  hapter 6 helps you create a Python installation that you can use for a variety
+  of purposes, including machine learning and data science. This chapter’s
+  focus is on providing a good overview of how Python works as a language
+  as well as to solve machine learning problems. If you already know Python, you
+  might be able to skip this chapter and move on to the next one. It might be best,
+  however, to at least skim this chapter and test some of the examples, jus  o be
+  sure that you have a good installation.
 
 
 
 
-                                CHAPTER 7 Coding in Python Using Anaconda            109
-
+  CHAPTER 7 Coding in Python Using Anaconda  109
 
 [PAGE 124]
-               If you’re new to Python, you can’t use this book to learn Python from scratch —
-               for that, you need a book such as Beginning Programming with Python For Dummies,
-               by this book’s coauthor John Mueller (Wiley), or you need a tutorial such as the
-               one at https://docs.python.org/2/tutorial/. This chapter assumes that
-               you’ve worked with other programming languages and have at least an idea of
-               how Python works. This limitation aside, you can use this chapter for a refresher
-               on how things work in Python, which is all that many people really need. You find
-               out the basics of working with Python data types, coding structures, and data
-               manipulation strategies.
+If you’re new to Python, you can’t use this book to learn Python from scratch —
+  for that, you need a book such as Beginning Programming with Python For Dummies,
+  by this book’s coauthor John Mueller (Wiley), or you need a tutorial such as the
+  one at https://docs.python.org/2/tutorial/. This chapter assumes that
+  you’ve worked with other programming languages and have at least an idea of
+  how Python works. This limitation aside, you can use this chapter for a refresher
+  on how things work in Python, which is all that many people really need. You find
+  ou  he basics of working with Python data types, coding structures, and data
+  manipulation strategies.
 
-               This book uses Python 2.7.x. The latest version of Python as of this writing is
-               ­version 2.7.11. If you try to use this book with Python 3.5.1 (or above), you may
-                need to modify the examples to compensate for the differences in that version.
-                The “Using Python 2.7.x for this book” sidebar in Chapter 6 gives you details about
-                Python version differences. Going through the examples in this chapter will help
-                you know what to expect with other examples in the book should you decide to use
-                version 3.5.1 when solving machine learning problems.
+  This book uses Python 2.7.x. The latest version of Python as of this writing is
+  ­version 2.7.11. If you try to use this book with Python 3.5.1 (or above), you may
+  need to modify the examples to compensate for the differences in that version.
+  The “Using Python 2.7.x for this book” sidebar in Chapter 6 gives you details about
+  Python version differences. Going through the examples in this chapter will help
+  you know wha  o expect with other examples in the book should you decide to use
+  version 3.5.1 when solving machine learning problems.
 
 
 
 
 Working with Numbers and Logic
-               Machine learning involves working with data of various sorts, but much of the
-               work involves numbers. In addition, you use logical values to make decisions
-               about the data you use. For example, you might need to know whether two values
-               are equal or one value is greater than another value. Python supports these num-
-               ber and logic value types:
+  Machine learning involves working with data of various sorts, but much of the
+  work involves numbers. In addition, you use logical values to make decisions
+  abou  he data you use. For example, you might need to know whether two values
+  are equal or one value is greater than another value. Python supports these num-
+  ber and logic value types:
 
 
-                 »» Any whole number is an integer. For example, the value 1 is a whole
-                    number, so it’s an integer. On the other hand, 1.0 isn’t a whole number; it has
-                    a decimal part to it, so it’s not an integer. Integers are represented by the int
-                    data type. On most platforms, you can store numbers between
-                    –9,223,372,036,854,775,808 and 9,223,372,036,854,775,807 within an int
-                    (which is the maximum value that fits in a 64-bit variable).
+  »» Any whole number is an integer. For example, the value 1 is a whole
+  number, so it’s an integer. On the other hand, 1.0 isn’t a whole number; it has
+  a decimal par  o it, so it’s not an integer. Integers are represented by the int
+  data type. On most platforms, you can store numbers between
+  –9,223,372,036,854,775,808 and 9,223,372,036,854,775,807 within an int
+  (which is the maximum value that fits in a 64-bit variable).
 
-                 »» Any number that includes a decimal portion is a floating-point value. For
-                    example, 1.0 has a decimal part, so it’s a floating-point value. Many people get
-                    confused about whole numbers and floating-point numbers, but the differ-
-                    ence is easy to remember. If you see a decimal in the number, it’s a floating-
-                    point value. Python stores floating-point values in the float data type. The
-                    maximum value that a floating-point variable can contain is
-                    ±1.7976931348623157 × 10308 and the minimum value that a floating point
-                    variable can contain is ±2.2250738585072014 × 10-308 on most platforms.
-
-
+  »» Any number that includes a decimal portion is a floating-point value. For
+  example, 1.0 has a decimal part, so it’s a floating-point value. Many people get
+  confused about whole numbers and floating-point numbers, bu  he differ-
+  ence is easy to remember. If you see a decimal in the number, it’s a floating-
+  point value. Python stores floating-point values in the float data type. The
+  maximum value that a floating-point variable can contain is
+  ±1.7976931348623157 × 10308 and the minimum value that a floating point
+  variable can contain is ±2.2250738585072014 × 10-308 on most platforms.
 
 
-110   PART 2 Preparing Your Learning Tools
 
+
+110  PART 2 Preparing Your Learning Tools
 
 [PAGE 125]
- »» A complex number consists of a real number and an imaginary number
-     that are paired together. Just in case you’ve completely forgotten about
-     complex numbers, you can read about them at http://www.mathsisfun.
-     com/numbers/complex-numbers.html. The imaginary part of a complex
-     number always appears with a j after it. So, if you want to create a complex
-     number with 3 as the real part and 4 as the imaginary part, you make an
-     assignment like this: myComplex = 3 + 4j.
+»» A complex number consists of a real number and an imaginary number
+  hat are paired together. Just in case you’ve completely forgotten about
+  complex numbers, you can read abou  hem at http://www.mathsisfun.
+  com/numbers/complex-numbers.html. The imaginary part of a complex
+  number always appears with a j after it. So, if you wan  o create a complex
+  number with 3 as the real part and 4 as the imaginary part, you make an
+  assignment like this: myComplex = 3 + 4j.
 
  »» Logical arguments require Boolean values, which are named after
-     George Bool. When using a Boolean value in Python, you rely on the bool
-     type. A variable of this type can contain only two values: True or False. You
-     can assign a value by using the True or False keywords, or you can create an
-     expression that defines a logical idea that equates to true or false. For
-     example, you could say myBool = 1 > 2, which would equate to false
-     because 1 is most definitely not greater than 2.
+  George Bool. When using a Boolean value in Python, you rely on the bool
+  ype. A variable of this type can contain only two values: True or False. You
+  can assign a value by using the True or False keywords, or you can create an
+  expression that defines a logical idea that equates to true or false. For
+  example, you could say myBool = 1 > 2, which would equate to false
+  because 1 is most definitely not greater than 2.
 
 
 Now that you have the basics down, you can move on to see the data types in
@@ -176,7 +172,7 @@ numeric and logical data in Python.
 STYLISTIC CONCERNS WITH PYTHON
 Python developers designed Python to be easy to read and understand. For this reason,
 it comes with certain style conventions. You can see these conventions listed in the
-Pep-8 style guide (https://www.python.org/dev/peps/pep-0008/). If you want to
+Pep-8 style guide (https://www.python.org/dev/peps/pep-0008/). If you wan  o
 exchange your code with someone else or use it in a public venue, you need to follow
 the conventions relatively closely. However, personal code or example code that you
 create need not follow the conventions precisely.
@@ -184,193 +180,190 @@ create need not follow the conventions precisely.
 You must use the whitespace rules when writing your code because Python uses them to
 determine where code segments begin and end. In addition, Python has some odd rules
 that might seem randomly implemented but make the code easier to work with. For
-example, you can’t mix tabs and spaces in the same document to create whitespace when
+example, you can’t mix tabs and spaces in the same documen  o create whitespace when
 working with Python 3. (Python 2 does allow mixing of tabs and spaces.) The preference is
-to use spaces, and the Python editors on the market tend to use spaces by default.
+to use spaces, and the Python editors on the marke  end to use spaces by default.
 
 Some stylistic concerns are more about preference than about making the code work.
 For example, method names are supposed to use all lowercase letters, and to use under-
 scores to separate words, such as my_method. However, you can use camel case when
 desired, such as myMethod, or even pascal case, such as MyMethod, and the code will
-compile just fine. If you want to make a method private, however, you must use a leading
+compile just fine. If you wan  o make a method private, however, you must use a leading
 
-                                                                                 (continued)
+  (continued)
 
 
 
-                              CHAPTER 7 Coding in Python Using Anaconda                 111
-
+  CHAPTER 7 Coding in Python Using Anaconda  111
 
 [PAGE 126]
 (continued)
 
 
-                 underscore for it, such as _my_method. Adding two underscores, such as __my_method,
-                 invokes Python’s name mangling to make it harder (albeit not impossible) for someone
-                 to use the method. The point is that you don’t have to be a slave to the stylistic rules as
-                 long as you’re willing to live with the consequences of not following them completely.
+  underscore for it, such as _my_method. Adding two underscores, such as __my_method,
+  invokes Python’s name mangling to make it harder (albeit not impossible) for someone
+  o use the method. The point is that you don’t have to be a slave to the stylistic rules as
+  long as you’re willing to live with the consequences of not following them completely.
 
-                 Python does include magic words, such as __init__, __import__, and __file__. You
-                 don’t ever create these names yourself, and you use only the existing magic words as
-                 defined by Python. A list of these magic words appears at http://www.rafekettler.
-                 com/magicmethods.html. The guide tells you the most common uses for the magic
-                 words as well.
-
-
-
-
-                 Performing variable assignments
-                 When working with applications, you store information in variables. A variable is
-                 a kind of storage box. Whenever you want to work with the information, you
-                 access it using the variable. If you have new information that you want to store,
-                 you put it in a variable. Changing information means accessing the variable first
-                 and then storing the new value in the variable. Just as you store things in boxes in
-                 the real world, so you store things in variables (a kind of storage box) when work-
-                 ing with applications. To store data in a variable, you assign the data to it using
-                 any of a number of assignment operators (special symbols that tell you how to store
-                 the data). Table 7-1 shows the assignment operators that Python supports. (The
-                 example column assumes that MyVar starts with a value of 5 when such a value is
-                 needed.)
-
-
-
-TABLE 7-1        Python Assignment Operators
- Operator          Description                                                  Example
-
- =                 Assigns the value found in the right operand to the          MyVar = 2 results in MyVar
-                   left operand                                                 containing 2
-
- +=                Adds the value found in the right operand to the value       MyVar += 2 results in MyVar
-                   found in the left operand and places the result in the       containing 7
-                   left operand
-
- -=                Subtracts the value found in the right operand from the      MyVar −= 2 results in MyVar
-                   value found in the left operand and places the result in     containing 3
-                   the left operand
-
- *=                Multiplies the value found in the right operand by the       MyVar *= 2 results in MyVar
-                   value found in the left operand and places the result in     containing 10
-                   the left operand
+  Python does include magic words, such as __init__, __import__, and __file__. You
+  don’t ever create these names yourself, and you use only the existing magic words as
+  defined by Python. A list of these magic words appears at http://www.rafekettler.
+  com/magicmethods.html. The guide tells you the most common uses for the magic
+  words as well.
 
 
 
 
-112     PART 2 Preparing Your Learning Tools
+  Performing variable assignments
+  When working with applications, you store information in variables. A variable is
+  a kind of storage box. Whenever you wan  o work with the information, you
+  access it using the variable. If you have new information that you wan  o store,
+  you put it in a variable. Changing information means accessing the variable first
+  and then storing the new value in the variable. Just as you store things in boxes in
+  he real world, so you store things in variables (a kind of storage box) when work-
+  ing with applications. To store data in a variable, you assign the data to it using
+  any of a number of assignment operators (special symbols tha  ell you how to store
+  he data). Table 7-1 shows the assignment operators that Python supports. (The
+  example column assumes that MyVar starts with a value of 5 when such a value is
+  needed.)
 
+
+
+TABLE 7-1  Python Assignment Operators
+ Operator  Description  Example
+
+ =  Assigns the value found in the right operand to the  MyVar = 2 results in MyVar
+  left operand  containing 2
+
+ +=  Adds the value found in the right operand to the value  MyVar += 2 results in MyVar
+  found in the left operand and places the result in the  containing 7
+  left operand
+
+ -=  Subtracts the value found in the right operand from the  MyVar −= 2 results in MyVar
+  value found in the left operand and places the result in  containing 3
+  he left operand
+
+ *=  Multiplies the value found in the right operand by the  MyVar *= 2 results in MyVar
+  value found in the left operand and places the result in  containing 10
+  he left operand
+
+
+
+
+112  PART 2 Preparing Your Learning Tools
 
 [PAGE 127]
- Operator    Description                                                    Example
+Operator  Description  Example
 
- /=          Divides the value found in the left operand by the value       MyVar /= 2 results in MyVar
-             found in the right operand and places the result in the        containing 2.5
-             left operand
+ /=  Divides the value found in the left operand by the value  MyVar /= 2 results in MyVar
+  found in the right operand and places the result in the  containing 2.5
+  left operand
 
- %=          Divides the value found in the left operand by the value       MyVar %= 2 results in MyVar
-             found in the right operand and places the remainder in         containing 1
-             the left operand
+ %=  Divides the value found in the left operand by the value  MyVar %= 2 results in MyVar
+  found in the right operand and places the remainder in  containing 1
+  he left operand
 
- **=         Determines the exponential value found in the left             MyVar **= 2 results in MyVar
-             operand when raised to the power of the value found in         containing 25
-             the right operand and places the result in the
-             left operand
+ **=  Determines the exponential value found in the lef  MyVar **= 2 results in MyVar
+  operand when raised to the power of the value found in  containing 25
+  he right operand and places the result in the
+  left operand
 
- //=         Divides the value found in the left operand by the value       MyVar //= 2 results in MyVar
-             found in the right operand and places the integer (whole       containing 2
-             number) result in the left operand
-
-
-
-
-            Doing arithmetic
-            Storing information in variables makes it easily accessible. However, to perform
-            any useful work with the variable, you usually perform some type of arithmetic
-            operation on it. Python supports the common arithmetic operators that you use to
-            perform tasks manually. These operators appear in Table 7-2.
-
-
-
-TABLE 7-2   Python Arithmetic Operators
- Operator    Description                                                          Example
-
- +           Adds two values together                                             5+2=7
-
- –           Subtracts the right operand from left operand                        5–2=3
-
- *           Multiplies the right operand by the left operand                     5 * 2 = 10
-
- /           Divides the left operand by the right operand                        5 / 2 = 2.5
-
- %           Divides the left operand by the right operand and returns            5%2=1
-             the remainder
-
- **          Calculates the exponential value of the right operand by the         5 ** 2 = 25
-             left operand
-
- //          Performs integer division, in which the left operand is divided      5 // 2 = 2
-             by the right operand and only the whole number is returned
-             (also called floor division)
+ //=  Divides the value found in the left operand by the value  MyVar //= 2 results in MyVar
+  found in the right operand and places the integer (whole  containing 2
+  number) result in the left operand
 
 
 
 
-                                          CHAPTER 7 Coding in Python Using Anaconda                   113
+  Doing arithmetic
+  Storing information in variables makes it easily accessible. However, to perform
+  any useful work with the variable, you usually perform some type of arithmetic
+  operation on it. Python supports the common arithmetic operators that you use to
+  perform tasks manually. These operators appear in Table 7-2.
 
+
+
+TABLE 7-2  Python Arithmetic Operators
+ Operator  Description  Example
+
+ +  Adds two values together  5+2=7
+
+ –  Subtracts the right operand from left operand  5–2=3
+
+ *  Multiplies the right operand by the left operand  5 * 2 = 10
+
+ /  Divides the left operand by the right operand  5 / 2 = 2.5
+
+ %  Divides the left operand by the right operand and returns  5%2=1
+  he remainder
+
+ **  Calculates the exponential value of the right operand by the  5 ** 2 = 25
+  left operand
+
+ //  Performs integer division, in which the left operand is divided  5 // 2 = 2
+  by the right operand and only the whole number is returned
+  (also called floor division)
+
+
+
+
+  CHAPTER 7 Coding in Python Using Anaconda  113
 
 [PAGE 128]
-                    Sometimes you need to interact with just one variable. Python supports a number
-                    of unary operators, those that work with just one variable, as shown in Table 7-3.
+Sometimes you need to interact with just one variable. Python supports a number
+  of unary operators, those that work with just one variable, as shown in Table 7-3.
 
 
 
-TABLE 7-3           Python Unary Operators
- Operator            Description                                                 Example
+TABLE 7-3  Python Unary Operators
+ Operator  Description  Example
 
- ~                   Inverts the bits in a number so that all of the 0 bits      ~4 results in a value of –5
-                     become 1 bits and vice versa.
+ ~  Inverts the bits in a number so that all of the 0 bits  ~4 results in a value of –5
+  become 1 bits and vice versa.
 
- –                   Negates the original value so that positive becomes         –(–4) results in 4 and –4
-                     negative and vice versa.                                    results in –4
+ –  Negates the original value so that positive becomes  –(–4) results in 4 and –4
+  negative and vice versa.  results in –4
 
- +                   Is provided purely for the sake of completeness. This       +4 results in a value of 4
-                     operator returns the same value that you
-                     provide as input.
-
-
-
-                    Computers can perform other sorts of math tasks because of the way in which the
-                    processor works. It’s important to remember that computers store data as a series
-                    of individual bits. Python lets you access these individual bits using bitwise
-                    ­operators, as shown in Table 7-4.
+ +  Is provided purely for the sake of completeness. This  +4 results in a value of 4
+  operator returns the same value that you
+  provide as input.
 
 
 
-TABLE 7-4           Python Bitwise Operators
- Operator            Description                                                 Example
-
- & (And)             Determines whether both individual bits within two          0b1100 & 0b0110 = 0b0100
-                     operators are true and sets the resulting bit to True
-                     when they are.
-
- | (Or)              Determines whether either of the individual bits            0b1100 | 0b0110 = 0b1110
-                     within two operators are true and sets the resulting
-                     bit to True when they are.
-
- ^ (Exclusive or)    Determines whether just one of the individual bits          0b1100 ^ 0b0110 = 0b1010
-                     within two operators is true and sets the resulting bit
-                     to True when one is. When both bits are true or both
-                     bits are false, the result is False.
-
- ~ (One’s            Calculates the one’s complement value of a number.          ~0b1100 = –0b1101
- complement)                                                                     ~0b0110 = –0b0111
- << (Left shift)     Shifts the bits in the left operand left by the value of    0b00110011 << 2 = 0b11001100
-                     the right operand. All new bits are set to 0 and all bits
-                     that flow off the end are lost.
-
- >> (Right shift)    Shifts the bits in the left operand right by the value of   0b00110011 >> 2 = 0b00001100
-                     the right operand. All new bits are set to 0 and all bits
-                     that flow off the end are lost.
+  Computers can perform other sorts of math tasks because of the way in which the
+  processor works. It’s importan  o remember that computers store data as a series
+  of individual bits. Python lets you access these individual bits using bitwise
+  ­operators, as shown in Table 7-4.
 
 
 
+TABLE 7-4  Python Bitwise Operators
+ Operator  Description  Example
 
-114       PART 2 Preparing Your Learning Tools
+ & (And)  Determines whether both individual bits within two  0b1100 & 0b0110 = 0b0100
+  operators are true and sets the resulting bi  o True
+  when they are.
+
+ | (Or)  Determines whether either of the individual bits  0b1100 | 0b0110 = 0b1110
+  within two operators are true and sets the resulting
+  bi  o True when they are.
+
+ ^ (Exclusive or)  Determines whether just one of the individual bits  0b1100 ^ 0b0110 = 0b1010
+  within two operators is true and sets the resulting bit
+  o True when one is. When both bits are true or both
+  bits are false, the result is False.
+
+ ~ (One’s  Calculates the one’s complement value of a number.  ~0b1100 = –0b1101
+ complement)  ~0b0110 = –0b0111
+ << (Left shift)  Shifts the bits in the left operand left by the value of  0b00110011 << 2 = 0b11001100
+  he right operand. All new bits are se  o 0 and all bits
+  hat flow off the end are lost.
+
+ >> (Right shift)  Shifts the bits in the left operand right by the value of  0b00110011 >> 2 = 0b00001100
+  he right operand. All new bits are se  o 0 and all bits
+  hat flow off the end are lost.
+
+
+
+
+114  PART 2 Preparing Your Learning Tools

@@ -1,27 +1,27 @@
 [PAGE 225]
-212                                                      8   Machine Learning and Data Mining
+212  8  Machine Learning and Data Mining
 
-   We will give this concept, which is important for nearly all learning processes,
+  We will give this concept, which is important for nearly all learning processes,
 a general deﬁnition taken from [Mit97]:
 
 
-    Deﬁnition 8.7 Let a speciﬁc learning algorithm, that is, a learning agent, be
-    given. We call an agent A overﬁt to the training data if there is another agent
-    A′ whose error on the training data is larger than that of A, but whose error on
-    the whole distribution of data is smaller than the error of A.
+  Deﬁnition 8.7 Let a speciﬁc learning algorithm, that is, a learning agent, be
+  given. We call an agent A overﬁ  o the training data if there is another agent
+  A′ whose error on the training data is larger than that of A, but whose error on
+  he whole distribution of data is smaller than the error of A.
 
 
-   How can we now ﬁnd this point of minimum error on the test data? The most
+  How can we now ﬁnd this point of minimum error on the test data? The most
 obvious algorithm is called cross-validation. During construction of the tree, the
 error on the test data is measured in parallel. As soon as the error rises signiﬁcantly,
 the tree with the minimum error is saved. This algorithm is used by the CART
 system mentioned earlier.
-   C4.5 works somewhat differently. First, using the algorithm GENERATEDECI-
+  C4.5 works somewhat differently. First, using the algorithm GENERATEDECI-
 SIONTREE from Fig. 8.26 on page 207, it generates a tree which is usually overﬁt.
 Then, using pruning, it attempts to cut away nodes of the tree until the error on the
 test data, estimated by the error on the training data, begins to rise.8 Like the con-
 struction of the tree, this is also a greedy algorithm. This means that once a node is
-pruned, it cannot be re-inserted, even if this later turns out to be better.
+pruned, it cannot be re-inserted, even if this later turns ou  o be better.
 
 
 
@@ -30,28 +30,27 @@ pruned, it cannot be re-inserted, even if this later turns out to be better.
 Frequently individual attribute values are missing from the training data. In the
 LEXMED dataset, the following entry occurs:
 
-                      56; 1; 1; 1; 1; 1; 0; 1; 1; 1; 0; 390; ?; 14100; 0; 1;
+  56; 1; 1; 1; 1; 1; 0; 1; 1; 1; 0; 390; ?; 14100; 0; 1;
 
 in which one of the fever values is missing. Such data can nevertheless be used
 during construction of the decision tree. We can assign the attribute the most
 frequent value from the whole dataset or the most frequent of all data points from
 the same class. It is even better to substitute the probability distribution of all
-attribute values for the missing attribute value and to split the training example into
+attribute values for the missing attribute value and to spli  he training example into
 branches according to this distribution. This is incidentally a reason for the
-occurrence of non-integer values in the expressions in parentheses next to the leaf
+occurrence of non-integer values in the expressions in parentheses nex  o the leaf
 nodes of the C4.5 tree.
-    Missing values can occur not only during learning, but also during classiﬁcation.
+  Missing values can occur not only during learning, but also during classiﬁcation.
 These are handled in the same way as during learning.
 
 
 
 8
  It would be better to use the error on the test data directly. At least when the amount of training
-data is sufﬁcient to justify a separate testing set.
-
+data is sufﬁcien  o justify a separate testing set.
 
 [PAGE 226]
-8.4 Decision Tree Learning                                                              213
+8.4 Decision Tree Learning  213
 
 8.4.9 Summary
 
@@ -59,118 +58,116 @@ Learning of decision trees is a favorite approach to classiﬁcation tasks. The 
 for this are its simple application and speed. On a dataset of about 10 000 LEXMED
 data points with 15 attributes each, C4.5 requires about 0.3 s for learning. This is
 very fast compared to other learning algorithms.
-   For the user it is also important, however, that the decision tree as a learned
-model can be understood and potentially changed. It is also not difﬁcult to auto-
+  For the user it is also important, however, tha  he decision tree as a learned
+model can be understood and potentially changed. It is also not difﬁcul  o auto-
 matically transform a decision tree into a series of if-then-else statements and thus
 efﬁciently build it into an existing program.
-   Because a greedy algorithm is used for construction of the tree as well as during
+  Because a greedy algorithm is used for construction of the tree as well as during
 pruning, the trees are in general suboptimal. The discovered decision tree does usually
 have a relatively small error rate. However, there is potentially a better tree, because the
 heuristic greedy search of C4.5 prefers small trees and attributes with high information
-gain at the top of the tree. For attributes with many values, the presented formula for the
+gain a  he top of the tree. For attributes with many values, the presented formula for the
 information gain shows weaknesses. Alternatives to this are given in [Mit97].
 
 
-8.5    Cross-Validation and Overfitting
+8.5  Cross-Validation and Overfitting
 
 As discussed in Sect. 8.4.7, many learning algorithms have the problem of over-
 ﬁtting. Powerful learning algorithms, such as for example decision tree learning,
-can adapt the complexity of the learned model to the complexity of the training
+can adap  he complexity of the learned model to the complexity of the training
 data. This leads to overﬁtting if there is noise in the data.
-   With cross-validation one attempts to optimize the model complexity such that it
+  With cross-validation one attempts to optimize the model complexity such that it
 minimizes the classiﬁcation or approximation error on an unknown test data set.
 This requires the model complexity to be controllable by a parameter c. For
 decision trees this is, for example, the size of the tree. For the k nearest neighbor
 method from Sect. 8.3, the parameter is k, the number of nearest neighbors, while
 for neural networks it is the number of hidden neurons (see Chap. 9).
-   We vary a parameter c while training the algorithm on a training data set and
-choose the value of c that minimizes the error on an independent testing data set.
+  We vary a parameter c while training the algorithm on a training data set and
+choose the value of c that minimizes the error on an independen  esting data set.
 k-ary cross-validation works according to the following schema:
 
 
-    CrossValidation(X , k)
-    Partition data into k equally sized blocks X = X 1 ∪ . . . ∪ X k
-    For all γ ∈ {γmin , . . . , γmax }
-       For all i ∈ {1, . . . , k}
-            Train a model of complexity γ on X \X i
-            Compute the error E(γ, X i ) on the test set X i
-                                            
-       Compute the mean error E(γ) = k1 ki=1 E(γ, X i )
-    Choose the value γopt = argminγ E(γ) with smallest mean error
-    Train the final model with complexity γopt on the whole data set X
-
+  CrossValidation(X , k)
+  Partition data into k equally sized blocks X = X 1 ∪ . . . ∪ X k
+  For all γ ∈ {γmin , . . . , γmax }
+  For all i ∈ {1, . . . , k}
+  Train a model of complexity γ on X \X i
+  Compute the error E(γ, X i ) on the test set X i
+  
+  Compute the mean error E(γ) = k1 ki=1 E(γ, X i )
+  Choose the value γopt = argminγ E(γ) with smallest mean error
+  Train the final model with complexity γopt on the whole data set X
 
 [PAGE 227]
-214                                               8   Machine Learning and Data Mining
+214  8  Machine Learning and Data Mining
 
 The whole data set X is divided into k equally sized blocks. Then the algorithm is
 trained k times on k 1 blocks and tested on the remaining block. The k computed
 errors are averaged and the value copt with the smallest mean error is chosen to train
 the ﬁnal model on the whole data set X.
-    If the training set X is large, it may be divided, for example, into k ¼ 3 or k ¼ 10
+  If the training set X is large, it may be divided, for example, into k ¼ 3 or k ¼ 10
 blocks. The resulting increase in computational complexity is usually acceptable.
 For small training sets, it is preferable to train on all n feature vectors if possible.
 Then one can choose k ¼ n, which yields what is called leave-one-out
 cross-validation.
-    Cross-validation is the most important and most used automatic optimiza-
+  Cross-validation is the most important and most used automatic optimiza-
 tion method for model complexity. It solves the overﬁtting problem.
-We can gain additional insight into this problem from short look at the so called
+We can gain additional insight into this problem from short look a  he so called
 bias variance tradeoff. If an overly simple model is used, this forces
 the non-optimal approximation of the data in a certain direction (bias). On the
 other hand, if an overly complex model is used, it will tend to overﬁt any data
 set. Thus, for a new data sample from the same distribution, it may learn a very
 different model. The model therefore varies greatly for a change in the data
 (variance).
-    This relationship can be illustrated by the example of function approximation
+  This relationship can be illustrated by the example of function approximation
 using polynomials. If one chooses the degree of the polymonial as the complexity
 parameter c, degree 1 approximates a line, which is not a good approximation for
 non-trivial data. If, on the other hand, the polynomial degree equals n 1 for
-n points, it tends to hit every point and reduce the error on the training data to zero.
+n points, i  ends to hit every point and reduce the error on the training data to zero.
 This can be seen in Fig. 8.28 left on page 215, in which eight data points have been
 generated using
 
-                              yðxÞ ¼ sinðxÞ þ gð0; 0:2Þ;
+  yðxÞ ¼ sinðxÞ þ gð0; 0:2Þ;
 
 where g(0, 0.2) generates normally distributed noise with zero mean and a standard
 deviation of 0.2.
-   In the left image, in addition to the data points, the underlying sine function
+  In the left image, in addition to the data points, the underlying sine function
 (black) is inscribed, as well as a straight line (red) approximated using the method
 of least squares (see Sect. 9.4 oder [Ert15]). In addition, a seventh degree poly-
 nomial (green) is interpolated through the points, hitting each point, as well as a
-fourth degree polynomial (blue), which comes closest to the sine curve. In the right
+fourth degree polynomial (blue), which comes closes  o the sine curve. In the right
 image, the same approximations were carried out again on eight new data points.
 One can see very nicely that despite differing data, both straight lines deviate
 greatly from the data (large bias), but have a similar function graph (very small
-variance). Both seventh degree polynomials, on the other hand, ﬁt the data perfectly
-(zero bias), but they have very different function graphs (very large variance). This
+variance). Both seventh degree polynomials, on the other hand, ﬁ  he data perfectly
+(zero bias), bu  hey have very different function graphs (very large variance). This
 is an obvious overﬁtting effect. The fourth degree polynomial presents a good
 compromise. Cross-validation would presumably yield degree four as the optimal
 solution.
 
-
 [PAGE 228]
-8.6 Learning of Bayesian Networks                                                       215
+8.6 Learning of Bayesian Networks  215
 
- 1.5                                            1.5
-
-
-  1                                               1
+ 1.5  1.5
 
 
- 0.5                                            0.5
+  1  1
 
 
-  0                                               0
+ 0.5  0.5
 
 
--0.5                                            -0.5
+  0  0
 
 
-  -1                                             -1
+-0.5  -0.5
 
 
--1.5                                            -1.5
-       0    1   2    3    4     5     6     7          0   1   2   3    4     5     6     7
+  -1  -1
+
+
+-1.5  -1.5
+  0  1  2  3  4  5  6  7  0  1  2  3  4  5  6  7
 
 
 Fig. 8.28 Two different data sets approximated by polynomials of degree 1, 4 and 7. The bias
@@ -179,7 +176,7 @@ variance tradeoff is clearly visible
 
 
 
-8.6        Learning of Bayesian Networks
+8.6  Learning of Bayesian Networks
 
 In Sect. 7.4, it was shown how to build a Bayesian network manually. Now we
 will introduce algorithms for the induction of Bayesian networks. Similar to the
@@ -187,13 +184,13 @@ learning process described previously, a Bayesian network is automatically gen-
 erated from a ﬁle containing training data. This process is typically decomposed
 into two parts.
 1. Learning the network structure: For given variables, the network topology is
-   generated from the training data. This ﬁrst step is by far the more difﬁcult one
-   and will be given closer attention later.
+  generated from the training data. This ﬁrst step is by far the more difﬁcult one
+  and will be given closer attention later.
 2. Learning the conditional probabilities: For known network topologies, the CPTs
-   must be ﬁlled with values. If enough training data is available, all necessary
-   conditional probabilities can be estimated by counting the frequencies in the data.
-   This step can be automated relatively easily.
-   We will now explain how Bayesian networks learn using a simple algorithm
+  must be ﬁlled with values. If enough training data is available, all necessary
+  conditional probabilities can be estimated by counting the frequencies in the data.
+  This step can be automated relatively easily.
+  We will now explain how Bayesian networks learn using a simple algorithm
 from [Jen01].
 
 
@@ -204,17 +201,16 @@ dependency of the variables must be taken into account in order to obtain a simp
 network of good quality. The human developer relies on background knowledge,
 which is unavailable to the machine. Therefore, this procedure cannot be easily
 automated.
-   Finding an optimal structure for a Bayesian network can be formulated as a
+  Finding an optimal structure for a Bayesian network can be formulated as a
 classic search problem. Let a set of variables V1, … , Vn and a ﬁle with training data
 
-
 [PAGE 229]
-216                                                     8     Machine Learning and Data Mining
+216  8  Machine Learning and Data Mining
 
 be given. We are looking for a set of directed edges without cycles between the
 nodes V1, … , Vn, that is, a directed acyclic graph (DAG) which reproduces the
 underlying data as well as possible.
-    First we observe the search space. The number of different DAGs grows more
+  First we observe the search space. The number of different DAGs grows more
 than exponentially with the number of nodes. For ﬁve nodes there are 29281 and
 for nine nodes about 1015 different DAGs [MDBM00]. Thus an uninformed
 combinatorial search (see Sect. 6.2) in the space of all graphs with a given set of
@@ -224,29 +220,29 @@ Bayesian networks. It is possible to measure the classiﬁcation error of a netw
 during application to a set of test data, as is done, for example, in C4.5 (see
 Sect. 8.4). For this, however, the probabilities calculated by the Bayesian network
 must be mapped to a decision.
-    A direct measurement of the quality of a network can be taken over the prob-
+  A direct measurement of the quality of a network can be taken over the prob-
 ability distribution. We assume that, before the construction of the network from the
 data, we could determine (estimate) the distribution. Then we begin the search in
 the space of all DAGs, estimate the value of the CPTs for each DAG (that is, for
 each Bayesian network) using the data, and from that we calculate the distribution
-and compare it to the distribution known from the data. For the comparison of
+and compare i  o the distribution known from the data. For the comparison of
 distributions we will obviously need a distance metric.
-    Let us consider the weather prediction example from Exercise 7.3 on page 172
+  Let us consider the weather prediction example from Exercise 7.3 on page 172
 with the three variables Sky, Bar, Prec, and the distribution
 
-        PðSky; Bar; PrecÞ ¼ ð0:40; 0:07; 0:08; 0:10; 0:09; 0:11; 0:03; 0:12Þ:
+  PðSky; Bar; PrecÞ ¼ ð0:40; 0:07; 0:08; 0:10; 0:09; 0:11; 0:03; 0:12Þ:
 
 In Fig. 8.29 on page 217 two Bayesian networks are presented, which we will now
-compare with respect to their quality. Each of these networks makes an assumption
+compare with respec  o their quality. Each of these networks makes an assumption
 of independence, which is validated in that we determine the distribution of the
 network and then compare this with the original distribution (see Exercise 8.16 on
 page 241).
-    Because, for constant predetermined variables, the distribution is clearly repre-
+  Because, for constant predetermined variables, the distribution is clearly repre-
 sented by a vector of constant length, we can calculate the Euclidian norm of the
 difference of the two vectors as a distance between distributions. We deﬁne
-                                            X
-                              dq ðx; yÞ ¼        ðxi        yi Þ2
-                                             i
+  X
+  dq ðx; yÞ ¼  ðxi  yi Þ2
+  i
 
 
 as the sum of the squares of the distances of the vector components and calculate
@@ -254,13 +250,12 @@ the distance dq (Pa, P) ¼ 0.0029 of the distribution Pa of network 1 from the
 original distribution. For network 2 we calculate dq (Pb, P) ¼ 0.014. Clearly
 network 1 is a better approximation of the distribution. Often, instead of the square
 distance, the so-called Kullback–Leibler distance
-                                      X
-                        dk ðx; yÞ ¼       yi ðlog2 yi        log2 xi Þ;
-                                      i
-
+  X
+  dk ðx; yÞ ¼  yi ðlog2 yi  log2 xi Þ;
+  i
 
 [PAGE 230]
-8.6 Learning of Bayesian Networks                                                217
+8.6 Learning of Bayesian Networks  217
 
 
 
@@ -277,11 +272,11 @@ fusing and creates the risk of overﬁtting, as is the case in many other learni
 algorithms. To avoid overﬁtting, we give small networks a larger weight using a
 heuristic evaluation function
 
-                              f ðNÞ ¼ SizeðNÞ þ w  dk ðPN ; PÞ:
+  f ðNÞ ¼ SizeðNÞ þ w  dk ðPN ; PÞ:
 
 Here Size(N) is the number of entries in the CPTs and PN is the distribution of
 network N. w is a weight factor, which must be manually ﬁt.
-   The learning algorithm for Bayesian networks thus calculates the heuristic
+  The learning algorithm for Bayesian networks thus calculates the heuristic
 evaluation f(N) for many different networks and then chooses the network with the
 smallest value. As previously mentioned, the difﬁculty consists of the reduction of
 the search space for the network topology we are searching for. As a simple
@@ -289,13 +284,13 @@ algorithm it is possible, starting from a (for example causal) ordering of the v
 ables V1, … , Vn, to include in the graph only those edges for which i < j. We start
 with the maximal model which fulﬁlls this condition. This network is shown in
 Fig. 8.30 for ﬁve ordered variables.
-   Now, for example in the spirit of a greedy search (compare Sect. 6.3.1), one
+  Now, for example in the spirit of a greedy search (compare Sect. 6.3.1), one
 edge after another is removed until the value f no longer decreases.
-   This algorithm is not practical for larger networks in this form. The large search
+  This algorithm is not practical for larger networks in this form. The large search
 space, the manual tuning of the weight w, and the necessary comparison with a goal
 distribution P are reasons for this, because these can simply become too large, or
 the available dataset could be too small.
-   In fact, research into learning of Bayesian networks is still in full swing, and
+  In fact, research into learning of Bayesian networks is still in full swing, and
 there is a large number of suggested algorithms, for example the EM algorithm (see
 Sect. 8.9.2), Markov chain Monte Carlo methods, and Gibbs sampling [DHS01,
 Jor99, Jen01, HTF09]. Besides batch learning, which has been presented here, in
@@ -307,25 +302,24 @@ network with ﬁve variables
 and edges (Vi, Vj) which fulﬁll
 the condition i < j
 
-
 [PAGE 231]
-218                                                     8   Machine Learning and Data Mining
+218  8  Machine Learning and Data Mining
 
 network. Implementations of these algorithms also exist, such as Hugin (www.
 hugin.com) and Bayesware (www.bayesware.com).
 
 
 
-8.7    The Naive Bayes Classifier
+8.7  The Naive Bayes Classifier
 
 In Fig. 7.14 on page 166 the diagnosis of appendicitis was modeled as a Bayesian
 network. Because directed edges start at a diagnosis node and none end there, Bayes’
 formula must be used to answer a diagnosis query. For the symptoms S1, … , Sn and
 the k-value diagnosis D with the values b1, … , bk we calculate the probability
 
-                                              PðS1 ; . . .; Sn jDÞ  PðDÞ
-                     PðDjS1 ; . . .; Sn Þ ¼                               ;
-                                                   PðS1 ; . . .; Sn Þ
+  PðS1 ; . . .; Sn jDÞ  PðDÞ
+  PðDjS1 ; . . .; Sn Þ ¼  ;
+  PðS1 ; . . .; Sn Þ
 
 for the diagnosis given the patient’s symptoms. In the worst case, that is, if there
 were no independent variables, all combinations of all symptoms and D would need
@@ -335,34 +329,33 @@ work, the number of necessary values (in the CPTs) is reduced to 521. The networ
 can be further simpliﬁed, however, in that we assume all symptom variables are
 conditionally independent given D, that is:
 
-                     PðS1 ; . . . ; Sn jDÞ ¼ PðS1 jDÞ      PðSn jDÞ:
+  PðS1 ; . . . ; Sn jDÞ ¼ PðS1 jDÞ      PðSn jDÞ:
 
 The Bayesian network for appendicitis is then simpliﬁed to the star shown in
 Fig. 8.31 on page 219.
 Thus we obtain the formula
 
-                                                PðDÞ ni¼1 PðSi jDÞ
-                                                    Q
-                       PðDjS1 ; . . .; Sn Þ ¼                        :                ð8:8Þ
-                                                  PðS1 ; . . .; Sn Þ
+  PðDÞ ni¼1 PðSi jDÞ
+  Q
+  PðDjS1 ; . . .; Sn Þ ¼  :  ð8:8Þ
+  PðS1 ; . . .; Sn Þ
 
 The computed probabilities are transformed into a decision by a simple naive Bayes
 classiﬁer, which chooses the maximum P(D ¼ di |S1, … , Sn) from all values di
 in D. That is, it determines
 
-                dNaive Bayes ¼ argmaxi2f1;...;kg P ðD ¼ di jS1 ; . . . ; Sn Þ:
+  dNaive Bayes ¼ argmaxi2f1;...;kg P ðD ¼ di jS1 ; . . . ; Sn Þ:
 
 Because the denominator in (8.8) is constant, it can be omitted during maximiza-
 tion, which results in the naive Bayes formula
 
-                                                                  n
-                                                                  Y
-                dNaive Bayes ¼ argmaxi2f1;...;kg PðD ¼ di Þ             PðSj jDÞ:
-                                                                  j¼1
-
+  n
+  Y
+  dNaive Bayes ¼ argmaxi2f1;...;kg PðD ¼ di Þ  PðSj jDÞ:
+  j¼1
 
 [PAGE 232]
-8.7 The Naive Bayes Classifier                                                     219
+8.7 The Naive Bayes Classifier  219
 
 Fig. 8.31 Bayesian network
 for the LEXMED application
@@ -378,16 +371,16 @@ Because several nodes now have less ancestors, the number of values necessary to
 describe the LEXMED distribution in the CPTs decreases, according to (7.24) on
 page 165, to
 
-              6  4 þ 5  4 þ 2  4 þ 9  4 þ 3  4 þ 10  ð1  4Þ þ 3 ¼ 143:
+  6  4 þ 5  4 þ 2  4 þ 9  4 þ 3  4 þ 10  ð1  4Þ þ 3 ¼ 143:
 
 For a medical diagnostic system like LEXMED this simpliﬁcation would not be
 acceptable. But for tasks with many independent variables, naive Bayes is partly or
 even very well suited, as we will see in the text classiﬁcation example.
-   By the way, naive Bayes classiﬁcation is equally expressive as the linear score
+  By the way, naive Bayes classiﬁcation is equally expressive as the linear score
 system described in Sect. 7.3.1 (see Exercise 8.17 on page 242). That is, all scores
 share the underlying assumption that all symptoms are conditionally independent
 given the diagnosis. Nevertheless, scores are still used in medicine today. Despite the
-fact that it was generated from a better, representative database, the Ohmann score
+fac  hat it was generated from a better, representative database, the Ohmann score
 compared with LEXMED in Fig. 7.10 on page 156 has a worse quality of diagnosis. Its
 limited expressiveness is certainly a reason for this. For example, as with naive
 Bayes, it is not possible to model dependencies between symptoms using scores.

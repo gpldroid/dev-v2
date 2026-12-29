@@ -1,12 +1,12 @@
 [PAGE 345]
-11.8   Machine Learning and Data Mining                                                 335
+11.8  Machine Learning and Data Mining  335
 
 Thereby very small negative numbers become moderate negative numbers. Since
 the logarithm function grows monotonically, to determine the class we maximize
 according to the rule
 
-                       INaive Bayes ¼ argmax log PðIjs1 ; . . . ; sn Þ:
-                                        I2fw; f g
+  INaive Bayes ¼ argmax log PðIjs1 ; . . . ; sn Þ:
+  I2fw; f g
 
 
 The disadvantage of this method is the somewhat longer computation time in the
@@ -17,32 +17,32 @@ f(x) < f(y). If now d1(s, t) < d1(u, v), then clearly d2(s, t) = f(d1(s, t)) < f
 d2(u, v). Because the inverse of f is also strictly monotonic, the reverse is true, that
 is, d2(s, t) < d2(u, v) ) d1(s, t) < d1(u, v). Thus it has been shown that d2(s, t) <
 d2(u, v) , d1(s, t) < d1(u, v).
-Exercise 8.21                                               pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
-                                                             23  26
-                x1 x2 ¼ 4;    and thus      ds ðx1 ; x2 Þ ¼                ¼ 6:11
-                                                                4
-                                                            pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
-                                                             26  20
-                x2 x3 ¼ 2;    and thus      ds ðx2 ; x3 Þ ¼                ¼ 11:4
-                                                                2
-                                                            pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
-                                                             23  20
-                x1 x3 ¼ 1;    and thus      ds ðx1 ; x3 Þ ¼                ¼ 21:4
-                                                                1
+Exercise 8.21  pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+  23  26
+  x1 x2 ¼ 4;  and thus  ds ðx1 ; x2 Þ ¼  ¼ 6:11
+  4
+  pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+  26  20
+  x2 x3 ¼ 2;  and thus  ds ðx2 ; x3 Þ ¼  ¼ 11:4
+  2
+  pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+  23  20
+  x1 x3 ¼ 1;  and thus  ds ðx1 ; x3 Þ ¼  ¼ 21:4
+  1
 
 Sentences 1 and 2 are most similar w.r.t. the distance metric ds.
 Exercise 8.22 Help for problems with KNIME: www.knime.org/forum
 
 
 
-11.9     Neural Networks
+11.9  Neural Networks
 
-Exercise 9.1 We want to show that f(H + x) + f(H − x) = 1.
-                                               x
-                                1      eT                                   1
-               f ðH þ x Þ ¼        x ¼    x ;             f ðH     xÞ ¼        x ;
-                             1 þ e T 1 þ eT                               1 þ eT
-              f ðH þ xÞ þ f ðH xÞ ¼ 1:
+Exercise 9.1 We wan  o show that f(H + x) + f(H − x) = 1.
+  x
+  1  eT  1
+  f ðH þ x Þ ¼  x ¼  x ;  f ðH  xÞ ¼  x ;
+  1 þ e T 1 þ eT  1 þ eT
+  f ðH þ xÞ þ f ðH xÞ ¼ 1:
 
 Exercise 9.3 Each pattern saved in the network has a size of n bits. The network has
 a total of n(n − 1)/2 weights. If we reserve 16 bits per weight and deﬁne binary
@@ -53,75 +53,73 @@ cells, as in (9.11) on page 260, then we obtain the value 1 for the list memory 
 value a = 0.146n2/(16n(n − 1)/2)  0.018 for the Hopﬁeld network. The classical
 storage thus has (for 16 bits per weight), a capacity roughly 55 times higher.
 
-
 [PAGE 346]
-336                                                          11   Solutions for the Exercises
+336  11  Solutions for the Exercises
 
 Exercise 9.4
 (a) Mathematica program for the least square method.
 LeastSq[q_,a_] := Module[{Nq,Na,m,A,b,w},
-        Nq = Length[q]; m = Length[q[[1]]]; Na = Length[a];
-        If[Nq != Na, Print["Length[q] != Length[a]"]; Exit, 0];
-        A = Table[N[Sum[q[[p,i]] q[[p,j]], {p,1,Nq}]], {i,1,m}, {j,1,m}];
-        b = Table[N[Sum[a[[p]] q[[p,j]], {p,1,Nq}]], {j,1,m}];
-        w = LinearSolve[A,b]
+  Nq = Length[q]; m = Length[q[[1]]]; Na = Length[a];
+  If[Nq != Na, Print["Length[q] != Length[a]"]; Exit, 0];
+  A = Table[N[Sum[q[[p,i]] q[[p,j]], {p,1,Nq}]], {i,1,m}, {j,1,m}];
+  b = Table[N[Sum[a[[p]] q[[p,j]], {p,1,Nq}]], {j,1,m}];
+  w = LinearSolve[A,b]
 ]
 LeastSq::usage = "LeastSq[x,y,f] computes from the query vectors q[[1]],...,
-   q[[m]] a table of coefficients w[[i]] for a linear mapping f[x] =
-        Sum[w[[i]] x[[i]], {i,1,m}] with f[q[[p]]] = a[[p]]."
+  q[[m]] a table of coefficients w[[i]] for a linear mapping f[x] =
+  Sum[w[[i]] x[[i]], {i,1,m}] with f[q[[p]]] = a[[p]]."
 
 
 
 
-(b)                                                    (c)
+(b)  (c)
 
 
 
 
-Exercise 9.6 (a) Learning works without errors.           (b) Learning does not work
+Exercise 9.6 (a) Learning works without errors.  (b) Learning does not work
 without errors!
 
 
 Exercise 9.7
 (a) A mapping f is called linear if for all x, y, k it is the case that f(x + y) = f(x) +
-    f(y) and f(kx) = kf(x). Now let f and g be linear mappings. Then f(g(x + y)) =
-    f(g(x) + g(y)) = f(g(x)) + f(g(y)) and f(g(kx)) = f(kg(x)) = kf(g(x)). Thus,
-    successive executions of linear mappings are a linear mapping.
+  f(y) and f(kx) = kf(x). Now let f and g be linear mappings. Then f(g(x + y)) =
+  f(g(x) + g(y)) = f(g(x)) + f(g(y)) and f(g(kx)) = f(kg(x)) = kf(g(x)). Thus,
+  successive executions of linear mappings are a linear mapping.
 (b) We observe two arbitrary output neurons j and k. Each of the two represent a
-    class. Classiﬁcation
-               P          is done by
-                                  P forming the maximum of the two activations.
-    Let netj = iwjixi and netk = iwkixi be the weighted sum of values arriving at
-    neurons j and k. Furthermore, let netj > netk. Without an activation function,
-    class j is output. Now if a strictly monotonic activation function f is applied,
-    nothing changes in the result because, due to the function being strictly
-    monotonic, f(netj) > f(netk).
+  class. Classiﬁcation
+  P  is done by
+  P forming the maximum of the two activations.
+  Let netj = iwjixi and netk = iwkixi be the weighted sum of values arriving at
+  neurons j and k. Furthermore, let netj > netk. Without an activation function,
+  class j is output. Now if a strictly monotonic activation function f is applied,
+  nothing changes in the result because, due to the function being strictly
+  monotonic, f(netj) > f(netk).
 
 
 Exercise 9.8 f1 ðx1 ; x2 Þ ¼ x21 ; f2 ðx1 ; x2 Þ ¼ x22 . Then the dividing line in the
 transformed space has the equation y1 + y2 = 1.
 
-
 [PAGE 347]
-11.10     Reinforcement Learning                                                         337
+11.10  Reinforcement Learning  337
 
 
-11.10         Reinforcement Learning
+11.10  Reinforcement Learning
 
 Exercise 10.1
-(a) nn (b) (n−1)n           (c)
+(a) nn (b) (n−1)n  (c)
 (d)
 
 
 
 Exercise 10.2 Value iteration yields the sequence of value tables below.
 Depending on the order of value updates, the intermediate conﬁgurations may
-differ, but not the ﬁnal conﬁguration.
+differ, but no  he ﬁnal conﬁguration.
 
 
-      0         0           0.81    0.9         1.35     1.49               2.36     2.62
-                      →                    →                    → ··· →
-      0         0           0.73    1           1.21     1.66               2.12     2.91
+  0  0  0.81  0.9  1.35  1.49  2.36  2.62
+  →  →  → ··· →
+  0  0  0.73  1  1.21  1.66  2.12  2.91
 
 Exercise 10.3
 (c)
@@ -129,10 +127,10 @@ Exercise 10.3
 
 
 
-(d) We see that the longer a policy becomes (i.e., the more steps, for example, that
-    a cycle of a cyclical strategy has), the closer the value c must be to 1 because a
-    higher value for c makes a longer memory possible. However, value iteration
-    converges that much more slowly.
+(d) We see tha  he longer a policy becomes (i.e., the more steps, for example, that
+  a cycle of a cyclical strategy has), the closer the value c must be to 1 because a
+  higher value for c makes a longer memory possible. However, value iteration
+  converges that much more slowly.
 Exercise 10.4 The value V⋆(3, 3) at bottom right in the state matrix is changed as
 follows:
 
@@ -141,12 +139,11 @@ follows:
 This chain of equations follows from (10.6) on page 295 because, for all given state
 transitions, the maximum immediate reward is r(s, a) = 0, and it is the case that
 
-          V H ðsÞ ¼ max½rðs; aÞ þ cV H ðdðs; aÞÞ ¼ cV H ðdðs; aÞÞ ¼ 0:9V H ðdðs; aÞÞ:
-                     a
-
+  V H ðsÞ ¼ max½rðs; aÞ þ cV H ðdðs; aÞÞ ¼ cV H ðdðs; aÞÞ ¼ 0:9V H ðdðs; aÞÞ:
+  a
 
 [PAGE 348]
-338                                                        11   Solutions for the Exercises
+338  11  Solutions for the Exercises
 
 From (10.6) on page 295 it also follows that V⋆(3, 2) ¼ 1 þ 0:9V⋆(3, 1), because
 r(s, a) ¼ 1 is maximal. Analogously it is true that V⋆(3, 3) ¼ 1 þ 0:9 V⋆(3, 2) and the
@@ -154,7 +151,7 @@ circle closes. The two last equations together yield V⋆(3, 3) ¼ 1 þ 0:9ð1 �
 V⋆(3, 1)). From (11.19) on page 337 it follows that V⋆(3, 1) ¼ 0:94V⋆(3, 3).
 Substituted in V⋆(3, 3), this yields
 
-                       V H ð3; 3Þ ¼ 1 þ 0:9ð1 þ 0:95 V H ð3; 3ÞÞ;
+  V H ð3; 3Þ ¼ 1 þ 0:9ð1 þ 0:95 V H ð3; 3ÞÞ;
 
 from which the claim follows.
 Exercise 10.5
@@ -166,36 +163,35 @@ Stable Q-values and an optimal policy:
 
 Exercise 10.6
 (a) Number of states = ‘n. Number of actions per state = ‘n. Number of poli-
-                 n
-    cies ¼ ð‘n Þ‘ ¼ ‘n‘ .
-                       n
+  n
+  cies ¼ ð‘n Þ‘ ¼ ‘n‘ .
+  n
 
 
 
 
 (b)
-              l=1     l=2            l=3             l=4                l = 10
-      n=1     1       4              27              256                1010
-      n=2     1       256            3.9  108       1.8  1019         10200
-      n=3     1       1.7  107      4.4  1038      3.9  10115        103000
-      n=4     1       1.8  1019     3.9  10154     3.2  10616        1040000
-      n=8     1       3.2  10616    1.4  1025043   6.7  10315652     10800000000
+  l=1  l=2  l=3  l=4  l = 10
+  n=1  1  4  27  256  1010
+  n=2  1  256  3.9  108  1.8  1019  10200
+  n=3  1  1.7  107  4.4  1038  3.9  10115  103000
+  n=4  1  1.8  1019  3.9  10154  3.2  10616  1040000
+  n=8  1  3.2  10616  1.4  1025043  6.7  10315652  10800000000
 
-                                                                               n
+  n
 (c) Per state there are now 2n possible actions. Thus there are ð2nÞ‘ policies.
-                l=1    l=2           l=3             l=4              l = 10
-      n=1       2      4             8               16               1024
-      n=2       4      256           2.6  109       4.3  109        1.6  1060
-      n=3       6      1.7  106     1.0  1021      6.3  1049       1.4  10778
-      n=4       8      2.8  1014    1.4  1073      1.6  10231      7.9  109030
-      n=8       16     1.8  10308   1.7  107900    1.6  1078913    1.8  10120411998
+  l=1  l=2  l=3  l=4  l = 10
+  n=1  2  4  8  16  1024
+  n=2  4  256  2.6  109  4.3  109  1.6  1060
+  n=3  6  1.7  106  1.0  1021  6.3  1049  1.4  10778
+  n=4  8  2.8  1014  1.4  1073  1.6  10231  7.9  109030
+  n=8  16  1.8  10308  1.7  107900  1.6  1078913  1.8  10120411998
 
 
 (d) 10120411998 different policies can never be explored combinatorially, even if all
-    of the available computers in the world were to operate on them in parallel.
-    Thus “intelligent” algorithms are necessary to ﬁnd an optimal or nearly
-    optimal policy.
-
+  of the available computers in the world were to operate on them in parallel.
+  Thus “intelligent” algorithms are necessary to ﬁnd an optimal or nearly
+  optimal policy.
 
 [PAGE 349]
 References
@@ -203,216 +199,213 @@ References
 
 
 
-[ACM09]       A survey of robot learning from demonstration. Robotics and Autonomous Systems,
-              57:469–483, 2009
-[Ada75]       E.W. Adams. The Logic of Conditionals, volume 86 of Synthese Library. D. Reidel
-              Publishing Company, 1975
-[Alp04]       E. Alpaydin. Introduction to Machine Learning. MIT Press, 2004
-[AOJJ89]      S. K. Andersen, K. G. Olesen, F. V. Jensen, and F. Jensen. HUGIN - A Shell for
-              Building Bayesian Belief Universes for Expert Systems. In Proc. of the 11th Intl.
-              Joint Conf. on Artiﬁcial Intelligence (IJCAI-89), 1989
-[APR90]       J. Anderson, A. Pellionisz, and E. Rosenfeld. Neurocomputing (vol. 2): directions
-              for research. MIT Press, Cambridge, MA, USA, 1990
-[AR88]        J. Anderson and E. Rosenfeld. Neurocomputing: Foundations of Research. MIT
-              Press, Cambridge, MA, 1988. Collection of fundamental original papers
-[Bar98]       R. Bartak. Online guide to constraint programming. http://kti.ms.mff.cuni.cz/bartak/
-              constraints, 1998
-[Bat16]       A. Batzill, Optimal route planning on mobile systems (Masterarbeit, Hochschule
-              Ravensburg-Weingarten, 2016)
-[BBBK11]      J. Bergstra, R. Bardenet, Y. Bengio, and B. Kégl. Algorithms for hyper-parameter
-              optimization. In Advances in Neural Information Processing Systems, pages
-              2546–2554, 2011
-[BBSK10]      Greg Bickerman, Sam Bosley, Peter Swire, and Robert Keller. Learning to create
-              jazz melodies using deep belief nets. In First International Conference on
-              Computational Creativity, 2010
-[BCDS08]      A. Billard, S. Calinon, R. Dillmann, and S. Schaal. Robot programming by
-              demonstration. In B. Siciliano and O. Khatib, editors, Handbook of Robotics, pages
-              1371–1394. Springer, 2008
-[Bel57]       R.E. Bellman. Dynamic Programming. Princeton University Press, 1957
-[Ben16]       R. Benenson. What is the class of this image? http://rodrigob.github.io/are_we_
-              there_yet/build/classiﬁcation_datasets_results.html, February 2016
-[Ber89]       M. Berrondo. Fallgruben für Kopffüssler. Fischer Taschenbuch Nr. 8703, 1989
-[BFOS84]      L. Breiman, J. Friedman, R. A. Olshen, and C. J. Stone. Classiﬁcation and
-              regression trees. Wadsworth, 1984
-[Bib82]       W. Bibel. Automated Theorem Proving. Vieweg Verlag, 1982
-[Bis05]       C.M. Bishop. Neural networks for pattern recognition. Oxford University Press,
-              2005
-[Bis06]       C.M. Bishop, Pattern recognition and machine learning (Springer, New York,
-              2006)
-[BJCdC14]     R.C. Barros, P.A. Jaskowiak, R. Cerri, A.C. de Carvalho, A framework for
-              bottom-up induction of oblique decision trees. Neurocomputing 135, 3–12 (2014)
-[BKI00]       C. Beierle and G. Kern-Isberner. Methoden wissensbasierter Systeme. Vieweg, 2000
+[ACM09]  A survey of robot learning from demonstration. Robotics and Autonomous Systems,
+  57:469–483, 2009
+[Ada75]  E.W. Adams. The Logic of Conditionals, volume 86 of Synthese Library. D. Reidel
+  Publishing Company, 1975
+[Alp04]  E. Alpaydin. Introduction to Machine Learning. MIT Press, 2004
+[AOJJ89]  S. K. Andersen, K. G. Olesen, F. V. Jensen, and F. Jensen. HUGIN - A Shell for
+  Building Bayesian Belief Universes for Expert Systems. In Proc. of the 11th Intl.
+  Joint Conf. on Artiﬁcial Intelligence (IJCAI-89), 1989
+[APR90]  J. Anderson, A. Pellionisz, and E. Rosenfeld. Neurocomputing (vol. 2): directions
+  for research. MIT Press, Cambridge, MA, USA, 1990
+[AR88]  J. Anderson and E. Rosenfeld. Neurocomputing: Foundations of Research. MIT
+  Press, Cambridge, MA, 1988. Collection of fundamental original papers
+[Bar98]  R. Bartak. Online guide to constraint programming. http://kti.ms.mff.cuni.cz/bartak/
+  constraints, 1998
+[Bat16]  A. Batzill, Optimal route planning on mobile systems (Masterarbeit, Hochschule
+  Ravensburg-Weingarten, 2016)
+[BBBK11]  J. Bergstra, R. Bardenet, Y. Bengio, and B. Kégl. Algorithms for hyper-parameter
+  optimization. In Advances in Neural Information Processing Systems, pages
+  2546–2554, 2011
+[BBSK10]  Greg Bickerman, Sam Bosley, Peter Swire, and Robert Keller. Learning to create
+  jazz melodies using deep belief nets. In First International Conference on
+  Computational Creativity, 2010
+[BCDS08]  A. Billard, S. Calinon, R. Dillmann, and S. Schaal. Robot programming by
+  demonstration. In B. Siciliano and O. Khatib, editors, Handbook of Robotics, pages
+  1371–1394. Springer, 2008
+[Bel57]  R.E. Bellman. Dynamic Programming. Princeton University Press, 1957
+[Ben16]  R. Benenson. What is the class of this image? http://rodrigob.github.io/are_we_
+  here_yet/build/classiﬁcation_datasets_results.html, February 2016
+[Ber89]  M. Berrondo. Fallgruben für Kopffüssler. Fischer Taschenbuch Nr. 8703, 1989
+[BFOS84]  L. Breiman, J. Friedman, R. A. Olshen, and C. J. Stone. Classiﬁcation and
+  regression trees. Wadsworth, 1984
+[Bib82]  W. Bibel. Automated Theorem Proving. Vieweg Verlag, 1982
+[Bis05]  C.M. Bishop. Neural networks for pattern recognition. Oxford University Press,
+  2005
+[Bis06]  C.M. Bishop, Pattern recognition and machine learning (Springer, New York,
+  2006)
+[BJCdC14]  R.C. Barros, P.A. Jaskowiak, R. Cerri, A.C. de Carvalho, A framework for
+  bottom-up induction of oblique decision trees. Neurocomputing 135, 3–12 (2014)
+[BKI00]  C. Beierle and G. Kern-Isberner. Methoden wissensbasierter Systeme. Vieweg, 2000
 
-© Springer International Publishing AG 2017                                                   339
+© Springer International Publishing AG 2017  339
 W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
 in Computer Science, DOI 10.1007/978-3-319-58487-4
 
-
 [PAGE 350]
-340                                                                                References
+340  References
 
-[BKNS00]    M. Breunig, H.P. Kriegel, R. Ng, J. Sander, Lof: identifying density-based local
-            outliers. ACM sigmod record 29(2), 93–104 (2000)
-[BM03]      A.G. Barto, S. Mahadevan, Recent advances in hierarchical reinforcement learning.
-            Discrete Event Systems, Special issue on reinforcement learning 13, 41–77 (2003)
-[Bra84]     V. Braitenberg. Vehicles – Experiments in Synthetic Psychology. MIT Press, 1984
-[Bra01]     B. Brabec. Computergestützte regionale Lawinenprognose. PhD thesis, ETH
-            Zürich, 2001
-[Bra11]     I. Bratko. PROLOG Programming for Artiﬁcial Intelligence. Addison-Wesley, 4th
-            edition, 2011
-[Bri91]     Encyclopedia Britannica. Encyclopedia Britannica Verlag, London, 1991
-[Bur98]     C.J. Burges, A tutorial on support vector machines for pattern recognition. Data
-            Min. Knowl. Discov. 2(2), 121–167 (1998)
-[CAD]       CADE: Conference on Automated Deduction. http://www.cadeconference.org
-[CEP15a]    R. Cubek, W. Ertel, and G. Palm. A critical review on the symbol grounding
-            problem as an issue of autonomous agents. In Proceedings of the 38th German
-            Conference on Artiﬁcial Intelligence (KI), Dresden, Germany, 2015
-[CEP15b]    R. Cubek, W. Ertel, and G. Palm. High-level learning from demonstration with
-            conceptual spaces and subspace clustering. In Proceedings of the 2015 IEEE
-            International Conference on Robotics and Automation (ICRA), Seattle, Washington,
-            2015
-[Che83]     P. Cheeseman. A method for computing generalised bayesian probability values for
-            expert systems. In Proc. of the 8th Intl. Joint Conf. on Artiﬁcial Intelligence
-            (IJCAI-83), 1983
-[Che85]     P. Cheeseman. In defense of probability. In Proc. of the 9th Intl. Joint Conf. on
-            Artiﬁcial Intelligence (IJCAI-85), 1985
-[CL73]      C.L. Chang, R.C. Lee, Symbolic Logic and Mechanical Theorem Proving
-            (Academic Press, Orlando, Florida, 1973)
-[Cle79]     W.S. Cleveland, Robust locally weighted regression and smoothing scatterplots.
-            Journal of the American Statistical Association 74(368), 829–836 (1979)
-[CLR90]     T. Cormen, Ch. Leiserson, R. Rivest, Introduction to Algorithms (MIT Press,
-            Cambridge, Mass, 1990)
-[CM94]      W.F. Clocksin, C.S. Mellish, Programming in Prolog, 4th edn. (Springer, Berlin,
-            Heidelberg, New York, 1994)
-[CMS+92]    C. Ohmann, M. Kraemer, S. Jaeger, H. Sitter, C. Pohl, B. Stadelmayer, P. Vietmeier,
-            J. Wickers, L. Latzke, B. Koch, K. Thon, Akuter bauchschmerz - standardisierte
-            befundung als diagnoseunterstützung. Chirurg 63, 113–123 (1992)
-[Coz98]     F.G. Cozman. Javabayes, bayesian networks in java, 1998. http://www.cs.cmu.edu/
-            javabayes
-[dD91]      F.T. de Dombal. Diagnosis of Acute Abdominal Pain. Churchill Livingstone, 1991
-[dDLS+72]   F.T. de Dombal, D.J. Leaper, J.R. Staniland, A.P. McCann, J.C. Horrocks,
-            Computer aided diagnosis of acute abdominal pain. British Medical Journal 2, 9–13
-            (1972)
-[Dee11]     The DeepQA Project, 2011. http://www.research.ibm.com/deepqa/deepqa.shtml
-[DH73]      R.O. Duda and P.E. Hart. Pattern Classiﬁcation and Scene Analysis. Wiley, 1973.
-            Klassiker zur Bayes-Decision-Theorie
-[DHS01]     R.O. Duda, P.E. Hart, and D.G. Stork. Pattern Classiﬁcation. Wiley, 2001
-[Dia04]     D. Diaz. GNU PROLOG. Universität Paris, 2004. Aufl. 1.7, für GNU Prolog version
-            1.2.18, http://gnu-prolog.inria.fr
-[DNM98]     C.L. Blake D.J. Newman, S. Hettich and C.J. Merz. UCI repository of machine
-            learning databases. http://www.ics.uci.edu/mlearn/MLRepository.html, 1998
-[Ede91]     E. Eder. Relative Complexities of First Order Calculi. Vieweg Verlag, 1991
-
+[BKNS00]  M. Breunig, H.P. Kriegel, R. Ng, J. Sander, Lof: identifying density-based local
+  outliers. ACM sigmod record 29(2), 93–104 (2000)
+[BM03]  A.G. Barto, S. Mahadevan, Recent advances in hierarchical reinforcement learning.
+  Discrete Event Systems, Special issue on reinforcement learning 13, 41–77 (2003)
+[Bra84]  V. Braitenberg. Vehicles – Experiments in Synthetic Psychology. MIT Press, 1984
+[Bra01]  B. Brabec. Computergestützte regionale Lawinenprognose. PhD thesis, ETH
+  Zürich, 2001
+[Bra11]  I. Bratko. PROLOG Programming for Artiﬁcial Intelligence. Addison-Wesley, 4th
+  edition, 2011
+[Bri91]  Encyclopedia Britannica. Encyclopedia Britannica Verlag, London, 1991
+[Bur98]  C.J. Burges, A tutorial on support vector machines for pattern recognition. Data
+  Min. Knowl. Discov. 2(2), 121–167 (1998)
+[CAD]  CADE: Conference on Automated Deduction. http://www.cadeconference.org
+[CEP15a]  R. Cubek, W. Ertel, and G. Palm. A critical review on the symbol grounding
+  problem as an issue of autonomous agents. In Proceedings of the 38th German
+  Conference on Artiﬁcial Intelligence (KI), Dresden, Germany, 2015
+[CEP15b]  R. Cubek, W. Ertel, and G. Palm. High-level learning from demonstration with
+  conceptual spaces and subspace clustering. In Proceedings of the 2015 IEEE
+  International Conference on Robotics and Automation (ICRA), Seattle, Washington,
+  2015
+[Che83]  P. Cheeseman. A method for computing generalised bayesian probability values for
+  expert systems. In Proc. of the 8th Intl. Joint Conf. on Artiﬁcial Intelligence
+  (IJCAI-83), 1983
+[Che85]  P. Cheeseman. In defense of probability. In Proc. of the 9th Intl. Joint Conf. on
+  Artiﬁcial Intelligence (IJCAI-85), 1985
+[CL73]  C.L. Chang, R.C. Lee, Symbolic Logic and Mechanical Theorem Proving
+  (Academic Press, Orlando, Florida, 1973)
+[Cle79]  W.S. Cleveland, Robust locally weighted regression and smoothing scatterplots.
+  Journal of the American Statistical Association 74(368), 829–836 (1979)
+[CLR90]  T. Cormen, Ch. Leiserson, R. Rivest, Introduction to Algorithms (MIT Press,
+  Cambridge, Mass, 1990)
+[CM94]  W.F. Clocksin, C.S. Mellish, Programming in Prolog, 4th edn. (Springer, Berlin,
+  Heidelberg, New York, 1994)
+[CMS+92]  C. Ohmann, M. Kraemer, S. Jaeger, H. Sitter, C. Pohl, B. Stadelmayer, P. Vietmeier,
+  J. Wickers, L. Latzke, B. Koch, K. Thon, Akuter bauchschmerz - standardisierte
+  befundung als diagnoseunterstützung. Chirurg 63, 113–123 (1992)
+[Coz98]  F.G. Cozman. Javabayes, bayesian networks in java, 1998. http://www.cs.cmu.edu/
+  javabayes
+[dD91]  F.T. de Dombal. Diagnosis of Acute Abdominal Pain. Churchill Livingstone, 1991
+[dDLS+72]  F.T. de Dombal, D.J. Leaper, J.R. Staniland, A.P. McCann, J.C. Horrocks,
+  Computer aided diagnosis of acute abdominal pain. British Medical Journal 2, 9–13
+  (1972)
+[Dee11]  The DeepQA Project, 2011. http://www.research.ibm.com/deepqa/deepqa.shtml
+[DH73]  R.O. Duda and P.E. Hart. Pattern Classiﬁcation and Scene Analysis. Wiley, 1973.
+  Klassiker zur Bayes-Decision-Theorie
+[DHS01]  R.O. Duda, P.E. Hart, and D.G. Stork. Pattern Classiﬁcation. Wiley, 2001
+[Dia04]  D. Diaz. GNU PROLOG. Universität Paris, 2004. Aufl. 1.7, für GNU Prolog version
+  1.2.18, http://gnu-prolog.inria.fr
+[DNM98]  C.L. Blake D.J. Newman, S. Hettich and C.J. Merz. UCI repository of machine
+  learning databases. http://www.ics.uci.edu/mlearn/MLRepository.html, 1998
+[Ede91]  E. Eder. Relative Complexities of First Order Calculi. Vieweg Verlag, 1991
 
 [PAGE 351]
-References                                                                              341
+References  341
 
 [Elk93]  C. Elkan. The paradoxical success of fuzzy logic. In Proceedings of the Eleventh
-         National Conference on Artiﬁcial Intelligence (AAAI-93), pages 698–703. MIT
-         Press, 1993
+  National Conference on Artiﬁcial Intelligence (AAAI-93), pages 698–703. MIT
+  Press, 1993
 [Ert93]  W. Ertel. Parallele Suche mit randomisiertem Wettbewerb in Inferenzsystemen,
-         volume 25 of DISKI. Inﬁx-Verlag, St. Augustin, 1993. Dissertation, Technische
-         Universität München
+  volume 25 of DISKI. Inﬁx-Verlag, St. Augustin, 1993. Dissertation, Technische
+  Universität München
 [Ert07]  W. Ertel. Grundkurs Künstliche Intelligenz. Vieweg-Verlag, 2007
 [Ert11]  W. Ertel. Artiﬁcial Intelligence. http://www.hs-weingarten.de/ertel/aibook, 2011.
-         Homepage to this book with materials, demo programs, links, literature, errata, etc
+  Homepage to this book with materials, demo programs, links, literature, errata, etc
 [Ert15]  W. Ertel. Advanced mathematics for engineers. Lecture notes, Hochschule
-         Ravensburg-Weingarten:          http://www.hs-weingarten.de/ertel/vorlesungen/mae/
-         matheng-skript-1516-v2.pdf, 2015
-[ES99]   W. Ertel and M. Schramm. Combining Data and Knowledge by MaxEnt-
-         Optimization of Probability Distributions. In PKDD'99 (3rd European Conference
-         on Principles and Practice of Knowledge Discovery in Databases), volume 1704 of
-         LNCS, pages 323–328, Prague, 1999. Springer Verlag
+  Ravensburg-Weingarten:  http://www.hs-weingarten.de/ertel/vorlesungen/mae/
+  matheng-skript-1516-v2.pdf, 2015
+[ES99]  W. Ertel and M. Schramm. Combining Data and Knowledge by MaxEnt-
+  Optimization of Probability Distributions. In PKDD'99 (3rd European Conference
+  on Principles and Practice of Knowledge Discovery in Databases), volume 1704 of
+  LNCS, pages 323–328, Prague, 1999. Springer Verlag
 [ESCT09] W. Ertel, M. Schneider, R. Cubek, and M. Tokic. The teaching-box: A universal
-         robot learning framework. In Proceedings of the 14th International Conference on
-         Advanced Robotics (ICAR 2009), 2009. http://www.servicerobotik.hs-weingarten.
-         de/teachingbox
+  robot learning framework. In Proceedings of the 14th International Conference on
+  Advanced Robotics (ICAR 2009), 2009. http://www.servicerobotik.hs-weingarten.
+  de/teachingbox
 [ESS89]  W. Ertel, J. Schumann, and Ch. Suttner. Learning Heuristics for a Theorem Prover
-         using Back Propagation. In J. Retti and K. Leidlmair, editors, 5. Österreichische
-         Artiﬁcial-Intelligence-Tagung, pages 87–95. Informatik-Fachberichte 208,
-         Springer-Verlag, Berlin, Heidelberg, 1989
+  using Back Propagation. In J. Retti and K. Leidlmair, editors, 5. Österreichische
+  Artiﬁcial-Intelligence-Tagung, pages 87–95. Informatik-Fachberichte 208,
+  Springer-Verlag, Berlin, Heidelberg, 1989
 [Fel14]  C. Felber. Die Gemeinwohl-Ökonomie. Deuticke Verlag, 2014
 [Fit96]  M. Fitting. First-order logic and automated theorem proving. Springer, 1996
 [Fla12]  Peter Flach. Machine Learning: The Art and Science of Algorithms that Make Sense
-         of Data. Cambridge University Press, 2012
+  of Data. Cambridge University Press, 2012
 [FNA+09] D. Ferrucci, E. Nyberg, J. Allan, K. Barker, E. Brown, J. Chu-Carroll, A. Ciccolo,
-         P. Duboue, J. Fan, D. Gondek et al. Towards the open advancement of question
-         answer systems. IBM Technical Report RC24789, Yorktown Heights, NY, 2009.
-         http://www.research.ibm.com/deepqa/question_answering.shtml
+  P. Duboue, J. Fan, D. Gondek et al. Towards the open advancement of question
+  answer systems. IBM Technical Report RC24789, Yorktown Heights, NY, 2009.
+  http://www.research.ibm.com/deepqa/question_answering.shtml
 [FPP07]  D. Freedman, R. Pisani, and R. Purves. Statistics. Norton, 4th edition, 2007
 [Fra05]  C. Frayn. Computer chess programming theory. http://www.frayn.net/beowulf/
-         theory.html, 2005
+  heory.html, 2005
 [Fre97]  E. Freuder, In pursuit of the holy grail. Constraints 2(1), 57–61 (1997)
-[FS96]   V.G. Fischer and M. Schramm. Efﬁcient Compilation of Probabilistic Expressions
-         for Use in MaxEnt Optimization Problems. Technical Report TUM-I9636, Institut
-         für Informatik, Technische Universität München, 1996
-[FS97]   B. Fischer and J. Schumann. Setheo goes software engineering: Application of atp
-         to software reuse. In Conference on Automated Deduction (CADE-14), volume
-         1249 of LNCS, pages 65–68. Springer, 1997. http://ase.arc.nasa.gov/people/
-         schumann/publications/papers/cade97-reuse.html
+[FS96]  V.G. Fischer and M. Schramm. Efﬁcient Compilation of Probabilistic Expressions
+  for Use in MaxEnt Optimization Problems. Technical Report TUM-I9636, Institut
+  für Informatik, Technische Universität München, 1996
+[FS97]  B. Fischer and J. Schumann. Setheo goes software engineering: Application of atp
+  o software reuse. In Conference on Automated Deduction (CADE-14), volume
+  1249 of LNCS, pages 65–68. Springer, 1997. http://ase.arc.nasa.gov/people/
+  schumann/publications/papers/cade97-reuse.html
 [GAKW91] M. Greiner, Kölbl A, C. Kredler, and S. Wagenpfeil. Numerical Comparison of
-         Standard SQP-Software with some Second Order Nonlinear Optimization Methods.
-         Report 348, DFG-Schwerpunkt: Anwendungsbezogene Optimierung und Steuer-
-         ung, 1991
+  Standard SQP-Software with some Second Order Nonlinear Optimization Methods.
+  Report 348, DFG-Schwerpunkt: Anwendungsbezogene Optimierung und Steuer-
+  ung, 1991
 [GBC16]  I. Goodfellow, Y. Bengio, and A. Courville. Deep learning. Buch in Vorbereitung
-         für MIT Press, http://www.deeplearningbook.org, 2016
+  für MIT Press, http://www.deeplearningbook.org, 2016
 [GEB15]  L. Gatys, A. Ecker, and M. Bethge. A neural algorithm of artistic style. arXiv
-         preprint arXiv:1508.06576, 2015. http://www.boredpanda.com/computer-deep-
-         learning-algorithm-painting-masters
-
+  preprint arXiv:1508.06576, 2015. http://www.boredpanda.com/computer-deep-
+  learning-algorithm-painting-masters
 
 [PAGE 352]
-342                                                                                References
+342  References
 
-[GHZ14]    P. Gao, R. Hensley, and A. Zielke. A road map to the future for the auto industry.
-           McKinsey Quarterly, Oct, 2014
-[GK95]     C. Goller and A. Küchler. Learning Task-Dependent Distributed
-           Structure-Representations by Backpropagation Through Structure. AR-Report
-           AR-95-02, Institut für Informatik, Technische Universität München, 1995. (a short-
-           ened version will appear in the Proc. of the ICNN-96)
-[GK96]     C. Goller and A. Küchler. Learning Task-Dependent Distributed Representations by
-           Backpropagation Through Structure. In Proc. of the ICNN-96, volume 1, pages
-           347–352. IEEE, 1996
-[GK09]     J. Grahl and R. Kümmel. Das Loch im Fass – Energiesklaven, Arbeitsplätze und die
-           Milderung des Wachstumszwangs. Wissenschaft und Umwelt Interdiziplinär,
-           13:195–212, 2009. http://www.fwu.at/assets/userFiles/Wissenschaft_Umwelt/13_
-           2009/2009_13_wachstum_5.pdf
-[Gol94]    C. Goller. A Connectionist Control Component for the Theorem Prover SETHEO.
-           In Proc. of the ECAI'94 Workshop W14: Combining Symbolic and Connectionist
-           Processing, pages 99–93. ECAI in cooperation with AAAI and IJCAI, 1994
-[Gol97]    C. Goller. A Connectionist Approach for Learning Search-Control Heuristics for
-           Automated Deduction Systems. PhD thesis, Fakultät für Informatik, Technische
-           Universität München, 1997. (In preparation)
-[GP58]     Silvio Gesell and Philip Pye. The natural economic order. Owen, 1958
-[GR06]     T. Gabel and M. Riedmiller. Learning a partial behavior for a competitive robotic
-           soccer agent. Künstliche Intelligenz, 20(2), 2006. BöttcherIT Verlag
-[Gra13]    Alex Graves. Generating sequences with recurrent neural networks. arXiv preprint
-           http://arxiv.org/abs/1308.0850, 2013.
-[GRS03]    G. Görz, C.-R. Rollinger, and J. Schneeberger, editors. Handbuch der Künstlichen
-           Intelligenz. Oldenbourg Verlag, 2003
-[GS15]     J.B. Greenblatt, S. Saxena, Autonomous taxis could greatly reduce greenhouse-gas
-           emissions of us light-duty vehicles. Nature Clim. Change 5(9), 860–863 (2015)
-[GSSD08]   R. Geisberger, P. Sanders, D. Schultes, and D. Delling. Contraction hierarchies:
-           Faster and simpler hierarchical routing in road networks. In Experimental
-           Algorithms, pages 319–333. Springer, 2008
-[GT96]     M. Greiner, G. Tinhofer, Stochastik für Studienanfänger der Informatik (Carl
-           Hanser Verlag, München, Wien, 1996)
-[Gue02]    G. Guerrerio, Spektrum der wissenschaft, spezial 1/2002: Kurt gödel (Spektrum
-           Verlag, Heidelberg, 2002)
-[GW08]     R.C. González and R.E. Woods. Digital Image Processing. Pearson/Prentice Hall,
-           2008
-[Göd31a]   K. Gödel, Diskussion zur Grundlegung der Mathematik, Erkenntnis 2. Monatsheft
-           für Mathematik und Physik 32(1), 147–148 (1931)
-[Göd31b]   K. Gödel, Über formal unentscheidbare Sätze der Principia Mathematica und
-           verwandter Systeme I. Monatsheft für Mathematik und Physik 38(1), 173–198
-           (1931)
-[HKP91]    J. Hertz, A. Krogh, and R. Palmer. Introduction to the theory of neural computation.
-           Addison Wesley, 1991
-[HL04]     P. Hammerer and M. Lein. Stellenwert der PSA-Bestimmung zur Früherkennung
-           des Prostatakarzinoms. Deutsches Ärzteblatt, 101(26):A–1892/B–1581/C–1517,
-           2004. http://www.aerzteblatt.de/archiv/42497/Stellenwert-der-PSA-Bestimmung-
-           zur-Frueherkennung-des-Prostatakarzinoms
-[HMS+72]   J.C. Horrocks, A.P. McCann, J.R. Staniland, D.J. Leaper, F.T. de Dombal,
-           Computer-aided diagnosis: Description of an adaptable system, and operational
-           experience with 2.034 cases. British Medical Journal 2, 5–9 (1972)
-[Hon94]    B. Hontschik. Theorie und Praxis der Appendektomie. Mabuse Verlag, 1994
+[GHZ14]  P. Gao, R. Hensley, and A. Zielke. A road map to the future for the auto industry.
+  McKinsey Quarterly, Oct, 2014
+[GK95]  C. Goller and A. Küchler. Learning Task-Dependent Distributed
+  Structure-Representations by Backpropagation Through Structure. AR-Report
+  AR-95-02, Institut für Informatik, Technische Universität München, 1995. (a short-
+  ened version will appear in the Proc. of the ICNN-96)
+[GK96]  C. Goller and A. Küchler. Learning Task-Dependent Distributed Representations by
+  Backpropagation Through Structure. In Proc. of the ICNN-96, volume 1, pages
+  347–352. IEEE, 1996
+[GK09]  J. Grahl and R. Kümmel. Das Loch im Fass – Energiesklaven, Arbeitsplätze und die
+  Milderung des Wachstumszwangs. Wissenschaft und Umwelt Interdiziplinär,
+  13:195–212, 2009. http://www.fwu.at/assets/userFiles/Wissenschaft_Umwelt/13_
+  2009/2009_13_wachstum_5.pdf
+[Gol94]  C. Goller. A Connectionist Control Component for the Theorem Prover SETHEO.
+  In Proc. of the ECAI'94 Workshop W14: Combining Symbolic and Connectionist
+  Processing, pages 99–93. ECAI in cooperation with AAAI and IJCAI, 1994
+[Gol97]  C. Goller. A Connectionist Approach for Learning Search-Control Heuristics for
+  Automated Deduction Systems. PhD thesis, Fakultät für Informatik, Technische
+  Universität München, 1997. (In preparation)
+[GP58]  Silvio Gesell and Philip Pye. The natural economic order. Owen, 1958
+[GR06]  T. Gabel and M. Riedmiller. Learning a partial behavior for a competitive robotic
+  soccer agent. Künstliche Intelligenz, 20(2), 2006. BöttcherIT Verlag
+[Gra13]  Alex Graves. Generating sequences with recurrent neural networks. arXiv preprint
+  http://arxiv.org/abs/1308.0850, 2013.
+[GRS03]  G. Görz, C.-R. Rollinger, and J. Schneeberger, editors. Handbuch der Künstlichen
+  Intelligenz. Oldenbourg Verlag, 2003
+[GS15]  J.B. Greenblatt, S. Saxena, Autonomous taxis could greatly reduce greenhouse-gas
+  emissions of us light-duty vehicles. Nature Clim. Change 5(9), 860–863 (2015)
+[GSSD08]  R. Geisberger, P. Sanders, D. Schultes, and D. Delling. Contraction hierarchies:
+  Faster and simpler hierarchical routing in road networks. In Experimental
+  Algorithms, pages 319–333. Springer, 2008
+[GT96]  M. Greiner, G. Tinhofer, Stochastik für Studienanfänger der Informatik (Carl
+  Hanser Verlag, München, Wien, 1996)
+[Gue02]  G. Guerrerio, Spektrum der wissenschaft, spezial 1/2002: Kurt gödel (Spektrum
+  Verlag, Heidelberg, 2002)
+[GW08]  R.C. González and R.E. Woods. Digital Image Processing. Pearson/Prentice Hall,
+  2008
+[Göd31a]  K. Gödel, Diskussion zur Grundlegung der Mathematik, Erkenntnis 2. Monatsheft
+  für Mathematik und Physik 32(1), 147–148 (1931)
+[Göd31b]  K. Gödel, Über formal unentscheidbare Sätze der Principia Mathematica und
+  verwandter Systeme I. Monatsheft für Mathematik und Physik 38(1), 173–198
+  (1931)
+[HKP91]  J. Hertz, A. Krogh, and R. Palmer. Introduction to the theory of neural computation.
+  Addison Wesley, 1991
+[HL04]  P. Hammerer and M. Lein. Stellenwert der PSA-Bestimmung zur Früherkennung
+  des Prostatakarzinoms. Deutsches Ärzteblatt, 101(26):A–1892/B–1581/C–1517,
+  2004. http://www.aerzteblatt.de/archiv/42497/Stellenwert-der-PSA-Bestimmung-
+  zur-Frueherkennung-des-Prostatakarzinoms
+[HMS+72]  J.C. Horrocks, A.P. McCann, J.R. Staniland, D.J. Leaper, F.T. de Dombal,
+  Computer-aided diagnosis: Description of an adaptable system, and operational
+  experience with 2.034 cases. British Medical Journal 2, 5–9 (1972)
+[Hon94]  B. Hontschik. Theorie und Praxis der Appendektomie. Mabuse Verlag, 1994

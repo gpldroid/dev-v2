@@ -1,57 +1,56 @@
 [PAGE 273]
-8.5. EIGENVALUE DECOMPOSITION                                                  257
+8.5. EIGENVALUE DECOMPOSITION  257
 
-   For λ = −6, we get
+  For λ = −6, we get
 
-                     −5u1 + 2u2 = −6u1 −→ 1u1 + 2u2 = 0
-                     2u1 + −2u2 = −6u2 −→ 2u1 + 4u2 = 0
+  −5u1 + 2u2 = −6u1 −→ 1u1 + 2u2 = 0
+  2u1 + −2u2 = −6u2 −→ 2u1 + 4u2 = 0
 
 This system is underdetermined, so u1 = 2, u2 = −1 and any constant multiple
 of this qualifies as an eigenvector. This makes sense: because U is on both sides
 of the equality AU = λU , for any constant c, the vector U 0 = c · U equally
 satisfies the definition.
-    Faster algorithms for eigenvalue/vector computations are based on a matrix
+  Faster algorithms for eigenvalue/vector computations are based on a matrix
 factorization approach called QR decomposition. Other algorithms try to avoid
 solving the full linear system. For example, an alternate approach repeatedly
 uses U 0 = (AU )/λ to compute better and better approximations to U until it
 converges. When conditions are right, this can be much faster than solving the
 full linear system.
-    The largest eigenvalues and their associated vectors are, generally speaking,
-more important that the rest. Why? Because they make a larger contribution
+  The largest eigenvalues and their associated vectors are, generally speaking,
+more importan  ha  he rest. Why? Because they make a larger contribution
 to approximating the matrix A. Thus high-performance linear algebra systems
 use special routines for finding the k largest (and smallest) eigenvalues and then
-iterative methods to reconstruct the vectors for each.
+iterative methods to reconstruc  he vectors for each.
 
 
-8.5     Eigenvalue Decomposition
+8.5  Eigenvalue Decomposition
 Any n × n symmetric matrix M can be decomposed into the sum of its n
 eigenvector products. We call the n eigenpairs (λi , Ui ), for 1 ≤ i ≤ n. By
 convention we sort by size, so λi ≥ λi−i for all i.
-    Since each eigenvector Ui is an n × 1 matrix, multiplying it by its transpose
+  Since each eigenvector Ui is an n × 1 matrix, multiplying it by its transpose
 yields an n × n matrix product, Ui Ui T . This has exactly the same dimensions
 as the original matrix M . We can compute the linear combination of these
 matrices weighted by its corresponding eigenvalue. In fact, this reconstructs
 the original matrix, since:
-                                     Xn
-                                M=       λi U i U i T
-                                      i=1
+  Xn
+  M=  λi U i U i T
+  i=1
 
-    This result holds only for symmetric matrices, so we cannot use it to encode
+  This result holds only for symmetric matrices, so we cannot use i  o encode
 our image. But covariance matrices are always symmetric, and they encode the
 basic features of each row and column of the matrix.
-    Thus the covariance matrix can be represented by its eigenvalue decompo-
+  Thus the covariance matrix can be represented by its eigenvalue decompo-
 sition. This takes slightly more space than the initial matrix: n eigenvectors of
 length n, plus n eigenvalues vs. the n(n + 1)/2 elements in the upper triangle
 of the symmetric matrix plus main diagonal.
-    However, by using only the vectors associated with the largest eigenvalues
+  However, by using only the vectors associated with the largest eigenvalues
 we get a good approximation of the matrix. The smaller dimensions contribute
 very little to the matrix values, and so they can be excluded with little resulting
 error. This dimension reduction method is very useful to produce smaller, more
 effective feature sets.
 
-
 [PAGE 274]
-258                                         CHAPTER 8. LINEAR ALGEBRA
+258  CHAPTER 8. LINEAR ALGEBRA
 
 
 
@@ -66,31 +65,30 @@ Figure 8.13: Error in reconstructing the Lincoln memorial from the one, five,
 and fifty largest eigenvectors.
 
 
-    Figure 8.12 (left) shows the reconstruction of the Lincoln memorial’s covari-
+  Figure 8.12 (left) shows the reconstruction of the Lincoln memorial’s covari-
 ance matrix M from its single largest eigenvector, i.e. U1 · U1T , along with its
 associated error matrix M − U1 · U1T . Even a single eigenvector does a very
 respectable job at reconstruction, restoring features like the large central block.
-    The plot in Figure 8.12 (right) shows that the errors occur in patchy regions,
+  The plot in Figure 8.12 (right) shows tha  he errors occur in patchy regions,
 because more subtle detail requires additional vectors to encode. Figure 8.13
 shows the error plot when using the one, five, and fifty largest eigenvectors.
 The error regions get smaller as we reconstruct finer detail, and the magnitude
 of the errors smaller. Realize that even fifty eigenvectors is less than 10% of
-the 512 necessary to restore a perfect matrix, but this suffices for a very good
+the 512 necessary to restore a perfect matrix, bu  his suffices for a very good
 approximation.
 
 
 
-8.5.1    Singular Value Decomposition
+8.5.1  Singular Value Decomposition
 Eigenvalue decomposition is a very good thing. But it only works on symmetric
 matrices. Singular value decomposition is a more general matrix factorization
 approach, that similarly reduces a matrix to the sum of other matrices defined
 by vectors.
-   The singular value decomposition of an n × m real matrix M factors it into
+  The singular value decomposition of an n × m real matrix M factors it into
 three matrices U , D, and V , with dimensions n × n, n × m, and m × m respec-
 
-
 [PAGE 275]
-8.5. EIGENVALUE DECOMPOSITION                                                          259
+8.5. EIGENVALUE DECOMPOSITION  259
 
 
 
@@ -101,39 +99,38 @@ singular values.
 
 tively. This factorization is of the form2
 
-                                      M = U DV T
+  M = U DV T
 
 The center matrix D has the property that it is a diagonal matrix, meaning all
 non-zero values lie on the main diagonal like the identity matrix I.
-    Don’t worry about how we find this factorization. Instead, let’s concentrate
+  Don’t worry about how we find this factorization. Instead, let’s concentrate
 on what it means. The product U · D has the effect of multiplying U [i, j] by
 D[j, j], because all terms of D are zero except along the main diagonal. Thus
 D can be interpreted as measuring the relative importance of each column of
 U , or through D · V T , the importance of each row of V T . These weight values
 of D are called the singular values of M .
-    Let X and Y be vectors, ofNdimensionality n×1 and 1×m, respectively. The
-matrix outer product P = X      Y is the n × m matrix where P [j, k] = X[j]Y [k].
+  Let X and Y be vectors, ofNdimensionality n×1 and 1×m, respectively. The
+matrix outer product P = X  Y is the n × m matrix where P [j, k] = X[j]Y [k].
 The traditional matrix multiplication C = A · B can be expressed as the sum of
 these outer products, namely:
-                                            X          O
-                             C =A·B =             Ak       BkT
-                                              k
+  X  O
+  C =A·B =  Ak  BkT
+  k
 
 
 where Ak is the vector defined by the kth column of A, and BkT is the vector
 defined by the kth row of B.
-    Putting this together, matrix M can be expressed as the sum of outer prod-
+  Putting this together, matrix M can be expressed as the sum of outer prod-
 ucts of vectors resulting from the singular value decomposition, namely (U D)k
 and (V T )k for 1 ≤ k ≤ m. Further, the singular values D define how much con-
 tribution each outer product makes to M , so it suffices to take only the vectors
 associated with the largest singular values to get an approximation to M .
-   2 Should M contain convex numbers, then this generalizes to M = U DV ∗ , where V ∗ means
+  2 Should M contain convex numbers, then this generalizes to M = U DV ∗ , where V ∗ means
 
 the conjugate transpose of V .
 
-
 [PAGE 276]
-260                                         CHAPTER 8. LINEAR ALGEBRA
+260  CHAPTER 8. LINEAR ALGEBRA
 
 
 
@@ -142,17 +139,17 @@ Figure 8.15: Lincoln’s face reconstructed from 5 (left) and 50 (center) singul
 values, with the error for k = 50 (right).
 
 
-    Figure 8.14 (left) presents the vectors associated with the first fifty singular
+  Figure 8.14 (left) presents the vectors associated with the first fifty singular
 values of Lincoln’s face. If you look carefully, you can see how the first five to
 ten vectors are considerably more blocky than subsequent ones, indicating that
-the early vectors rough out the basic structure of the matrix, with subsequent
+the early vectors rough ou  he basic structure of the matrix, with subsequent
 vectors adding greater detail. Figure 8.14 (right) shows how the mean squared
 error between the matrix and its reconstruction shrinks as we add additional
 vectors.
-    These effects become even more vivid when we look at the reconstructed
+  These effects become even more vivid when we look a  he reconstructed
 images themselves. Figure 8.15 (left) shows Lincoln’s face with only the five
 strongest vectors, which is less than 1% of what is available for perfect recon-
-struction. But even at this point you could pick him out of a police lineup.
+struction. But even a  his point you could pick him out of a police lineup.
 Figure 8.15 (center) demonstrates the greater detail when we include fifty vec-
 tors. This looks as good as the raw image in print, although the error plot
 (Figure 8.15 (right)) highlights the missing detail.
@@ -162,24 +159,23 @@ tors. This looks as good as the raw image in print, although the error plot
 
 
 
-8.5.2     Principal Components Analysis
+8.5.2  Principal Components Analysis
 Principal components analysis (PCA) is a closely related technique for reducing
 the dimensionality of data sets. Like SVD, we will define vectors to represent
 the data set. Like SVD, we will order them by successive importance, so we can
 reconstruct an approximate representation using few components. PCA and
 SVD are so closely related as to be indistinguishable for our purposes. They do
 the same thing in the same way, but coming from different directions.
-   The principal components define the axes of an ellipsoid best fitting the
+  The principal components define the axes of an ellipsoid best fitting the
 points. The origin of this set of axes is the centroid of the points. PCA starts
-by identifying the direction to project the points on to so as to explain the
+by identifying the direction to projec  he points on to so as to explain the
 maximum amount of variance. This is the line through the centroid that, in
 some sense, best fits the points, making it analogous to linear regression. We
 can then project each point onto this line, with this point of intersection defin-
 ing a particular position on the line relative to the centroid. These projected
 
-
 [PAGE 277]
-8.5. EIGENVALUE DECOMPOSITION                                                261
+8.5. EIGENVALUE DECOMPOSITION  261
 
 
 
@@ -192,21 +188,21 @@ are given by projecting each point onto the appropriate axis (right).
 
 positions now define the first dimension (or principal component) of our new
 representation, as shown in Figure 8.16.
-    For each subsequent component, we seek the line lk , which is orthogonal to
+  For each subsequent component, we seek the line lk , which is orthogonal to
 all previous lines and explains the largest amount of the remaining variance.
 That each dimension is orthogonal to each other means they act like coordinate
 axes, establishing the connection to eigenvectors. Each subsequent dimension is
-progressively less important than the ones before it, because we chose the most
+progressively less importan  han the ones before it, because we chose the most
 promising directions first. Later components contribute only progressively finer
 detail, and hence we can stop once this is small enough.
-    Suppose that dimensions x and y are virtually identical. We would expect
-that the regression line will project down to y = x on these two dimensions, so
+  Suppose that dimensions x and y are virtually identical. We would expect
+tha  he regression line will project down to y = x on these two dimensions, so
 they could then largely be replaced by a single dimension. PCA constructs new
 dimensions as linear combinations of the original ones, collapsing those which
 are highly correlated into a lower-dimensional space. Statistical factor analysis
 is a technique which identifies the most important orthogonal dimensions (as
 measured by correlation) that explain the bulk of the variance.
-    Relatively few components suffice to capture the basic structure of the point
+  Relatively few components suffice to capture the basic structure of the point
 set. The residual that remains is likely to be noise, and is often better off
 removed from the data. After dimension reduction via PCA (or SVD), we
 should end up with cleaner data, not merely a smaller number of dimensions.
@@ -215,11 +211,10 @@ should end up with cleaner data, not merely a smaller number of dimensions.
  computing the same thing. They should serve equally well as low-dimensional
  approximations of a feature matrix.
 
-
 [PAGE 278]
-262                                        CHAPTER 8. LINEAR ALGEBRA
+262  CHAPTER 8. LINEAR ALGEBRA
 
-8.6     War Story: The Human Factors
+8.6  War Story: The Human Factors
 I first came to be amazed by the power of dimension reduction methods like
 PCA and SVD in the course of our analysis of historical figures for our book
 Who’s Bigger. Recall (from the war story of Section 4.7) how we analyzed the
@@ -227,47 +222,46 @@ structure and content of Wikipedia, ultimately extracting a half-dozen features
 like PageRank and article length for each of the 800,000+ articles about people
 in the English edition. This reduced each of these people to a six-dimensional
 feature vector, which we would analyze to judge their relative significance.
-    But things proved not as straightforward as we thought. Wildly different
+  Bu  hings proved not as straightforward as we thought. Wildly different
 people were ranked highest by each particular variable. It wasn’t clear how to
-interpret them.
-    “There is so much variance and random noise in our features,” my co-author
+interpre  hem.
+  “There is so much variance and random noise in our features,” my co-author
 Charles observed. “Let’s identify the major factors underlying these observed
 variables that really show what is going on.”
-    Charles’ solution was factor analysis, which is a variant of PCA, which is in
+  Charles’ solution was factor analysis, which is a variant of PCA, which is in
 turn a variant of SVD. All of these techniques compress feature matrices into a
-smaller set of variables or factors, with the goal that these factors explain most
+smaller set of variables or factors, with the goal tha  hese factors explain most
 of the variance in the full feature matrix. We expected factor analysis would
 extract a single underlying factor defining individual significance. But instead,
 our input variables yielded two independent factors explaining the data. Both
 explained roughly equal proportions of the variance (31% and 28%), meaning
-that these latent variables were approximately of equal importance. But the
-cool thing is what these factors showed.
-    Factors (or singular vectors, or principle components) are just linear combi-
+tha  hese latent variables were approximately of equal importance. Bu  he
+cool thing is wha  hese factors showed.
+  Factors (or singular vectors, or principle components) are just linear combi-
 nations of the original input features. They don’t come with names attached to
 them, so usually you would just describe them as Factor 1 and Factor 2. But
 our two factors were so distinctive that Charles gave them the names gravitas
 and celebrity, and you can see why in Figure 8.17.
-    Our gravitas factor largely comes from (or “loads on,” in statistical par-
+  Our gravitas factor largely comes from (or “loads on,” in statistical par-
 lance) the two forms of PageRank. Gravitas seems to accurately capture no-
 tions of achievement-based recognition. In contrast, the celebrity factor loads
 more strongly on page hits, revisions, and article length. The celebrity fac-
 tor better captures the popular (some might say vulgar) notions of reputation.
 The wattage of singers, actors, and other entertainers are better measured by
 celebrity then gravitas.
-    To get a feel for the distinction between gravitas and celebrity, compare
+  To get a feel for the distinction between gravitas and celebrity, compare
 our highest ranked figures for each factor, in Figure 8.17. The high gravitas
 figures on the left are clearly old-fashioned heavyweights, people of stature and
 accomplishment. They are philosophers, kings, and statesmen. Those names
-listed in Figure 8.17 (right) are such complete celebrities that the top four walk
+listed in Figure 8.17 (right) are such complete celebrities tha  he top four walk
 this earth with only one name. They are professional wrestlers, actors, and
-singers. It is quite telling that the only two figures here showing any gravitas
+singers. It is quite telling tha  he only two figures here showing any gravitas
 on our celebrity-gravitas meter are Britney Spears (1981– ) [566] and Michael
 Jackson (1958–2009) [136], both among the Platonic ideals of modern celebrity.
-    I find it amazing that these unsupervised methods were able to tease apart
-
+  I find it amazing tha  hese unsupervised methods were able to tease apart
 
 [PAGE 279]
-8.7. CHAPTER NOTES                                                          263
+8.7. CHAPTER NOTES  263
 
 
 
@@ -276,45 +270,44 @@ Figure 8.17: The gravitas and celebrity factors do an excellent job partitioning
 two types of famous people.
 
 
-two distinct types of fame, without any labeled training examples or even a
-preconception of what they were looking for. The factors/vectors/components
+two distinc  ypes of fame, without any labeled training examples or even a
+preconception of wha  hey were looking for. The factors/vectors/components
 simply reflected what was there in the data to be found.
-    This celebrity-gravitas continuum serves as an instructive example of the
+  This celebrity-gravitas continuum serves as an instructive example of the
 power of dimension reduction methods. All the factors/vectors/components all
-must, by definition, be orthogonal to each other. This means that they each
-measure different things, in a way that two correlated input variables do not.
+must, by definition, be orthogonal to each other. This means tha  hey each
+measure differen  hings, in a way tha  wo correlated input variables do not.
 It pays to do some exploratory data analysis on your main components to try
-to figure out what they really mean, in the context of your application. The
+to figure out wha  hey really mean, in the context of your application. The
 factors are yours to name as you wish, just like a cat or a dog, so choose names
 you will be happy to live with.
 
 
-8.7     Chapter Notes
+8.7  Chapter Notes
 There are many popular textbooks providing introductions to linear algebra, in-
 cluding [LLM15, Str11, Tuc88]. Klein [Kle13] presents an interesting introduc-
 tion to linear algebra for computer science, with an emphasis on programming
 and applications like coding theory and computer graphics.
 
 
-8.8     Exercises
+8.8  Exercises
 Basic Linear Algebra
  8-1. [3] Give a pair of square matrices A and B such that:
-       (a) AB = BA (it commutes).
-       (b) AB 6= BA (does not commute).
-
+  (a) AB = BA (it commutes).
+  (b) AB 6= BA (does not commute).
 
 [PAGE 280]
-264                                          CHAPTER 8. LINEAR ALGEBRA
+264  CHAPTER 8. LINEAR ALGEBRA
 
-      In general, matrix multiplication is not commutative.
+  In general, matrix multiplication is not commutative.
  8-2. [3] Prove that matrix addition is associative, i.e. that (A+B)+C = A+(B +C)
-      for compatible matrices A, B and C.
+  for compatible matrices A, B and C.
  8-3. [5] Prove that matrix multiplication is associative, i.e. that (AB)C = A(BC)
-      for compatible matrices A, B and C.
+  for compatible matrices A, B and C.
  8-4. [3] Prove that AB = BA, if A and B are diagonal matrices of the same order.
  8-5. [5] Prove that if AC = CA and BC = CB, then
 
-                               C(AB + BA) = (AB + BA)C.
+  C(AB + BA) = (AB + BA)C.
 
  8-6. [3] Are the matrices M M T and M T M square and symmetric? Explain.
  8-7. [5] Prove that (A−1 )−1 = A.
@@ -322,33 +315,33 @@ Basic Linear Algebra
  8-9. [5] Is the LU factorization of a matrix unique? Justify your answer.
 8-10. [3] Explain how to solve the matrix equation Ax = b?
 8-11. [5] Show that if M is a square matrix which is not invertible, then either L or
-      U in the LU-decomposition M = L · U has a zero in its diagonal.
+  U in the LU-decomposition M = L · U has a zero in its diagonal.
 
 Eigenvalues and Eigenvectors
-                        
-                     2 1
-8-12. [3] Let M =          . Find all eigenvalues of M . Does M have two linearly
-                     0 2
-      independent eigenvectors?
-8-13. [3] Prove that the eigenvalues of A and AT are identical.
-8-14. [3] Prove that the eigenvalues of a diagonal matrix are equal to the diagonal
-      elements.
+    
+  2 1
+8-12. [3] Let M =  . Find all eigenvalues of M . Does M have two linearly
+  0 2
+  independent eigenvectors?
+8-13. [3] Prove tha  he eigenvalues of A and AT are identical.
+8-14. [3] Prove tha  he eigenvalues of a diagonal matrix are equal to the diagonal
+  elements.
 8-15. [5] Suppose that matrix A has an eigenvector v with eigenvalue λ. Show that v
-      is also an eigenvector for A2 , and find the corresponding eigenvalue. How about
-      for Ak , for 2 ≤ k ≤ n?
+  is also an eigenvector for A2 , and find the corresponding eigenvalue. How about
+  for Ak , for 2 ≤ k ≤ n?
 8-16. [5] Suppose that A is an invertible matrix with eigenvector v. Show that v is
-      also an eigenvector for A−1 .
-8-17. [8] Show that the eigenvalues of M M T are the same as that of M T M . Are
-      their eigenvectors also the same?
+  also an eigenvector for A−1 .
+8-17. [8] Show tha  he eigenvalues of M M T are the same as that of M T M . Are
+  heir eigenvectors also the same?
 
 Implementation Projects
 8-18. [5] Compare the speed of a library function for matrix multiplication to your
-      own implementation of the nested loops algorithm.
-         • How much faster is the library on products of random n × n matricies, as
-           a function of n as n gets large?
-         • What about the product of an n × m and m × n matrix, where n  m?
-         • By how much do you improve the performance of your implementation to
-           calculate C = A · B by first transposing B internally, so all dot products
-           are computed along rows of the matrices to improve cache performance?
+  own implementation of the nested loops algorithm.
+  • How much faster is the library on products of random n × n matricies, as
+  a function of n as n gets large?
+  • What abou  he product of an n × m and m × n matrix, where n  m?
+  • By how much do you improve the performance of your implementation to
+  calculate C = A · B by firs  ransposing B internally, so all dot products
+  are computed along rows of the matrices to improve cache performance?
 8-19. [5] Implement Gaussian elimination for solving systems of equations, C · X = Y .
-      Compare your implementation against a popular library routine for:
+  Compare your implementation against a popular library routine for:

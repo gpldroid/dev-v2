@@ -1,5 +1,5 @@
 [PAGE 313]
-302                                                                            10   Reinforcement Learning
+302  10  Reinforcement Learning
 
 
 
@@ -10,42 +10,42 @@ policy, which is also optimal, is shown
 
 
 
-                                            ^ n ðs; aÞ
-                                  Dn ¼ max jQ                       Qðs; aÞj
-                                          s;a
+  ^ n ðs; aÞ
+  Dn ¼ max jQ  Qðs; aÞj
+  s;a
 
 be the maximum error in the table ^Qn and s′ ¼ d(s, a). For each table entry ^
-                                                                             Qn ðs; aÞ
+  Qn ðs; aÞ
 we calculate its contribution to the error after an interval as
-                                 
-       Q^ n þ 1 ðs; aÞ    Qðs; aÞ ¼ jðr þ c max
-                                               0
-                                                  Qn ðs0 ; a0 ÞÞ
-                                                  ^                          ðr þ c max
-                                                                                     0
-                                                                                        Qðs0 ; a0 ÞÞj
-                                                   a                                    a
+    
+  Q^ n þ 1 ðs; aÞ  Qðs; aÞ ¼ jðr þ c max
+  0
+  Qn ðs0 ; a0 ÞÞ
+  ^  ðr þ c max
+  0
+  Qðs0 ; a0 ÞÞj
+  a  a
 
-                                    ¼ cjmax
-                                         0
-                                            Qn ðs0 ; a0 Þ
-                                            ^                        max
-                                                                      0
-                                                                         Qðs0 ; a0 Þj
-                                            a                          a
+  ¼ cjmax
+  0
+  Qn ðs0 ; a0 Þ
+  ^  max
+  0
+  Qðs0 ; a0 Þj
+  a  a
 
-                                     c max  ^ n ð s 0 ; a0 Þ
-                                            jQ                       Qðs0 ; a0 Þj
-                                         0 a
-                                              ^ n ðs00 ; a0 Þ
-                                     c max0 jQ                       Qðs00 ; a0 Þj ¼ c Dn :
-                                          s00a
+   c max  ^ n ð s 0 ; a0 Þ
+  jQ  Qðs0 ; a0 Þj
+  0 a
+  ^ n ðs00 ; a0 Þ
+   c max0 jQ  Qðs00 ; a0 Þj ¼ c Dn :
+  s00a
 
 
 The ﬁrst inequality is true because, for arbitrary functions f and g,
 
-                          lj max f ðxÞ   max gðxÞj  max j f ðxÞ                gðxÞj
-                              x             x                   x
+  lj max f ðxÞ  max gðxÞj  max j f ðxÞ  gðxÞj
+  x  x  x
 
 
 and the second inequality is true because, by additional variation of the state s00 , the
@@ -53,13 +53,12 @@ resulting maximum cannot become smaller. Thus it has been shown that Dn+1 
 cDn. Since the error in each interval is reduced by a factor of at least c, after
 k intervals it is at most ck D0, and, as a result, D0 is bounded. Since each state is
 visited inﬁnitely many times, there are inﬁnitely many intervals and Dn converges
-to zero.                                                                               □
-
+to zero.  □
 
 [PAGE 314]
-10.6   Q-Learning                                                                       303
+10.6  Q-Learning  303
 
-   According to Theorem 10.1 on page 301 Q-learning converges independently of
+  According to Theorem 10.1 on page 301 Q-learning converges independently of
 the actions chosen during learning. This means that for convergence it does not
 matter which actions the agent chooses, as long as each is executed inﬁnitely often.
 The speed of convergence, however, certainly depends on which paths the agent
@@ -69,18 +68,18 @@ takes during learning (see Sect. 10.7).
 10.6.1 Q-Learning in a Nondeterministic Environment
 
 In many robotics applications, the agent’s environment is nondeterministic. This
-means that the reaction of the environment to the action a in state s at two different
+means tha  he reaction of the environmen  o the action a in state s a  wo different
 points in time can result in different successor states and rewards. Such a nondeter-
 ministic Markov process is modeled by a probabilistic transition function d(s, a) and
 probabilistic immediate reward r(s, a). To deﬁne the Q function, each time the
 expected value must be calculated over all possible successor states. Equa-
 tion (10.11) on page 300 is thus generalized to
-                                           X
-            Qðst ; at Þ ¼ Eðrðs; aÞÞ þ c        Pðs0 js; aÞ max
-                                                             0
-                                                                Qðs0 ; a0 Þ;        ð10:13Þ
-                                                             a
-                                           s0
+  X
+  Qðst ; at Þ ¼ Eðrðs; aÞÞ þ c  Pðs0 js; aÞ max
+  0
+  Qðs0 ; a0 Þ;  ð10:13Þ
+  a
+  s0
 
 
 where Pðs0 js; aÞ is the probability of moving from state s to the successor state s0
@@ -92,65 +91,64 @@ for the same state s and same action a. This may result in an alternating sequen
 which jumps back and forth between several values. To avoid this kind of strongly
 jumping Q values, we add the old weighted Q value to the right side of (10.12) on
 page 301. This stabilizes the iteration. The learning rule then reads
-                                         h                                      i
-                                                                            0
-   ^
-   Qn ðs; aÞ ¼ ð1    an Þ ^
-                         Qn 1 ðs; aÞ þ an rðs; aÞ þ c max
-                                                       0
-                                                          ^
-                                                          Q n 1 ðdðs; aÞ; a   Þ     ð10:14Þ
-                                                             a
+  h  i
+  0
+  ^
+  Qn ðs; aÞ ¼ ð1  an Þ ^
+  Qn 1 ðs; aÞ þ an rðs; aÞ þ c max
+  0
+  ^
+  Q n 1 ðdðs; aÞ; a  Þ  ð10:14Þ
+  a
 
 
 with a time-varying weighting factor
 
-                                                1
-                                   an ¼                  :
-                                           1 þ bn ðs; aÞ
+  1
+  an ¼  :
+  1 þ bn ðs; aÞ
 
-The value bn (s, a) indicates how often the action a was executed in state s at the nth
-iteration. For small values of bn (that is, at the beginning of learning) the stabilizing
-term ^Qn 1 ðs; aÞ does not come into play, for we want the learning process to make
+The value bn (s, a) indicates how often the action a was executed in state s a  he nth
+iteration. For small values of bn (that is, a  he beginning of learning) the stabilizing
+term ^Qn 1 ðs; aÞ does not come into play, for we wan  he learning process to make
 quick progress. Later, however, bn gets bigger and thereby prevents excessively
 large jumps in the sequence of Q ^ values. When integrating (10.14) into Q-learning,
 the values bn (s, a) must be saved for all state-action pairs. This can be accom-
 plished by extending the table of ^  Q values.
 
-
 [PAGE 315]
-304                                                                                 10     Reinforcement Learning
+304  10  Reinforcement Learning
 
-   For a better understanding of (10.14) on page 303, we simplify this by assuming
+  For a better understanding of (10.14) on page 303, we simplify this by assuming
 an ¼ a is a constant and transforming it as follows:
 
-      ^ n ðs; aÞ ¼ ð1
-      Q                                                         ^ n 1 ðdðs; aÞ; a0 Þ
-                              ^ n 1 ðs; aÞ þ a½r ðs; aÞ þ c max Q
-                           aÞ Q                              0            a
+  ^ n ðs; aÞ ¼ ð1
+  Q  ^ n 1 ðdðs; aÞ; a0 Þ
+  ^ n 1 ðs; aÞ þ a½r ðs; aÞ þ c max Q
+  aÞ Q  0  a
 
-               ¼^
-                Qn 1 ðs; aÞ þ a½rðs; aÞ þ c max               Qn 1 ðdðs; aÞ; a0 Þ Q
-                                                              ^                                  ^ n 1 ðs; aÞ:
-                                                        a0
-                              |ﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄ{zﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄ}
-                                                                         TD error
+  ¼^
+  Qn 1 ðs; aÞ þ a½rðs; aÞ þ c max  Qn 1 ðdðs; aÞ; a0 Þ Q
+  ^  ^ n 1 ðs; aÞ:
+  a0
+  |ﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄ{zﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄﬄ}
+  TD error
 
 
 
-The new Q value Q   ^ n ðs; aÞ can clearly be represented as the old Q
-                                                                     ^ n 1 ðs; aÞ plus a
+The new Q value Q  ^ n ðs; aÞ can clearly be represented as the old Q
+  ^ n 1 ðs; aÞ plus a
 times a correction term which is the same as the Q value’s change in this step. The
 correction term is called the TD-error, or temporal difference error, and the above
 equation for changing the Q value is a special case of TD-Learning, an important
 class of learning algorithms [SB98]. For a ¼ 1 we obtain the Q-learning described
-above. For a ¼ 0 the ^       Q values are completely unchanged. Thus no learning
+above. For a ¼ 0 the ^  Q values are completely unchanged. Thus no learning
 takes place.
 
 
 
 
-10.7     Exploration and Exploitation
+10.7  Exploration and Exploitation
 
 For Q-learning so far, only a coarse algorithm schema has been given. Especially
 lacking is a description of the choice of the starting state each time and the actions
@@ -164,9 +162,9 @@ speciﬁc trajectory. Other paths, however, remain unvisited all the way to the 
 the extreme case then we can obtain non-optimal policies. In Theorem 10.1 on
 page 301 it is therefore required that every state-action pair is visited inﬁnitely
 many times. It is recommended to use a combination of exploration and exploita-
-tion with a high exploration portion at the beginning and reduce it more and more
+tion with a high exploration portion a  he beginning and reduce it more and more
 over time.
-    The choice of the starting state also influences the speed of learning. In the ﬁrst
+  The choice of the starting state also influences the speed of learning. In the ﬁrst
 three pictures in Fig. 10.12 on page 302 we can clearly see that, for the ﬁrst
 iterations, only the Q values in the immediate vicinity of state-action pairs are
 changed by immediate reward. Starting farther away from this kind of point results
@@ -174,91 +172,89 @@ in much unnecessary work. This suggests transferring prior knowledge about
 state-action pairs with immediate reward into starting states nearby these points. In
 the course of learning then more distant starting states can be selected.
 
-
 [PAGE 316]
-10.8   Approximation, Generalization and Convergence                               305
+10.8  Approximation, Generalization and Convergence  305
 
 
-10.8     Approximation, Generalization and Convergence
+10.8  Approximation, Generalization and Convergence
 
 As Q-learning has been described so far, a table with all Q values is explicitly saved
 in a table. This is only possible when working with a ﬁnite state space with ﬁnitely
 many actions. If the state space is inﬁnite, however, for example in the case of
 continuous variables, then it is neither possible to save all Q values nor to visit all
 state-action pairs during learning.
-    Nonetheless there is a simple way of using Q-learning and value iteration on
+  Nonetheless there is a simple way of using Q-learning and value iteration on
 continuous variables. The Q(s, a) table is replaced by a neural network, for example
 a backpropagation network with the input variables s, a and the Q value as the
 target output. For every update of a Q value, the neural network is presented a
-training example with (s, a) as input and Q(s, a) as target output. At the end we
+training example with (s, a) as input and Q(s, a) as target output. A  he end we
 have a ﬁnite representation of the function Q(s, a). Since we only ever have ﬁnitely
-many training examples, but the function Q(s, a) is deﬁned for inﬁnitely many
+many training examples, bu  he function Q(s, a) is deﬁned for inﬁnitely many
 inputs, we thus automatically obtain a generalization if the network size is chosen
 appropriately (see Chap. 9). Instead of a neural network, we can also use another
 supervised learning algorithm or a function approximator such as a support vector
 machine or a Gaussian process.
-    However, the step from ﬁnitely many training examples to a continuous function
+  However, the step from ﬁnitely many training examples to a continuous function
 can become very expensive in certain situations. Q-learning with function
 approximation might not converge because Theorem 10.1 on page 301 is only true
 if each state-action pair is visited inﬁnitely often.
-    However, convergence problems can also come up in the case of ﬁnitely many
+  However, convergence problems can also come up in the case of ﬁnitely many
 state-action pairs when Q-learning is used on a POMDP. Q-learning can be
 applied—in both described variants—to deterministic and nondeterministic Markov
-processes (MDPs). For a POMDP it can happen that the agent, due to noisy sensors
+processes (MDPs). For a POMDP it can happen tha  he agent, due to noisy sensors
 for example, perceives many different states as one. Often many states in the real
 world are purposefully mapped to one so-called observation. The resulting obser-
 vation space is then much smaller than the state space, whereby learning becomes
 faster and overﬁtting can be avoided (see Sect. 8.4.7).
-    However, by bundling together multiple states, the agent can no longer differ-
+  However, by bundling together multiple states, the agent can no longer differ-
 entiate between the actual states, and an action may lead it into many different
 successor states, depending on which state it is really in. This can lead to con-
 vergence problems for value iteration or for Q-learning. In the literature (e.g.,
 in [SB98]) many different approaches to a solution are suggested.
-    Also very promising are so-called policy improvement methods and their
+  Also very promising are so-called policy improvement methods and their
 derived policy gradient methods, in which Q values are not changed, but rather the
 policy is changed directly. In this scheme a policy is searched for in the space of all
 policies, which maximizes the cumulative discounted reward ((10.1) on page 292).
 One possibility of achieving this is by following the gradient of the cumulative
 reward to a maximum. The policy found in this way then clearly optimizes the
-cumulative reward. In [PS08] it is shown that this algorithm can greatly speed up
+cumulative reward. In [PS08] it is shown tha  his algorithm can greatly speed up
 learning in applications with large state spaces, such as those which occur for
 humanoid robots.
 
-
 [PAGE 317]
-306                                                       10   Reinforcement Learning
+306  10  Reinforcement Learning
 
 
-10.9    Applications
+10.9  Applications
 
 The practical utility of reinforcement learning has meanwhile been shown many
 times over. From a large number of examples of this, we will briefly present a small
 selection.
-    TD-learning, together with a backpropagation network with 40 to 80 hidden
+  TD-learning, together with a backpropagation network with 40 to 80 hidden
 neurons was used very successfully in TD-gammon, a backgammon-playing pro-
-gram [Tes95]. The only immediate reward for the program is the result at the end of
+gram [Tes95]. The only immediate reward for the program is the result a  he end of
 the game. An optimized version of the program with a two-move lookahead was
 trained against itself in 1.5 million games. It went on to defeat world-class players
 and plays as well as the three best human players.
-    There are many applications in robotics. For example, in the RoboCup Soccer
+  There are many applications in robotics. For example, in the RoboCup Soccer
 Simulation League, the best robot soccer teams now successfully use reinforcement
 learning [SSK05, Robb]. Balancing a pole, which is relatively easy for a human,
 has been solved successfully many times with reinforcement learning.
-    An impressive demonstration of the learning ability of robots was given by Russ
+  An impressive demonstration of the learning ability of robots was given by Russ
 Tedrake at IROS 2008 in his presentation about a model airplane which learns to
 land at an exact point, just like a bird landing on a branch [Ted08]. Because air
 currents become very turbulent during such highly dynamic landing approach, the
 associated differential equation, the Navier–Stokes equation, is unsolvable. Landing
 therefore cannot be controlled in the classical mathematical way. Tedrake’s com-
-ment about this:
-   “Birds don’t solve Navier–Stokes!”
-Birds can clearly learn to fly and land even without the Navier–Stokes equation.
-Tedrake showed that this is now also possible for airplanes.
-   Today it is also possible to learn to control a real car in only 20 minutes using
+ment abou  his:
+  “Birds don’t solve Navier–Stokes!”
+Birds can clearly learn to fly and land even withou  he Navier–Stokes equation.
+Tedrake showed tha  his is now also possible for airplanes.
+  Today it is also possible to learn to control a real car in only 20 minutes using
 Q-learning and function approximation [RMD07]. This example shows that real
 industrial applications in which few measurements must be mapped to actions can
-be learned very well in short time.
-   Real robots still have difﬁculty learning in high-dimensional state-action spaces
+be learned very well in shor  ime.
+  Real robots still have difﬁculty learning in high-dimensional state-action spaces
 because, compared to a simulation, real robots get feedback from the environment
 relatively slowly. Due to time limitations, the many millions of necessary training
 cycles are therefore not realizable. Here, besides fast learning algorithms, methods
@@ -267,16 +263,15 @@ without feedback from the environment.
 
 
 
-10.10     AlphaGo, the Breakthrough in Go
+10.10  AlphaGo, the Breakthrough in Go
 
 Although alpha-beta pruning has been used successfully by chess computers, it
 cannot achieve the same success in Go programs due to the game’s large branching
 factor of roughly 250, as was described in Sect. 6.6.2. It has been known for some
 time that in Go the next move should be chosen using pattern recognition
 
-
 [PAGE 318]
-10.10   AlphaGo, the Breakthrough in Go                                             307
+10.10  AlphaGo, the Breakthrough in Go  307
 
 algorithms on the current board position. Yet all prior attempts had not been very
 successful. This changed when Google DeepMind presented AlphaGo in
@@ -284,13 +279,13 @@ successful. This changed when Google DeepMind presented AlphaGo in
 training data, deep learning to evaluate board positions and reinforcement learning
 to improve its strategy by playing against itself. Roughly sketched, the algorithm
 works as follows:
-    The learning process’s most important goal is to learn a policy p which, for a
+  The learning process’s most important goal is to learn a policy p which, for a
 position s, calculates the probability p(a|s) of winning for every possible move a. If
 this probability function is found, then it will be used in the game such that when in
 a position s, the best of all possible moves
 
-                                 a ¼ argmax pðajsÞ
-                                           a
+  a ¼ argmax pðajsÞ
+  a
 
 
 will be chosen. Because the program should play better than its human role model
@@ -305,7 +300,7 @@ Stage 1: Deep Learning Based on Saved Games The KGS Go Server contains
 many complete Go matches by champion players with a total of thirty million board
 positions s and the players’ respective moves a(s). All of these moves are used to
 train a convolutional neural network (CNN).
-    The CNN takes a board position s as input and, after training, should return the
+  The CNN takes a board position s as input and, after training, should return the
 probability pr ðajsÞ for all legal moves a. The de facto realization of pr ðajsÞ is a
 19  19 matrix, which represents the board. The values for each of the 361 points
 on the board stand for the probability of winning for the corresponding move. An
@@ -314,19 +309,18 @@ page 308. For the board state s left, pr ðajsÞ is represented in a density gra
 right. On this turn, the player may set a white stone on one of the points. For nearly
 all of the available points, the probability of winning is zero, but for a few inter-
 esting points, the probability is represented as a grayscale value. Apparently the
-most desirable place to put the stone is in the top middle in row 2, column 11.
-    During training, the 19  19 board state for each of the thirty million champion
-moves in the database is given as input to the network, and the target output is the
-19  19 matrix with all values set to null and the square selected by the expert
-set to one.
-    On a holdout set of test data it has not yet seen, the complex thirteen-layer CNN
+most desirable place to pu  he stone is in the top middle in row 2, column 11.
+  During training, the 19  19 board state for each of the thirty million champion
+moves in the database is given as inpu  o the network, and the target output is the
+19  19 matrix with all values se  o null and the square selected by the expert
+se  o one.
+  On a holdout set of test data it has not yet seen, the complex thirteen-layer CNN
 network used by AlphaGo chooses the correct move up to 57% of the time, which
 demonstrates an impressive gain over the best performance to date of about 44% by
 other Go programs.
 
-
 [PAGE 319]
-308                                                                 10   Reinforcement Learning
+308  10  Reinforcement Learning
 
 
 
@@ -336,15 +330,15 @@ the board state shown on the left. For each white square, pr ðajsÞ ¼ 0. The d
 higher the value for a move by white onto the corresponding grid point
 
 
-   In addition to the policy pr ðajsÞ, a much simpler rollout policy pp ðajsÞ is trained
+  In addition to the policy pr ðajsÞ, a much simpler rollout policy pp ðajsÞ is trained
 on the same training data with a simpler CNN. It chooses moves correctly only 24%
 of the time, but does calculations about 1000 times faster.
 Stage 2: Improving the Learned Policy with Reinforcement Learning Next, the
 move selection function is improved using reinforcement learning. This second step
 is necessary in order for the program to play better than its human role models.
-    The policy pr ðajsÞ learned from the database is used by AlphaGo to play against
+  The policy pr ðajsÞ learned from the database is used by AlphaGo to play against
 itself. After every game, the current policy pq ðajsÞ is improved using stochastic
-gradient descent. To avoid overﬁtting, AlphaGo does not always play against the
+gradient descent. To avoid overﬁtting, AlphaGo does not always play agains  he
 current version, rather against a randomly selected earlier one.
 Stage 3: Learning a Position’s Value Next, the current policy pq ðajsÞ is used to
 train a board state evaluation function V(s) using value iteration (see Sect. 10.4).
@@ -357,24 +351,23 @@ having a very good policy, the computational cost is immense because of the
 complexity of this MCTS algorithm. AlphaGo’s highest playing ability, that was
 used to defeated Go grandmaster Lee Sedol of Korea 4:1, was reached on a parallel
 computer with 1202 CPUs and 176 GPUs.
-   In summary, AlphaGo represents a great milestone in the history of AI. This
+  In summary, AlphaGo represents a great milestone in the history of AI. This
 achievement was made possible by using deep learning and by the astounding
 engineering effort of a large team of experts in the various areas of machine
 learning.
 
-
 [PAGE 320]
-10.11   Curse of Dimensionality                                                   309
+10.11  Curse of Dimensionality  309
 
 
-10.11      Curse of Dimensionality
+10.11  Curse of Dimensionality
 
 Despite success in recent years, reinforcement learning remains an active area of
 research in AI, not least because even the best learning algorithms known
 today are still impractical for high-dimensional state and action spaces due to
 their gigantic computation time. This problem is known as the “curse of
 dimensionality”.
-    In the search for solutions to this problem, scientists observe animals and
+  In the search for solutions to this problem, scientists observe animals and
 humans during learning. Here we notice that learning in nature takes place on many
 levels of abstraction. A baby ﬁrst learns simple motor and language skills on the
 lowest level. When these are well learned, they are saved and can later be called up
@@ -384,7 +377,7 @@ represents an action. By using such complex actions on a higher level, the actio
 space becomes greatly reduced and thus learning is accelerated. In a similar way,
 states can be abstracted and thus the state space can be shrunk. This learning on
 multiple levels is called hierarchical learning [BM03].
-    Another approach to modularization of learning is distributed learning, or
+  Another approach to modularization of learning is distributed learning, or
 multi-agent learning [PL05]. When learning a humanoid robot’s motor skills, up to
 50 different motors must be simultaneously controlled, which results in
 50-dimensional state space and also a 50-dimensional action space. To reduce this
@@ -393,20 +386,20 @@ each individual motor could get an individual control which steers it directly, 
 possible independently of the other motors. In nature, we ﬁnd this kind of control in
 insects. For example, the many legs of a millipede are not steered by a central brain,
 rather each pair of legs has its own tiny “brain”.
-    Similar to uninformed combinatorial search, reinforcement learning has the task
+  Similar to uninformed combinatorial search, reinforcement learning has the task
 of ﬁnding the best of a huge number of policies. The learning task becomes sig-
 niﬁcantly easier if the agent has a more or less good policy before learning begins.
 Then the high-dimensional learning tasks can be solved sooner. But how do we ﬁnd
 such an initial policy? Here there are two main possibilities.
-    The ﬁrst possibility is classical programming. The programmer provides the
+  The ﬁrst possibility is classical programming. The programmer provides the
 agent with a policy comprising a program which he considers good. Then a
-switchover occurs, for example to Q-learning. The agent chooses, at least at the
+switchover occurs, for example to Q-learning. The agent chooses, at least a  he
 beginning of learning, its actions according to the programmed policy and thus is
 led into “interesting” areas of the state-action space. This can lead to dramatic
 reductions in the search space of reinforcement learning.
-    If traditional programming becomes too complex, we can begin training the
+  If traditional programming becomes too complex, we can begin training the
 robot or agent by having a human proscribe the right actions. In the simplest case,
-this is done by manual remote-control of the robot. The robot then saves the
+this is done by manual remote-control of the robot. The robo  hen saves the
 proscribed action for each state and generalizes using a supervised learning algo-
 rithm such as backpropagation or decision tree learning. This so-called demon-
 stration learning [BCDS08, SE10] thus also provides an initial policy for the

@@ -1,5 +1,5 @@
 [PAGE 393]
-11.6. DEEP LEARNING                                                              379
+11.6. DEEP LEARNING  379
 
 as the interface to the network. Links from here to the next level propagate out
 this input value to all the nodes which will compute with it. On the right side are
@@ -8,11 +8,11 @@ Between these input and output layers sit hidden layers of nodes. Given the
 weights of all the coefficients, the network structure, and the values of input
 variables, the computation is straightforward: compute the values of the lowest
 level in the network, propagate them forward, and repeat from the next level
-until you hit the top.
-    Learning the network means setting the weights of the coefficient parameters
+until you hi  he top.
+  Learning the network means setting the weights of the coefficient parameters
 wx,y . The more edges there are, the more parameters we have to learn. In prin-
 ciple, learning means analyzing a training corpus of (xi , yi ) pairs, and adjusting
-weights of the edge parameters so that the output nodes generate something
+weights of the edge parameters so tha  he output nodes generate something
 close to yi when fed input xi .
 
 Network Depth
@@ -22,34 +22,33 @@ is the input being successively transformed, filtered, boiled down, and banged
 into better and better shape as we move up the network. Generally speaking,
 the number of nodes should progressively decrease as we move up to higher
 layers.
-    We can think of each layer as providing a level of abstraction. Consider a
+  We can think of each layer as providing a level of abstraction. Consider a
 classification problem over images, perhaps deciding whether the image contains
 a picture of a cat or not. Thinking in terms of successive levels of abstraction, im-
 ages can be said to be made from pixels, neighborhood patches, edges, textures,
-regions, simple objects, compound objects, and scenes. This is an argument that
+regions, simple objects, compound objects, and scenes. This is an argumen  hat
 at least eight levels of abstraction could potentially be recognizable and usable
 by networks on images. Similar hierarchies exist in document understanding
 (characters, words, phrases, sentences, paragraphs, sections, documents) and
 any other artifacts of similar complexity.
-    Indeed, deep learning networks trained for specific tasks can produce valu-
+  Indeed, deep learning networks trained for specific tasks can produce valu-
 able general-purpose features, by exposing the outputs of lower levels in the
 network as powerful features for conventional classifiers. For example, Imagenet
 is a popular network for object recognition from images. One high-level layer of
-1000 nodes measures the confidence that the image contains objects of each of
-1000 different types. The patterns of what objects light up to what degree are
+1000 nodes measures the confidence tha  he image contains objects of each of
+1000 differen  ypes. The patterns of what objects light up to what degree are
 generally useful for other tasks, such as measuring image similarity.
-    We do not impose any real vision of what each of these levels should repre-
-sent, only to connect them so that the potential to recognize such complexity
+  We do not impose any real vision of what each of these levels should repre-
+sent, only to connec  hem so tha  he potential to recognize such complexity
 exists. Neighborhood patches are functions of small groups of connected pixels,
 while regions will be made up of small numbers of connected patches. Some
 sense of what we are trying to recognize goes into designing this topology, but
 the network does what it feels it has to do during training to minimize training
 error, or loss.
-    The disadvantages of deeper networks is that they become harder to train
-
+  The disadvantages of deeper networks is tha  hey become harder to train
 
 [PAGE 394]
-380                                     CHAPTER 11. MACHINE LEARNING
+380  CHAPTER 11. MACHINE LEARNING
 
 
 
@@ -66,9 +65,9 @@ of intervening layers grows between the edge and the observed result. However,
 networks with over ten layers and millions of parameters have been success-
 fully trained and, generally speaking, recognition performance increases with
 the complexity of the network.
-    Networks also get more computationally expensive to make predictions as
+  Networks also get more computationally expensive to make predictions as
 the depth increases, since the computation takes time linear in the number of
-edges in the network. This is not terrible, especially since all the nodes on any
+edges in the network. This is no  errible, especially since all the nodes on any
 given level can be evaluated in parallel on multiple cores to reduce the prediction
 time. Training time is where the real computational bottlenecks generally exist.
 
@@ -79,19 +78,18 @@ The image of recognizing increasing levels of abstraction up the hidden layers
 of a network is certainly a compelling one. It is fair to ask if it is real, however.
 Do extra layers in a network really give us additional computational power to
 do things we can’t with less?
-    The example of Figure 11.13 seems to argue the converse. It shows addition
+  The example of Figure 11.13 seems to argue the converse. It shows addition
 networks built with two and three layers of nodes, respectively, but both com-
-pute exactly the same function on all inputs. This suggests that the extra layer
+pute exactly the same function on all inputs. This suggests tha  he extra layer
 was unnecessary, except perhaps to reduce the engineering constraint of node
 degree, the number of edges entering as input.
-    What it really shows is that we need more complicated, non-linear node ac-
+  What it really shows is that we need more complicated, non-linear node ac-
 tivation functions φ(v) to take advantage of depth. Non-linear functions cannot
 be composed in the same way that addition can be composed to yield addition.
 This nonlinear activation function φ(vi ) typically operates on a weighted sum
 
-
 [PAGE 395]
-11.6. DEEP LEARNING                                                            381
+11.6. DEEP LEARNING  381
 
 
 
@@ -101,14 +99,14 @@ in neural networks.
 
 
 of the inputs x, where
-                                          X
-                               vi = β +       w i xi .
-                                          i
+  X
+  vi = β +  w i xi .
+  i
 
 Here β is a constant for the given node, perhaps to be learned in training. It
 is called the bias of the node because it defines the activation in the absence of
 other inputs.
-    That computing the output values of layer l involves applying the activation
+  That computing the output values of layer l involves applying the activation
 function φ to weighted sums of the values from layer l − 1 has an important
 implication on performance. In particular, neural network evaluation basically
 just involves one matrix multiplication per level, where the weighted sums are
@@ -116,44 +114,43 @@ obtained by multiplying an |Vl |×|Vl−1 | weight matrix W by an |Vl−1 |×1 o
 vector Vl−1 . Each element of the resulting |Vl | × 1 vector is then hit with the
 φ function to prepare the output values for that layer. Fast libraries for matrix
 multiplication can perform the heart of this evaluation very efficiently.
-    A suite of interesting, non-linear activation functions have been deployed in
+  A suite of interesting, non-linear activation functions have been deployed in
 building networks. Two of the most prominent, shown in Figure 11.14, include:
 
-   • Logit: We have previously encountered the logistic function or logit, in
-     our discussion of logistic regression for classification. Here
+  • Logit: We have previously encountered the logistic function or logit, in
+  our discussion of logistic regression for classification. Here
 
-                                                 1
-                                   f (x) =
-                                              1 + e−x
+  1
+  f (x) =
+  1 + e−x
 
-     This unit has the property that the output is constrained to the range
-     [0,1], where f (0) = 1/2. Further, the function is differentiable, so back-
-     propagation can be used to train the resulting network.
+  This unit has the property tha  he output is constrained to the range
+  [0,1], where f (0) = 1/2. Further, the function is differentiable, so back-
+  propagation can be used to train the resulting network.
 
-   • Rectified linear units (ReLU): A rectifier or diode in an electrical circuit
-     lets current flow in only one direction. Its response function f (x) is linear
-     when x is positive, but zero when x is negative, as shown in Figure 11.14
-
+  • Rectified linear units (ReLU): A rectifier or diode in an electrical circuit
+  lets current flow in only one direction. Its response function f (x) is linear
+  when x is positive, but zero when x is negative, as shown in Figure 11.14
 
 [PAGE 396]
-382                                      CHAPTER 11. MACHINE LEARNING
+382  CHAPTER 11. MACHINE LEARNING
 
-      (right).
+  (right).
 
-                                 f (x) = x when x ≥ 0
-                                         = 0 when x < 0
+  f (x) = x when x ≥ 0
+  = 0 when x < 0
 
-      This kink at x = 0 is enough to remove the linearity from the function,
-      and provides a natural way to turn off the unit by driving it negative. The
-      ReLU function remains differentiable, but has quite a different response
-      than the logit, increasing monotonically and being unbounded on one side.
+  This kink at x = 0 is enough to remove the linearity from the function,
+  and provides a natural way to turn off the unit by driving it negative. The
+  ReLU function remains differentiable, but has quite a different response
+  han the logit, increasing monotonically and being unbounded on one side.
 
-    I am not really aware of a theory explaining why certain functions should
+  I am not really aware of a theory explaining why certain functions should
 perform better in certain contexts. Specific activation functions presumably
 became popular because they worked well in experiments, with the choice of unit
 being something you can change if you don’t feel your network is performing as
 well as it should.
-    Generally speaking, adding one hidden layer adds considerable power to the
+  Generally speaking, adding one hidden layer adds considerable power to the
 network, with additional layers suffering from diminishing returns. The theory
 shows that networks without any hidden layers have the power to recognize
 linearly separable classes, but we turned to neural nets to build more powerful
@@ -164,46 +161,45 @@ classifiers.
 
 
 
-11.6.2     Backpropagation
+11.6.2  Backpropagation
 Backpropagation is the primary training procedure for neural networks, which
 achieves very impressive results by fitting large numbers of parameters incre-
 mentally on large training sets. It is quite reminiscent of stochastic gradient
 descent, which we introduced in Section 9.4.
-   Our basic problem is this. We are given a neural network with preliminary
-                                 l
-values for each parameter wij       , meaning the multiplier that the output of node
+  Our basic problem is this. We are given a neural network with preliminary
+  l
+values for each parameter wij  , meaning the multiplier tha  he output of node
  l−1
-vj   gets before being added to node vil . We are also given a training set
+vj  gets before being added to node vil . We are also given a training set
 consisting of n input vector-output value pairs (xa , ya ), where 1 ≤ a ≤ n. In
 our network model, the vector xi represents the values to be assigned to the
 input layer v 1 , and yi the desired response from the output layer vl . Evaluating
 the current network on xi will result in an output vector vl . The error El of the
 network at layer l can be measured, perhaps as
-                                        X         X
-                                                       l l−1
-                  El = ||yi − v l ||2 =    (φ(β +    wij vij ) − yij )2
-                                     j          j
+  X  X
+  l l−1
+  El = ||yi − v l ||2 =  (φ(β +  wij vij ) − yij )2
+  j  j
 
-                                                                      l
-    We would like to improve the values of the weight coefficients wij  so they
+  l
+  We would like to improve the values of the weight coefficients wij  so they
 better predict yi and minimize El . This equation above defines the loss El as
 a function of the weight coefficients, since the input values from the previous
 
-
 [PAGE 397]
-11.6. DEEP LEARNING                                                              383
+11.6. DEEP LEARNING  383
 
-  Source       1              2                3             4              5
-  Apple     iPhone          iPad             apple       MacBook          iPod
-   apple     apples      blackberry         Apple         iphone          fruit
-    car       cars         vehicle        automobile       truck           Car
-   chess     Chess      backgammon         mahjong       checkers     tournaments
-  dentist   dentists       dental        orthodontist    dentistry      Dentist
-    dog       dogs         puppy              pet           cat         puppies
- Mexico     Puerto          Peru          Guatemala      Colombia      Argentina
-    red       blue         yellow           purple        orange          pink
- running      run            ran             runs         runing          start
-   write    writing         read            written         tell         Write
+  Source  1  2  3  4  5
+  Apple  iPhone  iPad  apple  MacBook  iPod
+  apple  apples  blackberry  Apple  iphone  fruit
+  car  cars  vehicle  automobile  ruck  Car
+  chess  Chess  backgammon  mahjong  checkers  ournaments
+  dentis  dentists  dental  orthodontis  dentistry  Dentist
+  dog  dogs  puppy  pe  ca  puppies
+ Mexico  Puerto  Peru  Guatemala  Colombia  Argentina
+  red  blue  yellow  purple  orange  pink
+ running  run  ran  runs  runing  start
+  write  writing  read  written  ell  Write
 
 
 Figure 11.15: Nearest neighbors in word embeddings capture terms with similar
@@ -212,67 +208,66 @@ roles and meaning.
 
 layer v l−1 is fixed. As in stochastic gradient descent, the current value of the
   l
-wij  defines a point p on this error surface, and the derivative of El at this point
+wij  defines a point p on this error surface, and the derivative of El a  his point
 defines the direction of steepest descent reducing the errors. Walking down a
 distance d in this direction defined by the current step size or learning rate yields
 updated values of the coefficients, whose vl does a better job predicting ya from
 xa .
-     But this only changes coefficients in the output layer. To move down to the
-previous layer, note that the previous evaluation of the network provided an
-output for each of these nodes as a function of the input. To repeat the same
+  Bu  his only changes coefficients in the output layer. To move down to the
+previous layer, note tha  he previous evaluation of the network provided an
+output for each of these nodes as a function of the input. To repea  he same
 training procedure, we need a target value for each node in layer l − 1 to play
 the role of ya from our training example. Given ya and the new weights to
 compute v l , we can compute values for the outputs of these layers which would
 perfectly predict yi . With these targets, we can modify the coefficient weights
-at this level, and keep propagating backwards until we hit the bottom of the
-network, at the input layer.
+a  his level, and keep propagating backwards until we hi  he bottom of the
+network, a  he input layer.
 
 
-11.6.3      Word and Graph Embeddings
+11.6.3  Word and Graph Embeddings
 There is one particular unsupervised application of deep learning technology
 that I have found readily applicable to several problems of interest. This has
 the extra benefit of being accessible to a broader audience with no familiarity
 with neural networks. Word embeddings are distributed representations of what
 words actually mean or do.
-   Each word is denoted by a single point in, say, 100-dimensional space, so that
+  Each word is denoted by a single point in, say, 100-dimensional space, so that
 words which play similar roles tend to be represented by nearby points. Figure
 11.15 presents the five nearest neighbors of several characteristic English words
 according to the GloVe word embedding [PSM14], and I trust you will agree
-that they capture an amazing amount of each word’s meaning by association.
-   The primary value of word embeddings is as general features to apply in
-
+tha  hey capture an amazing amount of each word’s meaning by association.
+  The primary value of word embeddings is as general features to apply in
 
 [PAGE 398]
-384                                      CHAPTER 11. MACHINE LEARNING
+384  CHAPTER 11. MACHINE LEARNING
 
 specific machine learning applications. Let’s reconsider the problem of distin-
 guishing spam from meaningful email messages. In the traditional bag of words
 representation, each message might be represented as a sparse vector b, where
-b[i] might report the number of times vocabulary word wi appears in the mes-
+b[i] might repor  he number of times vocabulary word wi appears in the mes-
 sage. A reasonable vocabulary size v for English is 100,000 words, turning b into
 a ghastly 100,000-dimensional representation that does not capture the similar-
 ity between related terms. Word vector representations prove much less brittle,
 because of the lower dimensionality.
-     We have seen how algorithms like singular value decomposition (SVD) or
+  We have seen how algorithms like singular value decomposition (SVD) or
 principle components analysis can be used to compress an n × m feature matrix
 M to an n × k matrix M 0 (where k  m) in such a way that M 0 retains most
 of the information of M . Similarly, we can think of word embeddings as a
-compression of a v × t word–text incidence matrix M , where t is the number of
+compression of a v ×  word–text incidence matrix M , where  is the number of
 documents in corpus, and M [i, j] measures the relevance of word i to document
 j. Compressing this matrix to v × k would yield a form of word embedding.
-     That said, neural networks are the most popular approach to building word
+  That said, neural networks are the most popular approach to building word
 embeddings. Imagine a network where the input layer accepts the current em-
 beddings of (say) five words, w1 , . . . , w5 , corresponding to a particular five word
-phrase from our document training corps. The network’s task might be to pre-
-dict the embedding of the middle word w3 from the embeddings of the flanking
-four words. Through backpropagation, we can adjust the weights of the nodes
+phrase from our documen  raining corps. The network’s task might be to pre-
+dic  he embedding of the middle word w3 from the embeddings of the flanking
+four words. Through backpropagation, we can adjus  he weights of the nodes
 in the network so it improves the accuracy on this particular example. The key
-here is that we continue the backpropagation past the lowest level, so that we
+here is that we continue the backpropagation pas  he lowest level, so that we
 modify the actual input parameters! These parameters represented the embed-
 dings for the words in the given phrase, so this step improves the embedding
 for the prediction task. Repeating this on a large number of training examples
 yields a meaningful embedding for the entire vocabulary.
-     A major reason for the popularity of word embeddings is word2vec, a ter-
+  A major reason for the popularity of word embeddings is word2vec, a ter-
 rific implementation of this algorithm, which can rapidly train embeddings for
 hundreds of thousands of vocabulary words on gigabytes of text in a totally un-
 supervised manner. The most important parameter you must set is the desired
@@ -283,111 +278,109 @@ spot lies somewhere between 50 and 300 dimensions.
 
 Graph Embeddings
 Suppose we are given an n × n pairwise similarity matrix S defined over a
-universe of n items. We can construct the adjacency matrix of similarity graph G
+universe of n items. We can construc  he adjacency matrix of similarity graph G
 by declaring an edge (x, y) whenever the similarity of x and y in S is high enough.
 This large matrix G might be compressed using singular value decomposition
-(SVD) or principle components analysis (PCA), but this proves expensive on
+(SVD) or principle components analysis (PCA), bu  his proves expensive on
 large networks.
-    Programs like word2vec do an excellent job constructing representations from
+  Programs like word2vec do an excellent job constructing representations from
 sequences of symbols in a training corpus. The key to applying them in new
 
-
 [PAGE 399]
-11.7. WAR STORY: THE NAME GAME                                               385
+11.7. WAR STORY: THE NAME GAME  385
 
-domains is mapping your particular data set to strings over an interesting vo-
+domains is mapping your particular data se  o strings over an interesting vo-
 cabulary. DeepWalk is an approach to building graph embeddings, point repre-
 sentations for each vertex such that “similar” vertices are placed close together
 in space.
-    Our vocabulary can be chosen to be the set of distinct vertex IDs, from 1 to
-n. But what is the text that can represent the graph as a sequence of symbols?
+  Our vocabulary can be chosen to be the set of distinct vertex IDs, from 1 to
+n. But what is the tex  hat can represen  he graph as a sequence of symbols?
 We can construct random walks over the network, where we start from an
 arbitrary vertex and repeatedly jump to a random neighbor. These walks can
 be thought of as “sentences” over our vocabulary of vertex-words. The resulting
 embeddings, after running word2vec on these random walks, prove very effective
 features in applications.
-    DeepWalk is an excellent illustration of how word embeddings can be used
+  DeepWalk is an excellent illustration of how word embeddings can be used
 to capture meaning from any large-scale corpus of sequences, irrespective of
 whether they are drawn from a natural language. The same idea plays an
 important role in the following war story.
 
 
-11.7      War Story: The Name Game
+11.7  War Story: The Name Game
 My brother uses the name Thor Rabinowitz whenever he needs an alias for a
 restaurant reservation or online form. To understand this war story, you first
 have to appreciate why this is very funny.
-   • Thor is the name of an ancient Norse god, and more recent super-hero
-     character. There are a small but not insignificant number of people in the
-     world named Thor, the majority of whom presumably are Norwegian.
-   • Rabinowitz is a Polish-Jewish surname, which means “son of the rabbi.”
-     There are a small but not insignificant number of people in the world
-     named Rabinowitz, essentially none of whom are Norwegian.
-    The upshot is that there has never been a person with that name, a fact
+  • Thor is the name of an ancient Norse god, and more recent super-hero
+  character. There are a small but not insignificant number of people in the
+  world named Thor, the majority of whom presumably are Norwegian.
+  • Rabinowitz is a Polish-Jewish surname, which means “son of the rabbi.”
+  There are a small but not insignificant number of people in the world
+  named Rabinowitz, essentially none of whom are Norwegian.
+  The upshot is tha  here has never been a person with that name, a fact
 you can readily confirm by Googling “Thor Rabinowitz”. Mentioning this name
 should trigger cognitive dissonance in any listener, because the two names are
 so culturally incompatible.
-    The specter of Thor Rabinowitz hangs over this tale. My colleague Yifan
+  The specter of Thor Rabinowitz hangs over this tale. My colleague Yifan
 Hu was trying to find a way to prove that a user logging in from a suspicious
-machine was really who they said they were. If the next login attempt to my
+machine was really who they said they were. If the next login attemp  o my
 account suddenly comes from Nigeria after many years in New York, is it really
 me or a bad guy trying to steal my account?
-    “The bad guy won’t know who your friends are,” Yifan observed. “What if
+  “The bad guy won’t know who your friends are,” Yifan observed. “What if
 we challenge you to recognize the names of two friends from your email contact
 list in a list of fake names. Only the real owner will know who they are.”
-    “How are you going to get the fake names?” I asked. “Maybe use the names
+  “How are you going to ge  he fake names?” I asked. “Maybe use the names
 of other people who are not contacts of the owner?”
-    “No way,” said Yifan. “Customers will get upset if we show their names to
+  “No way,” said Yifan. “Customers will get upset if we show their names to
 the bad guy. But we can just make up names by picking first and last names
 and sticking them together.”
 
-
 [PAGE 400]
-386                                        CHAPTER 11. MACHINE LEARNING
+386  CHAPTER 11. MACHINE LEARNING
 
-    “But Thor Rabinowitz wouldn’t fool anybody,” I countered, explaining the
+  “But Thor Rabinowitz wouldn’t fool anybody,” I countered, explaining the
 need for cultural compatibility.
-    We needed a way to represent names so as to capture subtle cultural affinities.
+  We needed a way to represent names so as to capture subtle cultural affinities.
 He suggested something like a word embedding could do the job, but we needed
 training text be that would encode this information.
-    Yifan rose to the occasion. He obtained a data set composed of the names
+  Yifan rose to the occasion. He obtained a data set composed of the names
 of the most important email contacts for over 2 million people. Contact lists for
 representative individuals5 might be:
 
-      • Brad Pitt: Angelina Jolie, Jennifer Aniston, George Clooney, Cate Blanchett,
-        Julia Roberts.
+  • Brad Pitt: Angelina Jolie, Jennifer Aniston, George Clooney, Cate Blanchett,
+  Julia Roberts.
 
-      • Donald Trump: Mike Pence, Ivanika Trump, Paul Ryan, Vladimir Putin,
-        Mitch McConnell.
+  • Donald Trump: Mike Pence, Ivanika Trump, Paul Ryan, Vladimir Putin,
+  Mitch McConnell.
 
-      • Xi Jinping: Hu Jintao, Jiang Zemin, Peng Liyuan, Xi Mingze, Ke Lingling.
+  • Xi Jinping: Hu Jintao, Jiang Zemin, Peng Liyuan, Xi Mingze, Ke Lingling.
 
-    We could treat each email contact list as a string of names, and then con-
+  We could treat each email contact list as a string of names, and then con-
 catenate these strings to be sentences in a 2 million-line document. Feeding this
 to word2vec would train embeddings for each first/last name token appearing
 in the corpus. Since certain name tokens like John could appear either as first
 or last names, we created separate symbols to distinguish the cases of John/1
 from John/2.
-    Word2vec made short work of the task, creating a one hundred-dimensional
+  Word2vec made short work of the task, creating a one hundred-dimensional
 vector for each name token with marvelous locality properties. First names
 associated with the same gender clustered near each other. Why? Men generally
-have more male friends in their contact list than women, and visa versa. These
+have more male friends in their contact lis  han women, and visa versa. These
 co-locations pulled the genders together. Within each gender we see clusterings
 of names by ethnic groupings: Chinese names near Chinese names and Turkish
 names near other Turkish names. The principle that birds of a feather flock
 together (homophily) holds here as well.
-    Names regularly go in and out of fashion. We even see names clustering by
+  Names regularly go in and out of fashion. We even see names clustering by
 age of popularity. My daughter’s friends all seem to have names like Brianna,
 Brittany, Jessica, and Samantha. Sure enough, these name embeddings clus-
 ter tightly together in space, because they do so in time: these kids tend to
 communicate most often with peers of similar age.
-    We see similar phenomena with last name tokens. Figure 11.16 presents
+  We see similar phenomena with last name tokens. Figure 11.16 presents
 a map of the 5000 most frequent last names, drawn by projecting our one
 hundred-dimensional name embeddings down to two dimensions. Names have
 been color-coded according to their dominant racial classification according to
-U.S. Census data. The cutouts in Figure 11.16 highlight the homogeneity of
+U.S. Census data. The cutouts in Figure 11.16 highligh  he homogeneity of
 regions by cultural group. Overall the embedding clearly places White, Black,
 Hispanic, and Asian names in large contiguous regions. There are two distinct
-   5 Great care was taken throughout this project to preserve user privacy. The names of the
+  5 Great care was taken throughou  his projec  o preserve user privacy. The names of the
 
 email account owners were never included in the data, and all uncommon names were filtered
 out. To prevent any possible misinterpretation here, the examples shown are not really the

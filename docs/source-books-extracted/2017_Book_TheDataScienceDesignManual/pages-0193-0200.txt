@@ -1,5 +1,5 @@
 [PAGE 193]
-6.3. CHART TYPES                                                              177
+6.3. CHART TYPES  177
 
 
 
@@ -8,41 +8,40 @@ Figure 6.14: Smaller dots on scatter plots (left) reveal more detail than the
 default dot size (right).
 
 
-     These are best handled by assigning distinct colors to the line/points for
-     each class. Line hatchings (dotted, dashed, solid, and bold) can also be
-     used, but these are often harder to distinguish than colors, unless the
-     output media is black and white. In practice, two to four such lines can
-     be distinguished on a single plot, before the visual collapses into a mess.
-     To visualize a large number of groups, partition them into logical clusters
-     and use multiple line plots, each with few enough lines to be uncluttered.
+  These are best handled by assigning distinct colors to the line/points for
+  each class. Line hatchings (dotted, dashed, solid, and bold) can also be
+  used, bu  hese are often harder to distinguish than colors, unless the
+  output media is black and white. In practice, two to four such lines can
+  be distinguished on a single plot, before the visual collapses into a mess.
+  To visualize a large number of groups, partition them into logical clusters
+  and use multiple line plots, each with few enough lines to be uncluttered.
 
 
-6.3.3    Scatter Plots
+6.3.3  Scatter Plots
 Massive data sets are a real challenge to present in an effective manner, because
 large numbers of points easily overwhelm graphic representations, resulting in
 an image of the black ball of death. But when properly drawn, scatter plots are
 capable of showing thousands of bivariate (two-dimensional) points in a clear
 understandable manner.
-    Scatter plots show the values of every (x, y) point in a given data set. We
-used scatter plots in Section 4.1 to represent the body mass status of individuals
+  Scatter plots show the values of every (x, y) point in a given data set. We
+used scatter plots in Section 4.1 to represen  he body mass status of individuals
 by representing them as points in height–weight space. The color of each point
 reflected their classification as normal, overweight, or obese. Best practices
 associated with scatter plots include:
 
-   • Scatter the right-sized dots: In the movie Oh G-d, George Burns as the
-     creator looks back on the avocado as his biggest mistake. Why? Because
-     he made the pit too large. Most people’s biggest mistake with scatter
-     plots is that they make the points too large.
-     The scatter plots in Figure 6.14 show the BMI distribution for over 1,000
-     Americans, with two different sizes of dots. Observe how the smaller dots
-     show finer structure, because they are less likely to overlap and obscure
-     other data points.
-     Now we see a fine structure of a dense core, while still being able to detect
-     the light halo of outliers. The default dot size for most plotting programs
-
+  • Scatter the right-sized dots: In the movie Oh G-d, George Burns as the
+  creator looks back on the avocado as his biggest mistake. Why? Because
+  he made the pi  oo large. Most people’s biggest mistake with scatter
+  plots is tha  hey make the points too large.
+  The scatter plots in Figure 6.14 show the BMI distribution for over 1,000
+  Americans, with two different sizes of dots. Observe how the smaller dots
+  show finer structure, because they are less likely to overlap and obscure
+  other data points.
+  Now we see a fine structure of a dense core, while still being able to detect
+  he light halo of outliers. The default dot size for most plotting programs
 
 [PAGE 194]
-178                                          CHAPTER 6. VISUALIZING DATA
+178  CHAPTER 6. VISUALIZING DATA
 
 
 
@@ -53,259 +52,256 @@ ture of the data (left). But a colored heatmap more dramatically reveals the
 distribution of the points (right).
 
 
-        is appropriate for about fifty points. But for larger data sets, use smaller
-        dots.
-      • Color or jiggle integer points before scatter-plotting them: Scatter plots
-        reveal grid patterns when the x and y values have integer values, because
-        there are no smooth gradations between them. These scatter plots look
-        unnatural, but even worse tend to obscure data because often multiple
-        points will share exactly the same coordinates.
-        There are two reasonable solutions. The first is to color each point based
-        on its frequency of occurrence. Such plots are called heatmaps, and concen-
-        tration centers become readily visible provided that a sensible color scale
-        is used. Figure 6.15 shows a heatmap of height–weight data, which does
-        a much better job of revealing point concentrations than the associated
-        simple dot plot.
-        A related idea is to reduce the opacity (equivalently, increase the trans-
-        parency) of the points we scatter plot. By default, points are generally
-        drawn to be opaque, yielding a mass when there are overlapping points.
-        But now suppose we permit these points to be lightly shaded and trans-
-        parent. Now the overlapping points show up as darker than singletons,
-        yielding a heatmap in multiple shades of gray.
-        The second approach is to add a small amount of random noise to each
-        point, to jiggle it within a sub-unit radius circle around its original po-
-        sition. Now we will see the full multiplicity of points, and break the
-        distracting regularity of the grid.
-      • Project multivariate data down to two dimensions, or use arrays of pair-
-        wise plots: Beings from our universe find it difficult to visualize data sets
-        in four or more dimensions. Higher-dimensional data sets can often be
-        projected down to two dimensions before rendering them on scatter plots,
-        using techniques such as principal component analysis and self-organizing
-
+  is appropriate for about fifty points. But for larger data sets, use smaller
+  dots.
+  • Color or jiggle integer points before scatter-plotting them: Scatter plots
+  reveal grid patterns when the x and y values have integer values, because
+  here are no smooth gradations between them. These scatter plots look
+  unnatural, but even worse tend to obscure data because often multiple
+  points will share exactly the same coordinates.
+  There are two reasonable solutions. The first is to color each point based
+  on its frequency of occurrence. Such plots are called heatmaps, and concen-
+  ration centers become readily visible provided that a sensible color scale
+  is used. Figure 6.15 shows a heatmap of height–weight data, which does
+  a much better job of revealing point concentrations than the associated
+  simple dot plot.
+  A related idea is to reduce the opacity (equivalently, increase the trans-
+  parency) of the points we scatter plot. By default, points are generally
+  drawn to be opaque, yielding a mass when there are overlapping points.
+  But now suppose we permi  hese points to be lightly shaded and trans-
+  parent. Now the overlapping points show up as darker than singletons,
+  yielding a heatmap in multiple shades of gray.
+  The second approach is to add a small amount of random noise to each
+  point, to jiggle it within a sub-unit radius circle around its original po-
+  sition. Now we will see the full multiplicity of points, and break the
+  distracting regularity of the grid.
+  • Project multivariate data down to two dimensions, or use arrays of pair-
+  wise plots: Beings from our universe find it difficul  o visualize data sets
+  in four or more dimensions. Higher-dimensional data sets can often be
+  projected down to two dimensions before rendering them on scatter plots,
+  using techniques such as principal component analysis and self-organizing
 
 [PAGE 195]
-6.3. CHART TYPES                                                              179
+6.3. CHART TYPES  179
 
-     maps. A pretty example appears a few chapters ahead in Figure 11.16,
-     where we project a hundred dimensions down to two, revealing a very
-     coherent view of this high-dimensional data set.
-     The good thing about such plots is that they can provide effective views of
-     things we couldn’t otherwise see. The bad thing is that the two dimensions
-     no longer mean anything. More specifically, the new dimensions do not
-     have variable names that can convey meaning, because each of the two
-     “new” dimensions encodes properties of all the original dimensions.
-     An alternative representation is to plot a grid or lattice of all pairwise
-     projections, each showing just two of the original dimensions. This is a
-     wonderful way to get a sense of which pairs of dimensions correlate with
-     each other, as we showed in Figure 6.1.
+  maps. A pretty example appears a few chapters ahead in Figure 11.16,
+  where we project a hundred dimensions down to two, revealing a very
+  coherent view of this high-dimensional data set.
+  The good thing about such plots is tha  hey can provide effective views of
+  hings we couldn’t otherwise see. The bad thing is tha  he two dimensions
+  no longer mean anything. More specifically, the new dimensions do not
+  have variable names that can convey meaning, because each of the two
+  “new” dimensions encodes properties of all the original dimensions.
+  An alternative representation is to plot a grid or lattice of all pairwise
+  projections, each showing jus  wo of the original dimensions. This is a
+  wonderful way to get a sense of which pairs of dimensions correlate with
+  each other, as we showed in Figure 6.1.
 
-   • Three-dimensional-scatter plots help only when there is real structure to
-     show: TV news stories about data science always feature some researcher
-     gripping a three-dimensional point cloud and rotating it through space,
-     striving for some important scientific insight. They never find it, because
-     the view of a cloud from any given direction looks pretty much the same
-     as the view from any other direction. There generally isn’t a vantage point
-     where it suddenly becomes clear how the dimensions interact.
-     The exception is when the data was actually derived from structured three-
-     dimensional objects, such as laser scans of a given scene. Most of the
-     data we encounter in data science doesn’t fit this description, so have
-     low expectations for interactive visualization. Use the grid of all two-
-     dimensional projections technique, which essentially views the cloud from
-     all orthogonal directions.
+  • Three-dimensional-scatter plots help only when there is real structure to
+  show: TV news stories about data science always feature some researcher
+  gripping a three-dimensional point cloud and rotating i  hrough space,
+  striving for some important scientific insight. They never find it, because
+  he view of a cloud from any given direction looks pretty much the same
+  as the view from any other direction. There generally isn’t a vantage point
+  where it suddenly becomes clear how the dimensions interact.
+  The exception is when the data was actually derived from structured three-
+  dimensional objects, such as laser scans of a given scene. Most of the
+  data we encounter in data science doesn’t fi  his description, so have
+  low expectations for interactive visualization. Use the grid of all two-
+  dimensional projections technique, which essentially views the cloud from
+  all orthogonal directions.
 
-   • Bubble plots vary color and size to represent additional dimensions: Mod-
-     ulating the color, shape, size, and shading of dots enables dot plots to
-     represent additional dimensions, on bubble plots. This generally works
-     better than plotting points in three dimensions.
-     Indeed Figure 6.16 neatly shows four dimensions (GDP, life expectancy,
-     population, and geographic region) using x, y, size, and color, respectively.
-     There is much to read into such a bubble chart: it clearly reveals the
-     correlation between GDP and health (by the straight line fit, although
-     note that the x-values are not linearly-spaced), the new world is generally
-     richer than the old world, and that the biggest countries (China and India)
-     generally sit in the middle of the pack. Certain rich but sick nations are
-     doing abysmally by their people (e.g. South Africa), while countries like
-     Cuba and Vietnam seem to be punching above their weight.
+  • Bubble plots vary color and size to represent additional dimensions: Mod-
+  ulating the color, shape, size, and shading of dots enables dot plots to
+  represent additional dimensions, on bubble plots. This generally works
+  better than plotting points in three dimensions.
+  Indeed Figure 6.16 neatly shows four dimensions (GDP, life expectancy,
+  population, and geographic region) using x, y, size, and color, respectively.
+  There is much to read into such a bubble chart: it clearly reveals the
+  correlation between GDP and health (by the straight line fit, although
+  note tha  he x-values are not linearly-spaced), the new world is generally
+  richer than the old world, and tha  he biggest countries (China and India)
+  generally sit in the middle of the pack. Certain rich but sick nations are
+  doing abysmally by their people (e.g. South Africa), while countries like
+  Cuba and Vietnam seem to be punching above their weight.
 
-6.3.4    Bar Plots and Pie Charts
+6.3.4  Bar Plots and Pie Charts
 Bar plots and pie charts are tools for presenting the relative proportions of
 categorical variables. Both work by partitioning a geometric whole, be it a
 
-
 [PAGE 196]
-                                                             INCOME LEVELS                                          LEVEL 1                                                                   LEVEL 2                                                              LEVEL 3                                                                       LEVEL 4
-                                                        85
-                                                                                                                                                                                                                                                                                                                           Japan
+INCOME LEVELS  LEVEL 1  LEVEL 2  LEVEL 3  LEVEL 4
+  85
+  Japan
 CHAPTER 6. VISUALIZING DATA
 
 
 
 
-                                                                                                                                                                                                                                                                                                                                                                                                                             Figure 6.16: Adding size and color to a scatter plot leads to natural four-
+  Figure 6.16: Adding size and color to a scatter plot leads to natural four-
 
 
 
 
-                                                                                                                                                                                                                                                                                                                                                             Andorra
-                                                                       apminder World 2015                                                                                                                                                                                                                                        Italy               Iceland          Switzerland
-                                                                                                                                                                                                                                                                                                                        Spain                                   Australia
-                                                                                                                                                                                                                                                                                                                                                                                 Norway          Luxembourg
-                                                                                                                                                                                                                                                                                                                          Malta      Israel
-                                                                                                                                                                                                                                                                                                                                                 France         Sweden
-                                                                                                                                                                                                                                                                                                                        Cyprus                    Canada          Ireland
-                                                                                                                                                                                                                                                                                                                                                                                            Singapore
-                                                                                                                                                                                                                                                                                                             Greece             N. Zeal.
-                                                                                                                                                                                                                                                                                                                               Sloven.
-                                                                                                                                                                                                                                                                                                                                                 UK    Austria
-                                                                                                                                                                                                                                                                                                                                                                  Netherlands
-                                                                                                                                                                                                                                                                         Costa Rica
-                                                                                                                                                                                                                                                                                                                                                  Finl.        Germany
-                                                        80                                                                                                                                                                                                     Peru                           Turkey Portugal South Korea                          Belgium   Denm.                                     Kuwait
-                                                                                                                                                                                                                                                                                                                                                                                                                 Qatar
-                                                                                                                                                                                                                                                                                                                                                                            Saudi Arabia
-                                                                                                                                                                                                                                                                            Maldives
-                                                                                                                                                                                                                                                Bosnia & Herz.                         Lebanon                    Chile Czech Rep.
-                                                                                                                                                                                                                                                                                                                                                                  USA
-                                                                                                                                                                                                                                                                                                                                                   Bahrain
-                                                                                                                                                                                                                                                               Jordan
-                                                                                                                                                                                                                                                                                                       Panama
-                                                                                                                                                                                        Nicaragua
-                                                                                                                                                                                                                                                        Albania
-                                                                                                                                                                                                                                                                        Colombia
-                                                                                                                                                                                                                                                                                         Cuba                     Poland Estonia        Puerto         Bermuda
-                                                                                                                                                                                                                      China
-                                                                                                                                                                                                                                            Sri Lanka                         Monten.
-                                                                                                                                                                                                                                                                                               Croatia                                   Rico
-                                                                                                                                                                                                                                                               Tunisia                             Uruguay                 Slovak Rep.                              Oman                     Brunei
-                                                                                                                                                                                                                                                            Maced F.      Algeria        Argentina                    Hungary
-                                                                                                                                                                                                                                                                                                     Antig.& B.
-                                                                                                                                                                                                                                                                                       Mexico LatviaMalaysia
-                                                                                                                                                                                                                                                               Serbia
-                                                                                                                                                                                            Vietnam                                      Jamaica Ecuador
-                                                                                                                                                                                                                                                                          Barbados                                                                Aruba
-                                                             HEALTHY
+  Andorra
+  apminder World 2015  Italy  Iceland  Switzerland
+  Spain  Australia
+  Norway  Luxembourg
+  Malta  Israel
+  France  Sweden
+  Cyprus  Canada  Ireland
+  Singapore
+  Greece  N. Zeal.
+  Sloven.
+  UK  Austria
+  Netherlands
+  Costa Rica
+  Finl.  Germany
+  80  Peru  Turkey Portugal South Korea  Belgium  Denm.  Kuwait
+  Qatar
+  Saudi Arabia
+  Maldives
+  Bosnia & Herz.  Lebanon  Chile Czech Rep.
+  USA
+  Bahrain
+  Jordan
+  Panama
+  Nicaragua
+  Albania
+  Colombia
+  Cuba  Poland Estonia  Puerto  Bermuda
+  China
+  Sri Lanka  Monten.
+  Croatia  Rico
+  Tunisia  Uruguay  Slovak Rep.  Oman  Brunei
+  Maced F.  Algeria  Argentina  Hungary
+  Antig.& B.
+  Mexico LatviaMalaysia
+  Serbia
+  Vietnam  Jamaica Ecuador
+  Barbados  Aruba
+  HEALTHY
 
-                                                                                                                                                                                                                       El Salvador                                                                                                                                                   United Arab Em.
-                                                                                                                                                                                                                                                          Dominican R. Venezuela
-                                                                                                                                                                                                                                                                                                                            Lithuania
-                                                        75                                                                                                                                                                           Armenia                                            Bulgaria       Romania
-                                                                                                                                                                                      Palestine                    Morocco                         St. Lucia
-                                                                                                                                                                                                                                                             Thailand                            Mauritius
-                                                                                                                                                                                                                                                                                 Iran Libya
-                                                                                                                                                                                                                                                                                                                        Seychelles
-                                                                                                                                                                                               Moldova                                      Paraguay
-                                                                                                                                                                                                                   Bolivia                                                                                        Bahamas
-                                                                                                                                                                                                                                                                         Brazil
-                                                                                                                                                                                                                               Georgia           Dominica
-                                                                                                                                                       Tajikistan                Honduras                Samoa                                                                                Azerbaijan
-                                                                                                          North Korea                                                                                          Cape Verde                Bhutan
-                                                                                                                                                                                                                                                         Egypt
-                                                                                                                                      Timor-Leste
-                                                                                                                                                                                                  Uzbekistan                Guatemala Belize
-                                                                                                                                                                                                                                                                                                                                    Trinidad & Tobago
-                                                                                                                                                          Bangladesh
-                                                                                                                                                                                                                                                                                              Suriname
-                                                                                                                                                                                                     Tonga                                                         Grenada
-                                                                                                                                                                                                                                   Ukraine St.V&G                                Belarus                              Russia
-                                                                                                                                                                                                                   Philippines
-                                                                                                                                                                                                                                            Indonesia
-                                                                                                                                                                                                                                                                                                                                                                                                                             dimensional visualizations, here illustrating properties of the world’s nations.
-
-
-
-
-                                                        70                                                                                                   Kyrgyz Rep.              Mauritania
-                                                                                                                                                                                                                                                                                                                                                                             HEALTH & INCOME
-                                                                                                                                         Nepal                                                                                                                                                               Kazakhastan
-                                                                                                                                                                                                                    India
-                                                                                                                                                                                                                                                                               Turkmenistan
-                                                                                                                                                           Cambodia
-                                                                                                                                                                                                                                                                                                                                                                               OF NATIONS
-                                                             HEALTH
-
-                                                                                                                                                                    Micronesia        Myanmar
-                                                                                                             Comoros            Gambia                 Sao T & P      Syria                                                                                                                                                                                                      IN 2015
-                              Life expectancy (years)
+  El Salvador  United Arab Em.
+  Dominican R. Venezuela
+  Lithuania
+  75  Armenia  Bulgaria  Romania
+  Palestine  Morocco  St. Lucia
+  Thailand  Mauritius
+  Iran Libya
+  Seychelles
+  Moldova  Paraguay
+  Bolivia  Bahamas
+  Brazil
+  Georgia  Dominica
+  Tajikistan  Honduras  Samoa  Azerbaijan
+  North Korea  Cape Verde  Bhutan
+  Egypt
+  Timor-Leste
+  Uzbekistan  Guatemala Belize
+  Trinidad & Tobago
+  Bangladesh
+  Suriname
+  Tonga  Grenada
+  Ukraine St.V&G  Belarus  Russia
+  Philippines
+  Indonesia
+  dimensional visualizations, here illustrating properties of the world’s nations.
 
 
 
 
-                                                                                                                                                                       Mars. Isl.
-                                                                                                                                                                                                      Lao                                                                              Iraq                                                                                This graph compares
-                                                                                                                                                                                       Sudan                                                                  Mongolia
-                                                                                                                                                                                                                        Guyana                                                                                                                                      Life Expectancy & GDP per capita
-                                                                                                                                                                                                     Pakistan
-                                                                                                                       Rwanda                                                                                                                                                                  Gabon
-                                                                                                                                                    Kenya                Yemen                                                           Fiji                                                                                                                               for all 182 nations
-                                                        65
-                                                                                                     Ethiopia                       Senegal
-                                                                                                                                                                                                                                                                                                                                                                          recognized by the UN.
-                                                                                                                                    Solomon Isl.
-                                                                                                                                                                     Vanuatu             Ghana
-                                                                                                                                                                                                                                                         Namibia
-                                                                                                                            Haiti
-                                                                                                  Madagascar
-                                                                                                                                                                                                             Nigeria
-                                                                                                                                                                           Djibouti
-                                                                                  Liberia                                            Kiribati      Tanzania
-                                                                                                                                                                                                                                                                                                                                                                             COLOR BY REGION
-                                                                                                                                        Benin
-                                                                            Burundi                               Togo
-                                                                                        Niger                                     Uganda Papua N. G.                                                                    Congo, Rep.
-                                                                                                                                                                                                                                                                                                                               Equatorial
-                                                                                                                                                                                                                                                                                                                                Guinea
-                                                                                                   Eritrea
-                                                                                                             Burkina Faso
-                                                                                                                                                                                                                                                            South Africa
-                                                        60             Malawi         Congo                                      Mali                        Cameroon
-                                                                                      Dem. Rep.                                      Zimbabwe
-                                                                                                                                                                                       Cote d'Ivoire
-                                                                                                       Guinea
-                                                                                                                                                                                                                               Angola
-                                                             SICK
-                                                                                                                                                Chad
-                                                                                                             Mozambique                                                                                                                                                                                                                                                     SIZE BY POPULATION
-                                                                                                                                     Sierra Leone                                                 Zambia
-                                                                                                                    Guinea-Bissau                            South Sudan
-                                                                                                                                                                                                                                                                                                                                                                                                                             Based on a free chart from http://www.gapminder.org.
+  70  Kyrgyz Rep.  Mauritania
+  HEALTH & INCOME
+  Nepal  Kazakhastan
+  India
+  Turkmenistan
+  Cambodia
+  OF NATIONS
+  HEALTH
+
+  Micronesia  Myanmar
+  Comoros  Gambia  Sao T & P  Syria  IN 2015
+  Life expectancy (years)
 
 
 
 
-                                                        55
-                                                                    Somalia                                                                                                                                                                                                                                                                                                                     1 000
-                                                                                                                                            Afghanistan                                                                                                                                                                                                                 1
-                                                                                                                                                                                                                                                                                                                                                                            10                  million
-                                                                                                                                                                                                                                                                                                                                                                                 100
-                                                                                                                                                                                                                       Swaziland
-                                                        50        Central African Rep.
-                                                                                                                                                                                                                                                                                                                                                                       www.gapminder.org
-                                                                                                                                                                                                                  INCOME
-                                                                                                                                                                                                                                                                                                                                                                        a free fact-based worldview
-                                                                                                                                                 Lesotho
-                                                                                                                                                                                 POOR                                                                                                              RICH
-                                                                                         $1 000                                     $2 000                                            $4 000                                    $8 000                                        $16 000                                        $32 000                                        $64 000                             $128 000
-180                                                                                                                                                                                                GDP per capita ($ adjusted for price differences, PPP 2011)                                                                                                                                                  version 15
-                                                         DATA SOURCES—INCOME: World Bank’s GDP per capita, PPP (2011 international $). Income of Syria & Cuba are Gapminder estimates. X-axis uses log-scale to make a doubling income show same distance on all levels. POPULATION: Data from UN Population Division. LIFE EXPECTANCY: IHME GBD-2015, as of Oct 2016.
-                                                         ANIMATING GRAPH: Go to www.gapminder.org/tools to see how this graph changed historically and compare 500 other indicators. LICENSE: Our charts are freely available under Creative Commons Attribution License. Please copy, share, modify, integrate and even sell them, as long as you mention: ”Based on a free chart from www.gapminder.org”.
+  Mars. Isl.
+  Lao  Iraq  This graph compares
+  Sudan  Mongolia
+  Guyana  Life Expectancy & GDP per capita
+  Pakistan
+  Rwanda  Gabon
+  Kenya  Yemen  Fiji  for all 182 nations
+  65
+  Ethiopia  Senegal
+  recognized by the UN.
+  Solomon Isl.
+  Vanuatu  Ghana
+  Namibia
+  Haiti
+  Madagascar
+  Nigeria
+  Djibouti
+  Liberia  Kiribati  Tanzania
+  COLOR BY REGION
+  Benin
+  Burundi  Togo
+  Niger  Uganda Papua N. G.  Congo, Rep.
+  Equatorial
+  Guinea
+  Eritrea
+  Burkina Faso
+  South Africa
+  60  Malawi  Congo  Mali  Cameroon
+  Dem. Rep.  Zimbabwe
+  Cote d'Ivoire
+  Guinea
+  Angola
+  SICK
+  Chad
+  Mozambique  SIZE BY POPULATION
+  Sierra Leone  Zambia
+  Guinea-Bissau  South Sudan
+  Based on a free chart from http://www.gapminder.org.
 
+
+
+
+  55
+  Somalia  1 000
+  Afghanistan  1
+  10  million
+  100
+  Swaziland
+  50  Central African Rep.
+  www.gapminder.org
+  INCOME
+  a free fact-based worldview
+  Lesotho
+  POOR  RICH
+  $1 000  $2 000  $4 000  $8 000  $16 000  $32 000  $64 000  $128 000
+180  GDP per capita ($ adjusted for price differences, PPP 2011)  version 15
+  DATA SOURCES—INCOME: World Bank’s GDP per capita, PPP (2011 international $). Income of Syria & Cuba are Gapminder estimates. X-axis uses log-scale to make a doubling income show same distance on all levels. POPULATION: Data from UN Population Division. LIFE EXPECTANCY: IHME GBD-2015, as of Oct 2016.
+  ANIMATING GRAPH: Go to www.gapminder.org/tools to see how this graph changed historically and compare 500 other indicators. LICENSE: Our charts are freely available under Creative Commons Attribution License. Please copy, share, modify, integrate and even sell them, as long as you mention: ”Based on a free chart from www.gapminder.org”.
 
 [PAGE 197]
-6.3. CHART TYPES                                                              181
+6.3. CHART TYPES  181
 
 
-                    2004                 2008                   2012
+  2004  2008  2012
 
 
 
 
-          2012
+  2012
 
-          2008
+  2008
 
-          2004
-                     20      40      60        80       100     120
-                            Number of popular votes (million)
+  2004
+  20  40  60  80  100  120
+  Number of popular votes (million)
 
 Figure 6.17: Voter data from three U.S. presidential elections. Bar plots and
 pie charts display the frequency of proportion of categorical variables. Relative
@@ -316,30 +312,29 @@ or circle.
 bar or a circle, into areas proportional to the frequency of each group. Both
 elements are effective in multiples, to enable comparisons. Indeed, partitioning
 each bar into pieces yields the stacked bar chart.
-    Figure 6.17 shows voter data from three years of U.S. presidential elections,
+  Figure 6.17 shows voter data from three years of U.S. presidential elections,
 presented as both pie and bar charts. The blue represents Democratic votes, the
 red Republican votes. The pies more clearly shows which side won each elections,
-but the bars show the Republican vote totals have stayed fairly constant while
-the Democrats were generally growing. Observe that these bars can be easily
+bu  he bars show the Republican vote totals have stayed fairly constant while
+the Democrats were generally growing. Observe tha  hese bars can be easily
 compared because they are left-justified.
-    Certain critics get whipped into an almost religious fever against pie charts,
+  Certain critics get whipped into an almost religious fever against pie charts,
 because they take up more space than necessary and are generally harder to
 read and compare. But pie charts are arguably better for showing percentages
 of totality. Many people seem to like them, so they are probably harmless in
 small quantities. Best practices for bar plots and pie charts include:
 
-   • Directly label slices of the pie: Pie charts are often accompanied by legend
-     keys labeling what each color slice corresponds to. This is very distracting,
-     because your eyes must move back and forth between the key and the pie
-     to interpret this.
-     Much better is to label each slice directly, inside the slice or just beyond
-     the rim. This has a secondary benefit of discouraging the use of too many
-     slices, because slivers generally become uninterpretable. It helps to group
-     the slivers into a single slice called other, and then perhaps present a
-
+  • Directly label slices of the pie: Pie charts are often accompanied by legend
+  keys labeling what each color slice corresponds to. This is very distracting,
+  because your eyes must move back and forth between the key and the pie
+  o interpre  his.
+  Much better is to label each slice directly, inside the slice or just beyond
+  he rim. This has a secondary benefit of discouraging the use of too many
+  slices, because slivers generally become uninterpretable. It helps to group
+  he slivers into a single slice called other, and then perhaps present a
 
 [PAGE 198]
-182                                                                   CHAPTER 6. VISUALIZING DATA
+182  CHAPTER 6. VISUALIZING DATA
 
 
 
@@ -347,26 +342,26 @@ small quantities. Best practices for bar plots and pie charts include:
 Figure 6.18: Small multiple bar plots/tables are excellent ways to represent
 multivariate data for comparison.
 
-                         500                                                1.0
-                                 Dead
-                                 Survived
-                         400                                                0.8
+  500  1.0
+  Dead
+  Survived
+  400  0.8
 
 
 
 
-       Numer of People
-                         300                                                0.6
+  Numer of People
+  300  0.6
 
-                                                                    Ratio
-                         200                                                0.4
-
-
-                         100                                                0.2
+  Ratio
+  200  0.4
 
 
-                          0                                                 0.0
-                               1st Class    2nd Class   3rd Class                 1st Class   2nd Class   3rd Class
+  100  0.2
+
+
+  0  0.0
+  1st Class  2nd Class  3rd Class  1st Class  2nd Class  3rd Class
 
 
 
@@ -374,26 +369,25 @@ multivariate data for comparison.
 Figure 6.19: Stacked bar charts illustrating the survivorship rate on the doomed
 ship Titanic, by ticket class. The histogram (left) informs us of the size of each
 class, but scaled bars (right) better capture proportions. Primary conclusion:
-you were better off not to be traveling steerage (third class).
+you were better off no  o be traveling steerage (third class).
 
 
-                 second pie chart decomposed into the major other components.
-      • Use bar charts to enable precise comparisons: When anchored on a fixed
-        line, arrays of bars make it easy to identify the minimum and maximum
-        values in a series, and whether a trend is increasing or decreasing.
-                 Stacked bar charts are concise, but harder to use for such purposes. Pre-
-                 senting an array of small bar charts, here one for each gender/ethnic group,
-                 empowers us to make such fine comparisons, as shown in Figure 6.18.
-      • Scale appropriately, depending upon whether you seek to highlight absolute
-        magnitude or proportion: Pie charts exist to represent fractions of the
-        whole. In presenting a series of pie or bar charts, your most critical decision
-        is whether you want to show the size of the whole, or instead the fractions
-        of each subgroup.
-                 Figure 6.19 shows two stacked bar charts presenting survivorship statistics
-
+  second pie chart decomposed into the major other components.
+  • Use bar charts to enable precise comparisons: When anchored on a fixed
+  line, arrays of bars make it easy to identify the minimum and maximum
+  values in a series, and whether a trend is increasing or decreasing.
+  Stacked bar charts are concise, but harder to use for such purposes. Pre-
+  senting an array of small bar charts, here one for each gender/ethnic group,
+  empowers us to make such fine comparisons, as shown in Figure 6.18.
+  • Scale appropriately, depending upon whether you seek to highlight absolute
+  magnitude or proportion: Pie charts exis  o represent fractions of the
+  whole. In presenting a series of pie or bar charts, your most critical decision
+  is whether you wan  o show the size of the whole, or instead the fractions
+  of each subgroup.
+  Figure 6.19 shows two stacked bar charts presenting survivorship statistics
 
 [PAGE 199]
-6.3. CHART TYPES                                                                183
+6.3. CHART TYPES  183
 
 
 
@@ -402,22 +396,22 @@ Figure 6.20: Pie charts of delegates to the 2016 Republican convention by can-
 didate. Which one is better and why?
 
 
-      on the doomed ship Titanic, reported by ticket class. The histogram (left)
-      precisely records the sizes of each class and the resulting outcomes. The
-      chart with equal length bars (right) better captures how the mortality rate
-      increased for lower classes.
-      Pie charts can also be used to show changes in magnitude, by varying the
-      area of the circle defining the pie. But it is harder for the eye to calculate
-      area than length, making comparisons difficult. Modulating the radius to
-      reflect magnitude instead of area is even more deceptive, because doubling
-      the radius of a circle multiplies the area by four.
+  on the doomed ship Titanic, reported by ticket class. The histogram (left)
+  precisely records the sizes of each class and the resulting outcomes. The
+  chart with equal length bars (right) better captures how the mortality rate
+  increased for lower classes.
+  Pie charts can also be used to show changes in magnitude, by varying the
+  area of the circle defining the pie. But it is harder for the eye to calculate
+  area than length, making comparisons difficult. Modulating the radius to
+  reflect magnitude instead of area is even more deceptive, because doubling
+  he radius of a circle multiplies the area by four.
 
 Bad Pie Charts
 Figure 6.20 shows two pie charts reporting the distribution of delegates to the
 2016 Republican convention, by candidate. The left pie is two-dimensional,
 while the chart on right has thick slices neatly separated to show off this depth.
 Which one is better at conveying the distribution of votes?
-    It should be clear that the three-dimensional effects and separation are pure
+  It should be clear tha  he three-dimensional effects and separation are pure
 chartjunk, that only obscures the relationship between the size of the slices. The
 actual data values disappeared as well, perhaps because there wasn’t enough
 space left for them after all those shadows. But why do we need a pie chart at
@@ -425,39 +419,38 @@ all? A little table of labels/colors with an extra column with percentages would
 be more concise and informative.
 
 
-6.3.5    Histograms
+6.3.5  Histograms
 The interesting properties of variables or features are defined by their underlying
 frequency distribution. Where is the peak of the distribution, and is the mode
 near the mean? Is the distribution symmetric or skewed? Where are the tails?
-Might it be bimodal, suggesting that the distribution is drawn from a mix of
+Might it be bimodal, suggesting tha  he distribution is drawn from a mix of
 two or more underlying populations?
 
-
 [PAGE 200]
-184                                                                                          CHAPTER 6. VISUALIZING DATA
+184  CHAPTER 6. VISUALIZING DATA
 
 
-                        140k                                                                      140k
+  140k  140k
 
-                        120k                                                                      120k
+  120k  120k
 
-                        100k                                                                      100k
-
-
+  100k  100k
 
 
-Total Number of Votes                                                     Total Number of Votes
-                         80k                                                                       80k
-
-                         60k                                                                       60k
-
-                         40k                                                                       40k
-
-                         20k                                                                       20k
 
 
-                               1900   1920   1940    1960   1980   2000                                  1900   1920   1940     1960   1980   2000
-                                                    Year                                                                      Year
+Total Number of Votes  Total Number of Votes
+  80k  80k
+
+  60k  60k
+
+  40k  40k
+
+  20k  20k
+
+
+  1900  1920  1940  1960  1980  2000  1900  1920  1940  1960  1980  2000
+  Year  Year
 
 
 
@@ -467,26 +460,26 @@ in blue, and Republicans in red. It is hard to visualize changes, particularly i
 the middle layers of the stack.
 
 
-    Often we are faced with a large number of observations of a particular vari-
+  Often we are faced with a large number of observations of a particular vari-
 able, and seek to plot a representation for them. Histograms are plots of the
 observed frequency distributions. When the variable is defined over a large
 range of possible values relative to the n observations, it is unlikely we will ever
 see any exact duplication. However, by partitioning the value range into an ap-
 propriate number of equal-width bins, we can accumulate different counts per
 bin, and approximate the underlying probability distribution.
-    The biggest issue in building a histogram is deciding on the right number of
+  The biggest issue in building a histogram is deciding on the right number of
 bins to use. Too many bins, and there will be only a few points in even the most
 popular bucket. We turned to binning to solve exactly this problem in the first
 place. But use too few bins, and you won’t see enough detail to understand the
 shape of the distribution.
-    Figure 6.22 illustrates the consequences of bin size on the appearance of a
+  Figure 6.22 illustrates the consequences of bin size on the appearance of a
 histogram. The plots in the top row bin 100,000 points from a normal distri-
 bution into ten, twenty, and fifty buckets respectively. There are enough points
 to fill fifty buckets, and the distribution on right looks beautiful. The plots in
 the bottom row bin have only 100 points, so the thirty-bucket plot on right is
 sparse and scraggy. Here seven bins (shown on the left) seems to produce the
 most representative plot.
-    It is impossible to give hard and fast rules to select the best bin count b for
+  It is impossible to give hard and fast rules to selec  he best bin count b for
 showing off your data. Realize you will never be able to discriminate between
 more than a hundred bins by eye, so this provides a logical upper bound. In
 general, I like to see an average of 10 to 50 points per bin to make things

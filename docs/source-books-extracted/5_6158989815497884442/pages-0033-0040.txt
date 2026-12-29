@@ -1,98 +1,96 @@
 [PAGE 33]
 Considering the Relationship between
 AI and Machine Learning
-       Machine learning is only part of what a system requires to become an AI. The
-       machine learning portion of the picture enables an AI to perform these tasks:
+  Machine learning is only part of what a system requires to become an AI. The
+  machine learning portion of the picture enables an AI to perform these tasks:
 
 
-        »» Adapt to new circumstances that the original developer didn’t envision
-        »» Detect patterns in all sorts of data sources
-        »» Create new behaviors based on the recognized patterns
-        »» Make decisions based on the success or failure of these behaviors
-       The use of algorithms to manipulate data is the centerpiece of machine learning.
-       To prove successful, a machine learning session must use an appropriate algo-
-       rithm to achieve a desired result. In addition, the data must lend itself to analysis
-       using the desired algorithm, or it requires a careful preparation by scientists.
+  »» Adap  o new circumstances tha  he original developer didn’t envision
+  »» Detect patterns in all sorts of data sources
+  »» Create new behaviors based on the recognized patterns
+  »» Make decisions based on the success or failure of these behaviors
+  The use of algorithms to manipulate data is the centerpiece of machine learning.
+  To prove successful, a machine learning session must use an appropriate algo-
+  rithm to achieve a desired result. In addition, the data must lend itself to analysis
+  using the desired algorithm, or it requires a careful preparation by scientists.
 
-       AI encompasses many other disciplines to simulate the thought process success-
-       fully. In addition to machine learning, AI normally includes
-
-
-        »» Natural language processing: The act of allowing language input and putting
-            it into a form that a computer can use.
-
-        »» Natural language understanding: The act of deciphering the language in
-            order to act upon the meaning it provides.
-
-        »» Knowledge representation: The ability to store information in a form that
-            makes fast access possible.
-
-        »» Planning (in the form of goal seeking): The ability to use stored information
-            to draw conclusions in near real time (almost at the moment it happens, but
-            with a slight delay, sometimes so short that a human won’t notice, but the
-            computer can).
-
-        »» Robotics: The ability to act upon requests from a user in some physical form.
-       In fact, you might be surprised to find that the number of disciplines required to
-       create an AI is huge. Consequently, this book exposes you to only a portion of what
-       an AI contains. However, even the machine learning portion of the picture can
-       become complex because understanding the world through the data inputs that a
-       computer receives is a complex task. Just think about all the decisions that you
-       constantly make without thinking about them. For example, just the concept of
-       seeing something and knowing whether you can interact successfully with it can
-       become a complex task.
+  AI encompasses many other disciplines to simulate the thought process success-
+  fully. In addition to machine learning, AI normally includes
 
 
+  »» Natural language processing: The act of allowing language input and putting
+  it into a form that a computer can use.
 
-                                       CHAPTER 1 Getting the Real Story about AI           19
+  »» Natural language understanding: The act of deciphering the language in
+  order to act upon the meaning it provides.
 
+  »» Knowledge representation: The ability to store information in a form that
+  makes fast access possible.
+
+  »» Planning (in the form of goal seeking): The ability to use stored information
+  o draw conclusions in near real time (almost a  he moment it happens, but
+  with a slight delay, sometimes so shor  hat a human won’t notice, bu  he
+  computer can).
+
+  »» Robotics: The ability to act upon requests from a user in some physical form.
+  In fact, you might be surprised to find tha  he number of disciplines required to
+  create an AI is huge. Consequently, this book exposes you to only a portion of what
+  an AI contains. However, even the machine learning portion of the picture can
+  become complex because understanding the world through the data inputs that a
+  computer receives is a complex task. Jus  hink about all the decisions that you
+  constantly make withou  hinking abou  hem. For example, jus  he concept of
+  seeing something and knowing whether you can interact successfully with it can
+  become a complex task.
+
+
+
+  CHAPTER 1 Getting the Real Story about AI  19
 
 [PAGE 34]
 Considering AI and Machine Learning
 Specifications
-              As scientists continue to work with a technology and turn hypotheses into theories,
-              the technology becomes related more to engineering (where theories are imple-
-              mented) than science (where theories are created). As the rules governing a technol-
-              ogy become clearer, groups of experts work together to define these rules in written
-              form. The result is specifications (a group of rules that everyone agrees upon).
+  As scientists continue to work with a technology and turn hypotheses into theories,
+  he technology becomes related more to engineering (where theories are imple-
+  mented) than science (where theories are created). As the rules governing a technol-
+  ogy become clearer, groups of experts work together to define these rules in written
+  form. The result is specifications (a group of rules that everyone agrees upon).
 
-              Eventually, implementations of the specifications become standards that a gov-
-              erning body, such as the IEEE (Institute of Electrical and Electronics Engineers) or
-              a combination of the ISO/IEC (International Organization for Standardization/
-              International Electrotechnical Commission), manages. AI and machine learning
-              have both been around long enough to create specifications, but you currently
-              won’t find any standards for either technology.
+  Eventually, implementations of the specifications become standards that a gov-
+  erning body, such as the IEEE (Institute of Electrical and Electronics Engineers) or
+  a combination of the ISO/IEC (International Organization for Standardization/
+  International Electrotechnical Commission), manages. AI and machine learning
+  have both been around long enough to create specifications, but you currently
+  won’t find any standards for either technology.
 
-              The basis for machine learning is math. Algorithms determine how to interpret
-              big data in specific ways. The math basics for machine learning appear in Part 3 of
-              the book. You discover that algorithms process input data in specific ways and
-              create predictable outputs based on the data patterns. What isn’t predictable is the
-              data itself. The reason you need AI and machine learning is to decipher the data in
-              such a manner to be able to see the patterns in it and make sense of them.
+  The basis for machine learning is math. Algorithms determine how to interpret
+  big data in specific ways. The math basics for machine learning appear in Part 3 of
+  he book. You discover that algorithms process input data in specific ways and
+  create predictable outputs based on the data patterns. What isn’t predictable is the
+  data itself. The reason you need AI and machine learning is to decipher the data in
+  such a manner to be able to see the patterns in it and make sense of them.
 
-              You see the specifications detailed in Part 4 in the form of algorithms used to per-
-              form specific tasks. When you get to Part 5, you begin to see the reason that every-
-              one agrees to specific sets of rules governing the use of algorithms to perform
-              tasks. The point is to use an algorithm that will best suit the data you have in hand
-              to achieve the specific goals you’ve created. Professionals implement algorithms
-              using languages that work best for the task. Machine learning relies on Python
-              and R, and to some extent Matlab, Java, Julia, and C++. (See the discussion at
-              https://www.quora.com/What-is-the-best-language-to-use-while-learning-
-              machine-learning-for-the-first-time for details.)
+  You see the specifications detailed in Part 4 in the form of algorithms used to per-
+  form specific tasks. When you ge  o Part 5, you begin to see the reason that every-
+  one agrees to specific sets of rules governing the use of algorithms to perform
+  asks. The point is to use an algorithm that will best sui  he data you have in hand
+  o achieve the specific goals you’ve created. Professionals implement algorithms
+  using languages that work best for the task. Machine learning relies on Python
+  and R, and to some extent Matlab, Java, Julia, and C++. (See the discussion at
+  https://www.quora.com/What-is-the-best-language-to-use-while-learning-
+  machine-learning-for-the-first-time for details.)
 
 
 
 
 Defining the Divide between Art
 and Engineering
-              The reason that AI and machine learning are both sciences and not engineering
-              disciplines is that both require some level of art to achieve good results. The artis-
-              tic element of machine learning takes many forms. For example, you must con-
-              sider how the data is used. Some data acts as a baseline that trains an algorithm
+  The reason that AI and machine learning are both sciences and not engineering
+  disciplines is that both require some level of ar  o achieve good results. The artis-
+  ic element of machine learning takes many forms. For example, you must con-
+  sider how the data is used. Some data acts as a baseline tha  rains an algorithm
 
 
-20   PART 1 Introducing How Machines Learn
-
+20  PART 1 Introducing How Machines Learn
 
 [PAGE 35]
 to achieve specific results. The remaining data provides the output used to under-
@@ -108,7 +106,7 @@ result, the cleaned dataset used by one scientist for machine learning tasks may
 not precisely match the cleaned dataset used by another.
 
 You can also tune the algorithms in certain ways or refine how the algorithm
-works. Again, the idea is to create output that truly exposes the desired patterns
+works. Again, the idea is to create outpu  ha  ruly exposes the desired patterns
 so that you can make sense of the data. For example, when viewing a picture, a
 robot may have to determine which elements of the picture it can interact with
 and which elements it can’t. The answer to that question is important if the robot
@@ -117,7 +115,7 @@ must avoid some elements to keep on track or to achieve specific goals.
 When working in a machine learning environment, you also have the problem of
 input data to consider. For example, the microphone found in one smartphone
 won’t produce precisely the same input data that a microphone in another smart-
-phone will. The characteristics of the microphones differ, yet the result of inter-
+phone will. The characteristics of the microphones differ, ye  he result of inter-
 preting the vocal commands provided by the user must remain the same. Likewise,
 environmental noise changes the input quality of the vocal command, and the
 smartphone can experience certain forms of electromagnetic interference. Clearly,
@@ -126,36 +124,35 @@ are both large and complex.
 
 The art behind the engineering is an essential part of machine learning. The expe-
 rience that a scientist gains in working through data problems is essential because
-it provides the means for the scientist to add values that make the algorithm work
+it provides the means for the scientis  o add values that make the algorithm work
 better. A finely tuned algorithm can make the difference between a robot success-
 fully threading a path through obstacles and hitting every one of them.
 
 
 
 
-                               CHAPTER 1 Getting the Real Story about AI         21
-
+  CHAPTER 1 Getting the Real Story about AI  21
 
 [PAGE 36]
 
 
 [PAGE 37]
-                                          IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                          Understanding the essentials of
-                                          big data
+  Understanding the essentials of
+  big data
 
-                                          Locating big data sources
+  Locating big data sources
 
-                                          Considering how statistics and big
-                                          data work together in machine
-                                          learning
+  Considering how statistics and big
+  data work together in machine
+  learning
 
-                                          Defining the role of algorithms in
-                                          machine learning
+  Defining the role of algorithms in
+  machine learning
 
-                                          Determining how training works
-                                          with algorithms in machine learning
+  Determining how training works
+  with algorithms in machine learning
 
 
 
@@ -163,172 +160,169 @@ fully threading a path through obstacles and hitting every one of them.
 Chapter 2
 Learning in the
 Age of Big Data
-     C
-             omputers manage data through applications that perform tasks using algo-
-             rithms of various sorts. A simple definition of an algorithm is a systematic
-             set of operations to perform on a given data set — essentially a procedure.
-     The four basic data operations are Create, Read, Update, and Delete (CRUD). This
-     set of operations may not seem complex, but performing these essential tasks is
-     the basis of everything you do with a computer. As the dataset becomes larger, the
-     computer can use the algorithms found in an application to perform more work.
-     The use of immense datasets, known as big data, enables a computer to perform
-     work based on pattern recognition in a nondeterministic manner. In short, to
-     ­create a computer setup that can learn, you need a dataset large enough for the
-      algorithms to manage in a manner that allows for pattern recognition, and this
-      pattern recognition needs to use a simple subset to make predictions (statistical
-      analysis) of the dataset as a whole.
+  C
+  omputers manage data through applications that perform tasks using algo-
+  rithms of various sorts. A simple definition of an algorithm is a systematic
+  set of operations to perform on a given data set — essentially a procedure.
+  The four basic data operations are Create, Read, Update, and Delete (CRUD). This
+  set of operations may not seem complex, but performing these essential tasks is
+  he basis of everything you do with a computer. As the dataset becomes larger, the
+  computer can use the algorithms found in an application to perform more work.
+  The use of immense datasets, known as big data, enables a computer to perform
+  work based on pattern recognition in a nondeterministic manner. In short, to
+  ­create a computer setup that can learn, you need a dataset large enough for the
+  algorithms to manage in a manner that allows for pattern recognition, and this
+  pattern recognition needs to use a simple subse  o make predictions (statistical
+  analysis) of the dataset as a whole.
 
 
 
 
-                                    CHAPTER 2 Learning in the Age of Big Data        23
-
+  CHAPTER 2 Learning in the Age of Big Data  23
 
 [PAGE 38]
-              Big data exists in many places today. Obvious sources are online databases, such
-              as those created by vendors to track consumer purchases. However, you find many
-              non-obvious data sources, too, and often these non-obvious sources provide the
-              greatest resources for doing something interesting. Finding appropriate sources
-              of big data lets you create machine learning scenarios in which a machine can
-              learn in a specified manner and produce a desired result.
+Big data exists in many places today. Obvious sources are online databases, such
+  as those created by vendors to track consumer purchases. However, you find many
+  non-obvious data sources, too, and often these non-obvious sources provide the
+  greatest resources for doing something interesting. Finding appropriate sources
+  of big data lets you create machine learning scenarios in which a machine can
+  learn in a specified manner and produce a desired result.
 
-              Statistics, one of the methods of machine learning that you consider in this book,
-              is a method of describing problems using math. By combining big data with sta-
-              tistics, you can create a machine learning environment in which the machine con-
-              siders the probability of any given event. However, saying that statistics is the
-              only machine learning method is incorrect. This chapter also introduces you to the
-              other forms of machine learning currently in place.
+  Statistics, one of the methods of machine learning that you consider in this book,
+  is a method of describing problems using math. By combining big data with sta-
+  istics, you can create a machine learning environment in which the machine con-
+  siders the probability of any given event. However, saying that statistics is the
+  only machine learning method is incorrect. This chapter also introduces you to the
+  other forms of machine learning currently in place.
 
-              Algorithms determine how a machine interprets big data. The algorithm used to
-              perform machine learning affects the outcome of the learning process and, there-
-              fore, the results you get. This chapter helps you understand the five main tech-
-              niques for using algorithms in machine learning.
+  Algorithms determine how a machine interprets big data. The algorithm used to
+  perform machine learning affects the outcome of the learning process and, there-
+  fore, the results you get. This chapter helps you understand the five main tech-
+  niques for using algorithms in machine learning.
 
-              Before an algorithm can do much in the way of machine learning, you must train
-              it. The training process modifies how the algorithm views big data. The final sec-
-              tion of this chapter helps you understand that training is actually using a subset of
-              the data as a method for creating the patterns that the algorithm needs to recog-
-              nize specific cases from the more general cases that you provide as part of the
-              training.
+  Before an algorithm can do much in the way of machine learning, you mus  rain
+  it. The training process modifies how the algorithm views big data. The final sec-
+  ion of this chapter helps you understand tha  raining is actually using a subset of
+  he data as a method for creating the patterns tha  he algorithm needs to recog-
+  nize specific cases from the more general cases that you provide as part of the
+  raining.
 
 
 
 
 Defining Big Data
-              Big data is substantially different from being just a large database. Yes, big data
-              implies lots of data, but it also includes the idea of complexity and depth. A big
-              data source describes something in enough detail that you can begin working with
-              that data to solve problems for which general programming proves inadequate.
-              For example, consider Google’s self-driving cars. The car must consider not only
-              the mechanics of the car’s hardware and position with space but also the effects
-              of human decisions, road conditions, environmental conditions, and other vehi-
-              cles on the road. The data source contains many variables — all of which affect the
-              vehicle in some way. Traditional programming might be able to crunch all the
-              numbers, but not in real time. You don’t want the car to crash into a wall and have
-              the computer finally decide five minutes later that the car is going to crash into a
-              wall. The processing must prove timely so that the car can avoid the wall.
+  Big data is substantially different from being just a large database. Yes, big data
+  implies lots of data, but it also includes the idea of complexity and depth. A big
+  data source describes something in enough detail that you can begin working with
+  hat data to solve problems for which general programming proves inadequate.
+  For example, consider Google’s self-driving cars. The car must consider not only
+  he mechanics of the car’s hardware and position with space but also the effects
+  of human decisions, road conditions, environmental conditions, and other vehi-
+  cles on the road. The data source contains many variables — all of which affec  he
+  vehicle in some way. Traditional programming might be able to crunch all the
+  numbers, but not in real time. You don’t wan  he car to crash into a wall and have
+  he computer finally decide five minutes later tha  he car is going to crash into a
+  wall. The processing must prove timely so tha  he car can avoid the wall.
 
 
 
 
-24   PART 1 Introducing How Machines Learn
-
+24  PART 1 Introducing How Machines Learn
 
 [PAGE 39]
-       JUST HOW BIG IS BIG?
-       Big data can really become quite big. For example, suppose that your Google self-driving­
-       car has a few HD cameras and a couple hundred sensors that provide information at a
-       rate of 100 times/s. What you might end up with is a raw dataset with input that exceeds
-       100 Mbps. Processing that much data is incredibly hard.
+JUST HOW BIG IS BIG?
+  Big data can really become quite big. For example, suppose that your Google self-driving­
+  car has a few HD cameras and a couple hundred sensors that provide information at a
+  rate of 100 times/s. What you might end up with is a raw dataset with inpu  hat exceeds
+  100 Mbps. Processing that much data is incredibly hard.
 
-       Part of the problem right now is determining how to control big data. Currently, the
-       attempt is to log everything, which produces a massive, detailed dataset. However, this
-       dataset isn’t well formatted, again making it quite hard to use. As this book progresses,
-       you discover techniques that help control both the size and the organization of big data
-       so that the data becomes useful in making predictions.
-
-
+  Part of the problem right now is determining how to control big data. Currently, the
+  attempt is to log everything, which produces a massive, detailed dataset. However, this
+  dataset isn’t well formatted, again making it quite hard to use. As this book progresses,
+  you discover techniques that help control both the size and the organization of big data
+  so tha  he data becomes useful in making predictions.
 
 
-       The acquisition of big data can also prove daunting. The sheer bulk of the dataset
-       isn’t the only problem to consider — also essential is to consider how the dataset
-       is stored and transferred so that the system can process it. In most cases, develop-
-       ers try to store the dataset in memory to allow fast processing. Using a hard drive
-       to store the data would prove too costly, time-wise.
 
-       When thinking about big data, you also consider anonymity. Big data presents
-       privacy concerns. However, because of the way machine learning works, knowing
-       specifics about individuals isn’t particularly helpful anyway. Machine learning is
-       all about determining patterns — analyzing training data in such a manner that
-       the trained algorithm can perform tasks that the developer didn’t originally pro-
-       gram it to do. Personal data has no place in such an environment.
 
-       Finally, big data is so large that humans can’t reasonably visualize it without help.
-       Part of what defined big data as big is the fact that a human can learn something
-       from it, but the sheer magnitude of the dataset makes recognition of the patterns
-       impossible (or would take a really long time to accomplish). Machine learning
-       helps humans make sense and use of big data.
+  The acquisition of big data can also prove daunting. The sheer bulk of the dataset
+  isn’  he only problem to consider — also essential is to consider how the dataset
+  is stored and transferred so tha  he system can process it. In most cases, develop-
+  ers try to store the dataset in memory to allow fast processing. Using a hard drive
+  o store the data would prove too costly, time-wise.
+
+  When thinking about big data, you also consider anonymity. Big data presents
+  privacy concerns. However, because of the way machine learning works, knowing
+  specifics about individuals isn’t particularly helpful anyway. Machine learning is
+  all about determining patterns — analyzing training data in such a manner that
+  he trained algorithm can perform tasks tha  he developer didn’t originally pro-
+  gram i  o do. Personal data has no place in such an environment.
+
+  Finally, big data is so large that humans can’t reasonably visualize it without help.
+  Part of what defined big data as big is the fac  hat a human can learn something
+  from it, bu  he sheer magnitude of the dataset makes recognition of the patterns
+  impossible (or would take a really long time to accomplish). Machine learning
+  helps humans make sense and use of big data.
 
 
 
 
 Considering the Sources of Big Data
-       Before you can use big data for a machine learning application, you need a source
-       of big data. Of course, the first thing that most developers think about is the huge,
-       corporate-owned database, which could contain interesting information, but it’s
-       just one source. The fact of the matter is that your corporate databases might not
-       even contain particularly useful data for a specific need. The following sections
-       describe locations you can use to obtain additional big data.
+  Before you can use big data for a machine learning application, you need a source
+  of big data. Of course, the firs  hing that most developers think about is the huge,
+  corporate-owned database, which could contain interesting information, but it’s
+  just one source. The fact of the matter is that your corporate databases might not
+  even contain particularly useful data for a specific need. The following sections
+  describe locations you can use to obtain additional big data.
 
 
 
-                                         CHAPTER 2 Learning in the Age of Big Data                 25
-
+  CHAPTER 2 Learning in the Age of Big Data  25
 
 [PAGE 40]
-              Building a new data source
-              To create viable sources of big data for specific needs, you might find that you
-              actually need to create a new data source. Developers built existing data sources
-              around the needs of the client-server architecture in many cases, and these
-              sources may not work well for machine learning scenarios because they lack the
-              required depth (being optimized to save space on hard drives does have disadvan-
-              tages). In addition, as you become more adept in using machine learning, you find
-              that you ask questions that standard corporate databases can’t answer. With this
-              in mind, the following sections describe some interesting new sources for big data.
+Building a new data source
+  To create viable sources of big data for specific needs, you might find that you
+  actually need to create a new data source. Developers built existing data sources
+  around the needs of the client-server architecture in many cases, and these
+  sources may not work well for machine learning scenarios because they lack the
+  required depth (being optimized to save space on hard drives does have disadvan-
+  ages). In addition, as you become more adept in using machine learning, you find
+  hat you ask questions that standard corporate databases can’t answer. With this
+  in mind, the following sections describe some interesting new sources for big data.
 
 
-              Obtaining data from public sources
-              Governments, universities, nonprofit organizations, and other entities often
-              maintain publicly available databases that you can use alone or combined with
-              other databases to create big data for machine learning. For example, you can
-              combine several Geographic Information Systems (GIS) to help create the big data
-              required to make decisions such as where to put new stores or factories. The
-              machine learning algorithm can take all sorts of information into account —
-              everything from the amount of taxes you have to pay to the elevation of the land
-              (which can contribute to making your store easier to see).
+  Obtaining data from public sources
+  Governments, universities, nonprofit organizations, and other entities often
+  maintain publicly available databases that you can use alone or combined with
+  other databases to create big data for machine learning. For example, you can
+  combine several Geographic Information Systems (GIS) to help create the big data
+  required to make decisions such as where to put new stores or factories. The
+  machine learning algorithm can take all sorts of information into account —
+  everything from the amount of taxes you have to pay to the elevation of the land
+  (which can contribute to making your store easier to see).
 
-              The best part about using public data is that it’s usually free, even for commercial
-              use (or you pay a nominal fee for it). In addition, many of the organizations that
-              created them maintain these sources in nearly perfect condition because the orga-
-              nization has a mandate, uses the data to attract income, or uses the data inter-
-              nally. When obtaining public source data, you need to consider a number of issues
-              to ensure that you actually get something useful. Here are some of the criteria you
-              should think about when making a decision:
-
-
-                »» The cost, if any, of using the data source
-                »» The formatting of the data source
-                »» Access to the data source (which means having the proper infrastructure in
-                   place, such as an Internet connection when using Twitter data)
-
-                »» Permission to use the data source (some data sources are copyrighted)
-                »» Potential issues in cleaning the data to make it useful for machine learning
-
-              Obtaining data from private sources
-              You can obtain data from private organizations such as Amazon and Google, both
-              of which maintain immense databases that contain all sorts of useful information.
-              In this case, you should expect to pay for access to the data, especially when used
-              in a commercial setting. You may not be allowed to download the data to your
+  The best part about using public data is that it’s usually free, even for commercial
+  use (or you pay a nominal fee for it). In addition, many of the organizations that
+  created them maintain these sources in nearly perfect condition because the orga-
+  nization has a mandate, uses the data to attract income, or uses the data inter-
+  nally. When obtaining public source data, you need to consider a number of issues
+  o ensure that you actually get something useful. Here are some of the criteria you
+  should think about when making a decision:
 
 
-26   PART 1 Introducing How Machines Learn
+  »» The cost, if any, of using the data source
+  »» The formatting of the data source
+  »» Access to the data source (which means having the proper infrastructure in
+  place, such as an Internet connection when using Twitter data)
+
+  »» Permission to use the data source (some data sources are copyrighted)
+  »» Potential issues in cleaning the data to make it useful for machine learning
+
+  Obtaining data from private sources
+  You can obtain data from private organizations such as Amazon and Google, both
+  of which maintain immense databases that contain all sorts of useful information.
+  In this case, you should expec  o pay for access to the data, especially when used
+  in a commercial setting. You may not be allowed to download the data to your
+
+
+26  PART 1 Introducing How Machines Learn

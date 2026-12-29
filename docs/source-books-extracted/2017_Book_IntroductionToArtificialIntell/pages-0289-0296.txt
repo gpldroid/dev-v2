@@ -1,35 +1,35 @@
 [PAGE 289]
-9.6 Support Vector Machines                                                          277
+9.6 Support Vector Machines  277
 
 space. However, the large number of new dimensions is not so problematic
 because, when using support vectors, the dividing plane, as mentioned above, is
 determined by only a few parameters.
-   The central nonlinear transformation of the vector space is called the kernel,
+  The central nonlinear transformation of the vector space is called the kernel,
 because of which support vector machines are also known as kernel methods. The
 original SVM theory developed for classiﬁcation tasks has been extended and can
 now be used on regression problems also.
-    The mathematics used here is very interesting, but too extensive for an initial
+  The mathematics used here is very interesting, bu  oo extensive for an initial
 introduction. To delve deeper into this promising young branch of machine
 learning, we refer the reader to [SS02, Alp04] and [Bur98].
 
 
 
-9.7    Deep Learning
+9.7  Deep Learning
 
-In Chaps. 8 and 9 we saw that there are many good learning algorithms today which
+In Chaps. 8 and 9 we saw tha  here are many good learning algorithms today which
 are capable of learning non-trivial, sometimes complex classiﬁcations or approxi-
 mations for all sorts of applications, such as diagnosis and prognosis based on
 sensor inputs. We have also seen that, up to now, generation of features has not
-been successful. Instead it is the job of a data scientist to ﬁnd a sensible small set of
+been successful. Instead it is the job of a data scientis  o ﬁnd a sensible small set of
 features, which can then be used as input for the learning algorithm.
-   Why do we not simply use all available sensor data, i.e. a direct image of the
+  Why do we not simply use all available sensor data, i.e. a direct image of the
 world, as input? For example, for object recognition in a photo we could use all ten
 million pixels as an input vector, which has a length of 30 million (in the case of
 RGB or HSV images, which each have three color values). What is the problem
 with this approach? The answer is known as the “curse of the dimensionality”. This
-means, among other things, that training time grows very fast, often exponentially,
+means, among other things, tha  raining time grows very fast, often exponentially,
 with the dimension of the input data. To keep computation times within bounds, we
-must therefore ﬁrst reduce the input data to short feature vectors. As described
+mus  herefore ﬁrst reduce the input data to short feature vectors. As described
 above, this mapping is usually created manually. However, for many applications,
 such as object classiﬁcation in images it is difﬁcult if not impossible to manually
 ﬁnd the formula for features. One old method for automatic reduction of dimensions
@@ -38,7 +38,7 @@ highest variance (i.e. the principal component) in the vector space of the train
 data and projects the data into the subspace of the principal components using a
 linear transformation. Because of the missing nonlearity of the compression map-
 ping PCA is not as powerful as the new methods described below.
-    Since about 1995 work has been done on deep learning, a highly promising class
+  Since about 1995 work has been done on deep learning, a highly promising class
 of algorithms to solve this problem, and there are now impressive successes to report.
 Deep learning includes methods such as convolutional neural networks (CNNs), or
 deep belief networks and variations thereof. The architectures of the multi-layered
@@ -47,11 +47,10 @@ be explained in detail here. [LBH15] is a good review article, and a very detail
 introduction can be found in [GBC16], as well as in deeplearning.stanford.
 edu. Now let us try to understand the most important principles.
 
-
 [PAGE 290]
-278                                                                                 9 Neural Networks
+278  9 Neural Networks
 
-    Pattern recognition is simple in low-dimensional spaces or in case of classiﬁ-
+  Pattern recognition is simple in low-dimensional spaces or in case of classiﬁ-
 cation when the classes are linearly separable. For classes that are not linearly
 separable in high dimensional spaces, however, problems arise because here
 learning poses a nonlinear optimization problem. In principle there are solutions
@@ -72,24 +71,24 @@ features. In object recognition in photos, the features of the lower layers typi
 represent edges or lines in different orientations.6 Complex features such as the
 
 
-                                         .....
-                                                                         output layer
+  .....
+  output layer
 
-                                       backpropagation−
-              SL                           network
-
-
-                                 .....                                     n−th feature layer
-                                                 .....
-                                 .....                                     2nd feature layer
+  backpropagation−
+  SL  network
 
 
-             UL                .....                                       1st feature layer
+  .....  n−th feature layer
+  .....
+  .....  2nd feature layer
 
 
-                             .....                                         input layer
-                                                         preprocessing
-                             .....                                         raw data
+  UL  .....  1st feature layer
+
+
+  .....  input layer
+  preprocessing
+  .....  raw data
 
 Fig. 9.26 Simpliﬁed architecture of a deep learning network. It is composed of a preprocessor,
 several layers (in this case two) for unsupervised feature detection and then one classical neural
@@ -100,24 +99,23 @@ network, which, in this example, is trained by backpropagation
  Visual representations of such edge features, including explanation, can be found at
 deeplearning.stanford.edu.
 
-
 [PAGE 291]
-9.7 Deep Learning                                                                           279
+9.7 Deep Learning  279
 
 presence of a face can form on higher layers. This architecture shows certain
 similarities to the structure of the brains of humans and animals. Starting from the
 sense organs, for example the eyes, the brain is built up in many layers, and the
-higher the layer, the more abstract the information to be found there. However,
+higher the layer, the more abstrac  he information to be found there. However,
 there is still far too little known about how neural networks work in nature that
 leads to a signiﬁcant beneﬁt in deep learning [GBC16].
-   Attached to the UL network is a classical supervised learning (SL) network,
+  Attached to the UL network is a classical supervised learning (SL) network,
 which can be trained with backpropagation or RProp. Thus the learning process
 works as follows:
 
   1. Unsupervised training of all feature layer weights.
   2. Supervised training of the SL network with gradient descent.
 
-   The unsupervised learning of the weights to the feature layers remains to be
+  The unsupervised learning of the weights to the feature layers remains to be
 explained. By learning these weights, the features will be extracted. Feature
 extraction should have the property that input data is mapped into a lower
 dimensional space, if possible without (too much) loss of information. One could
@@ -130,53 +128,52 @@ the many possible algorithms for feature learning.
 The feature layer’s weights are determined by a fundamentally simple and obvi-
 ous algorithm called stacked denoising autoencoder [VLL+10], as shown in
 Fig. 9.27.
-   To train the ﬁrst hidden layer, an autoencoder is trained with a supervised
+  To train the ﬁrst hidden layer, an autoencoder is trained with a supervised
 learning method, for example RProp. Its job is to learn the identity mapping of all
 input vectors x onto itself. The feature layer acts as the hidden layer. To make sure
-that features form in this layer, it is important to avoid overﬁtting. The classical
+that features form in this layer, it is importan  o avoid overﬁtting. The classical
 approach would be to use cross-validation over the number of hidden neurons in the
 feature layer. That would lead to a small number of hidden neurons and thus few
 features. It has been shown that such a compressed encoding of the features is not
 optimal. So-called sparse coding leads to better results.
 
 
-                             .....                               copy of input layer
-            decoder
-                               .....                             feature layer
-            encoder
-                             .....                               input layer
+  .....  copy of input layer
+  decoder
+  .....  feature layer
+  encoder
+  .....  input layer
 
 Fig. 9.27 Autoencoder for learning the weights of a feature layer. A classical backpropagation
 network can be used here to learn the identity mapping from the current input layer onto itself.
 Features form in the hidden layer during learning
 
-
 [PAGE 292]
-280                                                                 9 Neural Networks
+280  9 Neural Networks
 
-   In order to ﬁnd many different features via such a sparse coding, denoising,
+  In order to ﬁnd many different features via such a sparse coding, denoising,
 rather than cross-validation, will be used. During each learning cycle, the values of
 some of the input neurons are randomly changed, for example with Gaussian noise
 or by setting the activation to 0 or 1. The distance
 
-                                       jjy   xjj
+  jjy  xjj
 
 of the calculated output vector y from the original input vector x is used as the error
 function for the weight change. Thus the encoder is trained to become robust against
 noise. During learning, a variable parameter weights the noisiﬁed neurons more
 strongly than the others, so as to optimize the desired effect of the noise on learning.
-   After the autoencoder is trained, the actually unneeded decoder layer, i.e. the
+  After the autoencoder is trained, the actually unneeded decoder layer, i.e. the
 second layer of weights, is removed. The ﬁrst layer is frozen and used to calculate the
 features in the UL network in Fig. 9.26 on page 278. Then, with this ﬁxed ﬁrst layer
 of weights, the second feature layer is trained with the autoencoder algorithm,
 frozen, and so on until the last feature layer. Thus the unsupervised part of the
 learning is ﬁnished.
-   Now the SL portion of the network is trained with a classical supervised learning
+  Now the SL portion of the network is trained with a classical supervised learning
 algorithm. For each training example, the output of of the UL network, i.e., the last
 feature layer is used as input, and a particular data label is the target output. During
 backpropagation, the weights of the feature layers can be trained again for the
 purpose of ﬁne-tuning, or they can be left unchanged.
-   We have not yet mentioned the preprocessing step, which differs depending on
+  We have not yet mentioned the preprocessing step, which differs depending on
 the application. Often all of the input variables are normalized. For photos, the pixel
 image is often transformed into a lower dimensional space, similar to PCA, using a
 process called whitening, with the goal of making the generated features less
@@ -192,18 +189,17 @@ input from only a few neurons in the layer below. The layers also alternate betw
 convolution and pooling layers. In each convolution layer, a trainable linear ﬁlter is
 used on the input neurons, and in the pooling layer, an average, maximum or a more
 complex function is calculated from the input neurons.
-    Also quite popular are deep belief networks, which use restricted Boltzmann
+  Also quite popular are deep belief networks, which use restricted Boltzmann
 machines for learning [HOT06].
-    Discovery of features with UL networks can be completely replaced by clus-
+  Discovery of features with UL networks can be completely replaced by clus-
 tering, in which, for every discovered cluster, a binary feature determines whether a
 point belongs to that particular cluster. One can also use kernel PCA, a nonlinear
 generalization of PCA, to learn features. As mentioned earlier, the fully connected
 SL network can also be replaced by other learning algorithms, for instance by a
 support vector machine.
 
-
 [PAGE 293]
-9.7 Deep Learning                                                                 281
+9.7 Deep Learning  281
 
 9.7.4 Systems and Implementations
 
@@ -211,9 +207,9 @@ Even the best current implementations of deep learning systems are very compu-
 tationally intensive. The cause of the long computation times is the size of the input
 layer and the high number of layers in the network. This effect is ampliﬁed further
 if, in the case of a large input layer, the training data are elements of a
-high-dimensional vector space. To represent the trained classes well, a great many
+high-dimensional vector space. To represen  he trained classes well, a great many
 data vectors are needed, which makes the computation time even longer.
-    This means that a training run can take from minutes up to even days. In
+  This means that a training run can take from minutes up to even days. In
 addition, the system parameters of the complex networks have to be conﬁgured,
 which, in turn, has a big impact on the quality of the results. As we know from
 Chap. 8, optimal metaparameters for a learning algorithm can be found with
@@ -228,11 +224,11 @@ the number of neurons in the individual layers, the learning rates, and the degr
 interconnectedness for CNN networks. The algorithms for optimization of meta-
 parameters use, for example, random search or gradient descent in the space of
 metaparameters [MDA15].
-    Thus, for high-dimensional data sets, simple PCs are overwhelmed. Today one
+  Thus, for high-dimensional data sets, simple PCs are overwhelmed. Today one
 works with multiprocessor machines and the learning algorithms are run highly
 parallel on modern graphics cards, which ultimately leads to training times of hours
 to weeks for training with hyper parameter optimization.
-    Thirty-eight different freely available software systems are listed at http://
+  Thirty-eight different freely available software systems are listed at http://
 deeplearning.net/software_links.7 Theano, with special support for graphics cards,
 and the systems Pylearn2 und Keras, which are based on Theano, are especially
 interesting. Each of these are programmed in the Python programming language.
@@ -252,9 +248,8 @@ on page 282 links). On the SVHN data set (Fig. 9.28 on page 282 center) generate
 7
 Accessed April, 2016.
 
-
 [PAGE 294]
-282                                                                 9 Neural Networks
+282  9 Neural Networks
 
 
 
@@ -269,12 +264,12 @@ complete sentences [VTBE15]. For the photo shown in the right of Fig. 9.28, this
 system produces the sentence “A person riding a motorcycle on a dirt road.”
 It uses a convolutional neural network for object recognition and a recurrent neural
 network for text generation.
-    In addition to many other applications, there are impressive variants of deep
+  In addition to many other applications, there are impressive variants of deep
 learning for creatively generating works of art.
 
 
 
-9.8    Creativity
+9.8  Creativity
 
 With deep learning, programs have emerged that can, for example, compose jazz
 melodies [BBSK10]. A recurrent neural network is used in [Kar15] to generate
@@ -282,34 +277,33 @@ texts, syntactically correct XML code, even LATEX source with mathematical
 notation and short computer programs. Hence recurrent neural networks can learn
 grammar. A program trained on Shakespeare’s body of work can, from scratch,
 generate new texts such as:
-   KING LEAR:
-   O, if you were a feeble sight, the courtesy of your law,
-   Your sight and several breath, will wear the gods
-   With his heads, and my hands are wonder’d at the deeds,
-   So drop upon your lordship’s head, and your opinion
-   Shall be against your honour.
+  KING LEAR:
+  O, if you were a feeble sight, the courtesy of your law,
+  Your sight and several breath, will wear the gods
+  With his heads, and my hands are wonder’d a  he deeds,
+  So drop upon your lordship’s head, and your opinion
+  Shall be against your honour.
 
-   Wikipedia describes creativity as a phenomenon in which something new and
+  Wikipedia describes creativity as a phenomenon in which something new and
 somehow valuable is formed. It is easy to appreciate this deﬁnition in light of the
 above text. Let us imagine a program that randomly generates text letter by letter.
 The result might begin something like
-   NitDjgMQsQfI 6zz1B:6xZkgp1xe.EqyD7z(C
+  NitDjgMQsQfI 6zz1B:6xZkgp1xe.EqyD7z(C
 
   While the text is new, it is not very valuable and therefore not a creative artifact.
 On the other hand, a program that queries and outputs text from a database does not
 
-
 [PAGE 295]
-9.8 Creativity                                                                              283
+9.8 Creativity  283
 
 count as creative either because it produces nothing new. A creative program, for
-example, should write a novel that is both interesting and new at the same time. One
+example, should write a novel that is both interesting and new a  he same time. One
 could easily check the text’s novely, for example by using software for testing the
-originality of student thesis papers. Interestingness is more difﬁcult. It would be
+originality of studen  hesis papers. Interestingness is more difﬁcult. It would be
 good if a program could generate new texts that a person would enjoy based on the
 ratings which that person has given to previously read literature.
-    Somewhat more formally, we could deﬁne an adaptive creative program as one
-that takes some objects from a given distribution of training data, then approximates
+  Somewhat more formally, we could deﬁne an adaptive creative program as one
+tha  akes some objects from a given distribution of training data, then approximates
 the distribution and randomly creates a new object from this distribution.
 
 
@@ -319,22 +313,21 @@ Fig. 9.29 Artistic pictures of the view of Tübingen in the top left generated w
 from [GEB15]. For each pair of images, the famous painting whose style was used to transform the
 photo can be seen in the bottom left (Source [GEB15])
 
-
 [PAGE 296]
-284                                                                9 Neural Networks
+284  9 Neural Networks
 
-   One very nice example of such a creative effort is the CNN in [GEB15], which
+  One very nice example of such a creative effort is the CNN in [GEB15], which
 takes two input images and generates a new one that assumes the style of the ﬁrst
 image and the content of the second. The results of this program are shown
 impressively in Fig. 9.29 on page 283. The photo in the top left is transformed into
 the respective styles of each painting by the old masters.
-   The program uses the VGG network [SZ15], which is a convolutional network
+  The program uses the VGG network [SZ15], which is a convolutional network
 that was pre-trained on the imagenet large scale visual recognition challenge with
 hundreds of object categories and millions of images [RDS+15]. From this
-pre-trained object classiﬁcation network only the feature layers, but not the fully
+pre-trained object classiﬁcation network only the feature layers, but no  he fully
 connected classiﬁcation layers, are used here. Rather, the authors use only sixteen
 convolutional layers and ﬁve pooling layers.
-   To gain a better understanding of the procedure we ﬁrst solve two simpler
+  To gain a better understanding of the procedure we ﬁrst solve two simpler
 problems. The photograph is applied and propagated forward through the network,
 generating the features of the photo image. Now a pixel image with white noise is
 applied and propagated forward through the network, generating the features of the
@@ -342,20 +335,20 @@ white noise image. Using gradient descent search, the pixels of the white noise
 image are now varied until the distance between the features of the image features
 to those of the photograph is minimized. Ultimately this reproduces the photo’s
 content.
-   Then the photograph is replaced by the old work of art which is applied to
+  Then the photograph is replaced by the old work of art which is applied to
 another network with the same structure and, similarly to the photo, the features are
 computed. Again a pixel image with white noise is applied to the network. Using
 gradient descent search, it is changed until the distance between the correlations of
 the generated features and those of the painting are minimized. Ultimately this
 reproduces the painting’s style.
-   Now, to transfer the syle of the painting onto the photo, both methods are
+  Now, to transfer the syle of the painting onto the photo, both methods are
 combined. We apply gradient descent search on a pixel image with white noise but
 now we minimize a linear combination of both of the above distance functions.
 Thus an image in the style of the painting with the content of the photo is created.
 
 
 
-9.9   Applications of Neural Networks
+9.9  Applications of Neural Networks
 
 In addition to the applications given as examples thus far, there are countless
 applications for neural networks in all areas of industry, especially for deep
@@ -364,7 +357,7 @@ analysis of photos to recognize people or faces, recognition of ﬁsh swarms in 
 readings, recognition and classiﬁcation of military vehicles in radar scans, or any
 number of other applications. Neural networks can also be trained to recognize
 spoken language and hand written text.
-   Neural networks are not only used for recognizing objects and scenes. They can
+  Neural networks are not only used for recognizing objects and scenes. They can
 be trained to control self driving cars or robots based on sensor data, as well as for
 heuristically controlling search in backgammon and chess computers. An inter-
 esting use of networks for reinforcement learning is described in Sect. 10.8

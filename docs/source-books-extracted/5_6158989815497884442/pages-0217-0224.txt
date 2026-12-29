@@ -1,104 +1,102 @@
 [PAGE 217]
-                   lower eta is used to improve the optimization process by reducing the number of
-                   sudden w value jumps after an update. The trade-off is that you have to wait lon-
-                   ger before getting the concluding results.
+lower eta is used to improve the optimization process by reducing the number of
+  sudden w value jumps after an update. The trade-off is that you have to wait lon-
+  ger before getting the concluding results.
 
-                   The update strategy provides intuition about what happens when using a percep-
-                   tron to learn the classes. If you imagine the examples projected on a Cartesian
-                   plane, the perceptron is nothing more than a line trying to separate the positive
-                   class from the negative one. As you may recall from linear algebra, everything
-                   expressed in the form of y = xb+a is actually a line in a plane.
+  The update strategy provides intuition about what happens when using a percep-
+  ron to learn the classes. If you imagine the examples projected on a Cartesian
+  plane, the perceptron is nothing more than a line trying to separate the positive
+  class from the negative one. As you may recall from linear algebra, everything
+  expressed in the form of y = xb+a is actually a line in a plane.
 
-                   Initially, when w is set to zero or to random values, the separating line is just one
-                   of the infinite possible lines found on a plane, as shown in Figure 12-1. The updat-
-                   ing phase defines it by forcing it to become nearer to the misclassified point.
-                   Using multiple iterations to define the errors places the line at the exact border
-                   between the two classes.
+  Initially, when w is se  o zero or to random values, the separating line is just one
+  of the infinite possible lines found on a plane, as shown in Figure 12-1. The updat-
+  ing phase defines it by forcing i  o become nearer to the misclassified point.
+  Using multiple iterations to define the errors places the line a  he exact border
+  between the two classes.
 
 
 
 
   FIGURE 12-1:
 The separating
-       line of a
-   perceptron
-    across two
-        classes.
+  line of a
+  perceptron
+  across two
+  classes.
 
 
 
-                   In spite of being such a smart algorithm, perceptron showed its limits quite soon.
-                   Apart from being capable of guessing two classes using only quantitative features,
-                   it had an important limit: If two classes had no border due to mixing, the algo-
-                   rithm couldn’t find a solution and kept updating itself infinitively.
+  In spite of being such a smart algorithm, perceptron showed its limits quite soon.
+  Apart from being capable of guessing two classes using only quantitative features,
+  it had an important limit: If two classes had no border due to mixing, the algo-
+  rithm couldn’t find a solution and kept updating itself infinitively.
 
-                   If you can’t divide two classes spread on two or more dimensions by any line or
-                   plane, they’re nonlinearly separable. Overcoming data’s being nonlinearly separa-
-                   ble is one of the challenges that machine learning has to accomplish in order to
-                   become effective against complex problems based on real data, not just on artifi-
-                   cial data created for academic purposes.
+  If you can’t divide two classes spread on two or more dimensions by any line or
+  plane, they’re nonlinearly separable. Overcoming data’s being nonlinearly separa-
+  ble is one of the challenges that machine learning has to accomplish in order to
+  become effective against complex problems based on real data, not just on artifi-
+  cial data created for academic purposes.
 
-                   When the nonlinear separability matter came under scrutiny and practitioners
-                   started losing interest in the perceptron, experts quickly theorized that they could
+  When the nonlinear separability matter came under scrutiny and practitioners
+  started losing interest in the perceptron, experts quickly theorized tha  hey could
 
 
-                                                CHAPTER 12 Starting with Simple Learners           203
-
+  CHAPTER 12 Starting with Simple Learners  203
 
 [PAGE 218]
-              fix the problem by creating a new feature space in which previously inseparable
-              classes are tuned to become separable. Thus, the perceptron would be as fine as
-              before. Unfortunately, creating new feature spaces is a challenge because it
-              requires computational power that’s only partially available to the public today.
-              Creating a new feature space is an advanced topic discussed later in the book when
-              studying the learning strategies of algorithms, such as neural networks and sup-
-              port vector machines.
+fix the problem by creating a new feature space in which previously inseparable
+  classes are tuned to become separable. Thus, the perceptron would be as fine as
+  before. Unfortunately, creating new feature spaces is a challenge because it
+  requires computational power that’s only partially available to the public today.
+  Creating a new feature space is an advanced topic discussed later in the book when
+  studying the learning strategies of algorithms, such as neural networks and sup-
+  port vector machines.
 
-              In recent years, the algorithm has had a revival thanks to big data: A perceptron,
-              in fact, doesn’t need to work with all the data in memory, but it can do fine using
-              single examples (updating its coefficient vector only when a misclassified case
-              makes it necessary). It’s therefore a perfect algorithm for online learning, such as
-              learning from big data an example at a time.
+  In recent years, the algorithm has had a revival thanks to big data: A perceptron,
+  in fact, doesn’t need to work with all the data in memory, but it can do fine using
+  single examples (updating its coefficient vector only when a misclassified case
+  makes it necessary). It’s therefore a perfect algorithm for online learning, such as
+  learning from big data an example at a time.
 
 
 
 
 Growing Greedy Classification Trees
-              Decision trees have a long history. The first algorithm of their kind dates back to
-              the 1970s, but if you consider experiments and first original research, the use of
-              decision trees goes back even earlier (they are as old as perceptions). As core algo-
-              rithms of the symbolists tribe, decision trees have enjoyed a long popularity
-              because of their intuitive algorithm. Their output is easily translated into rules
-              and is therefore quite understandable by humans. They’re also extremely easy to
-              use. All these characteristics make them an effective and appealing no-brainer
-              with respect to models that require complex mathematical transformations of the
-              input data matrix or extremely accurate tuning of their hyper-parameters.
+  Decision trees have a long history. The first algorithm of their kind dates back to
+  he 1970s, but if you consider experiments and first original research, the use of
+  decision trees goes back even earlier (they are as old as perceptions). As core algo-
+  rithms of the symbolists tribe, decision trees have enjoyed a long popularity
+  because of their intuitive algorithm. Their output is easily translated into rules
+  and is therefore quite understandable by humans. They’re also extremely easy to
+  use. All these characteristics make them an effective and appealing no-brainer
+  with respec  o models that require complex mathematical transformations of the
+  input data matrix or extremely accurate tuning of their hyper-parameters.
 
 
 
-              Predicting outcomes by splitting data
-              Using a sample of observations as a starting point, the algorithm retraces the
-              rules that generated the output classes (or the numeric values when working
-              through a regression problem) by dividing the input matrix into smaller and
-              smaller partitions until the process triggers a rule for stopping. Such retracing
-              from particular toward general rules is typical of human inverse deduction, as
-              treated by logic and philosophy. In a machine learning context, such inverse rea-
-              soning is achieved by applying a search among all the possible ways to split the
-              training in-sample and decide, in a greedy way, to use the split that maximizes
-              statistical measurements on the resulting partitions.
+  Predicting outcomes by splitting data
+  Using a sample of observations as a starting point, the algorithm retraces the
+  rules that generated the output classes (or the numeric values when working
+  hrough a regression problem) by dividing the input matrix into smaller and
+  smaller partitions until the process triggers a rule for stopping. Such retracing
+  from particular toward general rules is typical of human inverse deduction, as
+  reated by logic and philosophy. In a machine learning context, such inverse rea-
+  soning is achieved by applying a search among all the possible ways to spli  he
+  raining in-sample and decide, in a greedy way, to use the spli  hat maximizes
+  statistical measurements on the resulting partitions.
 
-              An algorithm is greedy when it always chooses its move to maximize the result in
-              each step along the optimization process, regardless of what could happen in the
-              following steps. In other words, the algorithm looks to maximize the current step
-              without looking forward toward achieving a global optimization.
+  An algorithm is greedy when it always chooses its move to maximize the result in
+  each step along the optimization process, regardless of what could happen in the
+  following steps. In other words, the algorithm looks to maximize the current step
+  without looking forward toward achieving a global optimization.
 
 
-204   PART 3 Getting Started with the Math Basics
-
+204  PART 3 Getting Started with the Math Basics
 
 [PAGE 219]
 The division occurs to enforce a simple principle: Each partition of the initial data
-must make it easier to predict the target outcome, which is characterized by a dif-
+must make it easier to predic  he target outcome, which is characterized by a dif-
 ferent and more favorable distribution of classes (or values) than the original
 sample. The algorithm creates partitions by splitting the data. It determines the
 data splits by first evaluating the features and then the values in the features that
@@ -118,16 +116,16 @@ its recent upgraded version to C4.5. Information gain relies on the formula for
 informative entropy, a generalized formulation that describes the expected value
 from the information contained in a message:
 
-     Entropy        p i log 2 p i
+  Entropy  p i log 2 p i
 
 In the formula, p is the probability for a class (expressed in the range of 0 to 1) and
-log2 is the base 2 logarithm. Starting with a sample in which you want to classify
+log2 is the base 2 logarithm. Starting with a sample in which you wan  o classify
 two classes having the same probability (a 50/50 distribution), the maximum
 possible entropy is
 
   Entropy = -0.5*log2(0.5) -0.5*log2(0.5) = 1.0
 
-However, when the decision tree algorithm detects a feature that can split the
+However, when the decision tree algorithm detects a feature that can spli  he
 dataset into two partitions, where the distribution of the two classes is 40/60, the
 average informative entropy diminishes:
 
@@ -136,7 +134,7 @@ average informative entropy diminishes:
 Note the entropy sum for all the classes. Using the 40/60 split, the sum is less
 than the theoretical maximum of 1 (diminishing the entropy). Think of the entropy
 as a measure of the mess in data: The less mess, the more order, and the easier it
-is to guess the right class. After a first split, the algorithm tries to split the obtained
+is to guess the right class. After a first split, the algorithm tries to spli  he obtained
 partitions further using the same logic of reducing entropy. It progressively splits
 any successive data partition until no more splits are possible because the sub-
 sample is a single example or because it has met a stopping rule.
@@ -144,258 +142,253 @@ sample is a single example or because it has met a stopping rule.
 
 
 
-                                    CHAPTER 12 Starting with Simple Learners         205
-
+  CHAPTER 12 Starting with Simple Learners  205
 
 [PAGE 220]
-              Stopping rules are limits to the expansion of a tree. These rules work by considering
-              three aspects of a partition: initial partition size, resulting partition size, and
-              information gain achievable by the split. Stopping rules are important because
-              decision tree algorithms approximate a large number of functions; however, noise
-              and data errors can easily influence this algorithm. Consequently, depending on
-              the sample, the instability and variance of the resulting estimates affect decision
-              tree predictions.
+Stopping rules are limits to the expansion of a tree. These rules work by considering
+  hree aspects of a partition: initial partition size, resulting partition size, and
+  information gain achievable by the split. Stopping rules are important because
+  decision tree algorithms approximate a large number of functions; however, noise
+  and data errors can easily influence this algorithm. Consequently, depending on
+  he sample, the instability and variance of the resulting estimates affect decision
+  ree predictions.
 
-              As an example, take a look at what a decision tree can achieve using one of the
-              original Ross Quinlan datasets that present and describe the ID3 algorithm in
-              Induction of Decision Trees (1986) (http://dl.acm.org/citation.cfm?id=637969).
-              The dataset is quite simple, consisting of only 14 observations relative to the
-              weather conditions, with results that say whether it’s appropriate to play tennis.
-              The example contains four features: outlook, temperature, humidity, and wind,
-              all expressed using qualitative classes instead of measurements (you could express
-              temperature, humidity, and wind strength numerically) to convey a more intui-
-              tive understanding of how the features relate to the outcome. The following
-              example uses R to create a data.frame containing the play tennis data.
+  As an example, take a look at what a decision tree can achieve using one of the
+  original Ross Quinlan datasets that present and describe the ID3 algorithm in
+  Induction of Decision Trees (1986) (http://dl.acm.org/citation.cfm?id=637969).
+  The dataset is quite simple, consisting of only 14 observations relative to the
+  weather conditions, with results that say whether it’s appropriate to play tennis.
+  The example contains four features: outlook, temperature, humidity, and wind,
+  all expressed using qualitative classes instead of measurements (you could express
+  emperature, humidity, and wind strength numerically) to convey a more intui-
+  ive understanding of how the features relate to the outcome. The following
+  example uses R to create a data.frame containing the play tennis data.
 
-                weather <- expand.grid(Outlook = c("Sunny","Overcast","Rain"),
-                       Temperature = c("Hot","Mild","Cool"),
-                       Humidity=c("High","Normal"), Wind=c("Weak","Strong"))
-                response <- c(1, 19, 4, 31, 16, 2, 11, 23, 35, 6, 24, 15, 18, 36)
-                play <- as.factor(c("No", "No", "No", "Yes", "Yes", "Yes",
-                        "Yes", "Yes", "Yes", "Yes", "No", "Yes", "Yes", "No"))
-                tennis <- data.frame(weather[response,],play)
+  weather <- expand.grid(Outlook = c("Sunny","Overcast","Rain"),
+       Temperature = c("Hot","Mild","Cool"),
+       Humidity=c("High","Normal"), Wind=c("Weak","Strong"))
+  response <- c(1, 19, 4, 31, 16, 2, 11, 23, 35, 6, 24, 15, 18, 36)
+  play <- as.factor(c("No", "No", "No", "Yes", "Yes", "Yes",
+        "Yes", "Yes", "Yes", "Yes", "No", "Yes", "Yes", "No"))
+  ennis <- data.frame(weather[response,],play)
 
-              To create a decision tree, the example uses the rpart library and sets the param-
-              eters necessary to have a tree fully grown by information gain as the split
-              criteria:
+  To create a decision tree, the example uses the rpart library and sets the param-
+  eters necessary to have a tree fully grown by information gain as the split
+  criteria:
 
-                library(rpart)
-                tennis_tree <- rpart(play ~ ., data=tennis, method="class",
-                               parms=list(split="information"),
-                       control=rpart.control(minsplit=1))
+  library(rpart)
+  ennis_tree <- rpart(play ~ ., data=tennis, method="class",
+  parms=list(split="information"),
+       control=rpart.control(minsplit=1))
 
-              After creating the tree, you can inspect it using a simple print command or the
-              summary command for a more detailed and verbose report about its construction.
-              Different implementations can have different outputs, as you can see from the
-              rpart output.
+  After creating the tree, you can inspect it using a simple print command or the
+  summary command for a more detailed and verbose report about its construction.
+  Different implementations can have different outputs, as you can see from the
+  rpart output.
 
-              In addition to rpart, you have other R implementation options for working with
-              decision trees, such as the packages tree, party, and a few others that you can
-              discover in this blog post: http://www.r-bloggers.com/a-brief-tour-of-the-
-              trees-and-forests/. Python also provides a Scikit-learn described at http://
-              scikit-learn.org/stable/modules/tree.html. However, if the tree isn’t too
+  In addition to rpart, you have other R implementation options for working with
+  decision trees, such as the packages tree, party, and a few others that you can
+  discover in this blog post: http://www.r-bloggers.com/a-brief-tour-of-the-
+  rees-and-forests/. Python also provides a Scikit-learn described at http://
+  scikit-learn.org/stable/modules/tree.html. However, if the tree isn’  oo
 
-206   PART 3 Getting Started with the Math Basics
-
+206  PART 3 Getting Started with the Math Basics
 
 [PAGE 221]
-                      complex, a visual representation can immediately reveal how the tree works no
-                      matter what implementation you use. You can represent trees made by rpart using
-                      the rpart.plot package. Download the package from CRAN. The paper “rpart.plot:
-                      Plot rpart Models” by Stephen Milborrow at http://www.milbo.org/rpart-
-                      plot/ describes the package in detail (you can click the rpart plot link on the page
-                     to begin the download). After installing the package, you run it and plot the
-                     ­representation of the tree, as shown in Figure 12-2:
+complex, a visual representation can immediately reveal how the tree works no
+  matter what implementation you use. You can represen  rees made by rpart using
+  he rpart.plot package. Download the package from CRAN. The paper “rpart.plot:
+  Plot rpart Models” by Stephen Milborrow at http://www.milbo.org/rpart-
+  plot/ describes the package in detail (you can click the rpart plot link on the page
+  o begin the download). After installing the package, you run it and plo  he
+  ­representation of the tree, as shown in Figure 12-2:
 
-                       library(rpart.plot)
-                       prp(tennis_tree, type=0, extra=1, under=TRUE, compress=TRUE)
-
-
+  library(rpart.plot)
+  prp(tennis_tree, type=0, extra=1, under=TRUE, compress=TRUE)
 
 
-    FIGURE 12-2:
+
+
+  FIGURE 12-2:
 A visualization of
 the decision tree
-   built from the
-      play tennis
-          dataset.
+  built from the
+  play tennis
+  dataset.
 
 
 
-                     To read the nodes of the tree, just start from the topmost node, which corresponds
-                     to the original training data, and then start reading the rules. Note that each node
-                     has two derivations: The left branch means that the upper rule is true (stated as
-                     yes in a square box), and the right one means that it is false (stated as no in a
-                     square box).
+  To read the nodes of the tree, just start from the topmost node, which corresponds
+  o the original training data, and then start reading the rules. Note that each node
+  has two derivations: The left branch means tha  he upper rule is true (stated as
+  yes in a square box), and the right one means that it is false (stated as no in a
+  square box).
 
-                     On the right of the first rule, you see an important terminal rule (a terminal leaf),
-                     in a circle, stating a positive result, Yes, that you can read as play tennis=True.
-                     According to this node, when the outlook isn’t sunny (Snn) or rainy (Ran), it’s
-                     possible to play. (The numbers under the terminal leaf show four examples
-                     affirming this rule and zero denying it.) Please note that you could understand the
-                     rule better if the output simply stated that when the outlook is overcast, play is
-                     possible. Frequently, decision tree rules aren’t immediately usable, and you need
-                     to interpret them before use. However, they are clearly intelligible (and much bet-
-                     ter than a coefficient vector of values).
+  On the right of the first rule, you see an importan  erminal rule (a terminal leaf),
+  in a circle, stating a positive result, Yes, that you can read as play tennis=True.
+  According to this node, when the outlook isn’t sunny (Snn) or rainy (Ran), it’s
+  possible to play. (The numbers under the terminal leaf show four examples
+  affirming this rule and zero denying it.) Please note that you could understand the
+  rule better if the output simply stated that when the outlook is overcast, play is
+  possible. Frequently, decision tree rules aren’t immediately usable, and you need
+  o interpre  hem before use. However, they are clearly intelligible (and much bet-
+  er than a coefficient vector of values).
 
-                     On the left, the tree proceeds with other rules related to Humidity. Again, on the
-                     left, when humidity is high and outlook is sunny, most terminal leaves are nega-
-                     tive, except when wind isn’t strong. When you explore the branches on the right,
+  On the left, the tree proceeds with other rules related to Humidity. Again, on the
+  left, when humidity is high and outlook is sunny, mos  erminal leaves are nega-
+  ive, except when wind isn’t strong. When you explore the branches on the right,
 
 
 
-                                                  CHAPTER 12 Starting with Simple Learners           207
-
+  CHAPTER 12 Starting with Simple Learners  207
 
 [PAGE 222]
-              you see that the tree reveals that play is always possible when wind isn’t strong,
-              or when the wind is strong but it doesn’t rain.
+you see tha  he tree reveals that play is always possible when wind isn’t strong,
+  or when the wind is strong but it doesn’t rain.
 
 
 
-              Pruning overgrown trees
-              Even though the play tennis dataset in the previous section illustrates the nuts
-              and bolts of a decision tree, it has little probabilistic appeal because it proposes a
-              set of deterministic actions (there are no conflicting instructions). Training with
-              real data usually doesn’t feature such sharp rules, thereby providing room for
-              ambiguity and hopeful likelihood.
+  Pruning overgrown trees
+  Even though the play tennis dataset in the previous section illustrates the nuts
+  and bolts of a decision tree, it has little probabilistic appeal because it proposes a
+  set of deterministic actions (there are no conflicting instructions). Training with
+  real data usually doesn’t feature such sharp rules, thereby providing room for
+  ambiguity and hopeful likelihood.
 
-              Another, more realistic example, is a dataset describing the survival rates of
-              ­passengers from the RMS Titanic, the British passenger liner that sank in the North
-               Atlantic ocean in April 1912 after colliding with an iceberg. Various versions of the
-               dataset exist — the R version used in the example is made of cross tabulations of
-               gender, age, and survival. The example transforms the tables into a matrix and
-               learns rules using the rpart package as previously done with the play tennis
-               dataset.
+  Another, more realistic example, is a dataset describing the survival rates of
+  ­passengers from the RMS Titanic, the British passenger liner that sank in the North
+  Atlantic ocean in April 1912 after colliding with an iceberg. Various versions of the
+  dataset exist — the R version used in the example is made of cross tabulations of
+  gender, age, and survival. The example transforms the tables into a matrix and
+  learns rules using the rpart package as previously done with the play tennis
+  dataset.
 
-                data(Titanic, package = "datasets")
-                dataset <- as.data.frame(Titanic)
-                library(rpart)
-                titanic_tree <- rpart(Survived ~ Class + Sex + Age,
-                       data=dataset, weights=Freq, method="class",
-                       parms=list(split="information"),
-                       control=rpart.control(minsplit=5))
-                pruned_titanic_tree <- prune(titanic_tree, cp=0.02)
+  data(Titanic, package = "datasets")
+  dataset <- as.data.frame(Titanic)
+  library(rpart)
+  itanic_tree <- rpart(Survived ~ Class + Sex + Age,
+       data=dataset, weights=Freq, method="class",
+       parms=list(split="information"),
+       control=rpart.control(minsplit=5))
+  pruned_titanic_tree <- prune(titanic_tree, cp=0.02)
 
-              Decision trees have more variance than bias in their estimations. To overfit the
-              data less, the example specifies that the minimum split has to involve at least five
-              examples; also, it prunes the tree. Pruning happens when the tree is fully grown.
-              Starting from the leaves, the example prunes the tree of branches, showing little
-              improvement in the reduction of information gain. By initially letting the tree
-              expand, branches with little improvement are tolerated because they can unlock
-              more interesting branches and leaves. Retracing from leaves to root and keeping
-              only branches that have some predictive value reduces the variance of the model,
-              making the resulting rules parsimonious.
+  Decision trees have more variance than bias in their estimations. To overfi  he
+  data less, the example specifies tha  he minimum split has to involve at least five
+  examples; also, it prunes the tree. Pruning happens when the tree is fully grown.
+  Starting from the leaves, the example prunes the tree of branches, showing little
+  improvement in the reduction of information gain. By initially letting the tree
+  expand, branches with little improvement are tolerated because they can unlock
+  more interesting branches and leaves. Retracing from leaves to root and keeping
+  only branches that have some predictive value reduces the variance of the model,
+  making the resulting rules parsimonious.
 
-              For a decision tree, pruning is just like brainstorming. First, the code generates
-              all possible ramifications of the tree (as with ideas in a brainstorming session).
-              Second, when the brainstorming concludes, the code keeps only what really works.
-              A chart of the tree structure (see Figure 12-3) reveals that only two rules matter in
-              survival: gender (being male penalizes survival) and not being in third class (the
-              poorest).
+  For a decision tree, pruning is just like brainstorming. First, the code generates
+  all possible ramifications of the tree (as with ideas in a brainstorming session).
+  Second, when the brainstorming concludes, the code keeps only what really works.
+  A chart of the tree structure (see Figure 12-3) reveals that only two rules matter in
+  survival: gender (being male penalizes survival) and not being in third class (the
+  poorest).
 
 
 
-208   PART 3 Getting Started with the Math Basics
-
+208  PART 3 Getting Started with the Math Basics
 
 [PAGE 223]
-                       library(rpart.plot)
-                       prp(pruned_titanic_tree, type=0, extra=1, under=TRUE,
-                                  compress=TRUE)
+library(rpart.plot)
+  prp(pruned_titanic_tree, type=0, extra=1, under=TRUE,
+           compress=TRUE)
 
 
 
 
-    FIGURE 12-3:
+  FIGURE 12-3:
 A visualization of
-      the pruned
-     decision tree
-   build from the
+  he pruned
+  decision tree
+  build from the
   Titanic dataset.
 
 
 
 
 Taking a Probabilistic Turn
-                     Naïve Bayes, another basic learning algorithm, is more similar to the previously
-                     discussed perceptron than the decision tree because it is based on a set of values
-                     being put together to obtain a prediction. As with the perceptron and decision
-                     trees, Naïve Bayes is a historical algorithm used since the 1950s, although under
-                     different names and slightly different forms. Moreover, Naïve Bayes is famed for
-                     being an effective algorithm for learning from text, and it clearly appeals to the
-                     Bayesian tribe. Given its simplicity and the fact that it works with little prepro-
-                     cessing, it has become the baseline for most textual problems in machine learning
-                     before testing more complex solutions.
+  Naïve Bayes, another basic learning algorithm, is more similar to the previously
+  discussed perceptron than the decision tree because it is based on a set of values
+  being pu  ogether to obtain a prediction. As with the perceptron and decision
+  rees, Naïve Bayes is a historical algorithm used since the 1950s, although under
+  different names and slightly different forms. Moreover, Naïve Bayes is famed for
+  being an effective algorithm for learning from text, and it clearly appeals to the
+  Bayesian tribe. Given its simplicity and the fac  hat it works with little prepro-
+  cessing, it has become the baseline for mos  extual problems in machine learning
+  before testing more complex solutions.
 
 
 
-                     Understanding Naïve Bayes
-                     As with the perceptron, Naïve Bayes requires values that are probabilities of an
-                     outcome given a certain context (a conditional probability). Moreover, you multiply
-                     the values instead of summing them. Naïve Bayes is powered by computations on
-                     probability, and it consequently requires typical operations on probabilities.
+  Understanding Naïve Bayes
+  As with the perceptron, Naïve Bayes requires values that are probabilities of an
+  outcome given a certain context (a conditional probability). Moreover, you multiply
+  he values instead of summing them. Naïve Bayes is powered by computations on
+  probability, and it consequently requires typical operations on probabilities.
 
-                     As seen in Chapter 9, when probabilities are multiplied, it means that the events,
-                     whose likelihood we are considering, are independent and not influencing each
-                     other in any way. Such an assumption, though deemed simplistic and naïve, is
-                     frequent in many basic machine learning algorithms because it’s unbelievably
-                     effective when working with a lot of data.
-
-
+  As seen in Chapter 9, when probabilities are multiplied, it means tha  he events,
+  whose likelihood we are considering, are independent and not influencing each
+  other in any way. Such an assumption, though deemed simplistic and naïve, is
+  frequent in many basic machine learning algorithms because it’s unbelievably
+  effective when working with a lot of data.
 
 
-                                                 CHAPTER 12 Starting with Simple Learners          209
 
+
+  CHAPTER 12 Starting with Simple Learners  209
 
 [PAGE 224]
-               By summing values or multiplying probabilities, you treat each piece of informa-
-               tion as a separate contribution to the answer. It’s an unrealistic assumption
-               sometimes because reality points to a world of interconnections. However, in spite
-               of the lack of realism, Naïve Bayes can outperform most complex techniques, as
-               described by two researchers from Microsoft, Banko and Brill, in their memorable
-               paper “Scaling to Very Very Large Corpora for Natural Language Disambiguation”
-               (http://ucrel.lancs.ac.uk/acl/P/P01/P01-1005.pdf).
+By summing values or multiplying probabilities, you treat each piece of informa-
+  ion as a separate contribution to the answer. It’s an unrealistic assumption
+  sometimes because reality points to a world of interconnections. However, in spite
+  of the lack of realism, Naïve Bayes can outperform most complex techniques, as
+  described by two researchers from Microsoft, Banko and Brill, in their memorable
+  paper “Scaling to Very Very Large Corpora for Natural Language Disambiguation”
+  (http://ucrel.lancs.ac.uk/acl/P/P01/P01-1005.pdf).
 
-               Naïve Bayes relates to the Bayes theorem discussed in the “Conditioning chance
-               by Bayes’ theorem” section of Chapter 9. It represents a simplified form of the
-               theorem itself. To answer the class of an example, the algorithm does the
-               following:
+  Naïve Bayes relates to the Bayes theorem discussed in the “Conditioning chance
+  by Bayes’ theorem” section of Chapter 9. It represents a simplified form of the
+  heorem itself. To answer the class of an example, the algorithm does the
+  following:
 
-               1.   Learns the probabilities connecting the features to each of the possible classes.
+  1.  Learns the probabilities connecting the features to each of the possible classes.
 
-               2.   Multiplies all the probabilities related to each resulting class.
+  2.  Multiplies all the probabilities related to each resulting class.
 
-               3.   Normalizes the probabilities by dividing each of them by their total sum.
+  3.  Normalizes the probabilities by dividing each of them by their total sum.
 
-               4.   Takes the class featuring the highest probability as the answer.
+  4.  Takes the class featuring the highest probability as the answer.
 
-               For instance, in the previous example of the play tennis dataset, you observe that
-               the different distributions of the sunny, overcast, and rain outlooks connect to the
-               positive and negative answer of whether to play tennis. Using R can provide you
-               with a quick check on that observation:
+  For instance, in the previous example of the play tennis dataset, you observe that
+  he different distributions of the sunny, overcast, and rain outlooks connec  o the
+  positive and negative answer of whether to play tennis. Using R can provide you
+  with a quick check on that observation:
 
-                 print (table(tennis$Outlook, tennis$play))
+  print (table(tennis$Outlook, tennis$play))
 
-                                No Yes
-                    Sunny        3   2
-                    Overcast     0   4
-                    Rain         2   3
+  No Yes
+  Sunny  3  2
+  Overcas  0  4
+  Rain  2  3
 
-               The output shows nine positive responses and five negative ones. By analyzing the
-               positive responses, you see that given a positive response, the outlook is sunny
-               two times out of nine (probability = 2/9 = 0.22); overcast four times out of nine
-               (probability = 4/9 = 0.44); and rainy three times out of nine (probability = 3/9 =
-               0.33). You can repeat the same procedure using the negative responses with prob-
-               abilities of 3/5, 0/5, and 2/5 respectively for sunny, overcast, and rainy when you
-               can’t play tennis. Using the Bayes theorem, you can determine that the probabili-
-               ties that you calculated are actually P(E|B), which is the probability that given a
-               certain belief (such as whether to play tennis), you have certain evidence (which
-               is weather, in this case):
+  The output shows nine positive responses and five negative ones. By analyzing the
+  positive responses, you see that given a positive response, the outlook is sunny
+  wo times out of nine (probability = 2/9 = 0.22); overcast four times out of nine
+  (probability = 4/9 = 0.44); and rainy three times out of nine (probability = 3/9 =
+  0.33). You can repea  he same procedure using the negative responses with prob-
+  abilities of 3/5, 0/5, and 2/5 respectively for sunny, overcast, and rainy when you
+  can’t play tennis. Using the Bayes theorem, you can determine tha  he probabili-
+  ies that you calculated are actually P(E|B), which is the probability that given a
+  certain belief (such as whether to play tennis), you have certain evidence (which
+  is weather, in this case):
 
-                 P(B|E) = P(E|B)*P(B) / P(E)
-
-
+  P(B|E) = P(E|B)*P(B) / P(E)
 
 
-210   PART 3 Getting Started with the Math Basics
+
+
+210  PART 3 Getting Started with the Math Basics

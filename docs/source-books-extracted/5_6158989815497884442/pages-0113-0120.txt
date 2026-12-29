@@ -1,105 +1,103 @@
 [PAGE 113]
-      A WORD ABOUT THE SCREENSHOTS
-       As you work your way through the book, you use an IDE of your choice to open the
-       Python and Python Notebook files containing the book’s source code. Every screenshot
-       that contains IDE-specific information relies on Anaconda because Anaconda runs on all
-       three platforms supported by the book. The use of Anaconda doesn’t imply that it’s the
-       best IDE or that the authors are making any sort of recommendation for it; Anaconda
-       simply works well as a demonstration product.
+A WORD ABOUT THE SCREENSHOTS
+  As you work your way through the book, you use an IDE of your choice to open the
+  Python and Python Notebook files containing the book’s source code. Every screenshot
+  hat contains IDE-specific information relies on Anaconda because Anaconda runs on all
+  hree platforms supported by the book. The use of Anaconda doesn’t imply that it’s the
+  best IDE or tha  he authors are making any sort of recommendation for it; Anaconda
+  simply works well as a demonstration product.
 
-       When you work with Anaconda, the name of the graphical (GUI) environment, Jupyter
-       Notebook, is precisely the same across all three platforms, and you won’t even see any
-       significant difference in the presentation. (Jupyter Notebook is a recent evolution of
-       IPython, so you may see online resources refer to IPython Notebook.) The differences
-       that you do see are minor, and you should ignore them as you work through the book.
-       With this in mind, the book does rely heavily on Windows 7 screenshots. When working
-       on a Linux, Mac OS X, or other Windows version platform, you should expect to see
-       some differences in presentation, but these differences shouldn’t reduce your ability to
-       work with the examples.
-
-
+  When you work with Anaconda, the name of the graphical (GUI) environment, Jupyter
+  Notebook, is precisely the same across all three platforms, and you won’t even see any
+  significant difference in the presentation. (Jupyter Notebook is a recent evolution of
+  IPython, so you may see online resources refer to IPython Notebook.) The differences
+  hat you do see are minor, and you should ignore them as you work through the book.
+  With this in mind, the book does rely heavily on Windows 7 screenshots. When working
+  on a Linux, Mac OS X, or other Windows version platform, you should expec  o see
+  some differences in presentation, bu  hese differences shouldn’t reduce your ability to
+  work with the examples.
 
 
-       7. Change the advanced installation options (if necessary) and then click Install.
-            You see an Installing dialog box with a progress bar. The installation process
-            can take a few minutes, so get yourself a cup of coffee and read the comics for
-            a while. When the installation process is over, you see a Next button enabled.
 
-       8. Click Next.
-            The wizard tells you that the installation is complete.
 
-       9. Click Finish.
-            You’re ready to begin using Anaconda.
+  7. Change the advanced installation options (if necessary) and then click Install.
+  You see an Installing dialog box with a progress bar. The installation process
+  can take a few minutes, so get yourself a cup of coffee and read the comics for
+  a while. When the installation process is over, you see a Next button enabled.
+
+  8. Click Next.
+  The wizard tells you tha  he installation is complete.
+
+  9. Click Finish.
+  You’re ready to begin using Anaconda.
 
 
 
 
 Downloading the Datasets
 and Example Code
-       This book is about using Python to perform machine learning tasks. Of course, you
-       can spend all your time creating the example code from scratch, debugging it, and
-       only then discovering how it relates to machine learning, or you can take the easy
-       way and download the prewritten code at http://www.dummies.com/extras/
-       machinelearning so that you can get right to work. Likewise, creating datasets
+  This book is about using Python to perform machine learning tasks. Of course, you
+  can spend all your time creating the example code from scratch, debugging it, and
+  only then discovering how it relates to machine learning, or you can take the easy
+  way and download the prewritten code at http://www.dummies.com/extras/
+  machinelearning so that you can get righ  o work. Likewise, creating datasets
 
 
 
-                                        CHAPTER 6 Installing a Python Distribution                99
-
+  CHAPTER 6 Installing a Python Distribution  99
 
 [PAGE 114]
-                    large enough for machine learning purposes would take quite a while. Fortunately,
-                    you can access standardized, precreated datasets quite easily using features pro-
-                    vided in some of the data science libraries (which also work just fine for machine
-                    learning). The following sections help you download and use the example code
-                    and datasets so that you can save time and get right to work with data science–
-                    specific tasks.
+large enough for machine learning purposes would take quite a while. Fortunately,
+  you can access standardized, precreated datasets quite easily using features pro-
+  vided in some of the data science libraries (which also work just fine for machine
+  learning). The following sections help you download and use the example code
+  and datasets so that you can save time and get righ  o work with data science–
+  specific tasks.
 
 
 
-                    Using Jupyter Notebook
-                    To make working with the relatively complex code in this book easier, you use
-                    Jupyter Notebook. This interface lets you easily create Python notebook files that
-                    can contain any number of examples, each of which can run individually. The
-                    program runs in your browser, so which platform you use for development doesn’t
-                    matter; as long as it has a browser, you should be okay.
+  Using Jupyter Notebook
+  To make working with the relatively complex code in this book easier, you use
+  Jupyter Notebook. This interface lets you easily create Python notebook files that
+  can contain any number of examples, each of which can run individually. The
+  program runs in your browser, so which platform you use for development doesn’t
+  matter; as long as it has a browser, you should be okay.
 
 
-                    Starting Jupyter Notebook
-                    Most platforms provide an icon to access Jupyter Notebook. Just open this icon to
-                    access Jupyter Notebook. For example, on a Windows system, you choose Start ➪
-                    All Programs ➪ Anaconda ➪ Jupyter Notebook. Figure 6-5 shows how the interface
-                    looks when viewed in a Firefox browser. The precise appearance on your system
-                    depends on the browser you use and the kind of platform you have installed.
+  Starting Jupyter Notebook
+  Most platforms provide an icon to access Jupyter Notebook. Just open this icon to
+  access Jupyter Notebook. For example, on a Windows system, you choose Start ➪
+  All Programs ➪ Anaconda ➪ Jupyter Notebook. Figure 6-5 shows how the interface
+  looks when viewed in a Firefox browser. The precise appearance on your system
+  depends on the browser you use and the kind of platform you have installed.
 
 
 
 
-      FIGURE 6-5:
+  FIGURE 6-5:
 Jupyter Notebook
  provides an easy
 method to create
 machine learning
-        examples.
+  examples.
 
 
 
 
-100     PART 2 Preparing Your Learning Tools
-
+100  PART 2 Preparing Your Learning Tools
 
 [PAGE 115]
 If you have a platform that doesn’t offer easy access through an icon, you can use
 these steps to access Jupyter Notebook:
 
 1. Open a Command Prompt or Terminal Window on your system.
-     The window opens so that you can type commands.
+  The window opens so that you can type commands.
 
 2. Change directories to the \Anaconda2\Scripts directory on your machine.
-     Most systems let you use the CD command for this task.
+  Most systems let you use the CD command for this task.
 
 3. Type ..\python ipython2-script.py notebook and press Enter.
-     The Jupyter Notebook page opens in your browser.
+  The Jupyter Notebook page opens in your browser.
 
 
 Stopping the Jupyter Notebook server
@@ -107,14 +105,14 @@ No matter how you start Jupyter Notebook (or just Notebook, as it appears in the
 remainder of the book), the system generally opens a command prompt or termi-
 nal window to host Jupyter Notebook. This window contains a server that makes
 the application work. After you close the browser window when a session is com-
-plete, select the server window and press Ctrl+C or Ctrl+Break to stop the server.
+plete, selec  he server window and press Ctrl+C or Ctrl+Break to stop the server.
 
 
 
 Defining the code repository
 The code you create and use in this book will reside in a repository on your hard
 drive. Think of a repository as a kind of filing cabinet where you put your code.
-Notebook opens a drawer, takes out the folder, and shows the code to you. You can
+Notebook opens a drawer, takes ou  he folder, and shows the code to you. You can
 modify it, run individual examples within the folder, add new examples, and sim-
 ply interact with your code in a natural manner. The following sections get you
 started with Notebook so that you can see how this whole repository concept
@@ -127,211 +125,206 @@ keeps its files in the ML4D (Machine Learning for Dummies) folder. Use these
 steps within Notebook to create a new folder.
 
 1. Choose New ➪ Folder.
-     Notebook creates a new folder named Untitled Folder, as shown in Figure 6-6.
-     The file will appear in alphanumeric order, so you may not initially see it. You
-     must scroll down to the correct location.
+  Notebook creates a new folder named Untitled Folder, as shown in Figure 6-6.
+  The file will appear in alphanumeric order, so you may not initially see it. You
+  must scroll down to the correct location.
 
 
 
 
-                               CHAPTER 6 Installing a Python Distribution               101
-
+  CHAPTER 6 Installing a Python Distribution  101
 
 [PAGE 116]
-       FIGURE 6-6:
+FIGURE 6-6:
  New folders will
   appear with a
 name of Untitled
-         Folder.
+  Folder.
 
 
 
-                       2. Check the box next to the Untitled Folder entry.
-                       3. Click Rename at the top of the page.
-                            You see a Rename Directory dialog box like the one shown in Figure 6-7.
+  2. Check the box nex  o the Untitled Folder entry.
+  3. Click Rename a  he top of the page.
+  You see a Rename Directory dialog box like the one shown in Figure 6-7.
 
 
 
 
-       FIGURE 6-7:
-      Rename the
+  FIGURE 6-7:
+  Rename the
 folder so that you
-    remember the
+  remember the
  kinds of entries it
-          contains.
+  contains.
 
 
 
-                       4. Type ML4D and click OK.
-                            Notebook changes the name of the folder for you.
+  4. Type ML4D and click OK.
+  Notebook changes the name of the folder for you.
 
-                       5. Click the new ML4D entry in the list.
-                            Notebook changes the location to the ML4D folder where you perform tasks
-                            related to the exercises in this book.
-
-
+  5. Click the new ML4D entry in the list.
+  Notebook changes the location to the ML4D folder where you perform tasks
+  related to the exercises in this book.
 
 
-102       PART 2 Preparing Your Learning Tools
 
+
+102  PART 2 Preparing Your Learning Tools
 
 [PAGE 117]
-                      Creating a new notebook
-                      Every new notebook is like a file folder. You can place individual examples within
-                      the file folder, just as you would sheets of paper into a physical file folder. Each
-                      example appears in a cell. You can put other sorts of things in the file folder, too,
-                      but you see how these things work as the book progresses. Use these steps to cre-
-                      ate a new notebook:
+Creating a new notebook
+  Every new notebook is like a file folder. You can place individual examples within
+  he file folder, just as you would sheets of paper into a physical file folder. Each
+  example appears in a cell. You can put other sorts of things in the file folder, too,
+  but you see how these things work as the book progresses. Use these steps to cre-
+  ate a new notebook:
 
-                      1. Click New ➪ Python 2.
-                           A new tab opens in the browser with the new notebook, as shown in Figure 6-8.
-                           Notice that the notebook contains a cell and that Notebook has highlighted the
-                           cell so that you can begin typing code in it. The title of the notebook is Untitled
-                           right now. That’s not a particularly helpful title, so you need to change it.
-
-
+  1. Click New ➪ Python 2.
+  A new tab opens in the browser with the new notebook, as shown in Figure 6-8.
+  Notice tha  he notebook contains a cell and that Notebook has highlighted the
+  cell so that you can begin typing code in it. The title of the notebook is Untitled
+  right now. That’s not a particularly helpful title, so you need to change it.
 
 
-       FIGURE 6-8:
-      A notebook
+
+
+  FIGURE 6-8:
+  A notebook
 contains cells that
   you use to hold
-             code.
+  code.
 
 
 
-                      2. Click Untitled on the page.
-                           Notebook asks what you want to use as a new name, as shown in Figure 6-9.
+  2. Click Untitled on the page.
+  Notebook asks what you wan  o use as a new name, as shown in Figure 6-9.
 
-                      3. Type ML4D; 06; Sample and press Enter.
-                           The new name tells you that this is a file for Machine Learning For Dummies,
-                           Chapter 6, Sample.ipynb. Using this naming convention will let you easily dif-
-                           ferentiate these files from other files in your repository.
-
-
+  3. Type ML4D; 06; Sample and press Enter.
+  The new name tells you tha  his is a file for Machine Learning For Dummies,
+  Chapter 6, Sample.ipynb. Using this naming convention will let you easily dif-
+  ferentiate these files from other files in your repository.
 
 
-                                                     CHAPTER 6 Installing a Python Distribution              103
 
+
+  CHAPTER 6 Installing a Python Distribution  103
 
 [PAGE 118]
-       FIGURE 6-9:
+FIGURE 6-9:
   Provide a new
   name for your
-     notebook.
+  notebook.
 
 
 
-                     Of course, the Sample notebook doesn’t contain anything just yet. Place the cursor
-                     in the cell, type print ’Python is really cool!’, and then click the Run button (the
-                     button with the right-pointing arrow on the toolbar). You see the output shown in
-                     Figure 6-10. The output is part of the same cell as the code. However, Notebook
-                     visually separates the output from the code so that you can tell them apart. Note-
-                     book automatically creates a new cell for you.
+  Of course, the Sample notebook doesn’t contain anything just yet. Place the cursor
+  in the cell, type print ’Python is really cool!’, and then click the Run button (the
+  button with the right-pointing arrow on the toolbar). You see the output shown in
+  Figure 6-10. The output is part of the same cell as the code. However, Notebook
+  visually separates the output from the code so that you can tell them apart. Note-
+  book automatically creates a new cell for you.
 
 
 
 
-      FIGURE 6-10:
+  FIGURE 6-10:
  Notebook uses
-   cells to store
-     your code.
+  cells to store
+  your code.
 
 
 
-                     When you finish working with a notebook, shutting it down is important. To close
-                     a notebook, choose File ➪ Close and Halt. You return to the Home page, where you
-                     can see the notebook you just created added to the list, as shown in Figure 6-11.
+  When you finish working with a notebook, shutting it down is important. To close
+  a notebook, choose File ➪ Close and Halt. You return to the Home page, where you
+  can see the notebook you just created added to the list, as shown in Figure 6-11.
 
 
 
 
-104      PART 2 Preparing Your Learning Tools
-
+104  PART 2 Preparing Your Learning Tools
 
 [PAGE 119]
-  FIGURE 6-11:
+FIGURE 6-11:
 Any notebooks
-    you create
+  you create
   appear in the
  repository list.
 
 
 
-                    Exporting a notebook
-                    Creating notebooks and keeping them all to yourself isn’t much fun. At some point,
-                    you want to share them with other people. To perform this task, you must export
-                    your notebook from the repository to a file. You can then send the file to someone
-                    else, who will import it into his or her repository.
+  Exporting a notebook
+  Creating notebooks and keeping them all to yourself isn’t much fun. At some point,
+  you wan  o share them with other people. To perform this task, you must export
+  your notebook from the repository to a file. You can then send the file to someone
+  else, who will import it into his or her repository.
 
-                    The previous section shows how to create a notebook named ML4D; 06; Sample.
-                    You can open this notebook by clicking its entry in the repository list. The file
-                    reopens so that you can see your code again. To export this code, choose File ➪ Down-
-                    load As ➪ IPython Notebook. What you see next depends on your browser, but you
-                    generally see some sort of dialog box for saving the notebook as a file. Use the same
-                    method for saving the IPython Notebook file as you use for any other file you save
-                    using your browser.
-
-
-                    Removing a notebook
-                    Sometimes notebooks get outdated or you simply don’t need to work with them
-                    any longer. Rather than allow your repository to get clogged with files you don’t
-                    need, you can remove these unwanted notebooks from the list. Use these steps to
-                    remove the file:
-
-                    1. Select the box next to the ML4D; 06; Sample.ipynb entry.
-                    2. Click the trash can icon (Delete) at the top of the page.
-                         You see a Delete notebook warning message like the one shown in Figure 6-12.
-
-                    3. Click Delete.
-                         The file gets removed from the list.
+  The previous section shows how to create a notebook named ML4D; 06; Sample.
+  You can open this notebook by clicking its entry in the repository list. The file
+  reopens so that you can see your code again. To expor  his code, choose File ➪ Down-
+  load As ➪ IPython Notebook. What you see next depends on your browser, but you
+  generally see some sort of dialog box for saving the notebook as a file. Use the same
+  method for saving the IPython Notebook file as you use for any other file you save
+  using your browser.
 
 
+  Removing a notebook
+  Sometimes notebooks get outdated or you simply don’t need to work with them
+  any longer. Rather than allow your repository to get clogged with files you don’t
+  need, you can remove these unwanted notebooks from the list. Use these steps to
+  remove the file:
+
+  1. Selec  he box nex  o the ML4D; 06; Sample.ipynb entry.
+  2. Click the trash can icon (Delete) a  he top of the page.
+  You see a Delete notebook warning message like the one shown in Figure 6-12.
+
+  3. Click Delete.
+  The file gets removed from the list.
 
 
-                                                   CHAPTER 6 Installing a Python Distribution       105
 
+
+  CHAPTER 6 Installing a Python Distribution  105
 
 [PAGE 120]
-      FIGURE 6-12:
+FIGURE 6-12:
 Notebook warns
-      you before
+  you before
   removing any
   files from the
-      repository.
+  repository.
 
 
 
-                     Importing a notebook
-                     To use the source code from this book, you must import the downloaded files into
-                     your repository. The source code comes in an archive file that you extract to a
-                     location on your hard drive. The archive contains a list of .ipynb (IPython Note-
-                     book) files containing the source code for this book (see the Introduction for
-                     details on downloading the source code). The following steps tell how to import
-                     these files into your repository:
+  Importing a notebook
+  To use the source code from this book, you must impor  he downloaded files into
+  your repository. The source code comes in an archive file that you extrac  o a
+  location on your hard drive. The archive contains a list of .ipynb (IPython Note-
+  book) files containing the source code for this book (see the Introduction for
+  details on downloading the source code). The following steps tell how to import
+  hese files into your repository:
 
-                     1. Click Upload at the top of the page.
-                          What you see depends on your browser. In most cases, you see some type of
-                          File Upload dialog box that provides access to the files on your hard drive.
+  1. Click Upload a  he top of the page.
+  What you see depends on your browser. In most cases, you see some type of
+  File Upload dialog box that provides access to the files on your hard drive.
 
-                     2. Navigate to the directory containing the files that you want to import into
-                          Notebook.
+  2. Navigate to the directory containing the files that you wan  o import into
+  Notebook.
 
-                     3. Highlight one or more files to import and click the Open (or other, similar)
-                          button to begin the upload process.
+  3. Highlight one or more files to import and click the Open (or other, similar)
+  button to begin the upload process.
 
-                          You see the file added to an upload list, as shown in Figure 6-13. The file isn’t
-                          part of the repository yet — you’ve simply selected it for upload.
+  You see the file added to an upload list, as shown in Figure 6-13. The file isn’t
+  part of the repository yet — you’ve simply selected it for upload.
 
-                     4. Click Upload.
-                          Notebook places the file in the repository so that you can begin using it.
-
-
-
-                     Understanding the datasets
-                     used in this book
-                     This book uses a number of datasets, all of which appear in the Scikit-learn
-                     library. These datasets demonstrate various ways in which you can interact with
+  4. Click Upload.
+  Notebook places the file in the repository so that you can begin using it.
 
 
-106       PART 2 Preparing Your Learning Tools
+
+  Understanding the datasets
+  used in this book
+  This book uses a number of datasets, all of which appear in the Scikit-learn
+  library. These datasets demonstrate various ways in which you can interact with
+
+
+106  PART 2 Preparing Your Learning Tools

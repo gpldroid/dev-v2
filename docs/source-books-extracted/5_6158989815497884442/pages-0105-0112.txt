@@ -1,5 +1,5 @@
 [PAGE 105]
-that the libraries are accessible when you need them. Fortunately, going through
+tha  he libraries are accessible when you need them. Fortunately, going through
 the required work is not necessary because a number of Python machine learning
 products are available for you to use. These products provide everything needed to
 get started with machine learning projects.
@@ -14,7 +14,7 @@ need to tweak the code to use another package, and the screens will look differe
 if you use Anaconda on some other platform.
 
 Windows 10 presents some serious installation issues when working with Python.
-You can read about these issues on my blog at http://blog.johnmuellerbooks.
+You can read abou  hese issues on my blog at http://blog.johnmuellerbooks.
 com/2015/10/30/python-and-windows-10/. Given that so many readers of my
 other Python books have sent feedback saying that Windows 10 doesn’t provide a
 good environment, it’s hard to recommend Windows 10 as a Python platform for
@@ -33,7 +33,7 @@ you can choose your platform and the installer for that platform. Anaconda
 
 
  »» Windows 32-bit and 64-bit (the installer may offer you only the 64-bit or 32-bit
-     version, depending on which version of Windows it detects)
+  version, depending on which version of Windows it detects)
 
  »» Linux 32-bit and 64-bit
  »» Mac OS X 64-bit
@@ -46,330 +46,323 @@ Linux, you rely on the bash utility.
 
 
 
-                                CHAPTER 6 Installing a Python Distribution             91
-
+  CHAPTER 6 Installing a Python Distribution  91
 
 [PAGE 106]
-               You can obtain Anaconda with older versions of Python. If you want to use an
-               older version of Python, click the installer archive link near the bottom of the
-               page. You should use an older version of Python only when you have a pressing
-               need to do so.
+You can obtain Anaconda with older versions of Python. If you wan  o use an
+  older version of Python, click the installer archive link near the bottom of the
+  page. You should use an older version of Python only when you have a pressing
+  need to do so.
 
-               The Miniconda installer can potentially save time by limiting the number of
-               ­features you install. However, trying to figure out precisely which packages you do
-                need is an error-prone and time-consuming process. In general, you want to per-
-                form a full installation to ensure that you have everything needed for your proj-
-                ects. Even a full install doesn’t require much time or effort to download and install
-                on most systems.
+  The Miniconda installer can potentially save time by limiting the number of
+  ­features you install. However, trying to figure out precisely which packages you do
+  need is an error-prone and time-consuming process. In general, you wan  o per-
+  form a full installation to ensure that you have everything needed for your proj-
+  ects. Even a full install doesn’t require much time or effor  o download and install
+  on most systems.
 
-               The free product is all you need for this book. However, when you look on the site,
-               you see that many other add-on products are available. These products can
-               help you create robust applications. For example, when you add Accelerate to the
-               mix, you obtain the capability to perform multicore and GPU-enabled operations.
-               The use of these add-on products is outside the scope of this book, but the Ana-
-               conda site provides details on using them.
-
-
-
-               Getting Enthought Canopy Express
-               Enthought Canopy Express is a free product for producing both technical and
-               ­scientific applications using Python. You can obtain it at https://www.enthought.
-               com/canopy-express/. Click Download Free on the main page to see a listing of
-               the versions that you can download. Only Canopy Express is free; the full Canopy
-               product comes at a cost. However, you can use Canopy Express to work with the
-               examples in this book. Canopy Express supports the following platforms:
-
-
-                »» Windows 32-bit and 64-bit
-                »» Linux 32-bit and 64-bit
-                »» Mac OS X 32-bit and 64-bit
-               Choose the platform and version you want to download. When you click Download
-               Canopy Express, you see an optional form for providing information about your-
-               self. The download starts automatically, even if you don’t provide personal infor-
-               mation to the company.
-
-               One of the advantages of Canopy Express is that Enthought is heavily involved in
-               providing support for both students and teachers. People also can take classes,
-               including online classes, that teach the use of Canopy Express in various ways (see
-               https://training.enthought.com/courses).
+  The free product is all you need for this book. However, when you look on the site,
+  you see that many other add-on products are available. These products can
+  help you create robust applications. For example, when you add Accelerate to the
+  mix, you obtain the capability to perform multicore and GPU-enabled operations.
+  The use of these add-on products is outside the scope of this book, bu  he Ana-
+  conda site provides details on using them.
 
 
 
+  Getting Enthought Canopy Express
+  Enthought Canopy Express is a free product for producing both technical and
+  ­scientific applications using Python. You can obtain it at https://www.enthought.
+  com/canopy-express/. Click Download Free on the main page to see a listing of
+  he versions that you can download. Only Canopy Express is free; the full Canopy
+  product comes at a cost. However, you can use Canopy Express to work with the
+  examples in this book. Canopy Express supports the following platforms:
 
-92   PART 2 Preparing Your Learning Tools
 
+  »» Windows 32-bit and 64-bit
+  »» Linux 32-bit and 64-bit
+  »» Mac OS X 32-bit and 64-bit
+  Choose the platform and version you wan  o download. When you click Download
+  Canopy Express, you see an optional form for providing information about your-
+  self. The download starts automatically, even if you don’t provide personal infor-
+  mation to the company.
+
+  One of the advantages of Canopy Express is that Enthought is heavily involved in
+  providing support for both students and teachers. People also can take classes,
+  including online classes, tha  each the use of Canopy Express in various ways (see
+  https://training.enthought.com/courses).
+
+
+
+
+92  PART 2 Preparing Your Learning Tools
 
 [PAGE 107]
-       Also offered is live classroom training designed specifically for the data scientist;
-       read about this training at https://www.enthought.com/services/training/
-       data-science. Taking the data science classes won’t teach you the details of
-       working through machine learning problems, but they help you understand how
-       to work with big data, which is a part of working through machine learning prob-
-       lems. In short, knowing data science gives you a boost in using Python for machine
-       learning, but it doesn’t completely remove the learning curve.
+Also offered is live classroom training designed specifically for the data scientist;
+  read abou  his training at https://www.enthought.com/services/training/
+  data-science. Taking the data science classes won’  each you the details of
+  working through machine learning problems, bu  hey help you understand how
+  o work with big data, which is a part of working through machine learning prob-
+  lems. In short, knowing data science gives you a boost in using Python for machine
+  learning, but it doesn’t completely remove the learning curve.
 
 
 
-       Getting pythonxy
-       The pythonxy Integrated Development Environment (IDE) is a community project
-       hosted on Google at http://python-xy.github.io/. It’s a Windows-only prod-
-       uct, so you can’t easily use it for cross-platform needs. (In fact, it supports only
-       Windows Vista, Windows 7, and Windows 8.) However, it does come with a full set
-       of libraries, and you can easily use it for this book if you want.
+  Getting pythonxy
+  The pythonxy Integrated Development Environment (IDE) is a community project
+  hosted on Google at http://python-xy.github.io/. It’s a Windows-only prod-
+  uct, so you can’t easily use it for cross-platform needs. (In fact, it supports only
+  Windows Vista, Windows 7, and Windows 8.) However, it does come with a full set
+  of libraries, and you can easily use it for this book if you want.
 
-        Because pythonxy uses the GNU General Public License (GPL) v3 (see http://www.
-        gnu.org/licenses/gpl.html), you have no add-ons, training, or other paid
-       ­features to worry about. No one will come calling at your door hoping to sell you
-        something. In addition, you have access to all the source code for pythonxy, so you
-        can make modifications if you want.
+  Because pythonxy uses the GNU General Public License (GPL) v3 (see http://www.
+  gnu.org/licenses/gpl.html), you have no add-ons, training, or other paid
+  ­features to worry about. No one will come calling at your door hoping to sell you
+  something. In addition, you have access to all the source code for pythonxy, so you
+  can make modifications if you want.
 
 
 
-       Getting WinPython
-       The name tells you that WinPython is a Windows-only product that you can find
-       at http://winpython.sourceforge.net/. This product is actually a spin-off of
-       pythonxy and isn’t meant to replace it. Quite the contrary: WinPython is simply a
-       more flexible way to work with pythonxy. You can read about the motivation for
-       creating WinPython at http://sourceforge.net/p/winpython/wiki/Roadmap/.
+  Getting WinPython
+  The name tells you that WinPython is a Windows-only produc  hat you can find
+  at http://winpython.sourceforge.net/. This product is actually a spin-off of
+  pythonxy and isn’t mean  o replace it. Quite the contrary: WinPython is simply a
+  more flexible way to work with pythonxy. You can read abou  he motivation for
+  creating WinPython at http://sourceforge.net/p/winpython/wiki/Roadmap/.
 
-       The bottom line for this product is that you gain flexibility at the cost of friendli-
-       ness and a little platform integration. However, for developers who need to main-
-       tain multiple versions of an IDE, WinPython may make a significant difference.
-       When using WinPython with this book, make sure to pay particular attention to
-       configuration issues or you’ll find that even the downloadable code has little
-       chance of working.
+  The bottom line for this product is that you gain flexibility a  he cost of friendli-
+  ness and a little platform integration. However, for developers who need to main-
+  ain multiple versions of an IDE, WinPython may make a significant difference.
+  When using WinPython with this book, make sure to pay particular attention to
+  configuration issues or you’ll find that even the downloadable code has little
+  chance of working.
 
 
 
 
 Installing Python on Linux
-       You use the command line to install Anaconda on Linux — there is no graphical
-       installation option. Before you can perform the install, you must download a copy
-       of the Linux software from the Continuum Analytics site. You can find the required
+  You use the command line to install Anaconda on Linux — there is no graphical
+  installation option. Before you can perform the install, you must download a copy
+  of the Linux software from the Continuum Analytics site. You can find the required
 
-                                      CHAPTER 6 Installing a Python Distribution         93
-
+  CHAPTER 6 Installing a Python Distribution  93
 
 [PAGE 108]
-               download information in the “Getting Continuum Analytics Anaconda” section,
-               earlier in this chapter. The following procedure should work fine on any Linux
-               system, whether you use the 32-bit or 64-bit version of Anaconda:
+download information in the “Getting Continuum Analytics Anaconda” section,
+  earlier in this chapter. The following procedure should work fine on any Linux
+  system, whether you use the 32-bit or 64-bit version of Anaconda:
 
-               1. Open a copy of Terminal.
-                    The Terminal window appears.
+  1. Open a copy of Terminal.
+  The Terminal window appears.
 
-               2. Change directories to the downloaded copy of Anaconda on your system.
-                    The name of this file varies, but normally it appears as Anaconda2-2.
-                    4.1-Linux-x86.sh for 32-bit systems and Anaconda2-2.4.1-Linux-x86_64.
-                    sh for 64-bit systems. The version number is embedded as part of the filename.
-                    In this case, the filename refers to version 2.4.1, which is the version used for
-                    this book. If you use some other version, you may experience problems with
-                    the source code and need to make adjustments when working with it.
+  2. Change directories to the downloaded copy of Anaconda on your system.
+  The name of this file varies, but normally it appears as Anaconda2-2.
+  4.1-Linux-x86.sh for 32-bit systems and Anaconda2-2.4.1-Linux-x86_64.
+  sh for 64-bit systems. The version number is embedded as part of the filename.
+  In this case, the filename refers to version 2.4.1, which is the version used for
+  his book. If you use some other version, you may experience problems with
+  he source code and need to make adjustments when working with it.
 
-               3. Type bash Anaconda2-2.4.1-Linux-x86.sh (for the 32-bit version) or
-                    Anaconda2-2.4.1-Linux-x86_64.sh (for the 64-bit version) and press Enter.
+  3. Type bash Anaconda2-2.4.1-Linux-x86.sh (for the 32-bit version) or
+  Anaconda2-2.4.1-Linux-x86_64.sh (for the 64-bit version) and press Enter.
 
-                    An installation wizard starts that asks you to accept the licensing terms for
-                    using Anaconda.
+  An installation wizard starts that asks you to accep  he licensing terms for
+  using Anaconda.
 
-               4. Read the licensing agreement and accept the terms using the method
-                    required for your version of Linux.
+  4. Read the licensing agreement and accep  he terms using the method
+  required for your version of Linux.
 
-                    The wizard asks you to provide an installation location for Anaconda. The book
-                    assumes that you use the default location of ~/anaconda. If you choose some
-                    other location, you may have to modify some procedures later in the book to
-                    work with your setup.
+  The wizard asks you to provide an installation location for Anaconda. The book
+  assumes that you use the default location of ~/anaconda. If you choose some
+  other location, you may have to modify some procedures later in the book to
+  work with your setup.
 
-               5. Provide an installation location (if necessary) and press Enter (or click Next).
-                    The application extraction process begins. After the extraction is complete, you
-                    see a completion message.
+  5. Provide an installation location (if necessary) and press Enter (or click Next).
+  The application extraction process begins. After the extraction is complete, you
+  see a completion message.
 
-               6. Add the installation path to your PATH statement using the method required
-                    for your version of Linux.
+  6. Add the installation path to your PATH statement using the method required
+  for your version of Linux.
 
-                    You’re ready to begin using Anaconda.
+  You’re ready to begin using Anaconda.
 
 
 
 
 Installing Python on Mac OS X
-               The Mac OS X installation comes in only one form: 64-bit. Before you can perform
-               the install, you must download a copy of the Mac software from the Continuum
-               Analytics site. You can find the required download information in the “Getting
+  The Mac OS X installation comes in only one form: 64-bit. Before you can perform
+  he install, you must download a copy of the Mac software from the Continuum
+  Analytics site. You can find the required download information in the “Getting
 
 
 
 
-94   PART 2 Preparing Your Learning Tools
-
+94  PART 2 Preparing Your Learning Tools
 
 [PAGE 109]
 Continuum Analytics Anaconda” section, earlier in this chapter. The following
 steps help you install Anaconda 64-bit on a Mac system:
 
 1. Locate the downloaded copy of Anaconda on your system.
-     The name of this file varies, but normally it appears as Anaconda2-2.4.
-     1-MacOSX-x86_64.pkg. The version number is embedded as part of the
-     filename. In this case, the filename refers to version 2.4.1, which is the version
-     used for this book. If you use some other version, you may experience
-     problems with the source code and need to make adjustments when working
-     with it.
+  The name of this file varies, but normally it appears as Anaconda2-2.4.
+  1-MacOSX-x86_64.pkg. The version number is embedded as part of the
+  filename. In this case, the filename refers to version 2.4.1, which is the version
+  used for this book. If you use some other version, you may experience
+  problems with the source code and need to make adjustments when working
+  with it.
 
 2. Double-click the installation file.
-     An introduction dialog box appears.
+  An introduction dialog box appears.
 
 3. Click Continue.
-     The wizard asks whether you want to review the Read Me materials. You can
-     read these materials later. For now, you can safely skip the information.
+  The wizard asks whether you wan  o review the Read Me materials. You can
+  read these materials later. For now, you can safely skip the information.
 
 4. Click Continue.
-     The wizard displays a licensing agreement. Be sure to read through the
-     licensing agreement so that you know the terms of usage.
+  The wizard displays a licensing agreement. Be sure to read through the
+  licensing agreement so that you know the terms of usage.
 
 5. Click I Agree if you agree to the licensing agreement.
-     The wizard asks you to provide a destination for the installation. The destina-
-     tion controls whether the installation is for an individual user or a group.
+  The wizard asks you to provide a destination for the installation. The destina-
+  ion controls whether the installation is for an individual user or a group.
 
-     You may see an error message stating that you can’t install Anaconda on the
-     system. The error message occurs because of a bug in the installer and has
-     nothing to do with your system. To get rid of the error message, choose the
-     Install Only for Me option. You can’t install Anaconda for a group of users on a
-     Mac system.
+  You may see an error message stating that you can’t install Anaconda on the
+  system. The error message occurs because of a bug in the installer and has
+  nothing to do with your system. To get rid of the error message, choose the
+  Install Only for Me option. You can’t install Anaconda for a group of users on a
+  Mac system.
 
 6. Click Continue.
-     The installer displays a dialog box containing options for changing the installa-
-     tion type. Click Change Install Location if you want to modify where Anaconda
-     is installed on your system. (The book assumes that you use the default path of
-     ~/anaconda.) Click Customize if you want to modify how the installer works.
-     For example, you can choose not to add Anaconda to your PATH statement.
-     However, the book assumes that you have chosen the default install options,
-     and no good reason exists to change them unless you have another copy of
-     Python 2.7 installed somewhere else.
+  The installer displays a dialog box containing options for changing the installa-
+  ion type. Click Change Install Location if you wan  o modify where Anaconda
+  is installed on your system. (The book assumes that you use the default path of
+  ~/anaconda.) Click Customize if you wan  o modify how the installer works.
+  For example, you can choose no  o add Anaconda to your PATH statement.
+  However, the book assumes that you have chosen the default install options,
+  and no good reason exists to change them unless you have another copy of
+  Python 2.7 installed somewhere else.
 
 
 
 
-                                 CHAPTER 6 Installing a Python Distribution               95
-
+  CHAPTER 6 Installing a Python Distribution  95
 
 [PAGE 110]
-               7. Click Install.
-                    The installation begins. A progress bar tells you how the installation process is
-                    progressing. When the installation is complete, you see a completion dialog box.
+7. Click Install.
+  The installation begins. A progress bar tells you how the installation process is
+  progressing. When the installation is complete, you see a completion dialog box.
 
-               8. Click Continue.
-                    You’re ready to begin using Anaconda.
+  8. Click Continue.
+  You’re ready to begin using Anaconda.
 
-               Continuum also provides a command-line version of the Mac OS X installation.
-               This file has a filename of Anaconda2-2.4.1-MacOSX-x86_64.sh, and you use the
-               bash utility to install it in the same way that you do on any Linux system. How-
-               ever, installing Anaconda from the command line gives you no advantage unless
-               you need to perform it as part of an automated setup. Using the GUI version, as
-               described in this section, is much easier.
+  Continuum also provides a command-line version of the Mac OS X installation.
+  This file has a filename of Anaconda2-2.4.1-MacOSX-x86_64.sh, and you use the
+  bash utility to install it in the same way that you do on any Linux system. How-
+  ever, installing Anaconda from the command line gives you no advantage unless
+  you need to perform it as part of an automated setup. Using the GUI version, as
+  described in this section, is much easier.
 
 
 
 
 Installing Python on Windows
-               Anaconda comes with a graphical installation application for Windows, so getting
-               a good install means using a wizard, as you would for any other installation. Of
-               course, you need a copy of the installation file before you begin, and you can find
-               the required download information in the “Getting Continuum Analytics Ana-
-               conda” section, earlier in this chapter. The following procedure should work fine
-               on any Windows system, whether you use the 32-bit or the 64-bit version of
-               Anaconda:
+  Anaconda comes with a graphical installation application for Windows, so getting
+  a good install means using a wizard, as you would for any other installation. Of
+  course, you need a copy of the installation file before you begin, and you can find
+  he required download information in the “Getting Continuum Analytics Ana-
+  conda” section, earlier in this chapter. The following procedure should work fine
+  on any Windows system, whether you use the 32-bit or the 64-bit version of
+  Anaconda:
 
-               1. Locate the downloaded copy of Anaconda on your system.
-                    The name of this file varies, but normally it appears as Anaconda2-2.4.
-                    1-Windows-x86.exe for 32-bit systems and Anaconda2-2.4.1-Windows-x86_64.
-                    exe for 64-bit systems. The version number is embedded as part of the filename. In
-                    this case, the filename refers to version 2.4.1, which is the version used for this book.
-                    If you use some other version, you may experience problems with the source code
-                    and need to make adjustments when working with it.
+  1. Locate the downloaded copy of Anaconda on your system.
+  The name of this file varies, but normally it appears as Anaconda2-2.4.
+  1-Windows-x86.exe for 32-bit systems and Anaconda2-2.4.1-Windows-x86_64.
+  exe for 64-bit systems. The version number is embedded as part of the filename. In
+  his case, the filename refers to version 2.4.1, which is the version used for this book.
+  If you use some other version, you may experience problems with the source code
+  and need to make adjustments when working with it.
 
-               2. Double-click the installation file.
-                    (You may see an Open File – Security Warning dialog box that asks whether
-                    you want to run this file. Click Run if you see this dialog box pop up.) You see
-                    an Anaconda 2.4.1 Setup dialog box similar to the one shown in Figure 6-1. The
-                    exact dialog box that you see depends on which version of the Anaconda
-                    installation program you download. If you have a 64-bit operating system,
-                    using the 64-bit version of Anaconda is always best so that you obtain the best
-                    possible performance. This first dialog box tells you when you have the 64-bit
-                    version of the product.
-
-
+  2. Double-click the installation file.
+  (You may see an Open File – Security Warning dialog box that asks whether
+  you wan  o run this file. Click Run if you see this dialog box pop up.) You see
+  an Anaconda 2.4.1 Setup dialog box similar to the one shown in Figure 6-1. The
+  exact dialog box that you see depends on which version of the Anaconda
+  installation program you download. If you have a 64-bit operating system,
+  using the 64-bit version of Anaconda is always best so that you obtain the best
+  possible performance. This first dialog box tells you when you have the 64-bit
+  version of the product.
 
 
-96   PART 2 Preparing Your Learning Tools
 
+
+96  PART 2 Preparing Your Learning Tools
 
 [PAGE 111]
-       FIGURE 6-1:
-         The setup
+FIGURE 6-1:
+  The setup
 process begins by
-        telling you
+  elling you
 whether you have
 the 64-bit version.
 
 
 
-                      3. Click Next.
-                           The wizard displays a licensing agreement. Be sure to read through the
-                           licensing agreement so that you know the terms of usage.
+  3. Click Next.
+  The wizard displays a licensing agreement. Be sure to read through the
+  licensing agreement so that you know the terms of usage.
 
-                      4. Click I Agree if you agree to the licensing agreement.
-                           You’re asked what sort of installation type to perform, as shown in Figure 6-2.
-                           In most cases, you want to install the product just for yourself. The exception is
-                           if you have multiple people using your system and they all need access to
-                           Anaconda.
-
-
-
-
-       FIGURE 6-2:
-   Tell the wizard
-    how to install
-    Anaconda on
-    your system.
+  4. Click I Agree if you agree to the licensing agreement.
+  You’re asked what sort of installation type to perform, as shown in Figure 6-2.
+  In most cases, you wan  o install the product just for yourself. The exception is
+  if you have multiple people using your system and they all need access to
+  Anaconda.
 
 
 
 
-                                                      CHAPTER 6 Installing a Python Distribution                97
+  FIGURE 6-2:
+  Tell the wizard
+  how to install
+  Anaconda on
+  your system.
 
+
+
+
+  CHAPTER 6 Installing a Python Distribution  97
 
 [PAGE 112]
-                      5. Choose one of the installation types and then click Next.
-                           The wizard asks where to install Anaconda on disk, as shown in Figure 6-3. The
-                           book assumes that you use the default location. If you choose some other
-                           location, you may have to modify some procedures later in the book to work
-                           with your setup.
+5. Choose one of the installation types and then click Next.
+  The wizard asks where to install Anaconda on disk, as shown in Figure 6-3. The
+  book assumes that you use the default location. If you choose some other
+  location, you may have to modify some procedures later in the book to work
+  with your setup.
 
 
 
 
-       FIGURE 6-3:
-        Specify an
-       installation
-          location.
+  FIGURE 6-3:
+  Specify an
+  installation
+  location.
 
 
 
-                      6. Choose an installation location (if necessary) and then click Next.
-                           You see the Advanced Installation Options, shown in Figure 6-4. These options
-                           are selected by default, and no good reason exists to change them in most
-                           cases. You might need to change them if Anaconda won’t provide your default
-                           Python 2.7 (or Python 3.5) setup. However, the book assumes that you’ve set
-                           up Anaconda using the default options.
+  6. Choose an installation location (if necessary) and then click Next.
+  You see the Advanced Installation Options, shown in Figure 6-4. These options
+  are selected by default, and no good reason exists to change them in most
+  cases. You might need to change them if Anaconda won’t provide your default
+  Python 2.7 (or Python 3.5) setup. However, the book assumes that you’ve set
+  up Anaconda using the default options.
 
 
 
 
-       FIGURE 6-4:
-     Configure the
-         advanced
-       installation
-          options.
+  FIGURE 6-4:
+  Configure the
+  advanced
+  installation
+  options.
 
 
-98       PART 2 Preparing Your Learning Tools
+98  PART 2 Preparing Your Learning Tools

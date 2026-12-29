@@ -4,41 +4,40 @@ confusion = str(confusion_matrix(yt_dec, solution))
 print (' '*26+ ' '.join(map(str,range(8))))
 print (' '*26+ '-'*22)
 for n, (label, row) in enumerate(
-                    zip(lfw_people.target_names,
-                    confusion.split('\n'))):
-    print ('%s %18s > %s' % (n, label, row))
+  zip(lfw_people.target_names,
+  confusion.split('\n'))):
+  print ('%s %18s > %s' % (n, label, row))
 
-                           0 1 2 3 4 5 6 7
-                           ----------------------
-0        Ariel Sharon > [[ 6 0 1 0 1 0 0 0]
-1        Colin Powell > [ 0 22 0 2 0 0 0 0]
-2     Donald Rumsfeld > [ 0 0 8 2 1 0 0 1]
-3       George W Bush > [ 1 1 2 46 1 0 0 2]
-4   Gerhard Schroeder > [ 0 0 2 1 6 1 0 1]
-5         Hugo Chavez > [ 0 0 0 0 1 5 0 1]
-6   Junichiro Koizumi > [ 0 0 0 0 0 0 6 0]
-7          Tony Blair > [ 0 0 0 1 2 0 0 11]]
-
-
+  0 1 2 3 4 5 6 7
+  ----------------------
+0  Ariel Sharon > [[ 6 0 1 0 1 0 0 0]
+1  Colin Powell > [ 0 22 0 2 0 0 0 0]
+2  Donald Rumsfeld > [ 0 0 8 2 1 0 0 1]
+3  George W Bush > [ 1 1 2 46 1 0 0 2]
+4  Gerhard Schroeder > [ 0 0 2 1 6 1 0 1]
+5  Hugo Chavez > [ 0 0 0 0 1 5 0 1]
+6  Junichiro Koizumi > [ 0 0 0 0 0 0 6 0]
+7  Tony Blair > [ 0 0 0 1 2 0 0 11]]
 
 
-                               CHAPTER 19 Classifying Images   347
 
+
+  CHAPTER 19 Classifying Images  347
 
 [PAGE 362]
 
 
 [PAGE 363]
-                                           IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                           Considering Natural Language
-                                           Processing (NLP)
+  Considering Natural Language
+  Processing (NLP)
 
-                                           Defining how machines can
-                                           understand text
+  Defining how machines can
+  understand text
 
-                                           Performing scoring and classification
-                                           tasks
+  Performing scoring and classification
+  asks
 
 
 
@@ -46,84 +45,82 @@ for n, (label, row) in enumerate(
 Chapter 20
 Scoring Opinions and
 Sentiments
-      M
-                 any people have the idea that somehow computers can understand text.
-                 The fact is that computers don’t even have a way in which to represent
-                 text — it’s all numbers to the computer. This chapter helps you under-
-       stand three phases of working with text to score opinions and sentiments: using
-       Natural Language Processing (NLP) to parse the text; performing the actual task
-       of understanding the text; and then performing scoring and classification tasks to
-       interact with the text meaningfully.
+  M
+  any people have the idea that somehow computers can understand text.
+  The fact is that computers don’t even have a way in which to represent
+  ext — it’s all numbers to the computer. This chapter helps you under-
+  stand three phases of working with tex  o score opinions and sentiments: using
+  Natural Language Processing (NLP) to parse the text; performing the actual task
+  of understanding the text; and then performing scoring and classification tasks to
+  interact with the text meaningfully.
 
 
 
 
 Introducing Natural Language Processing
-       As human beings, understanding language is one our first achievements, and
-       associating words to their meaning seems natural. It’s also automatic to handle
-       discourses that are ambiguous, unclear, or simply have a strong reference to the
-       context of where we live or work (such as dialect, jargon, or terms family or asso-
-       ciates understand). In addition, humans can catch subtle references to feelings
-       and sentiments in text, enabling people to understand polite speech that hides
-       negative feelings and irony. Computers don’t have this ability but can rely on NLP,
-       a field of computer science concerned with language understanding and language
-       generation between a machine and a human being. Since Alan Turing first devised
+  As human beings, understanding language is one our first achievements, and
+  associating words to their meaning seems natural. It’s also automatic to handle
+  discourses that are ambiguous, unclear, or simply have a strong reference to the
+  context of where we live or work (such as dialect, jargon, or terms family or asso-
+  ciates understand). In addition, humans can catch subtle references to feelings
+  and sentiments in text, enabling people to understand polite speech that hides
+  negative feelings and irony. Computers don’t have this ability but can rely on NLP,
+  a field of computer science concerned with language understanding and language
+  generation between a machine and a human being. Since Alan Turing first devised
 
 
 
-                                CHAPTER 20 Scoring Opinions and Sentiments           349
-
+  CHAPTER 20 Scoring Opinions and Sentiments  349
 
 [PAGE 364]
-              the Turing Test in 1950, which aims at spotting an artificial intelligence based on
-              how it communicates with humans (https://en.wikipedia.org/wiki/Turing_
-              test), NLP experts have developed a series of techniques that define the state of
-              the art in computer-human interaction by text.
+he Turing Test in 1950, which aims at spotting an artificial intelligence based on
+  how it communicates with humans (https://en.wikipedia.org/wiki/Turing_
+  est), NLP experts have developed a series of techniques that define the state of
+  he art in computer-human interaction by text.
 
-              A computer powered with NLP can successfully spot spam in your email, tag the
-              part of a conversation that contains a verb or a noun, and spot an entity like the
-              name of a person or a company (called named entity recognition; see https://
-              en.wikipedia.org/wiki/Named-entity_recognition). All these achievements
-              have found application in tasks such as spam filtering, predicting the stock market
-              using news articles, and de-duplicating redundant information in data storage.
+  A computer powered with NLP can successfully spot spam in your email, tag the
+  part of a conversation that contains a verb or a noun, and spot an entity like the
+  name of a person or a company (called named entity recognition; see https://
+  en.wikipedia.org/wiki/Named-entity_recognition). All these achievements
+  have found application in tasks such as spam filtering, predicting the stock market
+  using news articles, and de-duplicating redundant information in data storage.
 
-              Things get more difficult for NLP when translating a text from another language
-              and understanding who the subject is in an ambiguous phrase. For example, con-
-              sider the sentence, “John told Luca he shouldn’t do that again.” In this case, you
-              can’t really tell whether “he” refers to John or Luca. Disambiguating words with
-              many meanings, such as considering whether the word mouse in a phrase refers to
-              an animal or a computer device, can prove difficult. Obviously, the difficulty in all
-              these problems arises because of the context.
+  Things get more difficult for NLP when translating a text from another language
+  and understanding who the subject is in an ambiguous phrase. For example, con-
+  sider the sentence, “John told Luca he shouldn’t do that again.” In this case, you
+  can’t really tell whether “he” refers to John or Luca. Disambiguating words with
+  many meanings, such as considering whether the word mouse in a phrase refers to
+  an animal or a computer device, can prove difficult. Obviously, the difficulty in all
+  hese problems arises because of the context.
 
-              As humans, we can easily resolve ambiguity by examining the text for hints about
-              elements like place and time that express the details of the conversation (such as
-              understanding what happened between John and Luca, or whether the conversation
-              is about a computer when mentioning the mouse). Relying on additional informa-
-              tion for understanding is part of the human experience. This sort of analysis is
-              somewhat difficult for computers. Moreover, if the task requires critical contextual
-              knowledge or demands that the listener resort to common sense and general exper-
-              tise, the task becomes daunting. Simply put, NLP still has a lot of ground to cover
-              in order to discover how to extract meaningful summaries from text effectively or
-              how to complete missing information from text.
+  As humans, we can easily resolve ambiguity by examining the text for hints about
+  elements like place and time that express the details of the conversation (such as
+  understanding what happened between John and Luca, or whether the conversation
+  is about a computer when mentioning the mouse). Relying on additional informa-
+  ion for understanding is part of the human experience. This sort of analysis is
+  somewhat difficult for computers. Moreover, if the task requires critical contextual
+  knowledge or demands tha  he listener resor  o common sense and general exper-
+  ise, the task becomes daunting. Simply put, NLP still has a lot of ground to cover
+  in order to discover how to extract meaningful summaries from text effectively or
+  how to complete missing information from text.
 
 
 
 
 Understanding How Machines Read
-              Before a computer can do anything with text, it must be able to read the text in
-              some manner. Chapter 13 shows how you can prepare data to deal with categorical
-              variables, such as a feature representing a color (for instance, representing
-              whether an example relates to the colors red, green, or blue). Categorical data is a
-              type of short text that you represent using binary variables, that is, variables
-              coded using one or zero values according to whether a certain value is present in
-              the categorical variable. Not surprisingly, you can represent complex text using
-              the same logic.
+  Before a computer can do anything with text, it must be able to read the text in
+  some manner. Chapter 13 shows how you can prepare data to deal with categorical
+  variables, such as a feature representing a color (for instance, representing
+  whether an example relates to the colors red, green, or blue). Categorical data is a
+  ype of shor  ex  hat you represent using binary variables, that is, variables
+  coded using one or zero values according to whether a certain value is present in
+  he categorical variable. Not surprisingly, you can represent complex text using
+  he same logic.
 
 
 
 
-350   PART 5 Applying Learning to Real Problems
-
+350  PART 5 Applying Learning to Real Problems
 
 [PAGE 365]
 Therefore, just as you transform a categorical color variable, having values such
@@ -137,11 +134,11 @@ feature in the dataset. Take a look at an example using Python and its Scikit-le
 package.
 
 The input data is three phrases, text_1, text_2, and text_3, placed in a list, cor-
-pus. A corpus is a set of homogenous documents put together for NLP analysis:
+pus. A corpus is a set of homogenous documents pu  ogether for NLP analysis:
 
-  text_1 = 'The quick brown fox jumps over the lazy dog.'
-  text_2 = 'My dog is quick and can jump over fences.'
-  text_3 = 'Your dog is so lazy that it sleeps all the day.'
+  ext_1 = 'The quick brown fox jumps over the lazy dog.'
+  ext_2 = 'My dog is quick and can jump over fences.'
+  ext_3 = 'Your dog is so lazy that it sleeps all the day.'
   corpus = [text_1, text_2, text_3]
 
 When you need to analyze text using a computer, you load the documents from
@@ -154,18 +151,18 @@ apply analysis as if the list were a corpus of documents.
 Now that you have a corpus, you use a class from the feature_extraction module
 in Scikit-learn, CountVectorizer, which easily transforms texts into BoW like this:
 
-  from sklearn.feature_extraction import text
+  from sklearn.feature_extraction impor  ext
   vectorizer = text.CountVectorizer(binary=True).fit(corpus)
   vectorized_text = vectorizer.transform(corpus)
   print(vectorized_text.todense())
 
   [[0 0 1 0 0 1 0 1 0 0 0 1 1 0 1 1 0 0 0 1 0]
-   [0 1 0 1 0 1 1 0 1 0 1 0 0 1 1 1 0 0 0 0 0]
-   [1 0 0 0 1 1 0 0 1 1 0 0 1 0 0 0 1 1 1 1 1]]
+  [0 1 0 1 0 1 1 0 1 0 1 0 0 1 1 1 0 0 0 0 0]
+  [1 0 0 0 1 1 0 0 1 1 0 0 1 0 0 0 1 1 1 1 1]]
 
 The CountVectorizer class learns the corpus content using the fit method and
 then turns it (using the transform method) into a list of lists. As discussed in
-Chapter 9, a list of lists is nothing more than a matrix in disguise, so what the
+Chapter 9, a list of lists is nothing more than a matrix in disguise, so wha  he
 class returns is actually a matrix made of three rows (the three documents, in the
 same order as the corpus) and 21 columns representing the content.
 
@@ -173,62 +170,60 @@ The BoW representation turns words into the column features of a document
 matrix, and these features have a nonzero value when present in the processed text.
 
 
-                          CHAPTER 20 Scoring Opinions and Sentiments            351
-
+  CHAPTER 20 Scoring Opinions and Sentiments  351
 
 [PAGE 366]
-               For instance, consider the word dog. The following code shows its representation in
-               the BoW:
+For instance, consider the word dog. The following code shows its representation in
+  he BoW:
 
-                 print(vectorizer.vocabulary_)
+  print(vectorizer.vocabulary_)
 
-                 {'day': 4, 'jumps': 11, 'that': 18, 'the': 19, 'is': 8,
-                  'fences': 6, 'lazy': 12, 'and': 1, 'quick': 15, 'my': 13,
-                  'can': 3, 'it': 9, 'so': 17, 'all': 0, 'brown': 2,
-                  'dog': 5, 'jump': 10, 'over': 14, 'sleeps': 16,
-                  'your': 20, 'fox': 7}
+  {'day': 4, 'jumps': 11, 'that': 18, 'the': 19, 'is': 8,
+  'fences': 6, 'lazy': 12, 'and': 1, 'quick': 15, 'my': 13,
+  'can': 3, 'it': 9, 'so': 17, 'all': 0, 'brown': 2,
+  'dog': 5, 'jump': 10, 'over': 14, 'sleeps': 16,
+  'your': 20, 'fox': 7}
 
-               Asking the CountVectorizer to print the vocabulary learned from text reports
-               that it associates dog with the number five, which means that dog is the fifth ele-
-               ment in the BoW representations. In fact, in the obtained BoW, the fifth element
-               of each document list always has a value of 1 because dog is the only word present
-               in all the tree documents.
+  Asking the CountVectorizer to prin  he vocabulary learned from text reports
+  hat it associates dog with the number five, which means that dog is the fifth ele-
+  ment in the BoW representations. In fact, in the obtained BoW, the fifth element
+  of each document list always has a value of 1 because dog is the only word present
+  in all the tree documents.
 
-               Storing documents in a document matrix form can be memory intensive because
-               you must represent each document as a vector of the same length as the dictionary
-               that created it. The dictionary in this example is quite limited, but when you use a
-               larger corpus, you discover that a dictionary of the English language contains well
-               over a million terms. The solution is to use sparse matrices. A sparse matrix is a
-               way to store a matrix in your computer’s memory without having zero values
-               occupying memory space. You can read more about sparse matrices here: https://
-               en.wikipedia.org/wiki/Sparse_matrix.
-
-
-
-               Processing and enhancing text
-               Marking whether a word is present or not in a text is indeed a good start, but
-               sometimes it is not enough. The BoW model has its own limits. As if you were put-
-               ting stuff randomly into a bag, in a BoW, words lose their order relationship with
-               each other. For instance, in the phrase My dog is quick and can jump over fences, you
-               know that quick refers to dog because it is glued to it by the form is of the verb to
-               be. In a BoW, however, everything is mixed and some internal references are lost.
-               Further processing can help prevent such. The following sections discuss how to
-               process and enhance text.
+  Storing documents in a document matrix form can be memory intensive because
+  you must represent each document as a vector of the same length as the dictionary
+  hat created it. The dictionary in this example is quite limited, but when you use a
+  larger corpus, you discover that a dictionary of the English language contains well
+  over a million terms. The solution is to use sparse matrices. A sparse matrix is a
+  way to store a matrix in your computer’s memory without having zero values
+  occupying memory space. You can read more about sparse matrices here: https://
+  en.wikipedia.org/wiki/Sparse_matrix.
 
 
-               Considering basic processing tasks
-               Instead of marking the presence or absence of an element of the phrase (techni-
-               cally called a token), you can instead count how many times it occurs, as shown in
-               the following code:
 
-                 text_4 = 'A black dog just passed by but my dog is brown.'
-                 corpus.append(text_4)
+  Processing and enhancing text
+  Marking whether a word is present or not in a text is indeed a good start, but
+  sometimes it is not enough. The BoW model has its own limits. As if you were put-
+  ing stuff randomly into a bag, in a BoW, words lose their order relationship with
+  each other. For instance, in the phrase My dog is quick and can jump over fences, you
+  know that quick refers to dog because it is glued to it by the form is of the verb to
+  be. In a BoW, however, everything is mixed and some internal references are lost.
+  Further processing can help prevent such. The following sections discuss how to
+  process and enhance text.
 
-352   PART 5 Applying Learning to Real Problems
 
+  Considering basic processing tasks
+  Instead of marking the presence or absence of an element of the phrase (techni-
+  cally called a token), you can instead count how many times it occurs, as shown in
+  he following code:
+
+  ext_4 = 'A black dog just passed by but my dog is brown.'
+  corpus.append(text_4)
+
+352  PART 5 Applying Learning to Real Problems
 
 [PAGE 367]
-  vectorizer = text.CountVectorizer().fit(corpus)
+vectorizer = text.CountVectorizer().fit(corpus)
   vectorized_text = vectorizer.transform(corpus)
   print(vectorized_text.todense()[-1])
 
@@ -241,7 +236,7 @@ resulting vector for the last inserted document clearly shows a 2 value in the n
 position, thus the vectorizer counts the word dog twice.
 
 Counting tokens helps make important words stand out. Yet, it’s easy to repeat
-phrase elements, such as articles, that aren’t important to the meaning of the
+phrase elements, such as articles, that aren’t importan  o the meaning of the
 expression. In the next section, you discover how to exclude less important ele-
 ments, but for the time being, the example underweights them using the term
 frequency-inverse document frequency (TF-IDF) transformation.
@@ -256,10 +251,10 @@ which the token appears. Using this technique, the vectorizer deems a word less
  ing it an important classification term.
 
 You commonly apply a number of transformations when applying TF-IDF, with
-the most important transformation normalizing the text length. Clearly, a longer
+the most importan  ransformation normalizing the text length. Clearly, a longer
 text has more chances to have more words that are distinctive when compared to
-a shorter text. For example, when the word fox appears in a short text, it can be
-relevant to the meaning of that expression because fox stands out among few
+a shorter text. For example, when the word fox appears in a shor  ext, it can be
+relevan  o the meaning of that expression because fox stands out among few
 other words. However, when the word fox appears once in a long text, its presence
 might not matter much because it’s a single word among many others. For this
 reason, the transformation divides the total tokens by the count of each token for
@@ -270,60 +265,59 @@ each phrase. Treating a phrase like this turns token counting into a token
  ­example using a combination of normalization and TF-IDF.
 
   TfidF = text.TfidfTransformer(norm='l1')
-  tfidf = TfidF.fit_transform(vectorized_text)
+  fidf = TfidF.fit_transform(vectorized_text)
 
   phrase = 3 # choose a number from 0 to 3
-  total = 0
+  otal = 0
 
-                          CHAPTER 20 Scoring Opinions and Sentiments           353
-
+  CHAPTER 20 Scoring Opinions and Sentiments  353
 
 [PAGE 368]
-                for word in vectorizer.vocabulary_:
-                    pos = vectorizer.vocabulary_[word]
-                    value = list(tfidf.toarray()[phrase])[pos]
-                    if value !=0:
-                        print ("%10s: %0.3f" % (word, value))
-                        total += value
-                print ('\nSummed values of a phrase: %0.1f' % total)
+for word in vectorizer.vocabulary_:
+  pos = vectorizer.vocabulary_[word]
+  value = list(tfidf.toarray()[phrase])[pos]
+  if value !=0:
+  print ("%10s: %0.3f" % (word, value))
+  otal += value
+  print ('\nSummed values of a phrase: %0.1f' % total)
 
-                         is: 0.077
-                         by: 0.121
-                      brown: 0.095
-                        dog: 0.126
-                       just: 0.121
-                         my: 0.095
-                      black: 0.121
-                     passed: 0.121
-                        but: 0.121
+  is: 0.077
+  by: 0.121
+  brown: 0.095
+  dog: 0.126
+  just: 0.121
+  my: 0.095
+  black: 0.121
+  passed: 0.121
+  but: 0.121
 
-                Summed values of a phrase: 1.0
+  Summed values of a phrase: 1.0
 
-              Using this new TF-IDF model rescales the values of important words and makes
-              them comparable between each text in the corpus. To recover part of the ordering
-              of the text before the BoW transformation, adding n-grams (https://en.
-              wikipedia.org/wiki/N-gram) is also useful. An n-gram is a continuous sequence
-              of tokens in the text that you use as a single token in the BoW representation. For
-              instance, in the phrase The quick brown fox jumps over the lazy dog, a bigram — that
-              is, a sequence of two tokens — transforms brown fox and lazy dog into single
-              tokens. A trigram may create a single token from quick brown fox. An n-gram is a
-              powerful tool, but it has a drawback because it doesn’t know which combinations
-              are important to the meaning of a phrase. N-grams create all the contiguous
-              sequences of size N. The TF-IDF model can underweight the less useful n-grams,
-              but only projects like Google’s NGram viewer (you learn more about this viewer
-              later in the chapter) can tell you which n-grams are useful in NLP with any
-              ­certainty. The following example uses CountVectorizer to model n-grams in the
-              range of (2, 2), that is, bigrams.
+  Using this new TF-IDF model rescales the values of important words and makes
+  hem comparable between each text in the corpus. To recover part of the ordering
+  of the text before the BoW transformation, adding n-grams (https://en.
+  wikipedia.org/wiki/N-gram) is also useful. An n-gram is a continuous sequence
+  of tokens in the tex  hat you use as a single token in the BoW representation. For
+  instance, in the phrase The quick brown fox jumps over the lazy dog, a bigram — that
+  is, a sequence of two tokens — transforms brown fox and lazy dog into single
+  okens. A trigram may create a single token from quick brown fox. An n-gram is a
+  powerful tool, but it has a drawback because it doesn’t know which combinations
+  are importan  o the meaning of a phrase. N-grams create all the contiguous
+  sequences of size N. The TF-IDF model can underweigh  he less useful n-grams,
+  but only projects like Google’s NGram viewer (you learn more abou  his viewer
+  later in the chapter) can tell you which n-grams are useful in NLP with any
+  ­certainty. The following example uses CountVectorizer to model n-grams in the
+  range of (2, 2), that is, bigrams.
 
-                bigrams = text.CountVectorizer(ngram_range=(2,2))
-                print (bigrams.fit(corpus).vocabulary_)
+  bigrams = text.CountVectorizer(ngram_range=(2,2))
+  print (bigrams.fit(corpus).vocabulary_)
 
-                {'can jump': 6, 'by but': 5, 'over the': 21,
-                 'it sleeps': 13, 'your dog': 31, 'the quick': 30,
-                 'and can': 1, 'so lazy': 26, 'is so': 12, 'dog is': 7,
-                 'quick brown': 24, 'lazy dog': 17, 'fox jumps': 9,
-                 'is brown': 10, 'my dog': 19, 'passed by': 22,
-                 'lazy that': 18, 'black dog': 2, 'brown fox': 3,
-                 'that it': 27, 'quick and': 23, 'the day': 28,
+  {'can jump': 6, 'by but': 5, 'over the': 21,
+  'it sleeps': 13, 'your dog': 31, 'the quick': 30,
+  'and can': 1, 'so lazy': 26, 'is so': 12, 'dog is': 7,
+  'quick brown': 24, 'lazy dog': 17, 'fox jumps': 9,
+  'is brown': 10, 'my dog': 19, 'passed by': 22,
+  'lazy that': 18, 'black dog': 2, 'brown fox': 3,
+  'that it': 27, 'quick and': 23, 'the day': 28,
 
-354   PART 5 Applying Learning to Real Problems
+354  PART 5 Applying Learning to Real Problems

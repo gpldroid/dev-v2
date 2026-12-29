@@ -1,5 +1,5 @@
 [PAGE 329]
-314                CHAPTER 10. DISTANCE AND NETWORK METHODS
+314  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
@@ -10,34 +10,33 @@ using k-NN. Compare k = 3 (left) and k = 10 (right) with k = 1 in Figure 10.3.
 
 
 on height and weight. Generally speaking, women are shorter and lighter than
-men, but there are many exceptions, particularly near the decision boundary. As
+men, bu  here are many exceptions, particularly near the decision boundary. As
 shown in Figure 10.4, increasing k tends to produce larger regions with smoother
 boundaries, representing more robust decisions. However, the larger we make
 k, the more generic our decisions are. Choosing k = n is simply another name
-for the majority classifier, where we assign each point the most common label
+for the majority classifier, where we assign each poin  he most common label
 regardless of its individual features.
-    The right way to set k is to assign a fraction of labeled training examples as
+  The right way to set k is to assign a fraction of labeled training examples as
 an evaluation set, and then experiment with different values of the parameter
 k to see where the best performance is achieved. These evaluation values can
 then be thrown back into the training/target set, once k has been selected.
-    For a binary classification problem, we want k to be an odd number, so the
-decision never comes out to be a tie. Generally speaking, the difference between
+  For a binary classification problem, we want k to be an odd number, so the
+decision never comes ou  o be a tie. Generally speaking, the difference between
 the number of positive and negative votes can be interpreted as a measure of
 our confidence in the decision.
-    There are potential asymmetries concerning geometric nearest neighbors.
+  There are potential asymmetries concerning geometric nearest neighbors.
 Every point has a nearest neighbor, but for outlier points these nearest neighbors
 may not be particular close. These outlier points in fact can have an outsized
 role in classification, defining the nearest neighbor to a huge volume of feature
 space. However, if you picked your training examples properly this should be
 largely uninhabited territory, a region in feature space where points rarely occur.
-    The idea of nearest neighbor classification can be generalized to function
+  The idea of nearest neighbor classification can be generalized to function
 interpolation, by averaging the values of the k nearest points. This is presumably
 done by real-estate websites like www.zillow.com, to predict housing prices from
 nearest neighbors. Such averaging schemes can be generalized by non-uniform
 
-
 [PAGE 330]
-10.2. NEAREST NEIGHBOR CLASSIFICATION                                         315
+10.2. NEAREST NEIGHBOR CLASSIFICATION  315
 
 
 
@@ -48,135 +47,132 @@ grams (left) and kd-trees (right).
 weights, valuing points differently according to distance rank or magnitude.
 Similar ideas work for all classification methods.
 
-10.2.3     Finding Nearest Neighbors
+10.2.3  Finding Nearest Neighbors
 Perhaps the biggest limitation of nearest neighbor classification methods is their
 runtime cost. Comparing a query point q in d dimensions against n such training
 points is most obviously done by performing n explicit distance comparisons, at
 a cost of O(nd). With thousands or even millions of training points available,
 this search can introduce a notable lag into any classification system.
-    One approach to speeding up the search involves the use of geometric data
+  One approach to speeding up the search involves the use of geometric data
 structures. Popular choices include:
-   • Voronoi diagrams: For a set of target points, we would like to partition
-     the space around them into cells such that each cell contains exactly one
-     target point. Further, we want each cell’s target point to be the nearest
-     target neighbor for all locations in the cell. Such a partition is called a
-     Voronoi diagram, and is illustrated in Figure 10.5 (left).
-     The boundaries of Voronoi diagrams are defined by the perpendicular
-     bisectors between pairs of points (a, b). Each bisector cuts the space in
-     half: one half containing a and the other containing b, such that all points
-     on a’s half are closer to a than b, and visa versa.
-     Voronoi diagrams are a wonderful tool for thinking about data, and have
-     many nice properties. Efficient algorithms for building them and searching
-     them exist, particularly in two dimensions. However, these procedures
-     rapidly become more complex as the dimensionality increases, making
-     them generally impractical beyond two or three dimensions.
-   • Grid indexes: We can carve up space into d-dimensional boxes, by divid-
-     ing the range of each dimension into r intervals or buckets. For example,
-
+  • Voronoi diagrams: For a set of target points, we would like to partition
+  he space around them into cells such that each cell contains exactly one
+  arget point. Further, we want each cell’s target poin  o be the nearest
+  arget neighbor for all locations in the cell. Such a partition is called a
+  Voronoi diagram, and is illustrated in Figure 10.5 (left).
+  The boundaries of Voronoi diagrams are defined by the perpendicular
+  bisectors between pairs of points (a, b). Each bisector cuts the space in
+  half: one half containing a and the other containing b, such that all points
+  on a’s half are closer to a than b, and visa versa.
+  Voronoi diagrams are a wonderful tool for thinking about data, and have
+  many nice properties. Efficient algorithms for building them and searching
+  hem exist, particularly in two dimensions. However, these procedures
+  rapidly become more complex as the dimensionality increases, making
+  hem generally impractical beyond two or three dimensions.
+  • Grid indexes: We can carve up space into d-dimensional boxes, by divid-
+  ing the range of each dimension into r intervals or buckets. For example,
 
 [PAGE 331]
-316                  CHAPTER 10. DISTANCE AND NETWORK METHODS
+316  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
-                 4
+  4
 
 
-                 3
+  3
 
 
-                 2
+  2
 
 
-                 1
+  1
 
 
-                 0
+  0
 
-                        0       1        2       3       4       5
+  0  1  2  3  4  5
 
 Figure 10.6: A grid index data structure provides fast access to nearest neighbors
 when the points are uniformly distributed, but can be inefficient when points in
 certain regions are densely clustered.
 
 
-        consider a two-dimensional space where each axis was a probability, thus
-        ranging from 0 to 1. This range can be divided into r equal-sized intervals,
-        such that the ith interval ranges between [(i − 1)/r, i/r].
-        These intervals define a regular grid over the space, so we can associate
-        each of the training points with the grid cell where it belongs. Search now
-        becomes the problem of identifying the right grid cell for point q through
-        array lookup or binary search, and then comparing q against all the points
-        in this cell to identify the nearest neighbor.
-        Such grid indexes can be effective, but there are potential problems. First,
-        the training points might not be uniformly distributed, and many cells
-        might be empties, as in Figure 10.6. Establishing a non-uniform grid might
-        lead to a more balanced arrangement, but makes it harder to quickly find
-        the cell containing q. But there is also no guarantee that the nearest
-        neighbor of q actually lives within the same cell as q, particularly if q lies
-        very close to the cell’s boundary. This means we must search neighboring
-        cells as well, to ensure we find the absolute nearest neighbor.
+  consider a two-dimensional space where each axis was a probability, thus
+  ranging from 0 to 1. This range can be divided into r equal-sized intervals,
+  such tha  he ith interval ranges between [(i − 1)/r, i/r].
+  These intervals define a regular grid over the space, so we can associate
+  each of the training points with the grid cell where it belongs. Search now
+  becomes the problem of identifying the right grid cell for point q through
+  array lookup or binary search, and then comparing q against all the points
+  in this cell to identify the nearest neighbor.
+  Such grid indexes can be effective, bu  here are potential problems. First,
+  he training points might not be uniformly distributed, and many cells
+  might be empties, as in Figure 10.6. Establishing a non-uniform grid might
+  lead to a more balanced arrangement, but makes it harder to quickly find
+  he cell containing q. Bu  here is also no guarantee tha  he nearest
+  neighbor of q actually lives within the same cell as q, particularly if q lies
+  very close to the cell’s boundary. This means we must search neighboring
+  cells as well, to ensure we find the absolute nearest neighbor.
 
-      • Kd-trees: There are a large class of tree-based data structures which par-
-        tition space using a hierarchy of divisions that facilitates search. Starting
-        from an arbitrary dimension as the root, each node in the kd-tree defines
-        median line/plane that splits the points equally according to that dimen-
-        sion. The construction recurs on each side using a different dimension,
-        and so on until the region defined by a node contains just one training
-        point.
-
+  • Kd-trees: There are a large class of tree-based data structures which par-
+  ition space using a hierarchy of divisions that facilitates search. Starting
+  from an arbitrary dimension as the root, each node in the kd-tree defines
+  median line/plane that splits the points equally according to that dimen-
+  sion. The construction recurs on each side using a different dimension,
+  and so on until the region defined by a node contains just one training
+  point.
 
 [PAGE 332]
-10.2. NEAREST NEIGHBOR CLASSIFICATION                                          317
+10.2. NEAREST NEIGHBOR CLASSIFICATION  317
 
-      This construction hierarchy is ideally suited to support search. Starting
-      at the root, we test whether the query point q is to the left or right of the
-      median line/plane. This identifies which side q lies on, and hence which
-      side of the tree to recur on. The search time is log n, since we split the
-      point set in half with each step down the tree.
-      There are a variety of such space-partition search tree structures avail-
-      able, with one or more likely implemented in your favorite programming
-      language’s function library. Some offer faster search times on problems
-      like nearest neighbor, with perhaps a trade-off of accuracy for speed.
+  This construction hierarchy is ideally suited to support search. Starting
+  a  he root, we test whether the query point q is to the left or right of the
+  median line/plane. This identifies which side q lies on, and hence which
+  side of the tree to recur on. The search time is log n, since we spli  he
+  point set in half with each step down the tree.
+  There are a variety of such space-partition search tree structures avail-
+  able, with one or more likely implemented in your favorite programming
+  language’s function library. Some offer faster search times on problems
+  like nearest neighbor, with perhaps a trade-off of accuracy for speed.
 
-    Although these techniques can indeed speed nearest neighbor search in mod-
+  Although these techniques can indeed speed nearest neighbor search in mod-
 est numbers of dimensions (say 2 ≤ d ≤ 10), they get less effective as the di-
-mensionality increases. The reason is that the number of ways that two points
+mensionality increases. The reason is tha  he number of ways tha  wo points
 can be close to each other increases rapidly with the dimensionality, making
 it harder to cut away regions which have no chance of containing the nearest
 neighbor to q. Deterministic nearest neighbor search eventually reduces to linear
 search, for high-enough dimensionality data.
 
-10.2.4     Locality Sensitive Hashing
+10.2.4  Locality Sensitive Hashing
 To achieve faster running times, we must abandon the idea of finding the exact
-nearest neighbor, and settle for a good guess. We want to batch up nearby
+nearest neighbor, and settle for a good guess. We wan  o batch up nearby
 points into buckets by similarity, and quickly find the most appropriate bucket
 B for our query point q. By only computing the distance between q and the
 points in the bucket, we save search time when |B|  n.
-     This was the basic idea behind the grid index, described in the previous
-section, but the search structures become unwieldy and unbalanced in practice.
+  This was the basic idea behind the grid index, described in the previous
+section, bu  he search structures become unwieldy and unbalanced in practice.
 A better approach is based on hashing.
-     Locality sensitive hashing (LSH) is defined by a hash function h(p) that takes
+  Locality sensitive hashing (LSH) is defined by a hash function h(p) tha  akes
 a point or vector as input and produces a number or code as output such that
 it is likely that h(a) = h(b) if a and b are close to each other, and h(a) 6= h(b)
 if they are far apart.
-     Such locality sensitive hash functions readily serve the same role as the grid
-index, without the fuss. We can simply maintain a table of points bucketed by
+  Such locality sensitive hash functions readily serve the same role as the grid
+index, withou  he fuss. We can simply maintain a table of points bucketed by
 this one-dimensional hash value, and then look up potential matches for query
 point q by searching for h(q).
-     How can we build such locality sensitive hash functions? The idea is easiest
+  How can we build such locality sensitive hash functions? The idea is easiest
 to understand at first when restricting to vectors instead of points. Recall that
 sets of d-dimensional vectors can be thought of as points on the surface of a
 sphere, meaning a circle when d = 2.
-     Let us consider an arbitrary line l1 through the origin of this circle, which
+  Let us consider an arbitrary line l1 through the origin of this circle, which
 cuts the circle in half, as in Figure 10.7. Indeed, we can randomly select l1 by
 simply picking a random angle 0 ≤ θ1 < 2π. This angle defines the slope of a
 line passing through the origin O, and together θ1 and O completely specify l1 .
 If randomly chosen, l1 should grossly partition the vectors, putting about half
 of them on the left and the remainder on the right.
 
-
 [PAGE 333]
-318                CHAPTER 10. DISTANCE AND NETWORK METHODS
+318  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
@@ -187,82 +183,80 @@ composed as a sequence of sidedness tests (left or right) for any specific seque
 of lines.
 
 
-    Now add a second random divider l2 , which should share the same properties.
+  Now add a second random divider l2 , which should share the same properties.
 This then partitions all the vectors among four regions, {LL, LR, RL, RR},
 defined by their status relative to these dividers l1 and l2 .
-    The nearest neighbor of any vector v should lie in the same region as v,
-unless we got unlucky and either l1 or l2 separated them. But the probability
+  The nearest neighbor of any vector v should lie in the same region as v,
+unless we got unlucky and either l1 or l2 separated them. Bu  he probability
 p(v1 , v2 ) that both v1 and v2 are on the same side of l depends upon the angle
 between v1 and v2 . Specifically p(v1 , v2 ) = 1 − θ(v1 , v2 )/π.
-    Thus we can compute the exact probability that near neighbors are preserved
+  Thus we can compute the exact probability that near neighbors are preserved
 for n points and m random planes. The pattern of L and R over these m planes
 defines an m-bit locality-sensitive hash code h(v) for any vector v. As we move
 beyond the two planes of our example to longer codes, the expected number of
 points in each bucket drops to n/2m , albeit with an increased risk that one of
 the m planes separates a vector from its true nearest neighbor.
-    Note that this approach can easily be generalized beyond two dimensions.
-Let the hyperplane be defined by its normal vector r, which is perpendicular
+  Note tha  his approach can easily be generalized beyond two dimensions.
+Le  he hyperplane be defined by its normal vector r, which is perpendicular
 in direction to the plane. The sign of s = v · r determines which side a query
-vector v lies on. Recall that the dot product of two orthogonal vectors is 0, so
+vector v lies on. Recall tha  he dot product of two orthogonal vectors is 0, so
 s = 0 if v lies exactly on the separating plane. Further, s is positive if v is above
 this plane, and negative if v is below it. Thus the ith hyperplane contributes
-exactly one bit to the hash code, where hi (q) = 0 iff v · ri ≤ 0.
-    Such functions can be generalized beyond vectors to arbitrary point sets.
+exactly one bi  o the hash code, where hi (q) = 0 iff v · ri ≤ 0.
+  Such functions can be generalized beyond vectors to arbitrary point sets.
 Further, their precision can be improved by building multiple sets of code words
 for each item, involving different sets of random hyperplanes. So long as q
 shares at least one codeword with its true nearest neighbor, we will eventually
 
-
 [PAGE 334]
-10.3. GRAPHS, NETWORKS, AND DISTANCES                                           319
+10.3. GRAPHS, NETWORKS, AND DISTANCES  319
 
 encounter a bucket containing both of these points.
-    Note that LSH has exactly the opposite goal from traditional hash functions
+  Note that LSH has exactly the opposite goal from traditional hash functions
 used for cryptographic applications or to manage hash tables. Traditional hash
 functions seek to ensure that pairs of similar items result in wildly different hash
 values, so we can recognize changes and utilize the full range of the table. In
 contrast, LSH wants similar items to recieve the exact same hash code, so we
 can recognize similarity by collision. With LSH, nearest neighbors belong in the
 same bucket.
-    Locality sensitive hashing has other applications in data science, beyond
+  Locality sensitive hashing has other applications in data science, beyond
 nearest neighbor search. Perhaps the most important is constructing compressed
 feature representations from complicated objects, say video or music streams.
 LSH codes constructed from intervals of these streams define numerical values
 potentially suitable as features for pattern matching or model building.
 
 
-10.3      Graphs, Networks, and Distances
+10.3  Graphs, Networks, and Distances
 A graph G = (V, E) is defined on a set of vertices V , and contains a set of
 edges E of ordered or unordered pairs of vertices from V . In modeling a road
-network, the vertices may represent the cities or junctions, certain pairs of
+network, the vertices may represen  he cities or junctions, certain pairs of
 which are directly connected by roads/edges. In analyzing human interactions,
 the vertices typically represent people, with edges connecting pairs of related
 souls.
-   Many other modern data sets are naturally modeled in terms of graphs or
+  Many other modern data sets are naturally modeled in terms of graphs or
 networks:
-   • The Worldwide Web (WWW): Here there is a vertex in the graph for each
-     webpage, with a directed edge (x, y) if webpage x contains a hyperlink to
-     webpage y.
-   • Product/customer networks: These arise in any company that has many
-     customers and types of products: be it Amazon, Netflix, or even the corner
-     grocery store. There are two types of vertices: one set for customers
-     and another for products. Edge (x, y) denotes a product y purchased by
-     customer x.
-   • Genetic networks: Here the vertices represent the different genes/proteins
-     in a particular organisms. Think of this as a parts list for the beast.
-     Edge (x, y) denotes that there are interactions between parts x and y.
-     Perhaps gene x regulates gene y, or proteins x and y bind together to
-     make a larger complex. Such interaction networks encode considerable
-     information about how the underlying system works.
-    Graphs and point sets are closely related objects. Both are composed of
+  • The Worldwide Web (WWW): Here there is a vertex in the graph for each
+  webpage, with a directed edge (x, y) if webpage x contains a hyperlink to
+  webpage y.
+  • Product/customer networks: These arise in any company that has many
+  customers and types of products: be it Amazon, Netflix, or even the corner
+  grocery store. There are two types of vertices: one set for customers
+  and another for products. Edge (x, y) denotes a product y purchased by
+  customer x.
+  • Genetic networks: Here the vertices represen  he different genes/proteins
+  in a particular organisms. Think of this as a parts list for the beast.
+  Edge (x, y) denotes tha  here are interactions between parts x and y.
+  Perhaps gene x regulates gene y, or proteins x and y bind together to
+  make a larger complex. Such interaction networks encode considerable
+  information about how the underlying system works.
+  Graphs and point sets are closely related objects. Both are composed of
 discrete entities (points or vertices) representing items in a set. Both of them en-
 code important notions of distance and relationships, either near–far or connected–
 independent. Point sets can be meaningfully represented by graphs, and graphs
 by point sets.
 
-
 [PAGE 335]
-320                CHAPTER 10. DISTANCE AND NETWORK METHODS
+320  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
@@ -273,28 +267,28 @@ all long edges, leaving a sparse graph that captures the structure of the points
 (right).
 
 
-10.3.1     Weighted Graphs and Induced Networks
+10.3.1  Weighted Graphs and Induced Networks
 The edges in graphs capture binary relations, where each edge (x, y) represents
-that there is a relationship between x and y. The existence of this relationship is
+tha  here is a relationship between x and y. The existence of this relationship is
 sometimes all there is to know about it, as in the connection between webpages
 or the fact of someone having purchased a particular product.
-     But there is often an inherent measure of the strength or closeness of the
+  Bu  here is often an inherent measure of the strength or closeness of the
 relationship. Certainly we see it in road networks: each road segment has a
 length or travel time, which is essential to know for finding the best route to
 drive between two points. We say that a graph is weighted if every edge has a
 numerical value associated with it.
-     And this weight is often (but not always) naturally interpreted as a distance.
+  And this weight is often (but not always) naturally interpreted as a distance.
 Indeed one can interpret a data set of n points in space as a complete weighted
 graph on n vertices, where the weight of edge (x, y) is the geometric distance
 between points x and y in space. For many applications, this graph encodes all
-the relevant information about the points.
-     Graphs are most naturally represented by n×n adjacency matrices. Define a
+the relevant information abou  he points.
+  Graphs are most naturally represented by n×n adjacency matrices. Define a
 non-edge symbol x. Matrix M represents graph G = (V, E) when M [i, j] 6= x if
 and only if vertices i, j ∈ V are connected by an edge (i, j) ∈ E. For unweighted
 networks, typically the edge symbol is 1 while x = 0. For distance weighted
 graphs, the weight of edge (i, j) is the cost of travel between them, so setting
 x = ∞ denotes the lack of any direct connection between i and j.
-     This matrix representation for networks has considerable power, because we
+  This matrix representation for networks has considerable power, because we
 can introduce all our tools from linear algebra to work with them. Unfortunately,
 it comes with a cost, because it can be hopelessly expensive to store n × n
 matrices once networks get beyond a few hundred vertices. There are more
@@ -302,18 +296,17 @@ efficient ways to store large sparse graphs, with many vertices but relatively f
 pairs connected by edges. I will not discuss the details of graph algorithms here,
 but refer you with confidence to my book The Algorithm Design Manual [Ski08]
 for you to learn more.
-     Pictures of graphs/networks are often made by assigning each vertex a point
+  Pictures of graphs/networks are often made by assigning each vertex a point
 in the plane, and drawing lines between these vertex-points to represent edges.
 Such node-ink diagrams are immensely valuable to visualize the structure of
 
-
 [PAGE 336]
-10.3. GRAPHS, NETWORKS, AND DISTANCES                                          321
+10.3. GRAPHS, NETWORKS, AND DISTANCES  321
 
 the networks you are working with. They can be algorithmically constructed
 using force-directed layout, where edges act like springs to bring adjacent pairs
 of vertices close together, and non-adjacent vertices repel each other.
-    Such drawings establish the connection between graph structures and point
+  Such drawings establish the connection between graph structures and point
 positions. An embedding is a point representation of the vertices of a graph
 that captures some aspect of its structure. Performing a feature compression
 like eigenvalue or singular value decomposition (see Section 8.5) on the the
@@ -321,37 +314,37 @@ adjacency matrix of a graph produces a lower-dimensional representation that
 serves as a point representation of each vertex. Other approaches to graph
 embeddings include DeepWalk, to be discussed in Section 11.6.3.
 
- Take-Home Lesson:       Point sets can be meaningfully represented by
+ Take-Home Lesson:  Point sets can be meaningfully represented by
  graphs/distance matrices, and graphs/distance matrices meaningfully repre-
  sented by point sets (embeddings).
 
-    Geometric graphs defined by the distances between points are representative
+  Geometric graphs defined by the distances between points are representative
 of a class of graphs I will call induced networks, where the edges are defined in
 a mechanical way from some external data source. This is a common source of
-networks in data science, so it is important to keep an eye out for ways that
+networks in data science, so it is importan  o keep an eye out for ways that
 your data set might be turned into a graph.
-    Distance or similarity functions are commonly used to construct networks
+  Distance or similarity functions are commonly used to construct networks
 on sets of items. Typically we are interested in edges connecting each vertex to
 its k closest/most similar vertices. We get a sparse graph by keeping k modest,
 say k ≈ 10, meaning that it can be easily worked with even for large values of
 n.
-    But there are other types of induced networks. Typical would be to connect
+  Bu  here are other types of induced networks. Typical would be to connect
 vertices x and y whenever they have a meaningful attribute in common. For
 example, we can construct an induced social network on people from their re-
-sumes, linking any two people who worked at the same company or attended the
+sumes, linking any two people who worked a  he same company or attended the
 same school in a similar period. Such networks tend to have a blocky structure,
 where there are large subsets of vertices forming fully connected cliques. After
 all, if x graduated from the same college as y, and y graduated from the same
 college as z, then this implies that (x, z) must also be an edge in the graph.
 
-10.3.2     Talking About Graphs
-There is a vocabulary about graphs that is important to know for working
+10.3.2  Talking About Graphs
+There is a vocabulary about graphs that is importan  o know for working
 with them. Talking the talk is an important part of walking the walk. Several
-fundamental properties of graphs impact what they represent, and how we can
+fundamental properties of graphs impact wha  hey represent, and how we can
 use them. Thus the first step in any graph problem is determining the flavors
 of the graphs you are dealing with:
 
-   • Undirected vs. Directed: A graph G = (V, E) is undirected if edge (x, y) ∈
-     E implies that (y, x) is also in E. If not, we say that the graph is directed.
-     Road networks between cities are typically undirected, since any large road
-     has lanes going in both directions. Street networks within cities are almost
+  • Undirected vs. Directed: A graph G = (V, E) is undirected if edge (x, y) ∈
+  E implies that (y, x) is also in E. If not, we say tha  he graph is directed.
+  Road networks between cities are typically undirected, since any large road
+  has lanes going in both directions. Street networks within cities are almost

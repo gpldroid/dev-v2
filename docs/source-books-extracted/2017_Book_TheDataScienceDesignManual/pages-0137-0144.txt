@@ -3,165 +3,162 @@ Chapter 5
 
 Statistical Analysis
 
-      It is easy to lie with statistics, but easier to lie without them.
-                                               – Frederick Mosteller
+  It is easy to lie with statistics, but easier to lie withou  hem.
+  – Frederick Mosteller
 
 
 I will confess that I have never had a truly satisfying conversation with a statis-
 tician. This is not completely for want of trying. Several times over the years
-I have taken problems of interest to statisticians, but always came back with
-answers like “You can’t do it that way” or “But it’s not independent,” instead
+I have taken problems of interes  o statisticians, but always came back with
+answers like “You can’t do i  hat way” or “But it’s not independent,” instead
 of hearing “Here is the way you can handle it.”
-    To be fair, these statisticians generally did not appreciate talking with me,
+  To be fair, these statisticians generally did not appreciate talking with me,
 either. Statisticians have been thinking seriously about data for far longer than
 computer scientists, and have many powerful methods and ideas to show for it.
-In this chapter, I will introduce some of these important tools, like the definitions
+In this chapter, I will introduce some of these importan  ools, like the definitions
 of certain fundamental distributions and tests for statistical significance. This
 chapter will also introduce Baysian analysis, a way to rigorously assess how new
 data should affect our previous estimates of future events.
 
 
-              Population
+  Population
 
-                                                                Sample
-                                           Probability
-                                                                         Descriptive
-                                                                          Statistics
+  Sample
+  Probability
+  Descriptive
+  Statistics
 
-                                       Inferential Statistics
+  Inferential Statistics
 
 
 
 
 Figure 5.1: The central dogma of statistics: analysis of a small random sample
-enables drawing rigorous inferences about the entire population.
+enables drawing rigorous inferences abou  he entire population.
 
-                                              121
+  121
 © The Author(s) 2017
 S.S. Skiena, The Data Science Design Manual,
 Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_5
 
-
 [PAGE 138]
-122                                  CHAPTER 5. STATISTICAL ANALYSIS
+122  CHAPTER 5. STATISTICAL ANALYSIS
 
-    Figure 5.1 illustrates the process of statistical reasoning. There is an un-
+  Figure 5.1 illustrates the process of statistical reasoning. There is an un-
 derlying population of possible things that we can potentially observe. Only a
 relatively small subset of them are actually sampled, ideally at random, mean-
 ing that we can observe properties of the sampled items. Probability theory
 describes what properties our sample should have, given the properties of the
 underlying population. But statistical inference works the other way, where we
-try to deduce what the full population is like given analysis of the sample.
-    Ideally, we will learn to think like a statistician: enough so as to remain
+try to deduce wha  he full population is like given analysis of the sample.
+  Ideally, we will learn to think like a statistician: enough so as to remain
 vigilant and guard against overinterpretation and error, while retaining our
 confidence to play with data and take it where it leads us.
 
 
-5.1     Statistical Distributions
+5.1  Statistical Distributions
 Every variable that we observe defines a particular frequency distribution, which
 reflects how often each particular value arises. The unique properties of variables
-like height, weight, and IQ are captured by their distributions. But the shapes
+like height, weight, and IQ are captured by their distributions. Bu  he shapes
 of these distributions are themselves not unique: to a great extent, the world’s
 rich variety of data appear only in a small number of classical forms.
-    These classical distributions have two nice properties: (1) they describe
+  These classical distributions have two nice properties: (1) they describe
 shapes of frequency distributions that arise often in practice, and (2) they can
 often be described mathematically using closed-form expressions with very few
 parameters. Once abstracted from specific data observations, they become prob-
 ability distributions, worthy of independent study.
-    Familiarity with the classical probability distributions is important. They
+  Familiarity with the classical probability distributions is important. They
 arise often in practice, so you should be on the look out for them. They give us
 a vocabulary to talk about what our data looks like. We will review the most
 important statistical distributions (binomial, normal, Poisson, and power law)
 in the sections to follow, emphasizing the properties that define their essential
 character.
-    Note that your observed data does not necessarily arise from a particular
+  Note that your observed data does not necessarily arise from a particular
 theoretical distribution just because its shape is similar. Statistical tests can
 be used to rigorously prove whether your experimentally-observed data reflects
 samples drawn from a particular distribution.
-    But I am going to save you the trouble of actually running any of these tests.
+  But I am going to save you the trouble of actually running any of these tests.
 I will state with high confidence that your real-world data does not precisely fit
 any of the famous theoretical distributions.
-    Why is that? Understand that the world is a complicated place, which makes
+  Why is that? Understand tha  he world is a complicated place, which makes
 measuring it a messy process. Your observations will probably be drawn from
 multiple sample populations, each of which has a somewhat different underlying
-distribution. Something funny generally happens at the tails of any observed
+distribution. Something funny generally happens a  he tails of any observed
 distribution: a sudden burst of unusually high or low values. Measurements will
 have errors associated with them, sometimes in weird systematic ways.
-    But that said, understanding the basic distributions is indeed very impor-
+  Bu  hat said, understanding the basic distributions is indeed very impor-
 tant. Each classical distribution is classical for a reason. Understanding these
 reasons tells you a lot about observed data, so they will be reviewed here.
 
-
 [PAGE 139]
-              5.1. STATISTICAL DISTRIBUTIONS                                                                                                    123
+5.1. STATISTICAL DISTRIBUTIONS  123
 
 
-              0.06
-                          The Binomial Distribution of Coin Flips                       0.40
-                                                                                                   The Binomial Distribution of Lightbulb Burnouts
+  0.06
+  The Binomial Distribution of Coin Flips  0.40
+  The Binomial Distribution of Lightbulb Burnouts
 
-                                                                                        0.35
-              0.05
-                                                                                        0.30
-              0.04
-                                                                                        0.25
+  0.35
+  0.05
+  0.30
+  0.04
+  0.25
 
-Probability                                                               Probability
-              0.03                                                                      0.20
+Probability  Probability
+  0.03  0.20
 
-                                                                                        0.15
-              0.02
-                                                                                        0.10
-              0.01
-                                                                                        0.05
+  0.15
+  0.02
+  0.10
+  0.01
+  0.05
 
-              0.00                                                                      0.00
-                     70     80      90     100      110     120     130                        0         1          2          3          4          5
-                                            X                                                                            X
-
-
-
-              Figure 5.2: The binomial distribution can be used to model the distribution of
-              heads in 200 coin tosses with p = 0.5 (left), and the number of blown lightbulbs
-              in 1000 events with failure probability p = 0.001 (right).
+  0.00  0.00
+  70  80  90  100  110  120  130  0  1  2  3  4  5
+  X  X
 
 
-              5.1.1           The Binomial Distribution
-              Consider an experiment consisting of identical, independent trials which have
-              two possible outcomes P1 and P2 , with the respective probabilities of p and
-              q = (1−p). Perhaps your experiment is flipping fair coins, where the probability
-              of heads (p = 0.5) is the same as getting tails (q = 0.5). Perhaps it is repeatedly
-              turning on a light switch, where the probability of suddenly discovering that
-              you must change the bulb (p = 0.001) is much less than that of seeing the light
-              (q = 0.999).
-                  The binomial distribution reports the probability of getting exactly x P1
-              events in the course of n independent trials, in no particular order. Independence
-              is important here: we are assuming the probability of failure of a bulb has no
-              relation to how many times it has previously been used. The pdf for the binomial
-              distribution is defined by:
-                                                      
-                                        P (X = x) = nx px (1 − p)(n−x)
 
-                     There are several things to observe about the binomial distribution:
+  Figure 5.2: The binomial distribution can be used to model the distribution of
+  heads in 200 coin tosses with p = 0.5 (left), and the number of blown lightbulbs
+  in 1000 events with failure probability p = 0.001 (right).
 
-                     • It is discrete: Both arguments to the binomial distribution (n and x) must
-                       be integers. The smoothness of Figure 5.2 (left) is an illusion, because
-                       n = 200 is fairly large. There is no way of getting 101.25 heads in 200
-                       coin tosses.
 
-                     • You probably can explain the theory behind it: You first encountered the
-                       binomial distribution in high school. Remember Pascal’s triangle? To end
-                       up with exactly x heads in n flips in a particular
-                                                                          sequence occurs with
-                                    x        (n−x)                   n
-                       probability p (1 − p)       , for each of the x distinct flip sequences.
+  5.1.1  The Binomial Distribution
+  Consider an experiment consisting of identical, independen  rials which have
+  wo possible outcomes P1 and P2 , with the respective probabilities of p and
+  q = (1−p). Perhaps your experiment is flipping fair coins, where the probability
+  of heads (p = 0.5) is the same as getting tails (q = 0.5). Perhaps it is repeatedly
+  urning on a light switch, where the probability of suddenly discovering that
+  you must change the bulb (p = 0.001) is much less than that of seeing the light
+  (q = 0.999).
+  The binomial distribution reports the probability of getting exactly x P1
+  events in the course of n independen  rials, in no particular order. Independence
+  is important here: we are assuming the probability of failure of a bulb has no
+  relation to how many times it has previously been used. The pdf for the binomial
+  distribution is defined by:
+   
+  P (X = x) = nx px (1 − p)(n−x)
 
-                     • It is sort of bell-shaped: For a fair coin (p = 0.5), the binomial distribution
-                       is perfectly symmetrical, with the mean in the middle. This is not true
+  There are several things to observe abou  he binomial distribution:
 
+  • It is discrete: Both arguments to the binomial distribution (n and x) must
+  be integers. The smoothness of Figure 5.2 (left) is an illusion, because
+  n = 200 is fairly large. There is no way of getting 101.25 heads in 200
+  coin tosses.
+
+  • You probably can explain the theory behind it: You first encountered the
+  binomial distribution in high school. Remember Pascal’s triangle? To end
+  up with exactly x heads in n flips in a particular
+     sequence occurs with
+  x  (n−x)  n
+  probability p (1 − p)  , for each of the x distinct flip sequences.
+
+  • It is sort of bell-shaped: For a fair coin (p = 0.5), the binomial distribution
+  is perfectly symmetrical, with the mean in the middle. This is no  rue
 
 [PAGE 140]
-124                                    CHAPTER 5. STATISTICAL ANALYSIS
+124  CHAPTER 5. STATISTICAL ANALYSIS
 
 
 
@@ -170,71 +167,70 @@ Figure 5.3: The probability density function (pdf) of the normal distribution
 (left) with its corresponding cumulative density function (cdf) on right.
 
 
-        in the lightbulb case: if we only turn on the bulb n = 1000 times, the
-        most likely number of failures will be zero. This rings just half the bell
-        in Figure 5.2. That said, as n → ∞ we will get a symmetric distribution
-        peaking at the mean.
+  in the lightbulb case: if we only turn on the bulb n = 1000 times, the
+  most likely number of failures will be zero. This rings just half the bell
+  in Figure 5.2. That said, as n → ∞ we will get a symmetric distribution
+  peaking a  he mean.
 
-      • It is defined using only two parameters: All we need are values of p and
-        n to completely define a given binomial distribution.
+  • It is defined using only two parameters: All we need are values of p and
+  n to completely define a given binomial distribution.
 
-    Many things can be reasonably modeled by the binomial distribution. Recall
+  Many things can be reasonably modeled by the binomial distribution. Recall
 the variance in the performance of a p = 0.300 hitter discussed in Section 2.2.3.
 There the probability of getting a hit with each trial was p = 0.3, with n = 500
 trials per season. Thus the number of hits per season are drawn from a binomial
 distribution.
-    Realizing that it was a binomial distribution meant that we really didn’t have
-to use simulation to construct the distribution. Properties like the expected
+  Realizing that it was a binomial distribution mean  hat we really didn’t have
+to use simulation to construc  he distribution. Properties like the expected
 number of
-√         √ hits µ = np = 500 × 0.3 = 150 and its standard deviation σ =
+√  √ hits µ = np = 500 × 0.3 = 150 and its standard deviation σ =
   npq = 500 × 0.3 × 0.7 = 10.25 simply fall out of closed-form formulas that
 you can look up when needed.
 
 
-5.1.2      The Normal Distribution
+5.1.2  The Normal Distribution
 A great many natural phenomenon are modeled by bell-shaped curves. Mea-
-sured characteristics like height, weight, lifespan, and IQ all fit the same basic
+sured characteristics like height, weight, lifespan, and IQ all fi  he same basic
 scheme: the bulk of the values lie pretty close to the mean, the distribution is
 symmetric, and no value is too extreme. In the entire history of the world, there
 has never been either a 12-foot-tall man or a 140-year-old woman.
-   The mother of all bell-shaped curves is the Gaussian or normal distribution,
+  The mother of all bell-shaped curves is the Gaussian or normal distribution,
 which is completely parameterized by its mean and standard deviation:
 
-                                        1       2    2
-                            P (x) =    √ e−(x−µ) /2σ
-                                      σ 2π
-
+  1  2  2
+  P (x) =  √ e−(x−µ) /2σ
+  σ 2π
 
 [PAGE 141]
-5.1. STATISTICAL DISTRIBUTIONS                                              125
+5.1. STATISTICAL DISTRIBUTIONS  125
 
-   Figure 5.3 shows the pdf and cdf of the normal distribution. There are
+  Figure 5.3 shows the pdf and cdf of the normal distribution. There are
 several things to note:
 
-   • It is continuous: The arguments to the normal distribution (mean µ and
-     standard deviation σ) are free to arbitrary real numbers, with the lone
-     constraint that σ > 0.
+  • It is continuous: The arguments to the normal distribution (mean µ and
+  standard deviation σ) are free to arbitrary real numbers, with the lone
+  constrain  hat σ > 0.
 
-   • You probably can’t explain where it comes from: The normal distribution
-     is a generalization of the binomial distribution, where n → ∞ and the
-     degree of concentration around the mean is specified by the parameter σ.
-     Take your intuition here from the binomial distribution, and trust that
-     Gauss got his calculations right: the great mathematician worked out
-     the normal distribution for his Ph.D. dissertation. Or consult any decent
-     statistics book if you are really curious to see where it comes from.
+  • You probably can’t explain where it comes from: The normal distribution
+  is a generalization of the binomial distribution, where n → ∞ and the
+  degree of concentration around the mean is specified by the parameter σ.
+  Take your intuition here from the binomial distribution, and trus  hat
+  Gauss got his calculations right: the great mathematician worked out
+  he normal distribution for his Ph.D. dissertation. Or consult any decent
+  statistics book if you are really curious to see where it comes from.
 
-   • It truly is bell-shaped: The Gaussian distribution is the platonic exam-
-     ple of a bell-shaped curve. Because it operates on a continuous variable
-     (like height) instead of a discrete count (say, the number of events) it
-     is perfectly smooth. Because it goes infinitely in both directions, there
-     is no truncation of the tails at either end. The normal distribution is a
-     theoretical construct, which helps explain this perfection.
+  • I  ruly is bell-shaped: The Gaussian distribution is the platonic exam-
+  ple of a bell-shaped curve. Because it operates on a continuous variable
+  (like height) instead of a discrete count (say, the number of events) it
+  is perfectly smooth. Because it goes infinitely in both directions, there
+  is no truncation of the tails at either end. The normal distribution is a
+  heoretical construct, which helps explain this perfection.
 
-   • It is also defined using only two parameters: However, these are different
-     parameters than the binomial distribution! The normal distribution is
-     completely defined by its central point (given by the mean µ) and its
-     spread (given by the standard deviation σ). They are the only knobs we
-     can use to tweak the distribution.
+  • It is also defined using only two parameters: However, these are different
+  parameters than the binomial distribution! The normal distribution is
+  completely defined by its central point (given by the mean µ) and its
+  spread (given by the standard deviation σ). They are the only knobs we
+  can use to tweak the distribution.
 
 What’s Normal?
 An amazing number of naturally-occurring phenomenon are modeled by the
@@ -245,8 +241,8 @@ will read high and other times low, depending upon room temperature and the
 warping of the floor. Small errors are more likely than big ones, and slightly
 high is just as likely as slightly low. Experimental error is generally normally
 distributed as Gaussian noise.
-    Physical phenomenon like height, weight, and lifespan all have bell-shaped
-distributions, by similar arguments. Yet the claim that such distributions are
+  Physical phenomenon like height, weight, and lifespan all have bell-shaped
+distributions, by similar arguments. Ye  he claim that such distributions are
 normal is usually made too casually, without precisely specifying the underlying
 population. Is human height normally distributed? Certainly not: men and
 women have different mean heights and associated distributions. Is male height
@@ -255,9 +251,8 @@ shrinking senior citizens you again have the sum of several different underlying
 distributions. Is the height of adult males in the United States normal? No,
 probably not even then. There are non-trivial populations with growth disorders
 
-
 [PAGE 142]
-126                                 CHAPTER 5. STATISTICAL ANALYSIS
+126  CHAPTER 5. STATISTICAL ANALYSIS
 
 
 
@@ -269,57 +264,56 @@ mean, and 95% within 2σ, and 99.7% within 3σ.
 
 like dwarfism and acromegaly, that leave bunches of people substantially shorter
 and taller than could be explained by the normal distribution.
-    Perhaps the most famous bell-shaped but non-normal distribution is that
+  Perhaps the most famous bell-shaped but non-normal distribution is that
 of daily returns (percentage price movements) in the financial markets. A big
 market crash is defined by a large percentage price drop: on October 10, 1987,
 the Dow Jones average lost 22.61% of its value. Big stock market crashes occur
 with much greater frequency than can be accurately modeled by the normal dis-
 tribution. Indeed, every substantial market crash wipes out a certain number of
 quants who assumed normality, and inadequately insured against such extreme
-events. It turns out that the logarithm of stock returns proves to be normally
+events. I  urns ou  ha  he logarithm of stock returns proves to be normally
 distributed, resulting in a distribution with far fatter tails than normal.
-    Although we must remember that bell-shaped distributions are not always
-normal, making such an assumption is a reasonable way to start thinking in the
+  Although we must remember that bell-shaped distributions are not always
+normal, making such an assumption is a reasonable way to star  hinking in the
 absence of better knowledge.
 
 
-5.1.3    Implications of the Normal Distribution
-Recall that the mean and standard deviation together always roughly charac-
-terize any frequency distribution, as discussed in Section 2.2.4. But they do a
+5.1.3  Implications of the Normal Distribution
+Recall tha  he mean and standard deviation together always roughly charac-
+terize any frequency distribution, as discussed in Section 2.2.4. Bu  hey do a
 spectacularly good job of characterizing the normal distribution, because they
 define the normal distribution.
-    Figure 5.4 illustrates the famous 68%–95%–99% rule of the normal distribu-
+  Figure 5.4 illustrates the famous 68%–95%–99% rule of the normal distribu-
 tion. Sixty-eight percent of the probability mass must lie within the region ±1σ
 of the mean. Further, 95% of the probability is within 2σ, and 99.7% within
 3σ.
-    This means that values far from the mean (in terms of σ) are vanishingly
+  This means that values far from the mean (in terms of σ) are vanishingly
 rare in any normally distributed variable. Indeed the term six sigma is used to
 
-
 [PAGE 143]
-5.1. STATISTICAL DISTRIBUTIONS                                                127
+5.1. STATISTICAL DISTRIBUTIONS  127
 
 connote quality standards so high that defects are incredibly rare events. We
 want plane crashes to be six sigma events. The probability of a 6σ event on the
 normal distribution is approximately 2 parts per billion.
-    Intelligence as measured by IQ is normally distributed, with a mean of 100
+  Intelligence as measured by IQ is normally distributed, with a mean of 100
 and standard deviation σ = 15. Thus 95% of the population lies within 2σ of
 the mean, from 70 to 130. This leaves only 2.5% of people with IQs above 130,
 and another 2.5% below 70. A total of 99.7% of the mass lies within 3σ of the
 mean, i.e. people with IQs between 55 and 145.
-    So how smart is the smartest person in the world? If we assume a population
+  So how smart is the smartest person in the world? If we assume a population
 of 7 billion people, the probability of a randomly-selected person being smartest
-is approximately 1.43 × 10−10 . This is about the same probability of a single
+is approximately 1.43 × 10−10 . This is abou  he same probability of a single
 sample lying more than 6.5σ from the mean. Thus the smartest person in the
 world should have an IQ of approximately 197.5, according to this reckoning.
-    The degree to which you accept this depends upon how strongly you believe
+  The degree to which you accep  his depends upon how strongly you believe
 that IQ really is normally distributed. Such models are usually in grave danger
-of breaking down at the extremes. Indeed, by this model there is almost the
+of breaking down a  he extremes. Indeed, by this model there is almos  he
 same probability of there being someone dumb enough to earn a negative score
 on an IQ test.
 
 
-5.1.4    Poisson Distribution
+5.1.4  Poisson Distribution
 The Poisson distribution measures the frequency of intervals between rare events.
 Suppose we model human lifespan by a sequence of daily events, where there
 is a small but constant probability 1 − p that one happens to stop breathing
@@ -327,49 +321,48 @@ today. A lifespan of exactly n days means successfully breathing for each of
 the first n − 1 days and then forever breaking the pattern on the nth day. The
 probability of living exactly n days is given by P r(n) = pn−1 (1 − p), yielding
 an expected lifespan
-                                    ∞
-                                    X
-                               µ=       k · P r(k).
-                                    k=0
+  ∞
+  X
+  µ=  k · P r(k).
+  k=0
 
-   The Poisson distribution basically follows from this analysis, but takes a
-more convenient argument than p. Instead it is based on µ, the average value of
+  The Poisson distribution basically follows from this analysis, bu  akes a
+more convenient argumen  han p. Instead it is based on µ, the average value of
 the distribution. Since each p defines a particular value of µ, these parameters
-are in some sense equivalent, but the average is much easier to estimate or
+are in some sense equivalent, bu  he average is much easier to estimate or
 measure. The Poisson distribution yields the very simple closed form:
 
-                                           e−µ µx
-                                P r(x) =
-                                             x!
-    Once you start thinking the right way, many distributions begin to look
+  e−µ µx
+  P r(x) =
+  x!
+  Once you star  hinking the right way, many distributions begin to look
 Poisson, because they represent intervals between rare events.
-    Recall the binomial distribution lightbulb model from the previous section.
+  Recall the binomial distribution lightbulb model from the previous section.
 This made it easy to compute the expected number of changes in Figure 5.2
-(right), but not the lifespan distribution, which is Poisson. Figure 5.5 plots the
+(right), but no  he lifespan distribution, which is Poisson. Figure 5.5 plots the
 associated Poisson distribution for µ = 1/p = 1000, which shows that we should
 
-
 [PAGE 144]
-128                                                  CHAPTER 5. STATISTICAL ANALYSIS
+128  CHAPTER 5. STATISTICAL ANALYSIS
 
 
-                             0.014
-                                       The Poisson Distribution for mu = 1000
+  0.014
+  The Poisson Distribution for mu = 1000
 
-                             0.012
+  0.012
 
-                             0.010
+  0.010
 
-                             0.008
-               Probability   0.006
+  0.008
+  Probability  0.006
 
-                             0.004
+  0.004
 
-                             0.002
+  0.002
 
-                             0.000
-                                 850   900     950     1000     1050     1100   1150
-                                                        X
+  0.000
+  850  900  950  1000  1050  1100  1150
+  X
 
 
 Figure 5.5: The lifespan distribution of lightbulbs with an expected life of µ =
@@ -385,14 +378,14 @@ children per family (polyline).
 
 expect almost all bulbs to glow for between 900 and 1100 hours before the dying
 of the light.
-    Alternately, suppose we model the number of children by a process where
+  Alternately, suppose we model the number of children by a process where
 the family keeps having children until after one too many tantrums, bake sales,
 or loads of laundry, a parent finally cracks. “That’s it! I’ve had enough of this.
 No more!”
-    Under such a model, family size should be modeled as a Poisson distribution,
+  Under such a model, family size should be modeled as a Poisson distribution,
 where every day there is a small but non-zero probability of a breakdown that
 results in shutting down the factory.
-    How well does the “I’ve had it” model work to predict family size? The
+  How well does the “I’ve had it” model work to predict family size? The
 polygonal line in Figure 5.6 represents the Poisson distribution with the param-
 eter λ = 2.2, meaning families have an average of 2.2 kids. The points represent
 the fraction of families with k children, drawn from the 2010 U.S. General Social

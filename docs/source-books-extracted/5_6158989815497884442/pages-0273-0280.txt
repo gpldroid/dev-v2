@@ -3,7 +3,7 @@ numeric values. The Greek letter alpha (α) represents the bias, which is a con-
 stant, whereas the letter beta (β) is a vector of coefficients that a linear regression
 model uses with the bias to create the prediction.
 
-Using Greek letters alpha and beta in regression is widespread to the point that
+Using Greek letters alpha and beta in regression is widespread to the poin  hat
 most practitioners call the vector of coefficients the regression beta.
 
 You can make sense of this expression in different ways. To make things simpler,
@@ -11,17 +11,17 @@ you can imagine that X is actually composed of a single feature (described as a
 predictor in statistical practice), so you can represent it as a vector named x. When
 only one predictor is available, the calculation is a simple linear regression. Now that
 you have a simpler formulation, your high school algebra and geometry tell you
-that the formulation y=bx+a is a line in a coordinate plane made of an x axis (the
+tha  he formulation y=bx+a is a line in a coordinate plane made of an x axis (the
 abscissa) and a y axis (the ordinate).
 
 When you have more than one feature (a multiple linear regression), you can’t use a
 simple coordinate plane made of x and y anymore. The space now spans multiple
 dimensions, with each dimension being a feature. Now your formula is more
 intricate, composed of multiple x values, each weighted by its own beta. For
-instance, if you have four features (so that the space is four-dimensional), the
+instance, if you have four features (so tha  he space is four-dimensional), the
 regression formulation, as explicated from matrix form, is
 
-     y   x 1b 1   x 2b 2   x 3b 3   x 4b 4   b
+  y  x 1b 1  x 2b 2  x 3b 3  x 4b 4  b
 
 This complex formula, which exists in a multidimensional space, isn’t a line any-
 more, but rather a plane with as many dimensions as the space. This is a hyperplane,
@@ -32,11 +32,11 @@ This discussion explains regression in its geometrical meaning, but you can also
 view it as just a large weighted summation. You can decompose the response into
 many parts, each one referring to a feature and contributing to a certain portion.
 The geometric meaning is particularly useful for discussing regression properties,
-but the weighted summation meaning helps you understand practical examples
-better. For instance, if you want to predict a model for advertising expenditures,
+bu  he weighted summation meaning helps you understand practical examples
+better. For instance, if you wan  o predict a model for advertising expenditures,
 you can use a regression model and create a model like this:
 
-     sales = advertising b adv          shops b shop   price b price   a
+  sales = advertising b adv  shops b shop  price b price  a
 
 In this formulation, sales are the sum of advertising expenditures, number of
 shops distributing the product, and the product’s price. You can quickly demystify
@@ -48,170 +48,166 @@ tive beta coefficient.
 
 
 
-                   CHAPTER 15 Working with Linear Models the Easy Way             259
-
+  CHAPTER 15 Working with Linear Models the Easy Way  259
 
 [PAGE 274]
-              Each beta presents a numeric value that describes the intensity of the relationship
-              to the response. It also has a sign that shows the effect of a change in feature.
-              When a beta coefficient is near zero, the effect of the feature on the response is
-              weak, but if its value is far from zero, either positive or negative, the effect is sig-
-              nificant and the feature is important to the regression model.
+Each beta presents a numeric value that describes the intensity of the relationship
+  o the response. It also has a sign that shows the effect of a change in feature.
+  When a beta coefficient is near zero, the effect of the feature on the response is
+  weak, but if its value is far from zero, either positive or negative, the effect is sig-
+  nificant and the feature is importan  o the regression model.
 
-              To obtain an estimate of the target value, you scale each beta to the measure of the
-              feature. A high beta provides more or less effect on the response depending on the
-              scale of the feature. A good habit is to standardize the features (by subtracting the
-              mean and dividing by standard deviation) to avoid being fooled by high beta val-
-              ues on small-scale features and to compare different beta coefficients. The result-
-              ing beta values are comparable, allowing you to determine which ones have the
-              most impact on the response (those with the largest absolute value).
+  To obtain an estimate of the target value, you scale each beta to the measure of the
+  feature. A high beta provides more or less effect on the response depending on the
+  scale of the feature. A good habit is to standardize the features (by subtracting the
+  mean and dividing by standard deviation) to avoid being fooled by high beta val-
+  ues on small-scale features and to compare different beta coefficients. The result-
+  ing beta values are comparable, allowing you to determine which ones have the
+  most impact on the response (those with the largest absolute value).
 
-              If beta is positive, increasing the feature will increase the response, whereas
-              decreasing the feature will decrease the response. Conversely, if beta is negative,
-              the response will act contrary to the feature: When one is increasing, the other is
-              decreasing. Each beta in a regression represents an impact. Using the gradient
-              descent algorithm discussed in Chapter 10, linear regression can find the best set
-              of beta coefficients (and bias) to minimize a cost function given by the squared
-              difference between the predictions and the real values:
+  If beta is positive, increasing the feature will increase the response, whereas
+  decreasing the feature will decrease the response. Conversely, if beta is negative,
+  he response will act contrary to the feature: When one is increasing, the other is
+  decreasing. Each beta in a regression represents an impact. Using the gradient
+  descent algorithm discussed in Chapter 10, linear regression can find the best set
+  of beta coefficients (and bias) to minimize a cost function given by the squared
+  difference between the predictions and the real values:
 
-                   J (w )    1   ( Xw   y)
-                                             2
+  J (w )  1  ( Xw  y)
+  2
 
-                            2n
+  2n
 
-              This formula tells you the cost J as a function of w, the vector of coefficients of the
-              linear model. The cost is the summed squared difference of response values from
-              predicted values (the multiplication Xw) divided by two times the number of
-              observations (n). The algorithm strives to find the minimum possible solution
-              values for the difference between the real target values and the predictions derived
-              from the linear regression.
+  This formula tells you the cost J as a function of w, the vector of coefficients of the
+  linear model. The cost is the summed squared difference of response values from
+  predicted values (the multiplication Xw) divided by two times the number of
+  observations (n). The algorithm strives to find the minimum possible solution
+  values for the difference between the real target values and the predictions derived
+  from the linear regression.
 
-              You can express the result of the optimization graphically as the vertical distances
-              between the data points and the regression line. The regression line represents
-              the response variable well when the distances are small, as shown in Figure 15-1.
-              If you sum the squares of the distances, the sum is always the minimum possible
-              when you calculate the regression line correctly. (No other combination of beta
-              will result in a lower error.)
+  You can express the result of the optimization graphically as the vertical distances
+  between the data points and the regression line. The regression line represents
+  he response variable well when the distances are small, as shown in Figure 15-1.
+  If you sum the squares of the distances, the sum is always the minimum possible
+  when you calculate the regression line correctly. (No other combination of beta
+  will result in a lower error.)
 
-              In statistics, practitioners often refer to linear regression as ordinary least squares
-              (OLS), indicating a particular way of estimating the solution based on matrix calcu-
-              lus. Using this approach isn’t always feasible. It depends on the computation of the
-              data matrix inversion, which isn’t always possible. In addition, matrix inverse com-
-              putations are quite slow when the input matrix is large. In machine learning, you
-              obtain the same results using the radient descent optimization, which handles larger
-              amounts of data easier and faster, thus estimating a solution from any input matrix.
+  In statistics, practitioners often refer to linear regression as ordinary least squares
+  (OLS), indicating a particular way of estimating the solution based on matrix calcu-
+  lus. Using this approach isn’t always feasible. It depends on the computation of the
+  data matrix inversion, which isn’t always possible. In addition, matrix inverse com-
+  putations are quite slow when the input matrix is large. In machine learning, you
+  obtain the same results using the radient descent optimization, which handles larger
+  amounts of data easier and faster, thus estimating a solution from any input matrix.
 
 
 
-260   PART 4 Learning from Smart and Big Data
-
+260  PART 4 Learning from Smart and Big Data
 
 [PAGE 275]
-    FIGURE 15-1:
-    An example of
+FIGURE 15-1:
+  An example of
 visualizing errors
   of a regression
-   line and plane.
+  line and plane.
 
 
 
-                     R versions of linear and logistic regression heavily rely on the statistical approach.
-                     Python versions, such as those found in the Scikit-learn package, use gradient
-                     descent. For this reason, the book illustrates examples of linear models using
-                     Python.
+  R versions of linear and logistic regression heavily rely on the statistical approach.
+  Python versions, such as those found in the Scikit-learn package, use gradient
+  descent. For this reason, the book illustrates examples of linear models using
+  Python.
 
-                     The only requirement for gradient descent is to standardize (zero mean and unit
-                     variance) or normalize (feature values bound between +1 and –1) the features
-                     because the optimization process is sensitive to differently scaled features. Stan-
-                     dard implementations implicitly standardize (so you don’t have to remember this
-                     detail). However, if you use sophisticated implementations, scaling can turn into
-                     a serious issue. As a result, you should always standardize the predictors. Gradient
-                     descent calculates the solution by optimizing the coefficients slowly and system-
-                     atically. It bases its update formula on the mathematical derivative of the cost
-                     function:
+  The only requirement for gradient descent is to standardize (zero mean and unit
+  variance) or normalize (feature values bound between +1 and –1) the features
+  because the optimization process is sensitive to differently scaled features. Stan-
+  dard implementations implicitly standardize (so you don’t have to remember this
+  detail). However, if you use sophisticated implementations, scaling can turn into
+  a serious issue. As a result, you should always standardize the predictors. Gradient
+  descent calculates the solution by optimizing the coefficients slowly and system-
+  atically. It bases its update formula on the mathematical derivative of the cost
+  function:
 
-                          wj   wj      1   ( Xw   y) x j
-                                       n
+  wj  wj  1  ( Xw  y) x j
+  n
 
-                     The single weight wj, relative to the feature j, is updated by subtracting from it a
-                     term consisting of a difference divided by the number of examples (n) and a learn-
-                     ing factor alpha, which determines the impact of the difference in the resulting
-                     new wj. (A small alpha reduces the update effect.) The part of the formula that
-                     reads (Xw –y) calculates the difference between the prediction from the model
-                     and the value to predict. By calculating this difference, you tell the algorithm the
-                     size of the prediction error. The difference is then multiplied by the value of the
-                     feature j. The multiplication of the error by the feature value enforces a correction
-                     on the coefficient of the feature proportional to the value of the feature itself.
-                     Because the features pool into a summation, the formula won’t work with efficacy
-                     regardless of whether you’re mixing features of different scale — the larger scale
-                     will dominate the summation. For instance, mixing measures expressed in kilo-
-                     meters and centimeters isn’t a good idea in gradient descent, unless you trans-
-                     form them using standardization.
-
-
+  The single weight wj, relative to the feature j, is updated by subtracting from it a
+  erm consisting of a difference divided by the number of examples (n) and a learn-
+  ing factor alpha, which determines the impact of the difference in the resulting
+  new wj. (A small alpha reduces the update effect.) The part of the formula that
+  reads (Xw –y) calculates the difference between the prediction from the model
+  and the value to predict. By calculating this difference, you tell the algorithm the
+  size of the prediction error. The difference is then multiplied by the value of the
+  feature j. The multiplication of the error by the feature value enforces a correction
+  on the coefficient of the feature proportional to the value of the feature itself.
+  Because the features pool into a summation, the formula won’t work with efficacy
+  regardless of whether you’re mixing features of different scale — the larger scale
+  will dominate the summation. For instance, mixing measures expressed in kilo-
+  meters and centimeters isn’t a good idea in gradient descent, unless you trans-
+  form them using standardization.
 
 
-                                      CHAPTER 15 Working with Linear Models the Easy Way              261
 
+
+  CHAPTER 15 Working with Linear Models the Easy Way  261
 
 [PAGE 276]
-              Math is part of machine learning, and sometimes you can’t avoid learning formu-
-              las because they prove useful for understanding how algorithms work. After
-              demystifying complex matrix formulas into sets of summations, you can deter-
-              mine how algorithms work under the hood and act to ensure that the algorithm
-              engine works better by having the right data and correctly set parameters.
+Math is part of machine learning, and sometimes you can’t avoid learning formu-
+  las because they prove useful for understanding how algorithms work. After
+  demystifying complex matrix formulas into sets of summations, you can deter-
+  mine how algorithms work under the hood and ac  o ensure tha  he algorithm
+  engine works better by having the right data and correctly set parameters.
 
-              The following Python example uses the Boston dataset from Scikit-learn to try to
-              guess the Boston housing prices using a linear regression. The example also tries
-              to determine which variables influence the result more. Beyond computational
-              issues, standardizing the predictors proves quite useful if you want to determine
-              the influential variables.
+  The following Python example uses the Boston dataset from Scikit-learn to try to
+  guess the Boston housing prices using a linear regression. The example also tries
+  o determine which variables influence the result more. Beyond computational
+  issues, standardizing the predictors proves quite useful if you wan  o determine
+  he influential variables.
 
-                from sklearn.datasets import load_boston
-                from sklearn.preprocessing import scale
-                boston = load_boston()
-                X, y = scale(boston.data), boston.target
+  from sklearn.datasets import load_boston
+  from sklearn.preprocessing import scale
+  boston = load_boston()
+  X, y = scale(boston.data), boston.target
 
-              The regression class in Scikit-learn is part of the linear_model module. Because
-              you previously scaled the X variables, you don’t need to decide any other prepara-
-              tions or special parameters when using this algorithm.
+  The regression class in Scikit-learn is part of the linear_model module. Because
+  you previously scaled the X variables, you don’t need to decide any other prepara-
+  ions or special parameters when using this algorithm.
 
-                from sklearn.linear_model import LinearRegression
-                regression = LinearRegression()
-                regression.fit(X,y)
+  from sklearn.linear_model import LinearRegression
+  regression = LinearRegression()
+  regression.fit(X,y)
 
-              Now that the algorithm is fitted, you can use the score method to report the R2
-              measure.
+  Now tha  he algorithm is fitted, you can use the score method to repor  he R2
+  measure.
 
-                print (regression.score(X,y))
+  print (regression.score(X,y))
 
-                0.740607742865
+  0.740607742865
 
-              R2, also known as coefficient of determination, is a measure ranging from 0 to 1.
-              It shows how using a regression model is better in predicting the response than
-              using a simple mean. The coefficient of determination is derived from statistical
-              practice and directly relates to the sum of squared errors. You can calculate the R2
-              value by hand using the following formula:
+  R2, also known as coefficient of determination, is a measure ranging from 0 to 1.
+  It shows how using a regression model is better in predicting the response than
+  using a simple mean. The coefficient of determination is derived from statistical
+  practice and directly relates to the sum of squared errors. You can calculate the R2
+  value by hand using the following formula:
 
-                              ( Xw y ) 2
-                   R2   1
-                               ( y y )2
+  ( Xw y ) 2
+  R2  1
+  ( y y )2
 
-              The upper part of the division represents the usual difference between response and
-              prediction, whereas the lower part represents the difference between the mean of the
-              response and the response itself. You square and sum both differences across the
-              examples. In terms of code, you can easily translate the formulation into programming
-              commands and then compare the result with what the Scikit-learn model reports:
+  The upper part of the division represents the usual difference between response and
+  prediction, whereas the lower part represents the difference between the mean of the
+  response and the response itself. You square and sum both differences across the
+  examples. In terms of code, you can easily translate the formulation into programming
+  commands and then compare the result with wha  he Scikit-learn model reports:
 
-262   PART 4 Learning from Smart and Big Data
-
+262  PART 4 Learning from Smart and Big Data
 
 [PAGE 277]
-  import numpy as np
+import numpy as np
   mean_y = np.mean(y)
   squared_errors_mean = np.sum((y-mean_y)**2)
   squared_errors_model = np.sum((y –
-     regression.predict(X))**2)
+  regression.predict(X))**2)
   R2 = 1- (squared_errors_model / squared_errors_mean)
   print (R2)
 
@@ -224,8 +220,8 @@ snooping or leakage).
 
 Because R2 relates to the sum of squared errors and represents how data points
 can represent a line in a linear regression, it also relates to the statistical correla-
-tion measure. Correlation in statistics is a measure ranging from +1 to –1 that tells
-how two variables relate linearly (that is, if you plot them together, they tell how
+tion measure. Correlation in statistics is a measure ranging from +1 to –1 tha  ells
+how two variables relate linearly (that is, if you plo  hem together, they tell how
 the lines resemble each other). When you square a correlation, you get a propor-
 tion of how much variance two variables share. In the same way, no matter how
 many predictors you have, you can also compute R2 as the quantity of information
@@ -239,83 +235,81 @@ data rather than learn from it. In certain circumstances, this problem can also
 happen when you’re using simpler models, such as linear regression.
 
 To understand what drives the estimates in the multiple regression model, you
-have to look at the coefficients_ attribute, which is an array containing the
+have to look a  he coefficients_ attribute, which is an array containing the
 regression beta coefficients. By printing the boston.DESCR attribute, you can
 understand the variable reference.
 
   print ([a+':'+str(round(b,1)) for a, b in
-          zip(boston.feature_names, regression.coef_,)])
+  zip(boston.feature_names, regression.coef_,)])
 
   ['CRIM:-0.9', 'ZN:1.1', 'INDUS:0.1', 'CHAS:0.7',
-   'NOX:-2.1', 'RM:2.7', 'AGE:0.0', 'DIS:-3.1',
-   'RAD:2.7', 'TAX:-2.1', 'PTRATIO:-2.1',
-   'B:0.9', 'LSTAT:-3.7']
+  'NOX:-2.1', 'RM:2.7', 'AGE:0.0', 'DIS:-3.1',
+  'RAD:2.7', 'TAX:-2.1', 'PTRATIO:-2.1',
+  'B:0.9', 'LSTAT:-3.7']
 
 
 
 
-                 CHAPTER 15 Working with Linear Models the Easy Way               263
-
+  CHAPTER 15 Working with Linear Models the Easy Way  263
 
 [PAGE 278]
-              The DIS variable, which contains the weighted distances to five employment cen-
-              ters, has the largest absolute unit change. In real estate, a house that’s too far
-              away from people’s interests (such as work) lowers the value. Instead, AGE or
-              INDUS, which are both proportions that describe the building’s age and whether
-              nonretail activities are available in the area, don’t influence the result as much;
-              the absolute value of their beta coefficients is much lower.
+The DIS variable, which contains the weighted distances to five employment cen-
+  ers, has the largest absolute unit change. In real estate, a house that’s too far
+  away from people’s interests (such as work) lowers the value. Instead, AGE or
+  INDUS, which are both proportions that describe the building’s age and whether
+  nonretail activities are available in the area, don’t influence the result as much;
+  he absolute value of their beta coefficients is much lower.
 
 
 
 
 Mixing Variables of Different Types
-              Quite a few problems arise with the effective, yet simple, linear regression tool.
-              Sometimes, depending on the data you use, the problems are greater than the
-              benefits of using this tool. The best way to determine whether linear regression
-              will work is to use the algorithm and test its efficacy on your data.
+  Quite a few problems arise with the effective, yet simple, linear regression tool.
+  Sometimes, depending on the data you use, the problems are greater than the
+  benefits of using this tool. The best way to determine whether linear regression
+  will work is to use the algorithm and test its efficacy on your data.
 
-              Linear regression can model responses only as quantitative data. When you need
-              to model categories as a response, you must turn to logistic regression, covered
-              later in the chapter. When working with predictors, you do best by using continu-
-              ous numeric variables; although you can fit both ordinal numbers and, with some
-              transformations, qualitative categories.
+  Linear regression can model responses only as quantitative data. When you need
+  o model categories as a response, you mus  urn to logistic regression, covered
+  later in the chapter. When working with predictors, you do best by using continu-
+  ous numeric variables; although you can fit both ordinal numbers and, with some
+  ransformations, qualitative categories.
 
-              A qualitative variable might express a color feature, such as the color of a product,
-              or a feature that indicates the profession of a person. You have a number of options
-              for transforming a qualitative variable by using a technique such as binary encod-
-              ing (the most common approach). When making a qualitative variable binary, you
-              create as many features as classes in the feature. Each feature contains zero values
-              unless its class appears in the data, when it takes the value of one. This procedure
-              is called one-hot encoding (as previously mentioned in Chapter 9). A simple Python
-              example using the Scikit-learn preprocessing module shows how to perform one-
-              hot encoding:
+  A qualitative variable might express a color feature, such as the color of a product,
+  or a feature that indicates the profession of a person. You have a number of options
+  for transforming a qualitative variable by using a technique such as binary encod-
+  ing (the most common approach). When making a qualitative variable binary, you
+  create as many features as classes in the feature. Each feature contains zero values
+  unless its class appears in the data, when i  akes the value of one. This procedure
+  is called one-hot encoding (as previously mentioned in Chapter 9). A simple Python
+  example using the Scikit-learn preprocessing module shows how to perform one-
+  hot encoding:
 
-                from sklearn.preprocessing import OneHotEncoder,
-                   LabelEncoder
-                lbl = LabelEncoder()
-                enc = OneHotEncoder()
-                qualitative = ['red', 'red', 'green', 'blue',
-                                'red', 'blue', 'blue', 'green']
-                labels = lbl.fit_transform(qualitative).reshape(8,1)
-                print(enc.fit_transform(labels).toarray())
+  from sklearn.preprocessing import OneHotEncoder,
+  LabelEncoder
+  lbl = LabelEncoder()
+  enc = OneHotEncoder()
+  qualitative = ['red', 'red', 'green', 'blue',
+  'red', 'blue', 'blue', 'green']
+  labels = lbl.fit_transform(qualitative).reshape(8,1)
+  print(enc.fit_transform(labels).toarray())
 
-                [[ 0.   0.   1.]
-                 [ 0.   0.   1.]
-                 [ 0.   1.   0.]
+  [[ 0.  0.  1.]
+  [ 0.  0.  1.]
+  [ 0.  1.  0.]
 
 
 
-264   PART 4 Learning from Smart and Big Data
-
+264  PART 4 Learning from Smart and Big Data
 
 [PAGE 279]
-   [ 1.   0.   0.]
-   [ 0.   0.   1.]
-   [ 1.   0.   0.]
-   [ 1.   0.   0.]
-   [ 0.   1.   0.]]
+[ 1.  0.  0.]
+  [ 0.  0.  1.]
+  [ 1.  0.  0.]
+  [ 1.  0.  0.]
+  [ 0.  1.  0.]]
 
-In statistics, when you want to make a binary variable out of a categorical one, you
+In statistics, when you wan  o make a binary variable out of a categorical one, you
 transform all the levels but one because you use the inverse matrix computation
 formula, which has quite a few limitations. In machine learning you use gradient
 descent, so you instead transform all the levels.
@@ -330,16 +324,16 @@ regression because the model tries to minimize the square value of the errors (a
 called residuals). Outliers have large residuals, thus forcing the algorithm to focus
 more on them than on regular points.
 
-The greatest linear regression limitation is that the model is a summation of inde-
-pendent terms, because each feature stands alone in the summation, multiplied
+The greatest linear regression limitation is tha  he model is a summation of inde-
+penden  erms, because each feature stands alone in the summation, multiplied
 only by its own beta. This mathematical form is perfect for expressing a situation
 in which the features are unrelated. For instance, a person’s age and eye color are
 unrelated terms because they do not influence each other. Thus, you can consider
-them independent terms and, in a regression summation, it makes sense that they
+them independen  erms and, in a regression summation, it makes sense tha  hey
 stay separated. On the other hand, a person’s age and hair color aren’t unrelated,
-because aging causes hair to whiten. When you put these features in a regression
+because aging causes hair to whiten. When you pu  hese features in a regression
 summation, it’s like summing the same information. Because of this limitation,
-you can’t determine how to represent the effect of variable combinations on the
+you can’t determine how to represen  he effect of variable combinations on the
 outcome. In other words, you can’t represent complex situations with your data.
 Because the model is made of simple combinations of weighted features, it
 expresses more bias than variance in its predictions. In fact, after fitting the
@@ -357,56 +351,55 @@ how linear: The older the child gets, the taller he or she is. However, some chi
 
 
 
-                CHAPTER 15 Working with Linear Models the Easy Way              265
-
+  CHAPTER 15 Working with Linear Models the Easy Way  265
 
 [PAGE 280]
-              grow more (overall height) and some grow faster (growth in a certain amount of
-              time). This observation holds when you expect a linear model to find an average
-              answer. However, after a certain age, children stop growing and the height remains
-              constant for a long part of life, slowly decreasing in later age. Clearly, a linear
-              regression can’t grasp such a nonlinear relationship. (In the end, you can repre-
-              sent it as a kind of parabola.)
+grow more (overall height) and some grow faster (growth in a certain amount of
+  ime). This observation holds when you expect a linear model to find an average
+  answer. However, after a certain age, children stop growing and the height remains
+  constant for a long part of life, slowly decreasing in later age. Clearly, a linear
+  regression can’t grasp such a nonlinear relationship. (In the end, you can repre-
+  sent it as a kind of parabola.)
 
-              Another age-related example is the amount spent for consumer products. People
-              in the earliest phases of their life tend to spend less. Expenditures increase during
-              the middle of life (maybe because of availability of more income or larger expenses
-              because of family obligations), but they decrease again in the latter part life
-              (clearly another nonlinear relationship). Observing and thinking more intensely
-              of the world around us shows that many nonlinear relationships exist.
+  Another age-related example is the amount spent for consumer products. People
+  in the earliest phases of their life tend to spend less. Expenditures increase during
+  he middle of life (maybe because of availability of more income or larger expenses
+  because of family obligations), bu  hey decrease again in the latter part life
+  (clearly another nonlinear relationship). Observing and thinking more intensely
+  of the world around us shows that many nonlinear relationships exist.
 
-              Because the relation between the target and each predictor variable is based on a
-              single coefficient, you don’t have a way to represent complex relations like a
-              parabola (a unique value of x maximizing or minimizing the response), an expo-
-              nential growth, or a more complex nonlinear curve unless you enrich the feature.
-              The easiest way to model complex relations is by employing mathematical trans-
-              formations of the predictors using polynomial expansion. Polynomial expansion,
-              given a certain degree d, creates powers of each feature up to the d-power and
-              d-combinations of all the terms. For instance, if you start with a simple linear
-              model such as the following Python code:
+  Because the relation between the target and each predictor variable is based on a
+  single coefficient, you don’t have a way to represent complex relations like a
+  parabola (a unique value of x maximizing or minimizing the response), an expo-
+  nential growth, or a more complex nonlinear curve unless you enrich the feature.
+  The easiest way to model complex relations is by employing mathematical trans-
+  formations of the predictors using polynomial expansion. Polynomial expansion,
+  given a certain degree d, creates powers of each feature up to the d-power and
+  d-combinations of all the terms. For instance, if you start with a simple linear
+  model such as the following Python code:
 
-                   y   b1x1 b2x 2 a
+  y  b1x1 b2x 2 a
 
-              and then use a polynomial expansion of the second degree, that model becomes
+  and then use a polynomial expansion of the second degree, that model becomes
 
-                   y   b1x1 b2x2 a b3x1        2 b4x2     2 b5x1x2
+  y  b1x1 b2x2 a b3x1  2 b4x2  2 b5x1x2
 
-              You make the addition to the original formulation (the expansion) using powers
-              and combinations of the existing predictors. As the degree of the polynomial
-              expansion grows, so does the number of derived terms. The following Python
-              example uses the Boston dataset (found in previous examples) to check the tech-
-              nique’s effectiveness. If successful, the polynomial expansion will catch nonlinear
-              relationships in data and overcome any nonseparability (the problem seen with
-              the perceptron algorithm in Chapter 12) at the expense of an increased number of
-              predictors.
+  You make the addition to the original formulation (the expansion) using powers
+  and combinations of the existing predictors. As the degree of the polynomial
+  expansion grows, so does the number of derived terms. The following Python
+  example uses the Boston dataset (found in previous examples) to check the tech-
+  nique’s effectiveness. If successful, the polynomial expansion will catch nonlinear
+  relationships in data and overcome any nonseparability (the problem seen with
+  he perceptron algorithm in Chapter 12) a  he expense of an increased number of
+  predictors.
 
-                from sklearn.preprocessing import PolynomialFeatures
-                from sklearn.cross_validation import train_test_split
+  from sklearn.preprocessing import PolynomialFeatures
+  from sklearn.cross_validation impor  rain_test_split
 
-                pf = PolynomialFeatures(degree=2)
-                poly_X = pf.fit_transform(X)
-
-
+  pf = PolynomialFeatures(degree=2)
+  poly_X = pf.fit_transform(X)
 
 
-266   PART 4 Learning from Smart and Big Data
+
+
+266  PART 4 Learning from Smart and Big Data

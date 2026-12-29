@@ -1,207 +1,204 @@
 [PAGE 121]
-4.4. ADVANCED RANKING TECHNIQUES                                              105
+4.4. ADVANCED RANKING TECHNIQUES  105
 
-   • Sports contest results: Typical sporting events, be they football games or
-     chess matches, pit teams A and B against each other. Only one of them
-     will win. Thus each match is essentially a binary comparison of merit.
+  • Sports contest results: Typical sporting events, be they football games or
+  chess matches, pi  eams A and B against each other. Only one of them
+  will win. Thus each match is essentially a binary comparison of merit.
 
-   • Votes and polls: Knowledgeable individuals are often asked to compare
-     options and decide which choice they think is better. In an election, these
-     comparisons are called votes. A major component of certain university
-     rankings come from asking professors: which school is better, A or B?
-     In the movie The Social Network, Facebook’s Mark Zuckerberg is shown
-     getting his start with FaceMash, a website showing viewers two faces and
-     asking them to pick which one is more attractive. His site then ranked all
-     the faces from most to least attractive, based on these paired comparisons.
+  • Votes and polls: Knowledgeable individuals are often asked to compare
+  options and decide which choice they think is better. In an election, these
+  comparisons are called votes. A major component of certain university
+  rankings come from asking professors: which school is better, A or B?
+  In the movie The Social Network, Facebook’s Mark Zuckerberg is shown
+  getting his start with FaceMash, a website showing viewers two faces and
+  asking them to pick which one is more attractive. His site then ranked all
+  he faces from mos  o least attractive, based on these paired comparisons.
 
-   • Implicit comparisons: From the right vantage point, feature data can be
-     meaningfully interpreted as pairwise comparisons. Suppose a student has
-     been accepted by both universities A and B, but opts for A. This can be
-     taken as an implicit vote that A is better than B.
+  • Implicit comparisons: From the right vantage point, feature data can be
+  meaningfully interpreted as pairwise comparisons. Suppose a student has
+  been accepted by both universities A and B, but opts for A. This can be
+  aken as an implicit vote that A is better than B.
 
-    What is the right way to interpret collections of such votes, especially where
+  What is the right way to interpret collections of such votes, especially where
 there are many candidates, and not all pairs of players face off against each
 other? It isn’t reasonable to say the one with the most wins wins, because (a)
 they might have competed in more comparisons than other players, and (b) they
 might have avoided strong opponents and beaten up only inferior competition.
-    The Elo system starts by rating all players, presumably equally, and then
+  The Elo system starts by rating all players, presumably equally, and then
 incrementally adjusts each player’s score in response to the result of each match,
 according to the formula:
 
-                          r0 (A) = r(A) + k(SA − µA ),
+  r0 (A) = r(A) + k(SA − µA ),
 
 where
 
-   • r(A) and r0 (A) represent the previous and updated scores for player A.
+  • r(A) and r0 (A) represen  he previous and updated scores for player A.
 
-   • k is a fixed parameter reflecting the maximum possible score adjustment
-     in response to a single match. A small value of k results in fairly static
-     rankings, while using too large a k will cause wild swings in ranking based
-     on the latest match.
+  • k is a fixed parameter reflecting the maximum possible score adjustment
+  in response to a single match. A small value of k results in fairly static
+  rankings, while using too large a k will cause wild swings in ranking based
+  on the latest match.
 
-   • SA is the scoring result achieved by player A in the match under consid-
-     eration. Typically, SA = 1 if A won, and SA = −1 if A lost.
+  • SA is the scoring result achieved by player A in the match under consid-
+  eration. Typically, SA = 1 if A won, and SA = −1 if A lost.
 
-   • µA was the expected result for A when competing against B. If A has
-     exactly the same skill level as B, then presumably µA = 0. But suppose
-     that A is a champion and B is a beginner or chump. Our expectation is
-     that A should almost certainly win in a head-to-head matchup, so µA > 0
-     and is likely to be quite close to 1.
-
+  • µA was the expected result for A when competing against B. If A has
+  exactly the same skill level as B, then presumably µA = 0. But suppose
+  hat A is a champion and B is a beginner or chump. Our expectation is
+  hat A should almost certainly win in a head-to-head matchup, so µA > 0
+  and is likely to be quite close to 1.
 
 [PAGE 122]
-106                                        CHAPTER 4. SCORES AND RANKINGS
+106  CHAPTER 4. SCORES AND RANKINGS
 
 
 
-                      1.0
+  1.0
 
 
-                      0.8
+  0.8
 
 
-                      0.6
-               f(x)
-                      0.4
+  0.6
+  f(x)
+  0.4
 
 
-                      0.2                                    c=1
-                                                             c = 0.2
-                      0.0                                    c = 0.4
-                       −15     −10    −5        0      5    10         15
-                                                x
+  0.2  c=1
+  c = 0.2
+  0.0  c = 0.4
+  −15  −10  −5  0  5  10  15
+  x
 
 
 
  Figure 4.5: The shape of the logit function, for three different values for c.
 
 
-   All is clear here except how to determine µA . Given an estimate of the
+  All is clear here except how to determine µA . Given an estimate of the
 probability that A beats B (PA>B ), then
 
-                             µA = 1 · PA>B + (−1) · (1 − PA>B ).
+  µA = 1 · PA>B + (−1) · (1 − PA>B ).
 
-    This win probability clearly depends on the magnitude of the skill difference
+  This win probability clearly depends on the magnitude of the skill difference
 between players A and B, which is exactly what is supposed to be measured by
 the ranking system. Thus x = r(A) − r(B) represents this skill difference.
-    To complete the Elo ranking system, we need a way to take this real variable
-x and convert it to a meaningful probability. This is an important problem we
+  To complete the Elo ranking system, we need a way to take this real variable
+x and convert i  o a meaningful probability. This is an important problem we
 will repeatedly encounter in this book, solved by a bit of mathematics called
 the logit function.
 
 The Logit Function
-Suppose we want to take a real variable −∞ < x < ∞ and convert it to a
+Suppose we wan  o take a real variable −∞ < x < ∞ and convert i  o a
 probability 0 ≤ p ≤ 1. There are many ways one might imagine doing this, but
 a particularly simple transformation is p = f (x), where
-                                                   1
-                                      f (x) =
-                                                1 + e−cx
-   The shape of the logit function f (x) is shown in Figure 4.5. Particularly
-note the special cases at the mid and endpoints:
+  1
+  f (x) =
+  1 + e−cx
+  The shape of the logit function f (x) is shown in Figure 4.5. Particularly
+note the special cases a  he mid and endpoints:
 
-      • When two players are of equal ability, x = 0, and f (0) = 1/2, reflects that
-        both players have an equal probability of winning.
+  • When two players are of equal ability, x = 0, and f (0) = 1/2, reflects that
+  both players have an equal probability of winning.
 
-      • When player A has a vast advantage, x → ∞, and f (∞) = 1, defining
-        that A is a lock to win the match.
-
+  • When player A has a vast advantage, x → ∞, and f (∞) = 1, defining
+  hat A is a lock to win the match.
 
 [PAGE 123]
-4.4. ADVANCED RANKING TECHNIQUES                                                       107
+4.4. ADVANCED RANKING TECHNIQUES  107
 
-      Garry Kasparov
-                            Steven
-                                  Skiena
-                                                  Judit
-                                                      Polgar
-                                                                       Magnus
-                                                                            Carlsen
-                                                                               
-            2851                   1200                  2735                  2882
-
-
-
-
-                   Steven Skiena                                Judit Polgar
-                     K = 2771                                     P = 2790
-                     S = 1280                                     C = 2827
+  Garry Kasparov
+    Steven
+   Skiena
+    Judit
+   Polgar
+    Magnus
+   Carlsen
+  
+  2851  1200  2735  2882
 
 
 
-                                          Judit Polgar
-                                           P = 2790
-                                           S = 1280
+
+  Steven Skiena  Judit Polgar
+  K = 2771  P = 2790
+  S = 1280  C = 2827
+
+
+
+  Judit Polgar
+  P = 2790
+  S = 1280
 
 Figure 4.6: Changes in ELO scores as a consequence of an unlikely chess tour-
 nament.
 
 
-   • When player B has a vast advantage, x → −∞, and f (−∞) = 0, denoting
-     that B is a lock to win the match.
+  • When player B has a vast advantage, x → −∞, and f (−∞) = 0, denoting
+  hat B is a lock to win the match.
 
 These are exactly the values we want if x measures the skill difference between
 the players.
-    The logit function smoothly and symmetrically interpolates between these
+  The logit function smoothly and symmetrically interpolates between these
 poles. The parameter c in the logit function governs how steep the transition
 is. Do small differences in skill translate into large differences in the probability
 of winning? For c = 0, the landscape is as flat as a pancake: f (x) = 1/2 for all
 x. The larger c is, the sharper the transition, as shown in Figure 4.5. Indeed,
 c = ∞ yields a step function from 0 to 1.
-    Setting c = 1 is a reasonable start, but the right choice is domain specific.
+  Setting c = 1 is a reasonable start, bu  he right choice is domain specific.
 Observing how often a given skill-difference magnitude results in an upset (the
 weaker party winning) helps specify the parameter. The Elo Chess ranking
 system was designed so that r(A) − r(B) = 400 means that A has ten times the
 probability of winning than B.
-    Figure 4.6 illustrates Elo computations, in the context of a highly unlikely
+  Figure 4.6 illustrates Elo computations, in the context of a highly unlikely
 tournament featuring three of the greatest chess players in history, and one low-
 ranked patzer. Here k = 40, implying a maximum possible scoring swing of 80
 points as a consequence of any single match. The standard logit function gave
 Kasparov a probability of 0.999886 of beating Skiena in the first round, but
-through a miracle akin to raising Lazarus the match went the other way. As a
+through a miracle akin to raising Lazarus the match wen  he other way. As a
 consequence, 80 points went from Kasparov’s ranking to mine.
-    On the other side of the bracket two real chess champions did battle, with the
+  On the other side of the bracke  wo real chess champions did battle, with the
 more imaginable upset by Polgar moving only 55 points. She wiped the floor
 with me the final round, an achievement so clearly expected that she gained
 essentially zero rating points. The Elo method is very effective at updating
 ratings in response to surprise, not just victory.
 
-
 [PAGE 124]
-108                                      CHAPTER 4. SCORES AND RANKINGS
+108  CHAPTER 4. SCORES AND RANKINGS
 
 
-                 1        A     B      A     A                       A: 5
-                 2        C     A      B     B                       B: 8
-                 3        B     C      C     D                       C: 12
-                 4        D     D      E     C                       D: 16
-                 5        E     E      D     E                       E: 19
+  1  A  B  A  A  A: 5
+  2  C  A  B  B  B: 8
+  3  B  C  C  D  C: 12
+  4  D  D  E  C  D: 16
+  5  E  E  D  E  E: 19
 Figure 4.7: Borda’s method for constructing the consensus ranking of
 {A, B, C, D, E} from a set of four input rankings, using linear weights.
 
 
-4.4.2      Merging Rankings
-                                                                
-                                                                 n
-Any single numeric feature f , like height, can seed             2   pairwise comparisons
+4.4.2  Merging Rankings
+   
+  n
+Any single numeric feature f , like height, can seed  2  pairwise comparisons
 among n items, by testing whether f (A) > f (B) for each pair of items A and
-B. We could feed these pairs to the Elo method to obtain a ranking, but this
-would be a silly way to think about things. After all, the result of any such
-analysis would simply reflect the sorted order of f .
-    Integrating a collection of rankings by several different features makes for a
-more interesting problem, however. Here we interpret the sorted order of the
+B. We could feed these pairs to the Elo method to obtain a ranking, bu  his
+would be a silly way to think abou  hings. After all, the result of any such
+analysis would simply reflec  he sorted order of f .
+  Integrating a collection of rankings by several different features makes for a
+more interesting problem, however. Here we interpre  he sorted order of the
 ith feature as defining a permutation Pi on the items of interest. We seek the
 consensus permutation P , which somehow best reflects all of the component
 permutations P1 , . . . , Pk .
-    This requires defining a distance function to measure the similarity between
+  This requires defining a distance function to measure the similarity between
 two permutations. A similar issue arose in defining the Spearman rank corre-
 lation coefficient (see Section 2.3.1), where we compared two variables by the
 measure of agreement in the relative order of the elements.1
-    Borda’s method creates a consensus ranking from multiple other rankings by
-using a simple scoring system. In particular, we assign a cost or weight to each
+  Borda’s method creates a consensus ranking from multiple other rankings by
+using a simple scoring system. In particular, we assign a cost or weigh  o each
 of the n positions in the permutation. Then, for each of the n elements, we sum
 up the weights of its positions over all of the k input rankings. Sorting these n
 scores determines the final consensus ranking.
-    All is now clear except for the mapping between positions and costs. The
+  All is now clear except for the mapping between positions and costs. The
 simplest cost function assign i points for appearing in the ith position in each
 permutation, i.e. we sum up the ranks of the element over all permutations.
 This is what we do in the example of Figure 4.7. Item A gets 3 · 1 + 1 · 2 = 5
@@ -209,16 +206,15 @@ points on the strength of appearing first in three rankings and second in one.
 Item C finishes with 12 points by finishing 2, 3, 3, and 4. The final consensus
 ranking of {A, B, C, D, E} integrates all the votes from all input rankings, even
 though the consensus disagrees at least in part with all four input rankings.
-    But it is not clear that using linear weights represents the best choice,
+  But it is not clear that using linear weights represents the best choice,
 because it assumes uniform confidence in our accuracy to position elements
-   1 Observe the difference between a similarity measure and a distance metric. In correlation,
+  1 Observe the difference between a similarity measure and a distance metric. In correlation,
 
 the scores get bigger as elements get more similar, while in a distance function the difference
 goes to zero. Distance metrics will be discussed more thoroughly in Section 10.1.1.
 
-
 [PAGE 125]
-4.4. ADVANCED RANKING TECHNIQUES                                             109
+4.4. ADVANCED RANKING TECHNIQUES  109
 
 
 
@@ -227,46 +223,45 @@ Figure 4.8: Equally-spaced values by the normal distribution are closer in the
 middle than the ends, making appropriate weights for Borda’s method.
 
 
-throughout the permutation. Typically, we will know the most about the mer-
+throughou  he permutation. Typically, we will know the most abou  he mer-
 its of our top choices, but will be fairly fuzzy about exactly how those near the
 middle order among themselves. If this is so, a better approach might be to
 award more points for the distinction between 1st and 2nd than between 110th
 and 111th.
-    This type of weighting is implicitly performed by a bell-shaped curve. Sup-
+  This type of weighting is implicitly performed by a bell-shaped curve. Sup-
 pose we sample n items at equal intervals from a normal distribution, as shown
 in Figure 4.8. Assigning these x values as the positional weights produces more
-spread at the highest and lowest ranks than the center. The tail regions really
+spread a  he highest and lowest ranks than the center. The tail regions really
 are as wide as they appear for these 50 equally-spaced points: recall that 95%
 of the probability mass sits within 2σ of the center.
-    Alternately, if our confidence is not symmetric, we could sample from the
+  Alternately, if our confidence is not symmetric, we could sample from the
 half-normal distribution, so the tail of our ranks is weighted by the peak of
 the normal distribution. This way, there is the greatest separation among the
 highest-ranked elements, but little distinction among the elements of the tail.
-    Your choice of weighting function here is domain dependent, so pick one that
+  Your choice of weighting function here is domain dependent, so pick one that
 seems to do a good job on your problem. Identifying the very best cost function
-turns out to be an ill-posed problem. And strange things happen when we try
+turns ou  o be an ill-posed problem. And strange things happen when we try
 to design the perfect election system, as will be shown in Section 4.6.
 
 
-4.4.3    Digraph-based Rankings
+4.4.3  Digraph-based Rankings
 Networks provide an alternate way to think about a set of votes of the form “A
 ranks ahead of B.” We can construct a directed graph/network where there is
 a vertex corresponding to each entity, and a directed edge (A, B) for each vote
 that A ranks ahead of B.
-   The optimal ranking would then be a permutation P of the vertices which
-
+  The optimal ranking would then be a permutation P of the vertices which
 
 [PAGE 126]
-110                                  CHAPTER 4. SCORES AND RANKINGS
+110  CHAPTER 4. SCORES AND RANKINGS
 
-                        A                               A
+  A  A
 
 
-               B                 C            B                  C
+  B  C  B  C
 
-                    D                               D
+  D  D
 
-                          E                              E
+  E  E
 Figure 4.9: Consistently ordered preferences yield an acyclic graph or DAG
 (left). Inconsistent preferences result in directed cycles, which can be broken by
 deleting small sets of carefully selected edges, here shown dashed (right).
@@ -275,24 +270,24 @@ deleting small sets of carefully selected edges, here shown dashed (right).
 
 violates the fewest number of edges, where edge (A, B) is violated if B comes
 before A in the final ranking permutation P .
-    If the votes were totally consistent, then this optimal permutation would
+  If the votes were totally consistent, then this optimal permutation would
 violate exactly zero edges. Indeed, this is the case when there are no directed
 cycles in the graph. A directed cycle like (A, C), (C, E), (E, A) represents
 an inherent contradiction to any rank order, because there will always be an
 unhappy edge no matter which order you choose.
-    A directed graph without cycles is called a directed acyclic graph or DAG.
+  A directed graph without cycles is called a directed acyclic graph or DAG.
 An alert reader with a bit of algorithms background will recall that finding
 this optimal vertex order is called topologically sorting the DAG, which can
 be performed efficiently in linear time. Figure 4.9 (left) is a DAG, and has
 exactly two distinct orders consistent with the directed edges: {A, B, C, D, E}
 and {A, C, B, D, E}.
-    However, it is exceedingly unlikely that a real set of features or voters will
+  However, it is exceedingly unlikely that a real set of features or voters will
 all happen to be mutually consistent. The maximum acyclic subgraph problem
 seeks to find the smallest number of edges to delete to leave a DAG. Removing
 edge (E, A) suffices in Figure 4.9 (right). Unfortunately, the problem of finding
 the best ranking here is NP-complete, meaning that no efficient algorithm exists
 for finding the optimal solution.
-    But there are natural heuristics. A good clue as to where a vertex v belongs
+  Bu  here are natural heuristics. A good clue as to where a vertex v belongs
 is the difference dv between its in-degree and its out-degree. When dv is highly
 negative, it probably belongs near the front of the permutation, since it domi-
 nates many elements but is dominated by only a few. One can build a decent
@@ -301,105 +296,103 @@ better is incrementally inserting the most negative (or most positive) vertex v
 into its logical position, deleting the edges incident on v, and then adjusting the
 counts before positioning the next best vertex.
 
-
 [PAGE 127]
-4.5. WAR STORY: CLYDE’S REVENGE                                                  111
+4.5. WAR STORY: CLYDE’S REVENGE  111
 
-4.4.4     PageRank
+4.4.4  PageRank
 There is a different and more famous method to order the vertices in a network
 by importance: the PageRank algorithm underpinning Google’s search engine.
-    The web is constructed of webpages, most of which contain links to other
-webpages. Your webpage linking to mine is an implicit endorsement that you
+  The web is constructed of webpages, most of which contain links to other
+webpages. Your webpage linking to mine is an implicit endorsemen  hat you
 think my page is pretty good. If it is interpreted as a vote that “you think my
-page is better than yours,” we can construct the network of links and treat it
+page is better than yours,” we can construc  he network of links and treat it
 as a maximum acyclic-subgraph problem, discussed in the previous subsection.
-    But dominance isn’t really the right interpretation for links on the web.
+  But dominance isn’t really the right interpretation for links on the web.
 PageRank instead rewards vertices which have the most in-links to it: if all
 roads lead to Rome, Rome must be a fairly important place. Further, it weighs
 these in-links by the strength of the source: a link to me from an important
 page should count for more than one from a spam site.
-    The details here are interesting, but I will defer a deeper discussion to Section
+  The details here are interesting, but I will defer a deeper discussion to Section
 10.4, when we discuss network analysis. However, I hope this brief introduction
 to PageRank helps you appreciate the following tale.
 
 
-4.5      War Story: Clyde’s Revenge
+4.5  War Story: Clyde’s Revenge
 During my sophomore year of high school, I had the idea of writing a program to
-predict the outcome of professional football games. I wasn’t all that interested
+predic  he outcome of professional football games. I wasn’t all that interested
 in football as a sport, but I observed several of my classmates betting their
 lunch money on the outcome of the weekend football games. It seemed clear to
 me that writing a program which accurately predicted the outcome of football
 games could have significant value, and be a very cool thing to do besides.
-    In retrospect, the program I came up with now seems hopelessly crude. My
+  In retrospect, the program I came up with now seems hopelessly crude. My
 program would average the points scored by team x and the points allowed by
-team y to predict the number of points x will score against y.
+team y to predic  he number of points x will score against y.
 
 
-               ((points scored by team x) + (points allowed by team y))
-        Px =
-                                  2 × (games played)
+  ((points scored by team x) + (points allowed by team y))
+  Px =
+  2 × (games played)
 
 
-               ((points scored by team y) + (points allowed by team x))
-        Py =
-                                  2 × (games played)
+  ((points scored by team y) + (points allowed by team x))
+  Py =
+  2 × (games played)
 
-    I would then adjust these numbers up or down in response to other factors,
+  I would then adjus  hese numbers up or down in response to other factors,
 particularly home field advantage, round the numbers appropriately, and call
 what was left my predicted score for the game.
-    This computer program, Clyde, was my first attempt to build a scoring
+  This computer program, Clyde, was my first attemp  o build a scoring
 function for some aspect of the real world. It had a certain amount of logic
 going for it. Good teams score more points than they allow, while bad teams
 allow more points than they score. If team x plays a team y which has given up
 a lot of points, then x should score more points against y than it does against
 
-
 [PAGE 128]
-112                                 CHAPTER 4. SCORES AND RANKINGS
+112  CHAPTER 4. SCORES AND RANKINGS
 
 teams with better defenses. Similarly, the more points team x has scored against
 the rest of the league, the more points it is likely to score against y.
-   Of course, this crude model couldn’t capture all aspects of football reality.
+  Of course, this crude model couldn’t capture all aspects of football reality.
 Suppose team x has been playing all stiffs thus far in the season, while team y
-has been playing the best teams in the league. Team y might be a much better
+has been playing the bes  eams in the league. Team y might be a much better
 team than x even though its record so far is poor. This model also ignores
 any injuries a team is suffering from, whether the weather is hot or cold, and
 whether the team is hot or cold. It disregards all the factors that make sports
 inherently unpredictable.
-   And yet, even such a simple model can do a reasonable job of predicting
+  And yet, even such a simple model can do a reasonable job of predicting
 the outcome of football games. If you compute the point averages as above,
 and give the home team an additional three points as a bonus, you will pick
-the winner in almost two-thirds of all football games. Compare this to the even
+the winner in almos  wo-thirds of all football games. Compare this to the even
 cruder model of flipping a coin, which predicts only half the games correctly.
 That was the first major lesson Clyde taught me:
 
-      Even crude mathematical models can have real predictive power.
+  Even crude mathematical models can have real predictive power.
 
-    As an audacious 16 year-old, I wrote to our local newspaper, The New
+  As an audacious 16 year-old, I wrote to our local newspaper, The New
 Brunswick Home News, explaining that I had a computer program to predict
 football game results and was ready to offer them the exclusive opportunity to
-publish my predictions each week. Remember that this was back in 1977, well
+publish my predictions each week. Remember tha  his was back in 1977, well
 before personal computers had registered on the public consciousness. In those
 days, the idea of a high school kid actually using a computer had considerable
 gee-whiz novelty value. To appreciate how much times have changed, check out
 the article the paper published about Clyde and I in Figure 4.10.
-    I got the job. Clyde predicted the outcome of each game in the 1977 National
+  I go  he job. Clyde predicted the outcome of each game in the 1977 National
 Football League. As I recall, Clyde and I finished the season with the seemingly
 impressive record of 135–70. Each week, they would compare my predictions
-against those of the newspaper’s sportswriters. As I recall, we all finished within
+agains  hose of the newspaper’s sportswriters. As I recall, we all finished within
 a few games of each other, although most of the sportswriters finished with
 better records than the computer.
-    The Home News was so impressed by my work that they didn’t renew me
+  The Home News was so impressed by my work tha  hey didn’t renew me
 the following season. However, Clyde’s picks for the 1978 season were published
 in the Philadelphia Inquirer, a much bigger newspaper. I didn’t have the col-
 umn to myself, though. Instead, the Inquirer included me among ten amateur
-and professional prognosticators, or touts. Each week we had to predict the
-outcomes of four games against the point spread.
-    The point spread in football is a way of handicapping stronger teams for
+and professional prognosticators, or touts. Each week we had to predic  he
+outcomes of four games agains  he point spread.
+  The point spread in football is a way of handicapping stronger teams for
 betting purposes. The point spread is designed to make each game a 50/50
 proposition, and hence makes predicting the outcome of games much harder.
-    Clyde and I didn’t do very well against the spread during the 1978 National
+  Clyde and I didn’t do very well agains  he spread during the 1978 National
 Football League season, and neither did most of the other Philadelphia Inquirer
-touts. We predicted only 46% of our games correctly against the spread, a
+touts. We predicted only 46% of our games correctly agains  he spread, a
 performance good (or bad) enough to finish 7th out of the ten published prog-
-nosticators. Picking against the spread taught me a second major life lesson:
+nosticators. Picking agains  he spread taught me a second major life lesson:

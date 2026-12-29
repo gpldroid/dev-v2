@@ -1,5 +1,5 @@
 [PAGE 321]
-306                CHAPTER 10. DISTANCE AND NETWORK METHODS
+306  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
@@ -7,32 +7,32 @@
   Figure 10.2: The shape of circles defining equal distances changes with k.
 
 
-      Consider the distance of points p1 = (2, 0) and p2 = (2, 1.99) from the
-      origin:
+  Consider the distance of points p1 = (2, 0) and p2 = (2, 1.99) from the
+  origin:
 
-        – For k = 1, the distances are 2 and 3.99, respectively.
-        – For k = 2, they are 2 and 2.82136.
-        – For k = 1000, they are 2 and 2.00001.
-        – For k = ∞, they are 2 and 2.
+  – For k = 1, the distances are 2 and 3.99, respectively.
+  – For k = 2, they are 2 and 2.82136.
+  – For k = 1000, they are 2 and 2.00001.
+  – For k = ∞, they are 2 and 2.
 
-      The L∞ metric returns the largest single dimensional difference as the
-      distance.
+  The L∞ metric returns the largest single dimensional difference as the
+  distance.
 
-    We are comfortable with Euclidean distance because we live in a Euclidean
-world. We believe in the truth of the Pythagorean theorem, that the sides of
-a right triangle obey the relationship that a2 + b2 = c2 . In the world of Lk
+  We are comfortable with Euclidean distance because we live in a Euclidean
+world. We believe in the truth of the Pythagorean theorem, tha  he sides of
+a righ  riangle obey the relationship that a2 + b2 = c2 . In the world of Lk
 distances, the Pythagorean theorem would be ak + bk = ck .
-    We are similarly comfortable with the notion that circles are round. Recall
+  We are similarly comfortable with the notion that circles are round. Recall
 that a circle is defined as the collection of points which are at a distance r from
 an origin point p. Change the definition of distance, and you change the shape
 of a circle.
-    The shape of an Lk “circle” governs which points are equal neighbors about
+  The shape of an Lk “circle” governs which points are equal neighbors about
 a center point p. Figure 10.2 illustrates how the shape evolves with k. Under
 Manhattan distance (k = 1), the circle looks like a diamond. For k = 2, it is
-the round object we are familiar with. For k = ∞, this circle stretches out to
+the round object we are familiar with. For k = ∞, this circle stretches ou  o
 an axis-oriented box.
-    There is smooth transition from the diamond to the box as we vary 1 ≤ k ≤
-∞. Selecting the value of k is equivalent to choosing which circle best fits our
+  There is smooth transition from the diamond to the box as we vary 1 ≤ k ≤
+∞. Selecting the value of k is equivalen  o choosing which circle best fits our
 domain model. The distinctions here become particularly important in higher
 dimensional spaces: do we care about deviations in all dimensions, or primarily
 the biggest ones?
@@ -41,273 +41,267 @@ the biggest ones?
  the meaningfulness of your distance function, particularly in high-dimensional
  spaces.
 
-
 [PAGE 322]
-10.1. MEASURING DISTANCES                                                    307
+10.1. MEASURING DISTANCES  307
 
-    Taking the kth root of the sum of kth-power terms is necessary for the
+  Taking the kth root of the sum of kth-power terms is necessary for the
 resulting “distance” values to satisfy the metric property. However, in many
 applications we will be only using the distances for comparison: testing whether
 d(x, p) ≤ d(x, q) as opposed to using the values in formulas or isolation.
-    Because we take the absolute value of each dimensional distance before rais-
-ing it to the kth power, the summation within the distance function always
+  Because we take the absolute value of each dimensional distance before rais-
+ing i  o the kth power, the summation within the distance function always
 yields a positive value. The kth root/power function is monotonic, meaning
 that for x, y, k ≥ 0
-                              (x > y) → (xk > y k ).
-Thus the order of distance comparison is unchanged if we do not take the kth
+  (x > y) → (xk > y k ).
+Thus the order of distance comparison is unchanged if we do no  ake the kth
 root of the summation. Avoiding the kth root calculation saves time, which
 can prove non-trivial when many distance computations are performed, as in
 nearest neighbor search.
 
 
-10.1.3     Working in Higher Dimensions
+10.1.3  Working in Higher Dimensions
 I personally have no geometric sense about higher-dimensional spaces, anything
 where d > 3. Usually, the best we can do is to think about higher-dimensional
 geometries through linear algebra: the equations which govern our understand-
 ing of two/three-dimensional geometries readily generalize for arbitrary d, and
-that is just the way things work.
-    We can develop some intuition about working with a higher-dimensional data
-set through projection methods, which reduce the dimensionality to levels we
+that is jus  he way things work.
+  We can develop some intuition about working with a higher-dimensional data
+se  hrough projection methods, which reduce the dimensionality to levels we
 can understand. It is often helpful to visualize the two-dimensional projections
 of the data by ignoring the other d − 2 dimensions entirely, and instead study
 dot plots of dimensional pairs. Through dimension reduction methods like prin-
 ciple component analysis (see Section 8.5.2), we can combine highly correlated
 features to produce a cleaner representation. Of course, some details are lost in
 the process: whether it is noise or nuance depends upon your interpretation.
-    It should be clear that as we increase the number of dimensions in our data
+  It should be clear that as we increase the number of dimensions in our data
 set, we are implicitly saying that each dimension is a less important part of
 the whole. In measuring the distance between two points in feature space,
-understand that large d means that there are more ways for points to be close
+understand that large d means tha  here are more ways for points to be close
 (or far) from each other: we can imagine them being almost identical along all
 dimensions but one.
-    This makes the choice of distance metric most important in high-dimensional
+  This makes the choice of distance metric most important in high-dimensional
 data spaces. Of course, we can always stick with L2 distance, which is a safe
-and standard choice. But if we want to reward points for being close on many
+and standard choice. But if we wan  o reward points for being close on many
 dimensions, we prefer a metric leaning more towards L1 . If instead things are
 similar when there are no single fields of gross dissimilarity, we perhaps should
 be interested in something closer to L∞ .
-    One way to think about this is whether we are more concerned about random
+  One way to think abou  his is whether we are more concerned about random
 added noise to our features, or exceptional events leading to large artifacts. L1
 is undesirable in the former case, because the metric will add up the noise
 from all dimensions in the distance. But artifacts make L∞ suspect, because a
 
-
 [PAGE 323]
-308                CHAPTER 10. DISTANCE AND NETWORK METHODS
+308  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 substantial error in any single column will come to dominate the entire distance
 calculation.
- Take-Home Lesson: Use your freedom to select the best distance metric. Eval-
- uate how well different functions work to tease out the similarity of items in
+ Take-Home Lesson: Use your freedom to selec  he best distance metric. Eval-
+ uate how well different functions work to tease ou  he similarity of items in
  your data set.
 
 
 
-10.1.4     Dimensional Egalitarianism
+10.1.4  Dimensional Egalitarianism
 The Lk distance metrics all implicitly weigh each dimension equally. It doesn’t
 have to be this way. Sometimes we come to a problem with a domain-specific
 understanding that certain features are more important for similarity than oth-
 ers. We can encode this information using a coefficient ci to specify a different
-weight to each dimension:
-                           v
-                           u d                    d
-                           uX                     X
-                           k
-               dk (p, q) = t   ci |pi − qi |k = (   ci |pi − qi |k )1/k
-                              i=1                 i=1
+weigh  o each dimension:
+  v
+  u d  d
+  uX  X
+  k
+  dk (p, q) =  ci |pi − qi |k = (  ci |pi − qi |k )1/k
+  i=1  i=1
 
 We can view the traditional Lk distance as a special case of this more general
 formula, where ci = 1 for 1 ≤ i ≤ d. This dimension-weighted distance still
 satisfies the metric properties.
-    If you have ground-truth data about the desired distance between certain
-pairs of points, then you can use linear regression to fit the coefficients ci to best
+  If you have ground-truth data abou  he desired distance between certain
+pairs of points, then you can use linear regression to fi  he coefficients ci to best
 match your training set. But, generally speaking, dimension-weighted distance
 is often not a great idea. Unless you have a genuine reason to know that certain
-dimensions are more important than others, you are simply encoding your biases
+dimensions are more importan  han others, you are simply encoding your biases
 into the distance formula.
-    But much more serious biases creep in if you do not normalize your variables
+  But much more serious biases creep in if you do not normalize your variables
 before computing distances. Suppose we have a choice of reporting a distance
 in either meters or kilometers. The contribution of a 30 meter difference in the
 distance function will either be 302 = 900 or 0.03= 0.0009, literally a million-fold
 difference in weight.
-    The correct approach is to normalize the values of each dimension by Z-
+  The correct approach is to normalize the values of each dimension by Z-
 scores before computing your distance. Replace each value xi by its Z-score
 z = (x − µi )/σi , where µi is the mean value of dimension i and σi its standard
 deviation. Now the expected value of xi is zero for all dimensions, and the
 spread is tightly controlled if they were normally distributed to start with.
 More stringent efforts must be taken if a particular dimension is, say, power law
-distributed. Review Section 4.3 on normalization for relevant techniques, like
+distributed. Review Section 4.3 on normalization for relevan  echniques, like
 first hitting it with a logarithm before computing the Z-score.
 
  Take-Home Lesson: The most common use of dimension-weighted distance
- metrics is as a kludge to mask the fact that you didn’t properly normalize your
+ metrics is as a kludge to mask the fac  hat you didn’t properly normalize your
  data. Don’t fall into this trap. Replace the original values by Z-scores before
  computing distances, to ensure that all dimensions contribute equally to the
  result.
 
-
 [PAGE 324]
-10.1. MEASURING DISTANCES                                                        309
+10.1. MEASURING DISTANCES  309
 
 
 
 
-10.1.5     Points vs. Vectors
-Vectors and points are both defined by arrays of numbers, but they are concep-
+10.1.5  Points vs. Vectors
+Vectors and points are both defined by arrays of numbers, bu  hey are concep-
 tually different beasts for representing items in feature space. Vectors decouple
 direction from magnitude, and so can be thought of as defining points on the
 surface of a unit sphere.
-    To see why this is important, consider the problem of identifying the nearest
+  To see why this is important, consider the problem of identifying the nearest
 documents from word–topic counts. Suppose we have partitioned the vocabulary
 of English into n different subsets based on topics, so each vocabulary word sits
 in exactly one of the topics. We can represent each article A as a bag of words, as
 a point p in n-dimensional space where pi equals the number of words appearing
 in article A that come from topic i.
-    If we want a long article on football to be close to a short article on football,
+  If we want a long article on football to be close to a short article on football,
 the magnitude of this vector cannot matter, only its direction. Without nor-
 malization for length, all the tiny tweet-length documents will bunch up near
 the origin, instead of clustering semantically in topic space as we desire.
-    Norms are measures of vector magnitude, essentially distance functions in-
+  Norms are measures of vector magnitude, essentially distance functions in-
 volving only one point, because the second is taken to be the origin. Vectors
 are essentially normalized points, where we divide the value of each dimension
 of p by its L2 -norm L2 (p), which is the distance between p and the origin O:
-                                          v
-                                          u n
-                                          uX
-                                 L2 (p) = t   p2   i
-                                             i=1
+  v
+  u n
+  uX
+  L2 (p) =  p2  i
+  i=1
 
 
 After such normalization, the length of each vector will be 1, turning it into a
-point on the unit sphere about the origin.
-    We have several possible distance metrics to use in comparing pairs of vec-
+point on the unit sphere abou  he origin.
+  We have several possible distance metrics to use in comparing pairs of vec-
 tors. The first class is defined by the Lk metrics, including Euclidean distance.
 This works because points on the surface of a sphere are still points in space.
 But we can perhaps more meaningfully consider the distance between two vec-
-tors in terms of the angle defined between them. We have seen that the cosine
+tors in terms of the angle defined between them. We have seen tha  he cosine
 similarity between two points p and q is their dot product divided by their
 L2 -norms:
-                                               p·q
-                                cos(p, q) =
-                                            ||p|| ||q||
+  p·q
+  cos(p, q) =
+  ||p|| ||q||
 For previously normalized vectors, these norms equal 1, so all that matters is
 the dot product.
-   The cosine function here is a similarity function, not a distance measure,
+  The cosine function here is a similarity function, not a distance measure,
 because larger values mean higher similarity. Defining a cosine distance as
 1 − | cos(p, q)| does yield distance measure that satisfies three of the metric
-properties, all but the triangle inequality. A true distance metric follows from
-
+properties, all bu  he triangle inequality. A true distance metric follows from
 
 [PAGE 325]
-310                CHAPTER 10. DISTANCE AND NETWORK METHODS
+310  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 angular distance, where
-                                               arccos(cos(p, q))
-                          d(p, q) = 1 −
-                                                      π
+  arccos(cos(p, q))
+  d(p, q) = 1 −
+  π
 Here arccos() is the inverse cosine function cos−1 (), and π is the largest angle
 range in radians.
 
-10.1.6     Distances between Probability Distributions
+10.1.6  Distances between Probability Distributions
 Recall the Kolmogorov-Smirnov test (Section 5.3.3), which enabled us to deter-
 mine whether two sets of samples were likely drawn from the same underlying
 probability distribution.
-    This suggests that we often need a way to compare a pair of distributions and
+  This suggests that we often need a way to compare a pair of distributions and
 determine a measure of similarity or distance between them. A typical appli-
 cation comes in measuring how closely one distribution approximates another,
 providing a way to identify the best of a set of possible models.
-    The distance measures that have been described for points could, in princi-
+  The distance measures that have been described for points could, in princi-
 ple, be applied to measure the similarity of two probability distributions P and
 Q over a given discrete variable range R.
-    Suppose that R can take on any of exactly d possible values, say R =
+  Suppose that R can take on any of exactly d possible values, say R =
 {r1 , . . . , rd }. Let pi (qi ) denote the probability that X = ri under distribu-
 tion P (Q). Since P and Q are both probability distributions, we know that
-                                   d
-                                   X            d
-                                                X
-                                         pi =         qi = 1
-                                   i=1          i=1
+  d
+  X  d
+  X
+  pi =  qi = 1
+  i=1  i=1
 
 The spectrum of pi and qi values for 1 ≤ i ≤ d can be thought of as d-dimensional
 points representing P and Q, whose distance could be computed using the Eu-
 clidean metric.
-    Still, there are more specialized measures, which do a better job of assessing
+  Still, there are more specialized measures, which do a better job of assessing
 the similarity of probability distributions. They are based on the information-
 theoretic notion of entropy, which defines a measure of uncertainty for the value
 of a sample drawn from the distribution. This makes the concept mildly analo-
 gous to variance.
-    The entropy H(P ) of a probability distribution P is given by
-                             d                         d
-                             X                 1      X
-                   H(P ) =         pi log2 (      )=−     pi log2 (pi ).
-                             i=1
-                                               pi     i=1
+  The entropy H(P ) of a probability distribution P is given by
+  d  d
+  X  1  X
+  H(P ) =  pi log2 (  )=−  pi log2 (pi ).
+  i=1
+  pi  i=1
 
 Like distance, entropy is always a non-negative quantity. The two sums above
 differ only in how they achieve it. Because pi is a probability, it is generally less
 than 1, and hence log(pi ) is generally negative. Thus either taking the reciprocal
 of the probabilities before taking the log or negating each term suffices to make
 H(P ) ≥ 0 for all P .
-    Entropy is a measure of uncertainty. Consider the distribution where p1 =
+  Entropy is a measure of uncertainty. Consider the distribution where p1 =
 1 and pi = 0, for 2 ≤ i ≤ d. This is like tossing a totally loaded die, so
 
-
 [PAGE 326]
-10.2. NEAREST NEIGHBOR CLASSIFICATION                                         311
+10.2. NEAREST NEIGHBOR CLASSIFICATION  311
 
-despite having d sides there is no uncertainty about the outcome. Sure enough,
+despite having d sides there is no uncertainty abou  he outcome. Sure enough,
 H(P ) = 0, because either pi or log2 (1) zeros out every term in the summation.
 Now consider the distribution where qi = 1/d for 1 ≤ i ≤ d. This represents
 fair dice roll, the maximally uncertain distribution where H(Q) = log2 (d) bits.
-    The flip side of uncertainty is information. The entropy H(P ) corresponds
+  The flip side of uncertainty is information. The entropy H(P ) corresponds
 to how much information you learn after a sample from P is revealed. You learn
 nothing when someone tells you something you already know.
-    The standard distance measures on probability distributions are based on
+  The standard distance measures on probability distributions are based on
 entropy and information theory. The Kullback-Leibler (KL) divergence measures
 the uncertainty gained or information lost when replacing distribution P with
 Q. Specifically,
-                                           d
-                                          X           pi
-                            KL(P ||Q) =       pi log2
-                                          i=1
-                                                      qi
+  d
+  X  pi
+  KL(P ||Q) =  pi log2
+  i=1
+  qi
 Suppose P = Q. Then nothing should be gained or lost, and KL(P, P ) = 0
-because lg(1) = 0. But the worse a replacement Q is for P , the larger KL(P ||Q)
+because lg(1) = 0. Bu  he worse a replacement Q is for P , the larger KL(P ||Q)
 gets, blowing up to ∞ when pi > qi = 0.
-    The KL divergence resembles a distance measure, but is not a metric, be-
+  The KL divergence resembles a distance measure, but is not a metric, be-
 cause it is not symmetric (KL(P ||Q) 6= KL(Q||P )) and does not satisfies the
 triangle inequality. However, it forms the basis of the Jensen-Shannon diver-
 gence JS(P, Q):
-                                1              1
-                    JS(P, Q) =    KL(P ||M ) + KL(Q||M )
-                                2              2
+  1  1
+  JS(P, Q) =  KL(P ||M ) + KL(Q||M )
+  2  2
 where the distribution M is the average of P and Q, i.e. mi = (pi + qi )/2.
-    JS(P, Q) is clearly
-                     p symmetric while preserving the other properties of KL
+  JS(P, Q) is clearly
+  p symmetric while preserving the other properties of KL
 divergence. Further JS(P, Q) magically satisfies the triangle inequality, turn-
 ing it into a true metric. This is the right function to use for measuring the
 distance between probability distributions.
 
 
-10.2      Nearest Neighbor Classification
-Distance functions grant us the ability to identify which points are closest to
+10.2  Nearest Neighbor Classification
+Distance functions grant us the ability to identify which points are closes  o
 a given target. This provides great power, and is the engine behind nearest
 neighbor classification. Given a set of labeled training examples, we seek the
 training example which is most similar to an unlabeled point p, and then take
 the class label for p from its nearest labeled neighbor.
-    The idea here is simple. We use the nearest labeled neighbor to a given query
+  The idea here is simple. We use the nearest labeled neighbor to a given query
 point q as its representative. If we are dealing with a classification problem, we
 will assign q the same label as it nearest neighbor(s). If we are dealing with a
 regression problem, assign q the mean/median value of its nearest neighbor(s).
 These forecasts are readily defensible assuming (1) the feature space coherently
 captures the properties of the elements in question, and (2) the distance function
 meaningfully recognizes similar rows/points when they are encountered.
-    The Bible exhorts us to love thy neighbor. There are three big advantages
+  The Bible exhorts us to love thy neighbor. There are three big advantages
 to nearest neighbor methods for classification:
 
-
 [PAGE 327]
-312                  CHAPTER 10. DISTANCE AND NETWORK METHODS
+312  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
@@ -315,59 +309,58 @@ to nearest neighbor methods for classification:
 Figure 10.3: The decision boundary of nearest-neighbor classifiers can be non-
 linear.
 
-      • Simplicity: Nearest neighbor methods are not rocket science; there is no
-        math here more intimidating than a distance metric. This is important,
-        because it means we can know exactly what is going on and avoid being
-        the victim of bugs or misconceptions.
-      • Interpretability: Studying the nearest-neighbors of a given query point
-        q explains exactly why the classifier made the decision it did. If you
-        disagree with this outcome, you can systematically debug things. Were
-        the neighboring points incorrectly labeled? Did your distance function fail
-        to pick out the items which were the logical peer group for q?
-      • Non-linearity: Nearest neighbor classifiers have decision boundaries which
-        are piecewise-linear, but can crinkle arbitrarily following the training ex-
-        ample herd, as shown in Figure 10.3. From calculus we know that piecewise-
-        linear functions approach smooth curves once the pieces get small enough.
-        Thus nearest neighbor classifiers enable us to realize very complicated de-
-        cision boundaries, indeed surfaces so complex that they have no concise
-        representation.
-    There are several aspects to building effective nearest neighbor classifiers,
+  • Simplicity: Nearest neighbor methods are not rocket science; there is no
+  math here more intimidating than a distance metric. This is important,
+  because it means we can know exactly what is going on and avoid being
+  he victim of bugs or misconceptions.
+  • Interpretability: Studying the nearest-neighbors of a given query point
+  q explains exactly why the classifier made the decision it did. If you
+  disagree with this outcome, you can systematically debug things. Were
+  he neighboring points incorrectly labeled? Did your distance function fail
+  o pick ou  he items which were the logical peer group for q?
+  • Non-linearity: Nearest neighbor classifiers have decision boundaries which
+  are piecewise-linear, but can crinkle arbitrarily following the training ex-
+  ample herd, as shown in Figure 10.3. From calculus we know that piecewise-
+  linear functions approach smooth curves once the pieces get small enough.
+  Thus nearest neighbor classifiers enable us to realize very complicated de-
+  cision boundaries, indeed surfaces so complex tha  hey have no concise
+  representation.
+  There are several aspects to building effective nearest neighbor classifiers,
 including technical issues related to robustness and efficiency. But foremost
 is learning to appreciate the power of analogy. We discuss these issues in the
 sections below.
 
-10.2.1       Seeking Good Analogies
+10.2.1  Seeking Good Analogies
 Certain intellectual disciplines rest on the power of analogies. Lawyers don’t
 reason from laws directly as much as they rely on precedents: the results of
 
-
 [PAGE 328]
-10.2. NEAREST NEIGHBOR CLASSIFICATION                                          313
+10.2. NEAREST NEIGHBOR CLASSIFICATION  313
 
 previously decided cases by respected jurists. The right decision for the current
 case (I win or I lose) is a function of which prior cases can be demonstrated to
 be most fundamentally similar to the matter at hand.
-    Similarly, much of medical practice rests on experience. The old country
+  Similarly, much of medical practice rests on experience. The old country
 doctor thinks back to her previous patients to recall cases with similar symptoms
 to yours that managed to survive, and then gives you the same stuff she gave
 them. My current physician (Dr. Learner) is now in his eighties, but I trust
 him ahead of all those young whipper-snappers relying only on the latest stuff
 taught in medical school.
-    Getting the greatest benefits from nearest neighbor methods involves learn-
-ing to respect analogical reasoning. What is the right way to predict the price of
+  Getting the greatest benefits from nearest neighbor methods involves learn-
+ing to respect analogical reasoning. What is the right way to predic  he price of
 a house? We can describe each property in terms of features like the area of the
-lot and the number of bedrooms, and assign each a dollar weight to be added
+lot and the number of bedrooms, and assign each a dollar weigh  o be added
 together via linear regression. Or we can look for “comps,” seeking comparable
 properties in similar neighborhoods, and forecast a price similar to what we see.
 The second approach is analogical reasoning.
-    I encourage you to get hold of a data set where you have domain knowledge
+  I encourage you to get hold of a data set where you have domain knowledge
 and interest, and do some experiments with finding nearest neighbors. One re-
 source that always inspires me is http://www.baseball-reference.com, which
 reports the ten nearest neighbors for each player, based on their statistics to
 date. I find these analogies amazingly evocative: the identified players often fill
 similar roles and styles which should not be explicitly captured by the statistics.
 Yet somehow they are.
-    Try to do this with another domain you care about: books, movies, music, or
+  Try to do this with another domain you care about: books, movies, music, or
 whatever. Come to feel the power of nearest neighbor methods, and analogies.
 
  Take-Home Lesson: Identifying the ten nearest neighbors to points you know
@@ -377,16 +370,16 @@ whatever. Come to feel the power of nearest neighbor methods, and analogies.
 
 
 
-10.2.2     k-Nearest Neighbors
+10.2.2  k-Nearest Neighbors
 To classify a given query point q, nearest neighbor methods return the label
-of q 0 , the closest labeled point to q. This is a reasonable hypothesis, assuming
+of q 0 , the closest labeled poin  o q. This is a reasonable hypothesis, assuming
 that similarity in feature space implies similarity in label space. However, this
 classification is based on exactly one training example, which should give us
 pause.
-    More robust classification or interpolation follows from voting over multiple
-close neighbors. Suppose we find the k points closest to our query, where k is
+  More robust classification or interpolation follows from voting over multiple
+close neighbors. Suppose we find the k points closes  o our query, where k is
 typically some value ranging from 3 to 50 depending upon the size of n. The
 arrangement of the labeled points coupled with the choice of k carves the feature
 space into regions, with all the points in a particular given region assigned the
 same label.
-    Consider Figure 10.4, which attempts to build a gender classifier from data
+  Consider Figure 10.4, which attempts to build a gender classifier from data

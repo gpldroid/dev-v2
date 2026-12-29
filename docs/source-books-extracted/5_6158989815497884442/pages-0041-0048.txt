@@ -6,16 +6,16 @@ they must access in small pieces.
 The biggest advantage of using data from a private source is that you can expect
 better consistency. The data is likely cleaner than from a public source. In addi-
 tion, you usually have access to a larger database with a greater variety of data
-types. Of course, it all depends on where you get the data.
+types. Of course, it all depends on where you ge  he data.
 
 
 Creating new data from existing data
-Your existing data may not work well for machine learning scenarios, but that
+Your existing data may not work well for machine learning scenarios, bu  hat
 doesn’t keep you from creating a new data source using the old data as a starting
 point. For example, you might find that you have a customer database that con-
-tains all the customer orders, but the data isn’t useful for machine learning
+tains all the customer orders, bu  he data isn’t useful for machine learning
 because it lacks tags required to group the data into specific types. One of the new
-job types that you can expect to create is people who massage data to make it bet-
+job types that you can expec  o create is people who massage data to make it bet-
 ter suited for machine learning — including the addition of specific information
 types such as tags.
 
@@ -25,13 +25,13 @@ learning-will-affect-your-business.html describes some of the ways in
 which you can expect machine learning to change how you do business. One of the
 points in this article is that machine learning typically works on 80 percent of the
 data. In 20 percent of the cases, you still need humans to take over the job of
-deciding just how to react to the data and then act upon it. The point is that
+deciding just how to reac  o the data and then act upon it. The point is that
 machine learning saves money by taking over repetitious tasks that humans don’t
-really want to do in the first place (making them inefficient). However, machine
+really wan  o do in the first place (making them inefficient). However, machine
 learning doesn’t get rid of the need for humans completely, and it creates the need
 for new types of jobs that are a bit more interesting than the ones that machine
-learning has taken over. Also important to consider is that you need more humans
-at the outset until the modifications they make train the algorithm to understand
+learning has taken over. Also importan  o consider is that you need more humans
+a  he outset until the modifications they make train the algorithm to understand
 what sorts of changes to make to the data.
 
 
@@ -39,170 +39,166 @@ what sorts of changes to make to the data.
 Using existing data sources
 Your organization has data hidden in all sorts of places. The problem is in recog-
 nizing the data as data. For example, you may have sensors on an assembly line
-that track how products move through the assembly process and ensure that the
+tha  rack how products move through the assembly process and ensure tha  he
 assembly line remains efficient. Those same sensors can potentially feed infor-
 mation into a machine learning scenario because they could provide inputs on
 how product movement affects customer satisfaction or the price you pay for
 postage. The idea is to discover how to create mashups that present existing data
 as a new kind of data that lets you do more to make your organization work well.
 
-                               CHAPTER 2 Learning in the Age of Big Data        27
-
+  CHAPTER 2 Learning in the Age of Big Data  27
 
 [PAGE 42]
-              Big data can come from any source, even your email. A recent article discusses
-              how Google uses your email to create a list of potential responses for new emails.
-              (See the article at http://www.semrush.com/blog/deep-learning-an-upcoming-
-              gmail-feature-that-will-answer-your-emails-for-you/.) Instead of having
-              to respond to every email individually, you can simply select a canned response at
-              the bottom of the page. This sort of automation isn’t possible without the original
-              email data source. Looking for big data in specific locations will blind you to the
-              big data sitting in common places that most people don’t think about as data
-              sources. Tomorrow’s applications will rely on these alternative data sources, but
-              to create these applications, you must begin seeing the data hidden in plain view
-              today.
+Big data can come from any source, even your email. A recent article discusses
+  how Google uses your email to create a list of potential responses for new emails.
+  (See the article at http://www.semrush.com/blog/deep-learning-an-upcoming-
+  gmail-feature-that-will-answer-your-emails-for-you/.) Instead of having
+  o respond to every email individually, you can simply select a canned response at
+  he bottom of the page. This sort of automation isn’t possible withou  he original
+  email data source. Looking for big data in specific locations will blind you to the
+  big data sitting in common places that most people don’  hink about as data
+  sources. Tomorrow’s applications will rely on these alternative data sources, but
+  o create these applications, you must begin seeing the data hidden in plain view
+  oday.
 
-              Some of these applications already exist, and you’re completely unaware of them.
-              The video at http://research.microsoft.com/apps/video/default.aspx?id=
-              256288 makes the presence of these kinds of applications more apparent. By the
-              time you complete the video, you begin to understand that many uses of machine
-              learning are already in place and users already take them for granted (or have no
-              idea that the application is even present).
-
-
-
-              Locating test data sources
-              As you progress through the book, you discover the need to teach whichever algo-
-              rithm you’re using (don’t worry about specific algorithms; you see a number of
-              them later in the book) how to recognize various kinds of data and then to do
-              something interesting with it. This training process ensures that the algorithm
-              reacts correctly to the data it receives after the training is over. Of course, you also
-              need to test the algorithm to determine whether the training is a success. In many
-              cases, the book helps you discover ways to break a data source into training and
-              testing data components in order to achieve the desired result. Then, after train-
-              ing and testing, the algorithm can work with new data in real time to perform the
-              tasks that you verified it can perform.
-
-              In some cases, you might not have enough data at the outset for both training (the
-              essential initial test) and testing. When this happens, you might need to create a
-              test setup to generate more data, rely on data generated in real time, or create the
-              test data source artificially. You can also use similar data from existing sources,
-              such as a public or private database. The point is that you need both training and
-              testing data that will produce a known result before you unleash your algorithm
-              into the real world of working with uncertain data.
+  Some of these applications already exist, and you’re completely unaware of them.
+  The video at http://research.microsoft.com/apps/video/default.aspx?id=
+  256288 makes the presence of these kinds of applications more apparent. By the
+  ime you complete the video, you begin to understand that many uses of machine
+  learning are already in place and users already take them for granted (or have no
+  idea tha  he application is even present).
 
 
 
+  Locating test data sources
+  As you progress through the book, you discover the need to teach whichever algo-
+  rithm you’re using (don’t worry about specific algorithms; you see a number of
+  hem later in the book) how to recognize various kinds of data and then to do
+  something interesting with it. This training process ensures tha  he algorithm
+  reacts correctly to the data it receives after the training is over. Of course, you also
+  need to tes  he algorithm to determine whether the training is a success. In many
+  cases, the book helps you discover ways to break a data source into training and
+  esting data components in order to achieve the desired result. Then, after train-
+  ing and testing, the algorithm can work with new data in real time to perform the
+  asks that you verified it can perform.
 
-28   PART 1 Introducing How Machines Learn
+  In some cases, you might not have enough data a  he outset for both training (the
+  essential initial test) and testing. When this happens, you might need to create a
+  est setup to generate more data, rely on data generated in real time, or create the
+  est data source artificially. You can also use similar data from existing sources,
+  such as a public or private database. The point is that you need both training and
+  esting data that will produce a known result before you unleash your algorithm
+  into the real world of working with uncertain data.
 
+
+
+
+28  PART 1 Introducing How Machines Learn
 
 [PAGE 43]
 Specifying the Role of Statistics
 in Machine Learning
-        Some sites online would have you believe that statistics and machine learning are
-        two completely different technologies. For example, when you read Statistics vs.
-        Machine Learning, fight! (http://brenocon.com/blog/2008/12/statistics-vs-
-        machine-learning-fight/), you get the idea that the two technologies are not
-        only different, but downright hostile toward each other. The fact is that statistics
-        and machine learning have a lot in common and that statistics represents one of
-        the five tribes (schools of thought) that make machine learning feasible. The five
-        tribes are
+  Some sites online would have you believe that statistics and machine learning are
+  wo completely differen  echnologies. For example, when you read Statistics vs.
+  Machine Learning, fight! (http://brenocon.com/blog/2008/12/statistics-vs-
+  machine-learning-fight/), you ge  he idea tha  he two technologies are not
+  only different, but downright hostile toward each other. The fact is that statistics
+  and machine learning have a lot in common and that statistics represents one of
+  he five tribes (schools of thought) that make machine learning feasible. The five
+  ribes are
 
 
-         »» Symbolists: The origin of this tribe is in logic and philosophy. This group relies
-             on inverse deduction to solve problems.
+  »» Symbolists: The origin of this tribe is in logic and philosophy. This group relies
+  on inverse deduction to solve problems.
 
-         »» Connectionists: The origin of this tribe is in neuroscience. This group relies
-             on backpropagation to solve problems.
+  »» Connectionists: The origin of this tribe is in neuroscience. This group relies
+  on backpropagation to solve problems.
 
-         »» Evolutionaries: The origin of this tribe is in evolutionary biology. This group
-             relies on genetic programming to solve problems.
+  »» Evolutionaries: The origin of this tribe is in evolutionary biology. This group
+  relies on genetic programming to solve problems.
 
-         »» Bayesians: This origin of this tribe is in statistics. This group relies on probabi-
-             listic inference to solve problems.
+  »» Bayesians: This origin of this tribe is in statistics. This group relies on probabi-
+  listic inference to solve problems.
 
-         »» Analogizers: The origin of this tribe is in psychology. This group relies on
-             kernel machines to solve problems.
-
-
-        The ultimate goal of machine learning is to combine the technologies and strate-
-        gies embraced by the five tribes to create a single algorithm (the master algorithm)
-        that can learn anything. Of course, achieving that goal is a long way off. Even so,
-        scientists such as Pedro Domingos (http://homes.cs.washington.edu/~pedrod/)
-        are currently working toward that goal.
-
-        This book follows the Bayesian tribe strategy, for the most part, in that you solve
-        most problems using some form of statistical analysis. You do see strategies
-        embraced by other tribes described, but the main reason you begin with statistics
-        is that the technology is already well established and understood. In fact, many
-        elements of statistics qualify more as engineering (in which theories are imple-
-        mented) than science (in which theories are created). The next section of the chap-
-        ter delves deeper into the five tribes by viewing the kinds of algorithms each tribe
-        uses. Understanding the role of algorithms in machine learning is essential to
-        defining how machine learning works.
+  »» Analogizers: The origin of this tribe is in psychology. This group relies on
+  kernel machines to solve problems.
 
 
+  The ultimate goal of machine learning is to combine the technologies and strate-
+  gies embraced by the five tribes to create a single algorithm (the master algorithm)
+  hat can learn anything. Of course, achieving that goal is a long way off. Even so,
+  scientists such as Pedro Domingos (http://homes.cs.washington.edu/~pedrod/)
+  are currently working toward that goal.
+
+  This book follows the Bayesian tribe strategy, for the most part, in that you solve
+  most problems using some form of statistical analysis. You do see strategies
+  embraced by other tribes described, bu  he main reason you begin with statistics
+  is tha  he technology is already well established and understood. In fact, many
+  elements of statistics qualify more as engineering (in which theories are imple-
+  mented) than science (in which theories are created). The next section of the chap-
+  er delves deeper into the five tribes by viewing the kinds of algorithms each tribe
+  uses. Understanding the role of algorithms in machine learning is essential to
+  defining how machine learning works.
 
 
-                                         CHAPTER 2 Learning in the Age of Big Data                 29
 
+
+  CHAPTER 2 Learning in the Age of Big Data  29
 
 [PAGE 44]
 Understanding the Role of Algorithms
-              Everything in machine learning revolves around algorithms. An algorithm is a pro-
-              cedure or formula used to solve a problem. The problem domain affects the kind of
-              algorithm needed, but the basic premise is always the same — to solve some sort
-              of problem, such as driving a car or playing dominoes. In the first case, the prob-
-              lems are complex and many, but the ultimate problem is one of getting a passenger
-              from one place to another without crashing the car. Likewise, the goal of playing
-              dominoes is to win. The following sections discuss algorithms in more detail.
+  Everything in machine learning revolves around algorithms. An algorithm is a pro-
+  cedure or formula used to solve a problem. The problem domain affects the kind of
+  algorithm needed, bu  he basic premise is always the same — to solve some sort
+  of problem, such as driving a car or playing dominoes. In the first case, the prob-
+  lems are complex and many, bu  he ultimate problem is one of getting a passenger
+  from one place to another without crashing the car. Likewise, the goal of playing
+  dominoes is to win. The following sections discuss algorithms in more detail.
 
 
 
-              Defining what algorithms do
-              An algorithm is a kind of container. It provides a box for storing a method to solve
-              a particular kind of a problem. Algorithms process data through a series of well-
-              defined states. The states need not be deterministic, but the states are defined
-              nonetheless. The goal is to create an output that solves a problem. In some cases,
-              the algorithm receives inputs that help define the output, but the focus is always
-              on the output.
+  Defining what algorithms do
+  An algorithm is a kind of container. It provides a box for storing a method to solve
+  a particular kind of a problem. Algorithms process data through a series of well-
+  defined states. The states need not be deterministic, bu  he states are defined
+  nonetheless. The goal is to create an outpu  hat solves a problem. In some cases,
+  he algorithm receives inputs that help define the output, bu  he focus is always
+  on the output.
 
-              Algorithms must express the transitions between states using a well-defined and
-              formal language that the computer can understand. In processing the data and solv-
-              ing the problem, the algorithm defines, refines, and executes a function. The func-
-              tion is always specific to the kind of problem being addressed by the algorithm.
-
-
-
-              Considering the five main techniques
-              As described in the previous section, each of the five tribes has a different tech-
-              nique and strategy for solving problems that result in unique algorithms. Com-
-              bining these algorithms should lead eventually to the master algorithm that will
-              be able to solve any given problem. The following sections provide an overview of
-              the five main algorithmic techniques.
-
-
-              Symbolic reasoning
-              The term inverse deduction commonly appears as induction. In symbolic reason-
-              ing, deduction expands the realm of human knowledge, while induction raises the
-              level of human knowledge. Induction commonly opens new fields of exploration,
-              while deduction explores those fields. However, the most important consideration
-              is that induction is the science portion of this type of reasoning, while deduction
-              is the engineering. The two strategies work hand in hand to solve problems by
-              first opening a field of potential exploration to solve the problem and then explor-
-              ing that field to determine whether it does, in fact, solve it.
+  Algorithms must express the transitions between states using a well-defined and
+  formal language tha  he computer can understand. In processing the data and solv-
+  ing the problem, the algorithm defines, refines, and executes a function. The func-
+  ion is always specific to the kind of problem being addressed by the algorithm.
 
 
 
+  Considering the five main techniques
+  As described in the previous section, each of the five tribes has a differen  ech-
+  nique and strategy for solving problems that result in unique algorithms. Com-
+  bining these algorithms should lead eventually to the master algorithm that will
+  be able to solve any given problem. The following sections provide an overview of
+  he five main algorithmic techniques.
 
-30   PART 1 Introducing How Machines Learn
 
+  Symbolic reasoning
+  The term inverse deduction commonly appears as induction. In symbolic reason-
+  ing, deduction expands the realm of human knowledge, while induction raises the
+  level of human knowledge. Induction commonly opens new fields of exploration,
+  while deduction explores those fields. However, the most important consideration
+  is that induction is the science portion of this type of reasoning, while deduction
+  is the engineering. The two strategies work hand in hand to solve problems by
+  first opening a field of potential exploration to solve the problem and then explor-
+  ing that field to determine whether it does, in fact, solve it.
+
+
+
+
+30  PART 1 Introducing How Machines Learn
 
 [PAGE 45]
 As an example of this strategy, deduction would say that if a tree is green and that
 green trees are alive, the tree must be alive. When thinking about induction, you
-would say that the tree is green and that the tree is also alive; therefore, green
+would say tha  he tree is green and tha  he tree is also alive; therefore, green
 trees are alive. Induction provides the answer to what knowledge is missing given
 a known input and output.
 
@@ -215,17 +211,17 @@ counterpart) solves a small piece of the problem, and the use of many neurons in
 parallel solves the problem as a whole.
 
 The use of backpropagation, or backward propagation of errors, seeks to determine
-the conditions under which errors are removed from networks built to resemble the
+the conditions under which errors are removed from networks buil  o resemble the
 human neurons by changing the weights (how much a particular input figures into
 the result) and biases (which features are selected) of the network. The goal is to
 continue changing the weights and biases until such time as the actual output
-matches the target output. At this point, the artificial neuron fires and passes its
+matches the target output. A  his point, the artificial neuron fires and passes its
 solution along to the next neuron in line. The solution created by just one neuron
 is only part of the whole solution. Each neuron passes information to the next neu-
 ron in line until the group of neurons creates a final output.
 
 
-Evolutionary algorithms that test variation
+Evolutionary algorithms tha  est variation
 The evolutionaries rely on the principles of evolution to solve problems. In other
 words, this strategy is based on the survival of the fittest (removing any solutions
 that don’t match the desired output). A fitness function determines the viability of
@@ -233,7 +229,7 @@ each function in solving a problem.
 
 Using a tree structure, the solution method looks for the best solution based on
 function output. The winner of each level of evolution gets to build the next-level
-functions. The idea is that the next level will get closer to solving the problem but
+functions. The idea is tha  he next level will get closer to solving the problem but
 may not solve it completely, which means that another level is needed. This par-
 ticular tribe relies heavily on recursion and languages that strongly support recur-
 sion to solve problems. An interesting output of this strategy has been algorithms
@@ -247,99 +243,97 @@ of a function becomes one of determining which function has the highest proba-
 bility of succeeding. For example, when using these techniques, you can accept a
 
 
-                                CHAPTER 2 Learning in the Age of Big Data         31
-
+  CHAPTER 2 Learning in the Age of Big Data  31
 
 [PAGE 46]
-              set of symptoms as input and decide the probability that a particular disease will
-              result from the symptoms as output. Given that multiple diseases have the same
-              symptoms, the probability is important because a user will see some in which a
-              lower probability output is actually the correct output for a given circumstance.
+set of symptoms as input and decide the probability that a particular disease will
+  result from the symptoms as output. Given that multiple diseases have the same
+  symptoms, the probability is important because a user will see some in which a
+  lower probability output is actually the correct output for a given circumstance.
 
-              Ultimately, this tribe supports the idea of never quite trusting any hypothesis (a
-              result that someone has given you) completely without seeing the evidence used
-              to make it (the input the other person used to make the hypothesis). Analyzing the
-              evidence proves or disproves the hypothesis that it supports. Consequently, it
-              isn’t possible to determine which disease someone has until you test all the symp-
-              toms. One of the most recognizable outputs from this tribe is the spam filter.
+  Ultimately, this tribe supports the idea of never quite trusting any hypothesis (a
+  resul  hat someone has given you) completely without seeing the evidence used
+  o make it (the inpu  he other person used to make the hypothesis). Analyzing the
+  evidence proves or disproves the hypothesis that it supports. Consequently, it
+  isn’t possible to determine which disease someone has until you test all the symp-
+  oms. One of the most recognizable outputs from this tribe is the spam filter.
 
 
-              Systems that learn by analogy
-              The analogyzers use kernel machines to recognize patterns in data. By recogniz-
-              ing the pattern of one set of inputs and comparing it to the pattern of a known
-              output, you can create a problem solution. The goal is to use similarity to deter-
-              mine the best solution to a problem. It’s the kind of reasoning that determines
-              that using a particular solution worked in a given circumstance at some previous
-              time; therefore, using that solution for a similar set of circumstances should also
-              work. One of the most recognizable outputs from this tribe is recommender sys-
-              tems. For example, when you get on Amazon and buy a product, the recommender
-              system comes up with other, related products that you might also want to buy.
+  Systems that learn by analogy
+  The analogyzers use kernel machines to recognize patterns in data. By recogniz-
+  ing the pattern of one set of inputs and comparing i  o the pattern of a known
+  output, you can create a problem solution. The goal is to use similarity to deter-
+  mine the best solution to a problem. It’s the kind of reasoning that determines
+  hat using a particular solution worked in a given circumstance at some previous
+  ime; therefore, using that solution for a similar set of circumstances should also
+  work. One of the most recognizable outputs from this tribe is recommender sys-
+  ems. For example, when you get on Amazon and buy a product, the recommender
+  system comes up with other, related products that you might also wan  o buy.
 
 
 
 
 Defining What Training Means
-              Many people are somewhat used to the idea that applications start with a func-
-              tion, accept data as input, and then provide a result. For example, a programmer
-              might create a function called Add() that accepts two values as input, such as 1
-              and 2. The result of Add() is 3. The output of this process is a value. In the past,
-              writing a program meant understanding the function used to manipulate data to
-              create a given result with certain inputs.
+  Many people are somewhat used to the idea that applications start with a func-
+  ion, accept data as input, and then provide a result. For example, a programmer
+  might create a function called Add() that accepts two values as input, such as 1
+  and 2. The result of Add() is 3. The output of this process is a value. In the past,
+  writing a program meant understanding the function used to manipulate data to
+  create a given result with certain inputs.
 
-              Machine learning turns this process around. In this case, you know that you have
-              inputs, such as 1 and 2. You also know that the desired result is 3. However, you
-              don’t know what function to apply to create the desired result. Training provides
-              a learner algorithm with all sorts of examples of the desired inputs and results
-              expected from those inputs. The learner then uses this input to create a function.
-              In other words, training is the process whereby the learner algorithm maps a flex-
-              ible function to the data. The output is typically the probability of a certain class
-              or a numeric value.
-
-
+  Machine learning turns this process around. In this case, you know that you have
+  inputs, such as 1 and 2. You also know tha  he desired result is 3. However, you
+  don’t know what function to apply to create the desired result. Training provides
+  a learner algorithm with all sorts of examples of the desired inputs and results
+  expected from those inputs. The learner then uses this inpu  o create a function.
+  In other words, training is the process whereby the learner algorithm maps a flex-
+  ible function to the data. The output is typically the probability of a certain class
+  or a numeric value.
 
 
-32   PART 1 Introducing How Machines Learn
 
+
+32  PART 1 Introducing How Machines Learn
 
 [PAGE 47]
-A single learner algorithm can learn many different things, but not every algo-
-rithm is suited for certain tasks. Some algorithms are general enough that they
+A single learner algorithm can learn many differen  hings, but not every algo-
+rithm is suited for certain tasks. Some algorithms are general enough tha  hey
 can play chess, recognize faces on Facebook, and diagnose cancer in patients. An
 algorithm reduces the data inputs and the expected results of those inputs to a
-function in every case, but the function is specific to the kind of task you want the
+function in every case, bu  he function is specific to the kind of task you wan  he
 algorithm to perform.
 
-The secret to machine learning is generalization. The goal is to generalize the
+The secre  o machine learning is generalization. The goal is to generalize the
 output function so that it works on data beyond the training set. For example,
 consider a spam filter. Your dictionary contains 100,000 words (actually a small
 dictionary). A limited training dataset of 4,000 or 5,000 word combinations must
 create a generalized function that can then find spam in the 2^100,000 combina-
-tions that the function will see when working with actual data.
+tions tha  he function will see when working with actual data.
 
 When viewed from this perspective, training might seem impossible and learning
 even worse. However, to create this generalized function, the learner algorithm
-relies on just three components:
+relies on jus  hree components:
 
 
  »» Representation: The learner algorithm creates a model, which is a function
-     that will produce a given result for specific inputs. The representation is a set
-     of models that a learner algorithm can learn. In other words, the learner
-     algorithm must create a model that will produce the desired results from the
-     input data. If the learner algorithm can’t perform this task, it can’t learn from
-     the data and the data is outside the hypothesis space of the learner algorithm.
-     Part of the representation is to discover which features (data elements within
-     the data source) to use for the learning process.
+  hat will produce a given result for specific inputs. The representation is a set
+  of models that a learner algorithm can learn. In other words, the learner
+  algorithm must create a model that will produce the desired results from the
+  input data. If the learner algorithm can’t perform this task, it can’t learn from
+  he data and the data is outside the hypothesis space of the learner algorithm.
+  Part of the representation is to discover which features (data elements within
+  he data source) to use for the learning process.
 
  »» Evaluation: The learner can create more than one model. However, it doesn’t
-     know the difference between good and bad models. An evaluation function
-     determines which of the models works best in creating a desired result from a
-     set of inputs. The evaluation function scores the models because more than
-     one model could provide the required results.
+  know the difference between good and bad models. An evaluation function
+  determines which of the models works best in creating a desired result from a
+  set of inputs. The evaluation function scores the models because more than
+  one model could provide the required results.
 
  »» Optimization: At some point, the training process produces a set of models
-     that can generally output the right result for a given set of inputs. At this point,
-     the training process searches through these models to determine which one
-     works best. The best model is then output as the result of the training process.
+  hat can generally outpu  he right result for a given set of inputs. A  his point,
+  he training process searches through these models to determine which one
+  works best. The best model is then output as the result of the training process.
 
 
 Much of this book focuses on representation. For example, in Chapter 14 you dis-
@@ -352,7 +346,6 @@ book to do the rest of the work for you.
 
 
 
-                                  CHAPTER 2 Learning in the Age of Big Data                 33
-
+  CHAPTER 2 Learning in the Age of Big Data  33
 
 [PAGE 48]

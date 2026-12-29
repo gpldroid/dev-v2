@@ -1,8 +1,8 @@
 [PAGE 369]
-   'just passed': 16, 'dog just': 8, 'jump over': 14,
-   'sleeps all': 25, 'over fences': 20, 'jumps over': 15,
-   'the lazy': 29, 'but my': 4, 'all the': 0,
-   'is quick': 11}
+'just passed': 16, 'dog just': 8, 'jump over': 14,
+  'sleeps all': 25, 'over fences': 20, 'jumps over': 15,
+  'the lazy': 29, 'but my': 4, 'all the': 0,
+  'is quick': 11}
 
 Setting different ranges lets you use both unigrams (single tokens) and n-grams
 in your NLP analysis. For instance the setting ngram_range=(1,3) creates all
@@ -14,7 +14,7 @@ and the NLP problem.
 
 Stemming and removing stop words
 Stemming is the process of reducing words to their stem (or root) word. This task
-isn’t the same as understanding that some words come from Latin or other roots,
+isn’  he same as understanding that some words come from Latin or other roots,
 but instead makes similar words equal to each other for the purpose of compari-
 son or sharing. For example, the words cats, catty, and catlike all have the stem cat.
 The act of stemming helps you analyze sentences when tokenizing them because
@@ -22,7 +22,7 @@ words having the same stem should have the same meaning (represented by a
 single feature).
 
 Creating stem words by removing suffixes to make tokenizing sentences easier
-isn’t the only way to make the document matrix simpler. Languages include many
+isn’  he only way to make the document matrix simpler. Languages include many
 glue words that don’t mean much to a computer but have significant meaning to
 humans, such as a, as, the, that, and so on in English. They make the text flow and
 concatenate in a meaningful way. Yet, the BoW approach doesn’t care much about
@@ -31,7 +31,7 @@ short, less useful words are called stop words.
 
 The act of stemming and removing stop words simplifies the text and reduces the
 number of textual elements so that only the essential elements remain. In addi-
-tion, you keep just the terms that are nearest to the true sense of the phrase. By
+tion, you keep jus  he terms that are neares  o the true sense of the phrase. By
 reducing the number of tokens, a computational algorithm can work faster and
 process the text more effectively when the corpus is large.
 
@@ -46,76 +46,74 @@ html tell you how to perform this task. (Install all the packages to ensure that
 have everything.)
 
 
-                          CHAPTER 20 Scoring Opinions and Sentiments             355
-
+  CHAPTER 20 Scoring Opinions and Sentiments  355
 
 [PAGE 370]
-              The following example demonstrates how to perform stemming and remove stop
-              words from a sentence. It begins by training an algorithm to perform the required
-              analysis using a test sentence. Afterward, the example checks a second sentence
-              for words that appear in the first.
+The following example demonstrates how to perform stemming and remove stop
+  words from a sentence. It begins by training an algorithm to perform the required
+  analysis using a test sentence. Afterward, the example checks a second sentence
+  for words that appear in the first.
 
-                from sklearn.feature_extraction import text
+  from sklearn.feature_extraction impor  ext
 
-                import nltk
-                from nltk import word_tokenize
-                from nltk.stem.porter import PorterStemmer
-                nltk.download('punkt')
+  import nltk
+  from nltk import word_tokenize
+  from nltk.stem.porter import PorterStemmer
+  nltk.download('punkt')
 
-                stemmer = PorterStemmer()
+  stemmer = PorterStemmer()
 
-                def stem_tokens(tokens, stemmer):
-                    stemmed = []
-                    for item in tokens:
-                        stemmed.append(stemmer.stem(item))
-                    return stemmed
+  def stem_tokens(tokens, stemmer):
+  stemmed = []
+  for item in tokens:
+  stemmed.append(stemmer.stem(item))
+  return stemmed
 
-                def tokenize(text):
-                    tokens = word_tokenize(text)
-                    stems = stem_tokens(tokens, stemmer)
-                    return stems
+  def tokenize(text):
+  okens = word_tokenize(text)
+  stems = stem_tokens(tokens, stemmer)
+  return stems
 
-                vocab = ['Sam loves swimming so he swims all the time']
-                vect = text.CountVectorizer(tokenizer=tokenize,
-                                           stop_words='english')
-                vec = vect.fit(vocab)
+  vocab = ['Sam loves swimming so he swims all the time']
+  vect = text.CountVectorizer(tokenizer=tokenize,
+  stop_words='english')
+  vec = vect.fit(vocab)
 
-                sentence1 = vec.transform(['George loves swimming too!'])
+  sentence1 = vec.transform(['George loves swimming too!'])
 
-                print (vec.get_feature_names())
-                print (sentence1.toarray())
+  print (vec.get_feature_names())
+  print (sentence1.toarray())
 
-              At the outset, the example creates a vocabulary using a test sentence and places it
-              in the variable vocab. It then creates a CountVectorizer, vect, to hold a list of
-              stemmed words, but it excludes the stop words. The tokenizer parameter defines
-              the function used to stem the words. The stop_words parameter refers to a pickle
-              file that contains stop words for a specific language, which is English in this case.
-              There are also files for other languages, such as French and German. (You can see
-              other parameters for the CountVectorizer() at http://scikit-learn.org/stable/
-              modules/generated/sklearn.feature_extraction.text.CountVectorizer.html.)
-              The vocabulary is fitted into another CountVectorizer, vec, which is used to
-              perform the actual transformation on a test sentence using the transform()
-              ­
-              function. Here’s the output from this example.
+  A  he outset, the example creates a vocabulary using a test sentence and places it
+  in the variable vocab. I  hen creates a CountVectorizer, vect, to hold a list of
+  stemmed words, but it excludes the stop words. The tokenizer parameter defines
+  he function used to stem the words. The stop_words parameter refers to a pickle
+  file that contains stop words for a specific language, which is English in this case.
+  There are also files for other languages, such as French and German. (You can see
+  other parameters for the CountVectorizer() at http://scikit-learn.org/stable/
+  modules/generated/sklearn.feature_extraction.text.CountVectorizer.html.)
+  The vocabulary is fitted into another CountVectorizer, vec, which is used to
+  perform the actual transformation on a test sentence using the transform()
+  ­
+  function. Here’s the output from this example.
 
-356   PART 5 Applying Learning to Real Problems
-
+356  PART 5 Applying Learning to Real Problems
 
 [PAGE 371]
-  [nltk_data] Downloading package punkt to
-  [nltk_data]     C:\Users\Luca\AppData\Roaming\nltk_data...
-  [nltk_data]   Unzipping tokenizers\punkt.zip.
+[nltk_data] Downloading package punk  o
+  [nltk_data]  C:\Users\Luca\AppData\Roaming\nltk_data...
+  [nltk_data]  Unzipping tokenizers\punkt.zip.
   ['love', 'sam', 'swim', 'time']
   [[1 0 1 0]]
 
-The first output shows the stemmed words. Notice that the list contains only
+The first output shows the stemmed words. Notice tha  he list contains only
 swim, not swimming or swims. All the stop words are missing as well. For example,
 you don’t see the words so, he, all, or the.
 
 The second output shows how many times each stemmed word appears in the test
 sentence. In this case, a love variant appears once and a swim variant appears once
 as well. The words sam and time don’t appear in the second sentence, so those
-values are set to 0.
+values are se  o 0.
 
 
 
@@ -127,7 +125,7 @@ and derive useful concepts relative to specific contexts. For instance, when dis
 cussing a mouse in the form of a device or an animal, a machine learning algo-
 rithm powered by NLP text processing can derive the precise topic from other
 hints in the phrase. Humans decipher these hints by having lived, seen, or read
-about the topic of the conversation.
+abou  he topic of the conversation.
 
 Computers also have the opportunity to see and read a lot. The web offers access
 to millions of documents, most of them freely accessible without restrictions. Web
@@ -150,60 +148,58 @@ en-us/projects/mindnet/default.aspx.
 
 
 
-                         CHAPTER 20 Scoring Opinions and Sentiments           357
-
+  CHAPTER 20 Scoring Opinions and Sentiments  357
 
 [PAGE 372]
-              Google developed something similar based on its Google Books project, helping
-              build better language models for all Google’s applications. A public API based on
-              Google’s work is the Ngram Viewer, which can explore how frequently certain
-              combinations of tokens up to five-grams have appeared over time: https://
-              books.google.com/ngrams.
+Google developed something similar based on its Google Books project, helping
+  build better language models for all Google’s applications. A public API based on
+  Google’s work is the Ngram Viewer, which can explore how frequently certain
+  combinations of tokens up to five-grams have appeared over time: https://
+  books.google.com/ngrams.
 
-              Being able to retrieve information from the web allows even greater achievements.
-              For example, you could build a dictionary of positive or negative words based on
-              associated emoticons or emoji (https://en.wikipedia.org/wiki/Emoji).
+  Being able to retrieve information from the web allows even greater achievements.
+  For example, you could build a dictionary of positive or negative words based on
+  associated emoticons or emoji (https://en.wikipedia.org/wiki/Emoji).
 
-              Web scraping is a complex subject that could require an entire book to explain.
-              This chapter provides you with an example of web scraping and an overview of
-              what to expect. You need to install the Beautiful Soup package when using Python
-              to perform web scraping (http://www.crummy.com/software/BeautifulSoup/).
-              This package should already be part of your Anaconda installation, but if not, you
-              can easily install it on your system by opening a command shell and issuing the
-              command (see the blog posts at http://blog.johnmuellerbooks.com/2016/03/
-              23/installing-python-packages-part-1/ and http://blog.johnmuellerbooks.
-              com/2016/03/30/installing-python-packages-part-2/ for more details on Python
-              installation techniques):
+  Web scraping is a complex subjec  hat could require an entire book to explain.
+  This chapter provides you with an example of web scraping and an overview of
+  wha  o expect. You need to install the Beautiful Soup package when using Python
+  o perform web scraping (http://www.crummy.com/software/BeautifulSoup/).
+  This package should already be part of your Anaconda installation, but if not, you
+  can easily install it on your system by opening a command shell and issuing the
+  command (see the blog posts at http://blog.johnmuellerbooks.com/2016/03/
+  23/installing-python-packages-part-1/ and http://blog.johnmuellerbooks.
+  com/2016/03/30/installing-python-packages-part-2/ for more details on Python
+  installation techniques):
 
-                pip install beautifulsoup4
+  pip install beautifulsoup4
 
-              Beautiful Soup is a package created by Leonard Richardson and is an excellent tool
-              for scraping data from HTML or XML files retrieved from the web, even if they are
-              malformed or written in a nonstandard way. The package name refers to the fact
-              that HTML documents are made of tags, and when they are a mess, many devel-
-              opers idiomatically call the document a tag soup. Thanks to Beautiful Soup, you
-              can easily navigate in a page to locate the objects that matter and extract them as
-              text, tables, or links.
+  Beautiful Soup is a package created by Leonard Richardson and is an excellen  ool
+  for scraping data from HTML or XML files retrieved from the web, even if they are
+  malformed or written in a nonstandard way. The package name refers to the fact
+  hat HTML documents are made of tags, and when they are a mess, many devel-
+  opers idiomatically call the document a tag soup. Thanks to Beautiful Soup, you
+  can easily navigate in a page to locate the objects that matter and extrac  hem as
+  ext, tables, or links.
 
-              This example demonstrates how to download a table from a Wikipedia page con-
-              taining all the major U.S. cities. Wikipedia (https://www.wikipedia.org/) is a
-              free-access and free-content Internet encyclopedia, enjoyed by millions of users
-              every day, all around the world. Because its knowledge is free, open, and, most
-              important, well structured, it’s a precious resource for learning from the web.
+  This example demonstrates how to download a table from a Wikipedia page con-
+  aining all the major U.S. cities. Wikipedia (https://www.wikipedia.org/) is a
+  free-access and free-content Internet encyclopedia, enjoyed by millions of users
+  every day, all around the world. Because its knowledge is free, open, and, most
+  important, well structured, it’s a precious resource for learning from the web.
 
-              Most publishers and many college instructors view Wikipedia as being a dubious
-              source of information. Anyone can edit the entries it contains, and sometimes peo-
-              ple do so in ways that slant the information politically or socially, or simply reflect
-              a lack of knowledge (see http://www.foxbusiness.com/features/2015/09/02/
-              just-how-accurate-is-wikipedia.html and http://isites.harvard.edu/icb/
-              icb.do?keyword=k70847&pageid=icb.page346376). This means that the infor-
-              mation you receive may not reflect reality. However, many studies show that the
-
-
+  Most publishers and many college instructors view Wikipedia as being a dubious
+  source of information. Anyone can edi  he entries it contains, and sometimes peo-
+  ple do so in ways that slan  he information politically or socially, or simply reflect
+  a lack of knowledge (see http://www.foxbusiness.com/features/2015/09/02/
+  just-how-accurate-is-wikipedia.html and http://isites.harvard.edu/icb/
+  icb.do?keyword=k70847&pageid=icb.page346376). This means tha  he infor-
+  mation you receive may not reflect reality. However, many studies show tha  he
 
 
-358   PART 5 Applying Learning to Real Problems
 
+
+358  PART 5 Applying Learning to Real Problems
 
 [PAGE 373]
 community effort behind creating Wikipedia (see http://www.livescience.com/
@@ -212,8 +208,8 @@ wikipedia-as-accurate-as-britannica/, and http://www.zmescience.com/
 science/study-wikipedia-25092014/) does tend to mitigate this issue partially.
 Even so, you need to exercise some level of care in taking Wikipedia entries at face
 value, just as you would any Internet content. Just because someone tells you
-something is so doesn’t make it true (no matter what form that information
-source might take). You need to cross-reference the information and verify the
+something is so doesn’t make i  rue (no matter what form that information
+source migh  ake). You need to cross-reference the information and verify the
 facts before accepting any Internet information source as factual, even Wikipedia.
 This said, the authors have verified every Wikipedia source used in the book as
 much as possible to ensure that you receive accurate information.
@@ -229,10 +225,10 @@ wikimedia.org/ for further information.
 
   from bs4 import BeautifulSoup
   import pandas as pd
-  try:
-       import urllib2 # Python 2.7.x
+  ry:
+  import urllib2 # Python 2.7.x
   except:
-       import urllib.request as urllib2 # Python 3.x
+  import urllib.request as urllib2 # Python 3.x
 
   wiki = "https://en.wikipedia.org/wiki/\
   List_of_United_States_cities_by_population"
@@ -247,102 +243,100 @@ a document containing a list of major U.S. cities: https://en.wikipedia.org/
 wiki/List_of_United_States_cities_by_population. The list also contains
 information about population and surface of the city.
 
-  table = soup.find("table",
-      { "class" : "wikitable sortable" })
+  able = soup.find("table",
+  { "class" : "wikitable sortable" })
   final_table = list()
   for row in table.findAll('tr'):
 
 
-                         CHAPTER 20 Scoring Opinions and Sentiments            359
-
+  CHAPTER 20 Scoring Opinions and Sentiments  359
 
 [PAGE 374]
-                    cells = row.findAll("td")
-                    if len(cells) >=6:
-                        v1 = cells[1].find(text=True)
-                        v2 = cells[2].find(text=True)
-                        v3 = cells[3].find(text=True)
-                        v4 = cells[4].find(text=True)
-                        v5 = cells[6].findAll(text=True)
-                        v5 = v5[2].split()[0]
-                        final_table.append([v1, v2, v3, v4, v5])
-                cols = ['City','State','Population_2014','Census_2010'
-                        ,'Land_Area_km2']
-                df = pd.DataFrame(final_table, columns=cols)
+cells = row.findAll("td")
+  if len(cells) >=6:
+  v1 = cells[1].find(text=True)
+  v2 = cells[2].find(text=True)
+  v3 = cells[3].find(text=True)
+  v4 = cells[4].find(text=True)
+  v5 = cells[6].findAll(text=True)
+  v5 = v5[2].split()[0]
+  final_table.append([v1, v2, v3, v4, v5])
+  cols = ['City','State','Population_2014','Census_2010'
+  ,'Land_Area_km2']
+  df = pd.DataFrame(final_table, columns=cols)
 
-              After downloading the page into the variable named soup, using the find() and
-              findAll() methods, you can look for a table (the <tr> and <td> tags). The cells
-              variable contains a number of cell entries, each of which can contain text. The
-              code looks inside each cell for textual information (v1 through v5) that it stores in
-              a list (final_table). It then turns the list into a pandas DataFrame for further
-              processing later. For example, you can use the DataFrame, df, to turn strings into
-              numbers. Simply printing df outputs the resulting table.
-
-
-
-              Handling problems with raw text
-              Even though raw text wouldn’t seem to present a problem in parsing because it
-              doesn’t contain any special formatting, you do have to consider how the text is
-              stored and whether it contains special words within it. The multiple forms of
-              encoding present on web pages can present interpretation problems that you need
-              to consider as you work through the text.
-
-              For example, the way the text is encoded can differ because of different operating
-              systems, languages, and geographical areas. Be prepared to find a host of different
-              encodings as you recover data from the web. Human language is complex, and the
-              original ASCII coding, comprising just unaccented English letters, can’t represent
-              all the different alphabets. That’s why so many encodings appeared with special
-              characters. For example, a character can use either seven or eight bits for encoding
-              purposes. The use of special characters can differ as well. In short, the interpreta-
-              tion of bits used to create characters differs from encoding to encoding. You can
-              see a host of encodings at http://www.i18nguy.com/unicode/codepages.html.
-
-              Sometimes you need to work with encodings other than the default encoding set
-              within the Python environment. When working with Python 3.x, you must rely on
-              Universal Transformation Format 8-bit (UTF-8) as the encoding used to read and
-              write files. This environment is always set for UTF-8, and trying to change it causes
+  After downloading the page into the variable named soup, using the find() and
+  findAll() methods, you can look for a table (the <tr> and <td> tags). The cells
+  variable contains a number of cell entries, each of which can contain text. The
+  code looks inside each cell for textual information (v1 through v5) that it stores in
+  a list (final_table). I  hen turns the list into a pandas DataFrame for further
+  processing later. For example, you can use the DataFrame, df, to turn strings into
+  numbers. Simply printing df outputs the resulting table.
 
 
 
+  Handling problems with raw text
+  Even though raw text wouldn’t seem to present a problem in parsing because it
+  doesn’t contain any special formatting, you do have to consider how the text is
+  stored and whether it contains special words within it. The multiple forms of
+  encoding present on web pages can present interpretation problems that you need
+  o consider as you work through the text.
 
-360   PART 5 Applying Learning to Real Problems
+  For example, the way the text is encoded can differ because of different operating
+  systems, languages, and geographical areas. Be prepared to find a host of different
+  encodings as you recover data from the web. Human language is complex, and the
+  original ASCII coding, comprising just unaccented English letters, can’t represent
+  all the different alphabets. That’s why so many encodings appeared with special
+  characters. For example, a character can use either seven or eight bits for encoding
+  purposes. The use of special characters can differ as well. In short, the interpreta-
+  ion of bits used to create characters differs from encoding to encoding. You can
+  see a host of encodings at http://www.i18nguy.com/unicode/codepages.html.
 
+  Sometimes you need to work with encodings other than the default encoding set
+  within the Python environment. When working with Python 3.x, you must rely on
+  Universal Transformation Format 8-bit (UTF-8) as the encoding used to read and
+  write files. This environment is always set for UTF-8, and trying to change it causes
+
+
+
+
+360  PART 5 Applying Learning to Real Problems
 
 [PAGE 375]
 an error message. However, when working with Python 2.x, you can choose other
 encodings. In this case, the default encoding is the American Standard Code for
-Information Interchange (ASCII), but you can change it to some other encoding.
+Information Interchange (ASCII), but you can change i  o some other encoding.
 
 You can use this technique in any Python script. It can save your day when your
 code won’t work because of errors when Python can’t encode a character. How-
-ever, working at the IPython prompt is actually easier in this case. The following
+ever, working a  he IPython prompt is actually easier in this case. The following
 steps help you see how to deal with Unicode characters, but only when working
 with Python 2.x. (These steps are unnecessary and cause errors in the Python 3.x
 environment.)
 
 1. Open a copy of the IPython command prompt.
-     You see the IPython window.
+  You see the IPython window.
 
 2. Type the following code, pressing Enter after each line.
-        import sys
-        sys.getdefaultencoding()
+  import sys
+  sys.getdefaultencoding()
 
-     You see the default encoding for Python, which is ascii in Python 2.x (in Python
-     3.x, it’s utf-8 instead). If you really do want to work with Jupyter Notebook,
-     create a new cell after this step.
+  You see the default encoding for Python, which is ascii in Python 2.x (in Python
+  3.x, it’s utf-8 instead). If you really do wan  o work with Jupyter Notebook,
+  create a new cell after this step.
 
 3. Type reload(sys) and press Enter.
-     Python reloads the sys module and makes a special function available.
+  Python reloads the sys module and makes a special function available.
 
 4. Type sys.setdefaultencoding(’utf-8’) and press Enter.
-     Python does change the encoding, but you won’t know that for certain until
-     after the next step. If you really do want to work with Jupyter Notebook, create
-     a new cell after this step.
+  Python does change the encoding, but you won’t know that for certain until
+  after the next step. If you really do wan  o work with Jupyter Notebook, create
+  a new cell after this step.
 
 5. Type sys.getdefaultencoding() and press Enter.
-     You see that the default encoding has now changed to utf-8.
+  You see tha  he default encoding has now changed to utf-8.
 
-Changing the default encoding at the wrong time and in the incorrect way can
+Changing the default encoding a  he wrong time and in the incorrect way can
 prevent you from performing tasks such as importing modules. Make sure to test
 your code carefully and completely to ensure that any change in the default encod-
 ing won’t affect your ability to run the application. Good additional articles to read
@@ -353,54 +347,53 @@ boodebr.org/main/python/all-about-python-and-unicode.
 
 
 
-                           CHAPTER 20 Scoring Opinions and Sentiments                   361
-
+  CHAPTER 20 Scoring Opinions and Sentiments  361
 
 [PAGE 376]
 Using Scoring and Classification
-              The previous NLP discussions in this chapter show how a machine learning algo-
-              rithm can read text (after scraping it from the web) using the BoW representation
-              and how NLP can enhance its understanding of text using text length normaliza-
-              tion, TF-IDF model, and n-grams. The following sections demonstrate how to put
-              text processing into use by learning to solve two common problems in textual
-              analysis: classification and sentiment analysis.
+  The previous NLP discussions in this chapter show how a machine learning algo-
+  rithm can read text (after scraping it from the web) using the BoW representation
+  and how NLP can enhance its understanding of text using text length normaliza-
+  ion, TF-IDF model, and n-grams. The following sections demonstrate how to put
+  ext processing into use by learning to solve two common problems in textual
+  analysis: classification and sentiment analysis.
 
 
 
-              Performing classification tasks
-              When you classify texts, you assign a document to a class because of the topics it
-              discusses. You can discover the topics in a document in different ways. The sim-
-              plest approach is prompted by the idea that if a group of people talks or writes
-              about a topic, the people tend to use words from a limited vocabulary because they
-              refer or relate to the same topic. When you share some meaning or are part of the
-              same group, you tend to use the same language. Consequently, if you have a col-
-              lection of texts and don’t know what topics the text references, you can reverse
-              the previous reasoning — you can simply look for groups of words that tend to
-              associate, so their newly formed group by dimensionality reduction may hint at
-              the topics you’d like to know about. This is a typical unsupervised learning task.
+  Performing classification tasks
+  When you classify texts, you assign a documen  o a class because of the topics it
+  discusses. You can discover the topics in a document in different ways. The sim-
+  plest approach is prompted by the idea that if a group of people talks or writes
+  about a topic, the people tend to use words from a limited vocabulary because they
+  refer or relate to the same topic. When you share some meaning or are part of the
+  same group, you tend to use the same language. Consequently, if you have a col-
+  lection of texts and don’t know wha  opics the text references, you can reverse
+  he previous reasoning — you can simply look for groups of words tha  end to
+  associate, so their newly formed group by dimensionality reduction may hint at
+  he topics you’d like to know about. This is a typical unsupervised learning task.
 
-              This learning task is a perfect application for the singular value decomposition
-              (SVD) family of algorithms discussed in Chapter 13, because by reducing the num-
-              ber of columns, the features (which, in a document, are the words) will gather in
-              dimensions, and you can discover the topics by checking high-scoring words. SVD
-              and Principal Components Analysis (PCA) provide features to relate both posi-
-              tively and negatively to the newly created dimensions. So a resulting topic may be
-              expressed by the presence of a word (high positive value) or by the absence of it
-              (high negative value), making interpretation both tricky and counterintuitive for
-              humans. The Scikit-learn package includes the Non-Negative Matrix Factoriza-
-              tion (NMF) decomposition class (encountered in Chapter 19), which allows an
-              original feature to relate only positively with the resulting dimensions.
+  This learning task is a perfect application for the singular value decomposition
+  (SVD) family of algorithms discussed in Chapter 13, because by reducing the num-
+  ber of columns, the features (which, in a document, are the words) will gather in
+  dimensions, and you can discover the topics by checking high-scoring words. SVD
+  and Principal Components Analysis (PCA) provide features to relate both posi-
+  ively and negatively to the newly created dimensions. So a resulting topic may be
+  expressed by the presence of a word (high positive value) or by the absence of it
+  (high negative value), making interpretation both tricky and counterintuitive for
+  humans. The Scikit-learn package includes the Non-Negative Matrix Factoriza-
+  ion (NMF) decomposition class (encountered in Chapter 19), which allows an
+  original feature to relate only positively with the resulting dimensions.
 
-              This example starts with a new experiment after loading the 20newsgroups data-
-              set, a dataset collecting newsgroup postings scraped from the web, selecting only
-              the posts regarding objects for sale and automatically removing headers, footers,
-              and quotes. You may receive a warning message to the effect of, WARNING:sklearn.
-              datasets.twenty_newsgroups:Downloading dataset from ..., with the URL of
-              the site used for the download when working with this code.
+  This example starts with a new experiment after loading the 20newsgroups data-
+  set, a dataset collecting newsgroup postings scraped from the web, selecting only
+  he posts regarding objects for sale and automatically removing headers, footers,
+  and quotes. You may receive a warning message to the effect of, WARNING:sklearn.
+  datasets.twenty_newsgroups:Downloading dataset from ..., with the URL of
+  he site used for the download when working with this code.
 
-                import warnings
-                warnings.filterwarnings("ignore")
-                from sklearn.datasets import fetch_20newsgroups
+  import warnings
+  warnings.filterwarnings("ignore")
+  from sklearn.datasets import fetch_20newsgroups
 
 
-362   PART 5 Applying Learning to Real Problems
+362  PART 5 Applying Learning to Real Problems

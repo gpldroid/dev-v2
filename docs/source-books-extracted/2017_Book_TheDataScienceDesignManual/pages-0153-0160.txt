@@ -1,53 +1,52 @@
 [PAGE 153]
-5.3. STATISTICAL SIGNIFICANCE                                                    137
+5.3. STATISTICAL SIGNIFICANCE  137
 
 
 
 
 Figure 5.12: Pairs of normal distributions with the same difference in their
-means but increasing variance, from left to right. As the variance increases,
+means but increasing variance, from lef  o right. As the variance increases,
 there becomes greater overlap between the distributions, making it harder to
 tell them apart.
 
 
-      medium effects about ±0.5, and large effect sizes require correlations of
-      ±0.8.
+  medium effects about ±0.5, and large effect sizes require correlations of
+  ±0.8.
 
-   • The coefficient of variation r2 : The square of the correlation coefficient
-     reflects the proportion of the variance in one variable that is explained by
-     the other. The thresholds follow from squaring those above. Small effects
-     explain at least 4% of the variance, medium effects ≥ 25% and large effect
-     sizes at least 64%.
+  • The coefficient of variation r2 : The square of the correlation coefficient
+  reflects the proportion of the variance in one variable that is explained by
+  he other. The thresholds follow from squaring those above. Small effects
+  explain at least 4% of the variance, medium effects ≥ 25% and large effect
+  sizes at least 64%.
 
-   • Percentage of overlap: The area under any single probability distribu-
-     tion is, by definition, 1. The area of intersection between two given dis-
-     tributions is a good measure of their similarity, as shown in Figure 5.11.
-     Identical distributions overlap 100%, while disjoint intervals overlap 0%.
-     Reasonable thresholds are: for small effects 53% overlap, medium effects
-     67% overlap, and large effect sizes 85% overlap.
+  • Percentage of overlap: The area under any single probability distribu-
+  ion is, by definition, 1. The area of intersection between two given dis-
+  ributions is a good measure of their similarity, as shown in Figure 5.11.
+  Identical distributions overlap 100%, while disjoint intervals overlap 0%.
+  Reasonable thresholds are: for small effects 53% overlap, medium effects
+  67% overlap, and large effect sizes 85% overlap.
 
-   Of course, any sizable effect which is not statistically significant is inherently
+  Of course, any sizable effect which is not statistically significant is inherently
 suspect. The CS study vs. video game play correlation in Figure 5.10 was so
-high (r = 0.985) that the effect size would be huge, were the number of sample
-points and methodology sound enough to support the conclusion.
+high (r = 0.985) tha  he effect size would be huge, were the number of sample
+points and methodology sound enough to suppor  he conclusion.
 
  Take-Home Lesson: Statistical significance depends upon the number of sam-
  ples, while the effect size does not.
 
 
 
-5.3.2     The T-test: Comparing Population Means
+5.3.2  The T-test: Comparing Population Means
 We have seen that large mean shifts between two populations suggest large effect
 sizes. But how many measurements do we need before we can safely believe that
 the phenomenon is real. Suppose we measure the IQs of twenty men and twenty
 women. Does the data show that one group is smarter, on average? Certainly
 the sample means will differ, at least a bit, but is this difference significant?
-    The t-test evaluates whether the population means of two samples are dif-
+  The t-test evaluates whether the population means of two samples are dif-
 ferent. This problem commonly arises in AB testing, associated with evaluating
 
-
 [PAGE 154]
-138                                      CHAPTER 5. STATISTICAL ANALYSIS
+138  CHAPTER 5. STATISTICAL ANALYSIS
 
 whether a product change makes a difference in performance. Suppose you show
 one group of users version A, and another group version B. Further, suppose
@@ -55,73 +54,72 @@ you measure a system performance value for each user, such as the number of
 times they click on ads or the number of stars they give it when asked about
 the experience. The t-test measures whether the observed difference between
 the two groups is significant.
-   Two means differ significantly if:
+  Two means differ significantly if:
 
-      • The mean difference is relatively large: This makes sense. One can con-
-        clude that men weigh more than women on average fairly easily, because
-        the effect size is so large. According to the Center for Disease Control2
-        the average American male weighed 195.5 pounds in 2010, whereas the
-        average American woman weighted 166.2 pounds. This is huge. Proving
-        that a much more subtle difference, like IQ, is real requires much more
-        evidence to be equally convincing.
+  • The mean difference is relatively large: This makes sense. One can con-
+  clude that men weigh more than women on average fairly easily, because
+  he effect size is so large. According to the Center for Disease Control2
+  he average American male weighed 195.5 pounds in 2010, whereas the
+  average American woman weighted 166.2 pounds. This is huge. Proving
+  hat a much more subtle difference, like IQ, is real requires much more
+  evidence to be equally convincing.
 
-      • The standard deviations are small enough: This also makes sense. It is
-        easy to convince yourself that men and women have, on average, the same
-        number of fingers because the counts we observe are very tightly bunched
-        around the mean: {10, 10, 10, 10, 9, 10 . . .}. The equal-finger count hypoth-
-        esis would require much more evidence if the numbers jumped around a
-        lot. I would be reluctant to commit to a true distributional average of
-        µ = 10 if I what I observed was {3, 15, 6, 14, 17, 5}.
+  • The standard deviations are small enough: This also makes sense. It is
+  easy to convince yourself that men and women have, on average, the same
+  number of fingers because the counts we observe are very tightly bunched
+  around the mean: {10, 10, 10, 10, 9, 10 . . .}. The equal-finger count hypoth-
+  esis would require much more evidence if the numbers jumped around a
+  lot. I would be reluctan  o commi  o a true distributional average of
+  µ = 10 if I what I observed was {3, 15, 6, 14, 17, 5}.
 
-      • The number of samples are large enough: This again makes sense. The
-        more data I see, the more solidly I become convinced that the sample will
-        accurately represent its underlying distribution. For example, men un-
-        doubtedly have fewer fingers on average than women, as a consequence of
-        more adventures with power tools.3 But it would require a very large num-
-        ber of samples to observe and validate this relatively rare phenomenon.
+  • The number of samples are large enough: This again makes sense. The
+  more data I see, the more solidly I become convinced tha  he sample will
+  accurately represent its underlying distribution. For example, men un-
+  doubtedly have fewer fingers on average than women, as a consequence of
+  more adventures with power tools.3 But it would require a very large num-
+  ber of samples to observe and validate this relatively rare phenomenon.
 
   The t-test starts by computing a test statistic on the two sets of observations.
 Welch’s t-statistic is defined as
-                                        x̄1 − x̄2
-                                    t= q
-                                         σ1 2   σ2 2
-                                         n1 + n2
+  x̄1 − x̄2
+  = q
+  σ1 2  σ2 2
+  n1 + n2
 
 where x̄i , σi , and ni are the mean, standard deviation, and population size of
 sample i, respectively.
-   Let us parse this equation carefully. The numerator is the difference between
+  Let us parse this equation carefully. The numerator is the difference between
 the means, so the bigger this difference, the bigger the value of the t-statistic.
 The standard deviations are in the denominator, so the smaller that σi is, the
 bigger the value of the t-statistic. If this is confusing, recall what happens when
 you divide x by a number approaching zero. Increasing the sample sizes ni
   2 http://www.cdc.gov/nchs/fastats/obesity-overweight.htm
-   3 This observation alone may be sufficient to resolve the gender–IQ relationship, without
+  3 This observation alone may be sufficien  o resolve the gender–IQ relationship, without
 
 the need for additional statistical evidence.
 
-
 [PAGE 155]
-5.3. STATISTICAL SIGNIFICANCE                                                   139
+5.3. STATISTICAL SIGNIFICANCE  139
 
 also makes the denominator smaller, so the larger ni is, the bigger the value of
 the t-statistic. In all cases, the factors that make us more confident in there
 being a real difference between the two distributions increases the value of the
 t-statistic.
-    Interpreting the meaning of a particular value of the t-statistic comes from
+  Interpreting the meaning of a particular value of the t-statistic comes from
 looking up a number in an appropriate table. For a desired significance level
 α and number of degrees of freedom (essentially the sample sizes), the table
-entry specifies the value v that the t-statistic t must exceed. If t > v, then the
-observation is significant to the α level.
+entry specifies the value v tha  he t-statistic  must exceed. If  > v, then the
+observation is significan  o the α level.
 
 Why Does This Work?
 Statistical tests like the t-test often seem like voodoo to me, because we look
 up a number from some magic table and treat it like gospel. The oracle has
 spoken: the difference is significant! Of course there is real mathematics behind
-significance testing, but the derivation involves calculus and strange functions
+significance testing, bu  he derivation involves calculus and strange functions
 (like the gamma function Γ(n), a real numbered generalization of factorials).
 These complex calculations are why the convention arose to look things up in a
 precomputed table, instead of computing it yourself.
-     You can find derivations of the relevant formulae in any good statistics book,
+  You can find derivations of the relevant formulae in any good statistics book,
 if you are interested. These tests are based on ideas like random sampling. We
 have seen how the mean and standard deviation constrain the shape of any
 underlying probability distribution. Getting a sample average very far from the
@@ -129,7 +127,7 @@ mean implies bad luck. Randomly picking values several standard deviations
 away from the population mean is very unlikely, according to the theory. This
 makes it more likely that observing such a large difference is the result of drawing
 from a different distribution.
-     Much of the technicality here is a consequence of dealing with subtle phe-
+  Much of the technicality here is a consequence of dealing with subtle phe-
 nomenon and small data sets. Historically, observed data was a very scarce
 resource, and it remains so in many situations. Recall our discussion of drug
 efficacy testing, where someone new must die for every single point we collect.
@@ -139,18 +137,17 @@ you show them a green background instead of a blue background?), and per-
 haps smaller effect sizes (how big an improvement do we really need to justify
 changing the background color?).
 
-5.3.3     The Kolmogorov-Smirnov Test
+5.3.3  The Kolmogorov-Smirnov Test
 The t-test compares two samples drawn from presumably normal distribu-
 tions according to the distance between their respective means. Instead, the
 Kolmogorov-Smirnov (KS) test compares the cumulative distribution functions
 (cdfs) of the two sample distributions and assesses how similar they are.
-    This is illustrated in Figure 5.13. The cdfs of the two different samples are
+  This is illustrated in Figure 5.13. The cdfs of the two different samples are
 plotted on the same chart. If the two samples are drawn from the same dis-
 tribution, the ranges of x values should largely overlap. Further, since both
 
-
 [PAGE 156]
-140                                   CHAPTER 5. STATISTICAL ANALYSIS
+140  CHAPTER 5. STATISTICAL ANALYSIS
 
 
 
@@ -162,50 +159,49 @@ normal distribution. On the right, comparison of samples from uniform and
 normal distributions drawn over the same x-range.
 
 distributions are represented as cdfs, the y-axis represents cumulative probabil-
-ity from 0 to 1. Both functions increase monotonically from left to right, where
+ity from 0 to 1. Both functions increase monotonically from lef  o right, where
 C(x) is the fraction of the sample ≤ x.
-    We seek to identify the value of x for which the associated y values of the
+  We seek to identify the value of x for which the associated y values of the
 two cdfs differ by as much as possible. The distance D(C1 , C2 ) between the
-distributions C1 and C2 is the difference of the y values at this critical x, formally
+distributions C1 and C2 is the difference of the y values a  his critical x, formally
 stated as
-                     D(C1 , C2 ) = max |C1 (x) − C2 (x)|
-                                    −∞≤x≤∞
+  D(C1 , C2 ) = max |C1 (x) − C2 (x)|
+  −∞≤x≤∞
 
-   The more substantially that two sample distributions differ at some value,
-the more likely it is that they were drawn from different distributions. Figure
+  The more substantially tha  wo sample distributions differ at some value,
+the more likely it is tha  hey were drawn from different distributions. Figure
 5.13 (left) shows two independent samples from the same normal distribution.
 Note the resulting tiny gap between them. In contrast, Figure 5.13 (right)
 compares a sample drawn from a normal distribution against one drawn from
 the uniform distribution. The KS-test is not fooled: observe the big gaps near
-the tails, where we would expect to see it.
-   The KS-test compares the value of D(C1 , C2 ) against a particular target,
-declaring that two distributions differ at the significance level of α when:
-                                              r
-                                                n1 + n2
-                           D(C1 , C2 ) > c(α)
-                                                 n1 n2
-where c(α) is a constant to look up in a table.
-   The function of the sample sizes has some intuition behind it. Assume for
+the tails, where we would expec  o see it.
+  The KS-test compares the value of D(C1 , C2 ) against a particular target,
+declaring tha  wo distributions differ a  he significance level of α when:
+  r
+  n1 + n2
+  D(C1 , C2 ) > c(α)
+  n1 n2
+where c(α) is a constan  o look up in a table.
+  The function of the sample sizes has some intuition behind it. Assume for
 simplicity that both samples have the same size, n. Then
-                          r             r        r
-                             n1 + n2       2n      2
-                                      =      2
-                                               =
-                               n1 n2       n       n
-
+  r  r  r
+  n1 + n2  2n  2
+  =  2
+  =
+  n1 n2  n  n
 
 [PAGE 157]
-5.3. STATISTICAL SIGNIFICANCE                                                 141
+5.3. STATISTICAL SIGNIFICANCE  141
 
-                √
+  √
 The quantity n arises naturally in sampling problems, such as the standard
 deviation of the binomial distribution. The expected difference
-                                                             √      between the
+  √  between the
 number of heads and tails in n coin flips is on the order of n. In the context
 of the KS-test, it similarly reflects the expected deviation when two samples
 should be considered the same. The KS-test reflects what is happening in the
 meat of the distribution, where a robust determination can be made.
-    I like the Kolmogorov-Smirnov test. It provides pictures of the distributions
+  I like the Kolmogorov-Smirnov test. It provides pictures of the distributions
 that I can understand, that identify the weakest point in the assumption that
 they are identical. This test has fewer technical assumptions and variants than
 the t-test, meaning we are less likely to make a mistake using it. And the
@@ -216,23 +212,23 @@ drawn from a normal distribution.
 Normality Testing
 
 When plotted, the normal distribution yields a bell-shaped curve. But not every
-bell-shaped distribution is normal, and it is sometimes important to know the
+bell-shaped distribution is normal, and it is sometimes importan  o know the
 difference.
-    There exist specialized statistical tests for testing the normality of a given
-distributional samples f1 . But we can use the general KS-test to do the job,
+  There exist specialized statistical tests for testing the normality of a given
+distributional samples f1 . But we can use the general KS-tes  o do the job,
 provided we can identify a meaningful f2 to compare f1 to.
-    This is exactly why I introduced random sampling methods in Section 5.2.
+  This is exactly why I introduced random sampling methods in Section 5.2.
 Using the cumulative distribution method we described, statistically-sound ran-
 dom samples of n points can be drawn from any distribution that you know
 the cdf of, for any n. For f2 , we should pick a meaningful number of points to
 compare against. We can use n2 = n1 , or perhaps a somewhat larger sample
-if n1 is very small. We want to be sure that we are capturing the shape of the
+if n1 is very small. We wan  o be sure that we are capturing the shape of the
 desired distribution with our sample.
-    So if we construct our random sample for f2 from the normal distribution,
+  So if we construct our random sample for f2 from the normal distribution,
 the KS-test should not be able to distinguish f1 from f2 if f1 also comes from
 a normal distribution on the same µ and σ.
-    One word of caution. A sufficiently-sensitive statistical test will probably
-reject the normality of just about any observed distribution. The normal distri-
+  One word of caution. A sufficiently-sensitive statistical test will probably
+rejec  he normality of just about any observed distribution. The normal distri-
 bution is an abstraction, and the world is a complicated place. But looking at
 the plot of the KS-test shows you exactly where the deviations are happening.
 Are the tails too fat or too lean? Is the distribution skewed? With this under-
@@ -240,67 +236,65 @@ standing, you can decide whether the differences are big enough to matter to
 you.
 
 
-5.3.4    The Bonferroni Correction
+5.3.4  The Bonferroni Correction
 It has long been the convention in science to use α = 0.05 as the cutoff between
 statistical significance and irrelevance. A statistical significance of 0.05 means
-there is a probability of 1/20 that this result would have come about purely by
+there is a probability of 1/20 tha  his result would have come about purely by
 chance.
 
-
 [PAGE 158]
-142                                      CHAPTER 5. STATISTICAL ANALYSIS
+142  CHAPTER 5. STATISTICAL ANALYSIS
 
-    This is not an unreasonable standard when collecting data to test a chal-
+  This is not an unreasonable standard when collecting data to test a chal-
 lenging hypothesis. Betting on a horse at 20 to 1 odds and winning your bet is a
 noteworthy accomplishment. Unless you simultaneously placed bets on millions
-of other horses. Then bragging about the small number of 20-1 bets where you
+of other horses. Then bragging abou  he small number of 20-1 bets where you
 actually won would be misleading, to say the least.
-    Thus fishing expeditions which test millions of hypotheses must be held
+  Thus fishing expeditions which test millions of hypotheses must be held
 to higher standards. This is the fallacy that created the strong but spurious
 correlation between computer science Ph.Ds and video game activity in Figure
 5.10. It was discovered in the course of comparing thousands of time series
 against each other, and retaining only the most amusing-sounding pairs which
 happened to show a high correlation score.
-    The Bonferroni correction4 provides an important balance in weighing how
+  The Bonferroni correction4 provides an important balance in weighing how
 much we trust an apparently significant statistical result. It speaks to the fact
 that how you found the correlation can be as important as the strength of the
 correlation itself. Someone who buys a million lottery tickets and wins once has
 much less impressive mojo going than the fellow who buys a single ticket and
 wins.
-    The Bonferroni correction states that when testing n different hypotheses
+  The Bonferroni correction states that when testing n different hypotheses
 simultaneously, the resulting p-value must rise to a level of α/n, in order to be
-considered as significant at the α level.
-    As with any statistical test, there lurk many subtleties in properly applying
-the correction. But the big principle here is important to grasp. Computing
+considered as significant a  he α level.
+  As with any statistical test, there lurk many subtleties in properly applying
+the correction. Bu  he big principle here is importan  o grasp. Computing
 people are particularly prone to running large-scale comparisons of all things
 against all things, or hunting for unusual outliers and patterns. After all, once
 you’ve written the analysis program, why not run it on all your data? Presenting
 only the best, cherry-picked results makes it easy to fool other people. The
 Bonferroni correction is the way to prevent you from fooling yourself.
 
-5.3.5     False Discovery Rate
-The Bonferroni correction safeguards us from being too quick to accept the sig-
+5.3.5  False Discovery Rate
+The Bonferroni correction safeguards us from being too quick to accep  he sig-
 nificance of a lone successful hypothesis among many trials. But often when
 working with large, high-dimensional data we are faced with a different prob-
 lem. Perhaps all m of the variables correlate (perhaps weakly) with the target
 variable. If n is large enough, many of these correlations will be statistically
 significant. Have we really made so many important discoveries?
-    The Benjamini-Hochberg procedure for minimizing false discovery rate (FDR)
+  The Benjamini-Hochberg procedure for minimizing false discovery rate (FDR)
 procedure gives a very simple way to draw the cutoff between interesting and
-uninteresting variables based on significance. Sort the variables by the strength
+uninteresting variables based on significance. Sor  he variables by the strength
 of their p-value, so the more extreme variables lie on the left, and the least
 significant variables on the right. Now consider the ith ranked variable in this
-ordering. We accept the significance of this variable at the α level if
-                                             j
-                                 ∀ij=1 (pj ≤ α)
-                                            m
-   4 I have always thought that “The Bonferroni Correction” would make a fabulous title for
+ordering. We accep  he significance of this variable a  he α level if
+  j
+  ∀ij=1 (pj ≤ α)
+  m
+  4 I have always though  hat “The Bonferroni Correction” would make a fabulous title for
 
 an action movie. Dwayne Johnson as Bonferroni?
 
-
 [PAGE 159]
-5.4. WAR STORY: DISCOVERING THE FOUNTAIN OF YOUTH?                              143
+5.4. WAR STORY: DISCOVERING THE FOUNTAIN OF YOUTH?  143
 
 
 
@@ -311,85 +305,84 @@ values, and the diagonal defines the cutoff for when such a p-value is significa
 
 
 
-    The situation is illustrated in Figure 5.14. The p-values are sorted in increas-
-ing order from left to right, as denoted by the irregular blue curve. If we were
-accepting all p-values less than α, we accept too many. This is why Bonferroni
-developed his correction. But requiring all p-values to meet the standard of the
+  The situation is illustrated in Figure 5.14. The p-values are sorted in increas-
+ing order from lef  o right, as denoted by the irregular blue curve. If we were
+accepting all p-values less than α, we accep  oo many. This is why Bonferroni
+developed his correction. But requiring all p-values to mee  he standard of the
 Bonferroni correction (where the curve crosses α/m) is too stringent.
-    The Benjamini-Hochberg procedure recognizes that if many values are really
-significant to a certain standard, a certain fraction of them should be significant
+  The Benjamini-Hochberg procedure recognizes that if many values are really
+significan  o a certain standard, a certain fraction of them should be significant
 to a much higher standard. The diagonal line in Figure 5.14 appropriately
 enforces this level of quality control.
 
 
-5.4     War Story: Discovering the Fountain of Youth?
+5.4  War Story: Discovering the Fountain of Youth?
 It had been a beautiful wedding. We were very happy for Rachel and David, the
 bride and groom. I had eaten like a king, danced with my lovely wife, and was
 enjoying a warm post-prime rib glow when it hit me that something was off. I
-looked around the room and did a double-take. Somehow, for the first time in
+looked around the room and did a double-take. Somehow, for the firs  ime in
 many years, I had become younger than most of the people in the crowd.
-    This may not seem like a big deal to you, but that is because you the reader
-probably are younger than most people in many settings. But trust me, there
+  This may not seem like a big deal to you, bu  hat is because you the reader
+probably are younger than most people in many settings. Bu  rust me, there
 will come a time when you notice such things. I remember when I first realized
-that I had been attending college at the time when most of my students were
+that I had been attending college a  he time when most of my students were
 being born. Then they started being born when I was in graduate school.
 Today’s college students were not only born after I became a professor, but
-after I got tenure here. So how could I be younger than most of the people at
+after I go  enure here. So how could I be younger than most of the people at
 this wedding?
-    There were two possibilities. Either it was by chance that so many older
-
+  There were two possibilities. Either it was by chance that so many older
 
 [PAGE 160]
-144                                        CHAPTER 5. STATISTICAL ANALYSIS
+144  CHAPTER 5. STATISTICAL ANALYSIS
 
 people entered the room, or there was a reason explaining this phenomenon,
 This is why statistical significance tests and p-values were invented, to aid in
 distinguishing something from nothing.
-    So what was the probability that I, then at age 54, would have been younger
+  So what was the probability that I, then at age 54, would have been younger
 than most of the 251 people at Rachel’s wedding? According to Wolfram Al-
 pha (more precisely, the 2008–2012 American Community Survey five-year es-
 timates), there were 309.1 million people in the United States, of whom 77.1
 million were age 55 or older. Almost exactly 25% of the population is older than
 I am as I write these words.
-    The probability that the majority of 251 randomly selected Americans would
+  The probability tha  he majority of 251 randomly selected Americans would
 be older than 55 years is thus given by:
 
-                   251 
-                   X         
-                         251
-             p=               i    (1 − .75)i (0.75)(251−i) = 8.98 × 10−18
-                  i=126
+  251 
+  X  
+  251
+  p=  i  (1 − .75)i (0.75)(251−i) = 8.98 × 10−18
+  i=126
 
-    This probability is impossibly small, comparable to pulling a fair coin out of
+  This probability is impossibly small, comparable to pulling a fair coin out of
 your pocket and having it come up heads 56 times in a row. This could not have
 been the result of a chance event. There had to be a reason why I was junior
-to most of this crowd, and the answer wasn’t that I was getting any younger.
-    When I asked Rachel about it, she mentioned that, for budgetary reasons,
+to most of this crowd, and the answer wasn’  hat I was getting any younger.
+  When I asked Rachel about it, she mentioned that, for budgetary reasons,
 they decided against inviting children to the wedding. This seemed like it could
 be a reasonable explanation. After all, this rule excluded 73.9 million people
 under the age of eighteen from attending the wedding, thus saving billions of
-dollars over what it would have cost to invite them all. The fraction f of people
-younger than me who are not children works out to f = 1 − (77.1/(309.1 −
+dollars over what it would have cos  o invite them all. The fraction f of people
+younger than me who are not children works ou  o f = 1 − (77.1/(309.1 −
 73.9)) = 0.672. This is substantially larger than 0.5, however. The probability
 of my being younger than the median in a random sample drawn from this
 cohort is:
 
-                 251 
-                 X         
-                       251
-            p=            i       (1 − .0672)i (0.672)(251−i) = 9.118 × 10−9
-                 i=126
+  251 
+  X  
+  251
+  p=  i  (1 − .0672)i (0.672)(251−i) = 9.118 × 10−9
+  i=126
 
-    Although this is much larger than the previous p-value, it is still impossibly
+  Although this is much larger than the previous p-value, it is still impossibly
 small: akin to tossing off 27 straight heads on your fair coin. Just forbidding
 children was not nearly powerful enough to make me young again.
-    I went back to Rachel and made her fess up. It turns out her mother had an
+  I went back to Rachel and made her fess up. I  urns out her mother had an
 unusually large number of cousins growing up, and she was exceptionally good at
 keeping in touch with all of them. Recall Einstein’s Theory of Relativity, where
 E = mc2 denotes that everyone is my mother’s cousin, twice removed. All of
 these cousins were invited to the wedding. With Rachel’s family outpopulating
 the groom’s unusually tiny clan, this cohort of senior cousins came to dominate
 the dance floor.
-    Indeed, we can compute the number of the older-cousins (c) that must be
+  Indeed, we can compute the number of the older-cousins (c) that must be
 invited to yield a 50/50 chance that I would be younger than the median guest,
-assuming the rest of the 251 guests were selected at random. It turns out that
+assuming the rest of the 251 guests were selected at random. I  urns ou  hat

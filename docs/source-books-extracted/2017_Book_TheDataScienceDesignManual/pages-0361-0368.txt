@@ -1,183 +1,179 @@
 [PAGE 361]
- 346                 CHAPTER 10. DISTANCE AND NETWORK METHODS
+346  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
- 10.8       Exercises
+ 10.8  Exercises
 Distance Metrics
  10-1. [3] Prove that Euclidean distance is in fact a metric.
  10-2. [5] Prove that Lp distance is a metric, for all p ≥ 1.
  10-3. [5] Prove that dimension-weighted Lp distance is a metric, for all p ≥ 1.
  10-4. [3] Experiment with data to convince yourself that (a) cosine distance is not a
-       true distance metric, and that (b) angular distance is a distance metric.
+  rue distance metric, and that (b) angular distance is a distance metric.
  10-5. [5] Prove that edit distance on text strings defines a metric.
- 10-6. [8] Show that the expected distance between two points chosen uniformly and
-       independently from a line of length 1 is 1/3. Establish convincing upper and
-       lower bounds on this expected distance for partial credit.
+ 10-6. [8] Show tha  he expected distance between two points chosen uniformly and
+  independently from a line of length 1 is 1/3. Establish convincing upper and
+  lower bounds on this expected distance for partial credit.
 
 Nearest Neighbor Classification
  10-7. [3] What is the maximum number of nearest neighbors that a given point p can
-       have in two dimensions, assuming the possibility of ties?
+  have in two dimensions, assuming the possibility of ties?
  10-8. [5] Following up on the previous question, what is the maximum number of
-       different points that can have a given point p as its nearest neighbor, again in
-       two dimensions?
+  different points that can have a given point p as its nearest neighbor, again in
+  wo dimensions?
  10-9. [3] Construct a two-class point set on n ≥ 10 points in two dimensions, where
-       every point would be misclassified according to its nearest neighbor.
-10-10. [5] Repeat the previous question, but where we now classify each point according
-       to its three nearest neighbors (k = 3).
+  every point would be misclassified according to its nearest neighbor.
+10-10. [5] Repea  he previous question, but where we now classify each point according
+  o its three nearest neighbors (k = 3).
 10-11. [5] Suppose a two-class, k = 1 nearest-neighbor classifier is trained with at least
-       three positive points and at least three negative points.
-        (a) Might it possible this classifier could label all new examples as positive?
-        (b) What if k = 3?
+  hree positive points and at leas  hree negative points.
+  (a) Might it possible this classifier could label all new examples as positive?
+  (b) What if k = 3?
 
 Networks
-10-12. [3] Give explanations for what the nodes with the largest in-degree and out-
-       degree might be in the following graphs:
-        (a) The telephone graph, where edge (x, y) means x calls y.
-        (b) The Twitter graph, where edge (x, y) means x follows y.
+10-12. [3] Give explanations for wha  he nodes with the largest in-degree and out-
+  degree might be in the following graphs:
+  (a) The telephone graph, where edge (x, y) means x calls y.
+  (b) The Twitter graph, where edge (x, y) means x follows y.
 10-13. [3] Power law distributions on vertex degree in networks usually result from
-       preferential attachment, a mechanism by which new edges are more likely to
-       connect to nodes of high degree. For each of the following graphs, suggest what
-       their vertex degree distribution is, and if they are power law distributed describe
-       what the preferential attachment mechanism might be.
-        (a) Social networks like Facebook or Instagram.
-        (b) Sites on the World Wide Web (WWW).
-        (c) Road networks connecting cities.
-
+  preferential attachment, a mechanism by which new edges are more likely to
+  connec  o nodes of high degree. For each of the following graphs, suggest what
+  heir vertex degree distribution is, and if they are power law distributed describe
+  wha  he preferential attachment mechanism might be.
+  (a) Social networks like Facebook or Instagram.
+  (b) Sites on the World Wide Web (WWW).
+  (c) Road networks connecting cities.
 
 [PAGE 362]
- 10.8. EXERCISES                                                                          347
+10.8. EXERCISES  347
 
-         (d) Product/customer networks like Amazon or Netflix.
+  (d) Product/customer networks like Amazon or Netflix.
 
 10-14. [5] For each of the following graph-theoretic properties, give an example of a
-       real-world network that satisfies the property, and a second network which does
-       not.
+  real-world network that satisfies the property, and a second network which does
+  not.
 
-         (a) Directed vs. undirected.
-         (b) Weighted vs. unweighted.
-         (c) Simple vs. non-simple.
-         (d) Sparse vs. dense.
-         (e) Embedded vs. topological.
-         (f) Labeled vs. unlabeled.
+  (a) Directed vs. undirected.
+  (b) Weighted vs. unweighted.
+  (c) Simple vs. non-simple.
+  (d) Sparse vs. dense.
+  (e) Embedded vs. topological.
+  (f) Labeled vs. unlabeled.
 
 10-15. [3] Prove that in any simple graph, there are always an even number of vertices
-       with odd vertex degree.
+  with odd vertex degree.
 10-16. [3] Implement a simple version of the PageRank algorithm, and test it on your
-       favorite network. Which vertices get highlighted as most central?
+  favorite network. Which vertices get highlighted as most central?
 
  Clustering
 10-17. [5] For a data set with points at positions (4, 10), (7, 10) (4, 8), (6, 8), (3, 4),
-       (2, 2), (5, 2), (9, 3), (12, 3), (11, 4), (10, 5), and (12, 6), show the clustering that
-       results from
+  (2, 2), (5, 2), (9, 3), (12, 3), (11, 4), (10, 5), and (12, 6), show the clustering that
+  results from
 
-         (a) Single-linkage clustering
-         (b) Average-linkage clustering
-         (c) Furthest-neighbor (complete linkage) clustering.
+  (a) Single-linkage clustering
+  (b) Average-linkage clustering
+  (c) Furthest-neighbor (complete linkage) clustering.
 
 10-18. [3] For each of the following The Quant Shop prediction challenges, propose
-       available data that might make it feasible to employ nearest-neighbor/analogical
-       methods to the task:
+  available data that might make it feasible to employ nearest-neighbor/analogical
+  methods to the task:
 
-         (a) Miss Universe.
-         (b) Movie gross.
-         (c) Baby weight.
-         (d) Art auction price.
-         (e) White Christmas.
-         (f) Football champions.
-         (g) Ghoul pool.
-         (h) Gold/oil prices.
+  (a) Miss Universe.
+  (b) Movie gross.
+  (c) Baby weight.
+  (d) Art auction price.
+  (e) White Christmas.
+  (f) Football champions.
+  (g) Ghoul pool.
+  (h) Gold/oil prices.
 
 10-19. [3] Perform k-means clustering manually on the following points, for k = 2:
 
-                            S = {(1, 4), (1, 3), (0, 4), (5, 1), (6, 2), (4, 0)}
+  S = {(1, 4), (1, 3), (0, 4), (5, 1), (6, 2), (4, 0)}
 
-       Plot the points and the final clusters.
-
+  Plo  he points and the final clusters.
 
 [PAGE 363]
- 348                 CHAPTER 10. DISTANCE AND NETWORK METHODS
+348  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
-10-20. [5] Implement two versions of a simple k-means algorithm: one of which uses
-       numerical centroids as centers, the other of which restricts centers to be input
-       points from the data set. Then experiment. Which algorithm converges faster
-       on average? Which algorithm produces clusterings with lower absolute and
-       mean-squared error, and by how much?
+10-20. [5] Implemen  wo versions of a simple k-means algorithm: one of which uses
+  numerical centroids as centers, the other of which restricts centers to be input
+  points from the data set. Then experiment. Which algorithm converges faster
+  on average? Which algorithm produces clusterings with lower absolute and
+  mean-squared error, and by how much?
 10-21. [5] Suppose s1 and s2 are randomly selected subsets from a universal set with
-       n items. What is the expected value of the Jaccard similarity J(s1 , s2 )?
+  n items. What is the expected value of the Jaccard similarity J(s1 , s2 )?
 10-22. [5] Identify a data set on entities where you have some sense of natural clusters
-       which should emerge, be it on people, universities, companies, or movies. Cluster
-       it by one or more algorithms, perhaps k-means and agglomerative clustering.
-       Then evaluate the resulting clusters based on your knowledge of the domain.
-       Did they do a good job? What things did it get wrong? Can you explain why
-       the algorithm did not reconstruct what was in your head?
+  which should emerge, be it on people, universities, companies, or movies. Cluster
+  it by one or more algorithms, perhaps k-means and agglomerative clustering.
+  Then evaluate the resulting clusters based on your knowledge of the domain.
+  Did they do a good job? Wha  hings did it get wrong? Can you explain why
+  he algorithm did not reconstruct what was in your head?
 10-23. [5] Assume that we are trying to cluster n = 10 points in one dimension, where
-       point pi has a position of x = i. What is the agglomerative clustering tree for
-       these points under
-        (a) Single-link clustering
-        (b) Average-link clustering
-         (c) Complete-link/furthest-neighbor clustering
+  point pi has a position of x = i. What is the agglomerative clustering tree for
+  hese points under
+  (a) Single-link clustering
+  (b) Average-link clustering
+  (c) Complete-link/furthest-neighbor clustering
 10-24. [5] Assume that we are trying to cluster n = 10 points in one dimension, where
-       point pi has a position of x = 2i . What is the agglomerative clustering tree for
-       these points under
-        (a) Single-link clustering
-        (b) Average-link clustering
-         (c) Complete-link/furthest-neighbor clustering
+  point pi has a position of x = 2i . What is the agglomerative clustering tree for
+  hese points under
+  (a) Single-link clustering
+  (b) Average-link clustering
+  (c) Complete-link/furthest-neighbor clustering
 
  Implementation Projects
 10-25. [5] Do experiments studying the impact of merging criteria (single-link, cen-
-       troid, average-link, furthest link) on the properties of the resulting cluster tree.
-       Which leads to the tallest trees? The most balanced? How do their running
-       times compare? Which method produces results most consistent with k-means
-       clustering?
+  roid, average-link, furthest link) on the properties of the resulting cluster tree.
+  Which leads to the talles  rees? The most balanced? How do their running
+  imes compare? Which method produces results most consistent with k-means
+  clustering?
 10-26. [5] Experiment with the performance of different algorithms/data structures for
-       finding the nearest neighbor of a query point q among n points in d dimensions.
-       What is the maximum d for which each method remains viable? How much
-       faster are heuristic methods based on LSH than methods that guarantee the
-       exact nearest neighbor, at what loss of accuracy?
+  finding the nearest neighbor of a query point q among n points in d dimensions.
+  What is the maximum d for which each method remains viable? How much
+  faster are heuristic methods based on LSH than methods that guarantee the
+  exact nearest neighbor, at what loss of accuracy?
 
  Interview Questions
 10-27. [5] What is curse of dimensionality? How does it affect distance and similarity
-       measures?
+  measures?
 10-28. [5] What is clustering? Describe an example algorithm that performs clustering.
-       How can we know whether it produced decent clusters on our data set?
+  How can we know whether it produced decent clusters on our data set?
 10-29. [5] How might we be able to estimate the right number of clusters to use with
-       a given data set?
-
+  a given data set?
 
 [PAGE 364]
- 10.8. EXERCISES                                                                  349
+10.8. EXERCISES  349
 
 10-30. [5] What is the difference between unsupervised and supervised learning?
 10-31. [5] How can you deal with correlated features in your data set by reducing the
-       dimensionality of the data.
+  dimensionality of the data.
 10-32. [5] Explain what a local optimum is. Why is it important in k-means clustering?
 
 Kaggle Challenges
 10-33. Which people are most influential in a given social network?
-       https://www.kaggle.com/c/predict-who-is-more-influential-in-a-social-network
+  https://www.kaggle.com/c/predict-who-is-more-influential-in-a-social-network
 
 
 10-34. Who is destined to become friends in an online social network?
-       https://www.kaggle.com/c/socialNetwork
+  https://www.kaggle.com/c/socialNetwork
 10-35. Predict which product a consumer is most likely to buy.
-       https://www.kaggle.com/c/coupon-purchase-prediction
-
+  https://www.kaggle.com/c/coupon-purchase-prediction
 
 [PAGE 365]
 Chapter 11
 
 Machine Learning
 
-      Any sufficiently advanced form of cheating is indistinguishable from
-      learning.
-                                              – Jan Schaumann
+  Any sufficiently advanced form of cheating is indistinguishable from
+  learning.
+  – Jan Schaumann
 
 
 For much of my career, I was highly suspicious of the importance of machine
-learning. I sat through many talks over the years, with grandiose claims and very
-meager results. But it is clear that the tide has turned. The most interesting
+learning. I sa  hrough many talks over the years, with grandiose claims and very
+meager results. But it is clear tha  he tide has turned. The most interesting
 work in computer science today revolves around machine learning, both powerful
 new algorithms and exciting new applications.
-    This revolution has occurred for several reasons. First, the volume of data
+  This revolution has occurred for several reasons. First, the volume of data
 and computing power available crossed a magic threshold where machine learn-
 ing systems started doing interesting things, even using old approaches. This
 inspired greater activity in developing methods that scale better, and greater
@@ -185,91 +181,89 @@ investment in data resources and system development. The culture of open
 source software deserves to take a bow, because new ideas turn into available
 tools amazingly quickly. Machine learning today is an exploding field with a
 great deal of excitement about it.
-    We have so far discussed two ways of building models based on data, linear
+  We have so far discussed two ways of building models based on data, linear
 regression and nearest neighbor approaches, both in fairly extensive detail. For
 many applications, this is all you will need to know. If you have enough labeled
 training data, all methods are likely to produce good results. And if you don’t,
 all methods are likely to fail. The impact of the best machine learning algorithm
-can make a difference, but generally only at the margins. I feel that the purpose
+can make a difference, but generally only a  he margins. I feel tha  he purpose
 of my book is to get you from crawling to walking, so that more specialized books
 can teach you how to run.
-    That said, a slew of interesting and important machine learning algorithms
+  That said, a slew of interesting and important machine learning algorithms
 have been developed. We will review these methods here in this chapter, with
 the goal of understanding the strengths and weaknesses of each, along several
 relevant dimensions of performance:
 
-                                             351
+  351
 © The Author(s) 2017
 S.S. Skiena, The Data Science Design Manual,
 Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_11
 
-
 [PAGE 366]
-352                                      CHAPTER 11. MACHINE LEARNING
+352  CHAPTER 11. MACHINE LEARNING
 
-      • Power and expressibility: Machine learning methods differ in the richness
-        and complexity of the models they support. Linear regression fits linear
-        functions, while nearest neighbor methods define piecewise-linear sepa-
-        ration boundaries with enough pieces to approximate arbitrary curves.
-        Greater expressive power provides the possibility of more accurate mod-
-        els, as well as the dangers of overfitting.
+  • Power and expressibility: Machine learning methods differ in the richness
+  and complexity of the models they support. Linear regression fits linear
+  functions, while nearest neighbor methods define piecewise-linear sepa-
+  ration boundaries with enough pieces to approximate arbitrary curves.
+  Greater expressive power provides the possibility of more accurate mod-
+  els, as well as the dangers of overfitting.
 
-      • Interpretability: Powerful methods like deep learning often produce mod-
-        els that are completely impenetrable. They might provide very accurate
-        classification in practice, but no human-readable explanation of why they
-        are making the decisions they do. In contrast, the largest coefficients
-        in a linear regression model identify the most powerful features, and the
-        identities of nearest neighbors enable us to independently determine our
-        confidence in these analogies.
-        I personally believe that interpretability is an important property of a
-        model, and am generally happier to take a lesser-performing model I un-
-        derstand over a slightly more accurate one that I don’t. This may not
-        be a universally shared opinion, but you have a sense whether you really
-        understand your model and its particular application domain.
+  • Interpretability: Powerful methods like deep learning often produce mod-
+  els that are completely impenetrable. They might provide very accurate
+  classification in practice, but no human-readable explanation of why they
+  are making the decisions they do. In contrast, the largest coefficients
+  in a linear regression model identify the most powerful features, and the
+  identities of nearest neighbors enable us to independently determine our
+  confidence in these analogies.
+  I personally believe that interpretability is an important property of a
+  model, and am generally happier to take a lesser-performing model I un-
+  derstand over a slightly more accurate one that I don’t. This may not
+  be a universally shared opinion, but you have a sense whether you really
+  understand your model and its particular application domain.
 
-      • Ease of use: Certain machine learning methods feature relatively few
-        parameters or decisions, meaning they work right out of the box. Both
-        linear regression and nearest neighbor classification are quite simple in
-        this regard. In contrast, methods like support vector machines (SVMs)
-        provide much greater scope to optimize algorithm performance with the
-        proper settings. My sense is that the available tools for machine learning
-        will continue to get better: easier to use and more powerful. But for now,
-        certain methods allow the user enough rope to hang themselves if they
-        don’t know what they are doing.
+  • Ease of use: Certain machine learning methods feature relatively few
+  parameters or decisions, meaning they work right out of the box. Both
+  linear regression and nearest neighbor classification are quite simple in
+  his regard. In contrast, methods like support vector machines (SVMs)
+  provide much greater scope to optimize algorithm performance with the
+  proper settings. My sense is tha  he available tools for machine learning
+  will continue to get better: easier to use and more powerful. But for now,
+  certain methods allow the user enough rope to hang themselves if they
+  don’t know wha  hey are doing.
 
-      • Training speed: Methods differ greatly in how fast they fit the neces-
-        sary parameters of the model, which determines how much training data
-        you can afford to use in practice. Traditional linear regression methods
-        can be expensive to fit for large models. In contrast, nearest neighbor
-        search requires almost no training time at all, outside that of building the
-        appropriate search data structure.
+  • Training speed: Methods differ greatly in how fas  hey fi  he neces-
+  sary parameters of the model, which determines how much training data
+  you can afford to use in practice. Traditional linear regression methods
+  can be expensive to fit for large models. In contrast, nearest neighbor
+  search requires almost no training time at all, outside that of building the
+  appropriate search data structure.
 
-      • Prediction speed: Methods differ in how fast they make classification de-
-        cisions on a new query q. Linear/logistic regression is fast, just computing
-        a weighted sum of the fields in the input records. In contrast, nearest
-        neighbor search requires explicitly testing q against a substantial amount
-        of the training test. In general there is a trade-off with training speed:
-        you can pay me now or pay me later.
+  • Prediction speed: Methods differ in how fas  hey make classification de-
+  cisions on a new query q. Linear/logistic regression is fast, just computing
+  a weighted sum of the fields in the input records. In contrast, nearest
+  neighbor search requires explicitly testing q against a substantial amount
+  of the training test. In general there is a trade-off with training speed:
+  you can pay me now or pay me later.
 
-    Figure 11.1 presents my subjective ratings of roughly where the approaches
+  Figure 11.1 presents my subjective ratings of roughly where the approaches
 discussed in this chapter fit along these performance dimensions. These ratings
-are not the voice of G-d, and reasonable people can have different opinions.
-
+are no  he voice of G-d, and reasonable people can have different opinions.
 
 [PAGE 367]
-                                                                                   353
+353
 
 
-                           Power of       Ease of       Ease of   Training   Prediction
-Method                    Expression   Interpretation    Use       Speed       Speed
-Linear Regression             5              9            9           9          9
-Nearest Neighbor              5              9            8          10          2
-Naive Bayes                   4              8            7           9          8
-Decision Trees                8              8            7           7          9
-Support Vector Machines       8              6            6           7          7
-Boosting                      9              6            6           6          6
-Graphical Models              9              8            3           4          4
-Deep Learning                10              3            4          3           7
+  Power of  Ease of  Ease of  Training  Prediction
+Method  Expression  Interpretation  Use  Speed  Speed
+Linear Regression  5  9  9  9  9
+Nearest Neighbor  5  9  8  10  2
+Naive Bayes  4  8  7  9  8
+Decision Trees  8  8  7  7  9
+Support Vector Machines  8  6  6  7  7
+Boosting  9  6  6  6  6
+Graphical Models  9  8  3  4  4
+Deep Learning  10  3  4  3  7
 
 
 Figure 11.1: Subjective rankings of machine learning approaches along five di-
@@ -281,80 +275,79 @@ manner. Certainly no single machine learning method dominates all the others.
 This observation is formalized in the appropriately named no free lunch theorem,
 which proves there does not exist a single machine learning algorithm better
 than all the others on all problems.
-    That said, it is still possible to rank methods according to priority of use for
+  That said, it is still possible to rank methods according to priority of use for
 practitioners. My ordering of methods in this book (and Figure 11.1) starts with
 the ones that are easy to use/tune, but have lower discriminative power than the
 most advanced methods. Generally speaking, I encourage you to start with the
 easy methods and work your way down the list if the potential improvements
 in accuracy really justify it.
-    It is easy to misuse the material I will present in this chapter, because there
+  It is easy to misuse the material I will present in this chapter, because there
 is a natural temptation to try all possible machine learning algorithms and
 pick whichever model gives the highest reported accuracy or F 1 score. Done
 naively through a single library call, which makes this easy, you are likely to
-discover that all models do about the same on your training data. Further,
+discover that all models do abou  he same on your training data. Further,
 any performance differences between them that you do find are more likely
 attributable to variance than insight. Experiments like this is what statistical
 significance testing was invented for.
-    The most important factor that will determine the quality of your models
+  The most important factor that will determine the quality of your models
 is the quality of your features. We talked a lot about data cleaning in Chapter
 3, which concerns the proper preparation of your data matrix. We delve more
 deeply into feature engineering in Section 11.5.4, before discussing deep learning
 methods that strive to engineer their own features.
-    One final comment. Data scientists tend to have a favorite machine learning
+  One final comment. Data scientists tend to have a favorite machine learning
 approach, which they advocate for in a similar manner to their favorite pro-
 gramming language or sports team. A large part of this is experience, meaning
 that because they are most familiar with a particular implementation it works
-best in their hands. But part of it is magical thinking, the fact that they noticed
+best in their hands. But part of it is magical thinking, the fac  ha  hey noticed
 one library slightly outperforming others on a few examples and inappropriately
 generalized.
 
-
 [PAGE 368]
-354                                       CHAPTER 11. MACHINE LEARNING
+354  CHAPTER 11. MACHINE LEARNING
 
-   Don’t fall into this trap. Select methods which best fit the needs of your
+  Don’t fall into this trap. Select methods which best fi  he needs of your
 application based on the criteria above, and gain enough experience with their
 various knobs and levers to optimize performance.
 
 
-11.1      Naive Bayes
-Recall that two events A and B are independent if p(A and B) = p(A) · p(B).
-If A is the event that “my favorite sports team wins today” and B is “the stock
-market goes up today,” then presumably A and B are independent. But this is
-not true in general. Consider the case if A is the event that “I get an A in Data
+11.1  Naive Bayes
+Recall tha  wo events A and B are independent if p(A and B) = p(A) · p(B).
+If A is the even  hat “my favorite sports team wins today” and B is “the stock
+market goes up today,” then presumably A and B are independent. Bu  his is
+no  rue in general. Consider the case if A is the even  hat “I get an A in Data
 Science this semester” and B is “I get an A in a different course this semester.”
 There are dependencies between these events: renewed enthusiasms for either
 study or drinking will affect course performance in a correlated manner. In the
 general case,
 
-           p(A and B) = p(A) · p(B|A) = p(A) + P (B) − p(A or B).
+  p(A and B) = p(A) · p(B|A) = p(A) + P (B) − p(A or B).
 
-   If everything was independent, the world of probability would be a much
+  If everything was independent, the world of probability would be a much
 simpler place. The naive Bayes classification algorithm crosses its fingers and
 assumes independence, to avoid the need to compute these messy conditional
 probabilities.
 
-11.1.1     Formulation
+11.1.1  Formulation
 Suppose we wish to classify the vector X = (x1 , . . . xn ) into one of m classes
 C1 , . . . , Cm . We seek to compute the probability of each possible class given X,
 so we can assign X the label of the class with highest probability. By Bayes
 theorem,
-                                          p(Ci ) · p(X|Ci )
-                               p(Ci |X) =
-                                                p(X)
+  p(Ci ) · p(X|Ci )
+  p(Ci |X) =
+  p(X)
 Let’s parse this equation. The term p(Ci ) is the prior probability, the probabil-
 ity of the class label without any specific evidence. I know that you the reader
 are more likely to have black hair than red hair, because more people in the
 world have black hair than red hair.1
-    The denominator P (X) gives the probability of seeing the given input vector
+  The denominator P (X) gives the probability of seeing the given input vector
 X over all possible input vectors. Establishing the exact value of P (X) seems
-somewhat dicey, but mercifully is usually unnecessary. Observe that this de-
+somewhat dicey, but mercifully is usually unnecessary. Observe tha  his de-
 nominator is the same for all classes. We only seek to establish a class label for
 X, so the value of p(X) has no effect on our decision. Selecting the class with
 highest probability means
 
-                              p(Ci ) · p(X|Ci )
-          C(X) = arg max                        = arg max p(Ci ) · p(X|Ci ).
-                    i=1,...,m       p(X)          i=1,...,m
+  p(Ci ) · p(X|Ci )
+  C(X) = arg max  = arg max p(Ci ) · p(X|Ci ).
+  i=1,...,m  p(X)  i=1,...,m
 
   1 Wikipedia claims that only 1–2% of the world’s population are redheads.

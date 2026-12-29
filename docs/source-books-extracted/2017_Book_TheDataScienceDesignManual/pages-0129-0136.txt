@@ -1,84 +1,82 @@
 [PAGE 129]
-4.5. WAR STORY: CLYDE’S REVENGE                                  113
+4.5. WAR STORY: CLYDE’S REVENGE  113
 
 
 
 
-       Figure 4.10: My first attempt at mathematical modeling.
-
+  Figure 4.10: My first attempt at mathematical modeling.
 
 [PAGE 130]
-114                                 CHAPTER 4. SCORES AND RANKINGS
+114  CHAPTER 4. SCORES AND RANKINGS
 
-        Crude mathematical models do not have real predictive power when
-        there is real money on the line.
-    So Clyde was not destined to revolutionize the world of football prognosti-
+  Crude mathematical models do not have real predictive power when
+  here is real money on the line.
+  So Clyde was not destined to revolutionize the world of football prognosti-
 cation. I pretty much forgot about it until I assigned the challenge of predicting
-the Super Bowl as a project in my data science class. The team that got the
+the Super Bowl as a project in my data science class. The team that go  he
 job was made up of students from India, meaning they knew much more about
-cricket than American football when they started.
-    Still, they rose to the challenge, becoming fans as they built a large data
+cricke  han American football when they started.
+  Still, they rose to the challenge, becoming fans as they built a large data
 set on the outcome of every professional and college game played over the past
 ten years. They did a logistic regression analysis over 142 different features
 including rushing, passing, and kicking yardage, time of possession, and number
 of punts. They then proudly reported to me the accuracy of their model: correct
 predictions on 51.52% of NFL games.
-    “What!” I screamed, “That’s terrible!” “Fifty percent is what you get by
+  “What!” I screamed, “That’s terrible!” “Fifty percent is what you get by
 flipping a coin. Try averaging the points scored and yielded by the two teams,
 and give three points to the home team. How does that simple model do?”
-    On their data set, this Clyde-light model picked 59.02% of all games cor-
+  On their data set, this Clyde-light model picked 59.02% of all games cor-
 rectly, much much better than their sophisticated-looking machine learning
 model. They had gotten lost in the mist of too many features, which were
 not properly normalized, and built using statistics collected over too long a
-history to be representative of the current team composition. Eventually the
+history to be representative of the curren  eam composition. Eventually the
 students managed to come up with a PageRank-based model that did a little
 bit better (60.61%), but Clyde did almost as well serving as a baseline model.
-    There are several important lessons here. First, garbage in, garbage out.
+  There are several important lessons here. First, garbage in, garbage out.
 If you don’t prepare a clean, properly normalized data set, the most advanced
 machine learning algorithms can’t save you. Second, simple scores based on a
 modest amount of domain-specific knowledge can do surprisingly well. Further,
 they help keep you honest. Build and evaluate simple, understandable baselines
-before you invest in more powerful approaches. Clyde going baseline left their
+before you invest in more powerful approaches. Clyde going baseline lef  heir
 machine learning model defenseless.
 
 
-4.6       Arrow’s Impossibility Theorem
+4.6  Arrow’s Impossibility Theorem
 We have seen several approaches to construct rankings or scoring functions from
 data. If we have a gold standard reporting the “right” relative order for at least
 some of the entities, then this could be used to train or evaluate our scoring
 function to agree with these rankings to the greatest extent possible.
-    But without a gold standard, it can be shown that no best ranking system
+  But without a gold standard, it can be shown that no best ranking system
 exists. This is a consequence of Arrow’s impossibility theorem, which proves
 that no election system for aggregating permutations of preferences satisfies the
 following desirable and innocent-looking properties:
 
-      • The system should be complete, in that when asked to choose between
-        alternatives A and B, it should say (1) A is preferred to B, (2) B is
-        preferred to A, or (3) there is equal preference between them.
-
+  • The system should be complete, in that when asked to choose between
+  alternatives A and B, it should say (1) A is preferred to B, (2) B is
+  preferred to A, or (3) there is equal preference between them.
 
 [PAGE 131]
-4.7. WAR STORY: WHO’S BIGGER?                                                 115
+4.7. WAR STORY: WHO’S BIGGER?  115
 
-                          Voter   Red    Green    Blue
-                            x      1       2       3
-                            y      2       3       1
-                            z      3       1       2
+  Voter  Red  Green  Blue
+  x  1  2  3
+  y  2  3  1
+  z  3  1  2
 
 
 Figure 4.11: Preference rankings for colors highlighting the loss of transitivity.
 Red is preferred to green and green preferred to blue, yet blue is preferred to
 red.
 
-   • The results should be transitive, meaning if A is preferred to B, and B is
-     preferred to C, then A must be preferred to C.
-   • If every individual prefers A to B, then the system should prefer A to B.
-   • The system should not depend only upon the preferences of one individual,
-     a dictator.
-   • The preference of A compared to B should be independent of preferences
-     for any other alternatives, like C.
+  • The results should be transitive, meaning if A is preferred to B, and B is
+  preferred to C, then A must be preferred to C.
+  • If every individual prefers A to B, then the system should prefer A to B.
+  • The system should not depend only upon the preferences of one individual,
+  a dictator.
+  • The preference of A compared to B should be independent of preferences
+  for any other alternatives, like C.
 
-    Figure 4.11 captures some of the flavor of Arrow’s theorem, and the non-
+  Figure 4.11 captures some of the flavor of Arrow’s theorem, and the non-
 transitive nature of “rock-paper-scissors” type ordering. It shows three voters
 (x, y, and z) ranking their preferences among colors. To establish the preference
 among two colors a and b, a logical system might compare how many permuta-
@@ -87,10 +85,10 @@ to green by x and y, so red wins. Similarly, green is preferred to blue by x and
 z, so green wins. By transitivity, red should be preferred to blue by implication
 on these results. Yet y and z, prefer blue to red, violating an inherent property
 we want our election system to preserve.
-    Arrow’s theorem is very surprising, but does it mean that we should give up
+  Arrow’s theorem is very surprising, but does it mean that we should give up
 on rankings as a tool for analyzing data? Of course not, no more than Arrow’s
 theorem means that we should give up on democracy. Traditional voting systems
-based on the idea that the majority rules generally do a good job of reflecting
+based on the idea tha  he majority rules generally do a good job of reflecting
 popular preferences, once appropriately generalized to deal with large numbers
 of candidates. And the techniques in this chapter generally do a good job of
 ranking items in interesting and meaningful ways.
@@ -100,44 +98,43 @@ ranking items in interesting and meaningful ways.
 
 
 
-4.7     War Story: Who’s Bigger?
-My students sometimes tell me that I am history. I hope this isn’t true quite
+4.7  War Story: Who’s Bigger?
+My students sometimes tell me that I am history. I hope this isn’  rue quite
 yet, but I am very interested in history, as is my former postdoc Charles Ward.
-Charles and I got to chatting about who the most significant figures in history
-
+Charles and I go  o chatting about who the most significant figures in history
 
 [PAGE 132]
-116                                   CHAPTER 4. SCORES AND RANKINGS
+116  CHAPTER 4. SCORES AND RANKINGS
 
 were, and how you might measure this. Like most people, we found our answers
 in Wikipedia.
-    Wikipedia is an amazing thing, a distributed work product built by over
+  Wikipedia is an amazing thing, a distributed work product built by over
 100,000 authors which somehow maintains a generally sound standard of accu-
 racy and depth. Wikipedia captures an astonishing amount of human knowledge
 in an open and machine-readable form.
-    We set about using the English Wikipedia as a data source to base historical
+  We set about using the English Wikipedia as a data source to base historical
 rankings on. Our first step was to extract feature variables from each person’s
 Wikipedia page that should clearly correlate with historical significance. This
 included features like:
 
-      • Length: Most significant historical figures should have longer Wikipedia
-        pages than lesser mortals. Thus article length in words provides a natural
-        feature reflecting historical wattage, to at least some degree.
+  • Length: Most significant historical figures should have longer Wikipedia
+  pages than lesser mortals. Thus article length in words provides a natural
+  feature reflecting historical wattage, to at least some degree.
 
-      • Hits: The most significant figures have their Wikipedia pages read more
-        often than others, because they are of greater interest to a larger number
-        of people. My Wikipedia page gets hit an average of twenty times per day,
-        which is pretty cool. But Issac Newton’s page gets hit an average of 7700
-        times per day, which is a hell of a lot better.
+  • Hits: The most significant figures have their Wikipedia pages read more
+  often than others, because they are of greater interes  o a larger number
+  of people. My Wikipedia page gets hit an average of twenty times per day,
+  which is pretty cool. But Issac Newton’s page gets hit an average of 7700
+  imes per day, which is a hell of a lot better.
 
-      • PageRank: Significant historical figures interact with other significant
-        historical figures, which get reflected as hyperlink references in Wikipedia
-        articles. This defines a directed graph where the vertices are articles, and
-        the directed edges hyperlinks. Computing the PageRank of this graph will
-        measure the centrality of each historical figure, which correlates well with
-        significance.
+  • PageRank: Significant historical figures interact with other significant
+  historical figures, which get reflected as hyperlink references in Wikipedia
+  articles. This defines a directed graph where the vertices are articles, and
+  he directed edges hyperlinks. Computing the PageRank of this graph will
+  measure the centrality of each historical figure, which correlates well with
+  significance.
 
-    All told, we extracted six features for each historical figure. Next, we normal-
+  All told, we extracted six features for each historical figure. Next, we normal-
 ized these variables before aggregating, essentially by combining the underlying
 rankings with normally-distributed weights, as suggested in Section 4.4.2. We
 used a technique called statistical factor analysis related to principal component
@@ -145,106 +142,104 @@ analysis (discussed in Section 8.5.2), to isolate two factors that explained mos
 of the variance in our data. A simple linear combination of these variables gave
 us a scoring function, and we sorted the scores to determine our initial ranking,
 something we called fame.
-    The top twenty figures by our fame score are shown in Figure 4.12 (right).
+  The top twenty figures by our fame score are shown in Figure 4.12 (right).
 We studied these rankings and decided that it didn’t really capture what we
-wanted it to. The top twenty by fame included pop musicians like Madonna
+wanted i  o. The top twenty by fame included pop musicians like Madonna
 and Michael Jackson, and three contemporary U.S. presidents. It was clear that
-contemporary figures ranked far higher than we thought they should: our scoring
+contemporary figures ranked far higher than we though  hey should: our scoring
 function was capturing current fame much more than historical significance.
-    Our solution was to decay the scores of contemporary figures to account
+  Our solution was to decay the scores of contemporary figures to account
 for the passage of time. That a current celebrity gets a lot of Wikipedia hits
-is impressive, but that we still care about someone who died 300 years ago is
+is impressive, bu  hat we still care about someone who died 300 years ago is
 much more impressive. The top twenty figures after age correction are shown
 in Figure 4.12 (left).
 
-
 [PAGE 133]
-4.7. WAR STORY: WHO’S BIGGER?                                                117
+4.7. WAR STORY: WHO’S BIGGER?  117
 
-           Signif         Name               Fame        Person
-               1    Jesus                      1    George W. Bush
-               2    Napoleon                   2    Barack Obama
-               3    William Shakespeare        3    Jesus
-               4    Muhammad                   4    Adolf Hitler
-               5    Abraham Lincoln            5    Ronald Reagan
-               6    George Washington          6    Bill Clinton
-               7    Adolf Hitler               7    Napoleon
-               8    Aristotle                  8    Michael Jackson
-               9    Alexander the Great        9    W. Shakespeare
-              10    Thomas Jefferson          10    Elvis Presley
-              11    Henry VIII                11    Muhammad
-              12    Elizabeth I               12    Joseph Stalin
-              13    Julius Caesar             13    Abraham Lincoln
-              14    Charles Darwin            14    G. Washington
-              15    Karl Marx                 15    Albert Einstein
-              16    Martin Luther             16    John F. Kennedy
-              17    Queen Victoria            17    Elizabeth II
-              18    Joseph Stalin             18    John Paul II
-              19    Theodore Roosevelt        19    Madonna
-              20    Albert Einstein           20    Britney Spears
+  Signif  Name  Fame  Person
+  1  Jesus  1  George W. Bush
+  2  Napoleon  2  Barack Obama
+  3  William Shakespeare  3  Jesus
+  4  Muhammad  4  Adolf Hitler
+  5  Abraham Lincoln  5  Ronald Reagan
+  6  George Washington  6  Bill Clinton
+  7  Adolf Hitler  7  Napoleon
+  8  Aristotle  8  Michael Jackson
+  9  Alexander the Grea  9  W. Shakespeare
+  10  Thomas Jefferson  10  Elvis Presley
+  11  Henry VIII  11  Muhammad
+  12  Elizabeth I  12  Joseph Stalin
+  13  Julius Caesar  13  Abraham Lincoln
+  14  Charles Darwin  14  G. Washington
+  15  Karl Marx  15  Albert Einstein
+  16  Martin Luther  16  John F. Kennedy
+  17  Queen Victoria  17  Elizabeth II
+  18  Joseph Stalin  18  John Paul II
+  19  Theodore Roosevel  19  Madonna
+  20  Albert Einstein  20  Britney Spears
 
 
 Figure 4.12: The top 20 historical figures, ranked by significance (left) and
 contemporary fame (right).
 
 
-    Now this was what we were looking for! We validated the rankings using
+  Now this was what we were looking for! We validated the rankings using
 whatever proxies for historical significance we could find: other published rank-
 ings, autograph prices, sports statistics, history textbooks, and Hall of Fame
 election results. Our rankings showed a strong correlation against all of these
 proxies.
-    Indeed, I think these rankings are wonderfully revealing. We wrote a book
+  Indeed, I think these rankings are wonderfully revealing. We wrote a book
 describing all kinds of things that could be learned from them [SW13]. I proudly
 encourage you to read it if you are interested in history and culture. The more
 we studied these rankings, the more I was impressed in their general soundness.
-    That said, our published rankings did not meet with universal agreement.
+  That said, our published rankings did not meet with universal agreement.
 Far from it. Dozens of newspaper and magazine articles were published about
-our rankings, many quite hostile. Why didn’t people respect them, despite our
+our rankings, many quite hostile. Why didn’t people respec  hem, despite our
 extensive validation? In retrospect, most of the flack we fielded came for three
 different reasons:
 
-   • Differing implicit notions of significance: Our methods were designed
-     to measure meme-strength, how successfully these historical figures were
-     propagating their names though history. But many readers thought our
-     methods should capture notions of historical greatness. Who was most
-     important, in terms of changing the world? And do we mean world or
-     just the English-speaking world? How can there be no Chinese or Indian
-
+  • Differing implicit notions of significance: Our methods were designed
+  o measure meme-strength, how successfully these historical figures were
+  propagating their names though history. But many readers thought our
+  methods should capture notions of historical greatness. Who was most
+  important, in terms of changing the world? And do we mean world or
+  jus  he English-speaking world? How can there be no Chinese or Indian
 
 [PAGE 134]
-118                                   CHAPTER 4. SCORES AND RANKINGS
+118  CHAPTER 4. SCORES AND RANKINGS
 
-        figures on the list when they represent over 30% of the world’s population?
-        We must agree on what we are trying to measure before measuring it.
-        Height is an excellent measure of size, but it does not do a good job of
-        capturing obesity. However, height is very useful to select players for a
-        basketball team.
-      • Outliers: Sniff tests are important to evaluating the results of an analysis.
-        With respect to our rankings, this meant checking the placement of people
-        we knew, to confirm that they fell in reasonable places.
-        I felt great about our method’s ranking of the vast majority of historical
-        figures. But there were a few people who our method ranked higher than
-        any reasonable person would, specifically President George W. Bush (36)
-        and teenage TV star Hilary Duff (1626). One could look at these out-
-        liers and dismiss the entire thing. But understand that we ranked almost
-        850,000 historical figures, roughly the population of San Francisco. A few
-        cherry-picked bad examples must be put in the proper context.
-      • Pigeonhole constraints: Most reviewers saw only the rankings of our top
-        100 figures, and they complained about exactly where we placed people
-        and who didn’t make the cut. The women’s TV show The View com-
-        plained we didn’t have enough women. I recall British articles complain-
-        ing we had Winston Churchill (37) ranked too low, South African articles
-        that thought we dissed Nelson Mandela (356), Chinese articles saying we
-        didn’t have enough Chinese, and even a Chilean magazine whining about
-        the absence of Chileans.
-        Some of this reflects cultural differences. These critics had a different
-        implicit notion of significance than reflected by English Wikipedia. But
-        much of it reflects the fact that there are exactly one hundred places in
-        the top 100. Many of the figures they saw as missing were just slightly
-        outside the visible horizon. For every new person we moved into the top
-        hundred, we had to drop somebody else out. But readers almost never
-        suggested names that should be omitted, only those who had to be added.
-    What is the moral here? Try to anticipate the concerns of the audience for
+  figures on the list when they represent over 30% of the world’s population?
+  We must agree on what we are trying to measure before measuring it.
+  Height is an excellent measure of size, but it does not do a good job of
+  capturing obesity. However, height is very useful to select players for a
+  basketball team.
+  • Outliers: Sniff tests are importan  o evaluating the results of an analysis.
+  With respec  o our rankings, this meant checking the placement of people
+  we knew, to confirm tha  hey fell in reasonable places.
+  I felt great about our method’s ranking of the vast majority of historical
+  figures. Bu  here were a few people who our method ranked higher than
+  any reasonable person would, specifically President George W. Bush (36)
+  and teenage TV star Hilary Duff (1626). One could look a  hese out-
+  liers and dismiss the entire thing. But understand that we ranked almost
+  850,000 historical figures, roughly the population of San Francisco. A few
+  cherry-picked bad examples must be put in the proper context.
+  • Pigeonhole constraints: Most reviewers saw only the rankings of our top
+  100 figures, and they complained about exactly where we placed people
+  and who didn’t make the cut. The women’s TV show The View com-
+  plained we didn’t have enough women. I recall British articles complain-
+  ing we had Winston Churchill (37) ranked too low, South African articles
+  ha  hought we dissed Nelson Mandela (356), Chinese articles saying we
+  didn’t have enough Chinese, and even a Chilean magazine whining about
+  he absence of Chileans.
+  Some of this reflects cultural differences. These critics had a different
+  implicit notion of significance than reflected by English Wikipedia. But
+  much of it reflects the fac  ha  here are exactly one hundred places in
+  he top 100. Many of the figures they saw as missing were just slightly
+  outside the visible horizon. For every new person we moved into the top
+  hundred, we had to drop somebody else out. But readers almost never
+  suggested names that should be omitted, only those who had to be added.
+  What is the moral here? Try to anticipate the concerns of the audience for
 your rankings. We were encouraged to explicitly call our measure meme-strength
 instead of significance. In retrospect, using this less-loaded name would have
 permitted our readers to better appreciate what we were doing. We probably
@@ -254,93 +249,91 @@ were the top musicians, scientists, and artists? This might have proved less
 controversial, better helping people build trust in what we were doing.
 
 
-4.8        Chapter Notes
+4.8  Chapter Notes
 Langville and Meyer [LM12] provide a through introduction to most of the
 ranking methods discussed here, including Elo and PageRank.
 
-
 [PAGE 135]
-4.9. EXERCISES                                                                       119
+4.9. EXERCISES  119
 
-   One important topic not covered in this chapter is learning to rank methods,
+  One importan  opic not covered in this chapter is learning to rank methods,
 which exploit gold standard ranking data to train appropriate scoring functions.
 Such ground truth data is generally not available, but proxies can sometimes be
 found. When evaluating search engines, the observation that a user clicked the
 (say) fourth item presented to them can be interpreted as a vote that it should
 have been higher ranked than the three placed above it. SVMrank [Joa02]
 presents a method for learning ranking functions from such data.
-   The heuristic proposed minimizing edge conflicts in a vertex order is due
+  The heuristic proposed minimizing edge conflicts in a vertex order is due
 to Eades et. al. [ELS93]. My presentation of Arrow’s impossibility theorem is
 based on notes from Watkins [Wat16].
-   The war stories of this chapter were drawn very closely from my books
+  The war stories of this chapter were drawn very closely from my books
 Calculated Bets and Who’s Bigger? Don’t sue me for self-plagiarism.
 
 
-4.9      Exercises
+4.9  Exercises
 Scores and Rankings
  4-1. [3] Let X represent a random variable drawn from the normal distribution de-
-      fined by µ = 2 and σ = 3. Suppose we observe X = 5.08. Find the Z-score of x,
-      and determine how many standard deviations away from the mean that x is.
+  fined by µ = 2 and σ = 3. Suppose we observe X = 5.08. Find the Z-score of x,
+  and determine how many standard deviations away from the mean that x is.
  4-2. [3] What percentage of the standard normal distribution (µ = 0, σ = 1) is found
-      in each region?
-       (a) Z > 1.13.
-       (b) Z < 0.18.
-       (c) Z > 8.
-       (d) |Z| < 0.5.
+  in each region?
+  (a) Z > 1.13.
+  (b) Z < 0.18.
+  (c) Z > 8.
+  (d) |Z| < 0.5.
  4-3. [3] Amanda took the Graduate Record Examination (GRE), and scored 160 in
-      verbal reasoning and 157 in quantitative reasoning. The mean score for verbal
-      reasoning was 151 with a standard deviation of 7, compared with mean µ = 153
-      and σ = 7.67 for quantitative reasoning. Assume that both distributions are
-      normal.
-       (a) What were Amanda’s Z-scores on these exam sections? Mark these scores
-           on a standard normal distribution curve.
-       (b) Which section did she do better on, relative to other students?
-       (c) Find her percentile scores for the two exams.
+  verbal reasoning and 157 in quantitative reasoning. The mean score for verbal
+  reasoning was 151 with a standard deviation of 7, compared with mean µ = 153
+  and σ = 7.67 for quantitative reasoning. Assume that both distributions are
+  normal.
+  (a) What were Amanda’s Z-scores on these exam sections? Mark these scores
+  on a standard normal distribution curve.
+  (b) Which section did she do better on, relative to other students?
+  (c) Find her percentile scores for the two exams.
  4-4. [3] Identify three successful and well-used scoring functions in areas of personal
-      interest to you. For each, explain what makes it a good scoring function and
-      how it is used by others.
+  interes  o you. For each, explain what makes it a good scoring function and
+  how it is used by others.
  4-5. [5] Find a data set on properties of one of the following classes of things:
 
-       (a) The countries of the world.
-       (b) Movies and movie stars.
-       (c) Sports stars.
-
+  (a) The countries of the world.
+  (b) Movies and movie stars.
+  (c) Sports stars.
 
 [PAGE 136]
-120                                   CHAPTER 4. SCORES AND RANKINGS
+120  CHAPTER 4. SCORES AND RANKINGS
 
-       (d) Universities.
+  (d) Universities.
 
-      Construct a sensible ranking function reflecting quality or popularity. How well
-      is this correlated with some external measure aiming at a similar result?
+  Construct a sensible ranking function reflecting quality or popularity. How well
+  is this correlated with some external measure aiming at a similar result?
  4-6. [5] Produce two substantially different but sensible scoring functions on the same
-      set of items. How different are the resulting rankings? Does the fact that both
-      have to be sensible constrain rankings to be grossly similar?
- 4-7. [3] The scoring systems used by professional sports leagues to select the most
-      valuable player award winner typically involves assigning positional weights to
-      permutations specified by voters. What systems do they use in professional
-      baseball, basketball, and football? Are they similar? Do you think they are
-      sensible?
+  set of items. How different are the resulting rankings? Does the fac  hat both
+  have to be sensible constrain rankings to be grossly similar?
+ 4-7. [3] The scoring systems used by professional sports leagues to selec  he most
+  valuable player award winner typically involves assigning positional weights to
+  permutations specified by voters. What systems do they use in professional
+  baseball, basketball, and football? Are they similar? Do you think they are
+  sensible?
 
 Implementation Projects
  4-8. [5] Use Elo ratings to rank all the teams in a sport such as baseball, football,
-      or basketball, which adjusts the rating in response to each new game outcome.
-      How accurately do these Elo ratings predict the results of future contests?
+  or basketball, which adjusts the rating in response to each new game outcome.
+  How accurately do these Elo ratings predic  he results of future contests?
  4-9. [5] Evaluate the robustness of Borda’s method by applying k random swaps to
-      each of m distinct copies of the permutation p = {1, 2, . . . , n}. What is the
-      threshold where Borda’s method fails to reconstruct p, as a function of n, k,
-      and m?
+  each of m distinct copies of the permutation p = {1, 2, . . . , n}. What is the
+  hreshold where Borda’s method fails to reconstruct p, as a function of n, k,
+  and m?
 
 Interview Questions
 4-10. [5] What makes a data set a gold standard?
 4-11. [5] How can you test whether a new credit risk scoring model works?
 4-12. [5] How would you forecast sales for a particular book, based on Amazon public
-      data?
+  data?
 
 Kaggle Challenges
 4-13. Rating chess players from game positions.
-      https://www.kaggle.com/c/chess
+  https://www.kaggle.com/c/chess
 4-14. Develop a financial credit scoring system.
-      https://www.kaggle.com/c/GiveMeSomeCredit
-4-15. Predict the salary of a job from its ad.
-      https://www.kaggle.com/c/job-salary-prediction
+  https://www.kaggle.com/c/GiveMeSomeCredit
+4-15. Predic  he salary of a job from its ad.
+  https://www.kaggle.com/c/job-salary-prediction

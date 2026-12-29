@@ -1,28 +1,28 @@
 [PAGE 129]
-116                                             6   Search, Games and Problem Solving
+116  6  Search, Games and Problem Solving
 
 
 
-          A LPHA B ETA M AX(Node, α, β)
-          If DepthLimitReached(Node) Return(Rating(Node))
-          NewNodes = Successors(Node)
-          While NewNodes
-              α = Maximum(α, A LPHA B ETA M IN(First(NewNodes), α, β))
-              If α ≥ β Return(β)
-              NewNodes = Rest(NewNodes)
-          Return(α )
+  A LPHA B ETA M AX(Node, α, β)
+  If DepthLimitReached(Node) Return(Rating(Node))
+  NewNodes = Successors(Node)
+  While NewNodes
+  α = Maximum(α, A LPHA B ETA M IN(First(NewNodes), α, β))
+  If α ≥ β Return(β)
+  NewNodes = Rest(NewNodes)
+  Return(α )
 
 
 
 
-          A LPHA B ETA M IN(Node, α, β)
-          If DepthLimitReached(Node) Return(Rating(Node))
-          NewNodes = Successors(Node)
-          While NewNodes
-              β = Minimum(β, A LPHA B ETA M AX(First(NewNodes), α, β))
-              If β ≤ α Return(α)
-              NewNodes = Rest(NewNodes)
-          Return(β)
+  A LPHA B ETA M IN(Node, α, β)
+  If DepthLimitReached(Node) Return(Rating(Node))
+  NewNodes = Successors(Node)
+  While NewNodes
+  β = Minimum(β, A LPHA B ETA M AX(First(NewNodes), α, β))
+  If β ≤ α Return(α)
+  NewNodes = Rest(NewNodes)
+  Return(β)
 
 
 Fig. 6.21 The algorithm for alpha-beta search with the two functions ALPHABETAMIN and
@@ -35,57 +35,56 @@ ALPHABETAMAX
 • For every minimum node the current smallest child value is saved in b.
 • If at a minimum node k the current value b  a, then the search under k can end.
   Here a is the largest value of a maximum node in the path from the root
-  to k.
+  o k.
 • If at a maximum node l the current value a  b, then the search under l
   can end. Here b is the smallest value of a minimum node in the path from the
-  root to l.
+  roo  o l.
 
-   The algorithm given in Fig. 6.21 is an extension of depth-ﬁrst search with two
+  The algorithm given in Fig. 6.21 is an extension of depth-ﬁrst search with two
 functions which are called in alternation. It uses the values deﬁned above for a
 and b.
-   The initial alpha-beta pruning call is done with the command
-   ALPHABETAMAX(RootNode, –∞, ∞).
+  The initial alpha-beta pruning call is done with the command
+  ALPHABETAMAX(RootNode, –∞, ∞).
 
 Complexity The computation time saved by alpha-beta pruning heavily depends
 on the order in which child nodes are traversed. In the worst case, alpha-beta
 
-
 [PAGE 130]
-6.4 Games with Opponents                                                           117
+6.4 Games with Opponents  117
 
 pruning does not offer any advantage. For a constant branching factor b the number
 nd of leaf nodes to evaluate at depth d is equal to
 
-                                       nd ¼ b d :
+  nd ¼ b d :
 
 In the best case, when the successors of maximum nodes are descendingly sorted
 and the successors of minimum nodes are ascendingly sorted, the effective
-                              pﬃﬃ
+  pﬃﬃ
 branching factor is reduced to b. In chess this means a substantial reduction of the
 effective branching factor from 35 to about 6. Then only
-                                         pﬃﬃﬃ d
-                                  nd ¼    b ¼ bd=2
+  pﬃﬃﬃ d
+  nd ¼  b ¼ bd=2
 
-leaf nodes would be created. This means that the depth limit and thus also the
+leaf nodes would be created. This means tha  he depth limit and thus also the
 search horizon are doubled with alpha-beta pruning. However, this is only true in
 the case of optimally sorted successors because the child nodes’ ratings are
-unknown at the time when they are created. If the child nodes are randomly sorted,
+unknown a  he time when they are created. If the child nodes are randomly sorted,
 then the branching factor is reduced to b3/4 and the number of leaf nodes to
-                                              3
-                                      n d ¼ b4 d :
+  3
+  n d ¼ b4 d :
 
 With the same computing power a chess computer using alpha-beta pruning can, for
 example, compute eight half-moves ahead instead of six, with an effective
 branching factor of about 14. A thorough analysis with a derivation of these
 parameters can be found in [Pea84].
-   To double the search depth as mentioned above, we would need the child nodes
-to be optimally ordered, which is not the case in practice. Otherwise the search
+  To double the search depth as mentioned above, we would need the child nodes
+to be optimally ordered, which is no  he case in practice. Otherwise the search
 would be unnecessary. With a simple trick we can get a relatively good node
 ordering. We connect alpha-beta pruning with iterative deepening over the depth
 limit. Thus at every new depth limit we can access the ratings of all nodes of
 previous levels and order the successors at every branch. Thereby we reach an
 effective branching factor of roughly 7 to 8, which is not far from the theoretical
-             pﬃﬃﬃﬃﬃ
+  pﬃﬃﬃﬃﬃ
 optimum of 35 [Nil98].
 
 
@@ -95,65 +94,63 @@ Minimax search can be generalized to all games with non-deterministic actions,
 such as backgammon. Each player rolls before his move, which is influenced by the
 result of the dice roll. In the game tree there are now therefore three types of levels
 in the sequence
-   Max, dice, Min, dice, … ,
+  Max, dice, Min, dice, … ,
 
-where each dice roll node branches six ways. Because we cannot predict the value
-of the die, we average the values of all rolls and conduct the search as described
+where each dice roll node branches six ways. Because we cannot predic  he value
+of the die, we average the values of all rolls and conduc  he search as described
 with the average values from [RN10].
 
-
 [PAGE 131]
-118                                                6   Search, Games and Problem Solving
+118  6  Search, Games and Problem Solving
 
 
-6.5    Heuristic Evaluation Functions
+6.5  Heuristic Evaluation Functions
 
 How do we ﬁnd a good heuristic evaluation function for the task of searching? Here
 there are fundamentally two approaches. The classical way uses the knowledge of
-human experts. The knowledge engineer is given the usually difﬁcult task of for-
+human experts. The knowledge engineer is given the usually difﬁcul  ask of for-
 malizing the expert’s implicit knowledge in the form of a computer program. We
-now want to show how this process can be simpliﬁed in the chess program
+now wan  o show how this process can be simpliﬁed in the chess program
 example.
-    In the ﬁrst step, experts are questioned about the most important factors in the
+  In the ﬁrst step, experts are questioned abou  he most important factors in the
 selection of a move. Then it is attempted to quantify these factors. We obtain a list
 of relevant features or attributes. These are then (in the simplest case) combined into
 a linear evaluation function B(s) for positions, which could look like:
 
   BðsÞ ¼ a1  material þ a2  pawn structure þ a3  king safety
-           þ a4  knight in center þ a5  bishop diagonal coverage þ    ;        ð6:3Þ
+  þ a4  knight in center þ a5  bishop diagonal coverage þ    ;  ð6:3Þ
 
 where “material” is by far the most important feature and is calculated by
 
-               material ¼ material(own teamÞ           material(opponent)
+  material ¼ material(own teamÞ  material(opponent)
 
 with
 
-      material(team) ¼ num pawnsðteamÞ  100 þ num knightsðteamÞ  300
-                        þ num bishopsðteamÞ  300 þ num rooksðteamÞ  500
-                        þ num queensðteamÞ  900
+  material(team) ¼ num pawnsðteamÞ  100 þ num knightsðteamÞ  300
+  þ num bishopsðteamÞ  300 þ num rooksðteamÞ  500
+  þ num queensðteamÞ  900
 
-   Nearly all chess programs make a similar evaluation for material. However, there
+  Nearly all chess programs make a similar evaluation for material. However, there
 are big differences for all other features, which we will not go into here [Fra05, Lar00].
-   In the next step the weights ai of all features must be determined. These are set
+  In the next step the weights ai of all features must be determined. These are set
 intuitively after discussion with experts, then changed after each game based on
-positive and negative experience. The fact that this optimization process is very
-expensive and furthermore that the linear combination of features is very limited
+positive and negative experience. The fac  ha  his optimization process is very
+expensive and furthermore tha  he linear combination of features is very limited
 suggests the use of machine learning.
 
 
 6.5.1 Learning of Heuristics
 
-We now want to automatically optimize the weights ai of the evaluation function
-B(s) from (6.3). In this approach the expert is only asked about the relevant features
+We now wan  o automatically optimize the weights ai of the evaluation function
+B(s) from (6.3). In this approach the expert is only asked abou  he relevant features
 f1(s), … , fn(s) for game state s. Then a machine learning process is used with the
 goal of ﬁnding an evaluation function that is as close to optimal as possible. We
 start with an initial pre-set evaluation function (determined by the learning process),
-and then let the chess program play. At the end of the game a rating is derived from
+and then le  he chess program play. A  he end of the game a rating is derived from
 the result (victory, defeat, or draw). Based on this rating, the evaluation function is
 
-
 [PAGE 132]
-6.5 Heuristic Evaluation Functions                                                       119
+6.5 Heuristic Evaluation Functions  119
 
 
 
@@ -162,18 +159,18 @@ Fig. 6.22 In this sketch of a search tree, several MCTS paths to leaf nodes are 
 Notice that only a small part of the tree is searched
 
 
-changed with the goal of making fewer mistakes next time. In principle, the same
+changed with the goal of making fewer mistakes nex  ime. In principle, the same
 thing that is done by the developer is now being taken care of automatically by the
 learning process.
-    As easy as this sounds, it is very difﬁcult in practice. A central problem with
+  As easy as this sounds, it is very difﬁcult in practice. A central problem with
 improving the position rating based on won or lost matches is known today as the
-credit assignment problem. We do in fact have a rating at the end of the game, but
+credit assignment problem. We do in fact have a rating a  he end of the game, but
 no ratings for the individual moves. Thus the agent carries out many actions but
 does not receive any positive or negative feedback until the very end. How should it
 then assign this feedback to the many actions taken in the past? And how should it
 improve its actions in that case? The exciting ﬁeld of reinforcement learning
 deals with these questions (see Chap. 10).
-    Monte Carlo tree search (MCTS) [KS06] works quite similarly. To improve the
+  Monte Carlo tree search (MCTS) [KS06] works quite similarly. To improve the
 heuristic rating of a game state s, a random number of search tree branches starting
 from this state are either explored to the end and evaluated, or stopped at a certain
 depth and then the leaf nodes are evaluated heuristically. The evaluation B(s) of
@@ -188,21 +185,20 @@ human players [SHM+16].
 
 
 
-6.6    State of the Art
+6.6  State of the Art
 
 For evaluation of the quality of the heuristic search processes, I would like to repeat
 Elaine Rich’s deﬁnition [Ric83]:
-   Artiﬁcial Intelligence is the study of how to make computers do things at which, at the
-   moment, people are better.
-
+  Artiﬁcial Intelligence is the study of how to make computers do things at which, a  he
+  moment, people are better.
 
 [PAGE 133]
-120                                            6   Search, Games and Problem Solving
+120  6  Search, Games and Problem Solving
 
 There is hardly a better suited test for deciding whether a computer program is
 intelligent as the direct comparison of computer and human in a game like chess,
 checkers, backgammon or Go.
-    In 1950, Claude Shannon, Konrad Zuse, and John von Neumann introduced the
+  In 1950, Claude Shannon, Konrad Zuse, and John von Neumann introduced the
 ﬁrst chess programs, which, however, could either not be implemented or would
 take a great deal of time to implement. Just a few years later, in 1955, Arthur
 Samuel wrote a program that played checkers and could improve its own param-
@@ -214,21 +210,21 @@ achieve further improvements, Samuel had his program play against itself. He
 solved the credit assignment problem in a simple manner. For each individual
 position during a game it compares the evaluation by the function B(s) with the one
 calculated by alpha-beta pruning and changes B(s) accordingly. In 1961 his
-checkers program beat the fourth-best checkers player in the USA. With this
+checkers program bea  he fourth-best checkers player in the USA. With this
 ground-breaking work, Samuel was surely nearly 30 years ahead of his time.
-    Only at the beginning of the nineties, as reinforcement learning emerged, did
+  Only a  he beginning of the nineties, as reinforcement learning emerged, did
 Gerald Tersauro build a learning backgammon program named TD-Gammon,
-which played at the world champion level (see Chap. 10).
+which played a  he world champion level (see Chap. 10).
 
 
 6.6.1 Chess
 
-Today many chess programs exist that play above grandmaster level. The break-
+Today many chess programs exis  hat play above grandmaster level. The break-
 through came in 1997, as IBM’s Deep Blue defeated the chess world champion
 Gary Kasparov with a score of 3.5 games to 2.5. Deep Blue could on average
 compute 12 half-moves ahead with alpha-beta pruning and heuristic position
 evaluation.
-   Around the year 2005 one of the most powerful chess computers was Hydra, a
+  Around the year 2005 one of the most powerful chess computers was Hydra, a
 parallel computer owned by a company in the United Arab Emirates. The software
 was developed by the scientists Christian Donninger (Austria) and Ulf Lorenz
 (Germany), as well as the German chess grand champion Christopher Lutz. Hydra
@@ -236,59 +232,58 @@ uses 64 parallel Xeon processors with about 3 GHz computing power and 1 GByte
 memory each. For the position evaluation function each processor has an FPGA (ﬁeld
 programmable gate array) co-processor. Thereby it becomes possible to evaluate
 200 million positions per second even with an expensive evaluation function.
-   With this technology Hydra can on average compute about 18 moves ahead. In
-special, critical situations the search horizon can even be stretched out to 40
+  With this technology Hydra can on average compute about 18 moves ahead. In
+special, critical situations the search horizon can even be stretched ou  o 40
 half-moves. Clearly this kind of horizon is beyond what even grand champions can
 do, for Hydra often makes moves which grand champions cannot comprehend, but
 which in the end lead to victory. In 2005 Hydra defeated seventh ranked grand-
 master Michael Adams with 5.5–0.5 games.
-   Hydra uses little special textbook knowledge about chess, rather alpha-beta
+  Hydra uses little special textbook knowledge about chess, rather alpha-beta
 search with relatively general, well-known heuristics and a good hand-coded
 
-
 [PAGE 134]
-6.6 State of the Art                                                                          121
+6.6 State of the Ar  121
 
 position evaluation. In particular, Hydra is not capable of learning. Improvements
 are carried out between games by the developers. As a consequence, Hydra was
 soon outperformed by machines that used smart learning algorithms rather than
 expensive hardware.
-    In 2009 the system Pocket Fritz 4, running on a PDA, won the Copa Mercosur
+  In 2009 the system Pocket Fritz 4, running on a PDA, won the Copa Mercosur
 chess tournament in Buenos Aires with nine wins and one draw against 10 excellent
 human chess players, three of them grandmasters. Even though not much infor-
-mation about the internal structure of the software is available, this chess machine
+mation abou  he internal structure of the software is available, this chess machine
 represents a trend away from raw computing power toward more intelligence. This
 machine plays at grandmaster level, and is comparable to, if not better than Hydra.
 According to Pocket Fritz developer Stanislav Tsukrov [Wik13], Pocket Fritz with
 its chess search engine HIARCS 13 searches less than 20,000 positions per second,
 which is slower than Hydra by a factor of about 10,000. This leads to the con-
 clusion that HIARCS 13 deﬁnitely uses better heuristics to decrease the effective
-branching factor than Hydra and can thus well be called more intelligent than
+branching factor than Hydra and can thus well be called more intelligen  han
 Hydra. By the way, HIARCS is a short hand for Higher Intelligence Auto Response
 Chess System.
 
 
 6.6.2 Go
 
-Even though today no human stands a chance against the best chess computers,
+Even though today no human stands a chance agains  he best chess computers,
 there are still many challenges for AI. For example Go. In this ancient Japanese
 game, played on a square board of 361 spaces with 181 white and 180 black stones,
 the effective branching factor is about 250. After 8 half-moves there are already
 1:5  1019 possible positions. Given this complexity, none of the classic,
 well-known game tree search algorithms have a chance against a good human Go
 player. Yet in the most recent previous edition of this book, it was stated that:
-   The experts agree that “truly intelligent” algorithms are needed here. Combinatoric enu-
-   meration of all possibilities is the wrong approach. Rather, procedures are needed that
-   recognize patterns on the board, track gradual developments, and make rapid “intuitive”
-   decisions. Similar to object recognition in complex images, we humans are still far superior
-   to today’s computer programs. We process the image as a whole in a highly parallel
-   manner, whereas the computer processes the millions of pixels successively and has great
-   difﬁculty recognizing the essentials in the abundance of pixels. The program “The Many
-   Faces of Go” recognizes 1100 different patterns and knows 200 different playing strategies.
-   All Go programs, however, still have great difﬁculty recognizing whether a group of stones
-   is dead or alive, or where in between to classify them.
+  The experts agree that “truly intelligent” algorithms are needed here. Combinatoric enu-
+  meration of all possibilities is the wrong approach. Rather, procedures are needed that
+  recognize patterns on the board, track gradual developments, and make rapid “intuitive”
+  decisions. Similar to object recognition in complex images, we humans are still far superior
+  o today’s computer programs. We process the image as a whole in a highly parallel
+  manner, whereas the computer processes the millions of pixels successively and has great
+  difﬁculty recognizing the essentials in the abundance of pixels. The program “The Many
+  Faces of Go” recognizes 1100 different patterns and knows 200 different playing strategies.
+  All Go programs, however, still have great difﬁculty recognizing whether a group of stones
+  is dead or alive, or where in between to classify them.
 
-   This statement is now obsolete. In January of 2016, Google [SHM+16] and
+  This statement is now obsolete. In January of 2016, Google [SHM+16] and
 Facebook [TZ16] published the breakthrough concurrently. That same month, the
 program AlphaGo, developed and presented in [SHM+16] by Google DeepMind,
 defeated European Go champion Fan Hui 5:0. Two months later, Korean player Lee
@@ -296,11 +291,10 @@ Sedol, one of the best in the world, was defeated 4:1. Deep Learning for pattern
 recognition (see Sect. 9.7), reinforcement learning (see Chap. 10) and Monte Carlo
 tree search (MCTS, see Sect. 6.5.1) lead to this successful result.
 
-
 [PAGE 135]
-122                                             6   Search, Games and Problem Solving
+122  6  Search, Games and Problem Solving
 
-   The program plays hundreds of thousands of games against itself and uses the
+  The program plays hundreds of thousands of games against itself and uses the
 results (win, loss, draw) to learn the best possible heuristic score for a given
 position. Monte Carlo tree search is used as a replacement for Minimax search,
 which is not suitable for Go. In Sect. 10.10, after we have gained familiarity with
@@ -308,88 +302,87 @@ the necessary learning algorithms, we will introduce AlphaGo.
 
 
 
-6.7   Exercises
+6.7  Exercises
 
 Exercise 6.1
 (a) Prove Theorem 6.1 on page 96, in other words, prove that for a tree with large
-    constant branching factor b, almost all nodes are on the last level at depth d.
-(b) Show that this is not always true when the effective branching factor is large
-    and not constant.
+  constant branching factor b, almost all nodes are on the last level at depth d.
+(b) Show tha  his is not always true when the effective branching factor is large
+  and not constant.
 
 Exercise 6.2
 (a) Calculate the average branching factor for the 8-puzzle without a check for
-    cycles. The average branching factor is the branching factor that a tree with an
-    equal number of nodes on the last level, constant branching factor, and equal
-    depth would have.
+  cycles. The average branching factor is the branching factor that a tree with an
+  equal number of nodes on the last level, constant branching factor, and equal
+  depth would have.
 (b) Calculate the average branching factor for the 8-puzzle for uninformed search
-    while avoiding cycles of length 2.
+  while avoiding cycles of length 2.
 
 Exercise 6.3
 (a) What is the difference between the average and the effective branching factor
-    (Deﬁnition 6.2 on page 95)?
+  (Deﬁnition 6.2 on page 95)?
 (b) Why is the effective branching factor better suited to analysis and comparison of
-    the computation time of search algorithms than the average branching factor?
+  he computation time of search algorithms than the average branching factor?
 (c) Show that for a heavily branching tree with n nodes and depth d the effective
-    branching factor   b is approximately equal to the average branching factor and
-                  pd
-                     ﬃﬃ
-    thus equal to n.
+  branching factor   b is approximately equal to the average branching factor and
+  pd
+  ﬃﬃ
+  hus equal to n.
 
 Exercise 6.4
 (a) Calculate the size of the state space for the 8-puzzle, for the analogous
-    3-puzzle (2  2-matrix), as well as for the 15-puzzle (4  4-matrix).
-(b) Prove that the state graph consisting of the states (nodes) and the actions
-    (edges) for the 3-puzzle falls into two connected sub-graphs, between which
-    there are no connections.
+  3-puzzle (2  2-matrix), as well as for the 15-puzzle (4  4-matrix).
+(b) Prove tha  he state graph consisting of the states (nodes) and the actions
+  (edges) for the 3-puzzle falls into two connected sub-graphs, between which
+  here are no connections.
 
 Exercise 6.5 With breadth-ﬁrst search for the 8-puzzle, ﬁnd a path (manually) from
 
-the starting node         to the goal node          .
-
+the starting node  o the goal node  .
 
 [PAGE 136]
-   6.7 Exercises                                                                   123
+6.7 Exercises  123
 
 ➳ Exercise 6.6
   (a) Program breadth-ﬁrst search, depth-ﬁrst search, and iterative deepening in the
-      language of your choice and test them on the 8-puzzle example.
+  language of your choice and tes  hem on the 8-puzzle example.
   (b) Why does it make little sense to use depth-ﬁrst search on the 8-puzzle?
 
-   Exercise 6.7
-   (a) Show that breadth-ﬁrst search given constant cost for all actions is guaranteed
-       to ﬁnd the shortest solution.
-   (b) Show that this is not the case for varying costs.
+  Exercise 6.7
+  (a) Show that breadth-ﬁrst search given constant cost for all actions is guaranteed
+  o ﬁnd the shortest solution.
+  (b) Show tha  his is no  he case for varying costs.
 
-   Exercise 6.8 The predecessors of all nodes must be stored to check for cycles
-   during depth-ﬁrst search.
+  Exercise 6.8 The predecessors of all nodes must be stored to check for cycles
+  during depth-ﬁrst search.
 
-   (a) For depth ﬁrst search develop a data structure (not a hash table) that is as
-       efﬁcient as possible for storing all nodes in the search path of a search tree.
-   (b) For constant branching factor b and depth d, give a formula for the storage
-       space needed by depth-ﬁrst search with and without storing predecessors.
-   (c) Show that for large b and d, we have dk¼0 k  bk  d  bd .
-                                               P
-
-
-   Exercise 6.9 Using A★ search for the 8-puzzle, search (manually) for a path from
-   the starting node         to the goal node
-
-   (a) using the heuristic h1 (Sect. 6.3.4).
-   (b) using the heuristic h2 (Sect. 6.3.4).
-
-   Exercise 6.10 Construct the A★ search tree for the city graph from Fig. 6.14 on
-   page 106 and use the flying distance to Ulm as the heuristic. Start in Bern with Ulm
-   as the destination. Take care that each city only appears once per path.
+  (a) For depth ﬁrst search develop a data structure (not a hash table) that is as
+  efﬁcient as possible for storing all nodes in the search path of a search tree.
+  (b) For constant branching factor b and depth d, give a formula for the storage
+  space needed by depth-ﬁrst search with and without storing predecessors.
+  (c) Show that for large b and d, we have dk¼0 k  bk  d  bd .
+  P
 
 
-   Exercise 6.11
-   (a) Show that the triangle inequality is valid for shortest distances on maps.
-   (b) Using an example, show that it is not always the case that the triangle
-       inequality holds for direct neighbor nodes x and y, where the distance is
-       d(x, y). That is, it is not the case that dðx; yÞ  dðx; zÞ þ dðz; yÞ.
+  Exercise 6.9 Using A★ search for the 8-puzzle, search (manually) for a path from
+  he starting node  o the goal node
+
+  (a) using the heuristic h1 (Sect. 6.3.4).
+  (b) using the heuristic h2 (Sect. 6.3.4).
+
+  Exercise 6.10 Construc  he A★ search tree for the city graph from Fig. 6.14 on
+  page 106 and use the flying distance to Ulm as the heuristic. Start in Bern with Ulm
+  as the destination. Take care that each city only appears once per path.
+
+
+  Exercise 6.11
+  (a) Show tha  he triangle inequality is valid for shortest distances on maps.
+  (b) Using an example, show that it is not always the case tha  he triangle
+  inequality holds for direct neighbor nodes x and y, where the distance is
+  d(x, y). That is, it is no  he case that dðx; yÞ  dðx; zÞ þ dðz; yÞ.
 
 ➳ Exercise 6.12 Program A★ search in the programming language of your choice
-  using the heuristics h1 and h2 and test these on the 8-puzzle example.
+  using the heuristics h1 and h2 and tes  hese on the 8-puzzle example.
 
 
 ❄ Exercise 6.13 Give a heuristic evaluation function for states with which HEURIS-

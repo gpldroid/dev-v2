@@ -1,19 +1,19 @@
 [PAGE 161]
-                                          IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                          Figuring out why you need a matrix
+  Figuring out why you need a matrix
 
-                                          Computing with matrix calculus to
-                                          your advantage
+  Computing with matrix calculus to
+  your advantage
 
-                                          Getting a glance at how probability
-                                          works
+  Getting a glance at how probability
+  works
 
-                                          Explaining the Bayesian point of
-                                          view on probability
+  Explaining the Bayesian point of
+  view on probability
 
-                                          Describing observations using
-                                          statistical measures
+  Describing observations using
+  statistical measures
 
 
 
@@ -22,82 +22,80 @@ Chapter 9
 Demystifying
 the Math Behind
 Machine Learning
-     I
-        f you want to implement existing machine learning algorithms from scratch or
-        you need to devise new ones, you require a profound knowledge of probability,
-        linear algebra, linear programming, and multivariable calculus. You also need
-     to know how to translate math into working code, which means having sophisti-
-     cated computing skills. This chapter begins by helping you understand the
-     mechanics of machine learning math and describes how to translate math basics
-     into usable code.
+  I
+  f you wan  o implement existing machine learning algorithms from scratch or
+  you need to devise new ones, you require a profound knowledge of probability,
+  linear algebra, linear programming, and multivariable calculus. You also need
+  o know how to translate math into working code, which means having sophisti-
+  cated computing skills. This chapter begins by helping you understand the
+  mechanics of machine learning math and describes how to translate math basics
+  into usable code.
 
-     If you want to apply existing machine learning for practical purposes instead, you
-     can leverage existing R and Python software libraries using a basic knowledge of
-     math and statistics. In the end, you can’t avoid having some of these skills because
-     machine learning has strong roots in both math and statistics, but you don’t need
-
-
+  If you wan  o apply existing machine learning for practical purposes instead, you
+  can leverage existing R and Python software libraries using a basic knowledge of
+  math and statistics. In the end, you can’t avoid having some of these skills because
+  machine learning has strong roots in both math and statistics, but you don’t need
 
 
-               CHAPTER 9 Demystifying the Math Behind Machine Learning              147
 
+
+  CHAPTER 9 Demystifying the Math Behind Machine Learning  147
 
 [PAGE 162]
-               to overdo it. After you get some math basics down, the chapter shows how even
-               simple Bayesian principles can help you perform some interesting machine learn-
-               ing tasks.
+o overdo it. After you get some math basics down, the chapter shows how even
+  simple Bayesian principles can help you perform some interesting machine learn-
+  ing tasks.
 
-               Even though this introductory book focuses on machine learning experiments
-               using R and Python, in the text you still find many references to vectors, matrices,
-               variables, probabilities, and their distributions. The book sometimes uses descrip-
-               tive statistics as well. Consequently, it helps to know what a mean, a median, and
-               a standard deviation are in order to understand what happens under the hood of
-               the software you use. This knowledge makes it easier to learn how to use the soft-
-               ware better. The last part of the chapter demonstrates how machine learning can
-               help you make better predictions, even when you don’t quite have all the informa-
-               tion you need.
+  Even though this introductory book focuses on machine learning experiments
+  using R and Python, in the text you still find many references to vectors, matrices,
+  variables, probabilities, and their distributions. The book sometimes uses descrip-
+  ive statistics as well. Consequently, it helps to know what a mean, a median, and
+  a standard deviation are in order to understand what happens under the hood of
+  he software you use. This knowledge makes it easier to learn how to use the soft-
+  ware better. The last part of the chapter demonstrates how machine learning can
+  help you make better predictions, even when you don’t quite have all the informa-
+  ion you need.
 
 
 
 
 Working with Data
-               Machine learning is so appealing because it allows machines to learn from real-
-               world examples (such as sales records, signals from sensors, and textual data
-               streaming from the Internet) and determine what such data implies. Common
-               outputs from a machine learning algorithm are predictions of the future, pre-
-               scriptions to act on now, or new knowledge in terms of examples categorized by
-               groups. Many useful applications have already become a reality by leveraging
-               these results:
+  Machine learning is so appealing because it allows machines to learn from real-
+  world examples (such as sales records, signals from sensors, and textual data
+  streaming from the Internet) and determine what such data implies. Common
+  outputs from a machine learning algorithm are predictions of the future, pre-
+  scriptions to act on now, or new knowledge in terms of examples categorized by
+  groups. Many useful applications have already become a reality by leveraging
+  hese results:
 
 
-                »» Diagnosing hard-to-find diseases
-                »» Discovering criminal behavior and detecting criminals in action
-                »» Recommending the right product to the right person
-                »» Filtering and classifying data from the Internet at an enormous scale
-                »» Driving a car autonomously
-               The mathematical and statistical basis of machine learning makes outputting
-               such useful results possible. Using math and statistics in this way enables the
-               algorithms to understand anything with a numerical basis.
+  »» Diagnosing hard-to-find diseases
+  »» Discovering criminal behavior and detecting criminals in action
+  »» Recommending the right produc  o the right person
+  »» Filtering and classifying data from the Internet at an enormous scale
+  »» Driving a car autonomously
+  The mathematical and statistical basis of machine learning makes outputting
+  such useful results possible. Using math and statistics in this way enables the
+  algorithms to understand anything with a numerical basis.
 
-               To begin the process, you represent the solution to the problem as a number. For
-               example, if you want to diagnose a disease using a machine learning algorithm,
-               you can make the response a 1 or a 0 (a binary response) to indicate whether the
-               person is ill, with a 1 stating simply that the person is ill. Alternatively, you can
-               use a number between 0 and 1 to convey a less definite answer. The value can
-
-
+  To begin the process, you represen  he solution to the problem as a number. For
+  example, if you wan  o diagnose a disease using a machine learning algorithm,
+  you can make the response a 1 or a 0 (a binary response) to indicate whether the
+  person is ill, with a 1 stating simply tha  he person is ill. Alternatively, you can
+  use a number between 0 and 1 to convey a less definite answer. The value can
 
 
-148   PART 3 Getting Started with the Math Basics
 
+
+148  PART 3 Getting Started with the Math Basics
 
 [PAGE 163]
-represent the probability that the person is ill, with 0 indicating that the person
-isn’t ill and 1 indicating that the person definitely has the disease.
+represen  he probability tha  he person is ill, with 0 indicating tha  he person
+isn’t ill and 1 indicating tha  he person definitely has the disease.
 
 A machine learning algorithm can provide an answer (predictions) when sup-
 ported by the required information (sample data) and an associated response
-(examples of the predictions that you want to be able to guess). Information can
+(examples of the predictions that you wan  o be able to guess). Information can
 include facts, events, observations, counts, measurements, and so on. Any infor-
 mation used as input is a feature or variable (a term taken from statistics). Effec-
 tive features describe the values that relate to the response and help the algorithm
@@ -125,8 +123,8 @@ as follows:
  »» Humidity: High or normal
  »» Windy: True or false
 A machine learning algorithm cannot really digest such information. You must
-first transform the information into numbers. Many ways are available to do so,
-but the simplest is one-hot encoding, which turns every feature into a new set of
+firs  ransform the information into numbers. Many ways are available to do so,
+bu  he simplest is one-hot encoding, which turns every feature into a new set of
 binary (values 0 or 1) features for all its symbolic values. For instance, consider
 the outlook variable, which becomes three new features, as follows: outlook:sunny,
 outlook:overcast, and outlook:rain. Each one will have a numeric value of 1 or 0
@@ -137,60 +135,58 @@ a value of 0.
 
 
 
-          CHAPTER 9 Demystifying the Math Behind Machine Learning               149
-
+  CHAPTER 9 Demystifying the Math Behind Machine Learning  149
 
 [PAGE 164]
-               In addition to one-hot encoding, you can use a few other techniques to turn
-               qualitative features into numbers, especially when a feature is made of words,
-               such as a tweet from Twitter, a chunk of text from an online review, or a news
-               feed. In the latter part of the book, you have occasion to discuss other ways to
-               effectively transform words and concepts into meaningful numbers that are
-               understandable by a machine learning algorithm when dealing with textual
-               analysis.
+In addition to one-hot encoding, you can use a few other techniques to turn
+  qualitative features into numbers, especially when a feature is made of words,
+  such as a tweet from Twitter, a chunk of text from an online review, or a news
+  feed. In the latter part of the book, you have occasion to discuss other ways to
+  effectively transform words and concepts into meaningful numbers that are
+  understandable by a machine learning algorithm when dealing with textual
+  analysis.
 
-               No matter what the information is, for a machine learning algorithm to correctly
-               process it, it should always be transformed into a number.
-
-
-
-               Creating a matrix
-               After you make all the data numeric, the machine learning algorithm requires that
-               you turn the individual features into a matrix of features and the individual
-               responses into a vector or a matrix (when there are multiple responses). A matrix
-               is a collection of numbers, arranged in rows and columns, much like the squares
-               in a chessboard. However, unlike a chessboard, which is always square, matrices
-               can have a different number of rows and columns.
-
-               By convention, a matrix used for machine learning relies on rows to represent
-               examples and columns to represent features. So, as in the example for learning
-               the best weather conditions to play tennis, you would construct a matrix that uses
-               a new row for each day and columns containing the different values for outlook,
-               temperature, humidity, and wind. Typically, you represent a matrix as a series of
-               numbers enclosed by square brackets, as shown here:
-
-                         1.1 1 545 1
-                    X    4.6 0 345 2
-                         7.2 1 754 3
-
-               In this example, the matrix called X contains three rows and four columns, so you
-               can say that the matrix has dimensions of 3 by 4 (also written as 3 x 4). To quote
-               the number of the rows in a formula, you commonly use the letter n and the letter
-               m for the number of columns. Knowing the size of a matrix is fundamental for
-               correctly operating on it.
-
-               Operating on a matrix also requires being able to retrieve a number or a portion of
-               a matrix for specific calculations. You use indexes, numbers that tell the position
-               of an element in a matrix to perform this task. Indexes point out the row and col-
-               umn number that correspond to the location of a values of interest. Usually you
-               use i for the row index and j for the column index. Both i and j indexes start count-
-               ing rows and columns beginning with the number 0 (0-indexed) or 1(1-indexed).
+  No matter wha  he information is, for a machine learning algorithm to correctly
+  process it, it should always be transformed into a number.
 
 
 
+  Creating a matrix
+  After you make all the data numeric, the machine learning algorithm requires that
+  you turn the individual features into a matrix of features and the individual
+  responses into a vector or a matrix (when there are multiple responses). A matrix
+  is a collection of numbers, arranged in rows and columns, much like the squares
+  in a chessboard. However, unlike a chessboard, which is always square, matrices
+  can have a different number of rows and columns.
 
-150   PART 3 Getting Started with the Math Basics
+  By convention, a matrix used for machine learning relies on rows to represent
+  examples and columns to represent features. So, as in the example for learning
+  he best weather conditions to play tennis, you would construct a matrix that uses
+  a new row for each day and columns containing the different values for outlook,
+  emperature, humidity, and wind. Typically, you represent a matrix as a series of
+  numbers enclosed by square brackets, as shown here:
 
+  1.1 1 545 1
+  X  4.6 0 345 2
+  7.2 1 754 3
+
+  In this example, the matrix called X contains three rows and four columns, so you
+  can say tha  he matrix has dimensions of 3 by 4 (also written as 3 x 4). To quote
+  he number of the rows in a formula, you commonly use the letter n and the letter
+  m for the number of columns. Knowing the size of a matrix is fundamental for
+  correctly operating on it.
+
+  Operating on a matrix also requires being able to retrieve a number or a portion of
+  a matrix for specific calculations. You use indexes, numbers tha  ell the position
+  of an element in a matrix to perform this task. Indexes point ou  he row and col-
+  umn number that correspond to the location of a values of interest. Usually you
+  use i for the row index and j for the column index. Both i and j indexes start count-
+  ing rows and columns beginning with the number 0 (0-indexed) or 1(1-indexed).
+
+
+
+
+150  PART 3 Getting Started with the Math Basics
 
 [PAGE 165]
 R matrices are 1-indexed, whereas matrices in Python are 0-indexed. The use of
@@ -198,7 +194,7 @@ different index starting points can prove confusing, so you need to know how the
 language operates.
 
 When viewing the example matrix, the element 2,3 is the element located in the
-second row intersecting with the third column; that is, 345 (assuming that the
+second row intersecting with the third column; that is, 345 (assuming tha  he
 matrix is 1-index). Therefore, if you would need to express three different ele-
 ments of matrix X, you can use the following notation:
 
@@ -207,7 +203,7 @@ ments of matrix X, you can use the following notation:
 Sometimes multiple matrices are stacked in slices of a more complex data struc-
 ture called an array. An array is a collection of numeric data having more than two
 dimensions. As an example, you can have three-dimensional arrays where each
-matrix represents a different timeframe, and the matrices are then stacked
+matrix represents a differen  imeframe, and the matrices are then stacked
 together as the slices of a cake. A case for such an array happens when you con-
 tinuously record medical data, perhaps from a scanner recording body functions
 such as brain activity. In this case, rows are still examples and columns are
@@ -218,16 +214,16 @@ used in different scientific disciplines, from physics, to medical disciplines, 
 mathematics, so some confusion may arise depending on your previous expertise.
 In machine learning, a vector is simply a matrix of dimension n by 1, and that’s all.
 
-Vectors are lists of consecutive values. You have to represent and treat them as
+Vectors are lists of consecutive values. You have to represent and trea  hem as
 single columns when compared to a two-dimensional matrix. When working with
 a vector, you have a single positional index, i, which tells you the location of the
-value you want to access in the element sequence. You mostly use vectors when
+value you wan  o access in the element sequence. You mostly use vectors when
 talking about response values (response vector) or when dealing with the internal
 coefficients of some algorithms. In this case, you call them a vector of coefficients.
 
-          44
-     y    21 y 1   44, y 2   21, y 3   37
-          37
+  44
+  y  21 y 1  44, y 2  21, y 3  37
+  37
 
 In machine learning, the matrix of features usually appears as X and the corre-
 sponding vector of responses as y. More generally, matrices usually use a capital
@@ -241,63 +237,61 @@ organize, index, and retrieve large amounts of data in a uniform and meaningful 
 
 
 
-           CHAPTER 9 Demystifying the Math Behind Machine Learning                151
-
+  CHAPTER 9 Demystifying the Math Behind Machine Learning  151
 
 [PAGE 166]
-               For every example i in the X feature matrix, you can then determine the i-th row of
-               the matrix expressing its features and the i-th element on the response vector telling
-               you the results that a specific set of features implies. This strategy allows the algo-
-               rithm to look up data and make product predictions quickly.
+For every example i in the X feature matrix, you can then determine the i-th row of
+  he matrix expressing its features and the i-th element on the response vector telling
+  you the results that a specific set of features implies. This strategy allows the algo-
+  rithm to look up data and make product predictions quickly.
 
-               Matrix notation also allows you to perform systematic operations on the entire
-               matrix or portions of it quickly. Matrices are also useful for writing and executing
-               programs in a speedy way because you can use computer commands to execute
-               matrix operations.
-
-
-
-               Understanding basic operations
-               The basic matrix operations are addition, subtraction, and scalar multiplication.
-               They are possible only when you have two matrices of the same size and the result
-               is a new matrix of the same dimensions. If you have two matrices of the same
-               shape, you just have to apply the operation to each corresponding position in the
-               two matrices. Therefore, to perform addition, you start summing the values in the
-               first row and first column of the two source matrices and place the resulting value
-               in the same position of the resulting matrix. You continue the process for each
-               paired element in the two matrices until you complete all the operations. The
-               same process holds true for subtraction, as shown in the following example:
-
-                     1 1       1 0        0       1
-                     1 0       0 1        1       1
-
-               In scalar multiplication, you instead take a single numeric value (the scalar) and
-               multiply it for each element of the matrix. If your value is fractional, such as ½ or
-               ¼, your multiplication turns into division. In the previous example, you can mul-
-               tiply the resulting matrix by –2:
-
-                     0     1          0       2
-                                2
-                     1     1          2       2
-
-               You can also perform scalar addition and subtraction. In this case, you add or sub-
-               tract a single value from all the elements of a matrix.
+  Matrix notation also allows you to perform systematic operations on the entire
+  matrix or portions of it quickly. Matrices are also useful for writing and executing
+  programs in a speedy way because you can use computer commands to execute
+  matrix operations.
 
 
 
-               Performing matrix multiplication
-               Using indexes and basic matrix operations, you can express quite a few operations
-               in a compact way. The combination of indexes and operations allows you to
+  Understanding basic operations
+  The basic matrix operations are addition, subtraction, and scalar multiplication.
+  They are possible only when you have two matrices of the same size and the result
+  is a new matrix of the same dimensions. If you have two matrices of the same
+  shape, you just have to apply the operation to each corresponding position in the
+  wo matrices. Therefore, to perform addition, you start summing the values in the
+  first row and first column of the two source matrices and place the resulting value
+  in the same position of the resulting matrix. You continue the process for each
+  paired element in the two matrices until you complete all the operations. The
+  same process holds true for subtraction, as shown in the following example:
+
+  1 1  1 0  0  1
+  1 0  0 1  1  1
+
+  In scalar multiplication, you instead take a single numeric value (the scalar) and
+  multiply it for each element of the matrix. If your value is fractional, such as ½ or
+  ¼, your multiplication turns into division. In the previous example, you can mul-
+  iply the resulting matrix by –2:
+
+  0  1  0  2
+  2
+  1  1  2  2
+
+  You can also perform scalar addition and subtraction. In this case, you add or sub-
+  ract a single value from all the elements of a matrix.
 
 
-                »» Slice a part of a matrix
-                »» Mask a part of matrix, reducing it to zero
 
-152   PART 3 Getting Started with the Math Basics
+  Performing matrix multiplication
+  Using indexes and basic matrix operations, you can express quite a few operations
+  in a compact way. The combination of indexes and operations allows you to
 
+
+  »» Slice a part of a matrix
+  »» Mask a part of matrix, reducing i  o zero
+
+152  PART 3 Getting Started with the Math Basics
 
 [PAGE 167]
- »» Center the values of a matrix by removing a value from all elements
+»» Center the values of a matrix by removing a value from all elements
  »» Rescale the values of a matrix, changing its range of values
 However, you can achieve the largest number of operations at one time only when
 you multiply a matrix against a vector or against another matrix. You perform
@@ -313,17 +307,17 @@ Often, the algorithm also includes a scalar named a to add to the result. In thi
 example, you can imagine it as being zero, so it isn’t present. As a result, y is a
 vector constituted by three elements:
 
-           2
-     y     2
-           3
+  2
+  y  2
+  3
 
 With this in mind, you can express the multiplication between X and b as
 
-           4 5
-                   3
-     Xb    2 4
-                   2
-           3 3
+  4 5
+  3
+  Xb  2 4
+  2
+  3 3
 
 To express multiplication when vectors or matrices are involved, the standard
 notation is to write them side by side. Whether you write them within parentheses
@@ -344,63 +338,62 @@ of the matrix and the columns of the vector, or 3 by 1.
 
 
 
-           CHAPTER 9 Demystifying the Math Behind Machine Learning             153
-
+  CHAPTER 9 Demystifying the Math Behind Machine Learning  153
 
 [PAGE 168]
-               Matrix vector multiplication works as a series of summed vector-vector multipli-
-               cations. Multiplication treats each row of the X matrix as a vector and multiplies
-               it by the b vector. The result becomes the corresponding row element of the
-               resulting vector. For instance, the first row [4,5] is multiplied by [3,–2] resulting
-               in a vector [12,–10], whose elements summed result in a value of 2. This first
-               summed multiplication corresponds to the first row of the resulting vector and
-               then all the other calculations follow:
+Matrix vector multiplication works as a series of summed vector-vector multipli-
+  cations. Multiplication treats each row of the X matrix as a vector and multiplies
+  it by the b vector. The result becomes the corresponding row element of the
+  resulting vector. For instance, the first row [4,5] is multiplied by [3,–2] resulting
+  in a vector [12,–10], whose elements summed result in a value of 2. This first
+  summed multiplication corresponds to the first row of the resulting vector and
+  hen all the other calculations follow:
 
-                 sum([4*3, 5*-2]) = 2
-                 sum([2*3, 4*-2]) = -2
-                 sum([3*3, 3*-2]) = 3
+  sum([4*3, 5*-2]) = 2
+  sum([2*3, 4*-2]) = -2
+  sum([3*3, 3*-2]) = 3
 
-               The resulting vector is [2, –2, 3]. Things get a little bit more tricky when multi-
-               plying two matrices, but you can perform the operation as a series of matrix-
-               vector multiplications, just as in the previous example, by viewing the second
-               matrix as a series of feature vectors. By multiplying the first matrix by the m vec-
-               tors, you obtain a single column of the resulting matrix for each multiplication.
+  The resulting vector is [2, –2, 3]. Things get a little bit more tricky when multi-
+  plying two matrices, but you can perform the operation as a series of matrix-
+  vector multiplications, just as in the previous example, by viewing the second
+  matrix as a series of feature vectors. By multiplying the first matrix by the m vec-
+  ors, you obtain a single column of the resulting matrix for each multiplication.
 
-               An example can clarify the steps in obtaining a matrix by matrix multiplication.
-               The following example multiplies X by B, which is a square matrix 2 x 2:
+  An example can clarify the steps in obtaining a matrix by matrix multiplication.
+  The following example multiplies X by B, which is a square matrix 2 x 2:
 
-                           4 5
-                                   3       2
-                    XB     2 4
-                                   2       5
-                           3 3
+  4 5
+  3  2
+  XB  2 4
+  2  5
+  3 3
 
-               You can divide the operation into two distinct matrices by vector multiplications
-               by splitting the matrix B into column vectors.
+  You can divide the operation into two distinct matrices by vector multiplications
+  by splitting the matrix B into column vectors.
 
-                     4 5               2
-                             3
-                     2 4               2
-                             2
-                     3 3               6
+  4 5  2
+  3
+  2 4  2
+  2
+  3 3  6
 
-                     4 5           17
-                             2
-                     2 4           16
-                             5
-                     3 3            9
+  4 5  17
+  2
+  2 4  16
+  5
+  3 3  9
 
-               Now all you have to do is take the resulting column vectors and use them to rebuild
-               the output matrix using the multiplication of the first column vector as the first
-               column in the new matrix and so on.
+  Now all you have to do is take the resulting column vectors and use them to rebuild
+  he output matrix using the multiplication of the first column vector as the first
+  column in the new matrix and so on.
 
-                           4 5                 2 17
-                                   3       2
-                    XB     2 4                 2 16
-                                   2       5
-                           3 3                 3 9
-
-
+  4 5  2 17
+  3  2
+  XB  2 4  2 16
+  2  5
+  3 3  3 9
 
 
-154   PART 3 Getting Started with the Math Basics
+
+
+154  PART 3 Getting Started with the Math Basics

@@ -1,59 +1,58 @@
 [PAGE 345]
-330                CHAPTER 10. DISTANCE AND NETWORK METHODS
+330  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
 
-              Figure 10.12: How many clusters do you see here?
+  Figure 10.12: How many clusters do you see here?
 
 
  Take-Home Lesson: Make sure you are using a distance metric which accu-
  rately reflects the similarities that you are looking to find. The specific choice
- of clustering algorithm usually proves much less important than the similar-
+ of clustering algorithm usually proves much less importan  han the similar-
  ity/distance measure which underlies it.
 
 
 
-10.5.1     k-means Clustering
+10.5.1  k-means Clustering
 We have been somewhat lax in defining exactly what a clustering algorithm
 should return as an answer. One possibility is to label each point with the
 name of the cluster that it is in. If there are k clusters, these labels can be the
 integers 1 through k, where labeling point p with i means it is in the ith cluster.
 An equivalent output representation might be k separate lists of points, where
 list i represents all the points in the ith cluster.
-    But a more abstract notion reports the center point of each cluster. Typically
+  But a more abstract notion reports the center point of each cluster. Typically
 we think of natural clusters as compact, Gaussian-like regions, where there is an
 ideal center defining the location where the points “should” be. Given the set
 of these centers, clustering the points becomes easy: simply assign each point p
-to the center point Ci closest to it. The ith cluster consists of all points whose
+to the center point Ci closes  o it. The ith cluster consists of all points whose
 nearest center is Ci .
-    k-means clustering is a fast, simple-to-understand, and generally effective
+  k-means clustering is a fast, simple-to-understand, and generally effective
 approach to clustering. It starts by making a guess as to where the cluster
 centers might be, evaluates the quality of these centers, and then refines them
 to make better center estimates.
 
-
 [PAGE 346]
-10.5. CLUSTERING                                                              331
+10.5. CLUSTERING  331
 
 
-   K-means clustering
+  K-means clustering
 
-   Select k points as initial cluster centers C1 , . . . , Ck .
-   Repeat until convergence {
-     For 1 ≤ i ≤ n, map point pi to its nearest cluster center Cj
+  Select k points as initial cluster centers C1 , . . . , Ck .
+  Repeat until convergence {
+  For 1 ≤ i ≤ n, map point pi to its nearest cluster center Cj
 
-       Compute centroid Cj0 of the points nearest Cj , for 1 ≤ j ≤ k
+  Compute centroid Cj0 of the points nearest Cj , for 1 ≤ j ≤ k
 
-       For all 1 ≤ j ≤ k, set Cj = Cj0
+  For all 1 ≤ j ≤ k, set Cj = Cj0
 
-   }
-
-
-        Figure 10.13: Pseudocode for the k-means clustering algorithm.
+  }
 
 
-    The algorithm starts by assuming that there will be exactly k clusters in
+  Figure 10.13: Pseudocode for the k-means clustering algorithm.
+
+
+  The algorithm starts by assuming tha  here will be exactly k clusters in
 the data, and then proceeds to pick initial centers for each cluster. Perhaps
 this means randomly selecting k points from the set of n points S and calling
 them centers, or selecting k random points from the bounding box of S. Now
@@ -63,13 +62,13 @@ center of each cluster, as the centroid of the points assigned to it. Repeat unt
 the cluster assignments are sufficiently stable, presumably when they have not
 changed since the previous generation. Figure 10.13 provides pseudocode of this
 k-means procedure.
-    Figure 10.14 presents an animation of k-means in action. The initial guesses
+  Figure 10.14 presents an animation of k-means in action. The initial guesses
 for the cluster centers are truly bad, and the initial assignments of points to
-centers splits the real clusters instead of respecting them. But the situation
+centers splits the real clusters instead of respecting them. Bu  he situation
 rapidly improves, with the centroids drifting into positions that separates the
-points in the desired way. Note that the k-means procedure does not necessar-
+points in the desired way. Note tha  he k-means procedure does not necessar-
 ily terminate with the best possible set of k centers, only at a locally-optimal
-solution that provides a logical stopping point. It is a good idea to repeat the
+solution that provides a logical stopping point. It is a good idea to repea  he
 entire procedure several times with different random initializations and accept
 the best clustering found over all. The mean squared error is the sum of squares
 of the distance between each point Pi and its center Cj , divided by the number
@@ -79,13 +78,12 @@ squared error, or some other reasonable error statistic.
 
 Centers or Centroids?
 
-There are at least two possible criteria for computing a new estimate for the
+There are at leas  wo possible criteria for computing a new estimate for the
 center point as a function of the set S 0 of points assigned to it. The centroid C
 of a point set is computed by taking the average value of each dimension. For
 
-
 [PAGE 347]
-332               CHAPTER 10. DISTANCE AND NETWORK METHODS
+332  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
@@ -97,50 +95,49 @@ fortunate placement of the three initial cluster centers near the logical center
 
 
 the dth dimension,
-                                       1 X
-                               Cd =            p[d]
-                                      |S 0 | 0
-                                          p∈S
+  1 X
+  Cd =  p[d]
+  |S 0 | 0
+  p∈S
 
 
 
-    The centroid serves as the center of mass of S 0 , the place where the vectors
+  The centroid serves as the center of mass of S 0 , the place where the vectors
 defined through this point sum to zero. This balance criteria defines a natural
 and unique center for any S 0 . Speed of computation is another nice thing about
 using the centroid. For n d-dimensional points in S 0 , this takes O(nd) time,
 meaning linear in the input size of the points.
-    For numerical data points, using the centroid over an appropriate Lk metric
+  For numerical data points, using the centroid over an appropriate Lk metric
 (like Euclidean distance) should work just fine. However, centroids are not well
 defined when clustering data records with non-numerical attributes, like cate-
 gorical data. What is the centroid of 7 blonds, 2 red-heads, and 6 gray-haired
 people? We have discussed how to construct meaningful distance functions over
 categorical records. The problem here is not so much measuring similarity, as
 constructing a representative center.
-    There is a natural solution, sometimes called the k-mediods algorithm. Sup-
+  There is a natural solution, sometimes called the k-mediods algorithm. Sup-
 pose instead of the centroid we define the centermost point C in S 0 to be the
 cluster representative. This is the point which minimizes the sum of distances
 
-
 [PAGE 348]
-10.5. CLUSTERING                                                              333
+10.5. CLUSTERING  333
 
 to all other points in the cluster:
-                                              n
-                                              X
-                             C = arg min            d(c, pi )
-                                      c∈S 0   i=1
+  n
+  X
+  C = arg min  d(c, pi )
+  c∈S 0  i=1
 
-An advantage of using a centerpoint to define the cluster is that it gives the
+An advantage of using a centerpoin  o define the cluster is that it gives the
 cluster a potential name and identity, assuming the input points correspond to
 items with identifiable names.
-    Using the centermost input example as center means we can run k-means
+  Using the centermost input example as center means we can run k-means
 so long as we have a meaningful distance function. Further, we don’t lose very
 much precision by picking the centermost point instead of the centroid. Indeed,
-the sum of distances through the centermost point is at most twice that of the
+the sum of distances through the centermost point is at mos  wice that of the
 centroid, on numerical examples where the centroid can be computed. The big
 win of the centroid is that it can be computed faster than the centermost vertex,
 by a factor of n.
-    Using center vertices to represent clusters permits one to extend k-means
+  Using center vertices to represent clusters permits one to extend k-means
 naturally to graphs and networks. For weighted graphs, it is natural to employ a
 shortest path algorithm to construct a matrix D such that D[i, j] is the length of
 the shortest path in the graph from vertex i to vertex j. Once D is constructed,
@@ -149,37 +146,36 @@ distance function. For unweighted graphs, a linear time algorithm like breadth-
 first search can be efficiently used to compute graph distances on demand.
 
 How Many Clusters?
-Inherent to the interpretation of k-means clustering is the idea of a mixture
+Inheren  o the interpretation of k-means clustering is the idea of a mixture
 model. Instead of all our observed data coming from a single source, we presume
 that our data is coming from k different populations or sources. Each source
 is generating points to be like its center, but with some degree of variation or
 error. The question of how many clusters a data set has is fundamental: how
 many different populations were drawn upon when selecting the sample?
-    The first step in the k-means algorithm is to initialize k, the number of
+  The first step in the k-means algorithm is to initialize k, the number of
 clusters in the given data set. Sometimes we have a preconception of how many
-clusters we want to see: perhaps two or three for balance or visualization, or
+clusters we wan  o see: perhaps two or three for balance or visualization, or
 maybe 100 or 1000 as a proxy for “many” when partitioning a large input file
 into smaller sets for separate modeling.
-    But generally speaking this is a problem, because the “right” number of
+  But generally speaking this is a problem, because the “right” number of
 clusters is usually unknown. Indeed, the primary reason to cluster in the first
 place is our limited understanding of the structure of the data set.
-    The easiest way to find the right k is to try them all, and then pick the best
+  The easiest way to find the right k is to try them all, and then pick the best
 one. Starting from k = 2 to as high as you feel you have time for, perform
 k-means and evaluate the resulting clustering according to the mean squared
 error (MSE) of the points from their centers. Plotting this yields an error curve,
 as shown in Figure 10.16. The error curve for random centers is also provided.
-    Both error curves show the MSE of points from their centers decreasing as
-we allow more and more cluster centers. But the wrong interpretation would
-
+  Both error curves show the MSE of points from their centers decreasing as
+we allow more and more cluster centers. Bu  he wrong interpretation would
 
 [PAGE 349]
-334               CHAPTER 10. DISTANCE AND NETWORK METHODS
+334  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
 
 Figure 10.15: Running k-means for k = 1 to k = 9. The “right” clustering is
-found for k = 3, but the algorithm is unable to properly distinguish between
+found for k = 3, bu  he algorithm is unable to properly distinguish between
 nested circular clusters and long thin clusters for large k.
 
 
@@ -189,9 +185,8 @@ Figure 10.16: The error curve for k-means clustering on the point set of Figure
 10.12, showing a bend in the elbow reflecting the three major clusters in the
 data. The error curve for random cluster centers is shown for comparison.
 
-
 [PAGE 350]
-10.5. CLUSTERING                                                               335
+10.5. CLUSTERING  335
 
 be to suggest we need k as large as possible, because the MSE should decrease
 when allowing more centers. Indeed, inserting a new center at a random position
@@ -200,18 +195,18 @@ by happening to land closer to a few of the input points than their previous
 center. This carves out a new cluster around r, but presumably an even better
 clustering would have been found running by k-means from scratch on (k + 1)
 centers.
-    What we seek from the error curve in Figure 10.16 is the value k where the
+  What we seek from the error curve in Figure 10.16 is the value k where the
 rate of decline decreases, because we have exceeded number of true sources, and
 so each additional center is acting like a random point in the previous discussion.
 The error curve should look something like an arm in typing position: it slopes
 down rapidly from shoulder to elbow, and then slower from the elbow to the
-wrist. We want k to be located exactly at the elbow. This point might be easier
+wrist. We want k to be located exactly a  he elbow. This point might be easier
 to identify when compared to a similar MSE error plot for random centers, since
 the relative rate of error reduction for random centers should be analogous to
-what we see past the elbow. The slow downward drift is telling us the extra
+what we see pas  he elbow. The slow downward drift is telling us the extra
 clusters are not doing anything special for us.
-    Each new cluster center adds d parameters to the model, where d is the
-dimensionality of the point set. Occam’s razor tells us that the simplest model
+  Each new cluster center adds d parameters to the model, where d is the
+dimensionality of the point set. Occam’s razor tells us tha  he simplest model
 is best, which is the philosophical basis for using the bend in the elbow to select
 k. There are formal criterias of merit which incorporate both the number of
 parameters and the prediction error to evaluate models, such as the Akaike
@@ -223,13 +218,13 @@ Expectation Maximization
 
 The k-means algorithm is the most prominent example of a class of learning
 algorithms based on expectation maximization (EM). The details require more
-formal statistics than I am prepared to delve into here, but the principle can
+formal statistics than I am prepared to delve into here, bu  he principle can
 be observed in the two logical steps of the k-means algorithm: (a) assigning
-points to the estimated cluster center that is closest to them, and (b) using
+points to the estimated cluster center that is closes  o them, and (b) using
 these point assignments to improve the estimate of the cluster center. The
 assignment operation is the expectation or E-step of the algorithm, while the
 centroid computation is the parameter maximization or M-step.
-    The names “expectation” and “maximization” have no particular resonance
+  The names “expectation” and “maximization” have no particular resonance
 to me in terms of the k-means algorithm. However, the general form of an itera-
 tive parameter-fitting algorithm which improves parameters in rounds based on
 the errors of the previous models does seem a sensible thing to do. For example,
@@ -240,17 +235,16 @@ unlabeled points to candidate classes. This presumably defines larger training
 sets, so we should be able to fit a better model for each class. Now reassigning
 the points and iterating again should converge on a better model.
 
-
 [PAGE 351]
-336                CHAPTER 10. DISTANCE AND NETWORK METHODS
+336  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 
 
 
-       Figure 10.17: Agglomerative clustering of gene expression data.
+  Figure 10.17: Agglomerative clustering of gene expression data.
 
 
-10.5.2     Agglomerative Clustering
+10.5.2  Agglomerative Clustering
 Many sources of data are generated from a process defined by an underlying
 hierarchy or taxonomy. Often this is the result of an evolutionary process: In
 the Beginning there was one thing, which repeatedly bifurcated to create a rich
@@ -261,36 +255,35 @@ described as a “Data Science Textbook”, which is an emerging sub-genre split
 from “Computer Science Textbook”, which logically goes back to “Engineering
 Textbook”, to “Textbook”, to “Non-Fiction” eventually back to the original
 source: perhaps “Book”.
-    Ideally, in the course of clustering items we will reconstruct these evolution-
+  Ideally, in the course of clustering items we will reconstruc  hese evolution-
 ary histories. This goal is explicit in agglomerative clustering, a collection of
 bottom-up methods that repeatedly merge the two nearest clusters into a big-
 ger super-cluster, defining a rooted tree whose leaves are the individual items
 and whose root defines the universe.
-    Figure 10.17 illustrates agglomerative clustering applied to gene expression
+  Figure 10.17 illustrates agglomerative clustering applied to gene expression
 data. Here each column represents a particular gene, and each row the results
 of an experiment measuring how active each gene was in a particular condition.
 As an analogy, say each of the columns represented different people, and one
 particular row assessed their spirits right after an election. Fans of the winning
 party would be more excited than usual (green), while voters for the losing team
 would be depressed (red). Most of the rest of the world wouldn’t care (black).
-As it is with people, so it is with genes: different things turn them on and off,
+As it is with people, so it is with genes: differen  hings turn them on and off,
 and analyzing gene expression data can reveal what makes them tick.
-    So how do we read Figure 10.17? By inspection it is clear that there are
+  So how do we read Figure 10.17? By inspection it is clear tha  here are
 blocks of columns which all behave similarly, getting turned on and turned off in
 similar conditions. The discovery of these blocks are reflected in the tree above
 the matrix: regions of great similarity are associated with small branchings.
 Each node of the tree represents the merging of two clusters. The height of
 the node is proportional to the distance between the two clusters being merged.
-The taller the edge, the more dodgy the notion that these clusters should be
-merged. The columns of the matrix have been permuted to reflect this tree
-
+The taller the edge, the more dodgy the notion tha  hese clusters should be
+merged. The columns of the matrix have been permuted to reflec  his tree
 
 [PAGE 352]
-10.5. CLUSTERING                                                              337
+10.5. CLUSTERING  337
 
 organization, enabling us to visualize hundreds of genes quantified in fourteen
 dimensions (with each row defining a distinct dimension).
-    Biological clusterings are often associated with such dendograms or phylo-
+  Biological clusterings are often associated with such dendograms or phylo-
 genic trees, because they are the result of an evolutionary process. Indeed, the
 clusters of similar gene expression behavior seen here are the results of the or-
 ganism evolving a new function, that changes the response of certain genes to
@@ -299,38 +292,38 @@ a particular condition.
 Using Agglomerative Trees
 Agglomerative clustering returns a tree on top of the groupings of items. After
 cutting the longest edges in this tree, what remains are the disjoint groups
-of items produced by clustering algorithms like k-means. But this tree is a
+of items produced by clustering algorithms like k-means. Bu  his tree is a
 marvelous thing, with powers well beyond the item partitioning:
 
-   • Organization of clusters and subclusters: Each internal node in the tree
-     defines a particular cluster, comprised of all the leaf-node elements be-
-     low it. But the tree describes hierarchy among these clusters, from the
-     most refined/specific clusters near the leaves to the most general clusters
-     near the root. Ideally, nodes of a tree define nameable concepts: natural
-     groupings that a domain expert could explain if asked. These various lev-
-     els of granularity are important, because they define structural concepts
-     we might not have noticed prior to doing clustering.
+  • Organization of clusters and subclusters: Each internal node in the tree
+  defines a particular cluster, comprised of all the leaf-node elements be-
+  low it. Bu  he tree describes hierarchy among these clusters, from the
+  most refined/specific clusters near the leaves to the most general clusters
+  near the root. Ideally, nodes of a tree define nameable concepts: natural
+  groupings that a domain expert could explain if asked. These various lev-
+  els of granularity are important, because they define structural concepts
+  we might not have noticed prior to doing clustering.
 
-   • Visualization of the clustering process: A drawing of this agglomeration
-     tree tells us a lot about the clustering process, particularly if the drawing
-     reflects the cost of each merging step. Ideally there will be very long edges
-     near the root of the tree, showing that the highest-level clusters are well
-     separated and belong in distinct groupings. We can tell if the groupings are
-     balanced, or whether the high level groupings are of substantially different
-     sizes. Long chains of merging small clusters into a big cluster is generally
-     a bad sign, although the choice of merging criteria (to be discussed below)
-     can bias the shape of the tree. Outliers show up nicely on a phylogenic
-     tree, as singleton elements or small clusters that connect near the root
-     through long edges.
+  • Visualization of the clustering process: A drawing of this agglomeration
+  ree tells us a lot abou  he clustering process, particularly if the drawing
+  reflects the cost of each merging step. Ideally there will be very long edges
+  near the root of the tree, showing tha  he highest-level clusters are well
+  separated and belong in distinct groupings. We can tell if the groupings are
+  balanced, or whether the high level groupings are of substantially different
+  sizes. Long chains of merging small clusters into a big cluster is generally
+  a bad sign, although the choice of merging criteria (to be discussed below)
+  can bias the shape of the tree. Outliers show up nicely on a phylogenic
+  ree, as singleton elements or small clusters that connect near the root
+  hrough long edges.
 
-   • Natural measure of cluster distance: An interesting property of any tree
-     T is that there is exactly one path in T between any two nodes x and
-     y. Each internal vertex in an agglomerative clustering tree has a weight
-     associated with it, the cost of merging together the two subtrees below it.
-     We can compute a “cluster distance” between any two leaves by the sum
-     of the merger costs on the path between them. If the tree is good, this
-     can be more meaningful than the Euclidean distance between the records
-     associated with x and y.
+  • Natural measure of cluster distance: An interesting property of any tree
+  T is tha  here is exactly one path in T between any two nodes x and
+  y. Each internal vertex in an agglomerative clustering tree has a weight
+  associated with it, the cost of merging together the two subtrees below it.
+  We can compute a “cluster distance” between any two leaves by the sum
+  of the merger costs on the path between them. If the tree is good, this
+  can be more meaningful than the Euclidean distance between the records
+  associated with x and y.
 
-   • Efficient classification of new items: One important application for clus-
-     tering is classification. Suppose have agglomeratively clustered the prod-
+  • Efficient classification of new items: One important application for clus-
+  ering is classification. Suppose have agglomeratively clustered the prod-

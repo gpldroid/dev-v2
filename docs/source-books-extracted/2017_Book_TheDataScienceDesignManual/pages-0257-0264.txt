@@ -1,5 +1,5 @@
 [PAGE 257]
-8.2. VISUALIZING MATRIX OPERATIONS                                            241
+8.2. VISUALIZING MATRIX OPERATIONS  241
 
 
 
@@ -7,24 +7,24 @@
 Figure 8.2: The dot product of two vectors defines the cosine of the angle
 between them.
 
-    But what is the connection between dot product and angle? Consider the
+  But what is the connection between dot product and angle? Consider the
 simplest case of an angle defined between two rays, A at zero degrees and
 B = (x, y). Thus the unit ray is A = (1, 0). In this case, the dot product
 is 1 · x + 0 · y = x, which is exactly what cos(θ) should be if B is a unit
-vector. We can take it on faith that this generalizes for general B, and to higher
+vector. We can take it on faith tha  his generalizes for general B, and to higher
 dimensions.
-    So a smaller angle means closer points on the sphere. But there is another
+  So a smaller angle means closer points on the sphere. Bu  here is another
 connection between things we know. Recall the special cases of the cosine func-
 tion, here given in radians:
 
-                    cos(0) = 1, cos(π/2) = 0, cos(π) = −1.
+  cos(0) = 1, cos(π/2) = 0, cos(π) = −1.
 
 The values of the cosine function range from [−1, 1], exactly the same range as
 that of the correlation coefficient. Further, the interpretation is the same: two
 identical vectors are perfectly correlated, while antipodal points are perfectly
 negatively correlated. Orthogonal points/vectors (the case of Θ = π/2) have as
 little to do with each other as possible.
-     The cosine function is exactly the correlation of two mean-zero variables.
+  The cosine function is exactly the correlation of two mean-zero variables.
 For unit vectors, ||A|| = ||B|| = 1, so the angle between A and B is completely
 defined by the dot product.
 
@@ -33,14 +33,13 @@ defined by the dot product.
 
 
 
-8.2     Visualizing Matrix Operations
+8.2  Visualizing Matrix Operations
 I assume that you have had some previous exposure to the basic matrix opera-
 tions of transposition, multiplication, and inversion. This section is intended as
 a refresher, rather than an introduction.
 
-
 [PAGE 258]
-242                                        CHAPTER 8. LINEAR ALGEBRA
+242  CHAPTER 8. LINEAR ALGEBRA
 
 
 
@@ -49,41 +48,40 @@ Figure 8.3: Matrix image examples: Lincoln (left) and his memorial (right).
 The center image is a linear combination of left and right, for α = 0.5.
 
 
-    But to provide better intuition, I will represent matrices as images rather
+  Bu  o provide better intuition, I will represent matrices as images rather
 than numbers, so we can see what happens when we operate on them. Figure
 8.3 shows our primary matrix images: President Abraham Lincoln (left) and
 the building which serves as his memorial (right). The former is a human face,
 while the latter contains particularly strong rows and columns.
-    Be aware that we will be quietly rescaling the matrix between each operation,
+  Be aware that we will be quietly rescaling the matrix between each operation,
 so the absolute color does not matter. The interesting patterns come in the
 differences between light and dark, meaning the smallest and biggest numbers
-in the current matrix. Also, note that the origin element of the matrix M [1, 1]
+in the current matrix. Also, note tha  he origin element of the matrix M [1, 1]
 represents the upper left corner of the image.
 
-8.2.1    Matrix Addition
+8.2.1  Matrix Addition
 Matrix addition is a simple operation: for matrices A and B, each of dimensions
 n × m, C = A + B implies that:
-              Cij = Aij + Bij , for all 1 ≤ i ≤ n and 1 ≤ j ≤ m.
-    Scalar multiplication provides a way to change the weight of every element
+  Cij = Aij + Bij , for all 1 ≤ i ≤ n and 1 ≤ j ≤ m.
+  Scalar multiplication provides a way to change the weight of every element
 in a matrix simultaneously, perhaps to normalize them. For any matrix A and
 number c, A0 = c · A implies that
-                 A0ij = cAij , for all 1 ≤ i ≤ n and 1 ≤ j ≤ m.
-   Combining matrix addition with scalar multiplication gives us the power to
+  A0ij = cAij , for all 1 ≤ i ≤ n and 1 ≤ j ≤ m.
+  Combining matrix addition with scalar multiplication gives us the power to
 perform linear combinations of matrices. The formula α · A + (1 − α) · B enables
 us to fade smoothly between A (for α = 1) and B (for α = 0), as shown in
 Figure 8.3. This provides a way to morph the images from A to B.
-   The transpose of a matrix M interchanges rows and columns, turning an
+  The transpose of a matrix M interchanges rows and columns, turning an
 a × b matrix into a b × a matrix M T , where
-                  T
-                 Mij = Mji for all 1 ≤ i ≤ n and 1 ≤ j ≤ m.
+  T
+  Mij = Mji for all 1 ≤ i ≤ n and 1 ≤ j ≤ m.
 
 The transpose of a square matrix is a square matrix, so M and M T can safely
 be added or multiplied together. More generally, the transpose is an operation
 that is used to orient a matrix so it can be added to or multiplied by its target.
 
-
 [PAGE 259]
-8.2. VISUALIZING MATRIX OPERATIONS                                           243
+8.2. VISUALIZING MATRIX OPERATIONS  243
 
 
 
@@ -92,97 +90,95 @@ Figure 8.4: Lincoln (left) and its transposition (right). The sum of a matrix
 and its transposition is symmetric along its main diagonal (right).
 
 
-    The transpose of a matrix sort of “rotates” it by 180 degrees, so (AT )T = A.
+  The transpose of a matrix sort of “rotates” it by 180 degrees, so (AT )T = A.
 In the case of square matrices, adding a matrix to its transpose is symmetric,
 as shown in Figure 8.4 (right). The reason is clear: C = A + AT implies that
 
-                            Cij = Aij + Aji = Cji .
+  Cij = Aij + Aji = Cji .
 
 
-8.2.2    Matrix Multiplication
+8.2.2  Matrix Multiplication
 Matrix multiplication is an aggregate version of the vector dot or inner product.
 Recall that for two n-element vectors, X and Y , the dot product X ·Y is defined:
-                                           n
-                                           X
-                               X ·Y =            Xi Yi
-                                           i=1
+  n
+  X
+  X ·Y =  Xi Yi
+  i=1
 
 Dot products measure how “in sync” the two vectors are. We have already seen
 the dot product when computing the cosine distance and correlation coefficient.
 It is an operation that reduces a pair of vectors to a single number.
-    The matrix product XY T of these two vectors produces a 1 × 1 matrix
+  The matrix product XY T of these two vectors produces a 1 × 1 matrix
 containing the dot product X · Y . For general matrices, the product C = AB
 is defined by:
-                                     Xk
-                              Cij =      Aik · Bkj
-                                     i=1
+  Xk
+  Cij =  Aik · Bkj
+  i=1
 
 For this to work, A and B must share the same inner dimensions, implying that
 if A is n × k then B must have dimensions k × m. Each element of the n × m
 product matrix C is a dot product of the ith row of A with the jth column of
 B.
-    The most important properties of matrix multiplication are:
+  The most important properties of matrix multiplication are:
 
-   • It does not commute: Commutativity is the notation that order doesn’t
-     matter, that x · y = y · x. Although we take commutativity for granted
-     when multiplying integers, order does matter in matrix multiplication. For
-     any pair of non-square matrices A and B, at most one of either AB or BA
-
+  • It does not commute: Commutativity is the notation that order doesn’t
+  matter, that x · y = y · x. Although we take commutativity for granted
+  when multiplying integers, order does matter in matrix multiplication. For
+  any pair of non-square matrices A and B, at most one of either AB or BA
 
 [PAGE 260]
-244                                           CHAPTER 8. LINEAR ALGEBRA
+244  CHAPTER 8. LINEAR ALGEBRA
 
-        has compatible dimensions. But even square matrix multiplication does
-        not commute, as shown by the products below:
-                                                        
-                  1 1     1 1      2 1      1 1      1 1     1 2
-                        ·       =        6=       ·       =
-                  0 1     1 0      1 0      1 0      0 1     1 1
-        and the covariance matrices of Figure 8.5.
-      • Matrix multiplication is associative: Associativity grants us the right to
-        parenthesize as we wish, performing operations in the relative order that
-        we choose. In computing the product ABC, we have a choice of two op-
-        tions: (AB)C or A(BC). Longer chains of matrices permit even more
-        freedom, with the number of possible parenthesizations growing exponen-
-        tially in the length of the chain. All of these will return the same answer,
-        as demonstrated here:
-                              !                                       
-                    1 2 1       0    3 2       1     4        3   2      7   2
-                                           =                         =
-                    4 4 0       2    1 0       3     8        1   0     17   6
-                                   !                                  
-                   1 2    1     0 3 2          1     2        3   2      7   2
-                                           =                         =
-                   3 4    0     2 1 0          3     4        2   0     17   6
+  has compatible dimensions. But even square matrix multiplication does
+  not commute, as shown by the products below:
+                   
+  1 1  1 1  2 1  1 1  1 1  1 2
+  ·  =  6=  ·  =
+  0 1  1 0  1 0  1 0  0 1  1 1
+  and the covariance matrices of Figure 8.5.
+  • Matrix multiplication is associative: Associativity grants us the righ  o
+  parenthesize as we wish, performing operations in the relative order that
+  we choose. In computing the product ABC, we have a choice of two op-
+  ions: (AB)C or A(BC). Longer chains of matrices permit even more
+  freedom, with the number of possible parenthesizations growing exponen-
+  ially in the length of the chain. All of these will return the same answer,
+  as demonstrated here:
+      !          
+  1 2 1  0  3 2  1  4  3  2  7  2
+  =  =
+  4 4 0  2  1 0  3  8  1  0  17  6
+          !         
+  1 2  1  0 3 2  1  2  3  2  7  2
+  =  =
+  3 4  0  2 1 0  3  4  2  0  17  6
 
-        There are two primary reasons why associativity matters to us. In an
-        algebraic sense, it enables us to identify neighboring pairs of matrices in a
-        chain and replace them according to an identity, if we have one. But the
-        other issue is computational. The size of intermediate matrix products can
-        easily blow up in the middle. Suppose we seek to calculate ABCD, where
-        A is 1×n, B and C are n×n, and D is n×1. The product (AB)(CD) costs
-        only 2n2 + n operations, assuming the conventional nested-loop matrix
-        multiplication algorithm. In contrast, (A(BC))D weighs in at n3 + n2 + n
-        operations.
-    The nested-loop matrix multiplication algorithm you were taught in high
+  There are two primary reasons why associativity matters to us. In an
+  algebraic sense, it enables us to identify neighboring pairs of matrices in a
+  chain and replace them according to an identity, if we have one. Bu  he
+  other issue is computational. The size of intermediate matrix products can
+  easily blow up in the middle. Suppose we seek to calculate ABCD, where
+  A is 1×n, B and C are n×n, and D is n×1. The product (AB)(CD) costs
+  only 2n2 + n operations, assuming the conventional nested-loop matrix
+  multiplication algorithm. In contrast, (A(BC))D weighs in at n3 + n2 + n
+  operations.
+  The nested-loop matrix multiplication algorithm you were taught in high
 school is trivially easy to program, and indeed appears on page 398. But don’t
 program it. Much faster and more numerically stable algorithms exist in the
 highly optimized linear algebra libraries associated with your favorite program-
 ming language. Formulating your algorithms as matrix products on large arrays,
 instead of using ad hoc logic is counter-intuitive to most computer scientists.
-But this strategy can produce very big performance wins in practice.
+Bu  his strategy can produce very big performance wins in practice.
 
-8.2.3       Applications of Matrix Multiplication
+8.2.3  Applications of Matrix Multiplication
 On the face of it, matrix multiplication is an ungainly operation. When I
 was first exposed to linear algebra, I couldn’t understand why we couldn’t just
 multiply the numbers on a pairwise basis, like matrix addition, and be done
 with it.
-   The reason we care about matrix multiplication is that there are many things
+  The reason we care about matrix multiplication is tha  here are many things
 we can do with it. We will review these applications here.
 
-
 [PAGE 261]
-8.2. VISUALIZING MATRIX OPERATIONS                                          245
+8.2. VISUALIZING MATRIX OPERATIONS  245
 
 
 
@@ -198,98 +194,96 @@ Multiplying a matrix A by its transpose AT is a very common operation. Why?
 For one thing, we can multiply it: if A is an n × d matrix, then AT is a d ×
 n matrix. Thus it is always compatible to multiply AAT . They are equally
 compatible to multiply the other way, i.e. AT A.
-    Both of these products have important interpretations. Suppose A is an
+  Both of these products have important interpretations. Suppose A is an
 n × d feature matrix, consisting of n rows representing items or points, and d
 columns representing the observed features of these items. Then:
 
-   • C = A · AT is an n × n matrix of dot products, measuring the “in sync-
-     ness” among the points. In particular Cij is a measure of how similar item
-     i is to item j.
+  • C = A · AT is an n × n matrix of dot products, measuring the “in sync-
+  ness” among the points. In particular Cij is a measure of how similar item
+  i is to item j.
 
-   • D = AT · A is a d × d matrix of dot products, measuring the “in sync-ness”
-     among columns or features. Now Dij represents the similarity between
-     feature i and feature j.
+  • D = AT · A is a d × d matrix of dot products, measuring the “in sync-ness”
+  among columns or features. Now Dij represents the similarity between
+  feature i and feature j.
 
-    These beasts are common enough to earn their own name, covariance ma-
+  These beasts are common enough to earn their own name, covariance ma-
 trices. This term comes up often in conversations among data scientists, so
 get comfortable with it. The covariance formula we gave when computing the
 correlation coefficient was
-                                     n
-                                     X
-                      Cov(X, Y ) =         (Xi − X̄)(Yi − Ȳ ).
-                                     i=1
+  n
+  X
+  Cov(X, Y ) =  (Xi − X̄)(Yi − Ȳ ).
+  i=1
 
 so, strictly speaking, our beasts are covariance matrices only if the rows or
 columns of A have mean zero. But regardless, the magnitudes of the matrix
 product captures the degree to which the values of particular row or column
 pairs move together.
-    Figure 8.5 presents the covariance matrices of the Lincoln memorial. Darker
+  Figure 8.5 presents the covariance matrices of the Lincoln memorial. Darker
 spots define rows and columns in the image with the greatest similarity. Try to
 understand where the visible structures in these covariance matrices come from.
 
-
 [PAGE 262]
-246                                             CHAPTER 8. LINEAR ALGEBRA
+246  CHAPTER 8. LINEAR ALGEBRA
 
-    Figure 8.5 (center) presents M · M T , the covariance matrix of the rows. The
+  Figure 8.5 (center) presents M · M T , the covariance matrix of the rows. The
 big dark box in the middle represents the large dot products resulting from any
 two rows cutting across all the memorial’s white columns. These bands of light
 and dark are strongly correlated, and the intensely dark regions contribute to
 a large dot product. The light rows corresponding to the sky, pediment, and
 stairs are equally correlated and coherent, but lack the dark regions to make
 their dot products large enough.
-    The right image presents M T · M , which is the covariance matrix of the
+  The right image presents M T · M , which is the covariance matrix of the
 columns. All the pairs of matrix columns strongly correlate with each other,
-either positively or negatively, but the matrix columns through the white build-
+either positively or negatively, bu  he matrix columns through the white build-
 ing columns have low weight and hence a small dot product. Together, they
 define a checkerboard of alternating dark and light stripes.
 
 Matrix Multiplication and Paths
-Square matrices can be multiplied by themselves without transposition. Indeed,
+Square matrices can be multiplied by themselves withou  ransposition. Indeed,
 A2 = A × A is called the square of matrix A. More generally Ak is called the
 kth power of the matrix.
-    The powers of matrix A have a very natural interpretation, when A rep-
+  The powers of matrix A have a very natural interpretation, when A rep-
 resents the adjacency matrix of a graph or network. In an adjacency matrix,
 A[i, j] = 1 when (i, j) is an edge in the network. Otherwise, when i and j are
 not direct neighbors, A[i, j] = 0.
-    For such 0/1 matrices, the product A2 yields the number of paths of length
+  For such 0/1 matrices, the product A2 yields the number of paths of length
 two in A. In particular:
-                                       n
-                                       X
-                            2
-                          A [i, j] =         A[i, k] · A[k, j].
-                                       k=1
+  n
+  X
+  2
+  A [i, j] =  A[i, k] · A[k, j].
+  k=1
 
 There is exactly one path of length two from i to j for every intermediate vertex
 k such that (i, k) and (k, j) are both edges in the graph. The sum of these path
 counts is computed by the dot product above.
-    But computing powers of matrices makes sense even for more general matri-
-ces. It simulates the effects of diffusion, spreading out the weight of each element
+  But computing powers of matrices makes sense even for more general matri-
+ces. It simulates the effects of diffusion, spreading ou  he weight of each element
 among related elements. Such things happen in Google’s famous PageRank al-
 gorithm, and other iterative processes such as contagion spreading.
 
 Matrix Multiplication and Permutations
-Matrix multiplication is often used just to rearrange the order of the elements
+Matrix multiplication is often used jus  o rearrange the order of the elements
 in a particular matrix. Recall that high-performance matrix multiplication rou-
 tines are blindingly fast, enough so they can often perform such operations faster
 than ad hoc programming logic. They also provide a way to describe such op-
 erations in the notation of algebraic formulae, thus preserving compactness and
 readability.
-    The most famous rearrangement matrix does nothing at all. The identity
+  The most famous rearrangement matrix does nothing at all. The identity
 matrix is an n × n matrix consisting of all zeros, except for the ones all along
 
-
 [PAGE 263]
-8.2. VISUALIZING MATRIX OPERATIONS                                             247
+8.2. VISUALIZING MATRIX OPERATIONS  247
 
-                                                                            
-     0    0   1   0         11      12   13       14           31   32   33   34
-   1     0   0   0       21      22   23       24         11   12   13   14
+            
+  0  0  1  0  11  12  13  14  31  32  33  34
+  1  0  0  0  21  22  23  24  11  12  13  14
 P =
-   0
-                       M =                            PM =                   
-          0   0   1       31      32   33       34         41   42   43   44
-     0    1   0   0         41      42   43       44           21   22   23   24
+  0
+    M =    PM =   
+  0  0  1  31  32  33  34  41  42  43  44
+  0  1  0  0  41  42  43  44  21  22  23  24
 
 
 Figure 8.6: Multiplying a matrix by a permutation matrix rearranges its rows
@@ -304,39 +298,38 @@ his hair on the other side of his head (right).
 
 
 the main diagonal. For n = 4,
-                                                    
-                                    1    0    0    0
-                                  0     1    0    0
-                                I=
-                                  0
-                                                     
-                                         0    1    0
-                                    0    0    0    1
+    
+  1  0  0  0
+  0  1  0  0
+  I=
+  0
+  
+  0  1  0
+  0  0  0  1
 
 Convince yourself that AI = IA = A, meaning that multiplication by the
 identity matrix commutes.
-    Note that each row and column of I contains exactly one non-zero element.
+  Note that each row and column of I contains exactly one non-zero element.
 Matrices with this property are called permutation matrices, because the non-
 zero element in position (i, j) can be interpreted as meaning that element i is
 in position j of a permutation. For example, the permutation (2, 4, 3, 1) defines
 the permutation matrix:
-                                                  
-                                        0 0 0 1
-                                      1 0 0 0
-                            P(2431) = 
-                                      0 0 1 0
-                                                   
+    
+  0 0 0 1
+  1 0 0 0
+  P(2431) = 
+  0 0 1 0
+  
 
-                                        0 1 0 0
+  0 1 0 0
 
-Observe that the identity matrix corresponds to the permutation (1, 2, . . . , n).
+Observe tha  he identity matrix corresponds to the permutation (1, 2, . . . , n).
   The key point here is that we can multiply A by the appropriate permutation
 matrix to rearrange the rows and columns, however we wish. Figure 8.7 shows
 what happens when we multiply our image by a “reverse” permutation matrix
 
-
 [PAGE 264]
-248                                         CHAPTER 8. LINEAR ALGEBRA
+248  CHAPTER 8. LINEAR ALGEBRA
 
 r, where the ones lie along the minor diagonal. Because matrix multiplication is
 not generally commutative, we get different results for A · r and r · A. Convince
@@ -347,41 +340,41 @@ Multiplying something by the right matrix can have magical properties. We
 have seen how a set of n points in the plane (i.e. two dimensions) can be
 represented by an (n × 2)-dimensional matrix S. Multiplying such points by the
 right matrix can yield natural geometric transformations.
-    The rotation matrix Rθ performs the transformation of rotating points about
+  The rotation matrix Rθ performs the transformation of rotating points about
 the origin through an angle of θ. In two dimensions, Rθ is defined as
-                                                  
-                                   cos(θ) − sin(θ)
-                            Rθ =
-                                   sin(θ) cos(θ)
+    
+  cos(θ) − sin(θ)
+  Rθ =
+  sin(θ) cos(θ)
 
 In particular, after the appropriate multiplication/rotation, point (x, y) goes to
-                       0                               
-                       x          x     x cos(θ) − y sin(θ)
-                           = Rθ      =
-                       y0         y     x sin(θ) + y cos(θ)
+   0      
+  x  x  x cos(θ) − y sin(θ)
+  = Rθ  =
+  y0  y  x sin(θ) + y cos(θ)
 For θ = 180◦ = π radians, cos(θ) = −1 and sin(θ) = 0, so this reduces to
-(−x, −y), doing the right thing by putting the point in the opposing quadrant.
-    For our (n×2)-dimensional point matrix S, we can use the transpose function
-to orient the matrix appropriately. Check to confirm that
+(−x, −y), doing the righ  hing by putting the point in the opposing quadrant.
+  For our (n×2)-dimensional point matrix S, we can use the transpose function
+to orien  he matrix appropriately. Check to confirm that
 
-                                  S 0 = (Rθ S T )T
+  S 0 = (Rθ S T )T
 
-does exactly what we want to do.
-   Natural generalizations of Rθ exist to rotate points in arbitrary dimensions.
+does exactly what we wan  o do.
+  Natural generalizations of Rθ exis  o rotate points in arbitrary dimensions.
 Further, arbitrary sequences of successive transformations can be realized by
 multiplying chains of rotation, dilation, and reflection matrices, yielding a com-
 pact description of complex manipulations.
 
-8.2.4    Identity Matrices and Inversion
+8.2.4  Identity Matrices and Inversion
 Identity operations play a big role in algebraic structures. For numerical addi-
 tion, zero is the identity element, since 0 + x = x + 0 = x. The same role is
 played by one for multiplication, since 1 · x = x · 1 = x.
-    In matrix multiplication, the identity element is the identity matrix, with all
+  In matrix multiplication, the identity element is the identity matrix, with all
 ones down the main diagonal. Multiplication by the identity matrix commutes,
 so IA = AI = A.
-    The inverse operation is about taking an element x down to its identity
+  The inverse operation is abou  aking an element x down to its identity
 element. For numerical addition, the inverse of x is (−x), because x + (−x) = 0.
 The inverse operation for multiplication is called division. We can invert a
 number by multiplying it by its reciprocal, since x · (1/x) = 1.
-    People do not generally talk about dividing matrices. However, they very
+  People do not generally talk about dividing matrices. However, they very
 frequently go about inverting them. We say A−1 is the multiplicative inverse

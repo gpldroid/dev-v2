@@ -1,5 +1,5 @@
 [PAGE 337]
-  # Data preparation
+# Data preparation
   data(airquality, package="datasets")
   dataset <- airquality[!(is.na(airquality$Ozone)),]
   dataset[is.na(dataset)] <- -1
@@ -12,10 +12,10 @@ trees to split when the information that a value is missing is somehow predictiv
   # Optimizing a tree
   rf_grid <- expand.grid(.mtry=c(2,3,5))
   rf_model<-train(Ozone ~ ., data=dataset, method="rf",
-               trControl=trainControl(method="cv",number=10),
-               metric = "RMSE",
-               ntree=500,
-               importance = TRUE)
+  rControl=trainControl(method="cv",number=10),
+  metric = "RMSE",
+  ntree=500,
+  importance = TRUE)
   print (rf_model)
 
 The caret package provides a cross-validate check on the mtry hyper-parameter,
@@ -28,12 +28,12 @@ you can question using the importance function.
   # Evaluate the importance of predictors
   print (importance(rf_model$finalModel))
 
-            %IncMSE IncNodePurity
-  Solar.R 10.624739     13946.509
-  Wind    20.944030     40084.320
-  Temp    39.697999     49512.349
-  Month    7.660438      4777.895
-  Day      3.911277      9845.365
+  %IncMSE IncNodePurity
+  Solar.R 10.624739  13946.509
+  Wind  20.944030  40084.320
+  Temp  39.697999  49512.349
+  Month  7.660438  4777.895
+  Day  3.911277  9845.365
 
 You can read the importance output according to two measures: the cost function
 percentage increase, which is based on testing garbage data using the final model
@@ -43,64 +43,62 @@ ment of the branch splits of the trees.
 Sometimes the two rankings agree; sometimes they don’t. The cost function
 ­percentage increase is a sensitivity analysis and is representative of the general
  feature importance. Thus you can use it in other models or for communicating
- insights. Increased node impurity is mostly focused on what the algorithm deems
+ insights. Increased node impurity is mostly focused on wha  he algorithm deems
  important, so it’s excellent for feature selection to improve the ensemble.
 
-                        CHAPTER 18 Resorting to Ensembles of Learners            323
-
+  CHAPTER 18 Resorting to Ensembles of Learners  323
 
 [PAGE 338]
 Working with Almost Random Guesses
-              Thanks to bootstrapping, bagging produces variance reduction by inducing some
-              variations in otherwise similar predictors. Bagging is most effective when the
-              models created are different from each other and, though it can work with differ-
-              ent kinds of models, it mostly performs with decision trees.
+  Thanks to bootstrapping, bagging produces variance reduction by inducing some
+  variations in otherwise similar predictors. Bagging is most effective when the
+  models created are different from each other and, though it can work with differ-
+  ent kinds of models, it mostly performs with decision trees.
 
-              Bagging and its evolution, the Random Forests, aren’t the only ways to leverage
-              an ensemble. Instead of striving for ensemble elements’ independence, a totally
-              contrarian strategy is to create interrelated ensembles of simple machine learning
-              algorithms in order to solve complex target functions. This approach is called
-              boosting, which works by building models sequentially and training each model
-              using information from the previous one.
+  Bagging and its evolution, the Random Forests, aren’  he only ways to leverage
+  an ensemble. Instead of striving for ensemble elements’ independence, a totally
+  contrarian strategy is to create interrelated ensembles of simple machine learning
+  algorithms in order to solve complex target functions. This approach is called
+  boosting, which works by building models sequentially and training each model
+  using information from the previous one.
 
-              Contrary to bagging, which prefers working with fully grown trees, boosting uses
-              biased models, which are models that can predict simple target functions well.
-              Simpler models include decision trees with a single split branch (called stumps),
-              linear models, perceptrons, and Naïve Bayes algorithms. These models may not
-              perform well when the target function to guess is complex (they’re weak learn-
-              ers), but they can be trained fast and perform at least slightly better than a random
-              lucky guess (which means that they can model a part of the target function).
+  Contrary to bagging, which prefers working with fully grown trees, boosting uses
+  biased models, which are models that can predict simple target functions well.
+  Simpler models include decision trees with a single split branch (called stumps),
+  linear models, perceptrons, and Naïve Bayes algorithms. These models may not
+  perform well when the target function to guess is complex (they’re weak learn-
+  ers), bu  hey can be trained fast and perform at least slightly better than a random
+  lucky guess (which means tha  hey can model a part of the target function).
 
-              Each algorithm in the ensemble guesses a part of the function well, so when
-              summed together, they can guess the entire function. It’s a situation not too dif-
-              ferent from the story of the blind men and the elephant (https://en.wikipedia.
-              org/wiki/Blind_men_and_an_elephant). In the story, a group of blind men
-              needs to discover the shape of an elephant, but each man can feel only a part of
-              the whole animal. One man touches the tusk, one the ears, one the proboscides,
-              one the body, and one the tail, which are different parts of the entire elephant.
-              Only when they put what each one learned separately together can they figure out
-              the elephant’s shape. The information for the target function to guess is trans-
-              mitted from one model to the other by modifying the original dataset so that the
-              ensemble can concentrate on the parts of the dataset that have yet to be learned.
-
-
-
-              Bagging predictors with Adaboost
-              The first boosting algorithm formulated in 1995 is Adaboost (short for Adaptive
-              Boosting) by Yoav Freund and Robert Schapire. Here is the Adaboost formulation:
-
-                                   M
-                   H( X )   sign         m   Hm( X)
-                                   m 1
-
-
-              You may think that the Adaboost formulation is quite complicated at first sight, but
-              you can make it simpler by examining it piece by piece. H(X) represents the
+  Each algorithm in the ensemble guesses a part of the function well, so when
+  summed together, they can guess the entire function. It’s a situation no  oo dif-
+  ferent from the story of the blind men and the elephant (https://en.wikipedia.
+  org/wiki/Blind_men_and_an_elephant). In the story, a group of blind men
+  needs to discover the shape of an elephant, but each man can feel only a part of
+  he whole animal. One man touches the tusk, one the ears, one the proboscides,
+  one the body, and one the tail, which are different parts of the entire elephant.
+  Only when they put what each one learned separately together can they figure out
+  he elephant’s shape. The information for the target function to guess is trans-
+  mitted from one model to the other by modifying the original dataset so tha  he
+  ensemble can concentrate on the parts of the datase  hat have ye  o be learned.
 
 
 
-324   PART 4 Learning from Smart and Big Data
+  Bagging predictors with Adaboost
+  The first boosting algorithm formulated in 1995 is Adaboost (short for Adaptive
+  Boosting) by Yoav Freund and Robert Schapire. Here is the Adaboost formulation:
 
+  M
+  H( X )  sign  m  Hm( X)
+  m 1
+
+
+  You may think tha  he Adaboost formulation is quite complicated at first sight, but
+  you can make it simpler by examining it piece by piece. H(X) represents the
+
+
+
+324  PART 4 Learning from Smart and Big Data
 
 [PAGE 339]
 prediction function, which transforms the features, the X matrix, into predictions.
@@ -118,19 +116,19 @@ kind of memorization that leads to overfitting, high variance of estimates, and,
 consequently, bad predictions. The number of added models is therefore a critical
 hyper-parameter.
 
-Note that the algorithm multiplies each model Hm(X) by an alpha value, which
+Note tha  he algorithm multiplies each model Hm(X) by an alpha value, which
 differs for each model. This is the weight of the model in the ensemble, and alpha
 is devised in a smart way because its value is related to the capacity of the model
 to produce the fewest prediction errors possible. You calculate alpha as follows:
 
-          1 log((1 err ) / err )
-      m               m       m
-          2
+  1 log((1 err ) / err )
+  m  m  m
+  2
 
 Alpha, according to this formulation, gets a larger value as the error of the model
 Hm(X), pointed out by the notation errm, gets smaller. The algorithm multiplies
 models with fewer errors by larger alpha values and thus such models play a more
-important role in the summation at the core of the Adaboost algorithm. Models
+important role in the summation a  he core of the Adaboost algorithm. Models
 that produce more prediction errors are weighted less.
 
 The role of the coefficient alpha doesn’t end with model weighting. Errors output
@@ -139,7 +137,7 @@ the ensemble itself but also modify the relevance of the training examples used 
 learning. Adaboost learns the data structure by using a simple algorithm a little at
 a time; the only way to focus the ensemble on different parts of the data is to
 assign weights. Assigning weights tells the algorithm to count an example accord-
-ing to its weight; therefore, a single example can count the same as two, three, or
+ing to its weight; therefore, a single example can coun  he same as two, three, or
 even more examples. You can also make an example disappear from the learning
 process by making it count less and less. When considering weights, it becomes
 easier to reduce the cost function of the learning function by working on the
@@ -153,245 +151,240 @@ checks each example to determine whether the prediction is correct. If correctly
 
 
 
-                        CHAPTER 18 Resorting to Ensembles of Learners            325
-
+  CHAPTER 18 Resorting to Ensembles of Learners  325
 
 [PAGE 340]
-              predicted, nothing happens; each example’s weight remains the same as before. If
-              misclassfied, each example has its weight increased, and in the next iteration,
-              examples with larger weight influence the model, placing a greater emphasis on
-              finding a solution for the larger example.
+predicted, nothing happens; each example’s weight remains the same as before. If
+  misclassfied, each example has its weight increased, and in the next iteration,
+  examples with larger weight influence the model, placing a greater emphasis on
+  finding a solution for the larger example.
 
-              At each iteration, the Adaboost algorithm is guided by weights to work on the part
-              of data that’s less predictable. In fact, you don’t need to work on data that the
-              algorithm can predict well. Weighting is a smart solution for conditioning learn-
-              ing, and gradient boosting machines refine and improve the process. Notice that
-              the strategy here is different from RF. In RF, the goal is to create independent
-              predictions; here, the predictors are chained together because earlier predictors
-              determine how later predictors work. Because boosting algorithms rely on a chain
-              of calculations, you can’t easily parallelize the computations, so they’re slower.
-              You can express the formulation of the weight update in this way:
+  At each iteration, the Adaboost algorithm is guided by weights to work on the part
+  of data that’s less predictable. In fact, you don’t need to work on data tha  he
+  algorithm can predict well. Weighting is a smart solution for conditioning learn-
+  ing, and gradient boosting machines refine and improve the process. Notice that
+  he strategy here is different from RF. In RF, the goal is to create independent
+  predictions; here, the predictors are chained together because earlier predictors
+  determine how later predictors work. Because boosting algorithms rely on a chain
+  of calculations, you can’t easily parallelize the computations, so they’re slower.
+  You can express the formulation of the weight update in this way:
 
-                   wi   wi exp    m   I yi   Hm(x i )
+  wi  wi exp  m  I yi  Hm(x i )
 
-              The I(yi ≠ Hm(xi)) function outputs 0 if the inequality is false and 1 if true. When
-              true, the previous example weight is multiplied by the exponential of alpha. The
-              algorithm modifies the resulting vector w by overweighting single misclassified
-              cases by the most recent learning algorithm in the ensemble. Figuratively, learn-
-              ing in such a way is like taking a small improvement step each time toward the
-              goal of a working predicting ensemble, and doing so without looking back, because
-              after learning algorithms are summed, you can’t change them anymore.
+  The I(yi ≠ Hm(xi)) function outputs 0 if the inequality is false and 1 if true. When
+  rue, the previous example weight is multiplied by the exponential of alpha. The
+  algorithm modifies the resulting vector w by overweighting single misclassified
+  cases by the most recent learning algorithm in the ensemble. Figuratively, learn-
+  ing in such a way is like taking a small improvement step each time toward the
+  goal of a working predicting ensemble, and doing so without looking back, because
+  after learning algorithms are summed, you can’t change them anymore.
 
-              Remember the kinds of learning algorithms that work well with Adaboost. Usually
-              they are weak learners, which mean that they don’t have much predictive power.
-              Because Adaboost approximates complex functions using an ensemble of its parts,
-              using machine learning algorithms that train quickly and have a certain bias
-              makes sense, so the parts are simple. It’s just like drawing a circle using a series
-              of lines: Even though the line is straight, all you have to do is draw a polygon with
-              as many sides as possible to approximate the circle. Commonly, decision stumps
-              are the favorite weak learner for an Adaboost ensemble, but you can also success-
-              fully use linear models or Naïve Bayes algorithms. The following example lever-
-              ages the bagging function provided by Scikit-learn to determine whether decision
-              trees, perceptron, or the K-Nearest Neighbour algorithm is best for handwritten
-              digits recognition.
+  Remember the kinds of learning algorithms that work well with Adaboost. Usually
+  hey are weak learners, which mean tha  hey don’t have much predictive power.
+  Because Adaboost approximates complex functions using an ensemble of its parts,
+  using machine learning algorithms tha  rain quickly and have a certain bias
+  makes sense, so the parts are simple. It’s just like drawing a circle using a series
+  of lines: Even though the line is straight, all you have to do is draw a polygon with
+  as many sides as possible to approximate the circle. Commonly, decision stumps
+  are the favorite weak learner for an Adaboost ensemble, but you can also success-
+  fully use linear models or Naïve Bayes algorithms. The following example lever-
+  ages the bagging function provided by Scikit-learn to determine whether decision
+  rees, perceptron, or the K-Nearest Neighbour algorithm is best for handwritten
+  digits recognition.
 
-                import numpy as np
-                from sklearn.ensemble import AdaBoostClassifier
-                from sklearn.tree import DecisionTreeClassifier
-                from sklearn.linear_model import Perceptron
-                from sklearn.naive_bayes import BernoulliNB
-                from sklearn.cross_validation import cross_val_score
-                from sklearn import datasets
+  import numpy as np
+  from sklearn.ensemble import AdaBoostClassifier
+  from sklearn.tree import DecisionTreeClassifier
+  from sklearn.linear_model import Perceptron
+  from sklearn.naive_bayes import BernoulliNB
+  from sklearn.cross_validation import cross_val_score
+  from sklearn import datasets
 
 
 
-326   PART 4 Learning from Smart and Big Data
-
+326  PART 4 Learning from Smart and Big Data
 
 [PAGE 341]
-         digits = datasets.load_digits()
-         X,y = digits.data, digits.target
+digits = datasets.load_digits()
+  X,y = digits.data, digits.target
 
-         DT = cross_val_score(AdaBoostClassifier(
-                 DecisionTreeClassifier(),
-                 random_state=101) ,X, y,
-                 scoring='accuracy',cv=10)
-         P = cross_val_score(AdaBoostClassifier(
-                 Perceptron(), random_state=101,
-                 algorithm='SAMME') ,X, y,
-                 scoring='accuracy',cv=10)
-         NB = cross_val_score(AdaBoostClassifier(
-                 BernoulliNB(), random_state=101)
-                 ,X,y,scoring='accuracy',cv=10)
+  DT = cross_val_score(AdaBoostClassifier(
+  DecisionTreeClassifier(),
+  random_state=101) ,X, y,
+  scoring='accuracy',cv=10)
+  P = cross_val_score(AdaBoostClassifier(
+  Perceptron(), random_state=101,
+  algorithm='SAMME') ,X, y,
+  scoring='accuracy',cv=10)
+  NB = cross_val_score(AdaBoostClassifier(
+  BernoulliNB(), random_state=101)
+  ,X,y,scoring='accuracy',cv=10)
 
-         print ("Decision trees: %0.3f\nPerceptron: %0.3f\n"
-                "Naive Bayes: %0.3f" %
-                (np.mean(DT),np.mean(P), np.mean(NB)))
+  print ("Decision trees: %0.3f\nPerceptron: %0.3f\n"
+  "Naive Bayes: %0.3f" %
+  (np.mean(DT),np.mean(P), np.mean(NB)))
 
-       You can improve the performance of Adaboost by increasing the number of ele-
-       ments in the ensemble until the cross-validation won’t report worsening results.
-       The parameter you can increase is n_estimators,and it’s currently set to 50. The
-       weaker your predictor is, the larger your ensemble should be in order to perform
-       the prediction well.
+  You can improve the performance of Adaboost by increasing the number of ele-
+  ments in the ensemble until the cross-validation won’t report worsening results.
+  The parameter you can increase is n_estimators,and it’s currently se  o 50. The
+  weaker your predictor is, the larger your ensemble should be in order to perform
+  he prediction well.
 
 
 
 
 Boosting Smart Predictors
-       The Adaboost, previously discussed in this chapter, explains how the learning
-       procedure creates a function after moving step by step toward a target, an analogy
-       that’s similar to the gradient descent described in Chapter 10. This section
-       describes the gradient boosting machines (GBM) algorithm, which uses gradient
-       descent optimization to determine the right weights for learning in the ensemble.
-       The resulting performances are indeed impressive, making GBM one of the most
-       powerful predictive tools that you can learn to use in machine learning. Here is the
-       GBM formulation:
-                   M
-            f(x)         v h m ( x; w m )
-                   m 1
+  The Adaboost, previously discussed in this chapter, explains how the learning
+  procedure creates a function after moving step by step toward a target, an analogy
+  hat’s similar to the gradient descent described in Chapter 10. This section
+  describes the gradient boosting machines (GBM) algorithm, which uses gradient
+  descent optimization to determine the right weights for learning in the ensemble.
+  The resulting performances are indeed impressive, making GBM one of the most
+  powerful predictive tools that you can learn to use in machine learning. Here is the
+  GBM formulation:
+  M
+  f(x)  v h m ( x; w m )
+  m 1
 
 
-       As in Adaboost, you start from the formulation. The GBM formulation requires
-       that the algorithm make a weighted sum of multiple models. In fact, what changes
-       the most is not the principle of how boosting works but rather the optimization
-       process for getting the weight and the power of the summed functions, which
-       weak learners can’t determine.
+  As in Adaboost, you start from the formulation. The GBM formulation requires
+  ha  he algorithm make a weighted sum of multiple models. In fact, what changes
+  he most is no  he principle of how boosting works but rather the optimization
+  process for getting the weight and the power of the summed functions, which
+  weak learners can’t determine.
 
-                                   CHAPTER 18 Resorting to Ensembles of Learners      327
-
+  CHAPTER 18 Resorting to Ensembles of Learners  327
 
 [PAGE 342]
-              In the preceding formula, M represents the number of total models and h repre-
-              sents the final function, which is the sum of a series of M models. Each model is
-              different, hence the notation hm, which translates into h1, h2, and so on. The dif-
-              ference between the learning functions of the series occurs because the models
-              depend on both the features X and the examples weighted by the values of the
-              vector w, which actually changes for every model.
+In the preceding formula, M represents the number of total models and h repre-
+  sents the final function, which is the sum of a series of M models. Each model is
+  different, hence the notation hm, which translates into h1, h2, and so on. The dif-
+  ference between the learning functions of the series occurs because the models
+  depend on both the features X and the examples weighted by the values of the
+  vector w, which actually changes for every model.
 
 
 
-              Meeting again with gradient descent
-              Up to now, things aren’t all that different from Adaboost. However, note that the
-              algorithm weights each model by a constant factor, v, the shrinkage factor. This is
-              where you start noticing the first difference between Adaboost and GBM. The fact
-              is that v is just like alpha. However, here it’s fixed and forces the algorithm to
-              learn in any case, no matter the performance of the previously added learning
-              function. Considering this difference, the algorithm builds the chain by reiterating
-              the following sequence of operations:
+  Meeting again with gradient descent
+  Up to now, things aren’t all that different from Adaboost. However, note tha  he
+  algorithm weights each model by a constant factor, v, the shrinkage factor. This is
+  where you start noticing the first difference between Adaboost and GBM. The fact
+  is that v is just like alpha. However, here it’s fixed and forces the algorithm to
+  learn in any case, no matter the performance of the previously added learning
+  function. Considering this difference, the algorithm builds the chain by reiterating
+  he following sequence of operations:
 
-                   fm ( x )   f m 1( x ) v h m (x; w m )
+  fm ( x )  f m 1( x ) v h m (x; w m )
 
-              Look at the formula as it develops during training. After each iteration m, the
-              algorithm sums the result of the previous models with a new model built on the
-              same features, but on a differently weighted series of examples. This is repre-
-              sented in the form of the function h(X,w). The function shows the other difference
-              with respect to Adaboost: The vector w isn’t determined by the misclassified
-              errors from the previous model but rather derives from a gradient descent opti-
-              mization, which assigns weights with respect to a cost function, optionally of
-              different kinds.
+  Look a  he formula as it develops during training. After each iteration m, the
+  algorithm sums the result of the previous models with a new model built on the
+  same features, but on a differently weighted series of examples. This is repre-
+  sented in the form of the function h(X,w). The function shows the other difference
+  with respec  o Adaboost: The vector w isn’t determined by the misclassified
+  errors from the previous model but rather derives from a gradient descent opti-
+  mization, which assigns weights with respec  o a cost function, optionally of
+  different kinds.
 
-              GBM can take on different problems: regression, classification, and ranking (for
-              ordering examples), with each problem using a particular cost function. Gradient
-              descent helps discover the set of vector w values that reduce the cost function.
-              This calculation is equivalent to selecting the best examples to use to obtain a bet-
-              ter prediction. The algorithm calculates vector w multiple times as the function h
-              uses it, and each time, the algorithm adds the resulting function to the previous
-              ones. The secret of GBM’s performance lies in weights optimized by gradient
-              descent, as well as in these three smart tricks:
+  GBM can take on different problems: regression, classification, and ranking (for
+  ordering examples), with each problem using a particular cost function. Gradient
+  descent helps discover the set of vector w values that reduce the cost function.
+  This calculation is equivalen  o selecting the best examples to use to obtain a bet-
+  er prediction. The algorithm calculates vector w multiple times as the function h
+  uses it, and each time, the algorithm adds the resulting function to the previous
+  ones. The secret of GBM’s performance lies in weights optimized by gradient
+  descent, as well as in these three smar  ricks:
 
 
-                »» Shrinkage: Acts as a learning rate in the ensemble. As in gradient descent,
-                   you must fix an adequate learning rate to avoid jumping too far from the
-                   solution, which is the same as in GBM. Small shrinkage values lead to better
-                   predictions.
+  »» Shrinkage: Acts as a learning rate in the ensemble. As in gradient descent,
+  you must fix an adequate learning rate to avoid jumping too far from the
+  solution, which is the same as in GBM. Small shrinkage values lead to better
+  predictions.
 
-                »» Subsampling: Emulates the pasting approach. If each subsequent tree builds
-                   on a subsample of the training data, the result is a stochastic gradient
-                   descent. For many problems, the pasting approach helps reduce noise and
-                   influence by outliers, thus improving the results.
+  »» Subsampling: Emulates the pasting approach. If each subsequen  ree builds
+  on a subsample of the training data, the result is a stochastic gradient
+  descent. For many problems, the pasting approach helps reduce noise and
+  influence by outliers, thus improving the results.
 
-328   PART 4 Learning from Smart and Big Data
-
+328  PART 4 Learning from Smart and Big Data
 
 [PAGE 343]
-        »» Trees of fixed size: Fixing the tree depth used in boosting is like fixing a
-            complexity limit to learning functions that you put into the ensemble, yet
-            relying on more sophisticated trees than the stumps used in Adaboost. Depth
-            acts like power in a polynomial expansion: the deeper the tree, the larger the
-            expansion, thus increasing both the ability to intercept complex target
-            functions and the risk of overfitting.
+»» Trees of fixed size: Fixing the tree depth used in boosting is like fixing a
+  complexity limi  o learning functions that you put into the ensemble, yet
+  relying on more sophisticated trees than the stumps used in Adaboost. Depth
+  acts like power in a polynomial expansion: the deeper the tree, the larger the
+  expansion, thus increasing both the ability to intercept complex target
+  functions and the risk of overfitting.
 
 
-       Both R and Python implement GBM using all the characteristics described in the
-       chapter so far. You can learn more about the R implementation by reading about
-       the gbm package at https://cran.r-project.org/web/packages/gbm/gbm.pdf.
-       Python relies on an implementation in Scikit-learn, which is discussed at http://
-       scikit-learn.org/stable/modules/ensemble.html#gradient-boosting. The
-       following example continues the previous test. In this case, you create a GBM
-       classifier for the handwritten digits dataset and test its performance (this exam-
-       ple may run for a long time):
+  Both R and Python implement GBM using all the characteristics described in the
+  chapter so far. You can learn more abou  he R implementation by reading about
+  he gbm package at https://cran.r-project.org/web/packages/gbm/gbm.pdf.
+  Python relies on an implementation in Scikit-learn, which is discussed at http://
+  scikit-learn.org/stable/modules/ensemble.html#gradient-boosting. The
+  following example continues the previous test. In this case, you create a GBM
+  classifier for the handwritten digits dataset and test its performance (this exam-
+  ple may run for a long time):
 
-         import numpy as np
-         from sklearn.ensemble import GradientBoostingClassifier
-         from sklearn.cross_validation import cross_val_score
-         from sklearn import datasets
-         digits = datasets.load_digits()
-         X,y = digits.data, digits.target
+  import numpy as np
+  from sklearn.ensemble import GradientBoostingClassifier
+  from sklearn.cross_validation import cross_val_score
+  from sklearn import datasets
+  digits = datasets.load_digits()
+  X,y = digits.data, digits.target
 
-         GBM = cross_val_score(
-             GradientBoostingClassifier(n_estimators=300,
-                 subsample=0.8, max_depth=2, learning_rate=0.1,
-                 random_state=101), X, y, scoring='accuracy',cv=10)
+  GBM = cross_val_score(
+  GradientBoostingClassifier(n_estimators=300,
+  subsample=0.8, max_depth=2, learning_rate=0.1,
+  random_state=101), X, y, scoring='accuracy',cv=10)
 
-         print ("GBM: %0.3f" % (np.mean(GBM)))
+  print ("GBM: %0.3f" % (np.mean(GBM)))
 
 
 
 
 Averaging Different Predictors
-       Up to this section, the chapter discusses ensembles made of the same kind of
-       machine learning algorithms, but both averaging and voting systems can also
-       work fine when you use a mix of different machine learning algorithms. This is
-       the averaging approach, and it’s widely used when you can’t reduce the estimate
-       variance.
+  Up to this section, the chapter discusses ensembles made of the same kind of
+  machine learning algorithms, but both averaging and voting systems can also
+  work fine when you use a mix of different machine learning algorithms. This is
+  he averaging approach, and it’s widely used when you can’t reduce the estimate
+  variance.
 
-       As you try to learn from data, you have to try different solutions, thus modeling
-       your data using different machine learning solutions. It’s good practice to check
-       whether you can put some of them successfully into ensembles using prediction
-       averages or by counting the predicted classes. The principle is the same as in
+  As you try to learn from data, you have to try different solutions, thus modeling
+  your data using different machine learning solutions. It’s good practice to check
+  whether you can put some of them successfully into ensembles using prediction
+  averages or by counting the predicted classes. The principle is the same as in
 
 
 
-                               CHAPTER 18 Resorting to Ensembles of Learners              329
-
+  CHAPTER 18 Resorting to Ensembles of Learners  329
 
 [PAGE 344]
-              bagging noncorrelated predictions, when models mixed together can produce less
-              variance-affected predictions. To achieve effective averaging, you have to
+bagging noncorrelated predictions, when models mixed together can produce less
+  variance-affected predictions. To achieve effective averaging, you have to
 
-              1.   Divide your data into training and test sets.
+  1.  Divide your data into training and test sets.
 
-              2.   Use the training data with different machine learning algorithms.
+  2.  Use the training data with different machine learning algorithms.
 
-              3.   Record predictions from each algorithm and evaluate the viability of the result
-                   using the test set.
+  3.  Record predictions from each algorithm and evaluate the viability of the result
+  using the test set.
 
-              4.   Correlate all the predictions available with each other.
+  4.  Correlate all the predictions available with each other.
 
-              5.   Pick the predictions that least correlate and average their result. Or, if you’re
-                   classifying, pick a group of least correlated predictions and, for each example,
-                   pick as a new class prediction the class that the majority of them predicted.
+  5.  Pick the predictions that least correlate and average their result. Or, if you’re
+  classifying, pick a group of least correlated predictions and, for each example,
+  pick as a new class prediction the class tha  he majority of them predicted.
 
-              6.   Test the newly averaged or voted-by-majority prediction against the test data.
-                   If successful, you create your final model by averaging the results of the
-                   models part of the successful ensemble.
+  6.  Tes  he newly averaged or voted-by-majority prediction agains  he test data.
+  If successful, you create your final model by averaging the results of the
+  models part of the successful ensemble.
 
-                   To understand which models correlate the least, take the predictions one by
-                   one, correlate each one against the others, and average the correlations to
-                   obtain an averaged correlation. Use the averaged correlation to rank the
-                   selected predictions that are most suitable for averaging.
-
-
+  To understand which models correlate the least, take the predictions one by
+  one, correlate each one agains  he others, and average the correlations to
+  obtain an averaged correlation. Use the averaged correlation to rank the
+  selected predictions that are most suitable for averaging.
 
 
-330   PART 4 Learning from Smart and Big Data
+
+
+330  PART 4 Learning from Smart and Big Data

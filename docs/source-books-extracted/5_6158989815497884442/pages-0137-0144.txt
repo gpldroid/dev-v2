@@ -1,15 +1,15 @@
 [PAGE 137]
 Fortunately, Python provides a technique for sending a variable number of argu-
-ments to a function. You simply create an argument that has an asterisk in front
-of it, such as *VarArgs. The usual technique is to provide a second argument that
+ments to a function. You simply create an argumen  hat has an asterisk in front
+of it, such as *VarArgs. The usual technique is to provide a second argumen  hat
 contains the number of arguments passed as an input. To see how this works,
 open a copy of IPython and type the following code:
 
   def DisplayMulti(ArgCount = 0, *VarArgs):
-      print('You passed ' + str(ArgCount) + ' arguments.',
-      VarArgs)
+  print('You passed ' + str(ArgCount) + ' arguments.',
+  VarArgs)
 
-Notice that the print() function displays a string and then the list of arguments.
+Notice tha  he print() function displays a string and then the list of arguments.
 Because of the way this function is designed, you can type DisplayMulti() and
 press Enter to see that it’s possible to pass zero arguments. To see multiple argu-
 ments at work, type DisplayMulti(3, ’Hello’, 1, True) and press Enter. The output
@@ -31,77 +31,75 @@ the use of global and local variables:
   myStr = "Hello"
 
   def printStr():
-      global myStr
-      print(myStr)
-      myStr = "There!"
-      print(myStr)
+  global myStr
+  print(myStr)
+  myStr = "There!"
+  print(myStr)
 
 The first instance of myStr is global because you can access it anywhere within the
 module. When you call printStr(), the code block begins by issuing the global
-statement with myStr to indicate that the code should use the global version of
+statement with myStr to indicate tha  he code should use the global version of
 myStr with the print() function call that comes next. The code block then defines
 a local copy of myStr with a different value. Now when the code calls print(), it
 
 
 
 
-                          CHAPTER 7 Coding in Python Using Anaconda           123
-
+  CHAPTER 7 Coding in Python Using Anaconda  123
 
 [PAGE 138]
-               displays the local copy of myStr rather than the global copy. As a result, the output
-               from this example is
+displays the local copy of myStr rather than the global copy. As a result, the output
+  from this example is
 
-                 Hello
-                 There!
+  Hello
+  There!
 
 
 
 
 Using Conditional and Loop Statements
-               Computer applications aren’t very useful if they perform precisely the same tasks
-               the same number of times every time you run them. Yes, they can perform useful
-               work, but life seldom offers situations in which conditions remain the same. To
-               accommodate changing conditions, applications must make decisions and ­perform
-               tasks a variable number of times. Conditional and loop statements let applications
-               perform this task, as described in the sections that follow.
+  Computer applications aren’t very useful if they perform precisely the same tasks
+  he same number of times every time you run them. Yes, they can perform useful
+  work, but life seldom offers situations in which conditions remain the same. To
+  accommodate changing conditions, applications must make decisions and ­perform
+  asks a variable number of times. Conditional and loop statements let applications
+  perform this task, as described in the sections that follow.
 
 
 
-               Making decisions using the if statement
-               You use if statements regularly in everyday life. For example, you may say to
-               yourself, “If it’s Wednesday, I’ll eat tuna salad for lunch.” The Python if state-
-               ment is a little less verbose, but it follows precisely the same pattern. To see how
-               this works, open a copy of IPython and type the following code:
+  Making decisions using the if statement
+  You use if statements regularly in everyday life. For example, you may say to
+  yourself, “If it’s Wednesday, I’ll ea  una salad for lunch.” The Python if state-
+  ment is a little less verbose, but it follows precisely the same pattern. To see how
+  his works, open a copy of IPython and type the following code:
 
-                 def TestValue(Value):
-                     if Value == 5:
-                         print('Value equals 5!')
-                     elif Value == 6:
-                         print('Value equals 6!')
-                     else:
-                         print('Value is something else.')
-                         print('It equals ' + str(Value))
+  def TestValue(Value):
+  if Value == 5:
+  print('Value equals 5!')
+  elif Value == 6:
+  print('Value equals 6!')
+  else:
+  print('Value is something else.')
+  print('It equals ' + str(Value))
 
-               Every Python if statement begins, oddly enough, with the word if. When Python
-               sees if, it knows that you want it to make a decision. After the word if comes a
-               condition. A condition simply states what sort of comparison you want Python to
-               make. In this case, you want Python to determine whether Value contains the
-               value 5.
+  Every Python if statement begins, oddly enough, with the word if. When Python
+  sees if, it knows that you want i  o make a decision. After the word if comes a
+  condition. A condition simply states what sort of comparison you want Python to
+  make. In this case, you want Python to determine whether Value contains the
+  value 5.
 
-               Notice that the condition uses the relational equality operator, ==, and not the
-               assignment operator, =. A common mistake that developers make is to use the
-               assignment operator rather than the equality operator.
-
-
+  Notice tha  he condition uses the relational equality operator, ==, and no  he
+  assignment operator, =. A common mistake that developers make is to use the
+  assignment operator rather than the equality operator.
 
 
-124   PART 2 Preparing Your Learning Tools
 
+
+124  PART 2 Preparing Your Learning Tools
 
 [PAGE 139]
 The condition always ends with a colon (:). If you don’t provide a colon, Python
-doesn’t know that the condition has ended and will continue to look for additional
+doesn’t know tha  he condition has ended and will continue to look for additional
 conditions on which to base its decision. After the colon comes any tasks you want
 Python to perform.
 
@@ -111,7 +109,7 @@ dum to a previous condition, which is an if statement in this case. The elif
 clause always provides a condition, just as the if statement does, and it has its
 own associated set of tasks to perform.
 
-Sometimes you need to do something no matter what the condition might be. In
+Sometimes you need to do something no matter wha  he condition might be. In
 this case, you add the else clause. The else clause tells Python to do something
 in particular when the conditions of the if statement aren’t met.
 
@@ -122,7 +120,7 @@ one print() statement. The else clause contains two print() statements.
 To see this function in action, type TestValue(1) and press Enter. You see the out-
 put from the else clause. Type TestValue(5) and press Enter. The output now
 reflects the if statement output. Type TestValue(6) and press Enter. The output
-now shows the results of the elif clause. The result is that this function is more
+now shows the results of the elif clause. The result is tha  his function is more
 flexible than previous functions in the chapter because it can make decisions.
 
 
@@ -134,72 +132,70 @@ ment. You can nest any statement within any other statement in most cases. To
 see how this works, open a copy of IPython and type the following code:
 
   def SecretNumber():
-     One = int(input("Type a number between 1 and 10: "))
-     Two = int(input("Type a number between 1 and 10: "))
+  One = int(input("Type a number between 1 and 10: "))
+  Two = int(input("Type a number between 1 and 10: "))
 
-     if (One >= 1) and (One <= 10):
-        if (Two >= 1) and (Two <= 10):
-           print('Your secret number is: ' + str(One * Two))
-        else:
-           print("Incorrect second value!")
-     else:
-        print("Incorrect first value!")
+  if (One >= 1) and (One <= 10):
+  if (Two >= 1) and (Two <= 10):
+  print('Your secret number is: ' + str(One * Two))
+  else:
+  print("Incorrect second value!")
+  else:
+  print("Incorrect first value!")
 
 
 
-                          CHAPTER 7 Coding in Python Using Anaconda           125
-
+  CHAPTER 7 Coding in Python Using Anaconda  125
 
 [PAGE 140]
-               In this case, SecretNumber() asks you to provide two inputs. Yes, you can get
-               inputs from a user when needed by using the input() function. The int() func-
-               tion converts the inputs to a number.
+In this case, SecretNumber() asks you to provide two inputs. Yes, you can get
+  inputs from a user when needed by using the input() function. The int() func-
+  ion converts the inputs to a number.
 
-               There are two levels of if statement this time. The first level checks for the valid-
-               ity of the number in One. The second level checks for the validity of the number in
-               Two. When both One and Two have values between 1 and 10, SecretNumber() out-
-               puts a secret number for the user.
+  There are two levels of if statemen  his time. The first level checks for the valid-
+  ity of the number in One. The second level checks for the validity of the number in
+  Two. When both One and Two have values between 1 and 10, SecretNumber() out-
+  puts a secret number for the user.
 
-               To see SecretNumber() in action, type SecretNumber() and press Enter. Type 20
-               and press Enter when asked for the first input value, and type 10 and press Enter
-               when asked for the second. You see an error message telling you that the first
-               value is incorrect. Type SecretNumber() and press Enter again. This time, use
-               values of 10 and 20. The function tells you that the second input is incorrect. Try
-               the same sequence again using input values of 10 and 10.
-
-
-
-               Performing repetitive tasks using for
-               Sometimes you need to perform a task more than one time. You use the for loop
-               statement when you need to perform a task a specific number of times. The for
-               loop has a definite beginning and a definite end. The number of times that this
-               loop executes depends on the number of elements in the variable you provide. To
-               see how the for loop works, open a copy of IPython and type the following code:
-
-                 def DisplayMulti(*VarArgs):
-                     for Arg in VarArgs:
-                         if Arg.upper() == 'CONT':
-                             continue
-                             print('Continue Argument: ' + Arg)
-                         elif Arg.upper() == 'BREAK':
-                             break
-                             print('Break Argument: ' + Arg)
-                         print('Good Argument: ' + Arg)
-
-                In this case, the for loop attempts to process each element in VarArgs. Notice that
-                the loop contains a nested if statement, which tests for two ending conditions. In
-                most cases, the code skips the if statement and simply prints the argument.
-                However, when the if statement finds the words CONT or BREAK in the input
-               ­values, it performs one of these two tasks:
+  To see SecretNumber() in action, type SecretNumber() and press Enter. Type 20
+  and press Enter when asked for the first input value, and type 10 and press Enter
+  when asked for the second. You see an error message telling you tha  he first
+  value is incorrect. Type SecretNumber() and press Enter again. This time, use
+  values of 10 and 20. The function tells you tha  he second input is incorrect. Try
+  he same sequence again using input values of 10 and 10.
 
 
-                »» continue: Forces the loop to continue from the current point of execution
-                    with the next entry in VarArgs.
 
-                »» break: Stops the loop from executing.
+  Performing repetitive tasks using for
+  Sometimes you need to perform a task more than one time. You use the for loop
+  statement when you need to perform a task a specific number of times. The for
+  loop has a definite beginning and a definite end. The number of times tha  his
+  loop executes depends on the number of elements in the variable you provide. To
+  see how the for loop works, open a copy of IPython and type the following code:
 
-126   PART 2 Preparing Your Learning Tools
+  def DisplayMulti(*VarArgs):
+  for Arg in VarArgs:
+  if Arg.upper() == 'CONT':
+  continue
+  print('Continue Argument: ' + Arg)
+  elif Arg.upper() == 'BREAK':
+  break
+  print('Break Argument: ' + Arg)
+  print('Good Argument: ' + Arg)
 
+  In this case, the for loop attempts to process each element in VarArgs. Notice that
+  he loop contains a nested if statement, which tests for two ending conditions. In
+  most cases, the code skips the if statement and simply prints the argument.
+  However, when the if statement finds the words CONT or BREAK in the input
+  ­values, it performs one of these two tasks:
+
+
+  »» continue: Forces the loop to continue from the current point of execution
+  with the next entry in VarArgs.
+
+  »» break: Stops the loop from executing.
+
+126  PART 2 Preparing Your Learning Tools
 
 [PAGE 141]
 The keywords can appear capitalized in any way because the upper() function
@@ -207,7 +203,7 @@ converts them to uppercase. The DisplayMulti() function can process any num-
 ber of input strings. To see it in action, type DisplayMulti(’Hello’, ’Goodbye’,
 ’First’, ’Last’) and press Enter. You see each of the input strings presented on a
 separate line in the output. Now type DisplayMulti(’Hello’, ’Cont’, ’Goodbye’,
-’Break’, ’Last’) and press Enter. Notice that the words Cont and Break don’t
+’Break’, ’Last’) and press Enter. Notice tha  he words Cont and Break don’t
 appear in the output because they’re keywords. In addition, the word Last doesn’t
 appear in the output because the for loop ends before this word is processed.
 
@@ -220,90 +216,88 @@ both the continue and break keywords for ending the loop prematurely. To see
 how this statement works, open a copy of IPython and type the following code:
 
   def SecretNumber():
-     GotIt = False
-     while GotIt == False:
-        One = int(input("Type a number between 1 and 10: "))
-        Two = int(input("Type a number between 1 and 10: "))
+  GotIt = False
+  while GotIt == False:
+  One = int(input("Type a number between 1 and 10: "))
+  Two = int(input("Type a number between 1 and 10: "))
 
-         if (One >= 1) and (One <= 10):
-            if (Two >= 1) and (Two <= 10):
-               print('Secret number is: ' + str(One * Two))
-               GotIt = True
-               continue
-            else:
-               print("Incorrect second value!")
-         else:
-            print("Incorrect first value!")
-         print("Try again!")
+  if (One >= 1) and (One <= 10):
+  if (Two >= 1) and (Two <= 10):
+  print('Secret number is: ' + str(One * Two))
+  GotIt = True
+  continue
+  else:
+  print("Incorrect second value!")
+  else:
+  print("Incorrect first value!")
+  print("Try again!")
 
 This is an expansion of the SecretNumber() function first described in the
 “Choosing between multiple options using nested decisions” section, earlier in
 this chapter. However, in this case, the addition of a while loop statement means
-that the function continues to ask for input until it receives a valid response.
+tha  he function continues to ask for input until it receives a valid response.
 
 To see how the while statement works, type SecretNumber() and press Enter. Type
 20 and press Enter for the first prompt. Type 10 and press Enter for the second
-prompt. The example tells you that the first number is wrong and then tells you to
+prompt. The example tells you tha  he first number is wrong and then tells you to
 try again. Try a second time using values of 10 and 20. This time the second number
 is wrong, and you still need to try again. On the third try, use values of 10 and 10.
 
 
 
 
-                           CHAPTER 7 Coding in Python Using Anaconda            127
-
+  CHAPTER 7 Coding in Python Using Anaconda  127
 
 [PAGE 142]
-               This time you get a secret number. Notice that the use of a continue clause means
-               that the application doesn’t tell you to try again.
+This time you get a secret number. Notice tha  he use of a continue clause means
+  ha  he application doesn’  ell you to try again.
 
 
 
 
 Storing Data Using Sets, Lists, and Tuples
-               Python provides a host of methods for storing data in memory. Each method has
-               advantages and disadvantages. Choosing the most appropriate method for your
-               particular need is important. The following sections discuss three common tech-
-               niques used for storing data for machine learning needs.
+  Python provides a host of methods for storing data in memory. Each method has
+  advantages and disadvantages. Choosing the most appropriate method for your
+  particular need is important. The following sections discuss three common tech-
+  niques used for storing data for machine learning needs.
 
 
 
-               Creating sets
-               Most people have used sets at one time or another in school to create lists of items
-               that belong together. These lists then became the topic of manipulation using
-               math operations such as intersection, union, difference, and symmetric differ-
-               ence. Sets are the best option to choose when you need to perform membership
-               testing and remove duplicates from a list. You can’t perform sequence-related
-               tasks using sets, such as indexing or slicing. To see how you can work with sets,
-               start a copy of IPython and type the following code:
+  Creating sets
+  Most people have used sets at one time or another in school to create lists of items
+  hat belong together. These lists then became the topic of manipulation using
+  math operations such as intersection, union, difference, and symmetric differ-
+  ence. Sets are the best option to choose when you need to perform membership
+  esting and remove duplicates from a list. You can’t perform sequence-related
+  asks using sets, such as indexing or slicing. To see how you can work with sets,
+  start a copy of IPython and type the following code:
 
-                 from sets import Set
-                 SetA = Set(['Red', 'Blue', 'Green', 'Black'])
-                 SetB = Set(['Black', 'Green', 'Yellow', 'Orange'])
+  from sets import Set
+  SetA = Set(['Red', 'Blue', 'Green', 'Black'])
+  SetB = Set(['Black', 'Green', 'Yellow', 'Orange'])
 
-               Notice that you must import the Set capability into your Python application. The
-               module sets contains a Set class that you import into your application in order to
-               use the resulting functionality. If you try to use the Set class without first import-
-               ing it, Python displays an error message. The book uses a number of imported
-               libraries, so knowing how to use the import statement is important.
-
-
-
-               Performing operations on sets
-               Assuming that you created the sets found in the previous section, you may have
-               noticed that each of them has some common elements. To see how these sets are
-               similar, create some new sets that rely on math operations for comparison pur-
-               poses, as shown in the following code:
-
-                 SetX = SetA.union(SetB)
-                 SetY = SetA.intersection(SetB)
-                 SetZ = SetA.difference(SetB)
+  Notice that you must impor  he Set capability into your Python application. The
+  module sets contains a Set class that you import into your application in order to
+  use the resulting functionality. If you try to use the Set class without first import-
+  ing it, Python displays an error message. The book uses a number of imported
+  libraries, so knowing how to use the import statement is important.
 
 
 
+  Performing operations on sets
+  Assuming that you created the sets found in the previous section, you may have
+  noticed that each of them has some common elements. To see how these sets are
+  similar, create some new sets that rely on math operations for comparison pur-
+  poses, as shown in the following code:
 
-128   PART 2 Preparing Your Learning Tools
+  SetX = SetA.union(SetB)
+  SetY = SetA.intersection(SetB)
+  SetZ = SetA.difference(SetB)
 
+
+
+
+128  PART 2 Preparing Your Learning Tools
 
 [PAGE 143]
 To see the results of each math operation, type print ’{0}\n{1}\n{2}’.format(SetX,
@@ -329,7 +323,7 @@ issuperset(SetY) and press Enter. The output value of True tells you that SetA i
 superset of SetY. Likewise, if you type SetA.issubset(SetX) and press Enter, you
 find that SetA is a subset of SetX.
 
-It’s important to understand that sets are either mutable or immutable. All the
+It’s importan  o understand that sets are either mutable or immutable. All the
 sets in this example are mutable, which means that you can add or remove
 ­elements from them. For example, if you type SetA.add(’Purple’) and press Enter,
 SetA receives a new element. If you type SetA.issubset(SetX) and press Enter now,
@@ -340,7 +334,7 @@ you find that SetA is no longer a subset of SetX because SetA has the 'Purple'
 
 Creating lists
 The Python specification defines a list as a kind of sequence. Sequences simply
-provide some means of allowing multiple data items to exist together in a single
+provide some means of allowing multiple data items to exis  ogether in a single
 storage unit, but as separate entities. Think about one of those large mail holders
 you see in apartment buildings. A single mail holder contains a number of small
 mailboxes, each of which can contain mail. Python supports other kinds of
@@ -348,64 +342,63 @@ sequences as well:
 
 
  »» Tuples: A tuple is a collection used to create complex list-like sequences. An
-     advantage of tuples is that you can nest the content of a tuple. This feature
-     lets you create structures that can hold employee records or x-y coordi-
-     nate pairs.
+  advantage of tuples is that you can nes  he content of a tuple. This feature
+  lets you create structures that can hold employee records or x-y coordi-
+  nate pairs.
 
 
 
 
-                            CHAPTER 7 Coding in Python Using Anaconda                129
-
+  CHAPTER 7 Coding in Python Using Anaconda  129
 
 [PAGE 144]
-                »» Dictionaries: As with the real dictionaries, you create key/value pairs when
-                    using the dictionary collection (think of a word and its associated definition).
-                    A dictionary provides incredibly fast search times and makes ordering data
-                    significantly easier.
+»» Dictionaries: As with the real dictionaries, you create key/value pairs when
+  using the dictionary collection (think of a word and its associated definition).
+  A dictionary provides incredibly fast search times and makes ordering data
+  significantly easier.
 
-                »» Stacks: Most programming languages support stacks directly. However,
-                    Python doesn’t support the stack, although there’s a workaround for that.
-                    A stack is a last in/first out (LIFO) sequence. Think of a pile of pancakes: You
-                    can add new pancakes to the top and also take them off of the top. A stack is
-                    an important collection that you can simulate in Python using a list.
+  »» Stacks: Most programming languages support stacks directly. However,
+  Python doesn’t suppor  he stack, although there’s a workaround for that.
+  A stack is a last in/first out (LIFO) sequence. Think of a pile of pancakes: You
+  can add new pancakes to the top and also take them off of the top. A stack is
+  an important collection that you can simulate in Python using a list.
 
-                »» Queues: A queue is a first in/first out (FIFO) collection. You use it to track
-                    items that need to be processed in some way. Think of a queue as a line at the
-                    bank. You go into the line, wait your turn, and are eventually called to talk with
-                    a teller.
+  »» Queues: A queue is a first in/first out (FIFO) collection. You use i  o track
+  items that need to be processed in some way. Think of a queue as a line a  he
+  bank. You go into the line, wait your turn, and are eventually called to talk with
+  a teller.
 
-                »» Deques: A double-ended queue (deque) is a queue-like structure that lets you
-                    add or remove items from either end, but not from the middle. You can use a
-                    deque as a queue or a stack or any other kind of collection to which you’re
-                    adding and from which you’re removing items in an orderly manner (in
-                    contrast to lists, tuples, and dictionaries, which allow randomized access and
-                    management).
-
-
-               Of all the sequences, lists are the easiest to understand and are the most directly
-               related to a real-world object. Working with lists helps you become better able to
-               work with other kinds of sequences that provide greater functionality and
-               improved flexibility. The point is that the data is stored in a list much as you
-               would write it on a piece of paper — one item comes after another. The list has a
-               beginning, a middle, and an end. As shown in the figure, the items are numbered.
-               (Even if you might not normally number them in real life, Python always numbers
-               the items for you.) To see how you can work with lists, start a copy of IPython and
-               type the following code:
-
-                 ListA = [0, 1, 2, 3]
-                 ListB = [4, 5, 6, 7]
-                 ListA.extend(ListB)
-                 ListA
-
-               When you type the last line of code, you see the output of [0, 1, 2, 3, 4, 5,
-               6, 7]. The extend() function adds the members of ListB to ListA. Beside
-               extending lists, you can also add to them using the append() function. Type
-               ListA.append(-5) and press Enter. When you type ListA and press Enter again,
-               you see that Python has added –5 to the end of the list. You may find that you
-               need to remove items again and you do that using the remove() function.
+  »» Deques: A double-ended queue (deque) is a queue-like structure that lets you
+  add or remove items from either end, but not from the middle. You can use a
+  deque as a queue or a stack or any other kind of collection to which you’re
+  adding and from which you’re removing items in an orderly manner (in
+  contras  o lists, tuples, and dictionaries, which allow randomized access and
+  management).
 
 
+  Of all the sequences, lists are the easies  o understand and are the most directly
+  related to a real-world object. Working with lists helps you become better able to
+  work with other kinds of sequences that provide greater functionality and
+  improved flexibility. The point is tha  he data is stored in a list much as you
+  would write it on a piece of paper — one item comes after another. The list has a
+  beginning, a middle, and an end. As shown in the figure, the items are numbered.
+  (Even if you might not normally number them in real life, Python always numbers
+  he items for you.) To see how you can work with lists, start a copy of IPython and
+  ype the following code:
+
+  ListA = [0, 1, 2, 3]
+  ListB = [4, 5, 6, 7]
+  ListA.extend(ListB)
+  ListA
+
+  When you type the last line of code, you see the output of [0, 1, 2, 3, 4, 5,
+  6, 7]. The extend() function adds the members of ListB to ListA. Beside
+  extending lists, you can also add to them using the append() function. Type
+  ListA.append(-5) and press Enter. When you type ListA and press Enter again,
+  you see that Python has added –5 to the end of the list. You may find that you
+  need to remove items again and you do that using the remove() function.
 
 
-130   PART 2 Preparing Your Learning Tools
+
+
+130  PART 2 Preparing Your Learning Tools

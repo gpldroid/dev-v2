@@ -24,7 +24,7 @@ completing a predefined number of iterations).
 A data stream is the data that flows from disk, one example at a time. Streaming is
 the action of passing data from storage to memory. The out-of-core learning style
 (online learning) occurs when an algorithm learns from a stream, which is a via-
-ble learning strategy discussed at the end of Chapter 10.
+ble learning strategy discussed a  he end of Chapter 10.
 
 Some common sources of data streams are web traffic, sensors, satellites, and
 surveillance recordings. An intuitive example of a stream is, for instance, the data
@@ -42,179 +42,175 @@ algorithm. It provides an update procedure for estimating beta coefficients. Lin
 models are perfectly at ease with this approach.
 
 In SGD, the formulation remains the same as in the standard version of gradient
-descent (called the batch version, in contrast to the online version), except for the
+descent (called the batch version, in contras  o the online version), except for the
 update. In SGD, the update is executed a single instance at a time, allowing the
 
 
-                CHAPTER 15 Working with Linear Models the Easy Way              275
-
+  CHAPTER 15 Working with Linear Models the Easy Way  275
 
 [PAGE 290]
-              algorithm to leave core data in storage and place just the single observation needed
-              to change the coefficient vector in memory:
+algorithm to leave core data in storage and place jus  he single observation needed
+  o change the coefficient vector in memory:
 
-                   wj   wj     ( Xw   y )x j
+  wj  wj  ( Xw  y )x j
 
-              As with the gradient descent algorithm, the algorithm updates the coefficient, w, of
-              feature j by subtracting the difference between the prediction and the real response.
-              It then multiplies the difference by the value of the feature j and by a learning factor
-              alpha (which can reduce or increase the effect of the update on the coefficient).
+  As with the gradient descent algorithm, the algorithm updates the coefficient, w, of
+  feature j by subtracting the difference between the prediction and the real response.
+  I  hen multiplies the difference by the value of the feature j and by a learning factor
+  alpha (which can reduce or increase the effect of the update on the coefficient).
 
-              There are other subtle differences when using SGD rather than the gradient
-              descent. The most important difference is the stochastic term in the name of this
-              online learning algorithm. In fact, SGD expects an example at a time, drawn ran-
-              domly from the available examples (random sampling). The problem with online
-              learning is that example ordering changes the way the algorithm guesses beta
-              coefficients. It’s the greediness principle discussed when dealing with decision
-              trees (see Chapter 12): With partial optimization, one example can change the way
-              the algorithm reaches the optimum value, creating a different set of coefficients
-              than would have happened without that example.
+  There are other subtle differences when using SGD rather than the gradient
+  descent. The most important difference is the stochastic term in the name of this
+  online learning algorithm. In fact, SGD expects an example at a time, drawn ran-
+  domly from the available examples (random sampling). The problem with online
+  learning is that example ordering changes the way the algorithm guesses beta
+  coefficients. It’s the greediness principle discussed when dealing with decision
+  rees (see Chapter 12): With partial optimization, one example can change the way
+  he algorithm reaches the optimum value, creating a different set of coefficients
+  han would have happened withou  hat example.
 
-              As a practical example, just keep in mind that SGD can learn the order in which it
-              sees the examples. So if the algorithm performs any kind of ordering (historical,
-              alphabetical, or, worse, related to the response variable), it will invariably learn it.
-              Only random sampling (meaningless ordering) allows you to obtain a reliable
-              online model that works effectively on unseen data. When streaming data, you
-              need to randomly reorder your data (data shuffling).
+  As a practical example, just keep in mind that SGD can learn the order in which it
+  sees the examples. So if the algorithm performs any kind of ordering (historical,
+  alphabetical, or, worse, related to the response variable), it will invariably learn it.
+  Only random sampling (meaningless ordering) allows you to obtain a reliable
+  online model that works effectively on unseen data. When streaming data, you
+  need to randomly reorder your data (data shuffling).
 
-              The SGD algorithm, contrary to batch learning, needs a much larger number of itera-
-              tions in order to get the right global direction in spite of the contrary indications that
-              come from single examples. In fact, the algorithm updates after each new example,
-              and the consequent journey toward an optimum set of parameters is more erratic in
-              comparison to an optimization made on a batch, which immediately tends to get the
-              right direction because it’s derived from data as a whole, as shown in Figure 15-4.
+  The SGD algorithm, contrary to batch learning, needs a much larger number of itera-
+  ions in order to ge  he right global direction in spite of the contrary indications that
+  come from single examples. In fact, the algorithm updates after each new example,
+  and the consequent journey toward an optimum set of parameters is more erratic in
+  comparison to an optimization made on a batch, which immediately tends to ge  he
+  right direction because it’s derived from data as a whole, as shown in Figure 15-4.
 
-              In this case, the learning rate has even more importance because it dictates how
-              the SGD optimization procedure can resist bad examples. In fact, if the learning
-              rate is high, an outlying example could derail the algorithm completely, prevent-
-              ing it from reaching a good result. On the other hand, high learning rates help to
-              keep the algorithm learning from examples. A good strategy is to use a flexible
-              learning rate, that is, starting with a flexible learning rate and making it rigid as
-              the number of examples it has seen grows.
+  In this case, the learning rate has even more importance because it dictates how
+  he SGD optimization procedure can resist bad examples. In fact, if the learning
+  rate is high, an outlying example could derail the algorithm completely, prevent-
+  ing it from reaching a good result. On the other hand, high learning rates help to
+  keep the algorithm learning from examples. A good strategy is to use a flexible
+  learning rate, that is, starting with a flexible learning rate and making it rigid as
+  he number of examples it has seen grows.
 
-              If you think about it, as a learning strategy the flexible learning rate is similar to
-              the one adopted by our brain: flexible and open to learn when we are children and
-              more difficult (but not impossible) to change when we grow older. You use
-              Python’s Scikit-learn to perform out-of-core learning because R doesn’t offer an
+  If you think about it, as a learning strategy the flexible learning rate is similar to
+  he one adopted by our brain: flexible and open to learn when we are children and
+  more difficult (but not impossible) to change when we grow older. You use
+  Python’s Scikit-learn to perform out-of-core learning because R doesn’t offer an
 
 
-276   PART 4 Learning from Smart and Big Data
-
+276  PART 4 Learning from Smart and Big Data
 
 [PAGE 291]
-                  analogous solution. Python offers two SGD implementations, one for classifica-
-                  tion problems (SGDClassifier) and one for regression problems (SGDRegressor).
-                  Both of these methods, apart from the fit method (used to fit data in memory),
-                  feature a partial_fit method that keeps previous results and learning schedule
-                  in memory, and continues learning as new examples arrive. With the partial_
-                  fit method, you can partially fit small chunks of data, or even single examples,
-                  and continue feeding the algorithm data until it finds a satisfactory result.
+analogous solution. Python offers two SGD implementations, one for classifica-
+  ion problems (SGDClassifier) and one for regression problems (SGDRegressor).
+  Both of these methods, apart from the fit method (used to fit data in memory),
+  feature a partial_fit method that keeps previous results and learning schedule
+  in memory, and continues learning as new examples arrive. With the partial_
+  fit method, you can partially fit small chunks of data, or even single examples,
+  and continue feeding the algorithm data until it finds a satisfactory result.
 
 
 
 
  FIGURE 15-4:
 Visualizing the
-      different
+  different
   optimization
   paths on the
-    same data
-     problem.
+  same data
+  problem.
 
 
 
-                  Both SGD classification and regression implementations in Scikit-learn feature
-                  different loss functions that you can apply to the stochastic gradient descent opti-
-                  mization. Only two of those functions refer to the methods dealt with in this
-                  chapter:
+  Both SGD classification and regression implementations in Scikit-learn feature
+  different loss functions that you can apply to the stochastic gradient descent opti-
+  mization. Only two of those functions refer to the methods dealt with in this
+  chapter:
 
 
-                   »» loss='squared_loss': Ordinary least squares (OLS) for linear regression
-                   »» loss='log': Classical logistic regression
-                  The other implementations (hinge, huber, epsilon insensitive) optimize a differ-
-                  ent kind of loss function similar to the perceptron. Chapter 17 explains them in
-                  more detail when talking about support vector machines.
+  »» loss='squared_loss': Ordinary least squares (OLS) for linear regression
+  »» loss='log': Classical logistic regression
+  The other implementations (hinge, huber, epsilon insensitive) optimize a differ-
+  ent kind of loss function similar to the perceptron. Chapter 17 explains them in
+  more detail when talking about support vector machines.
 
-                  To demonstrate the effectiveness of out-of-core learning, the following example
-                  sets up a brief experiment in Python using regression and squared_loss as the
-                  cost function. It demonstrates how beta coefficients change as the algorithm sees
-                  more examples. The example also passes the same data multiple times to rein-
-                  force data pattern learning. Using a test set guarantees a fair evaluation, providing
-                  measures of the capability of the algorithm to generalize to out-of-sample data.
-
-
+  To demonstrate the effectiveness of out-of-core learning, the following example
+  sets up a brief experiment in Python using regression and squared_loss as the
+  cost function. It demonstrates how beta coefficients change as the algorithm sees
+  more examples. The example also passes the same data multiple times to rein-
+  force data pattern learning. Using a test set guarantees a fair evaluation, providing
+  measures of the capability of the algorithm to generalize to out-of-sample data.
 
 
-                                  CHAPTER 15 Working with Linear Models the Easy Way              277
 
+
+  CHAPTER 15 Working with Linear Models the Easy Way  277
 
 [PAGE 292]
-              You can freely reiterate the experiment after changing the learning parameters by
-              modifying learning_rate and its related parameters eta0 and power_t. The
-              learning rate determines how each observed example impacts on the optimization
-              process, and, apart from the constant option, you can modify it using optimal
-              (suitable for classification) and invscaling (for regression). In particular, specific
-              parameters, eta0 and power_t, control invscaling according to the formula
+You can freely reiterate the experiment after changing the learning parameters by
+  modifying learning_rate and its related parameters eta0 and power_t. The
+  learning rate determines how each observed example impacts on the optimization
+  process, and, apart from the constant option, you can modify it using optimal
+  (suitable for classification) and invscaling (for regression). In particular, specific
+  parameters, eta0 and power_t, control invscaling according to the formula
 
-                   learning rate    eta0 /(t power_t)
+  learning rate  eta0 /(t power_t)
 
-              When the power_t parameter is a number below one, the formula creates a gradual
-              decay of the learning rate (t is number of examples seen), allowing it to fix what it
-              previously learned and making it resistant to any changes induced by anomalies.
+  When the power_t parameter is a number below one, the formula creates a gradual
+  decay of the learning rate (t is number of examples seen), allowing i  o fix what it
+  previously learned and making it resistan  o any changes induced by anomalies.
 
-              This Python example uses the Boston dataset after shuffling it and separating it
-              into training and testing sets. The example reports the coefficients’ vector and the
-              error measures after it sees a variable number of examples in powers of two (in
-              order to represent learning at different steps). The experiment shows how long it
-              takes before R2 increases and the value of coefficients stabilize.
+  This Python example uses the Boston dataset after shuffling it and separating it
+  into training and testing sets. The example reports the coefficients’ vector and the
+  error measures after it sees a variable number of examples in powers of two (in
+  order to represent learning at different steps). The experiment shows how long it
+  akes before R2 increases and the value of coefficients stabilize.
 
-                from sklearn.cross_validation import train_test_split
-                from sklearn.linear_model import SGDRegressor
-                X_train, X_test, y_train, y_test = train_test_split(X,
-                                    y, test_size=0.33, random_state=42)
-                SGD = SGDRegressor(penalty=None,
-                                   learning_rate='invscaling',
-                                   eta0=0.01, power_t=0.25)
+  from sklearn.cross_validation impor  rain_test_split
+  from sklearn.linear_model import SGDRegressor
+  X_train, X_test, y_train, y_test = train_test_split(X,
+  y, test_size=0.33, random_state=42)
+  SGD = SGDRegressor(penalty=None,
+  learning_rate='invscaling',
+  eta0=0.01, power_t=0.25)
 
-                power = 17
-                check = [2**i for i in range(power+1)]
-                for i in range(400):
-                    for j in range(X_train.shape[0]):
-                        SGD.partial_fit(X_train[j,:].reshape(1,13),
-                                         y_train[j].reshape(1,))
-                        count = (j+1) + X_train.shape[0] * i
-                        if count in check:
-                            R2 = r2_score(y_test,SGD.predict(X_test))
-                            print ('Example %6i R2 %0.3f coef: %s' %
-                           (count, R2, ' '.join(map(lambda x:'%0.3f' %x, SGD.coef_))))
+  power = 17
+  check = [2**i for i in range(power+1)]
+  for i in range(400):
+  for j in range(X_train.shape[0]):
+  SGD.partial_fit(X_train[j,:].reshape(1,13),
+  y_train[j].reshape(1,))
+  count = (j+1) + X_train.shape[0] * i
+  if count in check:
+  R2 = r2_score(y_test,SGD.predict(X_test))
+  print ('Example %6i R2 %0.3f coef: %s' %
+  (count, R2, ' '.join(map(lambda x:'%0.3f' %x, SGD.coef_))))
 
-                Example 131072 R2 0.724 coef: -1.098 0.891 0.374 0.849
-                        -1.905 2.752 -0.371 -3.005 2.026 -1.396 -2.011
-                        1.102 -3.956
+  Example 131072 R2 0.724 coef: -1.098 0.891 0.374 0.849
+  -1.905 2.752 -0.371 -3.005 2.026 -1.396 -2.011
+  1.102 -3.956
 
-              No matter the amount of data, you can always fit a simple but effective linear
-              regression model using SGD online learning capabilities.
-
-
+  No matter the amount of data, you can always fit a simple but effective linear
+  regression model using SGD online learning capabilities.
 
 
-278   PART 4 Learning from Smart and Big Data
 
+
+278  PART 4 Learning from Smart and Big Data
 
 [PAGE 293]
-                                        IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                        Upgrading the perceptron to the
-                                        interconnection paradigm
+  Upgrading the perceptron to the
+  interconnection paradigm
 
-                                        Structuring neural architectures made
-                                        of nodes and connections
+  Structuring neural architectures made
+  of nodes and connections
 
-                                        Getting a glimpse of the
-                                        backpropagation algorithm
+  Getting a glimpse of the
+  backpropagation algorithm
 
-                                        Understanding what deep learning is
-                                        and what it can achieve
+  Understanding what deep learning is
+  and what it can achieve
 
 
 
@@ -222,172 +218,169 @@ Visualizing the
 Chapter 16
 Hitting Complexity
 with Neural Networks
-     A
-            s you journey in the world of machine learning, you often see metaphors
-            from the natural world to explain the details of algorithms. This chapter
-            presents a family of learning algorithms that directly derives inspiration
-     from how the brain works. They are neural networks, the core algorithms of the
-     connectionists’ tribe.
+  A
+  s you journey in the world of machine learning, you often see metaphors
+  from the natural world to explain the details of algorithms. This chapter
+  presents a family of learning algorithms that directly derives inspiration
+  from how the brain works. They are neural networks, the core algorithms of the
+  connectionists’ tribe.
 
-     Starting with the idea of reverse-engineering how a brain processes signals, the
-     connectionists base neural networks on biological analogies and their compo-
-     nents, using brain terms such as neurons and axons as names. However, you’ll
-     discover that neural networks resemble nothing more than a sophisticated kind of
-     linear regression when you check their math formulations. Yet, these algorithms
-     are extraordinarily effective against complex problems such as image and sound
-     recognition, or machine language translation. They also execute quickly when
-     predicting.
+  Starting with the idea of reverse-engineering how a brain processes signals, the
+  connectionists base neural networks on biological analogies and their compo-
+  nents, using brain terms such as neurons and axons as names. However, you’ll
+  discover that neural networks resemble nothing more than a sophisticated kind of
+  linear regression when you check their math formulations. Yet, these algorithms
+  are extraordinarily effective against complex problems such as image and sound
+  recognition, or machine language translation. They also execute quickly when
+  predicting.
 
-     Well-devised neural networks use the name deep learning and are behind such
-     power tools as Siri and other digital assistants. They are behind the more
-     astonishing machine learning applications as well. For instance, you see them
-     at work in this incredible demonstration by Microsoft CEO Rick Rashid, who is
+  Well-devised neural networks use the name deep learning and are behind such
+  power tools as Siri and other digital assistants. They are behind the more
+  astonishing machine learning applications as well. For instance, you see them
+  at work in this incredible demonstration by Microsoft CEO Rick Rashid, who is
 
 
 
-                     CHAPTER 16 Hitting Complexity with Neural Networks          279
-
+  CHAPTER 16 Hitting Complexity with Neural Networks  279
 
 [PAGE 294]
-                       speaking in English while being simultaneously translated into Chinese: https://
-                       www.youtube.com/watch?v=Nu-nlQqFCKg. If an AI revolution is about to happen,
-                       the increased learning capabilities of neural networks will likely drive it.
+speaking in English while being simultaneously translated into Chinese: https://
+  www.youtube.com/watch?v=Nu-nlQqFCKg. If an AI revolution is abou  o happen,
+  he increased learning capabilities of neural networks will likely drive it.
 
 
 
 
 Learning and Imitating from Nature
-                       The core neural network algorithm is the neuron (also called a unit). Many neurons
-                       arranged in an interconnected structure make up a neural network, with each
-                       neuron linking to the inputs and outputs of other neurons. Thus, a neuron can
-                       input features from examples or the results of other neurons, depending on its
-                       location in the neural network.
+  The core neural network algorithm is the neuron (also called a unit). Many neurons
+  arranged in an interconnected structure make up a neural network, with each
+  neuron linking to the inputs and outputs of other neurons. Thus, a neuron can
+  input features from examples or the results of other neurons, depending on its
+  location in the neural network.
 
-                       Something similar to the neuron, the perceptron, appears earlier in this book,
-                       although it uses a simpler structure and function. When the psychologist Rosen-
-                       blatt conceived the perceptron, he thought of it as a simplified mathematical ver-
-                       sion of a brain neuron. A perceptron takes values as inputs from the nearby
-                       environment (the dataset), weights them (as brain cells do, based on the strength
-                       of the in-bound connections), sums all the weighted values, and activates when
-                       the sum exceeds a threshold. This threshold outputs a value of 1; otherwise, its
-                       prediction is 0. Unfortunately, a perceptron can’t learn when the classes it tries to
-                       process aren’t linearly separable. However, scholars discovered that even though
-                       a single perceptron couldn’t learn the logical operation XOR shown in Figure 16-1
-                       (the exclusive or, which is true only when the inputs are dissimilar), two percep-
-                       trons working together could.
-
-
+  Something similar to the neuron, the perceptron, appears earlier in this book,
+  although it uses a simpler structure and function. When the psychologist Rosen-
+  bla  conceived the perceptron, he thought of it as a simplified mathematical ver-
+  sion of a brain neuron. A perceptron takes values as inputs from the nearby
+  environment (the dataset), weights them (as brain cells do, based on the strength
+  of the in-bound connections), sums all the weighted values, and activates when
+  he sum exceeds a threshold. This threshold outputs a value of 1; otherwise, its
+  prediction is 0. Unfortunately, a perceptron can’t learn when the classes i  ries to
+  process aren’t linearly separable. However, scholars discovered that even though
+  a single perceptron couldn’t learn the logical operation XOR shown in Figure 16-1
+  (the exclusive or, which is true only when the inputs are dissimilar), two percep-
+  rons working together could.
 
 
-     FIGURE 16-1:
-   Learning logical
-       XOR using a
+
+
+  FIGURE 16-1:
+  Learning logical
+  XOR using a
  single separating
 line isn’t possible.
 
 
 
-                       Neurons in a neural network are a further evolution of the perceptron: they take
-                       many weighted values as inputs, sum them, and provide the summation as the
-                       result, just as a perceptron does. However, they also provide a more sophisticated
-                       transformation of the summation, something that the perceptron can’t do. In
-                       observing nature, scientists noticed that neurons receive signals but don’t always
-                       release a signal of their own. It depends on the amount of signal received. When a
-                       neuron acquires enough stimuli, it fires an answer; otherwise it remains silent. In
-                       a similar fashion, algorithmic neurons, after receiving weighted values, sum them
+  Neurons in a neural network are a further evolution of the perceptron: they take
+  many weighted values as inputs, sum them, and provide the summation as the
+  result, just as a perceptron does. However, they also provide a more sophisticated
+  ransformation of the summation, something tha  he perceptron can’t do. In
+  observing nature, scientists noticed that neurons receive signals but don’t always
+  release a signal of their own. It depends on the amount of signal received. When a
+  neuron acquires enough stimuli, it fires an answer; otherwise it remains silent. In
+  a similar fashion, algorithmic neurons, after receiving weighted values, sum them
 
 
 
-280        PART 4 Learning from Smart and Big Data
-
+280  PART 4 Learning from Smart and Big Data
 
 [PAGE 295]
-                     and use an activation function to evaluate the result, which transforms it in a non-
-                     linear way. For instance, the activation function can release a zero value unless
-                     the input achieves a certain threshold, or it can dampen or enhance a value by
-                     nonlinearly rescaling it, thus transmitting a rescaled signal.
+and use an activation function to evaluate the result, which transforms it in a non-
+  linear way. For instance, the activation function can release a zero value unless
+  he input achieves a certain threshold, or it can dampen or enhance a value by
+  nonlinearly rescaling it, thus transmitting a rescaled signal.
 
-                     A neural network has different activation functions, as shown in Figure 16-2. The
-                     linear function doesn’t apply any transformation, and it’s seldom used because it
-                     reduces a neural network to a regression with polynomial transformations. Neural
-                     networks commonly use the sigmoid or the hyperbolic tan.
-
-
+  A neural network has different activation functions, as shown in Figure 16-2. The
+  linear function doesn’t apply any transformation, and it’s seldom used because it
+  reduces a neural network to a regression with polynomial transformations. Neural
+  networks commonly use the sigmoid or the hyperbolic tan.
 
 
-    FIGURE 16-2:
+
+
+  FIGURE 16-2:
 Plots of different
-       activation
-       functions.
+  activation
+  functions.
 
 
 
-                     The figure shows how an input (expressed on the horizontal axis) can transform
-                     an output into something else (expressed on the vertical axis). The examples show
-                     a binary step, a logistic, and a tangent hyperbolic activation function.
+  The figure shows how an input (expressed on the horizontal axis) can transform
+  an output into something else (expressed on the vertical axis). The examples show
+  a binary step, a logistic, and a tangent hyperbolic activation function.
 
-                     You learn more about activation functions later in the chapter, but note for now
-                     that activation functions clearly work well in certain ranges of x values. For this
-                     reason, you should always rescale inputs to a neural network using statistical
-                     standardization (zero mean and unit variance) or normalize the input in the range
-                     from 0 to 1 or from –1 to 1.
-
-
-
-                     Going forth with feed-forward
-                     In a neural network, you have first to consider the architecture, which is how the
-                     neural network components are arranged. Contrary to other algorithms, which
-                     have a fixed pipeline that determines how algorithms receive and process data,
-                     neural networks require you to decide how information flows by fixing the ­number
-                     of units (the neurons) and their distribution in layers, as shown in Figure 16-3.
+  You learn more about activation functions later in the chapter, but note for now
+  hat activation functions clearly work well in certain ranges of x values. For this
+  reason, you should always rescale inputs to a neural network using statistical
+  standardization (zero mean and unit variance) or normalize the input in the range
+  from 0 to 1 or from –1 to 1.
 
 
 
-                                      CHAPTER 16 Hitting Complexity with Neural Networks            281
+  Going forth with feed-forward
+  In a neural network, you have firs  o consider the architecture, which is how the
+  neural network components are arranged. Contrary to other algorithms, which
+  have a fixed pipeline that determines how algorithms receive and process data,
+  neural networks require you to decide how information flows by fixing the ­number
+  of units (the neurons) and their distribution in layers, as shown in Figure 16-3.
 
+
+
+  CHAPTER 16 Hitting Complexity with Neural Networks  281
 
 [PAGE 296]
-    FIGURE 16-3:
-   An example of
+FIGURE 16-3:
+  An example of
  the architecture
-      of a neural
-        network.
+  of a neural
+  network.
 
 
 
-                    The figure shows a simple neural architecture. Note how the layers filter informa-
-                    tion in a progressive way. This is a feed-forward input because data feeds one way
-                    forward into the network. Connections exclusively link the units in one layer with
-                    the units in the following layer (information flow from left to right). No connec-
-                    tions exist between units in the same layer or with units outside the next layer.
-                    Moreover, the information pushes forward (from the left to the right). Processed
-                    data never returns to previous neuron layers.
+  The figure shows a simple neural architecture. Note how the layers filter informa-
+  ion in a progressive way. This is a feed-forward input because data feeds one way
+  forward into the network. Connections exclusively link the units in one layer with
+  he units in the following layer (information flow from lef  o right). No connec-
+  ions exist between units in the same layer or with units outside the next layer.
+  Moreover, the information pushes forward (from the lef  o the right). Processed
+  data never returns to previous neuron layers.
 
-                    Using a neural network is like using stratified filtering system for water: You pour
-                    the water from above and the water is filtered at the bottom. The water has no way
-                    to go back; it just goes forward and straight down, and never laterally. In the same
-                    way, neural networks force data features to flow through the network and mix
-                    with each other only according to the network’s architecture. By using the best
-                    architecture to mix features, the neural network creates new composed features at
-                    every layer and helps achieve better predictions. Unfortunately, there is no way to
-                    determine the best architecture without empirically trying different solutions and
-                    testing whether output data helps predict your target values after flowing through
-                    the network.
+  Using a neural network is like using stratified filtering system for water: You pour
+  he water from above and the water is filtered a  he bottom. The water has no way
+  o go back; it just goes forward and straight down, and never laterally. In the same
+  way, neural networks force data features to flow through the network and mix
+  with each other only according to the network’s architecture. By using the best
+  architecture to mix features, the neural network creates new composed features at
+  every layer and helps achieve better predictions. Unfortunately, there is no way to
+  determine the best architecture without empirically trying different solutions and
+  esting whether output data helps predict your target values after flowing through
+  he network.
 
-                    The first and last layers play an important role. The first layer, called the input
-                    layer, picks up the features from each data example processed by the network. The
-                    last layer, called the output layer, releases the results.
+  The first and last layers play an important role. The first layer, called the input
+  layer, picks up the features from each data example processed by the network. The
+  last layer, called the output layer, releases the results.
 
-                    A neural network can process only numeric, continuous information; it can’t be
-                    constrained to work with qualitative variables (for example, labels indicating a
-                    quality such as red, blue, or green in an image). You can process qualitative vari-
-                    ables by transforming them into a continuous numeric value, such as a series of
-                    binary values, as discussed in Chapter 9 in the material about working with data.
-                    When a neural network processes a binary variable, the neuron treats the variable
-                    as a generic number and turns the binary values into other values, even negative
-                    ones, by processing across units.
-
-
+  A neural network can process only numeric, continuous information; it can’t be
+  constrained to work with qualitative variables (for example, labels indicating a
+  quality such as red, blue, or green in an image). You can process qualitative vari-
+  ables by transforming them into a continuous numeric value, such as a series of
+  binary values, as discussed in Chapter 9 in the material about working with data.
+  When a neural network processes a binary variable, the neuron treats the variable
+  as a generic number and turns the binary values into other values, even negative
+  ones, by processing across units.
 
 
-282     PART 4 Learning from Smart and Big Data
+
+
+282  PART 4 Learning from Smart and Big Data

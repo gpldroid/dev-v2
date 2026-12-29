@@ -688,7 +688,7 @@ LENNON  KELLEHER  CONNOR  DEMPSEY  KEMPER  WITT  WOODWARD  GALE  IRVING  AMOS  B
 
 Figure 11.16: Visualization of the name embedding for the most frequent 5000
 last names from email contact data, showing a two-dimensional projection view
-of the embedding (left). Insets from left to right highlight British (center), and
+of the embedding (left). Insets from lef  o right highlight British (center), and
 Hispanic (right) names.
 
 
@@ -696,7 +696,7 @@ Asian regions in the map. Figure 11.17 presents insets for these two regions,
 revealing that one cluster consists of Chinese names and the other of Indian
 names.
   With very few Thors corresponding with very few Rabinowitzes, these corre-
-sponding name tokens are destined to lie far apart in embedding space. But the
+sponding name tokens are destined to lie far apart in embedding space. Bu  he
 first name tokens popular within a given demographic are likely to lie near the
 last names from the same demographic, since the same close linkages appear in
 individual contact lists. Thus the nearest last name token y to a specific first
@@ -706,7 +706,7 @@ for a reasonable-sounding name.
 capture structure latent in any long sequence of symbols, where order matters.
 Programs like word2vec are great fun to play with, and remarkably easy to use.
 Experiment with any interesting data set you have, and you will be surprised
-at the properties it uncovers.
+a  he properties it uncovers.
 
 
 11.8  Chapter Notes
@@ -720,7 +720,6 @@ shown that word2vec is implicitly factoring the pointwise mutual information
 matrix of word co-locations. In fact, the neural network model is not really
 fundamental to what it is doing. Our DeepWalk approach to graph embeddings
 is described in Perozzi et al. [PaRS14].
-
 
 [PAGE 402]
 388  CHAPTER 11. MACHINE LEARNING
@@ -753,19 +752,18 @@ Classification
   does it solve?
 
 Decision Trees
-11-4. [3] Give decision trees to represent the following Boolean functions:
+11-4. [3] Give decision trees to represen  he following Boolean functions:
 
   (a) A and B̄.
   (b) A or (B and C).
   (c) (A and B) or (C and D).
 
-
 [PAGE 403]
- 11.9. EXERCISES  389
+11.9. EXERCISES  389
 
  11-5. [3] Suppose we are given an n × d labeled classification data matrix, where each
   item has an associated label class A or class B. Give a proof or a counterexample
-  to each of the statements below:
+  o each of the statements below:
   (a) Does there always exist a decision tree classifier which perfectly separates
   A from B?
   (b) Does there always exist a decision tree classifier which perfectly separates
@@ -787,7 +785,7 @@ Support Vector Machines
  11-9. [3] Suppose we use support vector machines to find a perfect separating line
   between a given set of n red and blue points. Now suppose we delete all the
   points which are not support vectors, and use SVM to find the best separator
-  of what remains. Might this separating line be different than the one before?
+  of what remains. Migh  his separating line be differen  han the one before?
 
 Neural Networks
 11-10. [5] Specify the network structure and node activation functions to enable a
@@ -802,16 +800,15 @@ Implementation Projects
   analysis. What interesting structures do the embeddings capture?
 11-13. [5] Experiment with different discounting methods estimating the frequency of
   words in English. In particular, evaluate the degree to which frequencies on
-  short text files (1000 words, 10,000 words, 100,000 words, and 1,000,000 words)
-  reflect the frequencies over a large text corpora, say, 10,000,000 words.
+  shor  ext files (1000 words, 10,000 words, 100,000 words, and 1,000,000 words)
+  reflec  he frequencies over a large text corpora, say, 10,000,000 words.
 
 Interview Questions
 11-14. [5] What is deep learning? What are some of the characteristics that distinguish
   it from traditional machine learning
 
-
 [PAGE 404]
- 390  CHAPTER 11. MACHINE LEARNING
+390  CHAPTER 11. MACHINE LEARNING
 
 11-15. [5] When would you use random forests vs. SVMs, and why?
 11-16. [5] Do you think fifty small decision trees are better than a large one? Why?
@@ -824,7 +821,6 @@ Kaggle Challenges
   https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews
 11-20. From sensor data, determine which home appliance is currently in use.
   https://www.kaggle.com/c/belkin-energy-disaggregation-competition
-
 
 [PAGE 405]
 Chapter 12
@@ -843,7 +839,7 @@ in a sentence like “He got paid bupkis for it,” it is a complaint about a pa
 sum of money. Perhaps the closest analogy in English vernacular would be the
 word “peanuts.”
   Generally speaking, the data volumes we have dealt with thus far in this
-book all amount to bupkis. Human annotated training sets run in the hundreds
+book all amoun  o bupkis. Human annotated training sets run in the hundreds
 to thousands of examples, but anything you must pay people to create has a
 hard time running into the millions. The log of all New York taxi rides for
 several years discussed in Section 1.6 came to 80 million records. Not bad, but
@@ -854,7 +850,7 @@ the analysis of truly massive data sets. What big means increases with time,
 but I will currently draw the starting line at around 1 terabyte.
   This isn’t as impressive as it may sound. After all, as of this writing a
 terabyte-scale disk will set you back only $100, which is bupkis. But acquiring
-a meaningful data set to fill it will take some initiative, perhaps privileged access
+a meaningful data se  o fill it will take some initiative, perhaps privileged access
 inside a major internet company or large volumes of video. There are plenty of
 organizations wrestling with petabytes and even exabytes of data on a regular
 basis.
@@ -868,7 +864,6 @@ processing, even beyond multiple cores to large numbers of machines floating
 S.S. Skiena, The Data Science Design Manual,
 Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_12
 
-
 [PAGE 406]
 392  CHAPTER 12. BIG DATA: ACHIEVING SCALE
 
@@ -877,8 +872,8 @@ robustness, because of the near certainty that some hardware component will
 fail before we get our answer.
   Working with data generally gets harder with size. In this section, I will try
 to sensitize you to the general issues associated with massive data sets. It is
-important to understand why size matters, so you will be able to contribute to
-projects that operate at that scale.
+importan  o understand why size matters, so you will be able to contribute to
+projects that operate a  hat scale.
 
 
 12.1  What is Big Data?
@@ -915,11 +910,10 @@ complexities of dealing with big data.
 
 12.1.1  Big Data as Bad Data
 Massive data sets are typically the result of opportunity, instead of design. In
-traditional hypothesis-driven science, we design an experiment to gather exactly
+traditional hypothesis-driven science, we design an experimen  o gather exactly
 the data we need to answer our specific question. But big data is more typi-
 cally the product of some logging process recording discrete events, or perhaps
 distributed contributions from millions of people over social media. The data
-
 
 [PAGE 407]
 12.1. WHAT IS BIG DATA?  393
@@ -928,12 +922,12 @@ scientist generally has little or no control of the collection process, just a v
 charter to turn all those bits into money.
   Consider the task of measuring popular opinion from the posts on a social
 media platform, or online review site. Big data can be a wonderful resource.
-But it is particularly prone to biases and limitations that make it difficult to
+But it is particularly prone to biases and limitations that make it difficul  o
 draw accurate conclusions from, including:
 
   • Unrepresentative participation: There are sampling biases inherent in any
   ambient data source. The data from any particular social media site does
-  not reflect the people who don’t use it – and you must be careful not to
+  not reflec  he people who don’t use it – and you must be careful no  o
   overgeneralize.
   Amazon users buy far more books than shoppers at Walmart. Their polit-
   ical affiliations and economic status differs as well. You get equally-biased
@@ -966,10 +960,9 @@ draw accurate conclusions from, including:
   of them tell you than any one of them would?
   This law of unequal coverage implies that much of the data we see through
   ambient sources is something we have seen before. Removing this duplica-
-  tion is an essential cleaning step for many applications. Any photo sharing
+  ion is an essential cleaning step for many applications. Any photo sharing
   site will contain thousands of images of the Empire State Building, but
   none of the building I work in. Training a classifier with such images will
-
 
 [PAGE 408]
 394  CHAPTER 12. BIG DATA: ACHIEVING SCALE
@@ -977,20 +970,20 @@ draw accurate conclusions from, including:
   produce fabulous features for landmarks, that may or may not be useful
   for more general tasks.
   • Susceptibility to temporal bias: Products change in response to competi-
-  tion and changes in consumer demand. Often these improvements change
-  the way people use these products. A time series resulting from ambient
+  ion and changes in consumer demand. Often these improvements change
+  he way people use these products. A time series resulting from ambient
   data collection might well encode several product/interface transitions,
   which make it hard to distinguish artifact from signal.
   A notorious example revolves around Google Flu Trends, which for sev-
   eral years successfully forecast flu outbreaks on the basis of search engine
-  queries. But then the model started performing badly. One factor was
-  that Google added an auto-complete mechanism, where it suggests rele-
+  queries. Bu  hen the model started performing badly. One factor was
+  hat Google added an auto-complete mechanism, where it suggests rele-
   vant queries during your search process. This changed the distribution of
   search queries sufficiently to make time series data from before the change
   incomparable with the data that follows.
   Some of these effects can be mitigated through careful normalization, but
   often they are baked so tightly into the data to prevent meaningful longi-
-  tudinal analysis.
+  udinal analysis.
 
  Take-Home Lesson: Big data is data we have. Good data is data appropriate
  to the challenge at hand. Big data is bad data if it cannot really answer the
@@ -1012,8 +1005,8 @@ Vs are:
   amass heterogeneous data, which often requires ad hoc integration tech-
   niques.
   Consider social media. Posts may well include text, links, photos, and
-  video. Depending upon our task, all of these may be relevant, but text
-  processing requires vastly different techniques than network data and mul-
-  timedia. Even images and videos are quite different beasts, not to be pro-
+  video. Depending upon our task, all of these may be relevant, bu  ext
+  processing requires vastly differen  echniques than network data and mul-
+  imedia. Even images and videos are quite different beasts, no  o be pro-
   cessed using the same pipeline. Meaningfully integrating these materials
   into a single data set for analysis requires substantial thought and effort.

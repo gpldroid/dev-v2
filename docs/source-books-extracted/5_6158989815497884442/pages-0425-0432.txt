@@ -1,109 +1,105 @@
 [PAGE 425]
-About the Authors
-        John Mueller is a freelance author and technical editor. He has writing in his
-        blood, having produced 100 books and more than 600 articles to date. The topics
-        range from networking to artificial intelligence and from database management
-        to heads-down programming. Some of his current books include a book on Python
-        for beginners, Python for data science, and a book about MATLAB. He has also
-        written a Java e-learning kit, a book on HTML5 development with JavaScript, and
-        another on CSS3. His technical editing skills have helped more than 63 authors
-        refine the content of their manuscripts. John has provided technical editing ser-
-        vices to both Data Based Advisor and Coast Compute magazines. It was during his
-        time with Data Based Advisor that John was first exposed to MATLAB, and he has
-        continued to follow the progress in MATLAB development ever since. During his
-        time at Cubic Corporation, John was exposed to reliability engineering and has
-        continued his interest in probability. Be sure to read John’s blog at http://blog.
-        johnmuellerbooks.com/.
+Abou  he Authors
+  John Mueller is a freelance author and technical editor. He has writing in his
+  blood, having produced 100 books and more than 600 articles to date. The topics
+  range from networking to artificial intelligence and from database management
+  o heads-down programming. Some of his current books include a book on Python
+  for beginners, Python for data science, and a book about MATLAB. He has also
+  written a Java e-learning kit, a book on HTML5 development with JavaScript, and
+  another on CSS3. His technical editing skills have helped more than 63 authors
+  refine the content of their manuscripts. John has provided technical editing ser-
+  vices to both Data Based Advisor and Coast Compute magazines. It was during his
+  ime with Data Based Advisor that John was first exposed to MATLAB, and he has
+  continued to follow the progress in MATLAB development ever since. During his
+  ime at Cubic Corporation, John was exposed to reliability engineering and has
+  continued his interest in probability. Be sure to read John’s blog at http://blog.
+  johnmuellerbooks.com/.
 
-        When John isn’t working at the computer, you can find him outside in the garden,
-        cutting wood, or generally enjoying nature. John also likes making wine, baking
-        cookies, and knitting. When not occupied with anything else, he makes glycerin
-        soap and candles, which come in handy for gift baskets. You can reach John on the
-        Internet at John@JohnMuellerBooks.com. John is also setting up a website at
-        http://www.johnmuellerbooks.com/. Feel free to take a look and make sugges-
-        tions on how he can improve it.
+  When John isn’t working a  he computer, you can find him outside in the garden,
+  cutting wood, or generally enjoying nature. John also likes making wine, baking
+  cookies, and knitting. When not occupied with anything else, he makes glycerin
+  soap and candles, which come in handy for gift baskets. You can reach John on the
+  Internet at John@JohnMuellerBooks.com. John is also setting up a website at
+  http://www.johnmuellerbooks.com/. Feel free to take a look and make sugges-
+  ions on how he can improve it.
 
-        Luca Massaron is a data scientist and marketing research director who specializes
-        in multivariate statistical analysis, machine learning, and customer insight, with
-        more than a decade of experience in solving real-world problems and generating
-        value for stakeholders by applying reasoning, statistics, data mining, and algo-
-        rithms. From being a pioneer of web audience analysis in Italy to achieving the
-        rank of top ten Kaggler on kaggle.com, he has always been passionate about
-        everything regarding data and analysis and about demonstrating the potentiality
-        of data-driven knowledge discovery to both experts and nonexperts. Favoring
-        simplicity over unnecessary sophistication, he believes that a lot can be achieved
-        in data science and machine learning by understanding and practicing the essen-
-        tials of it.
-
+  Luca Massaron is a data scientist and marketing research director who specializes
+  in multivariate statistical analysis, machine learning, and customer insight, with
+  more than a decade of experience in solving real-world problems and generating
+  value for stakeholders by applying reasoning, statistics, data mining, and algo-
+  rithms. From being a pioneer of web audience analysis in Italy to achieving the
+  rank of top ten Kaggler on kaggle.com, he has always been passionate about
+  everything regarding data and analysis and about demonstrating the potentiality
+  of data-driven knowledge discovery to both experts and nonexperts. Favoring
+  simplicity over unnecessary sophistication, he believes that a lot can be achieved
+  in data science and machine learning by understanding and practicing the essen-
+  ials of it.
 
 [PAGE 426]
 John’s Dedication
-         This book is dedicated to Kevin and Claudia Smith, two people who have gone to
-         great lengths in supporting both my writing and self-sufficiency efforts. They’ve
-         always been there when I’ve needed them.
+  This book is dedicated to Kevin and Claudia Smith, two people who have gone to
+  great lengths in supporting both my writing and self-sufficiency efforts. They’ve
+  always been there when I’ve needed them.
 
 
 
 
 Luca’s Dedication
-         I dedicate this book to my daughter, Amelia, who is part of a generation who will
-         witness the appearance of artificial intelligence in the world. Growing up, I hope
-         that you will manage to invent your life and your happiness under these surpris-
-         ingly mutable skies. Nevertheless, never forget that she who knows, owns her
-         own future, and never give up aspiring to fly higher.
+  I dedicate this book to my daughter, Amelia, who is part of a generation who will
+  witness the appearance of artificial intelligence in the world. Growing up, I hope
+  hat you will manage to invent your life and your happiness under these surpris-
+  ingly mutable skies. Nevertheless, never forge  hat she who knows, owns her
+  own future, and never give up aspiring to fly higher.
 
 
 
 
 John’s Acknowledgments
-         Thanks to my wife, Rebecca. Even though she is gone now, her spirit is in every
-         book I write, in every word that appears on the page. She believed in me when no
-         one else would.
+  Thanks to my wife, Rebecca. Even though she is gone now, her spirit is in every
+  book I write, in every word that appears on the page. She believed in me when no
+  one else would.
 
-         Russ Mullen deserves thanks for his technical edit of this book. He greatly added
-         to the accuracy and depth of the material you see here. Russ worked exceptionally
-         hard helping with the research for this book by locating hard-to-find URLs as well
-         as offering a lot of suggestions.
+  Russ Mullen deserves thanks for his technical edit of this book. He greatly added
+  o the accuracy and depth of the material you see here. Russ worked exceptionally
+  hard helping with the research for this book by locating hard-to-find URLs as well
+  as offering a lot of suggestions.
 
-         Matt Wagner, my agent, deserves credit for helping me get the contract in the first
-         place and taking care of all the details that most authors don’t really consider. I
-         always appreciate his assistance. It’s good to know that someone wants to help.
+  Ma  Wagner, my agent, deserves credit for helping me ge  he contract in the first
+  place and taking care of all the details that most authors don’t really consider. I
+  always appreciate his assistance. It’s good to know that someone wants to help.
 
-         A number of people read all or part of this book to help me refine the approach,
-         test scripts, and generally provide input that all readers wish they could have.
-         These unpaid volunteers helped in ways too numerous to mention here. I espe-
-         cially appreciate the efforts of Eva Beattie, Glenn A. Russell, Alberto Boschetti,
-         Cristian Mastrofrancesco, and David Wind, who provided general input, read the
-         entire book, and selflessly devoted themselves to this project.
+  A number of people read all or part of this book to help me refine the approach,
+  est scripts, and generally provide inpu  hat all readers wish they could have.
+  These unpaid volunteers helped in ways too numerous to mention here. I espe-
+  cially appreciate the efforts of Eva Beattie, Glenn A. Russell, Alberto Boschetti,
+  Cristian Mastrofrancesco, and David Wind, who provided general input, read the
+  entire book, and selflessly devoted themselves to this project.
 
-         Finally, I would like to thank Katie Mohr, Susan Christophersen, and the rest of
-         the editorial and production staff for their unparalleled support of this writing
-         effort.
-
+  Finally, I would like to thank Katie Mohr, Susan Christophersen, and the rest of
+  he editorial and production staff for their unparalleled support of this writing
+  effort.
 
 [PAGE 427]
 Luca’s Acknowledgments
-        My first greatest thanks to my family, Yukiko and Amelia, for their support and
-        loving patience during the long months I’ve been involved working on this book.
+  My first greates  hanks to my family, Yukiko and Amelia, for their support and
+  loving patience during the long months I’ve been involved working on this book.
 
-        I also thank all my fellow data scientists for their help and unstoppable exchang-
-        ing of ideas and opinions. My thanks in particular to Alberto Boschetti, Giuliano
-        Janson, Bastiaan Sjardin, Zacharias Voulgaris, Cristian Mastrofrancesco, Dario
-        Solari, Michele Usuelli, David Kofoed Wind, Kai Londenberg, and Abhishek Thakur.
+  I also thank all my fellow data scientists for their help and unstoppable exchang-
+  ing of ideas and opinions. My thanks in particular to Alberto Boschetti, Giuliano
+  Janson, Bastiaan Sjardin, Zacharias Voulgaris, Cristian Mastrofrancesco, Dario
+  Solari, Michele Usuelli, David Kofoed Wind, Kai Londenberg, and Abhishek Thakur.
 
-        I finally thank all the editorial and production staff at Wiley for their great profes-
-        sionalism and support in all the phases of writing this second Dummies book.
-
+  I finally thank all the editorial and production staff at Wiley for their great profes-
+  sionalism and support in all the phases of writing this second Dummies book.
 
 [PAGE 428]
 Publisher’s Acknowledgments
 
-Executive Editor: Katie Mohr                    Production Editor: Tamilmani Varadharaj
-Project and Copy Editor: Susan Christophersen   Cover Image: agsandrew/Shutterstock
+Executive Editor: Katie Mohr  Production Editor: Tamilmani Varadharaj
+Project and Copy Editor: Susan Christophersen  Cover Image: agsandrew/Shutterstock
 Technical Editor: Russ Mullen
 Editorial Assistant: Kayla Hoffman
 Sr. Editorial Assistant: Cherie Case
-
 
 [PAGE 429]
 

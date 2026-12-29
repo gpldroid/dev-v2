@@ -1,5 +1,5 @@
 [PAGE 9]
-viii                                                           Preface to the First Edition
+viii  Preface to the First Edition
 
 The thin arrow from 9 to 10 means that neural networks are helpful for under-
 standing reinforcement learning, but not absolutely necessary. Thin backward
@@ -13,39 +13,38 @@ This book is applicable to students of computer science and other technical natu
 sciences and, for the most part, requires high school level knowledge of mathe-
 matics. In several places, knowledge from linear algebra and multidimensional
 analysis is needed. For a deeper understanding of the contents, actively working on
-the exercises is indispensable. This means that the solutions should only be con-
+the exercises is indispensable. This means tha  he solutions should only be con-
 sulted after intensive work with each problem, and only to check one’s solutions,
 true to Leonardo da Vinci’s motto “Study without devotion damages the brain”.
 Somewhat more difﬁcult problems are marked with ❄, and especially difﬁcult ones
 with ❄❄. Problems which require programming or special computer science
 knowledge are labeled with ➳.
-   On the book’s web site at http://www.hs-weingarten.de/*ertel/aibook digital
+  On the book’s web site at http://www.hs-weingarten.de/*ertel/aibook digital
 materials for the exercises such as training data for learning algorithms, a page with
 references to AI programs mentioned in the book, a list of links to the covered
 topics, a clickable list of the bibliography, an errata list, and presentation slides for
 lecturers can be found. I ask the reader to please send suggestions, criticisms, and
 tips about errors directly to ertel@hs-weingarten.de.
-   This book is an updated translation of my German book “Grundkurs Künstliche
+  This book is an updated translation of my German book “Grundkurs Künstliche
 Intelligenz” published by Vieweg Verlag. My special thanks go to the translator
-Nathan Black who in an excellent trans-Atlantic cooperation between Germany and
+Nathan Black who in an excellen  rans-Atlantic cooperation between Germany and
 California via SVN, Skype and Email produced this text. I am grateful to Franz
 Kurfeß, who introduced me to Nathan; to MatthewWight for proofreading the
 translated book and to Simon Rees from Springer Verlag for his patience.
-   I would like to thank my wife Evelyn for her support and patience during this
+  I would like to thank my wife Evelyn for her support and patience during this
 time consuming project. Special thanks go to Wolfgang Bibel and Chris Loben-
 schuss, who carefully corrected the German manuscript. Their suggestions and
 discussions lead to many improvements and additions. For reading the corrections
 and other valuable services, I would like to thank Richard Cubek, Celal Döven,
 Joachim Feßler, Nico Hochgeschwender, Paul Kirner, Wilfried Meister, Norbert
 Perk, Peter Radtke, Markus Schneider, Manfred Schramm, Uli Stärk, Michel Tokic,
-Arne Usadel and all interested students. My thanks also go out to Florian Mast for
+Arne Usadel and all interested students. My thanks also go ou  o Florian Mast for
 the priceless cartoons and very effective collaboration.
-   I hope that during your studies this book will help you share my fascination with
+  I hope that during your studies this book will help you share my fascination with
 Artiﬁcial Intelligence.
 
-Ravensburg                                                              Wolfgang Ertel
+Ravensburg  Wolfgang Ertel
 February 2011
-
 
 [PAGE 10]
 Contents
@@ -53,252 +52,246 @@ Contents
 
 
 
-1   Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    1
-    1.1    What Is Artiﬁcial Intelligence? . . . . . . . . . . . . . . . . . . . . . . . . .                  1
-           1.1.1 Brain Science and Problem Solving . . . . . . . . . . . . . . .                              3
-           1.1.2 The Turing Test and Chatterbots . . . . . . . . . . . . . . . . .                            5
-    1.2    The History of AI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            5
-           1.2.1 The First Beginnings . . . . . . . . . . . . . . . . . . . . . . . . . .                     7
-           1.2.2 Logic Solves (Almost) All Problems . . . . . . . . . . . . . .                               8
-           1.2.3 The New Connectionism . . . . . . . . . . . . . . . . . . . . . . .                          9
-           1.2.4 Reasoning Under Uncertainty . . . . . . . . . . . . . . . . . . .                            9
-           1.2.5 Distributed, Autonomous and Learning Agents . . . . . .                                     10
-           1.2.6 AI Grows Up . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 11
-           1.2.7 The AI Revolution . . . . . . . . . . . . . . . . . . . . . . . . . . . .                   11
-    1.3    AI and Society . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          11
-           1.3.1 Does AI Destroy Jobs? . . . . . . . . . . . . . . . . . . . . . . . .                       11
-           1.3.2 AI and Transportation . . . . . . . . . . . . . . . . . . . . . . . . .                     14
-           1.3.3 Service Robotics . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  15
-    1.4    Agents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      17
-    1.5    Knowledge-Based Systems . . . . . . . . . . . . . . . . . . . . . . . . . . . .                   19
-    1.6    Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     20
-2   Propositional Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        23
-    2.1    Syntax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    23
-    2.2    Semantics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       24
-    2.3    Proof Systems . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         26
-    2.4    Resolution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      30
-    2.5    Horn Clauses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          33
-    2.6    Computability and Complexity . . . . . . . . . . . . . . . . . . . . . . . . .                    36
-    2.7    Applications and Limitations . . . . . . . . . . . . . . . . . . . . . . . . . .                  37
-    2.8    Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     37
+1  Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  1
+  1.1  What Is Artiﬁcial Intelligence? . . . . . . . . . . . . . . . . . . . . . . . . .  1
+  1.1.1 Brain Science and Problem Solving . . . . . . . . . . . . . . .  3
+  1.1.2 The Turing Test and Chatterbots . . . . . . . . . . . . . . . . .  5
+  1.2  The History of AI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  5
+  1.2.1 The First Beginnings . . . . . . . . . . . . . . . . . . . . . . . . . .  7
+  1.2.2 Logic Solves (Almost) All Problems . . . . . . . . . . . . . .  8
+  1.2.3 The New Connectionism . . . . . . . . . . . . . . . . . . . . . . .  9
+  1.2.4 Reasoning Under Uncertainty . . . . . . . . . . . . . . . . . . .  9
+  1.2.5 Distributed, Autonomous and Learning Agents . . . . . .  10
+  1.2.6 AI Grows Up . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11
+  1.2.7 The AI Revolution . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11
+  1.3  AI and Society . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11
+  1.3.1 Does AI Destroy Jobs? . . . . . . . . . . . . . . . . . . . . . . . .  11
+  1.3.2 AI and Transportation . . . . . . . . . . . . . . . . . . . . . . . . .  14
+  1.3.3 Service Robotics . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  15
+  1.4  Agents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  17
+  1.5  Knowledge-Based Systems . . . . . . . . . . . . . . . . . . . . . . . . . . . .  19
+  1.6  Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  20
+2  Propositional Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  23
+  2.1  Syntax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  23
+  2.2  Semantics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  24
+  2.3  Proof Systems . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  26
+  2.4  Resolution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  30
+  2.5  Horn Clauses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  33
+  2.6  Computability and Complexity . . . . . . . . . . . . . . . . . . . . . . . . .  36
+  2.7  Applications and Limitations . . . . . . . . . . . . . . . . . . . . . . . . . .  37
+  2.8  Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  37
 
 
 
 
-                                                                                                             ix
-
+  ix
 
 [PAGE 11]
-x                                                                                                      Contents
+x  Contents
 
-3   First-order Predicate Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             39
-    3.1     Syntax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    40
-    3.2     Semantics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       41
-            3.2.1 Equality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            45
-    3.3     Quantiﬁers and Normal Forms . . . . . . . . . . . . . . . . . . . . . . . . .                     45
-    3.4     Proof Calculi. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        49
-    3.5     Resolution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      51
-            3.5.1 Resolution Strategies . . . . . . . . . . . . . . . . . . . . . . . . . .                   55
-            3.5.2 Equality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            55
-    3.6     Automated Theorem Provers . . . . . . . . . . . . . . . . . . . . . . . . . . .                   56
-    3.7     Mathematical Examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 57
-    3.8     Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        60
-    3.9     Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         63
-    3.10 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        63
-4   Limitations of Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          65
-    4.1    The Search Space Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . .                   65
-    4.2    Decidability and Incompleteness . . . . . . . . . . . . . . . . . . . . . . . .                    67
-    4.3    The Flying Penguin . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               69
-    4.4    Modeling Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               71
-    4.5    Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      73
-5   Logic Programming with PROLOG . . . . . . . . . . . . . . . . . . . . . . . . .                           75
-    5.1    PROLOG Systems and Implementations . . . . . . . . . . . . . . . . . .                             76
-    5.2    Simple Examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              76
-    5.3    Execution Control and Procedural Elements . . . . . . . . . . . . . . .                            79
-    5.4    Lists . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    81
-    5.5    Self-modifying Programs . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  82
-    5.6    A Planning Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               83
-    5.7    Constraint Logic Programming . . . . . . . . . . . . . . . . . . . . . . . . .                     85
-    5.8    Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          87
-    5.9    Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      88
-6   Search, Games and Problem Solving . . . . . . . . . . . . . . . . . . . . . . . . .                       91
-    6.1    Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         91
-    6.2    Uninformed Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              97
-           6.2.1 Breadth-First Search . . . . . . . . . . . . . . . . . . . . . . . . . .                     97
-           6.2.2 Depth-First Search . . . . . . . . . . . . . . . . . . . . . . . . . . . .                   99
-           6.2.3 Iterative Deepening . . . . . . . . . . . . . . . . . . . . . . . . . . .                   100
-           6.2.4 Comparison . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                102
-           6.2.5 Cycle Check . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 102
-    6.3    Heuristic Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          103
-           6.3.1 Greedy Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 106
-           6.3.2 A★-Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               107
-           6.3.3 Route Planning with the A★ Search Algorithm . . . . . .                                     109
-
+3  First-order Predicate Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  39
+  3.1  Syntax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  40
+  3.2  Semantics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  41
+  3.2.1 Equality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  45
+  3.3  Quantiﬁers and Normal Forms . . . . . . . . . . . . . . . . . . . . . . . . .  45
+  3.4  Proof Calculi. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  49
+  3.5  Resolution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  51
+  3.5.1 Resolution Strategies . . . . . . . . . . . . . . . . . . . . . . . . . .  55
+  3.5.2 Equality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  55
+  3.6  Automated Theorem Provers . . . . . . . . . . . . . . . . . . . . . . . . . . .  56
+  3.7  Mathematical Examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  57
+  3.8  Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  60
+  3.9  Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  63
+  3.10 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  63
+4  Limitations of Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  65
+  4.1  The Search Space Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . .  65
+  4.2  Decidability and Incompleteness . . . . . . . . . . . . . . . . . . . . . . . .  67
+  4.3  The Flying Penguin . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  69
+  4.4  Modeling Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  71
+  4.5  Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  73
+5  Logic Programming with PROLOG . . . . . . . . . . . . . . . . . . . . . . . . .  75
+  5.1  PROLOG Systems and Implementations . . . . . . . . . . . . . . . . . .  76
+  5.2  Simple Examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  76
+  5.3  Execution Control and Procedural Elements . . . . . . . . . . . . . . .  79
+  5.4  Lists . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  81
+  5.5  Self-modifying Programs . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  82
+  5.6  A Planning Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  83
+  5.7  Constraint Logic Programming . . . . . . . . . . . . . . . . . . . . . . . . .  85
+  5.8  Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  87
+  5.9  Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  88
+6  Search, Games and Problem Solving . . . . . . . . . . . . . . . . . . . . . . . . .  91
+  6.1  Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  91
+  6.2  Uninformed Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  97
+  6.2.1 Breadth-First Search . . . . . . . . . . . . . . . . . . . . . . . . . .  97
+  6.2.2 Depth-First Search . . . . . . . . . . . . . . . . . . . . . . . . . . . .  99
+  6.2.3 Iterative Deepening . . . . . . . . . . . . . . . . . . . . . . . . . . .  100
+  6.2.4 Comparison . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  102
+  6.2.5 Cycle Check . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  102
+  6.3  Heuristic Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  103
+  6.3.1 Greedy Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  106
+  6.3.2 A★-Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  107
+  6.3.3 Route Planning with the A★ Search Algorithm . . . . . .  109
 
 [PAGE 12]
-Contents                                                                                                         xi
+Contents  xi
 
-                6.3.4 IDA★-Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               111
-                6.3.5 Empirical Comparison of the Search Algorithms . . . . .                                   111
-                6.3.6 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             113
-     6.4        Games with Opponents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              114
-                6.4.1 Minimax Search. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 114
-                6.4.2 Alpha-Beta-Pruning . . . . . . . . . . . . . . . . . . . . . . . . . . .                  115
-                6.4.3 Non-deterministic Games . . . . . . . . . . . . . . . . . . . . . . .                     117
-     6.5        Heuristic Evaluation Functions . . . . . . . . . . . . . . . . . . . . . . . . .                118
-                6.5.1 Learning of Heuristics . . . . . . . . . . . . . . . . . . . . . . . . .                  118
-     6.6        State of the Art . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      119
-                6.6.1 Chess . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         120
-                6.6.2 Go . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        121
-     6.7        Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   122
-7    Reasoning with Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 125
-     7.1    Computing with Probabilities . . . . . . . . . . . . . . . . . . . . . . . . . .                    127
-            7.1.1 Conditional Probability . . . . . . . . . . . . . . . . . . . . . . . .                       130
-     7.2    The Principle of Maximum Entropy . . . . . . . . . . . . . . . . . . . . .                          136
-            7.2.1 An Inference Rule for Probabilities . . . . . . . . . . . . . . .                             136
-            7.2.2 Maximum Entropy Without Explicit Constraints . . . . .                                        141
-            7.2.3 Conditional Probability Versus Material
-                    Implication. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              142
-            7.2.4 MaxEnt-Systems . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                      143
-            7.2.5 The Tweety Example . . . . . . . . . . . . . . . . . . . . . . . . . .                        144
-     7.3    LEXMED, an Expert System for Diagnosing Appendicitis . . . . . .                                    145
-            7.3.1 Appendicitis Diagnosis with Formal Methods . . . . . . .                                      145
-            7.3.2 Hybrid Probabilistic Knowledge Base . . . . . . . . . . . . .                                 146
-            7.3.3 Application of LEXMED . . . . . . . . . . . . . . . . . . . . . . . . .                       149
-            7.3.4 Function of LEXMED . . . . . . . . . . . . . . . . . . . . . . . . . . .                      150
-            7.3.5 Risk Management Using the Cost Matrix . . . . . . . . . .                                     153
-            7.3.6 Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 155
-            7.3.7 Application Areas and Experiences . . . . . . . . . . . . . . .                               157
-     7.4    Reasoning with Bayesian Networks . . . . . . . . . . . . . . . . . . . . .                          158
-            7.4.1 Independent Variables . . . . . . . . . . . . . . . . . . . . . . . . .                       158
-            7.4.2 Graphical Representation of Knowledge as a
-                    Bayesian Network . . . . . . . . . . . . . . . . . . . . . . . . . . . .                    160
-            7.4.3 Conditional Independence . . . . . . . . . . . . . . . . . . . . . .                          160
-            7.4.4 Practical Application . . . . . . . . . . . . . . . . . . . . . . . . . .                     162
-            7.4.5 Software for Bayesian Networks . . . . . . . . . . . . . . . . .                              163
-            7.4.6 Development of Bayesian Networks . . . . . . . . . . . . . .                                  165
-            7.4.7 Semantics of Bayesian Networks . . . . . . . . . . . . . . . . .                              168
-     7.5    Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           170
-     7.6    Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       171
-
+  6.3.4 IDA★-Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  111
+  6.3.5 Empirical Comparison of the Search Algorithms . . . . .  111
+  6.3.6 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  113
+  6.4  Games with Opponents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  114
+  6.4.1 Minimax Search. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  114
+  6.4.2 Alpha-Beta-Pruning . . . . . . . . . . . . . . . . . . . . . . . . . . .  115
+  6.4.3 Non-deterministic Games . . . . . . . . . . . . . . . . . . . . . . .  117
+  6.5  Heuristic Evaluation Functions . . . . . . . . . . . . . . . . . . . . . . . . .  118
+  6.5.1 Learning of Heuristics . . . . . . . . . . . . . . . . . . . . . . . . .  118
+  6.6  State of the Art . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  119
+  6.6.1 Chess . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  120
+  6.6.2 Go . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  121
+  6.7  Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  122
+7  Reasoning with Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  125
+  7.1  Computing with Probabilities . . . . . . . . . . . . . . . . . . . . . . . . . .  127
+  7.1.1 Conditional Probability . . . . . . . . . . . . . . . . . . . . . . . .  130
+  7.2  The Principle of Maximum Entropy . . . . . . . . . . . . . . . . . . . . .  136
+  7.2.1 An Inference Rule for Probabilities . . . . . . . . . . . . . . .  136
+  7.2.2 Maximum Entropy Without Explicit Constraints . . . . .  141
+  7.2.3 Conditional Probability Versus Material
+  Implication. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  142
+  7.2.4 MaxEnt-Systems . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  143
+  7.2.5 The Tweety Example . . . . . . . . . . . . . . . . . . . . . . . . . .  144
+  7.3  LEXMED, an Expert System for Diagnosing Appendicitis . . . . . .  145
+  7.3.1 Appendicitis Diagnosis with Formal Methods . . . . . . .  145
+  7.3.2 Hybrid Probabilistic Knowledge Base . . . . . . . . . . . . .  146
+  7.3.3 Application of LEXMED . . . . . . . . . . . . . . . . . . . . . . . . .  149
+  7.3.4 Function of LEXMED . . . . . . . . . . . . . . . . . . . . . . . . . . .  150
+  7.3.5 Risk Management Using the Cost Matrix . . . . . . . . . .  153
+  7.3.6 Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  155
+  7.3.7 Application Areas and Experiences . . . . . . . . . . . . . . .  157
+  7.4  Reasoning with Bayesian Networks . . . . . . . . . . . . . . . . . . . . .  158
+  7.4.1 Independent Variables . . . . . . . . . . . . . . . . . . . . . . . . .  158
+  7.4.2 Graphical Representation of Knowledge as a
+  Bayesian Network . . . . . . . . . . . . . . . . . . . . . . . . . . . .  160
+  7.4.3 Conditional Independence . . . . . . . . . . . . . . . . . . . . . .  160
+  7.4.4 Practical Application . . . . . . . . . . . . . . . . . . . . . . . . . .  162
+  7.4.5 Software for Bayesian Networks . . . . . . . . . . . . . . . . .  163
+  7.4.6 Development of Bayesian Networks . . . . . . . . . . . . . .  165
+  7.4.7 Semantics of Bayesian Networks . . . . . . . . . . . . . . . . .  168
+  7.5  Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  170
+  7.6  Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  171
 
 [PAGE 13]
-xii                                                                                                  Contents
+xii  Contents
 
-8     Machine Learning and Data Mining . . . . . . . . . . . . . . . . . . . . . . . . .                   175
-      8.1   Data Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      180
-      8.2   The Perceptron, a Linear Classiﬁer . . . . . . . . . . . . . . . . . . . . . .                 183
-            8.2.1 The Learning Rule . . . . . . . . . . . . . . . . . . . . . . . . . . . .                185
-            8.2.2 Optimization and Outlook . . . . . . . . . . . . . . . . . . . . . .                     188
-      8.3   The Nearest Neighbor Method . . . . . . . . . . . . . . . . . . . . . . . . .                  189
-            8.3.1 Two Classes, Many Classes, Approximation . . . . . . . .                                 193
-            8.3.2 Distance Is Relevant . . . . . . . . . . . . . . . . . . . . . . . . . .                 194
-            8.3.3 Computation Times . . . . . . . . . . . . . . . . . . . . . . . . . . .                  195
-            8.3.4 Summary and Outlook . . . . . . . . . . . . . . . . . . . . . . . . .                    196
-            8.3.5 Case-Based Reasoning . . . . . . . . . . . . . . . . . . . . . . . . .                   197
-      8.4   Decision Tree Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           198
-            8.4.1 A Simple Example. . . . . . . . . . . . . . . . . . . . . . . . . . . .                  199
-            8.4.2 Entropy as a Metric for Information Content . . . . . . . .                              200
-            8.4.3 Information Gain . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               203
-            8.4.4 Application of C4.5 . . . . . . . . . . . . . . . . . . . . . . . . . . .                205
-            8.4.5 Learning of Appendicitis Diagnosis . . . . . . . . . . . . . . .                         207
-            8.4.6 Continuous Attributes . . . . . . . . . . . . . . . . . . . . . . . . .                  210
-            8.4.7 Pruning—Cutting the Tree . . . . . . . . . . . . . . . . . . . . . .                     211
-            8.4.8 Missing Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               212
-            8.4.9 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            213
-      8.5   Cross-Validation and Overﬁtting . . . . . . . . . . . . . . . . . . . . . . . .                213
-      8.6   Learning of Bayesian Networks . . . . . . . . . . . . . . . . . . . . . . . .                  215
-            8.6.1 Learning the Network Structure . . . . . . . . . . . . . . . . . .                       215
-      8.7   The Naive Bayes Classiﬁer . . . . . . . . . . . . . . . . . . . . . . . . . . . .              218
-            8.7.1 Text Classiﬁcation with Naive Bayes . . . . . . . . . . . . .                            220
-      8.8   One-Class Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           222
-            8.8.1 Nearest Neighbor Data Description . . . . . . . . . . . . . . .                          223
-      8.9   Clustering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   224
-            8.9.1 Distance Metrics . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               225
-            8.9.2 k-Means and the EM Algorithm . . . . . . . . . . . . . . . . .                           226
-            8.9.3 Hierarchical Clustering . . . . . . . . . . . . . . . . . . . . . . . .                  228
-            8.9.4 How is the Number of Clusters Determined? . . . . . . .                                  230
-      8.10 Data Mining in Practice . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             233
-            8.10.1 The Data Mining Tool KNIME . . . . . . . . . . . . . . . . . .                          233
-      8.11 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       236
-      8.12 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   238
-9     Neural Networks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    245
-      9.1    From Biology to Simulation . . . . . . . . . . . . . . . . . . . . . . . . . . .              246
-             9.1.1 The Mathematical Model . . . . . . . . . . . . . . . . . . . . . . .                    247
-      9.2    Hopﬁeld Networks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          250
-
+8  Machine Learning and Data Mining . . . . . . . . . . . . . . . . . . . . . . . . .  175
+  8.1  Data Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  180
+  8.2  The Perceptron, a Linear Classiﬁer . . . . . . . . . . . . . . . . . . . . . .  183
+  8.2.1 The Learning Rule . . . . . . . . . . . . . . . . . . . . . . . . . . . .  185
+  8.2.2 Optimization and Outlook . . . . . . . . . . . . . . . . . . . . . .  188
+  8.3  The Nearest Neighbor Method . . . . . . . . . . . . . . . . . . . . . . . . .  189
+  8.3.1 Two Classes, Many Classes, Approximation . . . . . . . .  193
+  8.3.2 Distance Is Relevant . . . . . . . . . . . . . . . . . . . . . . . . . .  194
+  8.3.3 Computation Times . . . . . . . . . . . . . . . . . . . . . . . . . . .  195
+  8.3.4 Summary and Outlook . . . . . . . . . . . . . . . . . . . . . . . . .  196
+  8.3.5 Case-Based Reasoning . . . . . . . . . . . . . . . . . . . . . . . . .  197
+  8.4  Decision Tree Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  198
+  8.4.1 A Simple Example. . . . . . . . . . . . . . . . . . . . . . . . . . . .  199
+  8.4.2 Entropy as a Metric for Information Content . . . . . . . .  200
+  8.4.3 Information Gain . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  203
+  8.4.4 Application of C4.5 . . . . . . . . . . . . . . . . . . . . . . . . . . .  205
+  8.4.5 Learning of Appendicitis Diagnosis . . . . . . . . . . . . . . .  207
+  8.4.6 Continuous Attributes . . . . . . . . . . . . . . . . . . . . . . . . .  210
+  8.4.7 Pruning—Cutting the Tree . . . . . . . . . . . . . . . . . . . . . .  211
+  8.4.8 Missing Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  212
+  8.4.9 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  213
+  8.5  Cross-Validation and Overﬁtting . . . . . . . . . . . . . . . . . . . . . . . .  213
+  8.6  Learning of Bayesian Networks . . . . . . . . . . . . . . . . . . . . . . . .  215
+  8.6.1 Learning the Network Structure . . . . . . . . . . . . . . . . . .  215
+  8.7  The Naive Bayes Classiﬁer . . . . . . . . . . . . . . . . . . . . . . . . . . . .  218
+  8.7.1 Text Classiﬁcation with Naive Bayes . . . . . . . . . . . . .  220
+  8.8  One-Class Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  222
+  8.8.1 Nearest Neighbor Data Description . . . . . . . . . . . . . . .  223
+  8.9  Clustering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  224
+  8.9.1 Distance Metrics . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  225
+  8.9.2 k-Means and the EM Algorithm . . . . . . . . . . . . . . . . .  226
+  8.9.3 Hierarchical Clustering . . . . . . . . . . . . . . . . . . . . . . . .  228
+  8.9.4 How is the Number of Clusters Determined? . . . . . . .  230
+  8.10 Data Mining in Practice . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  233
+  8.10.1 The Data Mining Tool KNIME . . . . . . . . . . . . . . . . . .  233
+  8.11 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  236
+  8.12 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  238
+9  Neural Networks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  245
+  9.1  From Biology to Simulation . . . . . . . . . . . . . . . . . . . . . . . . . . .  246
+  9.1.1 The Mathematical Model . . . . . . . . . . . . . . . . . . . . . . .  247
+  9.2  Hopﬁeld Networks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  250
 
 [PAGE 14]
-Contents                                                                                                          xiii
+Contents  xiii
 
-                 9.2.1 Application to a Pattern Recognition Example . . . . . .                                  251
-                 9.2.2 Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          252
-                 9.2.3 Summary and Outlook . . . . . . . . . . . . . . . . . . . . . . . . .                     255
-      9.3        Neural Associative Memory . . . . . . . . . . . . . . . . . . . . . . . . . . .                 256
-                 9.3.1 Correlation Matrix Memory . . . . . . . . . . . . . . . . . . . . .                       257
-                 9.3.2 The Binary Hebb Rule. . . . . . . . . . . . . . . . . . . . . . . . .                     259
-                 9.3.3 A Spelling Correction Program . . . . . . . . . . . . . . . . . .                         261
-      9.4        Linear Networks with Minimal Errors . . . . . . . . . . . . . . . . . . .                       263
-                 9.4.1 Least Squares Method . . . . . . . . . . . . . . . . . . . . . . . . .                    264
-                 9.4.2 Application to the Appendicitis Data . . . . . . . . . . . . . .                          265
-                 9.4.3 The Delta Rule . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                266
-                 9.4.4 Comparison to the Perceptron . . . . . . . . . . . . . . . . . . .                        268
-      9.5        The Backpropagation Algorithm . . . . . . . . . . . . . . . . . . . . . . . .                   269
-                 9.5.1 NETtalk: A Network Learns to Speak . . . . . . . . . . . . .                              272
-                 9.5.2 Learning of Heuristics for Theorem Provers . . . . . . . .                                273
-                 9.5.3 Problems and Improvements . . . . . . . . . . . . . . . . . . . .                         274
-      9.6        Support Vector Machines . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               275
-      9.7        Deep Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         277
-                 9.7.1 Nature as Example. . . . . . . . . . . . . . . . . . . . . . . . . . . .                  278
-                 9.7.2 Stacked Denoising Autoencoder . . . . . . . . . . . . . . . . .                           279
-                 9.7.3 Other Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               280
-                 9.7.4 Systems and Implementations . . . . . . . . . . . . . . . . . . .                         281
-                 9.7.5 Applications of Deep Learning . . . . . . . . . . . . . . . . . .                         281
-      9.8        Creativity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    282
-      9.9        Applications of Neural Networks . . . . . . . . . . . . . . . . . . . . . . .                   284
-      9.10       Summary and Outlook . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               285
-      9.11       Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   286
-10 Reinforcement Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                  289
-   10.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               289
-   10.2 The Task . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             291
-   10.3 Uninformed Combinatorial Search . . . . . . . . . . . . . . . . . . . . . .                              293
-   10.4 Value Iteration and Dynamic Programming . . . . . . . . . . . . . . .                                    295
-   10.5 A Learning Walking Robot and Its Simulation . . . . . . . . . . . . .                                    298
-   10.6 Q-Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               300
-          10.6.1 Q-Learning in a Nondeterministic Environment . . . . . .                                        303
-   10.7 Exploration and Exploitation. . . . . . . . . . . . . . . . . . . . . . . . . . .                        304
-   10.8 Approximation, Generalization and Convergence . . . . . . . . . . .                                      305
-   10.9 Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               306
-   10.10 AlphaGo, the Breakthrough in Go . . . . . . . . . . . . . . . . . . . . . .                             306
-   10.11 Curse of Dimensionality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                     309
-   10.12 Summary and Outlook . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                       310
-   10.13 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           310
-
+  9.2.1 Application to a Pattern Recognition Example . . . . . .  251
+  9.2.2 Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  252
+  9.2.3 Summary and Outlook . . . . . . . . . . . . . . . . . . . . . . . . .  255
+  9.3  Neural Associative Memory . . . . . . . . . . . . . . . . . . . . . . . . . . .  256
+  9.3.1 Correlation Matrix Memory . . . . . . . . . . . . . . . . . . . . .  257
+  9.3.2 The Binary Hebb Rule. . . . . . . . . . . . . . . . . . . . . . . . .  259
+  9.3.3 A Spelling Correction Program . . . . . . . . . . . . . . . . . .  261
+  9.4  Linear Networks with Minimal Errors . . . . . . . . . . . . . . . . . . .  263
+  9.4.1 Least Squares Method . . . . . . . . . . . . . . . . . . . . . . . . .  264
+  9.4.2 Application to the Appendicitis Data . . . . . . . . . . . . . .  265
+  9.4.3 The Delta Rule . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  266
+  9.4.4 Comparison to the Perceptron . . . . . . . . . . . . . . . . . . .  268
+  9.5  The Backpropagation Algorithm . . . . . . . . . . . . . . . . . . . . . . . .  269
+  9.5.1 NETtalk: A Network Learns to Speak . . . . . . . . . . . . .  272
+  9.5.2 Learning of Heuristics for Theorem Provers . . . . . . . .  273
+  9.5.3 Problems and Improvements . . . . . . . . . . . . . . . . . . . .  274
+  9.6  Support Vector Machines . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  275
+  9.7  Deep Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  277
+  9.7.1 Nature as Example. . . . . . . . . . . . . . . . . . . . . . . . . . . .  278
+  9.7.2 Stacked Denoising Autoencoder . . . . . . . . . . . . . . . . .  279
+  9.7.3 Other Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  280
+  9.7.4 Systems and Implementations . . . . . . . . . . . . . . . . . . .  281
+  9.7.5 Applications of Deep Learning . . . . . . . . . . . . . . . . . .  281
+  9.8  Creativity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  282
+  9.9  Applications of Neural Networks . . . . . . . . . . . . . . . . . . . . . . .  284
+  9.10  Summary and Outlook . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  285
+  9.11  Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  286
+10 Reinforcement Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  289
+  10.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  289
+  10.2 The Task . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  291
+  10.3 Uninformed Combinatorial Search . . . . . . . . . . . . . . . . . . . . . .  293
+  10.4 Value Iteration and Dynamic Programming . . . . . . . . . . . . . . .  295
+  10.5 A Learning Walking Robot and Its Simulation . . . . . . . . . . . . .  298
+  10.6 Q-Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  300
+  10.6.1 Q-Learning in a Nondeterministic Environment . . . . . .  303
+  10.7 Exploration and Exploitation. . . . . . . . . . . . . . . . . . . . . . . . . . .  304
+  10.8 Approximation, Generalization and Convergence . . . . . . . . . . .  305
+  10.9 Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  306
+  10.10 AlphaGo, the Breakthrough in Go . . . . . . . . . . . . . . . . . . . . . .  306
+  10.11 Curse of Dimensionality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  309
+  10.12 Summary and Outlook . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  310
+  10.13 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  310
 
 [PAGE 15]
-xiv                                                                                                      Contents
+xiv  Contents
 
-11 Solutions for the Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               313
-   11.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             313
-   11.2 Propositional Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                314
-   11.3 First-Order Predicate Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . .                    316
-   11.4 Limitations of Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                 317
-   11.5 PROLOG . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               317
-   11.6 Search, Games and Problem Solving . . . . . . . . . . . . . . . . . . . .                              319
-   11.7 Reasoning with Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . .                       322
-   11.8 Machine Learning and Data Mining . . . . . . . . . . . . . . . . . . . . .                             329
-   11.9 Neural Networks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                335
-   11.10 Reinforcement Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                    337
+11 Solutions for the Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  313
+  11.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  313
+  11.2 Propositional Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  314
+  11.3 First-Order Predicate Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . .  316
+  11.4 Limitations of Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  317
+  11.5 PROLOG . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  317
+  11.6 Search, Games and Problem Solving . . . . . . . . . . . . . . . . . . . .  319
+  11.7 Reasoning with Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . .  322
+  11.8 Machine Learning and Data Mining . . . . . . . . . . . . . . . . . . . . .  329
+  11.9 Neural Networks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  335
+  11.10 Reinforcement Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  337
 References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 339
 Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 351
 
-
 [PAGE 16]
 Introduction
-                                                                                            1
+  1
 
 
-1.1    What Is Artificial Intelligence?
+1.1  What Is Artificial Intelligence?
 
 The term artiﬁcial intelligence stirs emotions. For one thing there is our fascination
 with intelligence, which seemingly imparts to us humans a special place among life
@@ -307,28 +300,28 @@ intelligence?” or “How does the brain work?”. All these questions are mean
 when trying to understand artiﬁcial intelligence. However, the central question for
 the engineer, especially for the computer scientist, is the question of the intelligent
 machine that behaves like a person, showing intelligent behavior.
-   The attribute artiﬁcial might awaken much different associations. It brings up
+  The attribute artiﬁcial might awaken much different associations. It brings up
 fears of intelligent cyborgs. It recalls images from science ﬁction novels. It raises
 the question of whether our highest good, the soul, is something we should try to
 understand, model, or even reconstruct.
-   With such different offhand interpretations, it becomes difﬁcult to deﬁne the term
+  With such different offhand interpretations, it becomes difﬁcul  o deﬁne the term
 artiﬁcial intelligence or AI simply and robustly. Nevertheless I would like to try,
 using examples and historical deﬁnitions, to characterize the ﬁeld of AI. In 1955,
-John McCarthy, one of the pioneers of AI, was the ﬁrst to deﬁne the term artiﬁcial
+John McCarthy, one of the pioneers of AI, was the ﬁrs  o deﬁne the term artiﬁcial
 intelligence, roughly as follows:
-   The goal of AI is to develop machines that behave as though they were intelligent.
+  The goal of AI is to develop machines that behave as though they were intelligent.
 
-   To test this deﬁnition, the reader might imagine the following scenario. Fifteen
+  To tes  his deﬁnition, the reader might imagine the following scenario. Fifteen
 or so small robotic vehicles are moving on an enclosed four by four meter square
 surface. One can observe various behavior patterns. Some vehicles form small
 groups with relatively little movement. Others move peacefully through the
 space and gracefully avoid any collision. Still others appear to follow a leader.
 Aggressive behaviors are also observable. Is what we are seeing intelligent
 behavior?
-   According to McCarthy’s deﬁnition the aforementioned robots can be described
-as intelligent. The psychologist Valentin Braitenberg has shown that this seemingly
+  According to McCarthy’s deﬁnition the aforementioned robots can be described
+as intelligent. The psychologist Valentin Braitenberg has shown tha  his seemingly
 
 
-© Springer International Publishing AG 2017                                             1
+© Springer International Publishing AG 2017  1
 W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
 in Computer Science, DOI 10.1007/978-3-319-58487-4_1

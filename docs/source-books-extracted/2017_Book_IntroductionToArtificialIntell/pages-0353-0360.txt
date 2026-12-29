@@ -1,368 +1,361 @@
 [PAGE 353]
-References                                                                                     343
+References  343
 
-[Hop82]      J.J. Hopﬁeld. Neural networks and physical systems with emergent collective
-             computational abilities. Proc. Natl. Acad. Sci. USA, 79:2554–2558, April 1982.
-             Wiederabdruck in [AR88] S. 460–464
-[HOT06]      G. Hinton, S. Osindero, Y. Teh, A fast learning algorithm for deep belief nets.
-             Neural computation 18(7), 1527–1554 (2006)
-[HT85]       J.J. Hopﬁeld and D.W. Tank. “Neural” computation of decisions in optimization
-             problems. Biological Cybernetics, 52(3):141–152, 1985. Springer
-[HTF09]      T. Hastie, R. Tibshirani, and J. Friedman. The Elements of Statistical Learning:
-             Data Mining, Inference, and Prediction. Springer, Berlin, 3rd. edition, 2009. Online
-             version: http://www-stat.stanford.edu/tibs/ElemStatLearn/
-[Hub14]      J. Huber. Monetäre Modernisierung, Zur Zukunft der Geldordnung: Vollgeld und
-             Monetative. Metropolis Verlag, 2014. http://www.monetative.de
-[HW95]       Daniel Heckerman, Michael P. Wellman, Bayesian Networks. Communications of
-             the ACM 38(3), 27–30 (1995)
-[Hüb03]      G. Hübner. Stochastik. Vieweg Verlag, 2003
-[Jay57]      E. T. Jaynes. Information Theory and Statistical Mechanics. Physical Review, 1957
-[Jay78]      E.T. Jaynes. Where do we stand on Maximum Entropy? In R.D. Rosenkrantz,
-             editor, Papers on Probability, Statistics and Statistical Physics, pages 210–314.
-             Kluwer Academic Publishers, 1978
-[Jay82a]     E.T. Jaynes. Concentration of distributions at entropy maxima. In Rosenkrantz,
-             editor, Papers on Probability, Statistics and statistical Physics. D. Reidel Publishing
-             Company, 1982
-[Jay82b]     E.T. Jaynes, On the Rationale of Maximum Entropy Methods. Proc. of the IEEE 70
-             (9), 939–952 (1982)
-[Jay89]      E.T. Jaynes. The Well-Posed Problem. In R.D. Rosenkrantz, editor, E.T. Jaynes:
-             Papers on Probability, Statistics and Statistical Physics, pages 133–148. Kluwer
-             Academic Publishers, 1989
-[Jay03]      E.T. Jaynes. Probability Theory: The Logic of Science. Cambridge University Press,
-             2003
-[Jen01]      F.V. Jensen. Bayesian networks and decision graphs. Springer-Verlag, 2001
-[Jor99]      Michael I. Jordan (ed.), Learning in graphical models (MIT Press, Cambridge, MA,
-             USA, 1999)
-[Kal01]      J.A. Kalman. Automated Reasoning with OTTER. Rinton Press, 2001. http://www-
-             unix.mcs.anl.gov/AR/otter/index.html
-[Kan89]      Th. Kane. Maximum entropy in nilsson’s probabilistic logic. In Proc. of the 11th
-             Intl. Joint Conf. on Artiﬁcial Intelligence (IJCAI-89), 1989
-[Kan93]      L.N. Kanal, On Pattern, Categories and Alternate Realities. Pattern Recognition
-             Letters 14, 241–255 (1993)
-[Kar15]      Andrej Karpathy. The unreasonable effectiveness of recurrent neural networks, Mai
-             2015. http://karpathy.github.io/2015/05/21/rnn-effectiveness/
-[Ken06]      M. Kennedy. Geld ohne Zinsen und Inflation. Ein Tauschmittel, das jedem dient.
-             Goldmann Verlag, München, 2006
-[KK92]       J.N. Kapur and H.K. Kesavan. Entropy Optimization Principles with Applications.
-             Academic Press, 1992
-[KLM96]      L.P. Kaelbling, M.L. Littman, and A.P. Moore. Reinforcement Learning: A Survey.
-             Journal of Artiﬁcial Intelligence Research, 4:237–285, 1996. http://www2.cs.cmu.
-             edu/afs/cs/project/jair/pub/volume4/kaelbling96a.pdf
-[KMK97]      H. Kimura, K. Miyazaki, and S. Kobayashi. Reinforcement Learning in POMDPs
-             with Function Approximation. In 14th International Conference on Machine
-             Learning, pages 152–160. Morgan Kaufmann Publishers, 1997. http://sysplan.nams.
-             kyushu-u.ac.jp/gen/papers/JavaDemoML97/robodemo.html
-[Koh72]      T. Kohonen. Correlation matrix memories. IEEE Transactions on Computers, C-21
-             (4):353–359, 1972. Reprint in [AR88] pp. 171–174
-
+[Hop82]  J.J. Hopﬁeld. Neural networks and physical systems with emergent collective
+  computational abilities. Proc. Natl. Acad. Sci. USA, 79:2554–2558, April 1982.
+  Wiederabdruck in [AR88] S. 460–464
+[HOT06]  G. Hinton, S. Osindero, Y. Teh, A fast learning algorithm for deep belief nets.
+  Neural computation 18(7), 1527–1554 (2006)
+[HT85]  J.J. Hopﬁeld and D.W. Tank. “Neural” computation of decisions in optimization
+  problems. Biological Cybernetics, 52(3):141–152, 1985. Springer
+[HTF09]  T. Hastie, R. Tibshirani, and J. Friedman. The Elements of Statistical Learning:
+  Data Mining, Inference, and Prediction. Springer, Berlin, 3rd. edition, 2009. Online
+  version: http://www-stat.stanford.edu/tibs/ElemStatLearn/
+[Hub14]  J. Huber. Monetäre Modernisierung, Zur Zukunft der Geldordnung: Vollgeld und
+  Monetative. Metropolis Verlag, 2014. http://www.monetative.de
+[HW95]  Daniel Heckerman, Michael P. Wellman, Bayesian Networks. Communications of
+  he ACM 38(3), 27–30 (1995)
+[Hüb03]  G. Hübner. Stochastik. Vieweg Verlag, 2003
+[Jay57]  E. T. Jaynes. Information Theory and Statistical Mechanics. Physical Review, 1957
+[Jay78]  E.T. Jaynes. Where do we stand on Maximum Entropy? In R.D. Rosenkrantz,
+  editor, Papers on Probability, Statistics and Statistical Physics, pages 210–314.
+  Kluwer Academic Publishers, 1978
+[Jay82a]  E.T. Jaynes. Concentration of distributions at entropy maxima. In Rosenkrantz,
+  editor, Papers on Probability, Statistics and statistical Physics. D. Reidel Publishing
+  Company, 1982
+[Jay82b]  E.T. Jaynes, On the Rationale of Maximum Entropy Methods. Proc. of the IEEE 70
+  (9), 939–952 (1982)
+[Jay89]  E.T. Jaynes. The Well-Posed Problem. In R.D. Rosenkrantz, editor, E.T. Jaynes:
+  Papers on Probability, Statistics and Statistical Physics, pages 133–148. Kluwer
+  Academic Publishers, 1989
+[Jay03]  E.T. Jaynes. Probability Theory: The Logic of Science. Cambridge University Press,
+  2003
+[Jen01]  F.V. Jensen. Bayesian networks and decision graphs. Springer-Verlag, 2001
+[Jor99]  Michael I. Jordan (ed.), Learning in graphical models (MIT Press, Cambridge, MA,
+  USA, 1999)
+[Kal01]  J.A. Kalman. Automated Reasoning with OTTER. Rinton Press, 2001. http://www-
+  unix.mcs.anl.gov/AR/otter/index.html
+[Kan89]  Th. Kane. Maximum entropy in nilsson’s probabilistic logic. In Proc. of the 11th
+  Intl. Joint Conf. on Artiﬁcial Intelligence (IJCAI-89), 1989
+[Kan93]  L.N. Kanal, On Pattern, Categories and Alternate Realities. Pattern Recognition
+  Letters 14, 241–255 (1993)
+[Kar15]  Andrej Karpathy. The unreasonable effectiveness of recurrent neural networks, Mai
+  2015. http://karpathy.github.io/2015/05/21/rnn-effectiveness/
+[Ken06]  M. Kennedy. Geld ohne Zinsen und Inflation. Ein Tauschmittel, das jedem dient.
+  Goldmann Verlag, München, 2006
+[KK92]  J.N. Kapur and H.K. Kesavan. Entropy Optimization Principles with Applications.
+  Academic Press, 1992
+[KLM96]  L.P. Kaelbling, M.L. Littman, and A.P. Moore. Reinforcement Learning: A Survey.
+  Journal of Artiﬁcial Intelligence Research, 4:237–285, 1996. http://www2.cs.cmu.
+  edu/afs/cs/project/jair/pub/volume4/kaelbling96a.pdf
+[KMK97]  H. Kimura, K. Miyazaki, and S. Kobayashi. Reinforcement Learning in POMDPs
+  with Function Approximation. In 14th International Conference on Machine
+  Learning, pages 152–160. Morgan Kaufmann Publishers, 1997. http://sysplan.nams.
+  kyushu-u.ac.jp/gen/papers/JavaDemoML97/robodemo.html
+[Koh72]  T. Kohonen. Correlation matrix memories. IEEE Transactions on Computers, C-21
+  (4):353–359, 1972. Reprint in [AR88] pp. 171–174
 
 [PAGE 354]
-344                                                                              References
+344  References
 
-[KR79]   R. Kowalski and A. Robert. Algorithmic = Logic + Control. Communications of the
-         ACM, 22(7):424–436, Juli 1979
+[KR79]  R. Kowalski and A. Robert. Algorithmic = Logic + Control. Communications of the
+  ACM, 22(7):424–436, Juli 1979
 [Kre06]  Ch. Kreitz, Formale methoden der künstlichen intelligenz. Künstliche Intelligenz 4,
-         22–28 (2006)
-[KS06]   L. Kocsis and C. Szepesvári. Bandit based monte-carlo planning. In European
-         Conference on Machine Learning(ECML) 2006, pages 282–293. Springer, 2006
+  22–28 (2006)
+[KS06]  L. Kocsis and C. Szepesvári. Bandit based monte-carlo planning. In European
+  Conference on Machine Learning(ECML) 2006, pages 282–293. Springer, 2006
 [Küm11]  R. Kümmel. The second law of economics: Energy, entropy, and the origins of
-         wealth. Springer Science & Business Media, 2011
+  wealth. Springer Science & Business Media, 2011
 [Lar00]  F.D. Laramée. Chess programming, part 1–6. http://www.gamedev.net/reference/
-         programming/features/chess1, 2000
+  programming/features/chess1, 2000
 [Lau96]  S.L. Lauritzen. Graphical Models. Oxford Science Publications, 1996
 [LBBH98] Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner. Gradient-based learning applied to
-         document recognition. Proceedings of the IEEE, 86(11):2278–2324, 1998.
-         MNIST-Daten: http://yann.lecun.com/exdb/mnist
+  document recognition. Proceedings of the IEEE, 86(11):2278–2324, 1998.
+  MNIST-Daten: http://yann.lecun.com/exdb/mnist
 [LBH15]  Y. LeCun, Y. Bengio, G. Hinton, Deep learning. Nature 521(7553), 436–444 (2015)
 [Le999]  Lexmed – a learning expert system for medical diagnosis. http://www.lexmed.de,
-         1999
+  1999
 [Let03]  R. Letz. Praktikum beweiser. http://www4.in.tum.de/letz/PRAKTIKUM/al-ss05.pdf,
-         2003
+  2003
 [Lif89]  V. Lifschitz. Benchmark problems for formal non-monotonic reasoning. In
-         Reinfrank et al, editor, Non-Monotonic Reasoning: 2nd International Workshop,
-         volume 346 of LNAI, pages 202–219. Springer, 1989
-[LM88]   Kai-Fu Lee, Sanjoy Mohajan, A Pattern Classiﬁcation Approach to Evaluation Func
-         tion Learning. Artiﬁcial Intelligence 36, 1–25 (1988)
+  Reinfrank et al, editor, Non-Monotonic Reasoning: 2nd International Workshop,
+  volume 346 of LNAI, pages 202–219. Springer, 1989
+[LM88]  Kai-Fu Lee, Sanjoy Mohajan, A Pattern Classiﬁcation Approach to Evaluation Func
+  ion Learning. Artiﬁcial Intelligence 36, 1–25 (1988)
 [Lov78]  D.W. Loveland. Automated Theorem Proving: a Logical Basis. North-Holland,
-         1978
-[LR02]   M. Lauer and M. Riedmiller. Generalisation in Reinforcement Learning and the Use
-         of Obse rvation-Based Learning. In Gabriella Kokai and Jens Zeidler, editors,
-         Proceedings of the FGML Workshop 2002, pages 100–107, 2002. http://amy.
-         informatik.uos.de/riedmiller/publications/lauer.riedml.fgml02.ps.gz
+  1978
+[LR02]  M. Lauer and M. Riedmiller. Generalisation in Reinforcement Learning and the Use
+  of Obse rvation-Based Learning. In Gabriella Kokai and Jens Zeidler, editors,
+  Proceedings of the FGML Workshop 2002, pages 100–107, 2002. http://amy.
+  informatik.uos.de/riedmiller/publications/lauer.riedml.fgml02.ps.gz
 [LSBB92] R. Letz, J. Schumann, S. Bayerl, and W. Bibel. SETHEO: A High-Performance
-         Theorem Prover. Journal of Automated Reasoning, 8(2):183–212, 1992. http://
-         www4.informatik.tu-muenchen.de/letz/setheo
-[MA94]   P.M. Murphy, D.W. Aha, UCI Repository of Machine Learning Databases
-         (University of California at Irvine, Department of Information and Computer
-         Science, 1994)
-[McC]    W. McCune. Automated deduction systems and groups. www-unix.mcs.anl.
-         gov/AR/others.html. see also http://www-formal.stanford.edu/clt/ARS/systems.
-         html
+  Theorem Prover. Journal of Automated Reasoning, 8(2):183–212, 1992. http://
+  www4.informatik.tu-muenchen.de/letz/setheo
+[MA94]  P.M. Murphy, D.W. Aha, UCI Repository of Machine Learning Databases
+  (University of California at Irvine, Department of Information and Computer
+  Science, 1994)
+[McC]  W. McCune. Automated deduction systems and groups. www-unix.mcs.anl.
+  gov/AR/others.html. see also http://www-formal.stanford.edu/clt/ARS/systems.
+  html
 [McD82]  J. McDermott, R1: A rule-based conﬁgurer of computer systems. Artiﬁcial
-         Intelligence 19, 39–88 (1982)
+  Intelligence 19, 39–88 (1982)
 [MDA15]  D. Maclaurin, D. Duvenaud, and R. Adams. Gradient-based hyperparameter
-         optimization through reversible learning. arXiv preprint arXiv:1502.03492, 2015
+  optimization through reversible learning. arXiv preprint arXiv:1502.03492, 2015
 [MDBM00] G. Melancon, I. Dutour, and G. Bousque-Melou. Random generation of dags for
-         graph drawing. Technical Report INS-R0005, Dutch Research Center for Mathe-
-         matical and Computer Science (CWI), 2000. http://ftp.cwi.nl/CWIreports/INS/INS-
-         R0005.pdf
+  graph drawing. Technical Report INS-R0005, Dutch Research Center for Mathe-
+  matical and Computer Science (CWI), 2000. http://ftp.cwi.nl/CWIreports/INS/INS-
+  R0005.pdf
 [Mit97]  T. Mitchell. Machine Learning. McGraw Hill, 1997. http://www-2.cs.cmu.edu/tom/
-         mlbook.html
+  mlbook.html
 [MMZM72] D.L. Meadows, D.H. Meadows, E. Zahn, and P. Milling. Die Grenzen des
-         Wachstums. Bericht des Club of Rome zur Lage der Menschheit. Dt. Verl. Deutsche
-         Verlagsanstalt, Stuttgart, 1972
-[MP69]   M. Minsky, S. Papert, Perceptrons (MIT Press, Cambridge, MA, 1969)
-
+  Wachstums. Bericht des Club of Rome zur Lage der Menschheit. Dt. Verl. Deutsche
+  Verlagsanstalt, Stuttgart, 1972
+[MP69]  M. Minsky, S. Papert, Perceptrons (MIT Press, Cambridge, MA, 1969)
 
 [PAGE 355]
-References                                                                                    345
+References  345
 
-[Nea90]      R.E. Neapolitan. Probabilistic Reasoning in Expert Systems. Wiley-Interscience.
-             John Wiley & Sons, Inc., 1990
-[New00]      M. Newborn. Automated Theorem Proving: Theory and Practice. Springer Verlag,
-             2000
-[Nil86]      N.J. Nilsson, Probabilistic Logic. Artiﬁcial Intelligence 28(1), 71–87 (1986)
-[Nil98]      N. Nilsson. Artiﬁcial Intelligence – A New Synthesis. Morgan Kaufmann, 1998
-[NPW02]      T. Nipkow, L.C. Paulson, and M. Wenzel. Isabelle/HOL — A Proof Assistant for
-             Higher-Order Logic, volume 2283 of LNCS. Springer, 2002. http://www.cl.cam.ac.
-             uk/Research/HVG/Isabelle
-[NS61]       A. Newell, H.A. Simon, Gps, a program that simulates human thought, in Lernende
-             Automaten, ed. by H. Billing (Oldenbourg, München, 1961), pp. 109–124
-[NSS83]      A. Newell, J. C. Shaw, and H. A. Simon. Empirical explorations with the logic
-             theory machine: A case study in heuristics. In J. Siekmann and G. Wrightson,
-             editors, Automation of Reasoning 1: Classical Papers on Computational Logic
-             1957-1966, pages 49–73. Springer, Berlin, Heidelberg, 1983. Erstpublikation: 1957
-[NWC+11]     Y. Netzer, T. Wang, A. Coates, A. Bissacco, B. Wu, and A. Ng. Reading digits in
-             natural images with unsupervised feature learning. In NIPS workshop on deep
-             learning and unsupervised feature learning, volume 2011, page 4, 2011.
-             SVHN-Daten:http://uﬂdl.stanford.edu/housenumbers
-[OFY+95]     C. Ohmann, C. Franke, Q. Yang, M. Margulies, M. Chan, van P.J. Elk, F.T. de
-             Dombal, and H.D. Röher. Diagnosescore für akute Appendizitis. Der Chirurg,
-             66:135–141, 1995
-[OMYL96]     C. Ohmann, V. Moustakis, Q. Yang, K. Lang, Evaluation of automatic knowledge
-             acquisition techniques in the diagnosis of acute abdominal pain. Art. Intelligence in
-             Medicine 8, 23–36 (1996)
-[OPB94]      C. Ohmann, C. Platen, G. Belenky, Computerunterstütze Diagnose bei akuten
-             Bauchschmerzen. Chirurg 63, 113–123 (1994)
-[OR04]       Oliver Obst and Markus Rollmann. SPARK – A Generic Simulator for Physical
-             Multiagent Simulations. In Gabriela Lindemann, Jörg Denzinger, Ingo J. Timm, and
-             Rainer Unland, editors, Multiagent System Technologies – Proceedings of the
-             MATES 2004, volume 3187, pages 243–257. Springer, September 2004
-[OYF95]      C. Ohmann, Q. Yang, C. Franke, Diagnostic scores for Acute Appendicitis. Eur.
-             J. Surg. 161, 273–281 (1995)
-[Pae16]      N. Paech, Befreiung vom Überfluss – Grundlagen einer Wirtschaft ohne Wachstum,
-             Fromm Forum, volume 20 (Erich Fromm Gesellschaft, Tübingen, 2016), pp. 70–76
-[Pal80]      G. Palm, On associative memory. Biological Cybernetics 36, 19–31 (1980)
-[Pal91]      G. Palm. Memory capacities of local rules for synaptic modiﬁcation. Concepts in
-             Neuroscience, 2(1):97–128, 1991. MPI Tübingen
-[Pea84]      J. Pearl, Heuristics (Addison-Wesley Publishing Company, Intelligent Search
-             Strategies for Computer Problem Solving, 1984)
-[Pea88]      J. Pearl, Probabilistic Reasoning in Intelligent Systems (Morgan Kaufmann,
-             Networks of Plausible Inference, 1988)
-[Pik14]      T. Piketty, Das Kapital im 21 (CH Beck Verlag, Jahrhundert, 2014)
-[PL05]       L. Panait, S. Luke, Cooperative multi-agent learning: The state of the art.
-             Autonomous Agents and Multi-Agent Systems 11(3), 387–434 (2005)
-[PS08]       J. Peters, S. Schaal, Reinforcement learning of motor skills with policy gradients.
-             Neural Networks 21(4), 682–697 (2008)
-[PS09]       George Pólya and S. Sloan. How to Solve It: A New Aspect of Mathematical
-             Method. Ishi Press, 2009
-[PV90]       J.B. Paris, A. Vencovska, A Note on the Inevitability of Maximum Entropy.
-             International Journal of Approximate Reasoning 3, 183–223 (1990)
-
+[Nea90]  R.E. Neapolitan. Probabilistic Reasoning in Expert Systems. Wiley-Interscience.
+  John Wiley & Sons, Inc., 1990
+[New00]  M. Newborn. Automated Theorem Proving: Theory and Practice. Springer Verlag,
+  2000
+[Nil86]  N.J. Nilsson, Probabilistic Logic. Artiﬁcial Intelligence 28(1), 71–87 (1986)
+[Nil98]  N. Nilsson. Artiﬁcial Intelligence – A New Synthesis. Morgan Kaufmann, 1998
+[NPW02]  T. Nipkow, L.C. Paulson, and M. Wenzel. Isabelle/HOL — A Proof Assistant for
+  Higher-Order Logic, volume 2283 of LNCS. Springer, 2002. http://www.cl.cam.ac.
+  uk/Research/HVG/Isabelle
+[NS61]  A. Newell, H.A. Simon, Gps, a program that simulates human thought, in Lernende
+  Automaten, ed. by H. Billing (Oldenbourg, München, 1961), pp. 109–124
+[NSS83]  A. Newell, J. C. Shaw, and H. A. Simon. Empirical explorations with the logic
+  heory machine: A case study in heuristics. In J. Siekmann and G. Wrightson,
+  editors, Automation of Reasoning 1: Classical Papers on Computational Logic
+  1957-1966, pages 49–73. Springer, Berlin, Heidelberg, 1983. Erstpublikation: 1957
+[NWC+11]  Y. Netzer, T. Wang, A. Coates, A. Bissacco, B. Wu, and A. Ng. Reading digits in
+  natural images with unsupervised feature learning. In NIPS workshop on deep
+  learning and unsupervised feature learning, volume 2011, page 4, 2011.
+  SVHN-Daten:http://uﬂdl.stanford.edu/housenumbers
+[OFY+95]  C. Ohmann, C. Franke, Q. Yang, M. Margulies, M. Chan, van P.J. Elk, F.T. de
+  Dombal, and H.D. Röher. Diagnosescore für akute Appendizitis. Der Chirurg,
+  66:135–141, 1995
+[OMYL96]  C. Ohmann, V. Moustakis, Q. Yang, K. Lang, Evaluation of automatic knowledge
+  acquisition techniques in the diagnosis of acute abdominal pain. Art. Intelligence in
+  Medicine 8, 23–36 (1996)
+[OPB94]  C. Ohmann, C. Platen, G. Belenky, Computerunterstütze Diagnose bei akuten
+  Bauchschmerzen. Chirurg 63, 113–123 (1994)
+[OR04]  Oliver Obst and Markus Rollmann. SPARK – A Generic Simulator for Physical
+  Multiagent Simulations. In Gabriela Lindemann, Jörg Denzinger, Ingo J. Timm, and
+  Rainer Unland, editors, Multiagent System Technologies – Proceedings of the
+  MATES 2004, volume 3187, pages 243–257. Springer, September 2004
+[OYF95]  C. Ohmann, Q. Yang, C. Franke, Diagnostic scores for Acute Appendicitis. Eur.
+  J. Surg. 161, 273–281 (1995)
+[Pae16]  N. Paech, Befreiung vom Überfluss – Grundlagen einer Wirtschaft ohne Wachstum,
+  Fromm Forum, volume 20 (Erich Fromm Gesellschaft, Tübingen, 2016), pp. 70–76
+[Pal80]  G. Palm, On associative memory. Biological Cybernetics 36, 19–31 (1980)
+[Pal91]  G. Palm. Memory capacities of local rules for synaptic modiﬁcation. Concepts in
+  Neuroscience, 2(1):97–128, 1991. MPI Tübingen
+[Pea84]  J. Pearl, Heuristics (Addison-Wesley Publishing Company, Intelligent Search
+  Strategies for Computer Problem Solving, 1984)
+[Pea88]  J. Pearl, Probabilistic Reasoning in Intelligent Systems (Morgan Kaufmann,
+  Networks of Plausible Inference, 1988)
+[Pik14]  T. Piketty, Das Kapital im 21 (CH Beck Verlag, Jahrhundert, 2014)
+[PL05]  L. Panait, S. Luke, Cooperative multi-agent learning: The state of the art.
+  Autonomous Agents and Multi-Agent Systems 11(3), 387–434 (2005)
+[PS08]  J. Peters, S. Schaal, Reinforcement learning of motor skills with policy gradients.
+  Neural Networks 21(4), 682–697 (2008)
+[PS09]  George Pólya and S. Sloan. How to Solve It: A New Aspect of Mathematical
+  Method. Ishi Press, 2009
+[PV90]  J.B. Paris, A. Vencovska, A Note on the Inevitability of Maximum Entropy.
+  International Journal of Approximate Reasoning 3, 183–223 (1990)
 
 [PAGE 356]
-346                                                                                References
+346  References
 
-[PVS03]    J. Peters, S. Vijayakumar, and S. Schaal. Reinforcement learning for humanoid
-           robotics. In Humanoids2003, Third IEEE-RAS International Conference on
-           Humanoid Robots, Karlsruhe, 2003
-[Qui]      J.R. Quinlan. C5.0. http://www.rulequest.com
-[Qui93]    J. Ross Quinlan. C4.5: Programs for Machine Learning. Morgan Kaufmann
-           Publishers, 1993. C4.5 Download: http://www.rulequest.com/Personal, C5.0
-           Bestellung: http://www.rulequest.com
-[Ran12]    J. Randers. 2052: A Global Forecast for the Next Forty Years. Chelsea Green
-           Publishing, 2012
-[Rau96]    W. Rautenberg. Einführung in die Mathematische Logik. Vieweg Verlag, 1996
-[RB93]     M. Riedmiller and H. Braun. A direct adaptive method for faster backpropagation
-           learning: The rprop algorithm. In Proceedings of the IEEE International Conference
-           on Neural Networks, pages 586–591, 1993
-[RDS+15]   O. Russakovsky, J. Deng, H. Su, J. Krause, S. Satheesh, S. Ma, Z. Huang, A.
-           Karpathy, A. Khosla, M. Bernstein et al., Imagenet large scale visual recognition
-           challenge. International Journal of Computer Vision 115(3), 211–252 (2015)
-[RGH+06]   M. Riedmiller, T. Gabel, R. Hafner, S. Lange, M. Lauer, Die Brainstormers:
-           Entwurfsprinzipien lernfähiger autonomer Roboter. Informatik-Spektrum 29(3),
-           175–190 (2006)
-[RHR86]    D.E. Rumelhart, G.E. Hinton, and Williams R.J. Learning Internal Representations
-           by Error Propagation. in [RM86], 1986
-[Ric83]    E. Rich. Artiﬁcial Intelligence. McGraw-Hill, 1983
-[Ric03]    M. Richter. Fallbasiertes schließen. In Görz et al. [GRS03], chapter 11, pages
-           407–430
-[RM86]     D. Rumelhart and J. McClelland. Parallel Distributed Processing, volume 1. MIT
-           Press, 1986
-[RM96]     W. Rödder and C.-H. Meyer. Coherent Knowledge Processing at Maximum
-           Entropy by SPIRIT. In KI-96 (German national conference on AI), Dresden, 1996
-[RMD07]    M. Riedmiller, M. Montemerlo, and H. Dahlkamp. Learning to drive a real car in 20
-           minutes. In FBIT '07: Proceedings of the 2007 Frontiers in the Convergence of
-           Bioscience and Information Technologies, pages 645–650, Washington, DC, USA,
-           2007. IEEE Computer Society
-[RMS92]    H. Ritter, T. Martinez, and K. Schulten. Neural computation and self-organizing
-           maps. Addison Wesley, 1992
-[RN10]     S. Russell and P. Norvig. Artiﬁcial Intelligence: A Modern Approach. Prentice Hall,
-           3rd edition, 2010. 1st edition 1995, http://aima.cs.berkeley.edu
-[Roba]     Robocup ofﬁcial site. http://www.robocup.org
-[Robb]     The robocup soccer simulator. http://sserver.sourceforge.net
-[Rob65]    J.A. Robinson, A machine-oriented logic based on the resolution principle. Journal
-           of the ACM 12(1), 23–41 (1965)
-[Rob77]    R. W. Robinson. Counting labeled acyclic digraphs. In F. Harary, editor, New
-           Directions in the Theory of Graphs, pages 28–43. Academic Press, 1977
-[Roj96]    R. Rojas. Neural Networks: a Systematic Introduction. Springer, 1996
-[Ros58]    F. Rosenblatt. The perceptron : a probabilistic model for information storage and
-           organization in the brain. Psychological Reviews, 65:386–408, 1958. Wiederab-
-           druck in [AR88], S. 92–114
-[Ros09]    S.M. Ross. Introduction to probability and statistics for engineers and scientists.
-           Academic Press, 2009
-[Rou87]    P.J. Rousseeuw, Silhouettes: a graphical aid to the interpretation and validation of
-           cluster analysis. Computational and Applied Mathematics 20, 53–65 (1987)
-[RW06]     C.E. Rasmussen and C.K.I. Williams. Gaussian Processes for Machine Learning.
-           Mit Press, 2006. Online version: http://www.gaussianprocess.org/gpml/chapters/
-
+[PVS03]  J. Peters, S. Vijayakumar, and S. Schaal. Reinforcement learning for humanoid
+  robotics. In Humanoids2003, Third IEEE-RAS International Conference on
+  Humanoid Robots, Karlsruhe, 2003
+[Qui]  J.R. Quinlan. C5.0. http://www.rulequest.com
+[Qui93]  J. Ross Quinlan. C4.5: Programs for Machine Learning. Morgan Kaufmann
+  Publishers, 1993. C4.5 Download: http://www.rulequest.com/Personal, C5.0
+  Bestellung: http://www.rulequest.com
+[Ran12]  J. Randers. 2052: A Global Forecast for the Next Forty Years. Chelsea Green
+  Publishing, 2012
+[Rau96]  W. Rautenberg. Einführung in die Mathematische Logik. Vieweg Verlag, 1996
+[RB93]  M. Riedmiller and H. Braun. A direct adaptive method for faster backpropagation
+  learning: The rprop algorithm. In Proceedings of the IEEE International Conference
+  on Neural Networks, pages 586–591, 1993
+[RDS+15]  O. Russakovsky, J. Deng, H. Su, J. Krause, S. Satheesh, S. Ma, Z. Huang, A.
+  Karpathy, A. Khosla, M. Bernstein et al., Imagenet large scale visual recognition
+  challenge. International Journal of Computer Vision 115(3), 211–252 (2015)
+[RGH+06]  M. Riedmiller, T. Gabel, R. Hafner, S. Lange, M. Lauer, Die Brainstormers:
+  Entwurfsprinzipien lernfähiger autonomer Roboter. Informatik-Spektrum 29(3),
+  175–190 (2006)
+[RHR86]  D.E. Rumelhart, G.E. Hinton, and Williams R.J. Learning Internal Representations
+  by Error Propagation. in [RM86], 1986
+[Ric83]  E. Rich. Artiﬁcial Intelligence. McGraw-Hill, 1983
+[Ric03]  M. Richter. Fallbasiertes schließen. In Görz et al. [GRS03], chapter 11, pages
+  407–430
+[RM86]  D. Rumelhart and J. McClelland. Parallel Distributed Processing, volume 1. MIT
+  Press, 1986
+[RM96]  W. Rödder and C.-H. Meyer. Coherent Knowledge Processing at Maximum
+  Entropy by SPIRIT. In KI-96 (German national conference on AI), Dresden, 1996
+[RMD07]  M. Riedmiller, M. Montemerlo, and H. Dahlkamp. Learning to drive a real car in 20
+  minutes. In FBIT '07: Proceedings of the 2007 Frontiers in the Convergence of
+  Bioscience and Information Technologies, pages 645–650, Washington, DC, USA,
+  2007. IEEE Computer Society
+[RMS92]  H. Ritter, T. Martinez, and K. Schulten. Neural computation and self-organizing
+  maps. Addison Wesley, 1992
+[RN10]  S. Russell and P. Norvig. Artiﬁcial Intelligence: A Modern Approach. Prentice Hall,
+  3rd edition, 2010. 1st edition 1995, http://aima.cs.berkeley.edu
+[Roba]  Robocup ofﬁcial site. http://www.robocup.org
+[Robb]  The robocup soccer simulator. http://sserver.sourceforge.net
+[Rob65]  J.A. Robinson, A machine-oriented logic based on the resolution principle. Journal
+  of the ACM 12(1), 23–41 (1965)
+[Rob77]  R. W. Robinson. Counting labeled acyclic digraphs. In F. Harary, editor, New
+  Directions in the Theory of Graphs, pages 28–43. Academic Press, 1977
+[Roj96]  R. Rojas. Neural Networks: a Systematic Introduction. Springer, 1996
+[Ros58]  F. Rosenblatt. The perceptron : a probabilistic model for information storage and
+  organization in the brain. Psychological Reviews, 65:386–408, 1958. Wiederab-
+  druck in [AR88], S. 92–114
+[Ros09]  S.M. Ross. Introduction to probability and statistics for engineers and scientists.
+  Academic Press, 2009
+[Rou87]  P.J. Rousseeuw, Silhouettes: a graphical aid to the interpretation and validation of
+  cluster analysis. Computational and Applied Mathematics 20, 53–65 (1987)
+[RW06]  C.E. Rasmussen and C.K.I. Williams. Gaussian Processes for Machine Learning.
+  Mit Press, 2006. Online version: http://www.gaussianprocess.org/gpml/chapters/
 
 [PAGE 357]
-References                                                                                   347
+References  347
 
-[SA94]       S. Schaal, C.G. Atkeson, Robot juggling: implementation of memory-based
-             learning. IEEE Control Systems Magazine 14(1), 57–71 (1994)
-[Sam59]      A.L. Samuel, Some Studies in Machine Learning Using the Game of Checkers. IBM
-             Journal 1(3), 210–229 (1959)
-[Sam67]      A.L. Samuel, Some Studies in Machine Learning Using the Game of Checkers. II.
-             IBM Journal 11(6), 601–617 (1967)
-[SB98]       R. Sutton and A. Barto. Reinforcement Learning. MIT Press, 1998. http://www.cs.
-             ualberta.ca/sutton/book/the-book.html
-[SB04]       J. Siekmann and Ch. Benzmüller. Omega: Computer supported mathematics. In KI
-             2004: Advances in Artiﬁcial Intelligence, LNAI 3238, pages 3–28. Springer Verlag,
-             2004. http://www.ags.uni-sb.de/omega
-[Sch96]      M. Schramm. Indifferenz, Unabhängigkeit und maximale Entropie: Eine
-             wahrscheinlichkeitstheoretische Semantik für Nicht-Monotones Schließen. Number
-             4 in Dissertationen zur Informatik. CS-Press, München, 1996
-[Sch01]      J. Schumann. Automated Theorem Proving in Software Engineering. Springer
-             Verlag, 2001
-[Sch02]      S. Schulz. E – A Brainiac Theorem Prover. Journal of AI Communications, 15
-             (2/3):111–126, 2002. http://www4.informatik.tu-muenchen.de/schulz/WORK/
-             eprover.html
-[Sch04]      A. Schwartz. SpamAssassin. O'Reilly, 2004. Spamassassin-Homepage: http://
-             spamassassin.apache.org
-[SE90]       Ch. Suttner and W. Ertel. Automatic Acquisition of Search Guiding Heuristics. In
-             10th Int. Conf. on Automated Deduction, pages 470–484. Springer-Verlag, LNAI
-             449, 1990
-[SE00]       M. Schramm and W. Ertel. Reasoning with Probabilities and Maximum Entropy:
-             The System PIT and its Application in LEXMED. In K. Inderfurth et al, editor,
-             Operations Research Proceeedings (SOR'99), pages 274–280. Springer Verlag,
-             2000
-[SE10]       M. Schneider and W. Ertel. Robot Learning by Demonstration with Local Gaussian
-             Process Regression. In Proceedings of the IEEE/RSJ International Conference on
-             Intelligent Robots and Systems (IROS'10), 2010
-[SEP16]      M. Schneider, W. Ertel, and G. Palm. Expected similarity estimation for large-scale
-             batch and streaming anomaly detection. Machine Learning, 2016. accepted
-[SET09]      T. Segaran, C. Evans, and J. Taylor. Programming the Semantic Web. O'Reilly,
-             2009
-[SG95]       M. Schramm and M. Greiner. Foundations: Indifference, Independence & Maxent.
-             In J. Skilling, editor, Maximum Entropy and Bayesian Methods in Science and
-             Engeneering (Proc. of the MaxEnt'94). Kluwer Academic Publishers, 1995
-[SHM+16]     D. Silver, A. Huang, C.J. Maddison, A. Guez, L. Sifre, G. van den Driessche,
-             J. Schrittwieser, I. Antonoglou, V. Panneershelvam, M. Lanctot et al., Mastering the
-             game of go with deep neural networks and tree search. Nature 529(7587), 484–489
-             (2016)
-[Sho76]      E.H. Shortliffe, Computer-based medical consultations (MYCIN. North-Holland,
-             New York, 1976)
-[Spe97]      Mysteries of the Mind. Speciel Issue. Scientiﬁc American Inc., 1997
-[Spe98]      Exploring Intelligence, volume 9 of Scientiﬁc American presents. Scientiﬁc
-             American Inc., 1998
-[SPR+16]     B. Staehle, S. Pﬁffner, B. Reiner, W. Ertel, B. Weber-Fiori, and M. Winter. Marvin,
-             ein Assistenzroboter für Menschen mit körperlicher Behinderung im praktischen
-             Einsatz. In M.A. Pfannstiel, S. Krammer, and W. Swoboda, editors, Digitalisierung
-             von Dienstleistungen im Gesundheitswesen. Springer Verlag, 2016. http://asrobe.hs-
-             weingarten.de
-
+[SA94]  S. Schaal, C.G. Atkeson, Robot juggling: implementation of memory-based
+  learning. IEEE Control Systems Magazine 14(1), 57–71 (1994)
+[Sam59]  A.L. Samuel, Some Studies in Machine Learning Using the Game of Checkers. IBM
+  Journal 1(3), 210–229 (1959)
+[Sam67]  A.L. Samuel, Some Studies in Machine Learning Using the Game of Checkers. II.
+  IBM Journal 11(6), 601–617 (1967)
+[SB98]  R. Sutton and A. Barto. Reinforcement Learning. MIT Press, 1998. http://www.cs.
+  ualberta.ca/sutton/book/the-book.html
+[SB04]  J. Siekmann and Ch. Benzmüller. Omega: Computer supported mathematics. In KI
+  2004: Advances in Artiﬁcial Intelligence, LNAI 3238, pages 3–28. Springer Verlag,
+  2004. http://www.ags.uni-sb.de/omega
+[Sch96]  M. Schramm. Indifferenz, Unabhängigkeit und maximale Entropie: Eine
+  wahrscheinlichkeitstheoretische Semantik für Nicht-Monotones Schließen. Number
+  4 in Dissertationen zur Informatik. CS-Press, München, 1996
+[Sch01]  J. Schumann. Automated Theorem Proving in Software Engineering. Springer
+  Verlag, 2001
+[Sch02]  S. Schulz. E – A Brainiac Theorem Prover. Journal of AI Communications, 15
+  (2/3):111–126, 2002. http://www4.informatik.tu-muenchen.de/schulz/WORK/
+  eprover.html
+[Sch04]  A. Schwartz. SpamAssassin. O'Reilly, 2004. Spamassassin-Homepage: http://
+  spamassassin.apache.org
+[SE90]  Ch. Suttner and W. Ertel. Automatic Acquisition of Search Guiding Heuristics. In
+  10th Int. Conf. on Automated Deduction, pages 470–484. Springer-Verlag, LNAI
+  449, 1990
+[SE00]  M. Schramm and W. Ertel. Reasoning with Probabilities and Maximum Entropy:
+  The System PIT and its Application in LEXMED. In K. Inderfurth et al, editor,
+  Operations Research Proceeedings (SOR'99), pages 274–280. Springer Verlag,
+  2000
+[SE10]  M. Schneider and W. Ertel. Robot Learning by Demonstration with Local Gaussian
+  Process Regression. In Proceedings of the IEEE/RSJ International Conference on
+  Intelligent Robots and Systems (IROS'10), 2010
+[SEP16]  M. Schneider, W. Ertel, and G. Palm. Expected similarity estimation for large-scale
+  batch and streaming anomaly detection. Machine Learning, 2016. accepted
+[SET09]  T. Segaran, C. Evans, and J. Taylor. Programming the Semantic Web. O'Reilly,
+  2009
+[SG95]  M. Schramm and M. Greiner. Foundations: Indifference, Independence & Maxent.
+  In J. Skilling, editor, Maximum Entropy and Bayesian Methods in Science and
+  Engeneering (Proc. of the MaxEnt'94). Kluwer Academic Publishers, 1995
+[SHM+16]  D. Silver, A. Huang, C.J. Maddison, A. Guez, L. Sifre, G. van den Driessche,
+  J. Schrittwieser, I. Antonoglou, V. Panneershelvam, M. Lanctot et al., Mastering the
+  game of go with deep neural networks and tree search. Nature 529(7587), 484–489
+  (2016)
+[Sho76]  E.H. Shortliffe, Computer-based medical consultations (MYCIN. North-Holland,
+  New York, 1976)
+[Spe97]  Mysteries of the Mind. Speciel Issue. Scientiﬁc American Inc., 1997
+[Spe98]  Exploring Intelligence, volume 9 of Scientiﬁc American presents. Scientiﬁc
+  American Inc., 1998
+[SPR+16]  B. Staehle, S. Pﬁffner, B. Reiner, W. Ertel, B. Weber-Fiori, and M. Winter. Marvin,
+  ein Assistenzroboter für Menschen mit körperlicher Behinderung im praktischen
+  Einsatz. In M.A. Pfannstiel, S. Krammer, and W. Swoboda, editors, Digitalisierung
+  von Dienstleistungen im Gesundheitswesen. Springer Verlag, 2016. http://asrobe.hs-
+  weingarten.de
 
 [PAGE 358]
-348                                                                                References
+348  References
 
-[SR86]     T.J. Sejnowski and C.R. Rosenberg. NETtalk: a parallel network that learns to read
-           aloud. Technical Report JHU/EECS-86/01, The John Hopkins University Electrical
-           Engineering and Computer Science Technical Report, 1986. Wiederabdruck in
-           [AR88] S. 661–672
-[SS02]     S. Schölkopf, A. Smola, Learning with Kernels: Support Vector Machines
-           (Optimization, and Beyond. MIT Press, Regularization, 2002)
-[SS06]     G. Sutcliffe and C. Suttner. The State of CASC. AI Communications, 19(1):35–48,
-           2006. CASC-Homepage: http://www.cs.miami.edu/tptp/CASC
-[SS16]     K. Schwab and R. Samans. The future of jobs – employment, skills and workforce
-           strategy for the fourth industrial revolution. World Economic Forum, http://reports.
-           weforum.org/future-of-jobs-2016, January 2016
-[SSK05]    P. Stone, R.S. Sutton, and G. Kuhlmann. Reinforcement Learning for
-           RoboCup-Soccer Keepaway. Adaptive Behavior, 2005. http://www.cs.utexas.edu/
-           pstone/Papers/bib2html-links/AB05.pdf
-[Ste07]    J. Stewart. Multivariable Calculus. Brooks Cole, 2007
-[SW76]     C.E. Shannon and W. Weaver. Mathematische Grundlagen der Informationsthe-
-           orie. Oldenbourg Verlag, 1976
-[SZ15]     K. Simonyan and A. Zisserman. Very deep convolutional networks for large-scale
-           image recognition. arXiv:1409.1556, 2015
-[Sze10]    C. Szepesvari. Algorithms for Reinforcement Learning. Morgan & Claypool
-           Publishers, 2010. draft available online: http://www.ualberta.ca/szepesva/RLBook.
-           html
-[Tax01]    D.M.J. Tax. One-class classiﬁcation. PhD thesis, Delft University of Technology,
-           2001
-[Ted08]    R. Tedrake. Learning control at intermediate reynolds numbers. In Workshop on:
-           Robotics Challenges for Machine Learning II, International Conference on
-           Intelligent Robots and Systems (IROS 2008), Nice, France, 2008
-[TEF09]    M. Tokic, W. Ertel, and J. Fessler. The crawler, a class room demonstrator for
-           reinforcement learning. In In Proceedings of the 22nd International Florida
-           Artiﬁcial Intelligence Research Society Conference (FLAIRS 09), Menlo Park,
-           California, 2009. AAAI Press
-[Tes95]    G. Tesauro. Temporal difference learning and td-gammon. Communications of the
-           ACM, 38(3), 1995. http://www.research.ibm.com/massive/tdl.html
-[Tok06]    M. Tokic. Entwicklung eines Lernfähigen Laufroboters. Diplomarbeit Hochschule
-           Ravensburg-Weingarten, 2006. Inklusive Simulationssoftware verfügbar auf http://
-           www.hs-weingarten.de/ertel/kibuch
-[Tur37]    A.M. Turing. On computable numbers, with an application to the Entschei-
-           dungsproblem. Proceedings of the London Mathemat. Society, 42(2), 1937
-[Tur50]    A.M. Turing, Computing Machinery and Intelligence. Mind 59, 433–460 (1950)
-[TZ16]     Y. Tian and Y. Zhu. Better computer go player with neural network and long-term
-           prediction. arXiv preprint arXiv:1511.06410, 2016
-[vA06]     L. v. Ahn. Games with a purpose. IEEE Computer Magazine, pages 96–98, Juni
-           2006. http://www.cs.cmu.edu/biglou/ieee-gwap.pdf
-[VLL+10]   P. Vincent, H. Larochelle, I. Lajoie, Y. Bengio, P. Manzagol, Stacked denoising
-           autoencoders: Learning useful representations in a deep network with a local
-           denoising criterion. J. Mach. Learn. Res. 11, 3371–3408 (2010)
-[VTBE15]   O. Vinyals, A. Toshev, S. Bengio, and D. Erhan. Show and tell: A neural image
-           caption generator. In Proceedings of the IEEE Conference on Computer Vision and
-           Pattern Recognition, pages 3156–3164, 2015
-[Wei66]    J. Weizenbaum, ELIZA–A Computer Program For the Study of Natural Language
-           Communication Between Man and Machine. Communications of the ACM 9(1),
-           36–45 (1966)
-
+[SR86]  T.J. Sejnowski and C.R. Rosenberg. NETtalk: a parallel network that learns to read
+  aloud. Technical Report JHU/EECS-86/01, The John Hopkins University Electrical
+  Engineering and Computer Science Technical Report, 1986. Wiederabdruck in
+  [AR88] S. 661–672
+[SS02]  S. Schölkopf, A. Smola, Learning with Kernels: Support Vector Machines
+  (Optimization, and Beyond. MIT Press, Regularization, 2002)
+[SS06]  G. Sutcliffe and C. Suttner. The State of CASC. AI Communications, 19(1):35–48,
+  2006. CASC-Homepage: http://www.cs.miami.edu/tptp/CASC
+[SS16]  K. Schwab and R. Samans. The future of jobs – employment, skills and workforce
+  strategy for the fourth industrial revolution. World Economic Forum, http://reports.
+  weforum.org/future-of-jobs-2016, January 2016
+[SSK05]  P. Stone, R.S. Sutton, and G. Kuhlmann. Reinforcement Learning for
+  RoboCup-Soccer Keepaway. Adaptive Behavior, 2005. http://www.cs.utexas.edu/
+  pstone/Papers/bib2html-links/AB05.pdf
+[Ste07]  J. Stewart. Multivariable Calculus. Brooks Cole, 2007
+[SW76]  C.E. Shannon and W. Weaver. Mathematische Grundlagen der Informationsthe-
+  orie. Oldenbourg Verlag, 1976
+[SZ15]  K. Simonyan and A. Zisserman. Very deep convolutional networks for large-scale
+  image recognition. arXiv:1409.1556, 2015
+[Sze10]  C. Szepesvari. Algorithms for Reinforcement Learning. Morgan & Claypool
+  Publishers, 2010. draft available online: http://www.ualberta.ca/szepesva/RLBook.
+  html
+[Tax01]  D.M.J. Tax. One-class classiﬁcation. PhD thesis, Delft University of Technology,
+  2001
+[Ted08]  R. Tedrake. Learning control at intermediate reynolds numbers. In Workshop on:
+  Robotics Challenges for Machine Learning II, International Conference on
+  Intelligent Robots and Systems (IROS 2008), Nice, France, 2008
+[TEF09]  M. Tokic, W. Ertel, and J. Fessler. The crawler, a class room demonstrator for
+  reinforcement learning. In In Proceedings of the 22nd International Florida
+  Artiﬁcial Intelligence Research Society Conference (FLAIRS 09), Menlo Park,
+  California, 2009. AAAI Press
+[Tes95]  G. Tesauro. Temporal difference learning and td-gammon. Communications of the
+  ACM, 38(3), 1995. http://www.research.ibm.com/massive/tdl.html
+[Tok06]  M. Tokic. Entwicklung eines Lernfähigen Laufroboters. Diplomarbeit Hochschule
+  Ravensburg-Weingarten, 2006. Inklusive Simulationssoftware verfügbar auf http://
+  www.hs-weingarten.de/ertel/kibuch
+[Tur37]  A.M. Turing. On computable numbers, with an application to the Entschei-
+  dungsproblem. Proceedings of the London Mathemat. Society, 42(2), 1937
+[Tur50]  A.M. Turing, Computing Machinery and Intelligence. Mind 59, 433–460 (1950)
+[TZ16]  Y. Tian and Y. Zhu. Better computer go player with neural network and long-term
+  prediction. arXiv preprint arXiv:1511.06410, 2016
+[vA06]  L. v. Ahn. Games with a purpose. IEEE Computer Magazine, pages 96–98, Juni
+  2006. http://www.cs.cmu.edu/biglou/ieee-gwap.pdf
+[VLL+10]  P. Vincent, H. Larochelle, I. Lajoie, Y. Bengio, P. Manzagol, Stacked denoising
+  autoencoders: Learning useful representations in a deep network with a local
+  denoising criterion. J. Mach. Learn. Res. 11, 3371–3408 (2010)
+[VTBE15]  O. Vinyals, A. Toshev, S. Bengio, and D. Erhan. Show and tell: A neural image
+  caption generator. In Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition, pages 3156–3164, 2015
+[Wei66]  J. Weizenbaum, ELIZA–A Computer Program For the Study of Natural Language
+  Communication Between Man and Machine. Communications of the ACM 9(1),
+  36–45 (1966)
 
 [PAGE 359]
-References                                                                              349
+References  349
 
-[WF01] I.    Witten and E. Frank. Data Mining. Hanser Verlag München, 2001. (DataMining
-             Java Library WEKA: http://www.cs.waikato.ac.nz/ml/weka)
-[Whi96]      J. Whittaker. Graphical models in applied multivariate statistics. Wiley, 1996
-[Wie]        U. Wiedemann. PhilLex, Lexikon der Philosophie. http://www.phillex.de/paradoxa.
-             htm
-[Wie04]      J. Wielemaker. SWI-Prolog 5.4. Universität Amsterdam, 2004. http://www.swi-
-             prolog.org
-[Wik13]      Wikipedia, the free enzyclopedia. http://en.wikipedia.org, 2013
-[Win]        P. Winston. Game demonstration. http://www.ai.mit.edu/courses/6.034f/gamepair.
-             html. Java Applet for Minimax- and Alpha-Beta-Search
-[Zdz05]      J. Zdziarski. Ending Spam. No Starch Press, 2005
-[Zel94]      A. Zell. Simulation Neuronaler Netze. Addison Wesley, 1994. Description of SNNS
-             and JNNS: http://www-ra.informatik.uni-tuebingen.de/SNNS
-[ZSR+99]     A. Zielke, H. Sitter, T.A. Rampp, E. Sch' afer, C. Hasse, W. Lorenz, and M.
-             Rothmund. Überprüfung eines diagnostischen Scoresystems (Ohmann-Score) für
-             die akute Appendizitis. Chirurg 70, 777–783 (1999)
-[ZW94]       W.C. Zimmerli, S. Wolf (eds.), Künstliche Intelligenz – Philosophische Probleme
-             (Philipp Reclam, Stuttgart, 1994)
-
+[WF01] I.  Witten and E. Frank. Data Mining. Hanser Verlag München, 2001. (DataMining
+  Java Library WEKA: http://www.cs.waikato.ac.nz/ml/weka)
+[Whi96]  J. Whittaker. Graphical models in applied multivariate statistics. Wiley, 1996
+[Wie]  U. Wiedemann. PhilLex, Lexikon der Philosophie. http://www.phillex.de/paradoxa.
+  htm
+[Wie04]  J. Wielemaker. SWI-Prolog 5.4. Universität Amsterdam, 2004. http://www.swi-
+  prolog.org
+[Wik13]  Wikipedia, the free enzyclopedia. http://en.wikipedia.org, 2013
+[Win]  P. Winston. Game demonstration. http://www.ai.mit.edu/courses/6.034f/gamepair.
+  html. Java Applet for Minimax- and Alpha-Beta-Search
+[Zdz05]  J. Zdziarski. Ending Spam. No Starch Press, 2005
+[Zel94]  A. Zell. Simulation Neuronaler Netze. Addison Wesley, 1994. Description of SNNS
+  and JNNS: http://www-ra.informatik.uni-tuebingen.de/SNNS
+[ZSR+99]  A. Zielke, H. Sitter, T.A. Rampp, E. Sch' afer, C. Hasse, W. Lorenz, and M.
+  Rothmund. Überprüfung eines diagnostischen Scoresystems (Ohmann-Score) für
+  die akute Appendizitis. Chirurg 70, 777–783 (1999)
+[ZW94]  W.C. Zimmerli, S. Wolf (eds.), Künstliche Intelligenz – Philosophische Probleme
+  (Philipp Reclam, Stuttgart, 1994)
 
 [PAGE 360]
 Index
@@ -370,47 +363,47 @@ Index
 
 
 
-A                                                 B
-A⋆-algorithm, 107, 273                            Backgammon, 306
-Action, 97, 98                                    Backpropagation, 279, 298, 322
-Activation function, 248, 258                        learning rule, 270
-Actuators, 17                                     Backtracking, 77, 99
-Adaptive Resonance Theory (ART), 286              Backward chaining, 35
-Admissible, 107, 109                              Batch learning, 217, 266
-Agent, 3, 17, 289, 290, 293, 296, 297, 300,       Bayes formula. See Bayes theorem
-           301, 303, 305                          Bayesian network, 6, 10, 72, 77, 127, 158, 160,
-   autonomous, 10                                            198
-   cost-based, 18                                    learning, 241
-   distributed, 10                                Bayes theorem, 134, 163
-   goal-based, 17                                 BDD. See Binary decision diagram
-   hardware, 17                                   Bellman
-   intelligent, 17                                   equation, 295
-   learning, 11, 18, 178                             principle, 295
-   reflex, 17                                     Bias unit, 187
-   software, 17                                   Bias variance tradeoff, 214
-   utility-based, 18                              Binary decision diagram, 37
-   with memory, 17                                Boltzmann machine, 256
-Agents, distributed, 18                           Brain science, 3
-Alarm-example, 159                                Braitenberg vehicle, 2, 10, 193
-Alpha-beta pruning, 115                           Branching factor, 91, 95
-AlphaGo, 7, 119, 121, 306, 308                       average, 92
-And branches, 79                                     effective, 95
-And-or tree, 79                                   Built-in predicate, 84
+A  B
+A⋆-algorithm, 107, 273  Backgammon, 306
+Action, 97, 98  Backpropagation, 279, 298, 322
+Activation function, 248, 258  learning rule, 270
+Actuators, 17  Backtracking, 77, 99
+Adaptive Resonance Theory (ART), 286  Backward chaining, 35
+Admissible, 107, 109  Batch learning, 217, 266
+Agent, 3, 17, 289, 290, 293, 296, 297, 300,  Bayes formula. See Bayes theorem
+  301, 303, 305  Bayesian network, 6, 10, 72, 77, 127, 158, 160,
+  autonomous, 10  198
+  cost-based, 18  learning, 241
+  distributed, 10  Bayes theorem, 134, 163
+  goal-based, 17  BDD. See Binary decision diagram
+  hardware, 17  Bellman
+  intelligent, 17  equation, 295
+  learning, 11, 18, 178  principle, 295
+  reflex, 17  Bias unit, 187
+  software, 17  Bias variance tradeoff, 214
+  utility-based, 18  Binary decision diagram, 37
+  with memory, 17  Boltzmann machine, 256
+Agents, distributed, 18  Brain science, 3
+Alarm-example, 159  Braitenberg vehicle, 2, 10, 193
+Alpha-beta pruning, 115  Branching factor, 91, 95
+AlphaGo, 7, 119, 121, 306, 308  average, 92
+And branches, 79  effective, 95
+And-or tree, 79  Built-in predicate, 84
 Appendicitis, 133, 145
-Approximation, 178, 193                           C
-A priori probability, 131, 135                    C4.5, 198, 216
-Artiﬁcial Intelligence (AI), 1                    Calculus, 28
-Associative memory, 256                              Gentzen, 49
-Attribute, 118, 199                                  natural reasoning, 49
-Auto-associative memory, 250, 257, 261               sequent, 49
-Autoencoder, 279                                  Cancer diagnosis, 134
-Automation, 12                                    Car, 14
-Automotive industry, 14                           CART, 198, 212
-Autonomous robots, 11                             CASC, 57
+Approximation, 178, 193  C
+A priori probability, 131, 135  C4.5, 198, 216
+Artiﬁcial Intelligence (AI), 1  Calculus, 28
+Associative memory, 256  Gentzen, 49
+Attribute, 118, 199  natural reasoning, 49
+Auto-associative memory, 250, 257, 261  sequent, 49
+Autoencoder, 279  Cancer diagnosis, 134
+Automation, 12  Car, 14
+Automotive industry, 14  CART, 198, 212
+Autonomous robots, 11  CASC, 57
 
 
 
 
-© Springer International Publishing AG 2017                                                  351
+© Springer International Publishing AG 2017  351
 W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
 in Computer Science, DOI 10.1007/978-3-319-58487-4

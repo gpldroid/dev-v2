@@ -1,20 +1,20 @@
 [PAGE 97]
-  Count <- 1
+Count <- 1
 
   repeat
   {
-      print(Count)
-      if (Count > 5)
-      {
-          break
-      }
-      Count <- Count + 1
+  print(Count)
+  if (Count > 5)
+  {
+  break
+  }
+  Count <- Count + 1
   }
 
 The example begins by creating a counter variable, Count. When using repeat,
 you must provide some means of ending the loop. The code then prints the current
 value of Count, determines whether Count is greater than 5, and then updates
-Count to the next value. This last step is essential or the loop will never end. Here
+Coun  o the next value. This last step is essential or the loop will never end. Here
 is the output from this example. The repeat loop always executes at least once.
 
   [1] 1
@@ -36,68 +36,66 @@ code block. Here is an example of the while loop in action:
 
   while (Count <= 6)
   {
-      print(Count)
-      Count <- Count + 1
+  print(Count)
+  Count <- Count + 1
   }
 
 This example has the same output as the repeat loop but uses less code. A while
 loop can perform tasks more efficiently than a repeat loop under the right condi-
-tions. However, you must account for the fact that the loop might not ever
+tions. However, you must account for the fac  ha  he loop might not ever
 execute.
 
 
-                                     CHAPTER 5 Coding in R Using RStudio         83
-
+  CHAPTER 5 Coding in R Using RStudio  83
 
 [PAGE 98]
-               Using the for loop
-               A for loop executes code a specific number of times. You usually use it to perform
-               tasks with structured data. For example, you may need to process the elements of
-               a vector individually. Here is an example of the for loop in action:
+Using the for loop
+  A for loop executes code a specific number of times. You usually use i  o perform
+  asks with structured data. For example, you may need to process the elements of
+  a vector individually. Here is an example of the for loop in action:
 
-                 MyStrings <- c("This", "is", "a", "string.")
+  MyStrings <- c("This", "is", "a", "string.")
 
-                 for (AString in MyStrings)
-                 {
-                     print(AString)
-                 }
+  for (AString in MyStrings)
+  {
+  print(AString)
+  }
 
-               In this case, the for loop places the values in the vector, MyStrings, into the
-               string, AString, one at a time. When you execute this example, you see the fol-
-               lowing output:
+  In this case, the for loop places the values in the vector, MyStrings, into the
+  string, AString, one at a time. When you execute this example, you see the fol-
+  lowing output:
 
-                 [1] "This"
-                 [1] "is"
-                 [1] "a"
-                 [1] "string."
-
-
-
-               Performing looped tasks without loops
-               In some cases, you can perform tasks with R that would normally require a loop in
-               other languages, but without actually using a loop. For example, say that you cre-
-               ate a vector:
-
-                 IntValues <- c(1, 4, 5, 9, 2)
-
-               The vector contains the integers shown in the list. However, now you need to turn
-               them into a decimal value by multiplying each value by 0.1. When working with
-               other languages, you need to create a loop, retrieve each value individually, per-
-               form the multiplication, and store the value in a new variable. When working with
-               R, you can simplify the task as shown here:
-
-                 DecValues <- IntValues * 0.1
-
-               Note that no loop is involved. You simply multiply the vector by 0.1. When you
-               display the values in DecValues, you see the following output:
-
-                 [1] 0.1 0.4 0.5 0.9 0.2
+  [1] "This"
+  [1] "is"
+  [1] "a"
+  [1] "string."
 
 
 
+  Performing looped tasks without loops
+  In some cases, you can perform tasks with R that would normally require a loop in
+  other languages, but without actually using a loop. For example, say that you cre-
+  ate a vector:
 
-84   PART 2 Preparing Your Learning Tools
+  IntValues <- c(1, 4, 5, 9, 2)
 
+  The vector contains the integers shown in the list. However, now you need to turn
+  hem into a decimal value by multiplying each value by 0.1. When working with
+  other languages, you need to create a loop, retrieve each value individually, per-
+  form the multiplication, and store the value in a new variable. When working with
+  R, you can simplify the task as shown here:
+
+  DecValues <- IntValues * 0.1
+
+  Note that no loop is involved. You simply multiply the vector by 0.1. When you
+  display the values in DecValues, you see the following output:
+
+  [1] 0.1 0.4 0.5 0.9 0.2
+
+
+
+
+84  PART 2 Preparing Your Learning Tools
 
 [PAGE 99]
 Working with functions
@@ -106,33 +104,33 @@ once. You can package the code and turn it into a black box, which is essentiall
 entity to which you provide inputs and expect certain outputs; however, you don’t
 have to worry about how it (the black box) works. Using a black box reduces pro-
 gram complexity. To create a function, you use the function() function, followed
-by a block of code you want to execute. A function can receive inputs through
+by a block of code you wan  o execute. A function can receive inputs through
 arguments and provide a return value based on the task it performs. The following
 code shows a basic function that accepts arguments and provides a return value:
 
   LessThan <- function(Value1, Value2)
-      {
-          if(Value1 < Value2)
-          {
-               result <- TRUE
-          }
-          else
-          {
-               result <- FALSE
-          }
-      }
+  {
+  if(Value1 < Value2)
+  {
+  result <- TRUE
+  }
+  else
+  {
+  result <- FALSE
+  }
+  }
 
 In this case, LessThan() requires two arguments as input. The function compares
-the first argument to the second argument. When the first argument is less than
+the first argumen  o the second argument. When the first argument is less than
 the second argument, the function returns TRUE; otherwise, it returns FALSE.
 Making a call, such as print(LessThan(1, 2)), outputs [1] TRUE.
 
-You might think that LessThan()works only with numbers. However, you can use
-it to compare all sorts of data. For example, when you call print(LessThan("G",
+You migh  hink that LessThan()works only with numbers. However, you can use
+i  o compare all sorts of data. For example, when you call print(LessThan("G",
 "H")), you get an output of [1] TRUE. However, if you reverse the two arguments,
 you get an output of [1] FALSE instead. You can compare dates and all sorts of
 other data types using this simple function. Of course, the real-world functions
-you create will be more complex, but this simple example gives you an idea of
+you create will be more complex, bu  his simple example gives you an idea of
 what’s possible and how you can potentially extend the functionality of functions
 you create.
 
@@ -147,116 +145,113 @@ the following syntax:
 
 
 
-                                    CHAPTER 5 Coding in R Using RStudio         85
-
+  CHAPTER 5 Coding in R Using RStudio  85
 
 [PAGE 100]
-               where
+where
 
 
-                »» x: Contains the input vector
-                »» trim: Determines the number of observations to drop from both ends of the
-                    sorted vector
+  »» x: Contains the input vector
+  »» trim: Determines the number of observations to drop from both ends of the
+  sorted vector
 
-                »» na.rm: Specifies whether to remove the missing values from the input vector
-               If you create a vector of samples, such as MySamples <- c(19, 4, 5, 7, 29, 19,
-               29, 13, 25, 19, 42), the output of mean(MySamples) is [1] 19.18182.
+  »» na.rm: Specifies whether to remove the missing values from the input vector
+  If you create a vector of samples, such as MySamples <- c(19, 4, 5, 7, 29, 19,
+  29, 13, 25, 19, 42), the output of mean(MySamples) is [1] 19.18182.
 
-               Finding the median is just as easy. In this case, you use the median() function that
-               has the following syntax:
+  Finding the median is just as easy. In this case, you use the median() function that
+  has the following syntax:
 
-                 median(x, na.rm=FALSE)
+  median(x, na.rm=FALSE)
 
-               Using the same vector of samples and calling median(MySamples) produces an
-               output of [1] 19.
+  Using the same vector of samples and calling median(MySamples) produces an
+  output of [1] 19.
 
-               R doesn’t provide a built-in function for finding mode. You must instead create a
-               function of your own design or use one of the external packages available on the
-               market. The external packages represent the least amount of work. To find mode,
-               you must install and use such an external package. The following code shows how
-               to find the mode using the modeest 2.1 package:
+  R doesn’t provide a built-in function for finding mode. You must instead create a
+  function of your own design or use one of the external packages available on the
+  market. The external packages represen  he least amount of work. To find mode,
+  you must install and use such an external package. The following code shows how
+  o find the mode using the modeest 2.1 package:
 
-                 install.packages("modeest")
-                 library(modeest)
+  install.packages("modeest")
+  library(modeest)
 
-                 MySamples <- c(19, 4, 5, 7, 29, 19, 29, 13, 25, 19, 42)
-                 mlv(MySamples, method = "mfv")
+  MySamples <- c(19, 4, 5, 7, 29, 19, 29, 13, 25, 19, 42)
+  mlv(MySamples, method = "mfv")
 
-               When you call install.packages(), you might see a warning message that R
-               can’t write the package information to the default directory. The install.­
-               packages() function then suggests creating a personal library, which is the route
-               you should take. The install.packages() function then asks you to choose a
-               mirror for downloading the package. Choose the mirror that is closest to your
-               location.
+  When you call install.packages(), you might see a warning message that R
+  can’t write the package information to the default directory. The install.­
+  packages() function then suggests creating a personal library, which is the route
+  you should take. The install.packages() function then asks you to choose a
+  mirror for downloading the package. Choose the mirror that is closes  o your
+  location.
 
-               Simply installing the package doesn’t let you use it. You must use the library()
-               function to read the package into memory.
+  Simply installing the package doesn’t let you use it. You must use the library()
+  function to read the package into memory.
 
-               The mlv() function provides an estimation of mode. The library provides forms of
-               mlv() for use in plotting and printing as well. To see all these other options, use
-               the library(help = "modeest") function call. In this case, mlv() uses the most
-               frequent value (mfv) method to calculate mode. The output from this example is
+  The mlv() function provides an estimation of mode. The library provides forms of
+  mlv() for use in plotting and printing as well. To see all these other options, use
+  he library(help = "modeest") function call. In this case, mlv() uses the most
+  frequent value (mfv) method to calculate mode. The output from this example is
 
 
-86   PART 2 Preparing Your Learning Tools
-
+86  PART 2 Preparing Your Learning Tools
 
 [PAGE 101]
-                        Mode (most likely value): 19
-                        Bickel's modal skewness: 0
-                        Call: mlv.default(x = MySamples, method = "mfv")
+Mode (most likely value): 19
+  Bickel's modal skewness: 0
+  Call: mlv.default(x = MySamples, method = "mfv")
 
 
-                      Charting your data
-                      R gives you access to all the typical charts and plots: pie, bar, box, histogram, line,
-                      and scatter. Add-on libraries provide you with even more options. Many of the
-                      examples in the book show graphic output, so this section is relatively short. In
-                      this case, you begin by creating a vector with sample data, MySamples <- c(19,
-                      4, 5, 7, 29, 19, 29, 13, 25, 19, 42). Calling barplot(MySamples) creates
-                      the output shown in Figure 5-1.
+  Charting your data
+  R gives you access to all the typical charts and plots: pie, bar, box, histogram, line,
+  and scatter. Add-on libraries provide you with even more options. Many of the
+  examples in the book show graphic output, so this section is relatively short. In
+  his case, you begin by creating a vector with sample data, MySamples <- c(19,
+  4, 5, 7, 29, 19, 29, 13, 25, 19, 42). Calling barplot(MySamples) creates
+  he output shown in Figure 5-1.
 
 
 
 
-      FIGURE 5-1:
+  FIGURE 5-1:
 A simple example
-    of a bar chart.
+  of a bar chart.
 
 
 
-                      Of course, this is the most basic output you can create. R provides you with a num-
-                      ber of methods for modifying the output and making it look the way you want it
-                      to look. The basic barplot() function syntax is as follows:
+  Of course, this is the most basic output you can create. R provides you with a num-
+  ber of methods for modifying the output and making it look the way you want it
+  o look. The basic barplot() function syntax is as follows:
 
-                        barplot(H,xlab,ylab,main, names.arg,col)
+  barplot(H,xlab,ylab,main, names.arg,col)
 
-                      where
+  where
 
 
-                       »» H: Supplies a vector or matrix containing numeric values used in the bar chart
-                       »» xlab: Defines a label for the x-axis
-                       »» ylab: Defines a label for the y-axis
-                       »» main: Specifies a title for the bar chart
-                       »» names.arg: Supplies a vector of names that appear under each bar
-                       »» col: Contains a list of colors to use to color the bars in the graph
-                                                            CHAPTER 5 Coding in R Using RStudio            87
-
+  »» H: Supplies a vector or matrix containing numeric values used in the bar chart
+  »» xlab: Defines a label for the x-axis
+  »» ylab: Defines a label for the y-axis
+  »» main: Specifies a title for the bar chart
+  »» names.arg: Supplies a vector of names that appear under each bar
+  »» col: Contains a list of colors to use to color the bars in the graph
+  CHAPTER 5 Coding in R Using RStudio  87
 
 [PAGE 102]
 
 
 [PAGE 103]
-                                         IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                         Determining which Python
-                                         distribution to use for machine
-                                         learning
+  Determining which Python
+  distribution to use for machine
+  learning
 
-                                         Performing a Linux, Mac OS X, and
-                                         Windows installation
+  Performing a Linux, Mac OS X, and
+  Windows installation
 
-                                         Obtaining the datasets and example
-                                         code
+  Obtaining the datasets and example
+  code
 
 
 
@@ -264,76 +259,75 @@ A simple example
 Chapter 6
 Installing a Python
 Distribution
-     B
-            efore you can do too much with Python or use it to solve machine learning
-            problems, you need a workable installation. In addition, you need access to
-            the datasets and code used for this book. Downloading the sample code
-     (found at www.dummies.com/extras/machinelearning) and installing it on your
-     system is the best way to get a good learning experience from the book. This
-     chapter helps you get your system set up so that you can easily follow the exam-
-     ples in the remainder of the book.
+  B
+  efore you can do too much with Python or use i  o solve machine learning
+  problems, you need a workable installation. In addition, you need access to
+  he datasets and code used for this book. Downloading the sample code
+  (found at www.dummies.com/extras/machinelearning) and installing it on your
+  system is the best way to get a good learning experience from the book. This
+  chapter helps you get your system set up so that you can easily follow the exam-
+  ples in the remainder of the book.
 
-     Using the downloadable source code doesn’t prevent you from typing the exam-
-     ples on your own, following them using a debugger, expanding them, or working
-     with the code in all sorts of ways. The downloadable source code is there to help
-     you get a good start with your machine learning and Python learning experience.
-     After you see how the code works when it’s correctly typed and configured, you
-     can try to create the examples on your own. If you make a mistake, you can com-
-     pare what you’ve typed with the downloadable source code and discover precisely
-     where the error exists. You can find the downloadable source for this chapter in
-     the ML4D; 06; Sample.ipynb and ML4D; 06; Dataset Load.ipynb files. (The
-     Introduction tells you where to download the source code for this book.)
-
-
+  Using the downloadable source code doesn’t prevent you from typing the exam-
+  ples on your own, following them using a debugger, expanding them, or working
+  with the code in all sorts of ways. The downloadable source code is there to help
+  you get a good start with your machine learning and Python learning experience.
+  After you see how the code works when it’s correctly typed and configured, you
+  can try to create the examples on your own. If you make a mistake, you can com-
+  pare what you’ve typed with the downloadable source code and discover precisely
+  where the error exists. You can find the downloadable source for this chapter in
+  he ML4D; 06; Sample.ipynb and ML4D; 06; Dataset Load.ipynb files. (The
+  Introduction tells you where to download the source code for this book.)
 
 
-                                  CHAPTER 6 Installing a Python Distribution       89
 
+
+  CHAPTER 6 Installing a Python Distribution  89
 
 [PAGE 104]
-              USING PYTHON 2.7.X FOR THIS BOOK
-               There are currently two parallel Python developments. Most books rely on the newest
-               version of a language for examples. Actually, however, two newest versions of Python
-               exist that you can use as of this writing: 2.7.11 and 3.5.1. Python is unique in that some
-               groups use one version and other groups use the other version. Because data scientists
-               and others who perform machine learning tasks mainly use the 2.7.x version of Python,
-               this book concentrates on that version. (Eventually, all development tasks will move to
-               the 3.x version of the product.) Using the 2.7.x version means that you’re better able to
-               work with other people who perform machine learning tasks when you complete this
-               book. If the book used the 3.5.x version instead, you might find it hard to understand
-               examples that you see in real-world applications.
+USING PYTHON 2.7.X FOR THIS BOOK
+  There are currently two parallel Python developments. Most books rely on the newest
+  version of a language for examples. Actually, however, two newest versions of Python
+  exis  hat you can use as of this writing: 2.7.11 and 3.5.1. Python is unique in that some
+  groups use one version and other groups use the other version. Because data scientists
+  and others who perform machine learning tasks mainly use the 2.7.x version of Python,
+  his book concentrates on that version. (Eventually, all developmen  asks will move to
+  he 3.x version of the product.) Using the 2.7.x version means that you’re better able to
+  work with other people who perform machine learning tasks when you complete this
+  book. If the book used the 3.5.x version instead, you might find it hard to understand
+  examples that you see in real-world applications.
 
-               If you truly want to use the 3.5.x version with this book, you can do so, but you need to
-               understand that the examples may not always work as written. For example, when using
-               the Python 2.7 print() function, you don’t absolutely need to include parentheses. The
-               Python 3.5 version of the same function raises an error unless you do use the parenthe-
-               ses. Even though it seems like a minor difference, it’s enough to cause confusion for
-               some people, and you need to keep it in mind as you work through the examples.
+  If you truly wan  o use the 3.5.x version with this book, you can do so, but you need to
+  understand tha  he examples may not always work as written. For example, when using
+  he Python 2.7 print() function, you don’t absolutely need to include parentheses. The
+  Python 3.5 version of the same function raises an error unless you do use the parenthe-
+  ses. Even though it seems like a minor difference, it’s enough to cause confusion for
+  some people, and you need to keep it in mind as you work through the examples.
 
-               Fortunately, you can find a number of online sites that document the version 2.7
-               and version 3.5 differences. One of the easiest sites to understand is nbviewer at
-               http://nbviewer.ipython.org/github/rasbt/python_reference/blob/
-               master/tutorials/key_differences_between_python_2_and_3.ipynb.
-               Another good place to look is Spartan Ideas at http://spartanideas.msu.
-               edu/2014/06/01/the-key-differences-between-python-2-7-x-and-
-               python-3-x-with-examples/. These sites will help you if you choose to use
-               ­version 3.5 with this book. However, the book supports only version 2.7, and you
-                use version 3.5 at your own risk. Make sure to keep an eye out for changes as
-                machine learning evolves on the book’s blog at http://blog.johnmuellerbooks.
-               com/category/technical/machine-learning-for-dummies/. The blog will
-                help you make any adjustments should they be needed to keep current.
+  Fortunately, you can find a number of online sites that documen  he version 2.7
+  and version 3.5 differences. One of the easiest sites to understand is nbviewer at
+  http://nbviewer.ipython.org/github/rasbt/python_reference/blob/
+  master/tutorials/key_differences_between_python_2_and_3.ipynb.
+  Another good place to look is Spartan Ideas at http://spartanideas.msu.
+  edu/2014/06/01/the-key-differences-between-python-2-7-x-and-
+  python-3-x-with-examples/. These sites will help you if you choose to use
+  ­version 3.5 with this book. However, the book supports only version 2.7, and you
+  use version 3.5 at your own risk. Make sure to keep an eye out for changes as
+  machine learning evolves on the book’s blog at http://blog.johnmuellerbooks.
+  com/category/technical/machine-learning-for-dummies/. The blog will
+  help you make any adjustments should they be needed to keep current.
 
 
 
 
 Choosing a Python Distribution with
 Machine Learning in Mind
-               It’s entirely possible to obtain a generic copy of Python and add all the required
-               machine learning libraries to it. The process can be difficult because you need to
-               ensure that you have all the required libraries in the correct versions to guarantee
-               success. In addition, you need to perform the configuration required to make sure
+  It’s entirely possible to obtain a generic copy of Python and add all the required
+  machine learning libraries to it. The process can be difficult because you need to
+  ensure that you have all the required libraries in the correct versions to guarantee
+  success. In addition, you need to perform the configuration required to make sure
 
 
 
 
-90   PART 2 Preparing Your Learning Tools
+90  PART 2 Preparing Your Learning Tools

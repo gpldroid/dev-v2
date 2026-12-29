@@ -1,71 +1,70 @@
 [PAGE 337]
-11.7   Reasoning with Uncertainty                                                   327
+11.7  Reasoning with Uncertainty  327
 
 
 (b)
-          PðAljBur Þ ¼ PðAljBur; Ear ÞPðEar Þ þ PðAljBur; :Ear ÞPð:Ear Þ
-                     ¼ 0:95  0:002 þ 0:94  0:998 ¼ 0:94002;
-          PðMjBur Þ ¼ PðM; Bur Þ=PðBur Þ ¼ ½PðM; Al; Bur Þ þ PðM; :Al; Bur Þ
-                      =PðBur Þ
-                      ¼ ½PðMjAlÞPðAljBur ÞPðBur Þ þ PðMj:AlÞPð:AljBur ÞPðBur Þ
-                        =PðBur Þ
-                      ¼ PðMjAlÞPðAljBur Þ þ PðMj:AlÞPð:AljBur Þ
-                      ¼ 0:7  0:94002 þ 0:01  0:05998 ¼ 0:659:
+  PðAljBur Þ ¼ PðAljBur; Ear ÞPðEar Þ þ PðAljBur; :Ear ÞPð:Ear Þ
+  ¼ 0:95  0:002 þ 0:94  0:998 ¼ 0:94002;
+  PðMjBur Þ ¼ PðM; Bur Þ=PðBur Þ ¼ ½PðM; Al; Bur Þ þ PðM; :Al; Bur Þ
+  =PðBur Þ
+  ¼ ½PðMjAlÞPðAljBur ÞPðBur Þ þ PðMj:AlÞPð:AljBur ÞPðBur Þ
+  =PðBur Þ
+  ¼ PðMjAlÞPðAljBur Þ þ PðMj:AlÞPð:AljBur Þ
+  ¼ 0:7  0:94002 þ 0:01  0:05998 ¼ 0:659:
 (c)
-                        PðMjBurÞPðBurÞ 0:659  0:001
-          PðBurjMÞ ¼                  ¼              ¼ 0:056:
-                            PðMÞ          0:0117
+  PðMjBurÞPðBurÞ 0:659  0:001
+  PðBurjMÞ ¼  ¼  ¼ 0:056:
+  PðMÞ  0:0117
 
 (d)
-                             P (Al, J, M)              P (Al, J, M)
-              P (Al|J, M) =                =
-                               P (J, M)       P (Al, J, M) + P (¬Al, J, M)
-                                     1                          1
-                           =      P (¬Al,J,M)
-                                              =       P (J|¬Al)P (M|¬Al)P (¬Al)
-                             1 + P (Al,J,M)      1 + P (J|Al)P (M|Al)P (Al)
-                                        1
-                           =                          = 0.761,
-                               1 + 0.05·0.01·0.9975
-                                    0.9·0.7·0.0025
-             P (J, M|Bur) = P (J, M|Al)P (Al|Bur) + P (J, M|¬Al)P (¬Al|Bur))
-                           = P (J|Al)P (M|Al)P (Al|Bur)
-                               + P (J|¬Al)P (M|¬Al)P (¬Al|Bur))
-                           = 0.9 · 0.7 · 0.94 + 0.05 · 0.01 · 0.06 = 0.5922,
-             P (Al|¬Bur) = P (Al|¬Bur, Ear)P (Ear) + P (Al|¬Bur, ¬Ear)P (¬Ear)
-                           = 0.29 · 0.002 + 0.001 · 0.998 = 0.00158,
-           P (J, M|¬Bur) = P (J, M|Al)P (Al|¬Bur) + P (J, M|¬Al)P (¬Al|¬Bur))
-                           = P (J|Al)P (M|Al)P (Al|¬Bur)
-                               + P (J|¬Al)P (M|¬Al)P (¬Al|¬Bur))
-                           = 0.9 · 0.7 · 0.00158 + 0.05 · 0.01 · 0.998 = 0.00149,
-                 P (J, M) = P (J, M|Bur)P (Bur) + P (J, M|¬Bur)P (¬Bur)
-                          = 0.5922 · 0.001 + 0.00149 · 0.999 = 0.00208,
-                            P (J, M|Bur)P (Bur)
-             P (Bur|J, M) =                      = 0.5922 · 0.001/0.00208 = 0.284.
-                                  P (J, M)
+  P (Al, J, M)  P (Al, J, M)
+  P (Al|J, M) =  =
+  P (J, M)  P (Al, J, M) + P (¬Al, J, M)
+  1  1
+  =  P (¬Al,J,M)
+  =  P (J|¬Al)P (M|¬Al)P (¬Al)
+  1 + P (Al,J,M)  1 + P (J|Al)P (M|Al)P (Al)
+  1
+  =  = 0.761,
+  1 + 0.05·0.01·0.9975
+  0.9·0.7·0.0025
+  P (J, M|Bur) = P (J, M|Al)P (Al|Bur) + P (J, M|¬Al)P (¬Al|Bur))
+  = P (J|Al)P (M|Al)P (Al|Bur)
+  + P (J|¬Al)P (M|¬Al)P (¬Al|Bur))
+  = 0.9 · 0.7 · 0.94 + 0.05 · 0.01 · 0.06 = 0.5922,
+  P (Al|¬Bur) = P (Al|¬Bur, Ear)P (Ear) + P (Al|¬Bur, ¬Ear)P (¬Ear)
+  = 0.29 · 0.002 + 0.001 · 0.998 = 0.00158,
+  P (J, M|¬Bur) = P (J, M|Al)P (Al|¬Bur) + P (J, M|¬Al)P (¬Al|¬Bur))
+  = P (J|Al)P (M|Al)P (Al|¬Bur)
+  + P (J|¬Al)P (M|¬Al)P (¬Al|¬Bur))
+  = 0.9 · 0.7 · 0.00158 + 0.05 · 0.01 · 0.998 = 0.00149,
+  P (J, M) = P (J, M|Bur)P (Bur) + P (J, M|¬Bur)P (¬Bur)
+  = 0.5922 · 0.001 + 0.00149 · 0.999 = 0.00208,
+  P (J, M|Bur)P (Bur)
+  P (Bur|J, M) =  = 0.5922 · 0.001/0.00208 = 0.284.
+  P (J, M)
 (e) P(J)P(M) = 0.052 ⋅ 0.0117 = 0.00061, but P(J, M) = 0.00208 (see above).
-    Therefore P(J)P(M) 6¼ P(J, M).
-
+  Therefore P(J)P(M) 6¼ P(J, M).
 
 [PAGE 338]
-328                                                             11   Solutions for the Exercises
+328  11  Solutions for the Exercises
 
 (f) See Sect. 7.4.5 on page 163.
-(g)     Mary                          (h) Only the CPT of            (i) Bur     P(Al)
-                             Alarm        the alarm node                 t       0.94
-                                          changes. All of                f       0.0016
-               Earthquake                 the other nodes
-                                          are independent of
-                                          earthquake      or
-        Burglary               John       independent     of
-                                          earthquake given
-      Other solutions are                 alarm.
-      possible due to the
-      counterproductive vari-
-      able order. Thus we
-      learn: Always use a
-      variable    order   that
-      respects causality!
+(g)  Mary  (h) Only the CPT of  (i) Bur  P(Al)
+  Alarm  he alarm node  0.94
+  changes. All of  f  0.0016
+  Earthquake  he other nodes
+  are independent of
+  earthquake  or
+  Burglary  John  independen  of
+  earthquake given
+  Other solutions are  alarm.
+  possible due to the
+  counterproductive vari-
+  able order. Thus we
+  learn: Always use a
+  variable  order  hat
+  respects causality!
 
 
 Exercise 7.12
@@ -77,10 +76,10 @@ conditional independence Li and Str given V cannot be shown here by calculation
 based on available data for P(Li|V, Str) and P(Li|V), rather it can only be asserted.)
 (d) For the given CPTs:
 
-               PðRjStr Þ ¼ PðRjStr; FlwÞPðFlwÞ þ PðRjStr; :FlwÞPð:FlwÞ
-                         ¼ 0:95  0:4 þ 0:7  0:6 ¼ 0:8;
-               PðVjStr Þ ¼ PðVjRÞPðRjStr Þ þ PðVj:RÞPð:RjStrÞ
-                            ¼ 0:04  0:8 þ 0:99  0:2 ¼ 0:23:
+  PðRjStr Þ ¼ PðRjStr; FlwÞPðFlwÞ þ PðRjStr; :FlwÞPð:FlwÞ
+  ¼ 0:95  0:4 þ 0:7  0:6 ¼ 0:8;
+  PðVjStr Þ ¼ PðVjRÞPðRjStr Þ þ PðVj:RÞPð:RjStrÞ
+  ¼ 0:04  0:8 þ 0:99  0:2 ¼ 0:23:
 
 
 Fig. 11.1 Bayesian network
@@ -88,77 +87,75 @@ for the bicycle light. The CPT
 for Li is given in the problem
 statement
 
-
 [PAGE 339]
-11.8   Machine Learning and Data Mining                                                       329
+11.8  Machine Learning and Data Mining  329
 
 
-11.8      Machine Learning and Data Mining
+11.8  Machine Learning and Data Mining
 
 Exercise 8.1
 (a) The agent is a function A, which maps the vector (t1, t2, t3, d1, d2, d3, f1, f2, f3)
-    consisting of three values each for temperature, pressure, and humidity to a
-    class value k 2 {sunny, cloudy, rainy}.
+  consisting of three values each for temperature, pressure, and humidity to a
+  class value k 2 {sunny, cloudy, rainy}.
 (b) The training data ﬁle consists of a line of the form
 
-                         ti1 ; ti2 ; ti3 ; di1 ; di2 ; di3 ; fi1 ; fi2 ; fi3 ; ki
+  i1 ; ti2 ; ti3 ; di1 ; di2 ; di3 ; fi1 ; fi2 ; fi3 ; ki
 
-       for every single training data item. The index i runs over all training data.
-       A concrete ﬁle could for example begin:
+  for every single training data item. The index i runs over all training data.
+  A concrete ﬁle could for example begin:
 
-       17,17,17,980,983,986,63,61,50,sunny
-       20,22,25,990,1014,1053,65,66,69,sunny
-       20,22,18,990,979,929,52,60,61,rainy
+  17,17,17,980,983,986,63,61,50,sunny
+  20,22,25,990,1014,1053,65,66,69,sunny
+  20,22,18,990,979,929,52,60,61,rainy
 
 
 
 Exercise 8.2 We can see the symmetry directly using the deﬁnition of correlation
 coefﬁcients, or of covariance. Swapping i and j does not change the value. For the
 diagonal elements we calculate
-                                                    p
-                                                         xi Þðx pi
-                                         PN
-                             rii             p¼1 ðx i                     xi Þ
-                     Kii ¼         ¼                      p
-                                                                                  ¼ 1:
-                                                               xi Þ2
-                                              PN
-                           si  si                p¼1 ðx i
+  p
+  xi Þðx pi
+  PN
+  rii  p¼1 ðx i  xi Þ
+  Kii ¼  ¼  p
+  ¼ 1:
+  xi Þ2
+  PN
+  si  si  p¼1 ðx i
 
 
 Exercise 8.3 The sequence of values for w is
 
-            ð1; 1Þ; ð2:2; 0:4Þ; ð1:8; 0:6Þ; ð1:4; 1:6Þ; ð2:6; 0:2Þ; ð2:2; 1:2Þ
+  ð1; 1Þ; ð2:2; 0:4Þ; ð1:8; 0:6Þ; ð1:4; 1:6Þ; ð2:6; 0:2Þ; ð2:2; 1:2Þ
 
 
 Exercise 8.4
-(a)                                         (b) Drawing a straight line in the graph yields:
+(a)  (b) Drawing a straight line in the graph yields:
 
-                                                                1:5x1 þ x2          15 [ 0:
+  1:5x1 þ x2  15 [ 0:
 
-                                                   After 442 iterations, the perceptron learn-
-                                                   ing algorithms with the start vector w =
-                                                   (1, 1 ,1) returns:
+  After 442 iterations, the perceptron learn-
+  ing algorithms with the start vector w =
+  (1, 1 ,1) returns:
 
-                                                                w ¼ ð11; 16; 129Þ:
+  w ¼ ð11; 16; 129Þ:
 
-                                                   This corresponds to: 0.69x1 + x2 − 8.06 > 0
-
+  This corresponds to: 0.69x1 + x2 − 8.06 > 0
 
 [PAGE 340]
-330                                                    11   Solutions for the Exercises
+330  11  Solutions for the Exercises
 
 Exercise 8.5
-               P
+  P
 (a) The vector x2M þ x points in an “average” direction of all positive points and
-    P
-       x2M x points in an “average” direction of all negative points. The difference
-    of these vectors points from the negative points toward the positive points.
-    The dividing line is then perpendicular to this difference vector.
+  P
+  x2M x points in an “average” direction of all negative points. The difference
+  of these vectors points from the negative points toward the positive points.
+  The dividing line is then perpendicular to this difference vector.
 (b) The point cloud of the positive and negative points
-    dominate during the calculation of w. The two
-    outliers hardly play a role here. For determining the
-    dividing line, however, they are important.
+  dominate during the calculation of w. The two
+  outliers hardly play a role here. For determining the
+  dividing line, however, they are important.
 
 
 
@@ -171,240 +168,236 @@ Exercise 8.6
 Exercise 8.7
 (a) Nearest neighbor is (8, 4), thus class 1.
 (b) k = 2: class undeﬁned since one instance of class 1 and one instance of class 2.
-    k = 3: decision 2:1 for class 0.
-    k = 5: decision 2:3 for class 1.
+  k = 3: decision 2:1 for class 0.
+  k = 5: decision 2:3 for class 1.
 
 Exercise 8.8
-(a) To be able to make general statements, we must assume that the points are
-    evenly distributed in the feature space, which means that the number of points
-    per area is overall approximately equal. Now we calculate the area Ad of a
-    narrow ring of width dd and distance d around the point x:
+(a) To be able to make general statements, we must assume tha  he points are
+  evenly distributed in the feature space, which means tha  he number of points
+  per area is overall approximately equal. Now we calculate the area Ad of a
+  narrow ring of width dd and distance d around the point x:
 
-        Ad ¼ pðd þ DdÞ2      pd2 ¼ pðd2 þ 2dDd þ Dd2 Þ      pd 2  2pdDd:
+  Ad ¼ pðd þ DdÞ2  pd2 ¼ pðd2 þ 2dDd þ Dd2 Þ  pd 2  2pdDd:
 
-    The total weight of all points in the ring of width Dd and distance d is thus
-    proportional to dwi = d/(1 + ad2)  1/(ad) for d ! ∞.
+  The total weight of all points in the ring of width Dd and distance d is thus
+  proportional to dwi = d/(1 + ad2)  1/(ad) for d ! ∞.
 (b) For this weighting, the total weight of all points in the ring of width Dd and
-    distance d would be proportional to dw0i ¼ d=d ¼ 1. Thus each ring of width
-    Dd would have the same weight, independent of its distance to point x. This
-    certainly does not make sense because the immediate surroundings are most
-    important for the approximation.
-
+  distance d would be proportional to dw0i ¼ d=d ¼ 1. Thus each ring of width
+  Dd would have the same weight, independent of its distance to point x. This
+  certainly does not make sense because the immediate surroundings are most
+  important for the approximation.
 
 [PAGE 341]
-11.8   Machine Learning and Data Mining                                                          331
+11.8  Machine Learning and Data Mining  331
 
 
 Exercise 8.10 limx!0 x log2 x ¼ limx!0 log2x
-                                        1=x ¼ limx!0
-                                                     1=ðx ln 2Þ          x
-                                                        1=x2 ¼ limx!0 ln 2 ¼ 0, where
+  1=x ¼ limx!0
+  1=ðx ln 2Þ  x
+  1=x2 ¼ limx!0 ln 2 ¼ 0, where
 for the second equation l’Hospital’s rule was used.
 
 
-Exercise 8.11 (a) 0        (b) 1         (c) 1.5       (d) 1.875      (e) 2.32       (f) 2
+Exercise 8.11 (a) 0  (b) 1  (c) 1.5  (d) 1.875  (e) 2.32  (f) 2
 
 
 Exercise 8.12
 (a) From log2x = ln x/ln 2, it follows that c = 1/ln 2  1.44.
 (b) Since both entropy functions only differ by a constant factor, the position of
-    the entropy maximum does not change. Extrema under constraints also
-    maintain the same position. Thus the factor c does not cause a problem
-    for the MaxEnt method. For learning of decision trees, the information
-    gains of various attributes are compared. Because here only the ordering
-    matters, but not the absolute value, the factor c does not cause a problem
-    here either.
+  he entropy maximum does not change. Extrema under constraints also
+  maintain the same position. Thus the factor c does not cause a problem
+  for the MaxEnt method. For learning of decision trees, the information
+  gains of various attributes are compared. Because here only the ordering
+  matters, but no  he absolute value, the factor c does not cause a problem
+  here either.
 
 
 Exercise 8.13
 (a) For the ﬁrst attribute we calculate
 
-                               9
-                               X jDx ¼i j 1
-         GðD; x1 Þ ¼ H ðDÞ                      H ðDx1 ¼i Þ
-                               i¼6
-                                         jD j
-                                                                                            
-                             1              1             3             3
-                  ¼1           H ðDx1 ¼6 Þ þ H ðDx1 ¼7 Þ þ H ðDx1 ¼8 Þ þ H ðDx1 ¼9 Þ
-                             8              8             8             8
-                                                         
-                                      3          3
-                  ¼1         0 þ 0 þ  0:918 þ  0:918 ¼ 0:311
-                                      8          8
-                                                                           x2 = 0: 0 (1/0)
-                                                                           x2 = 1: 0 (1/0)
-                                                                           x2 = 2:
-                                                                           | x1 = 6: 0 (0/0)
-G(D, x2) = 0.75, thus x2 is selected. For x2 = 0, 1, 3, 4,                 | x1 = 7: 0 (0/0)
-5, 6 the decision is clear. For x2 = 2, x1 is selected. The                | x1 = 8: 0 (1/0)
-tree then has the form                                                     | x1 = 9: 1 (1/0)
-                                                                           x2 = 3: 0 (1/0)
-                                                                           x2 = 4: 1 (1/0)
-                                                                           x2 = 5: 1 (1/0)
-                                                                           x2 = 6: 1 (1/0)
+  9
+  X jDx ¼i j 1
+  GðD; x1 Þ ¼ H ðDÞ  H ðDx1 ¼i Þ
+  i¼6
+  jD j
+    
+  1  1  3  3
+  ¼1  H ðDx1 ¼6 Þ þ H ðDx1 ¼7 Þ þ H ðDx1 ¼8 Þ þ H ðDx1 ¼9 Þ
+  8  8  8  8
+    
+  3  3
+  ¼1  0 þ 0 þ  0:918 þ  0:918 ¼ 0:311
+  8  8
+  x2 = 0: 0 (1/0)
+  x2 = 1: 0 (1/0)
+  x2 = 2:
+  | x1 = 6: 0 (0/0)
+G(D, x2) = 0.75, thus x2 is selected. For x2 = 0, 1, 3, 4,  | x1 = 7: 0 (0/0)
+5, 6 the decision is clear. For x2 = 2, x1 is selected. The  | x1 = 8: 0 (1/0)
+tree then has the form  | x1 = 9: 1 (1/0)
+  x2 = 3: 0 (1/0)
+  x2 = 4: 1 (1/0)
+  x2 = 5: 1 (1/0)
+  x2 = 6: 1 (1/0)
 
 (b) Information gain for the continuous attribute x2 as the root node:
 
-       Threshold H     0             1            2           3        4         5
-       G(D, x2  H)    0.138         0.311        0.189       0.549    0.311     0.138
-
+  Threshold H  0  1  2  3  4  5
+  G(D, x2  H)  0.138  0.311  0.189  0.549  0.311  0.138
 
 [PAGE 342]
-332                                                                        11   Solutions for the Exercises
+332  11  Solutions for the Exercises
 
-      Since G(D, x2  3) = 0.549 > 0.311 =
-      G(D, x1), x2  3 is selected. For                              Tree:
-      x2  3 the classiﬁcation is not unique. We                     x2 <= 3:
-      calculate        GðDx2  3 ; x1 Þ ¼ 0:322,       GðDx2  3 ;   | x1 = 6: 0 (1/0)
-      x2  0Þ ¼ 0:073,               GðDx2  3 ; x2  1Þ ¼ 0:17,     | x1 = 7: 0 (0/0)
-      GðDx2  3 ; x2  2Þ ¼ 0:073. Thus x1 is selected.              | x1 = 8: 0 (1/0)
-      For x1 = 9 the classiﬁcation is not unique.                    | x1 = 9:
-      Here the decision is clearly GðDðx2  3;x1 ¼9Þ ;               | | x2 <= 1: 0 (1/0)
-      x1 Þ ¼ 0, GðDðx2  3;x1 ¼9Þ ; x2  1Þ ¼ 1, x2  1 is           | | x2 > 1: 1 (1/0)
-      chosen, and the tree once again has 100%                       x2 > 3: 1 (3/0)
-      correctness.
+  Since G(D, x2  3) = 0.549 > 0.311 =
+  G(D, x1), x2  3 is selected. For  Tree:
+  x2  3 the classiﬁcation is not unique. We  x2 <= 3:
+  calculate  GðDx2  3 ; x1 Þ ¼ 0:322,  GðDx2  3 ;  | x1 = 6: 0 (1/0)
+  x2  0Þ ¼ 0:073,  GðDx2  3 ; x2  1Þ ¼ 0:17,  | x1 = 7: 0 (0/0)
+  GðDx2  3 ; x2  2Þ ¼ 0:073. Thus x1 is selected.  | x1 = 8: 0 (1/0)
+  For x1 = 9 the classiﬁcation is not unique.  | x1 = 9:
+  Here the decision is clearly GðDðx2  3;x1 ¼9Þ ;  | | x2 <= 1: 0 (1/0)
+  x1 Þ ¼ 0, GðDðx2  3;x1 ¼9Þ ; x2  1Þ ¼ 1, x2  1 is  | | x2 > 1: 1 (1/0)
+  chosen, and the tree once again has 100%  x2 > 3: 1 (3/0)
+  correctness.
 
 
 Exercise 8.14
 (a) 100% for the training data, 75% for the test data, 90% total correctness.
 (b) (A ^ ¬C) _ (¬A ^ B)
 (c)
-                    66.6% correctness for the training data
-                    100% correctness for the test data
-                    80% total correctness
+  66.6% correctness for the training data
+  100% correctness for the test data
+  80% total correctness
 
 Exercise 8.15
 (a) Equation (8.7) on page 203 for calculating the information gain of an attribute
-    A reads
-                                                               n
-                                                               X jDi j
-                          InfoGainðD; AÞ ¼ HðDÞ                            HðDi Þ;
-                                                               i¼1
-                                                                     jDj
+  A reads
+  n
+  X jDi j
+  InfoGainðD; AÞ ¼ HðDÞ  HðDi Þ;
+  i¼1
+  jDj
 
-      where n is the number of the values of the currently observed attribute. If the
-      attribute A is tested somewhere in the subtree as a successor of the value aj,
-      then only the value A = aj will occur in the dataset Dj and each of its sub-
-      sets D′. Thus D0 ¼ D0j and for all k 6¼ j, jD0k j ¼ 0 and we obtain
+  where n is the number of the values of the currently observed attribute. If the
+  attribute A is tested somewhere in the subtree as a successor of the value aj,
+  hen only the value A = aj will occur in the dataset Dj and each of its sub-
+  sets D′. Thus D0 ¼ D0j and for all k 6¼ j, jD0k j ¼ 0 and we obtain
 
-                                               n
-                                               X jD0 j                             jD0j j
-         InfoGain(D0 ,A) ¼ HðD0 Þ                      i
-                                                           HðD0i Þ ¼ HðD0j Þ              HðD0j Þ ¼ 0:
-                                               i¼1
-                                                     jD0 j                         jD0j j
+  n
+  X jD0 j  jD0j j
+  InfoGain(D0 ,A) ¼ HðD0 Þ  i
+  HðD0i Þ ¼ HðD0j Þ  HðD0j Þ ¼ 0:
+  i¼1
+  jD0 j  jD0j j
 
-      The repeated attribute thus has an information gain of zero, because of which it
-      is no longer used.
+  The repeated attribute thus has an information gain of zero, because of which it
+  is no longer used.
 (b) From every continuous attribute A a binary attribute A > HD,A is generated. If,
-    further down in the tree, the attribute A is discretized again with a different
-    threshold HD′,A, then the attribute A > HD′,A is different from A > HD,A. If it
-    then has a higher information gain than all other attributes, it will be used in
-    the tree. However, this also means that for multiple occurrences of a
-    continuous attribute, the thresholds must be different.
-
+  further down in the tree, the attribute A is discretized again with a different
+  hreshold HD′,A, then the attribute A > HD′,A is different from A > HD,A. If it
+  hen has a higher information gain than all other attributes, it will be used in
+  he tree. However, this also means that for multiple occurrences of a
+  continuous attribute, the thresholds must be different.
 
 [PAGE 343]
-11.8     Machine Learning and Data Mining                                                       333
+11.8  Machine Learning and Data Mining  333
 
 Exercise 8.16
-                                                  Sky          Bar         P(Prec = dry|Sky, Bar)
-(a)         P(Sky = clear) = 0.65
-                                                  Clear        Rising      0.85
-            P(Bar = rising) = 0.67
-                                                  Clear        Falling     0.44
-                                                  Cloudy       Falling     0.45
-                                                  Cloudy       Falling     0.2
+  Sky  Bar  P(Prec = dry|Sky, Bar)
+(a)  P(Sky = clear) = 0.65
+  Clear  Rising  0.85
+  P(Bar = rising) = 0.67
+  Clear  Falling  0.44
+  Cloudy  Falling  0.45
+  Cloudy  Falling  0.2
 
 
 (b) P(Sky = clear) = 0.65
-         Bar        P(Prec = dry|Bar)            Sky          P(Bar = rising|Sky)
-         Rising     0.73                         Clear        0.72
-         Falling    0.33                         Cloudy       0.57
+  Bar  P(Prec = dry|Bar)  Sky  P(Bar = rising|Sky)
+  Rising  0.73  Clear  0.72
+  Falling  0.33  Cloudy  0.57
 
 (c) The necessary CPTs for P(Prec|Sky, Bar) and P(Bar|Sky), as well as P(Sky) are
-    already known.
+  already known.
 (d) Pa = (0.37, 0.065, 0.095, 0.12, 0.11, 0.13, 0.023, 0.092)
-    Pb = (0.34, 0.13, 0.06, 0.12, 0.15, 0.054, 0.05, 0.1)
-    P = (0.4, 0.07, 0.08, 0.1, 0.09, 0.11, 0.03, 0.12) (original distribution)
-    Quadratic distance: dq (Pa, P) = 0.0029, dq (Pb, P) = 0.014
-    Kullback–Leibler dist.: dk (Pa, P) = 0.017, dk (Pb, P) = 0.09
-    Both distance metrics show that the network (a) approximates the distribution
-    better than network (b). This means that the assumption that Prec and Sky are
-    conditionally independent given Bar is less likely true than the assumption
-    that Sky and Bar are independent.
+  Pb = (0.34, 0.13, 0.06, 0.12, 0.15, 0.054, 0.05, 0.1)
+  P = (0.4, 0.07, 0.08, 0.1, 0.09, 0.11, 0.03, 0.12) (original distribution)
+  Quadratic distance: dq (Pa, P) = 0.0029, dq (Pb, P) = 0.014
+  Kullback–Leibler dist.: dk (Pa, P) = 0.017, dk (Pb, P) = 0.09
+  Both distance metrics show tha  he network (a) approximates the distribution
+  better than network (b). This means tha  he assumption that Prec and Sky are
+  conditionally independent given Bar is less likely true than the assumption
+  hat Sky and Bar are independent.
 (e) Pc = (0.4, 0.07, 0.08, 0.1, 0.09, 0.11, 0.03, 0.12). This distribution is exactly
-    equal to the original distribution P. This is not surprising because there are no
-    missing edges in the network. This means that no independencies were
-    assumed.
+  equal to the original distribution P. This is not surprising because there are no
+  missing edges in the network. This means that no independencies were
+  assumed.
 
 Exercise 8.17 We can immediately see that scores and perceptrons are equiva-
 lent by comparing their deﬁnitions. Now for the equivalence to naive Bayes:
-First we establish that P(K | S1, … , Sn) > 1/2 is equivalent to P(K | S1, … , Sn) >
+First we establish that P(K | S1, … , Sn) > 1/2 is equivalen  o P(K | S1, … , Sn) >
 P(¬K | S1, … , Sn) because P(¬K | S1, … , Sn) > 1 − P(K | S1, … , Sn). We are in fact
 dealing with a binary naive Bayes classiﬁer here.
-   We apply the logarithm to the naive Bayes formula
+  We apply the logarithm to the naive Bayes formula
 
-                                              PðS1 jKÞ      PðSn jKÞ  PðKÞ
-                     PðKjS1 ; . . .; Sn Þ ¼                                      ;
-                                                      PðS1 ; . . .; Sn Þ
+  PðS1 jKÞ      PðSn jKÞ  PðKÞ
+  PðKjS1 ; . . .; Sn Þ ¼  ;
+  PðS1 ; . . .; Sn Þ
 
 and obtain
 
-       log PðKjS1 ; . . .; Sn Þ ¼ log PðS1 jK Þ þ    þ log PðSn jK Þ þ log PðK Þ
-                                   log PðS1 ; . . .; Sn Þ:                                 ð11:18Þ
-
+  log PðKjS1 ; . . .; Sn Þ ¼ log PðS1 jK Þ þ    þ log PðSn jK Þ þ log PðK Þ
+  log PðS1 ; . . .; Sn Þ:  ð11:18Þ
 
 [PAGE 344]
-334                                                                        11      Solutions for the Exercises
+334  11  Solutions for the Exercises
 
-To obtain a score, we must interpret the variables S1, …, Sn as numeric variables
+To obtain a score, we must interpre  he variables S1, …, Sn as numeric variables
 with the values 1 and 0. We can easily see that
 
-      log PðSi jKÞ ¼ ðlog PðSi ¼ 1jKÞ                   log PðSi ¼ 0jKÞÞSi þ log PðSi ¼ 0jKÞ:
+  log PðSi jKÞ ¼ ðlog PðSi ¼ 1jKÞ  log PðSi ¼ 0jKÞÞSi þ log PðSi ¼ 0jKÞ:
 
 It follows that
-              n
-              X                       n
-                                      X
-                    log PðSi jK Þ ¼           ðlog PðSi ¼ 1jK Þ          log PðSi ¼ 0jK ÞÞSi
-              i¼1                       i¼1
-                                          n
-                                          X
-                                      þ             log PðSi ¼ 0jK Þ:
-                                              i¼1
+  n
+  X  n
+  X
+  log PðSi jK Þ ¼  ðlog PðSi ¼ 1jK Þ  log PðSi ¼ 0jK ÞÞSi
+  i¼1  i¼1
+  n
+  X
+  þ  log PðSi ¼ 0jK Þ:
+  i¼1
 
-                                                                                            Pn
-Now we deﬁne wi = log P(Si = 1|K) − log P(Si = 0|K) and c ¼                                     i¼1 log PðSi ¼
+  Pn
+Now we deﬁne wi = log P(Si = 1|K) − log P(Si = 0|K) and c ¼  i¼1 log PðSi ¼
 0jKÞ and simplify
-                                n
-                                X                            n
-                                                             X
-                                      log PðSi jKÞ ¼                wi Si þ c:
-                                i¼1                           i¼1
+  n
+  X  n
+  X
+  log PðSi jKÞ ¼  wi Si þ c:
+  i¼1  i¼1
 
 
 Substituted in (11.18) on page 333 we obtain
-                                        n
-                                        X
-          log PðKjS1 ; . . . ; Sn Þ ¼           wi Si þ c þ log PðKÞ             log PðS1 ; . . . ; Sn Þ:
-                                         i¼1
+  n
+  X
+  log PðKjS1 ; . . . ; Sn Þ ¼  wi Si þ c þ log PðKÞ  log PðS1 ; . . . ; Sn Þ:
+  i¼1
 
 
 For the decision K it must be the case, according to the deﬁnition of the Bayes
 classiﬁer, that logP(K|S1, … ,Sn) > log(1/2). Thus it must either be the case that
-                n
-                X
-                       wi Si þ c þ log PðKÞ             log PðS1 ; . . . ; Sn Þ [ logð1=2Þ
-                 i¼1
+  n
+  X
+  wi Si þ c þ log PðKÞ  log PðS1 ; . . . ; Sn Þ [ logð1=2Þ
+  i¼1
 
 
 or that
-                 n
-                 X
-                       wi Si [ log 1=2              c   log PðKÞ þ log PðS1 ; . . . ; Sn Þ;
-                 i¼1
+  n
+  X
+  wi Si [ log 1=2  c  log PðKÞ þ log PðS1 ; . . . ; Sn Þ;
+  i¼1
 
 
 with which we have deﬁned a score with the threshold H = log 1/2 − c − log P(K) +
@@ -413,7 +406,7 @@ transform any score into a Bayesian classiﬁer. With that, the equivalence has 
 shown.
 Exercise 8.18 Taking the logarithm of (8.10) on page 222 results in
 
-                                                                         l
-                                                                         X
-               log PðIjs1 ; . . . ; sn Þ ¼ log c þ log PðIÞ þ                  ni log Pðwi jIÞ:
-                                                                         i¼1
+  l
+  X
+  log PðIjs1 ; . . . ; sn Þ ¼ log c þ log PðIÞ þ  ni log Pðwi jIÞ:
+  i¼1

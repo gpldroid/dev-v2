@@ -1,210 +1,206 @@
 [PAGE 33]
-1.3. PROPERTIES OF DATA                                                        15
+1.3. PROPERTIES OF DATA  15
 
-1.3.2    Quantitative vs. Categorical Data
+1.3.2  Quantitative vs. Categorical Data
 Quantitative data consists of numerical values, like height and weight. Such data
 can be incorporated directly into algebraic formulas and mathematical models,
 or displayed in conventional graphs and charts.
-     By contrast, categorical data consists of labels describing the properties of
+  By contrast, categorical data consists of labels describing the properties of
 the objects under investigation, like gender, hair color, and occupation. This
 descriptive information can be every bit as precise and meaningful as numerical
 data, but it cannot be worked with using the same techniques.
-     Categorical data can usually be coded numerically. For example, gender
-might be represented as male = 0 or f emale = 1. But things get more com-
+  Categorical data can usually be coded numerically. For example, gender
+might be represented as male = 0 or f emale = 1. Bu  hings get more com-
 plicated when there are more than two characters per feature, especially when
 there is not an implicit order between them. We may be able to encode hair
 colors as numbers by assigning each shade a distinct value like gray hair = 0,
-red hair = 1, and blond hair = 2. However, we cannot really treat these val-
+red hair = 1, and blond hair = 2. However, we cannot really trea  hese val-
 ues as numbers, for anything other than simple identity testing. Does it make
-any sense to talk about the maximum or minimum hair color? What is the
+any sense to talk abou  he maximum or minimum hair color? What is the
 interpretation of my hair color minus your hair color?
-     Most of what we do in this book will revolve around numerical data. But
+  Most of what we do in this book will revolve around numerical data. But
 keep an eye out for categorical features, and methods that work for them. Clas-
 sification and clustering methods can be thought of as generating categorical
 labels from numerical data, and will be a primary focus in this book.
 
-1.3.3    Big Data vs. Little Data
+1.3.3  Big Data vs. Little Data
 Data science has become conflated in the public eye with big data, the analysis of
 massive data sets resulting from computer logs and sensor devices. In principle,
 having more data is always better than having less, because you can always
 throw some of it away by sampling to get a smaller set if necessary.
-    Big data is an exciting phenomenon, and we will discuss it in Chapter 12. But
+  Big data is an exciting phenomenon, and we will discuss it in Chapter 12. But
 in practice, there are difficulties in working with large data sets. Throughout
 this book we will look at algorithms and best practices for analyzing data. In
 general, things get harder once the volume gets too large. The challenges of big
 data include:
 
-   • The analysis cycle time slows as data size grows: Computational opera-
-     tions on data sets take longer as their volume increases. Small spreadsheets
-     provide instantaneous response, allowing you to experiment and play what
-     if? But large spreadsheets can be slow and clumsy to work with, and
-     massive-enough data sets might take hours or days to get answers from.
-     Clever algorithms can permit amazing things to be done with big data,
-     but staying small generally leads to faster analysis and exploration.
-   • Large data sets are complex to visualize: Plots with millions of points on
-     them are impossible to display on computer screens or printed images, let
-     alone conceptually understand. How can we ever hope to really understand
-     something we cannot see?
-
+  • The analysis cycle time slows as data size grows: Computational opera-
+  ions on data sets take longer as their volume increases. Small spreadsheets
+  provide instantaneous response, allowing you to experiment and play what
+  if? But large spreadsheets can be slow and clumsy to work with, and
+  massive-enough data sets migh  ake hours or days to get answers from.
+  Clever algorithms can permit amazing things to be done with big data,
+  but staying small generally leads to faster analysis and exploration.
+  • Large data sets are complex to visualize: Plots with millions of points on
+  hem are impossible to display on computer screens or printed images, let
+  alone conceptually understand. How can we ever hope to really understand
+  something we cannot see?
 
 [PAGE 34]
-16                                  CHAPTER 1. WHAT IS DATA SCIENCE?
+16  CHAPTER 1. WHAT IS DATA SCIENCE?
 
-     • Simple models do not require massive data to fit or evaluate: A typical
-       data science task might be to make a decision (say, whether I should offer
-       this fellow life insurance?) on the basis of a small number of variables:
-       say age, gender, height, weight, and the presence or absence of existing
-       medical conditions.
-       If I have this data on 1 million people with their associated life outcomes, I
-       should be able to build a good general model of coverage risk. It probably
-       wouldn’t help me build a substantially better model if I had this data
-       on hundreds of millions of people. The decision criteria on only a few
-       variables (like age and martial status) cannot be too complex, and should
-       be robust over a large number of applicants. Any observation that is so
-       subtle it requires massive data to tease out will prove irrelevant to a large
-       business which is based on volume.
+  • Simple models do not require massive data to fit or evaluate: A typical
+  data science task might be to make a decision (say, whether I should offer
+  his fellow life insurance?) on the basis of a small number of variables:
+  say age, gender, height, weight, and the presence or absence of existing
+  medical conditions.
+  If I have this data on 1 million people with their associated life outcomes, I
+  should be able to build a good general model of coverage risk. It probably
+  wouldn’t help me build a substantially better model if I had this data
+  on hundreds of millions of people. The decision criteria on only a few
+  variables (like age and martial status) cannot be too complex, and should
+  be robust over a large number of applicants. Any observation that is so
+  subtle it requires massive data to tease out will prove irrelevan  o a large
+  business which is based on volume.
 
-    Big data is sometimes called bad data. It is often gathered as the by-product
+  Big data is sometimes called bad data. It is often gathered as the by-product
 of a given system or procedure, instead of being purposefully collected to answer
 your question at hand. The result is that we might have to go to heroic efforts
 to make sense of something just because we have it.
-    Consider the problem of getting a pulse on voter preferences among presi-
+  Consider the problem of getting a pulse on voter preferences among presi-
 dential candidates. The big data approach might analyze massive Twitter or
 Facebook feeds, interpreting clues to their opinions in the text. The small data
 approach might be to conduct a poll, asking a few hundred people this specific
 question and tabulating the results. Which procedure do you think will prove
-more accurate? The right data set is the one most directly relevant to the tasks
+more accurate? The right data set is the one most directly relevan  o the tasks
 at hand, not necessarily the biggest one.
 
  Take-Home Lesson: Do not blindly aspire to analyze large data sets. Seek the
- right data to answer a given question, not necessarily the biggest thing you can
+ right data to answer a given question, not necessarily the bigges  hing you can
  get your hands on.
 
 
 
-1.4       Classification and Regression
+1.4  Classification and Regression
 Two types of problems arise repeatedly in traditional data science and pattern
 recognition applications, the challenges of classification and regression. As this
 book has developed, I have pushed discussions of the algorithmic approaches
 to solving these problems toward the later chapters, so they can benefit from a
 solid understanding of core material in data munging, statistics, visualization,
 and mathematical modeling.
-    Still, I will mention issues related to classification and regression as they
+  Still, I will mention issues related to classification and regression as they
 arise, so it makes sense to pause here for a quick introduction to these problems,
 to help you recognize them when you see them.
 
-     • Classification: Often we seek to assign a label to an item from a discrete
-       set of possibilities. Such problems as predicting the winner of a particular
-
+  • Classification: Often we seek to assign a label to an item from a discrete
+  set of possibilities. Such problems as predicting the winner of a particular
 
 [PAGE 35]
-1.5. DATA SCIENCE TELEVISION: THE QUANT SHOP                                    17
+1.5. DATA SCIENCE TELEVISION: THE QUANT SHOP  17
 
-      sporting contest (team A or team B?) or deciding the genre of a given
-      movie (comedy, drama, or animation?) are classification problems, since
-      each entail selecting a label from the possible choices.
+  sporting contest (team A or team B?) or deciding the genre of a given
+  movie (comedy, drama, or animation?) are classification problems, since
+  each entail selecting a label from the possible choices.
 
-   • Regression: Another common task is to forecast a given numerical quan-
-     tity. Predicting a person’s weight or how much snow we will get this year
-     is a regression problem, where we forecast the future value of a numerical
-     function in terms of previous values and other relevant features.
+  • Regression: Another common task is to forecast a given numerical quan-
+  ity. Predicting a person’s weight or how much snow we will ge  his year
+  is a regression problem, where we forecas  he future value of a numerical
+  function in terms of previous values and other relevant features.
 
-    Perhaps the best way to see the intended distinction is to look at a variety
+  Perhaps the best way to see the intended distinction is to look at a variety
 of data science problems and label (classify) them as regression or classification.
 Different algorithmic methods are used to solve these two types of problems,
 although the same questions can often be approached in either way:
 
-   • Will the price of a particular stock be higher or lower tomorrow? (classi-
-     fication)
+  • Will the price of a particular stock be higher or lower tomorrow? (classi-
+  fication)
 
-   • What will the price of a particular stock be tomorrow? (regression)
+  • What will the price of a particular stock be tomorrow? (regression)
 
-   • Is this person a good risk to sell an insurance policy to? (classification)
+  • Is this person a good risk to sell an insurance policy to? (classification)
 
-   • How long do we expect this person to live? (regression)
+  • How long do we expec  his person to live? (regression)
 
-   Keep your eyes open for classification and regression problems as you en-
+  Keep your eyes open for classification and regression problems as you en-
 counter them in your life, and in this book.
 
 
-1.5     Data Science Television: The Quant Shop
+1.5  Data Science Television: The Quant Shop
 I believe that hands-on experience is necessary to internalize basic principles.
-Thus when I teach data science, I like to give each student team an interesting
-but messy forecasting challenge, and demand that they build and evaluate a
+Thus when I teach data science, I like to give each studen  eam an interesting
+but messy forecasting challenge, and demand tha  hey build and evaluate a
 predictive model for the task.
-    These forecasting challenges are associated with events where the students
+  These forecasting challenges are associated with events where the students
 must make testable predictions. They start from scratch: finding the relevant
 data sets, building their own evaluation environments, and devising their model.
 Finally, I make them watch the event as it unfolds, so as to witness the vindi-
 cation or collapse of their prediction.
-    As an experiment, we documented the evolution of each group’s project
+  As an experiment, we documented the evolution of each group’s project
 on video in Fall 2014. Professionally edited, this became The Quant Shop, a
 television-like data science series for a general audience. The eight episodes of
 this first season are available at http://www.quant-shop.com, and include:
 
-   • Finding Miss Universe – The annual Miss Universe competition aspires
-     to identify the most beautiful woman in the world. Can computational
-     models predict who will win a beauty contest? Is beauty just subjective,
-     or can algorithms tell who is the fairest one of all?
-
+  • Finding Miss Universe – The annual Miss Universe competition aspires
+  o identify the most beautiful woman in the world. Can computational
+  models predict who will win a beauty contest? Is beauty just subjective,
+  or can algorithms tell who is the fairest one of all?
 
 [PAGE 36]
-18                                   CHAPTER 1. WHAT IS DATA SCIENCE?
+18  CHAPTER 1. WHAT IS DATA SCIENCE?
 
-      • Modeling the Movies – The business of movie making involves a lot of
-        high-stakes data analysis. Can we build models to predict which film will
-        gross the most on Christmas day? How about identifying which actors
-        will receive awards for their performance?
-      • Winning the Baby Pool – Birth weight is an important factor in assessing
-        the health of a newborn child. But how accurately can we predict junior’s
-        weight before the actual birth? How can data clarify environmental risks
-        to developing pregnancies?
-      • The Art of the Auction – The world’s most valuable artworks sell at auc-
-        tions to the highest bidder. But can we predict how many millions a
-        particular J.W. Turner painting will sell for? Can computers develop an
-        artistic sense of what’s worth buying?
-      • White Christmas – Weather forecasting is perhaps the most familiar do-
-        main of predictive modeling. Short-term forecasts are generally accurate,
-        but what about longer-term prediction? What places will wake up to a
-        snowy Christmas this year? And can you tell one month in advance?
-      • Predicting the Playoffs – Sports events have winners and losers, and book-
-        ies are happy to take your bets on the outcome of any match. How well can
-        statistics help predict which football team will win the Super Bowl? Can
-        Google’s PageRank algorithm pick the winners on the field as accurately
-        as it does on the web?
-      • The Ghoul Pool – Death comes to all men, but when? Can we apply
-        actuarial models to celebrities, to decide who will be the next to die?
-        Similar analysis underlies the workings of the life insurance industry, where
-        accurate predictions of lifespan are necessary to set premiums which are
-        both sustainable and affordable.
-
-
+  • Modeling the Movies – The business of movie making involves a lot of
+  high-stakes data analysis. Can we build models to predict which film will
+  gross the most on Christmas day? How about identifying which actors
+  will receive awards for their performance?
+  • Winning the Baby Pool – Birth weight is an important factor in assessing
+  he health of a newborn child. But how accurately can we predict junior’s
+  weight before the actual birth? How can data clarify environmental risks
+  o developing pregnancies?
+  • The Art of the Auction – The world’s most valuable artworks sell at auc-
+  ions to the highest bidder. But can we predict how many millions a
+  particular J.W. Turner painting will sell for? Can computers develop an
+  artistic sense of what’s worth buying?
+  • White Christmas – Weather forecasting is perhaps the most familiar do-
+  main of predictive modeling. Short-term forecasts are generally accurate,
+  but what about longer-term prediction? What places will wake up to a
+  snowy Christmas this year? And can you tell one month in advance?
+  • Predicting the Playoffs – Sports events have winners and losers, and book-
+  ies are happy to take your bets on the outcome of any match. How well can
+  statistics help predict which football team will win the Super Bowl? Can
+  Google’s PageRank algorithm pick the winners on the field as accurately
+  as it does on the web?
+  • The Ghoul Pool – Death comes to all men, but when? Can we apply
+  actuarial models to celebrities, to decide who will be the nex  o die?
+  Similar analysis underlies the workings of the life insurance industry, where
+  accurate predictions of lifespan are necessary to set premiums which are
+  both sustainable and affordable.
 
 
-     Figure 1.8: Exciting scenes from data science television: The Quant Shop.
 
+
+  Figure 1.8: Exciting scenes from data science television: The Quant Shop.
 
 [PAGE 37]
-1.6. ABOUT THE WAR STORIES                                                     19
+1.6. ABOUT THE WAR STORIES  19
 
-   • Playing the Market – Hedge fund quants get rich when guessing right
-     about tomorrow’s prices, and poor when wrong. How accurately can we
-     predict future prices of gold and oil using histories of price data? What
-     other information goes into building a successful price model?
+  • Playing the Market – Hedge fund quants get rich when guessing right
+  abou  omorrow’s prices, and poor when wrong. How accurately can we
+  predict future prices of gold and oil using histories of price data? What
+  other information goes into building a successful price model?
 
-    I encourage you to watch some episodes of The Quant Shop in tandem with
+  I encourage you to watch some episodes of The Quant Shop in tandem with
 reading this book. We try to make it fun, although I am sure you will find
 plenty of things to cringe at. Each show runs for thirty minutes, and maybe
 will inspire you to tackle a prediction challenge of your own.
-    These programs will certainly give you more insight into these eight specific
-challenges. I will use these projects throughout this book to illustrate important
+  These programs will certainly give you more insight into these eight specific
+challenges. I will use these projects throughou  his book to illustrate important
 lessons in how to do data science, both as positive and negative examples. These
 projects provide a laboratory to see how intelligent but inexperienced people not
 wildly unlike yourself thought about a data science problem, and what happened
 when they did.
 
 
-1.5.1    Kaggle Challenges
+1.5.1  Kaggle Challenges
 Another source of inspiration are challenges from Kaggle (www.kaggle.com),
 which provides a competitive forum for data scientists. New challenges are
 posted on a regular basis, providing a problem definition, training data, and
@@ -212,12 +208,12 @@ a scoring function over hidden evaluation data. A leader board displays the
 scores of the strongest competitors, so you can see how well your model stacks
 up in comparison with your opponents. The winners spill their modeling secrets
 during post-contest interviews, to help you improve your modeling skills.
-    Performing well on Kaggle challenges is an excellent credential to put on your
+  Performing well on Kaggle challenges is an excellent credential to put on your
 resume to get a good job as a data scientist. Indeed, potential employers will
-track you down if you are a real Kaggle star. But the real reason to participate
-is that the problems are fun and inspiring, and practice helps make you a better
+track you down if you are a real Kaggle star. Bu  he real reason to participate
+is tha  he problems are fun and inspiring, and practice helps make you a better
 data scientist.
-    The exercises at the end of each chapter point to expired Kaggle challenges,
+  The exercises a  he end of each chapter poin  o expired Kaggle challenges,
 loosely connected to the material in that chapter. Be forewarned that Kaggle
 provides a misleading glamorous view of data science as applied machine learn-
 ing, because it presents extremely well-defined problems with the hard work
@@ -225,73 +221,71 @@ of data collection and cleaning already done for you. Still, I encourage you to
 check it out for inspiration, and as a source of data for new projects.
 
 
-1.6     About the War Stories
+1.6  Abou  he War Stories
 Genius and wisdom are two distinct intellectual gifts. Genius shows in discover-
 ing the right answer, making imaginative mental leaps which overcome obstacles
 and challenges. Wisdom shows in avoiding obstacles in the first place, providing
-a sense of direction or guiding light that keeps us moving soundly in the right
+a sense of direction or guiding ligh  hat keeps us moving soundly in the right
 direction.
 
-
 [PAGE 38]
-20                                  CHAPTER 1. WHAT IS DATA SCIENCE?
+20  CHAPTER 1. WHAT IS DATA SCIENCE?
 
-    Genius is manifested in technical strength and depth, the ability to see things
+  Genius is manifested in technical strength and depth, the ability to see things
 and do things that other people cannot. In contrast, wisdom comes from ex-
 perience and general knowledge. It comes from listening to others. Wisdom
 comes from humility, observing how often you have been wrong in the past and
 figuring out why you were wrong, so as to better recognize future traps and
 avoid them.
-    Data science, like most things in life, benefits more from wisdom than from
+  Data science, like mos  hings in life, benefits more from wisdom than from
 genius. In this book, I seek to pass on wisdom that I have accumulated the hard
 way through war stories, gleaned from a diverse set of projects I have worked
 on:
 
-     • Large-scale text analytics and NLP: My Data Science Laboratory at Stony
-       Brook University works on a variety of projects in big data, including sen-
-       timent analysis from social media, historical trends analysis, deep learning
-       approaches to natural language processing (NLP), and feature extraction
-       from networks.
+  • Large-scale text analytics and NLP: My Data Science Laboratory at Stony
+  Brook University works on a variety of projects in big data, including sen-
+  iment analysis from social media, historical trends analysis, deep learning
+  approaches to natural language processing (NLP), and feature extraction
+  from networks.
 
-     • Start-up companies: I served as co-founder and chief scientist to two
-       data analytics companies: General Sentiment and Thrivemetrics. General
-       Sentiment analyzed large-scale text streams from news, blogs, and social
-       media to identify trends in the sentiment (positive or negative) associated
-       with people, places, and things. Thrivemetrics applied this type of analysis
-       to internal corporate communications, like email and messaging systems.
-       Neither of these ventures left me wealthy enough to forgo my royalties
-       from this book, but they did provide me with experience on cloud-based
-       computing systems, and insight into how data is used in industry.
+  • Start-up companies: I served as co-founder and chief scientis  o two
+  data analytics companies: General Sentiment and Thrivemetrics. General
+  Sentiment analyzed large-scale text streams from news, blogs, and social
+  media to identify trends in the sentiment (positive or negative) associated
+  with people, places, and things. Thrivemetrics applied this type of analysis
+  o internal corporate communications, like email and messaging systems.
+  Neither of these ventures left me wealthy enough to forgo my royalties
+  from this book, bu  hey did provide me with experience on cloud-based
+  computing systems, and insight into how data is used in industry.
 
-     • Collaborating with real scientists: I have had several interesting collab-
-       orations with biologists and social scientists, which helped shape my un-
-       derstanding of the complexities of working with real data. Experimental
-       data is horribly noisy and riddled with errors, yet you must do the best
-       you can with what you have, in order to discover how the world works.
+  • Collaborating with real scientists: I have had several interesting collab-
+  orations with biologists and social scientists, which helped shape my un-
+  derstanding of the complexities of working with real data. Experimental
+  data is horribly noisy and riddled with errors, yet you must do the best
+  you can with what you have, in order to discover how the world works.
 
-     • Building gambling systems: A particularly amusing project was building
-       a system to predict the results of jai-alai matches so we could bet on them,
-       an experience recounted in my book Calculated Bets: Computers, Gam-
-       bling, and Mathematical Modeling to Win [Ski01]. Our system relied on
-       web scraping for data collection, statistical analysis, simulation/modeling,
-       and careful evaluation. We also have developed and evaluated predictive
-       models for movie grosses [ZS09], stock prices [ZS10], and football games
-       [HS10] using social media analysis.
+  • Building gambling systems: A particularly amusing project was building
+  a system to predic  he results of jai-alai matches so we could bet on them,
+  an experience recounted in my book Calculated Bets: Computers, Gam-
+  bling, and Mathematical Modeling to Win [Ski01]. Our system relied on
+  web scraping for data collection, statistical analysis, simulation/modeling,
+  and careful evaluation. We also have developed and evaluated predictive
+  models for movie grosses [ZS09], stock prices [ZS10], and football games
+  [HS10] using social media analysis.
 
-     • Ranking historical figures: By analyzing Wikipedia to extract meaningful
-       variables on over 800,000 historical figures, we developed a scoring func-
-       tion to rank them by their strength as historical memes. This ranking
-       does a great job separating the greatest of the great (Jesus, Napoleon,
-       Shakespeare, Mohammad, and Lincoln round out the top five) from lesser
-
+  • Ranking historical figures: By analyzing Wikipedia to extract meaningful
+  variables on over 800,000 historical figures, we developed a scoring func-
+  ion to rank them by their strength as historical memes. This ranking
+  does a great job separating the greatest of the great (Jesus, Napoleon,
+  Shakespeare, Mohammad, and Lincoln round ou  he top five) from lesser
 
 [PAGE 39]
-1.7. WAR STORY: ANSWERING THE RIGHT QUESTION                                    21
+1.7. WAR STORY: ANSWERING THE RIGHT QUESTION  21
 
-      mortals, and served as the basis for our book Who’s Bigger?: Where His-
-      torical Figures Really Rank [SW13].
+  mortals, and served as the basis for our book Who’s Bigger?: Where His-
+  orical Figures Really Rank [SW13].
 
-    All this experience drives what I teach in this book, especially the tales that
+  All this experience drives what I teach in this book, especially the tales that
 I describe as war stories. Every one of these war stories is true. Of course, the
 stories improve somewhat in the retelling, and the dialogue has been punched
 up to make them more interesting to read. However, I have tried to honestly
@@ -299,82 +293,81 @@ trace the process of going from a raw problem to a solution, so you can watch
 how it unfolded.
 
 
-1.7     War Story: Answering the Right Question
+1.7  War Story: Answering the Right Question
 Our research group at Stony Brook University developed an NLP-based system
 for analyzing millions of news, blogs and social media messages, and reducing
-this text to trends concerning all the entities under discussion. Counting the
+this tex  o trends concerning all the entities under discussion. Counting the
 number of mentions each name receives in a text stream (volume) is easy, in
 principle. Determining whether the connotation of a particular reference is
 positive or negative (sentiment analysis) is hard. But our system did a pretty
 good job, particularly when aggregated over many references.
-    This technology served as the foundation for a social media analysis company
+  This technology served as the foundation for a social media analysis company
 named General Sentiment. It was exciting living through a start-up starting up,
 facing the challenges of raising money, hiring staff, and developing new products.
-    But perhaps the biggest problem we faced was answering the right question.
-The General Sentiment system recorded trends about the sentiment and volume
+  But perhaps the biggest problem we faced was answering the right question.
+The General Sentiment system recorded trends abou  he sentiment and volume
 for every person, place, and thing that was ever mentioned in news, blogs, and
 social media: over 20 million distinct entities. We monitored the reputations of
 celebrities and politicians. We monitored the fates of companies and products.
 We tracked the performance of sports teams, and the buzz about movies. We
 could do anything!
-    But it turns out that no one pays you to do anything. They pay you to do
+  But i  urns ou  hat no one pays you to do anything. They pay you to do
 something, to solve a particular problem they have, or eliminate a specific pain
 point in their business. Being able to do anything proves to be a terrible sales
 strategy, because it requires you to find that need afresh for each and every
 customer.
-    Facebook didn’t open up to the world until September 2006. So when Gen-
-eral Sentiment started in 2008, we were at the very beginning of the social media
+  Facebook didn’t open up to the world until September 2006. So when Gen-
+eral Sentiment started in 2008, we were a  he very beginning of the social media
 era. We had lots of interest from major brands and advertising agencies which
 knew that social media was ready to explode. They knew this newfangled thing
-was important, and that they had to be there. They knew that proper analysis
-of social media data could give them fresh insights into what their customers
-were thinking. But they didn’t know exactly what it was they really wanted to
+was important, and tha  hey had to be there. They knew that proper analysis
+of social media data could give them fresh insights into wha  heir customers
+were thinking. Bu  hey didn’t know exactly what it was they really wanted to
 know.
-    One aircraft engine manufacturer was very interested in learning how much
-the kids talked about them on Facebook. We had to break it to them gently
-that the answer was zero. Other potential customers demanded proof that we
-
+  One aircraft engine manufacturer was very interested in learning how much
+the kids talked abou  hem on Facebook. We had to break i  o them gently
+tha  he answer was zero. Other potential customers demanded proof that we
 
 [PAGE 40]
-22                                 CHAPTER 1. WHAT IS DATA SCIENCE?
+22  CHAPTER 1. WHAT IS DATA SCIENCE?
 
 were more accurate than the Nielsen television ratings. But of course, if you
 wanted Nielsen ratings then you should buy them from Nielsen. Our system
 provided different insights from a completely different world. But you had to
 know what you wanted in order to use them.
-    We did manage to get substantial contracts from a very diverse group of
+  We did manage to get substantial contracts from a very diverse group of
 customers, including consumer brands like Toyota and Blackberry, governmental
 organizations like the Hawaii tourism office, and even the presidential campaign
-of Republican nominee Mitt Romney in 2012. Our analysts provided them
+of Republican nominee Mi  Romney in 2012. Our analysts provided them
 insights into a wide variety of business issues:
 
-     • What did people think about Hawaii? (Answer: they think it is a very
-       nice place to visit.)
-     • How quickly would Toyota’s sentiment recover after news of serious brake
-       problems in their cars? (Answer: about six months.)
-     • What did people think about Blackberry’s new phone models? (Answer:
-       they liked the iPhone much better.)
-     • How quickly would Romney’s sentiment recover after insulting 47% of the
-       electorate in a recorded speech? (Answer: never.)
+  • What did people think about Hawaii? (Answer: they think it is a very
+  nice place to visit.)
+  • How quickly would Toyota’s sentiment recover after news of serious brake
+  problems in their cars? (Answer: about six months.)
+  • What did people think about Blackberry’s new phone models? (Answer:
+  hey liked the iPhone much better.)
+  • How quickly would Romney’s sentiment recover after insulting 47% of the
+  electorate in a recorded speech? (Answer: never.)
 
-   But each sale required entering a new universe, involving considerable effort
+  But each sale required entering a new universe, involving considerable effort
 and imagination on the part of our sales staff and research analysts. We never
-managed to get two customers in the same industry, which would have let us
+managed to ge  wo customers in the same industry, which would have let us
 benefit from scale and accumulated wisdom.
-   Of course, the customer is always right. It was our fault that we could not
-explain to them the best way to use our technology. The lesson here is that the
+  Of course, the customer is always right. It was our faul  hat we could not
+explain to them the best way to use our technology. The lesson here is tha  he
 world will not beat a path to your door just for a new source of data. You must
 be able to supply the right questions before you can turn data into money.
 
 
-1.8      Chapter Notes
+1.8  Chapter Notes
 The idea of using historical records from baseball players to establish that left-
 handers have shorter lifespans is due to Halpern and Coren [HC88, HC91],
-but their conclusion remains controversial. The percentage of left-handers in
+bu  heir conclusion remains controversial. The percentage of left-handers in
 the population has been rapidly growing, and the observed effects may be a
 function of survivorship bias [McM04]. So lefties, hang in there! Full disclosure:
 I am one of you.
-    The discipline of quantitative baseball analysis is sometimes called sabermet-
+  The discipline of quantitative baseball analysis is sometimes called sabermet-
 rics, and its leading light is a fellow named Bill James. I recommend budding
 data scientists read his Historical Baseball Abstract [Jam10] as an excellent ex-
 ample of how one turns numbers into knowledge and understanding. Time

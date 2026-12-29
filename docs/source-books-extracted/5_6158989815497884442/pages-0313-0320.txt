@@ -1,94 +1,92 @@
 [PAGE 313]
-       The kind of features you’re dealing with and the kind of problem you need to solve
-       are what determine which algorithms work better. Having access to one more
-       effective learning technique is like getting an extra weapon to fight difficult data
-       problems.
+The kind of features you’re dealing with and the kind of problem you need to solve
+  are what determine which algorithms work better. Having access to one more
+  effective learning technique is like getting an extra weapon to fight difficult data
+  problems.
 
-       Moreover, SVMs feature a range of characteristics that can make SVMs quite
-       appealing for many data problems:
-
-
-        »» A comprehensive family of techniques for binary and multiclass classification,
-            regression, and detection of anomalous or novelty data
-
-        »» Robust handling of overfitting, noisy data, and outliers
-        »» A capability to handle situations with many variables (and SVMs are still
-            effective when you have more variables than examples)
-
-        »» Easy and timely handling of up to about 10,000 training examples
-        »» Automatic detection of nonlinearity in data, so that applying transformations
-            directly to variables and feature creation isn’t necessary
+  Moreover, SVMs feature a range of characteristics that can make SVMs quite
+  appealing for many data problems:
 
 
-       In particular, the last characteristic is effective thanks to the availability of special
-       functions, the kernel functions. The special capability of kernel functions is to
-       map the original feature space into a new feature space reconstructed to achieve
-       better classification of regression results. It’s similar to the polynomial expansion
-       principle (one available kernel function provides polynomial expansion support),
-       but the mathematics behind it require fewer computations, allowing the algo-
-       rithm to map complex response functions in less time and with more precision.
+  »» A comprehensive family of techniques for binary and multiclass classification,
+  regression, and detection of anomalous or novelty data
+
+  »» Robust handling of overfitting, noisy data, and outliers
+  »» A capability to handle situations with many variables (and SVMs are still
+  effective when you have more variables than examples)
+
+  »» Easy and timely handling of up to about 10,000 training examples
+  »» Automatic detection of nonlinearity in data, so that applying transformations
+  directly to variables and feature creation isn’t necessary
+
+
+  In particular, the last characteristic is effective thanks to the availability of special
+  functions, the kernel functions. The special capability of kernel functions is to
+  map the original feature space into a new feature space reconstructed to achieve
+  better classification of regression results. It’s similar to the polynomial expansion
+  principle (one available kernel function provides polynomial expansion support),
+  bu  he mathematics behind it require fewer computations, allowing the algo-
+  rithm to map complex response functions in less time and with more precision.
 
 
 
 
 Explaining the Algorithm
-       SVMs, a kind of algorithm used with Random Forests and Gradient Boosting
-       Machines, are the creation of the mathematician Vladimir Vapnik and of some of
-       his colleagues working at AT&T laboratories in the 1990s (such as Boser, Guyon,
-       and Cortes). Even though many machine learning experts were initially skeptical
-       of the algorithm because it didn’t resemble any other then-existing approach,
-       SVMs quickly gained momentum and success thanks to their performance in
-       many image-recognition problems, such as handwritten input, that were chal-
-       lenging the machine learning community of the time.
+  SVMs, a kind of algorithm used with Random Forests and Gradient Boosting
+  Machines, are the creation of the mathematician Vladimir Vapnik and of some of
+  his colleagues working at AT&T laboratories in the 1990s (such as Boser, Guyon,
+  and Cortes). Even though many machine learning experts were initially skeptical
+  of the algorithm because it didn’t resemble any other then-existing approach,
+  SVMs quickly gained momentum and success thanks to their performance in
+  many image-recognition problems, such as handwritten input, that were chal-
+  lenging the machine learning community of the time.
 
-       Today, SVMs see widespread use among data scientists, who apply it to an incred-
-       ible array of problems, from medical diagnosis to image recognition and textual
-       classification. The technique is somewhat limited in its applicability to big data
-       because of a lack of scalability when examples and features are too numerous.
+  Today, SVMs see widespread use among data scientists, who apply i  o an incred-
+  ible array of problems, from medical diagnosis to image recognition and textual
+  classification. The technique is somewhat limited in its applicability to big data
+  because of a lack of scalability when examples and features are too numerous.
 
 
 
-            CHAPTER 17 Going a Step beyond Using Support Vector Machines                   299
-
+  CHAPTER 17 Going a Step beyond Using Support Vector Machines  299
 
 [PAGE 314]
-                  The mathematics are a bit complex, but the idea that started everything is quite
-                  simple. With this in mind, the chapter uses easy examples and demonstrations to
-                  demonstrate the basic intuitions and mathematical knowledge.
+The mathematics are a bit complex, bu  he idea that started everything is quite
+  simple. With this in mind, the chapter uses easy examples and demonstrations to
+  demonstrate the basic intuitions and mathematical knowledge.
 
-                  We start by looking at the problem of separating two groups with a line. You rarely
-                  see a similar situation in real-life data, but it’s the basic classification problem in
-                  machine learning, and many algorithms, such as the perceptron, are built from it.
-                  Without transforming the feature space of a hypothetical data matrix (made of
-                  two features, x1 and x2), Figure 17-1 shows how to solve the problem using (clock-
-                  wise from upper left) a perceptron, a logistic regression, and an SVM.
-
-
+  We start by looking a  he problem of separating two groups with a line. You rarely
+  see a similar situation in real-life data, but it’s the basic classification problem in
+  machine learning, and many algorithms, such as the perceptron, are built from it.
+  Withou  ransforming the feature space of a hypothetical data matrix (made of
+  wo features, x1 and x2), Figure 17-1 shows how to solve the problem using (clock-
+  wise from upper left) a perceptron, a logistic regression, and an SVM.
 
 
-   FIGURE 17-1:
+
+
+  FIGURE 17-1:
  Comparing the
-      different
-   approaches.
+  different
+  approaches.
 
 
 
-                  Interestingly, although the perceptron aims only at separating the classes, and
-                  the mass of the points clearly influences the logistic regression, the separating
-                  line drawn by an SVM has clear and defined characteristics. By observing the line
-                  differences, you can see that the best line separating the classes is the one with
-                  the largest space between the line itself and the examples on the fringes of the
-                  classes, which is the solution from SVM. Using SVM terminology, the separating
-                  line is the one with the largest margin (the empty space between the boundaries of
-                  the classes). SVM places the separating line in the middle of the margin (described
-                  in textbooks as maximum margin or optimal margin hyperplane) and the examples
-                  near the line (thus being part of the boundaries) are support vectors.
+  Interestingly, although the perceptron aims only at separating the classes, and
+  he mass of the points clearly influences the logistic regression, the separating
+  line drawn by an SVM has clear and defined characteristics. By observing the line
+  differences, you can see tha  he best line separating the classes is the one with
+  he largest space between the line itself and the examples on the fringes of the
+  classes, which is the solution from SVM. Using SVM terminology, the separating
+  line is the one with the largest margin (the empty space between the boundaries of
+  he classes). SVM places the separating line in the middle of the margin (described
+  in textbooks as maximum margin or optimal margin hyperplane) and the examples
+  near the line (thus being part of the boundaries) are support vectors.
 
 
 
 
-300    PART 4 Learning from Smart and Big Data
-
+300  PART 4 Learning from Smart and Big Data
 
 [PAGE 315]
 Support vectors are actually examples represented as points in the feature space.
@@ -103,14 +101,14 @@ how an SVM works. Support vectors decide the best margin possible, both in the
 case of linearly separable and nonseparable classes.
 
 The strategy of an SVM is quite simple: By looking for the largest separating mar-
-gin, it takes into account that the algorithm derives a classification function from
-a sample of observations, but that it can’t rely on those observations. Sampled
+gin, i  akes into accoun  ha  he algorithm derives a classification function from
+a sample of observations, bu  hat it can’t rely on those observations. Sampled
 values do change, sometimes even greatly from sample to sample. Consequently,
 you can’t rely on a just fit approach based on a single sample to understand all
 possible data variations (the way a perceptron does, for example). Because you
 can’t know whether a successive sample will be similar to the one used for learn-
 ing, keeping the fattest margin allows SVM flexibility in the feature space when
-working with successive samples. In addition, by looking at the class boundaries,
+working with successive samples. In addition, by looking a  he class boundaries,
 SVM isn’t influenced by distant points (contrary to a linear regression). The algo-
 rithm determines the margin using only the examples placed on the boundaries.
 
@@ -124,7 +122,7 @@ algorithm divides classes in a feature space using a separating line (or hyperpl
 when you have more than two dimension features), ideally, extending the percep-
 tron formula, the following expression would be true for every example i:
 
-     y(x T w b) M
+  y(x T w b) M
 
 In this expression, the vector-vector multiplication of the transpose of the feature
 vector x by a coefficient vector w is summed with a constant bias (b). It provides
@@ -137,168 +135,164 @@ assure the best separation of predicted classes.
 
 
 
-      CHAPTER 17 Going a Step beyond Using Support Vector Machines              301
-
+  CHAPTER 17 Going a Step beyond Using Support Vector Machines  301
 
 [PAGE 316]
-              GETTING DEEPER INTO THE MATH
-              Understanding the underlying SVM math is a critical point in the formulation. It’s a bit
-              beyond the scope of this book to detail the mathematical passages for making the
-              cost function of a perceptron into a distance. The paper “Support Vector Machines”
-              (by Hearst and others), is available at http://www.svms.org/tutorials/ and
-              provides much more detail. At the same web address, you can find other interesting
-              intermediate and advanced tutorials, too.
+GETTING DEEPER INTO THE MATH
+  Understanding the underlying SVM math is a critical point in the formulation. It’s a bit
+  beyond the scope of this book to detail the mathematical passages for making the
+  cost function of a perceptron into a distance. The paper “Support Vector Machines”
+  (by Hearst and others), is available at http://www.svms.org/tutorials/ and
+  provides much more detail. A  he same web address, you can find other interesting
+  intermediate and advanced tutorials, too.
 
 
 
 
-              Linear algebra properties assure you that the preceding expression represents for
-              each example i the distance from the separating hyperplane and that such dis-
-              tance is equal or more than M, the margin. In the end, SVM is based on an optimal
-              distance calculation between examples and the hyperplane.
+  Linear algebra properties assure you tha  he preceding expression represents for
+  each example i the distance from the separating hyperplane and that such dis-
+  ance is equal or more than M, the margin. In the end, SVM is based on an optimal
+  distance calculation between examples and the hyperplane.
 
-              When you understand the preceding formula as a distance formulation, M natu-
-              rally becomes the margin. The target of the optimization then becomes one of
-              finding the parameters (the weights w) that correctly predict every example using
-              the largest value of M possible.
+  When you understand the preceding formula as a distance formulation, M natu-
+  rally becomes the margin. The target of the optimization then becomes one of
+  finding the parameters (the weights w) that correctly predict every example using
+  he largest value of M possible.
 
-              Solving the set of formulations required by an SVM, given such constraints (that
-              is, having the largest M possible and correctly predicting the training examples),
-              requires that you use a quadratic optimization. You solve the quadratic program-
-              ming problem differently from the gradient descent approach discussed so far in
-              the book. Apart from the math difference, the solution is also more complex,
-              requiring the algorithm to solve more computations. Complexity in an SVM
-              depends on the number of features and the number of examples. In particular, the
-              algorithm scales badly to the number of cases, because the number of computa-
-              tions is proportional to the number of examples, raised to the second or third
-              power (depending on the problem type). For this reason, SVMs can scale well up
-              to 10,000 examples, but beyond this limit, the computer time required for a solu-
-              tion may become too demanding.
+  Solving the set of formulations required by an SVM, given such constraints (that
+  is, having the largest M possible and correctly predicting the training examples),
+  requires that you use a quadratic optimization. You solve the quadratic program-
+  ming problem differently from the gradient descent approach discussed so far in
+  he book. Apart from the math difference, the solution is also more complex,
+  requiring the algorithm to solve more computations. Complexity in an SVM
+  depends on the number of features and the number of examples. In particular, the
+  algorithm scales badly to the number of cases, because the number of computa-
+  ions is proportional to the number of examples, raised to the second or third
+  power (depending on the problem type). For this reason, SVMs can scale well up
+  o 10,000 examples, but beyond this limit, the computer time required for a solu-
+  ion may become too demanding.
 
-              Even though they are created for classification, SVMs can also perform regression
-              problems well. You use the prediction error as distance and the separating hyper-
-              plane surface values for determining the right prediction value at each feature
-              value combination.
-
-
-
-              Avoiding the pitfalls of nonseparability
-              You need to consider a final issue concerning the SVM optimization process previ-
-              ously described. Because you know that classes are seldom linearly separable,
-              it may not always be possible for all the training examples to force the distance
+  Even though they are created for classification, SVMs can also perform regression
+  problems well. You use the prediction error as distance and the separating hyper-
+  plane surface values for determining the right prediction value at each feature
+  value combination.
 
 
 
-302   PART 4 Learning from Smart and Big Data
+  Avoiding the pitfalls of nonseparability
+  You need to consider a final issue concerning the SVM optimization process previ-
+  ously described. Because you know that classes are seldom linearly separable,
+  it may not always be possible for all the training examples to force the distance
 
+
+
+302  PART 4 Learning from Smart and Big Data
 
 [PAGE 317]
-       to equal or exceed M. In this case, it’s necessary to consider the following
-       expression:
+o equal or exceed M. In this case, it’s necessary to consider the following
+  expression:
 
-            y(x T w b) M (1     i   )
+  y(x T w b) M (1  i  )
 
-       Each example has an epsilon value that’s always major or equal to zero, in such a
-       way that epsilon turns into a value correcting the wrong classification of specific
-       vectors. If an example is correctly classified, then epsilon is 0. Values of epsilon
-       between 0 and 1 indicate that the example is on the right side of the separating
-       line, yet it entered the margin. Finally, when epsilon is above 1, the case is mis-
-       classified and is located on the other side of the optimal separating hyperplane.
+  Each example has an epsilon value that’s always major or equal to zero, in such a
+  way that epsilon turns into a value correcting the wrong classification of specific
+  vectors. If an example is correctly classified, then epsilon is 0. Values of epsilon
+  between 0 and 1 indicate tha  he example is on the right side of the separating
+  line, yet it entered the margin. Finally, when epsilon is above 1, the case is mis-
+  classified and is located on the other side of the optimal separating hyperplane.
 
-       Epsilon allows the algorithm to correct mismatched cases so that the optimization
-       process will accept them. You can define the extent of this correction by specifying
-       that the sum of all epsilons should be less than a value, C, which acts as a way to
-       create a solution that is more affected by bias (if the value of C is small) or vari-
-       ance (if the value of C is large). The value of C approximately indicates the number
-       of mismatches that the SVM can ignore when learning.
+  Epsilon allows the algorithm to correct mismatched cases so tha  he optimization
+  process will accep  hem. You can define the extent of this correction by specifying
+  ha  he sum of all epsilons should be less than a value, C, which acts as a way to
+  create a solution that is more affected by bias (if the value of C is small) or vari-
+  ance (if the value of C is large). The value of C approximately indicates the number
+  of mismatches tha  he SVM can ignore when learning.
 
-       The C parameter is very important, if not the most important parameter of all in
-       an SVM. Epsilon can create exceptions in classification and allow a more realistic
-       fit of the SVM formulation when data is imprecise and noisy. However, if you
-       introduce too much correction (thus, C is too large), the search for the optimal
-       margin will accept too many exceptions, creating an overfitting to data. On the
-       other hand, if C is too little, the SVM will look for a complete separation of the
-       points, which results in an unsuccessful suboptimal hyperplane whose margin is
-       too small.
+  The C parameter is very important, if no  he most important parameter of all in
+  an SVM. Epsilon can create exceptions in classification and allow a more realistic
+  fit of the SVM formulation when data is imprecise and noisy. However, if you
+  introduce too much correction (thus, C is too large), the search for the optimal
+  margin will accep  oo many exceptions, creating an overfitting to data. On the
+  other hand, if C is too little, the SVM will look for a complete separation of the
+  points, which results in an unsuccessful suboptimal hyperplane whose margin is
+  oo small.
 
-       Be sure not to confuse the C value in the preceding formulation with the C param-
-       eter required by SVM software implementations. Both R and Python implementa-
-       tions of SVMs accept a C parameter as a cost for a mismatch. As a software
-       parameter, a high C value leads to a smaller margin, because costs are higher
-       when an SVM classifies incorrectly. On the other hand, a low C implies a larger
-       margin, open acceptance of examples wrongly predicted, and thus an increased
-       variance of estimates.
+  Be sure no  o confuse the C value in the preceding formulation with the C param-
+  eter required by SVM software implementations. Both R and Python implementa-
+  ions of SVMs accept a C parameter as a cost for a mismatch. As a software
+  parameter, a high C value leads to a smaller margin, because costs are higher
+  when an SVM classifies incorrectly. On the other hand, a low C implies a larger
+  margin, open acceptance of examples wrongly predicted, and thus an increased
+  variance of estimates.
 
 
 
 
 Applying Nonlinearity
-       SVMs are quite mathematically demanding. Up to now, you’ve seen some formu-
-       lations that help you understand that SVMs are an optimization problem that
-       strives to classify all the examples of two classes. When solving the optimization
-       in SVMs, you use a partitioning hyperplane having the largest distance from the
-       class boundaries. If classes aren’t linearly separable, the search for the optimal
+  SVMs are quite mathematically demanding. Up to now, you’ve seen some formu-
+  lations that help you understand that SVMs are an optimization problem that
+  strives to classify all the examples of two classes. When solving the optimization
+  in SVMs, you use a partitioning hyperplane having the largest distance from the
+  class boundaries. If classes aren’t linearly separable, the search for the optimal
 
 
 
-            CHAPTER 17 Going a Step beyond Using Support Vector Machines               303
-
+  CHAPTER 17 Going a Step beyond Using Support Vector Machines  303
 
 [PAGE 318]
-                         separating hyperplane allows for errors (quantified by the value of C) in order to
-                         deal with noise.
+separating hyperplane allows for errors (quantified by the value of C) in order to
+  deal with noise.
 
-                         In spite of allowing a small cost for errors, the SVM’s linear hyperplane can’t
-                         recover nonlinear relationships between classes unless you transform the features
-                         appropriately. For instance, you can correctly classify only a part of the examples
-                         like the ones depicted in Figure 17-2 if you don’t transform the existing two
-                         dimensions into other dimensions using multiplication or powers.
-
-
+  In spite of allowing a small cost for errors, the SVM’s linear hyperplane can’t
+  recover nonlinear relationships between classes unless you transform the features
+  appropriately. For instance, you can correctly classify only a part of the examples
+  like the ones depicted in Figure 17-2 if you don’  ransform the existing two
+  dimensions into other dimensions using multiplication or powers.
 
 
-      FIGURE 17-2:
-           A case of
-        nonlinearly
+
+
+  FIGURE 17-2:
+  A case of
+  nonlinearly
  separable points
  requiring feature
-   transformation
+  ransformation
 (left) to be fit by a
-         line (right).
+  line (right).
 
 
 
-                         In other words, you map the existing features onto a feature space of higher
-                         dimensionality in hopes of finding a way to separate the classes linearly. This is
-                         the same process shown in Chapter 15 when trying polynomial expansion (where
-                         you discovered how a linear model captures nonlinear relationships between vari-
-                         ables automatically). Automatic feature creation using polynomial expansion,
-                         which is also possible for SVMs, has some important limits:
+  In other words, you map the existing features onto a feature space of higher
+  dimensionality in hopes of finding a way to separate the classes linearly. This is
+  he same process shown in Chapter 15 when trying polynomial expansion (where
+  you discovered how a linear model captures nonlinear relationships between vari-
+  ables automatically). Automatic feature creation using polynomial expansion,
+  which is also possible for SVMs, has some important limits:
 
 
-                          »» The number of features increases exponentially, making computations
-                              cumbersome and saturating the in-memory dataset. (Some datasets cannot
-                              be expanded beyond a power of 2 or 3.)
+  »» The number of features increases exponentially, making computations
+  cumbersome and saturating the in-memory dataset. (Some datasets cannot
+  be expanded beyond a power of 2 or 3.)
 
-                          »» The expansion creates many redundant features, causing overfitting.
-                          »» It’s difficult to determine the level of expansion where the classes will become
-                              linearly separable, thus requiring many iterations of expansion and test.
-
-
-                         As a consequence of these limitations, SVM has adopted a different way, called
-                         kernel functions, to redefine the feature space without occupying more memory or
-                         increasing the number of computations too much. Kernel functions aren’t magic;
-                         they rely on algebra calculations, but they are even more mathematically demand-
-                         ing than SVM. As a means of understanding how they work, you could say that
-                         kernel functions project the original features into a higher dimensional space by
-                         combining them in a nonlinear way. They do so in an implicit way because they
-                         don’t provide SVM with a new feature space to use for learning (as a polynomial
-                         expansion would do). Instead, they rely on a vector of values that the SVM can use
-                         directly to fit a nonlinear separating hyperplane.
+  »» The expansion creates many redundant features, causing overfitting.
+  »» It’s difficul  o determine the level of expansion where the classes will become
+  linearly separable, thus requiring many iterations of expansion and test.
 
 
-304        PART 4 Learning from Smart and Big Data
+  As a consequence of these limitations, SVM has adopted a different way, called
+  kernel functions, to redefine the feature space without occupying more memory or
+  increasing the number of computations too much. Kernel functions aren’t magic;
+  hey rely on algebra calculations, bu  hey are even more mathematically demand-
+  ing than SVM. As a means of understanding how they work, you could say that
+  kernel functions projec  he original features into a higher dimensional space by
+  combining them in a nonlinear way. They do so in an implicit way because they
+  don’t provide SVM with a new feature space to use for learning (as a polynomial
+  expansion would do). Instead, they rely on a vector of values tha  he SVM can use
+  directly to fit a nonlinear separating hyperplane.
 
+
+304  PART 4 Learning from Smart and Big Data
 
 [PAGE 319]
 Kernel functions, therefore, provide the result of a combination of features (pre-
@@ -313,7 +307,7 @@ Kernels aren’t just for SVMs. You can apply them to any machine learning algo-
 rithm using a formulation operating on the dot-product between examples, as the
 SVM dual formulation does.
 
-If you would like to know more about the dual formulation and how it differs
+If you would like to know more abou  he dual formulation and how it differs
 from the primal one, you can find more details in this Quora question at https://
 www.quora.com/Support-Vector-Machines/Why-is-solving-in-the-dual-
 easier-than-solving-in-the-primal, or more formally in this tutorial from
@@ -324,11 +318,11 @@ manik/projects/trade-off/svm.html.
 
 Demonstrating the kernel trick by example
 In this section, as an example of how a kernel function operates, you see how to
-make an explicit and implicit transformation by using Python. The cost function
+make an explicit and implici  ransformation by using Python. The cost function
 is a dual one and operates on dot-products of examples. The dataset is minimal:
 two examples with three features. The goal is to map our existing features to a
 higher dimensionality, using all the possible combinations between the features.
-So if an example is made of the feature vector of values (1,2,3), projecting it this
+So if an example is made of the feature vector of values (1,2,3), projecting i  his
 way results in a new vector of values (1, 2, 3, 2, 4, 6, 3, 6, 9). The projection grows
 the dimensionality from three to nine features, occupying three times more com-
 puter memory.
@@ -336,65 +330,64 @@ puter memory.
   import numpy as np
   X = np.array([[1,2,3],[3,2,1]])
   def poly_expansion(A):
-      return np.array([[x*y for x in
-          row for y in row] for row in A])
+  return np.array([[x*y for x in
+  row for y in row] for row in A])
 
   poly_X = poly_expansion(X)
   print ('Dimensions after expanding: %s'
-     % str(poly_X.shape))
+  % str(poly_X.shape))
   print (poly_X)
 
   Dimensions after expanding: (2, 9)
   [[1 2 3 2 4 6 3 6 9]
-   [9 6 3 6 4 2 3 2 1]]
+  [9 6 3 6 4 2 3 2 1]]
 
-     CHAPTER 17 Going a Step beyond Using Support Vector Machines                 305
-
+  CHAPTER 17 Going a Step beyond Using Support Vector Machines  305
 
 [PAGE 320]
-              The code, using the poly_expansion function, iterates the X matrix (the dataset
-              of two examples and three features), expanding the number of features to nine. At
-              this point, you can compute the dot-product.
+The code, using the poly_expansion function, iterates the X matrix (the dataset
+  of two examples and three features), expanding the number of features to nine. At
+  his point, you can compute the dot-product.
 
-                np.dot(poly_X[0],poly_X[1])
+  np.dot(poly_X[0],poly_X[1])
 
-                100
+  100
 
-              By using a kernel function instead, you can simply call the function after provid-
-              ing the two features vectors of the examples. You obtain the result without having
-              to create a new dataset.
+  By using a kernel function instead, you can simply call the function after provid-
+  ing the two features vectors of the examples. You obtain the result without having
+  o create a new dataset.
 
-                def poly_kernel(a, b):
-                    return np.sum(a*b)**2
+  def poly_kernel(a, b):
+  return np.sum(a*b)**2
 
-                poly_kernel(X[0], X[1])
+  poly_kernel(X[0], X[1])
 
-                100
+  100
 
-              Kernel functions are convenient mapping functions that allow SVMs to obtain a
-              transformed dataset of limited size, which is equivalent to a more complicated
-              and data-intensive nonlinear transformation. Computationally accessible by most
-              computers in terms of processing and memory, kernel functions allow you to
-              automatically try solving a data problem using a nonlinear separating hyperplane
-              without involving any particular human intervention in feature creation.
-
-
-
-              Discovering the different kernels
-              In its implementations in both R and Python, SVM offers quite a large range of
-              nonlinear kernels. Here is a list of the kernels and their parameters:
+  Kernel functions are convenient mapping functions that allow SVMs to obtain a
+  ransformed dataset of limited size, which is equivalen  o a more complicated
+  and data-intensive nonlinear transformation. Computationally accessible by most
+  computers in terms of processing and memory, kernel functions allow you to
+  automatically try solving a data problem using a nonlinear separating hyperplane
+  without involving any particular human intervention in feature creation.
 
 
-                »» Linear: No extra parameters
-                »» Radial Basis Function: Shape parameters: gamma
-                »» Polynomial: Shape parameters: gamma, degree, and coef0
-                »» Sigmoid: Shape parameters: gamma and coef0
-                »» Custom-made kernels: Depends upon the kernel
-              Even though the choice is large and possibly larger if you start designing your own
-              custom kernel, in practice, using just one of them, the Radial Basis Function
-              (RBF), is common because it’s faster than other kernels. In addition, it can map
-              and approximate almost any nonlinear function if you tweak its shape parameter,
-              gamma.
+
+  Discovering the different kernels
+  In its implementations in both R and Python, SVM offers quite a large range of
+  nonlinear kernels. Here is a list of the kernels and their parameters:
 
 
-306   PART 4 Learning from Smart and Big Data
+  »» Linear: No extra parameters
+  »» Radial Basis Function: Shape parameters: gamma
+  »» Polynomial: Shape parameters: gamma, degree, and coef0
+  »» Sigmoid: Shape parameters: gamma and coef0
+  »» Custom-made kernels: Depends upon the kernel
+  Even though the choice is large and possibly larger if you start designing your own
+  custom kernel, in practice, using just one of them, the Radial Basis Function
+  (RBF), is common because it’s faster than other kernels. In addition, it can map
+  and approximate almost any nonlinear function if you tweak its shape parameter,
+  gamma.
+
+
+306  PART 4 Learning from Smart and Big Data

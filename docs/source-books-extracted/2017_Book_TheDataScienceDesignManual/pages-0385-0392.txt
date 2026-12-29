@@ -1,5 +1,5 @@
 [PAGE 385]
-11.4. SUPPORT VECTOR MACHINES                                                  371
+11.4. SUPPORT VECTOR MACHINES  371
 
 might be to represent each point by its distances to all n input points. In
 particular, for each point pi we can create a vector vi such that vij = dist(i, j),
@@ -7,10 +7,10 @@ the distance from pi to pj . The vector of such distances should serve as a
 powerful set of features for classifying any new point q, since the distances to
 members of the actual class should be small compared to those of the other
 class.
-    This feature space is indeed powerful, and one can readily imagine writing
+  This feature space is indeed powerful, and one can readily imagine writing
 a function to turn the original n × d feature matrix into a new n × n feature
 matrix for classification. The problem here is space, because the number of
-input points n is usually vastly larger than the dimension d that they sit in.
+input points n is usually vastly larger than the dimension d tha  hey sit in.
 Such a transform would be feasible to construct only for fairly small point sets,
 say n ≤ 1000. Further, working with such high-dimensional points should be
 very expensive, since every single distance evaluation now takes time linear in
@@ -19,9 +19,9 @@ happens. . .
 
 
 
-11.4.3     Kernels
+11.4.3  Kernels
 
-The magic of SVMs is that this distance-feature matrix need not actually be
+The magic of SVMs is tha  his distance-feature matrix need not actually be
 computed explicitly. In fact, the optimization inherent in finding the maximum
 margin separator only performs the dot products of points with other points
 and vectors. Thus we could imagine performing the distance expansion on the
@@ -29,8 +29,8 @@ fly, when the associated point is being used in a comparison. Hence there would
 be no need to precompute the distance matrix: we can expand the points from
 d to n dimensions as needed, do the distance computation, and then throw the
 expansions away.
-    This would work to eliminate the space bottleneck, but we would still pay
-a heavy price in computation time. The really amazing thing is that there are
+  This would work to eliminate the space bottleneck, but we would still pay
+a heavy price in computation time. The really amazing thing is tha  here are
 functions, called kernels, which return what is essentially the distance compu-
 tation on the larger vector without ever constructing the larger vector. Doing
 SVMs with kernels gives us the power of finding the best separator over a variety
@@ -41,24 +41,23 @@ beyond the scope of what I’d like to cover here, but:
  arate project d-dimensional points to n dimensions, so they can be separated
  without spending more that d steps on the computation.
 
-   Support vector machines require experience to use effectively. There are
+  Support vector machines require experience to use effectively. There are
 many different kernel functions available, beyond the distance kernel I presented
 here. Each have advantages on certain data sets, so there is a need to futz with
-the options of tools like LibSVM to get the best performance. They work best
+the options of tools like LibSVM to ge  he best performance. They work best
 on medium-sized data sets, with thousands but not millions of points.
 
-
 [PAGE 386]
-372                                   CHAPTER 11. MACHINE LEARNING
+372  CHAPTER 11. MACHINE LEARNING
 
-11.5      Degrees of Supervision
+11.5  Degrees of Supervision
 There is a natural distinction between machine learning approaches based on
 the degree and nature of the supervision employed in amassing training and
 evaluation data. Like any taxonomy, there is some fuzziness around the margins,
 making it an unsatisfying exercise to try to label exactly what a given system
 is and is not doing. However, like any good taxonomy it gives you a frame to
 guide your thinking, and suggests approaches that might lead to better results.
-    The methods discussed so far in this chapter assume that we are given train-
+  The methods discussed so far in this chapter assume that we are given train-
 ing data with class labels or target variables, leaving our task as one to train
 classifier or regression systems. But getting to the point of having labeled data
 is usually the hard part. Machine learning algorithms generally perform better
@@ -67,101 +66,99 @@ sive. Modulating the degree of supervision provides a way to raise the volume
 so your classifier can hear what is going on.
 
 
-11.5.1     Supervised Learning
+11.5.1  Supervised Learning
 Supervised learning is the bread-and-butter paradigm for classification and re-
 gression problems. We are given vectors of features xi , each with an associated
-class label or target value yi . The annotations yi represent the supervision,
+class label or target value yi . The annotations yi represen  he supervision,
 typically derived from some manual process which limits the potential amount
 of training data.
-    In certain problems, the annotations of the training data come from obser-
+  In certain problems, the annotations of the training data come from obser-
 vations in interacting with the world, or at least a simulation of it. Google’s
-AlphaGo program was the first computer program to beat the world champion
-at Go. A position evaluation function is a scoring function that takes a board
+AlphaGo program was the first computer program to bea  he world champion
+at Go. A position evaluation function is a scoring function tha  akes a board
 position and computes a number estimating how strong it is. AlphaGo’s posi-
 tion evaluation function was trained on all published games by human masters,
 but much more data was needed. The solution was, essentially, to build a po-
 sition evaluator by training against itself. Position evaluation is substantially
 enhanced by search – looking several moves ahead before calling the evaluation
-function on each leaf. Trying to predict the post-search score without the search
+function on each leaf. Trying to predic  he post-search score withou  he search
 produces a stronger evaluation function. And generating this training data is
 just a result of computation: the program playing against itself.
-    This idea of learning from the environment is called reinforcement learn-
+  This idea of learning from the environment is called reinforcement learn-
 ing. It cannot be applied everywhere, but it is always worth looking for clever
 approaches to generate mechanically-annotated training data.
 
 
-11.5.2     Unsupervised Learning
+11.5.2  Unsupervised Learning
 Unsupervised methods try to find structure in the data, by providing labels
 (clusters) or values (rankings) without any trusted standard. They are best
 used for exploration, for making sense of a data set otherwise untouched by
 human hands.
 
-
 [PAGE 387]
-11.5. DEGREES OF SUPERVISION                                                        373
+11.5. DEGREES OF SUPERVISION  373
 
-    The mother of all unsupervised learning methods is clustering, which we
+  The mother of all unsupervised learning methods is clustering, which we
 discussed extensively in Section 10.5. Note that clustering can be used to provide
 training data for classification even in the absence of labels. If we presume that
 the clusters found represent genuine phenomenon, we can then use the cluster
 ID as a label for all the elements in the given cluster. These can now serve as
-training data to build a classifier to predict the cluster ID. Predicting cluster
+training data to build a classifier to predic  he cluster ID. Predicting cluster
 IDs can be useful even if these concepts do not have a name associated with
 them, providing a reasonable label for any input record q.
 
 Topic Modeling
 Another important class of unsupervised methods is topic modeling, typically
 associated with documents drawn over a given vocabulary. Documents are writ-
-ten about topics, usually a mix of topics. This book is partitioned into chapters,
-each of which is about a different topic, but it also touches on subjects ranging
+ten abou  opics, usually a mix of topics. This book is partitioned into chapters,
+each of which is about a differen  opic, but it also touches on subjects ranging
 from baseball to weddings. But what is a topic? Typically each topic is associ-
 ated with a particular set of vocabulary words. Articles about baseball mention
 hits, pitchers, strikeouts, bases, and slugging. Married, engaged, groom, bride,
 love, and celebrate are words associated with the topic of wedding. Certain
 words can represent multiple topics. For example love is also associated with
 tennis, and hits with gangsters.
-    Once one has a set of topics (t1 , . . . , tk ) and the words which define them, the
+  Once one has a set of topics (t1 , . . . , tk ) and the words which define them, the
 problem of identifying the specific topics associated with any given document
-d seems fairly straightforward. We count the number of word occurrences of d
+d seems fairly straightforward. We coun  he number of word occurrences of d
 in common with ti , and report success whenever this is high enough. If given
 a set of documents manually labeled with topics, it seems reasonable to count
-the frequency of each word over every topic class, to construct the list of words
+the frequency of each word over every topic class, to construc  he list of words
 most strongly associated with each topic.
-    But that is all very heavily supervised. Topic modeling is an unsupervised
+  Bu  hat is all very heavily supervised. Topic modeling is an unsupervised
 approach that infers the topics and the word lists from scratch, just given un-
-labeled documents. We can represent these texts by a w × d frequency matrix
+labeled documents. We can represen  hese texts by a w × d frequency matrix
 F , where w is the vocabulary size and d the number of documents and F [i, j]
 reflects how many times work i appears in document j. Suppose we factor F
-into F ≈ W × D, where W is a w × t word–topic matrix and D is a t × d topic–
-document matrix. The largest entries in the ith row of W reflect the topics
+into F ≈ W × D, where W is a w ×  word–topic matrix and D is a  × d topic–
+document matrix. The largest entries in the ith row of W reflec  he topics
 word wi is most strongly linked to, while the largest entries in the jth column
-of D reflect the topics best represented in document dj .
-    Such a factorization would represent a completely unsupervised form of
+of D reflec  he topics best represented in document dj .
+  Such a factorization would represent a completely unsupervised form of
 learning, with the exception of specifying the desired number of topics t. It
-seems a messy process to construct such an approximate factorization, but there
+seems a messy process to construct such an approximate factorization, bu  here
 are a variety of approaches to try to do so. Perhaps the most popular method
 for topic modeling is an approach called latent Dirichlet allocation (LDA), which
 produces a similar set of matrices W and D, although not strictly produced by
 factorization.
-    Figure 11.5.2 presents a toy example of LDA in action. Three excellent
+  Figure 11.5.2 presents a toy example of LDA in action. Three excellent
 books were analyzed, with the goal of seeing how they were organized among
 
-
 [PAGE 388]
-374                                        CHAPTER 11. MACHINE LEARNING
+374  CHAPTER 11. MACHINE LEARNING
 
 
-                                                T1                T2                    T3
-                                       Term       Weight     Term    Weight    Term          Weight
-Text               T1     T2     T3
-                                        God        0.028     CPU     0.021     past          0.013
-The Bible         0.73   0.01   0.26
-                                       Jesus       0.012   computer  0.010    history        0.011
-Data Sci Manual   0.05   0.83   0.12
-                                        pray       0.006     data    0.005      old          0.006
-Who’s Bigger?     0.08   0.23   0.69
-                                       Israel      0.003   program   0.003      war          0.004
-                                       Moses       0.001     math    0.002     book          0.002
+  T1  T2  T3
+  Term  Weigh  Term  Weigh  Term  Weight
+Tex  T1  T2  T3
+  God  0.028  CPU  0.021  pas  0.013
+The Bible  0.73  0.01  0.26
+  Jesus  0.012  computer  0.010  history  0.011
+Data Sci Manual  0.05  0.83  0.12
+  pray  0.006  data  0.005  old  0.006
+Who’s Bigger?  0.08  0.23  0.69
+  Israel  0.003  program  0.003  war  0.004
+  Moses  0.001  math  0.002  book  0.002
 
 
 
@@ -172,41 +169,40 @@ Documents are made up of words: the magic of LDA is that it simultaneously
 infers the topics and word assignments in an unsupervised manner.
 
 
-three latent topics. The LDA algorithm defined these topics in an unsupervised
+three laten  opics. The LDA algorithm defined these topics in an unsupervised
 way, by assigning each word weights for how much it contributes to each topic.
 The results here are generally effective: the concept of each topic emerges from
 its most important words (on the right). And the word distribution within each
-book can then be readily partitioned among the three latent topics (on the left).
-    Note that this factorization mindset can be applied beyond documents, to
+book can then be readily partitioned among the three laten  opics (on the left).
+  Note tha  his factorization mindset can be applied beyond documents, to
 any feature matrix F . The matrix decomposition approaches we have previously
 discussed, like singular value decomposition and principle components analysis,
 are equally unsupervised, inducing structure inherent in the data sets without
 our lead in finding it.
 
-11.5.3      Semi-supervised Learning
+11.5.3  Semi-supervised Learning
 The gap between supervised and unsupervised learning is filled by semi-supervised
 learning methods, which amplify small amounts of labeled training data into
 more. Turning small numbers of examples into larger numbers is often called
 bootstrapping, from the notion of “pulling yourself up from your bootstraps.”
 Semi-supervised approaches personify the cunning which needs be deployed to
 build substantive training sets.
-    We assume that we are given a small number of labeled examples as (xi , yi )
+  We assume that we are given a small number of labeled examples as (xi , yi )
 pairs, backed by a large number of inputs xj of unknown label. Instead of
-directly building our model from the training set, we can use it to classify the
+directly building our model from the training set, we can use i  o classify the
 mass of unlabeled instances. Perhaps we use a nearest neighbor approach to
 classify these unknowns, or any of the other approaches we have discussed here.
 But once we classify them, we assume the labels are correct and retrain on the
 larger set.
-    Such approaches benefit strongly from having a reliable evaluation set. We
-need to establish that the model trained on the bootstrapped examples performs
+  Such approaches benefit strongly from having a reliable evaluation set. We
+need to establish tha  he model trained on the bootstrapped examples performs
 better than one trained on what we started with. Adding billions of training
 examples is worthless if the labels are garbage.
-    There are other ways to generate training data without annotations. Often
+  There are other ways to generate training data without annotations. Often
 it seems easier to find positive examples than negative examples. Consider the
 
-
 [PAGE 389]
-11.5. DEGREES OF SUPERVISION                                                             375
+11.5. DEGREES OF SUPERVISION  375
 
 problem of training a grammar corrector, meaning it distinguishes proper bits
 of writing from ill-formed stuff. It is easy to get a hold of large amounts of
@@ -217,183 +213,180 @@ substituting arbitrary words to any text almost always makes it worse. 4 By
 labeling all published text as correct and all random perturbations as incorrect,
 we can create as large a training set as we desire without hiring someone to
 annotate it.
-    How can we evaluate such a classifier? It is usually feasible to get enough
+  How can we evaluate such a classifier? It is usually feasible to get enough
 genuine annotated data for evaluation purposes, because what we need for eval-
 uation is typically much smaller than that for training. We can also use our
-classifier to suggest what to annotate. The most valuable examples for the anno-
+classifier to suggest wha  o annotate. The most valuable examples for the anno-
 tator to vet are those that our classifier makes mistakes on: published sentences
 marked incorrect or random mutations that pass the test are worth passing to
 a human judge.
 
-11.5.4       Feature Engineering
+11.5.4  Feature Engineering
 Feature engineering is the fine art of applying domain knowledge to make it
 easier for machine learning algorithms to do their intended job. In the context
 of our taxonomy here, feature engineering can be considered an important part
 of supervised learning, where the supervision applies to the feature vectors xi
 instead of the associated target annotations yi .
-    It is important to ensure that features are presented to models in a way that
+  It is importan  o ensure that features are presented to models in a way that
 the model can properly use them. Incorporating application-specific knowledge
-into the data instead of learning it sounds like cheating, to amateurs. But the
-pros understand that there are things that cannot be learned easily, and hence
+into the data instead of learning it sounds like cheating, to amateurs. Bu  he
+pros understand tha  here are things that cannot be learned easily, and hence
 are better explicitly put into the feature set.
-    Consider a model to price art at auctions. Auction houses make their money
-by charging a commission to the winning bidder, on top of what they pay
-the owner. Different houses charge different rates, but they can amount to a
-substantial bill. Since the total cost to the winner is split between purchase
+  Consider a model to price art at auctions. Auction houses make their money
+by charging a commission to the winning bidder, on top of wha  hey pay
+the owner. Different houses charge different rates, bu  hey can amoun  o a
+substantial bill. Since the total cos  o the winner is split between purchase
 price and commission, higher commissions may well lower the purchase price,
-by cutting into what the bidder can afford to pay the owner.
-    So how can you represent the commission price in an art pricing model? I can
-think of at least three different approaches, some of which can have disastrous
+by cutting into wha  he bidder can afford to pay the owner.
+  So how can you represen  he commission price in an art pricing model? I can
+think of at leas  hree different approaches, some of which can have disastrous
 outcomes:
 
-    • Specify the commission percentage as a feature: Representing the house
-      cut (say 10%) as a column in the feature set might not be usable in a
-      linear model. The hit taken by the bidder is the product of the tax rate
-      and the final price. It has a multiplicative effect, not an additive effect,
-   4 Give it a try someplace on this page. Pick a word at random and replace it by red. Then
+  • Specify the commission percentage as a feature: Representing the house
+  cut (say 10%) as a column in the feature set might not be usable in a
+  linear model. The hi  aken by the bidder is the product of the tax rate
+  and the final price. It has a multiplicative effect, not an additive effect,
+  4 Give it a try someplace on this page. Pick a word at random and replace it by red. Then
 
 again with the. And finally with defenestrate. Is my original text clearly better written than
 what you get after such a change?
 
-
 [PAGE 390]
-376                                      CHAPTER 11. MACHINE LEARNING
+376  CHAPTER 11. MACHINE LEARNING
 
-        and hence cannot be meaningfully exploited if the price range for the art
-        spans from $100 to $1,000,000.
+  and hence cannot be meaningfully exploited if the price range for the art
+  spans from $100 to $1,000,000.
 
-      • Include the actual commission paid as a feature: Cheater. . . If you include
-        the commission ultimately paid as a feature, you pollute the features with
-        data not known at the time of the auction. Indeed, if all paintings were
-        faced with a 10% tax, and the tax paid was a feature, a perfectly accurate
-        (and completely useless) model would predict the price as ten times the
-        tax paid!
+  • Include the actual commission paid as a feature: Cheater. . . If you include
+  he commission ultimately paid as a feature, you pollute the features with
+  data not known a  he time of the auction. Indeed, if all paintings were
+  faced with a 10% tax, and the tax paid was a feature, a perfectly accurate
+  (and completely useless) model would predic  he price as ten times the
+  ax paid!
 
-      • Set the regression target variable to be the total amount paid: Since the
-        house commission rates and add-on fees are known to the buyer before
-        they make the bid, the right target variable should be the total amount
-        paid. Any given prediction of the total purchase price can be broken down
-        later into the purchase price, commission, and taxes according to the rules
-        of the house.
+  • Se  he regression target variable to be the total amount paid: Since the
+  house commission rates and add-on fees are known to the buyer before
+  hey make the bid, the righ  arget variable should be the total amount
+  paid. Any given prediction of the total purchase price can be broken down
+  later into the purchase price, commission, and taxes according to the rules
+  of the house.
 
-    Feature engineering can be thought of as a domain-dependent version of data
+  Feature engineering can be thought of as a domain-dependent version of data
 cleaning, so the techniques discussed in Section 3.3 all apply here. The most
 important of them will be reviewed here in context, now that we have finally
 reached the point of actually building data-driven models:
 
-      • Z-scores and normalization: Normally-distributed values over compara-
-        ble numerical ranges make the best features, in general. To make the
-        ranges comparable, turn the values into Z-scores, by subtracting off the
-        mean and dividing by the standard deviation, Z = (x − µ)/σ. To make a
-        power law variable more normal, replace x in the feature set with log x.
+  • Z-scores and normalization: Normally-distributed values over compara-
+  ble numerical ranges make the best features, in general. To make the
+  ranges comparable, turn the values into Z-scores, by subtracting off the
+  mean and dividing by the standard deviation, Z = (x − µ)/σ. To make a
+  power law variable more normal, replace x in the feature set with log x.
 
-      • Impute missing values: Make sure there are no missing values in your
-        data and, if so, replace them by a meaningful guess or estimate. Recording
-        that someone’s weight equals −1 is an effortless way to mess up any model.
-        The simplest imputation method replaces each missing value by the mean
-        of the given column, and generally suffices, but stronger methods train
-        a model to predict the missing value based on the other variables in the
-        record. Review Section 3.3.3 for details.
+  • Impute missing values: Make sure there are no missing values in your
+  data and, if so, replace them by a meaningful guess or estimate. Recording
+  hat someone’s weight equals −1 is an effortless way to mess up any model.
+  The simplest imputation method replaces each missing value by the mean
+  of the given column, and generally suffices, but stronger methods train
+  a model to predic  he missing value based on the other variables in the
+  record. Review Section 3.3.3 for details.
 
-      • Dimension reduction: Recall that regularization is a way of forcing mod-
-        els to discard irrelevant features to prevent overfitting. It is even more
-        effective to eliminate irrelevant features before fitting your models, by re-
-        moving them from the data set. When is a feature x likely irrelevant for
-        your model? Poor correlation with the target variable y, plus the lack of
-        any qualitative reason you can give for why x might impact y are both
-        excellent indicators.
-        Dimension reduction techniques like singular-value decomposition are ex-
-        cellent ways to reduce large feature vectors to more powerful and concise
-        representations. The benefits include faster training times, less overfitting,
-        and noise reduction from observations.
-
+  • Dimension reduction: Recall that regularization is a way of forcing mod-
+  els to discard irrelevant features to prevent overfitting. It is even more
+  effective to eliminate irrelevant features before fitting your models, by re-
+  moving them from the data set. When is a feature x likely irrelevant for
+  your model? Poor correlation with the target variable y, plus the lack of
+  any qualitative reason you can give for why x might impact y are both
+  excellent indicators.
+  Dimension reduction techniques like singular-value decomposition are ex-
+  cellent ways to reduce large feature vectors to more powerful and concise
+  representations. The benefits include faster training times, less overfitting,
+  and noise reduction from observations.
 
 [PAGE 391]
-11.6. DEEP LEARNING                                                            377
+11.6. DEEP LEARNING  377
 
-   • Explicit incorporation of non-linear combinations: Certain products or
-     ratios of feature variables have natural interpretations in context. Area
-     or volume are products of length, width, and height, yet cannot be part
-     of any linear model unless explicitly made a column in the feature ma-
-     trix. Aggregate totals, like career points scored in sports or total dollars
-     earned in salary, are usually incomparable between items of different age
-     or duration. But converting totals into rates (like points per game played
-     or dollars per hour) usually make more meaningful features.
-      Defining these products and ratios requires domain-specific information,
-      and careful thought during the feature engineering process. You are much
-      more likely to know the right combinations than your non-linear classifier
-      is to find it on its own.
+  • Explicit incorporation of non-linear combinations: Certain products or
+  ratios of feature variables have natural interpretations in context. Area
+  or volume are products of length, width, and height, yet cannot be part
+  of any linear model unless explicitly made a column in the feature ma-
+  rix. Aggregate totals, like career points scored in sports or total dollars
+  earned in salary, are usually incomparable between items of different age
+  or duration. But converting totals into rates (like points per game played
+  or dollars per hour) usually make more meaningful features.
+  Defining these products and ratios requires domain-specific information,
+  and careful thought during the feature engineering process. You are much
+  more likely to know the right combinations than your non-linear classifier
+  is to find it on its own.
 
-    Don’t be shy here. The difference between a good model and a bad model
+  Don’t be shy here. The difference between a good model and a bad model
 usually comes down to quality of its feature engineering. Advanced machine
 learning algorithms are glamorous, but it is the data preparation that produces
 the results.
 
 
-11.6      Deep Learning
+11.6  Deep Learning
 The machine learning algorithms we have studied here do not really scale well to
 huge data sets, for several reasons. Models like linear regression generally have
 relatively few parameters, say one coefficient per column, and hence cannot
 really benefit from enormous numbers of training examples. If the data has a
 good linear fit, you will be able to find it with a small data set. And if doesn’t,
-well, you didn’t really want to find it anyway.
-    Deep learning is an incredibly exciting recent development in machine learn-
+well, you didn’t really wan  o find it anyway.
+  Deep learning is an incredibly exciting recent development in machine learn-
 ing. It is based on neural networks, a popular approach from the 1980s which
 then fell substantially out of style. But over the past five years something hap-
 pened, and suddenly multi-layer (deep) networks began wildly out-performing
 traditional approaches on classical problems in computer vision and natural
 language processing.
-    Exactly why this happened remains somewhat of a mystery. It doesn’t seem
-that there was a fundamental algorithmic breakthrough so much as that data
+  Exactly why this happened remains somewhat of a mystery. It doesn’t seem
+tha  here was a fundamental algorithmic breakthrough so much as that data
 volume and computational speeds crossed a threshold where the ability to ex-
 ploit enormous amounts of training data overcame methods more effective at
 dealing with a scarce resource. But infrastructure is rapidly developing to lever-
 age this advantage: new open source software frameworks like Google’s Tensor-
 Flow make it easy to specify network architectures to special-purpose processors
 designed to speed training by orders of magnitude.
-    What distinguishes deep learning from other approaches is that it generally
+  What distinguishes deep learning from other approaches is that it generally
 avoids feature engineering. Each layer in a neural network generally accepts
-as its input the output of its previous layer, yielding progressively higher-level
+as its inpu  he output of its previous layer, yielding progressively higher-level
 features as we move up towards the top of the network. This serves to define
-a hierarchy of understanding from the raw input to the final result, and indeed
-
+a hierarchy of understanding from the raw inpu  o the final result, and indeed
 
 [PAGE 392]
-378                                     CHAPTER 11. MACHINE LEARNING
+378  CHAPTER 11. MACHINE LEARNING
 
-               layer 1        layer 2          layer 3         layer 4
+  layer 1  layer 2  layer 3  layer 4
 
-                 v11            v12              v13
+  v11  v12  v13
 
-                                                                 v14
-                                v22              v23
+  v14
+  v22  v23
 
-                 v21
+  v21
 
-                                v32              v33
-                                                                 v24
-                                                          4
-                                                         w24
-                 v31            v42              v43
+  v32  v33
+  v24
+  4
+  w24
+  v31  v42  v43
 
 
 
-   Figure 11.12: Deep learning networks have hidden layers of parameters.
+  Figure 11.12: Deep learning networks have hidden layers of parameters.
 
 
 the penultimate level of a network designed for one task often provides useful
 high-level features for related tasks.
-    Why are neural networks so successful? Nobody really knows. There are
+  Why are neural networks so successful? Nobody really knows. There are
 indications that for many tasks the full weight of these networks are not really
-needed; that what they are doing will eventually be done using less opaque
+needed; that wha  hey are doing will eventually be done using less opaque
 methods. Neural networks seem to work by overfitting, finding a way to use
-millions of examples to fit millions of parameters. Yet they generally manage
+millions of examples to fit millions of parameters. Ye  hey generally manage
 to avoid the worst behavior of overfitting, perhaps by using less precise ways to
-encode knowledge. A system explicitly memorizing long strings of text to split
+encode knowledge. A system explicitly memorizing long strings of tex  o split
 out on demand will seem brittle and overfit, while one representing such phrases
 in a looser way is liable to be more flexible and generalizable.
-    This is a field which is advancing rapidly, enough so that I want to keep
-my treatment strictly at the idea level. What are the key properties of these
+  This is a field which is advancing rapidly, enough so that I wan  o keep
+my treatment strictly a  he idea level. What are the key properties of these
 networks? Why have they suddenly become so successful?
 
  Take-Home Lesson: Deep learning is a very exciting technology that has legs,
@@ -403,7 +396,7 @@ networks? Why have they suddenly become so successful?
 
 
 
-11.6.1     Networks and Depth
+11.6.1  Networks and Depth
 Figure 11.12 illustrates the architecture of a deep learning network. Each node
 x represents a computational unit, which computes the value of a given sim-
 ple function f (x) over all inputs to it. For now, perhaps view it as a simple
@@ -412,5 +405,5 @@ connects the output of node x to the input of a node y higher in the network.
 Further, each such edge has an associated multiplier coefficient wx,y . The value
 actually passed to y is the wx,y · f (x), meaning node y computes a weighted
 sum of its inputs.
-    The left column of Figure 11.12 represents a set of input variables, the values
+  The left column of Figure 11.12 represents a set of input variables, the values
 of which change whenever we ask the network to make a prediction. Think of this

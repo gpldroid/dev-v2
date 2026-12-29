@@ -1,6 +1,6 @@
 [PAGE 257]
 Neural Networks
-                                                                                              9
+  9
 
 
 Neural networks are networks of nerve cells in the brains of humans and animals.
@@ -8,24 +8,24 @@ The human brain has about 100 billion nerve cells. We humans owe our intelligenc
 and our ability to learn various motor and intellectual capabilities to the brain’s
 complex relays and adaptivity. For many centuries biologists, psychologists, and
 doctors have tried to understand how the brain functions. Around 1900 came the
-revolutionary realization that these tiny physical building blocks of the brain, the
+revolutionary realization tha  hese tiny physical building blocks of the brain, the
 nerve cells and their connections, are responsible for awareness, associations,
 thoughts, consciousness, and the ability to learn.
-    The ﬁrst big step toward neural networks in AI was made 1943 by McCulloch and
+  The ﬁrst big step toward neural networks in AI was made 1943 by McCulloch and
 Pitts in an article entitled “A logical calculus of the ideas immanent in nervous activity”
-[AR88]. They were the ﬁrst to present a mathematical model of the neuron as the basic
+[AR88]. They were the ﬁrs  o present a mathematical model of the neuron as the basic
 switching element of the brain. This article laid the foundation for the construction of
 artiﬁcial neural networks and thus for this very important branch of AI.
-    We could consider the ﬁeld of modeling and simulation of neural networks to be
-the bionics branch within AI.1 Nearly all areas of AI attempt to recreate cognitive
+  We could consider the ﬁeld of modeling and simulation of neural networks to be
+the bionics branch within AI.1 Nearly all areas of AI attemp  o recreate cognitive
 processes, such as in logic or in probabilistic reasoning. However, the tools used for
 modeling—namely mathematics, programming languages, and digital computers—
 have very little in common with the human brain. With artiﬁcial neural networks,
-the approach is different. Starting from knowledge about the function of natural
-neural networks, we attempt to model, simulate, and even reconstruct them in
+the approach is different. Starting from knowledge abou  he function of natural
+neural networks, we attemp  o model, simulate, and even reconstruc  hem in
 hardware. Every researcher in this area faces the fascinating and exciting challenge
 of comparing results with the performance of humans.
-    In this chapter we will attempt to outline the historical progression by deﬁning a
+  In this chapter we will attemp  o outline the historical progression by deﬁning a
 model of the neuron and its interconnectivity, starting from the most important
 biological insights. Then we will present several important and fundamental
 models: the Hopﬁeld model, two simple associative memory models, and the—
@@ -35,13 +35,12 @@ exceedingly important in practice—backpropagation algorithm.
  Bionics is concerned with unlocking the “discoveries of living nature” and its innovative
 conversion into technology [Wik13].
 
-© Springer International Publishing AG 2017                                            245
+© Springer International Publishing AG 2017  245
 W. Ertel, Introduction to Artificial Intelligence, Undergraduate Topics
 in Computer Science, DOI 10.1007/978-3-319-58487-4_9
 
-
 [PAGE 258]
-246                                                              9 Neural Networks
+246  9 Neural Networks
 
 Fig. 9.1 Two stages of the
 modeling of a neural network.
@@ -53,68 +52,67 @@ connections between them
 
 
 
-9.1    From Biology to Simulation
+9.1  From Biology to Simulation
 
 Each of the roughly 100 billion neurons in a human brain has, as shown in a
 simpliﬁed representation in Fig. 9.1, the following structure and function. Besides
 the cell body, the neuron has an axon, which can make local connections to other
 neurons over the dendrites. The axon can, however, grow up to a meter long in the
 form of a nerve ﬁber through the body.
-    The cell body of the neuron can store small electrical charges, similarly to a
+  The cell body of the neuron can store small electrical charges, similarly to a
 capacitor or battery. This storage is loaded by incoming electrical impulses from
 other neurons. The more electric impulse comes in, the higher the voltage. If the
 voltage exceeds a certain threshold, the neuron will ﬁre. This means that it unloads
 its store, in that it sends a spike over the axon and the synapses. The electrical
 current divides and reaches many other neurons over the synapses, in which the
 same process takes place.
-    Now the question of the structure of the neural network arises. Each of the
+  Now the question of the structure of the neural network arises. Each of the
 roughly 1011 neurons in the brain is connected to roughly 1000 to 10 000 other
 neurons, which yields a total of over 1014 connections. If we further consider that
 this gigantic number of extremely thin connections is made up of soft,
 three-dimensional tissue and that experiments on human brains are not easy to carry
 out, then it becomes clear why we do not have a detailed circuit diagram of the
 
-
 [PAGE 259]
-9.1 From Biology to Simulation                                                       247
+9.1 From Biology to Simulation  247
 
 brain. Presumably we will never be capable of completely understanding the circuit
 diagram of our brain, based solely on its immense size.
-    From today’s perspective, it is no longer worth even trying to make a complete
+  From today’s perspective, it is no longer worth even trying to make a complete
 circuit diagram of the brain, because the structure of the brain is adaptive.
 It changes itself on the fly and adapts according to the individual’s activities and
 environmental influences. The central role here is played by the synapses, which
-create the connection between neurons. At the connection point between two
+create the connection between neurons. A  he connection point between two
 neurons, it is as if two cables meet. However, the two leads are not perfectly
 conductively connective, rather there is a small gap, which the electrons cannot
 directly jump over. This gap is ﬁlled with chemical substances, so-called neuro-
 transmitters. These can be ionized by an applied voltage and then transport a charge
 over the gap. The conductivity of this gap depends on many parameters, for
 example the concentration and the chemical composition of the neurotransmitter.
-It is enlightening that the function of the brain reacts very sensitively to changes of
+It is enlightening tha  he function of the brain reacts very sensitively to changes of
 this synaptic connection, for example through the influence of alcohol or
 other drugs.
-    How does learning work in such a neural network? The surprising thing here is
-that it is not the actual active units, namely the neurons, which are adaptive, rather it
+  How does learning work in such a neural network? The surprising thing here is
+that it is no  he actual active units, namely the neurons, which are adaptive, rather it
 is the connections between them, that is, the synapses. Speciﬁcally, this can change
 their conductivity. We know that a synapse is made stronger by however much
-more electrical current it must carry. Stronger here means that the synapse has a
+more electrical current it must carry. Stronger here means tha  he synapse has a
 higher conductivity. Synapses which are used often obtain an increasingly higher
 weight. For synapses which are used infrequently or are not active at all, the
 conductivity continues to decrease. This can even lead to them dying off.
-    All neurons in the brain work asynchronously and in parallel, but, compared to a
+  All neurons in the brain work asynchronously and in parallel, but, compared to a
 computer, at very low speed. The time for a neural impulse takes about a millisecond,
 exactly the same as the time for the ions to be transported over the synaptic gap. The
 clock frequency of the neuron then is under one kilohertz and is thus lower than that
 of modern computers by a factor of 106. This disadvantage, however, is more than
 compensated for in many complex cognitive tasks, such as image recognition, by the
 very high degree of parallel processing in the network of nerve cells.
-    The connection to the outside world comes about through sensor neurons, for
+  The connection to the outside world comes abou  hrough sensor neurons, for
 example on the retina in the eyes, or through nerve cells with very long axons
 which reach from the brain to the muscles and thus can carry out actions such as the
 movement of a leg.
-    However, it is still unclear how the principles discussed make intelligent
-behavior possible. Just like many researchers in neuroscience, we will attempt to
+  However, it is still unclear how the principles discussed make intelligent
+behavior possible. Just like many researchers in neuroscience, we will attemp  o
 explain using simulations of a simple mathematical model how cognitive tasks, for
 example pattern recognition, become possible.
 
@@ -122,27 +120,26 @@ example pattern recognition, become possible.
 9.1.1 The Mathematical Model
 
 First we replace the continuous time axis with a discrete time scale. The neuron
-i carries out the following calculation in a time step. The “loading” of the activation
-
+i carries ou  he following calculation in a time step. The “loading” of the activation
 
 [PAGE 260]
-248                                                                         9 Neural Networks
+248  9 Neural Networks
 
 potential is accomplished simply by summation of the weighted output values
 x1, … , xn of all incoming connections over the formula
-                                             n
-                                             X
-                                                   wij xj :
-                                             j¼1
+  n
+  X
+  wij xj :
+  j¼1
 
 
 This weighted sum is calculated by most neural models. Then an activation function
 f is applied to it and the result
-                                                                  !
-                                                   n
-                                                   X
-                                      xi ¼ f             wij xj
-                                                   j¼1
+  !
+  n
+  X
+  xi ¼ f  wij xj
+  j¼1
 
 
 is passed on to the neighboring neurons as output over the synaptic weights. In
@@ -152,24 +149,24 @@ calculates only the weighted sum of the input values and passes this on. However
 this frequently leads to convergence problems with the neural dynamics because the
 function f ðxÞ ¼ x is unbounded and the function values can grow beyond all limits
 over time.
-   Very well restricted, in contrast, is the threshold function (Heaviside step
+  Very well restricted, in contrast, is the threshold function (Heaviside step
 function)
-                                         (
-                                           0 if x\H;
-                              H H ð xÞ ¼
-                                           1 else.
+  (
+  0 if x\H;
+  H H ð xÞ ¼
+  1 else.
 
 The whole neuron then computes its output as
-                                     (            Xn
-                                         0   if       j¼1
-                                                              wij xj \H;
-                              xi ¼
-                                         1   else.
+  (  Xn
+  0  if  j¼1
+  wij xj \H;
+  xi ¼
+  1  else.
 
 This formula is identical to (8.1) on page 187, in other words, to a perceptron with the
 threshold H (Fig. 9.3 on page 249). The input neurons 1, … , n here have only the
 function of variables which pass on their externally set values x1, … , xn unchanged.
-   The step function is quite sensible for binary neurons because the activation of a
+  The step function is quite sensible for binary neurons because the activation of a
 neuron can only take on the values zero or one anyway. In contrast, for continuous
 
 
@@ -178,9 +175,8 @@ neuron can only take on the values zero or one anyway. In contrast, for continuo
 Fig. 9.2 The structure of a formal neuron, which applies the activation function f to the weighted
 sum of all inputs
 
-
 [PAGE 261]
-9.1 From Biology to Simulation                                                               249
+9.1 From Biology to Simulation  249
 
 
 
@@ -197,70 +193,69 @@ T ! 0 the step function results
 neurons with activations between 0 and 1, the step function creates a discontinuity.
 However, this can be smoothed out by a sigmoid function, such as
 
-                                                    1
-                                      f ðxÞ ¼           x H
-                                                1þe      T
+  1
+  f ðxÞ ¼  x H
+  1þe  T
 
 
 
 with the graph in Fig. 9.4. Near the critical area around the threshold H, this
 function behaves close to linearly and it has an asymptotic limit. The smoothing can
 be varied by the parameter T.
-   Modeling learning is central to the theory of neural networks. As previously
+  Modeling learning is central to the theory of neural networks. As previously
 mentioned, one possibility of learning consists of strengthening a synapse
-according to how many electrical impulses it must transmit. This principle was
+according to how many electrical impulses it mus  ransmit. This principle was
 postulated by D. Hebb in 1949 and is known as the Hebb rule:
 
 
-   If there is a connection wij between neuron j and neuron i and repeated signals
-   are sent from neuron j to neuron i, which results in both neurons being
-   simultaneously active, then the weight wij is reinforced. A possible formula
-   for the weight change Dwij is
+  If there is a connection wij between neuron j and neuron i and repeated signals
+  are sent from neuron j to neuron i, which results in both neurons being
+  simultaneously active, then the weight wij is reinforced. A possible formula
+  for the weight change Dwij is
 
-                                         Dwij ¼ gxi xj
+  Dwij ¼ gxi xj
 
-   with the constant η (learning rate), which determines the size of the individual
-   learning steps.
-
+  with the constant η (learning rate), which determines the size of the individual
+  learning steps.
 
 [PAGE 262]
-250                                                                   9 Neural Networks
+250  9 Neural Networks
 
-   There are many modiﬁcations of this rule, which then result in different types of
+  There are many modiﬁcations of this rule, which then result in differen  ypes of
 networks or learning algorithms. In the following sections, we will become familiar
 with a few of these.
 
 
-9.2    Hopfield Networks
+9.2  Hopfield Networks
 
-Looking at the Hebb rule, we see that for neurons with values between zero and one,
+Looking a  he Hebb rule, we see that for neurons with values between zero and one,
 the weights can only grow with time. It is not possible for a neuron to weaken or even
 die according to this rule. This can be modeled, for example, by a decay constant
 which weakens an unused weight by a constant factor per time step, such as 0.99.
-   This problem is solved quite differently by the model presented by Hopﬁeld in
+  This problem is solved quite differently by the model presented by Hopﬁeld in
 1982 [Hop82]. It uses binary neurons, but with the two values −1 for inactive and 1
 for active. Using the Hebb rule we obtain a positive contribution to the weight
 whenever two neurons are simultaneously active. If, however, only one of the two
 neurons is active, Dwij is negative.
-   Hopﬁeld networks, which are a beautiful and visualizable example of
+  Hopﬁeld networks, which are a beautiful and visualizable example of
 auto-associative memory, are based on this idea. Patterns can be stored in
-auto-associative memory. To call up a saved pattern, it is sufﬁcient to provide a
+auto-associative memory. To call up a saved pattern, it is sufﬁcien  o provide a
 similar pattern. The store then ﬁnds the most similar saved pattern. A classic
 application of this is handwriting recognition.
-   In the learning phase of a Hopﬁeld network, N binary coded patterns, saved in the
+  In the learning phase of a Hopﬁeld network, N binary coded patterns, saved in the
 vectors q1, … , qN, are supposed to be learned. Each component qij 2 f 1; 1g of such
 a vector q j represents a pixel of a pattern. For vectors consisting of n pixels, a neural
 network with n neurons is used, one for each pixel position. The neurons are fully
-connected with the restriction that the weight matrix is symmetric and all diagonal
+connected with the restriction tha  he weight matrix is symmetric and all diagonal
 elements wij are zero. That is, there is no connection between a neuron and itself.
-   The fully connected network includes complex feedback loops, so-called
+  The fully connected network includes complex feedback loops, so-called
 recurrences, in the network (Fig. 9.5).
-   N patterns can be learned by simply calculating all weights with the formula
+  N patterns can be learned by simply calculating all weights with the formula
 
-                                              N
-                                           1X
-                                   wij ¼        qk qk :                             ð9:1Þ
-                                           N k¼1 i j
+  N
+  1X
+  wij ¼  qk qk :  ð9:1Þ
+  N k¼1 i j
 
 This formula points out an interesting relationship to the Hebb rule. Each pattern in
 which the pixels i and j have the same value makes a positive contribution to the weight
@@ -270,32 +265,31 @@ which the pixels i and j have the same value makes a positive contribution to th
 
 Fig. 9.5 Recurrent connections between two neurons in a Hopﬁeld network
 
-
 [PAGE 263]
-9.2 Hopfield Networks                                                              251
+9.2 Hopfield Networks  251
 
 wij . Each other pattern makes a negative contribution. Since each pixel corresponds to
 a neuron, here the weights between neurons which simultaneously have the same
 value are being reinforced. Please note this small difference to the Hebb rule.
-    Once all the patterns have been stored, the network can be used for pattern
+  Once all the patterns have been stored, the network can be used for pattern
 recognition. We give the network a new pattern x and update the activations of all
 neurons in an asynchronous process according to the rule
-                                 (              Pn
-                                         1 if     j¼1 wij xj \ 0;
-                          xi ¼                    j6¼i                           ð9:2Þ
-                                     1     else
+  (  Pn
+  1 if  j¼1 wij xj  0;
+  xi ¼  j6¼i  ð9:2Þ
+  1  else
 
 until the network becomes stable, that is, until no more activations change. As a
 program schema this reads as follows:
 
 
-                        H OPFIELDA SSOCIATOR (q)
-                        Initialize all neurons: x = q
-                        Repeat
-                           i = Random(1, n)
-                           Update neuron i according to (9.2)
-                        Until x converges
-                        Return (x)
+  H OPFIELDA SSOCIATOR (q)
+  Initialize all neurons: x = q
+  Repeat
+  i = Random(1, n)
+  Update neuron i according to (9.2)
+  Until x converges
+  Return (x)
 
 
 
@@ -305,26 +299,25 @@ We apply the described algorithm to a simple pattern recognition example. It sho
 recognize digits in a 10  10 pixel ﬁeld. The Hopﬁeld network thus has 100
 neurons with a total of
 
-                                     100  99
-                                              ¼ 4950
-                                        2
+  100  99
+  ¼ 4950
+  2
 
-weights. First the patterns of the digits 1, 2, 3, 4 in Fig. 9.6 above on page 252 are
+weights. Firs  he patterns of the digits 1, 2, 3, 4 in Fig. 9.6 above on page 252 are
 trained. That is, the weights are calculated by (9.1) on page 250. Then we put in the
-pattern with added noise and let the Hopﬁeld dynamics run until convergence. In
+pattern with added noise and le  he Hopﬁeld dynamics run until convergence. In
 rows 2 to 4 in the ﬁgure, ﬁve snapshots of the network’s development are shown
 during recognition. At 10% noise all four learned patterns are very reliably rec-
 ognized. Above about 20% noise the algorithm frequently converges to other
 learned patterns or even to patterns which were not learned. Several such pattern are
 shown in Fig. 9.6 on page 252 below.
-    Now we save the digits 0 to 9 (Fig. 9.7 on page 253 top) in the same network
-and test the network again with patterns that have a random amount of about 10%
-inverted pixels. In the ﬁgure we clearly see that the Hopﬁeld iteration often does not
+  Now we save the digits 0 to 9 (Fig. 9.7 on page 253 top) in the same network
+and tes  he network again with patterns that have a random amount of about 10%
+inverted pixels. In the ﬁgure we clearly see tha  he Hopﬁeld iteration often does not
 converge to the most similar learned state even for only 10% noise. Evidently the
 
-
 [PAGE 264]
-252                                                                         9 Neural Networks
+252  9 Neural Networks
 
 
 
@@ -340,5 +333,5 @@ into the theory of this network.
 
 9.2.2 Analysis
 
-In 1982, John Hopﬁeld showed in [Hop82] that this model is formally equivalent to
+In 1982, John Hopﬁeld showed in [Hop82] tha  his model is formally equivalen  o
 a physical model of magnetism. Small elementary magnets, so-called spins,

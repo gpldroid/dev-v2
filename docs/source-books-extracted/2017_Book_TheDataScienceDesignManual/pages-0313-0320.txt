@@ -1,26 +1,26 @@
 [PAGE 313]
-298                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+298  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
 
 
 
 
-                               X2
-                                                         Class 1:
-                                                         Class 2:
-                                                         Class 3:
-                                                         Others:
+  X2
+  Class 1:
+  Class 2:
+  Class 3:
+  Others:
 
-                                          X1
-
-
-
-
-               X2                   X2              X2
+  X1
 
 
 
 
-                       X1                 X1                        X1
+  X2  X2  X2
+
+
+
+
+  X1  X1  X1
 
 
 
@@ -30,228 +30,223 @@ way to do multi-class classification.
 
 
 Completely Agree ↔ Mostly Agree ↔ Neutral ↔ Mostly Disagree ↔ Completely Disagree
-         Four stars ↔ Three stars ↔ Two stars ↔ One stars ↔ Zero stars
+  Four stars ↔ Three stars ↔ Two stars ↔ One stars ↔ Zero stars
 
 
-    Classes defined by such Likert scales are ordinal, and hence such class num-
+  Classes defined by such Likert scales are ordinal, and hence such class num-
 bers are a perfectly reasonable thing to regress against. In particular, mistak-
-enly assigning an element to an adjacent class is much less of a problem than
-assigning it to the wrong end of the scale.
-    But generally speaking, class labels are not ordinal. A better idea for multi-
+enly assigning an elemen  o an adjacent class is much less of a problem than
+assigning i  o the wrong end of the scale.
+  But generally speaking, class labels are not ordinal. A better idea for multi-
 class discrimination involves building many one-vs.-all classifiers, as shown in
 Figure 9.19. For each of the possible classes Ci , where 1 ≤ i ≤ c, we train a
-logistic classifier to distinguish elements of Ci against the union of elements from
+logistic classifier to distinguish elements of Ci agains  he union of elements from
 all other classes combined. To identify the label associated with a new element
 x, we test it against all c of these classifiers, and return the label i which has
 the highest associated probability.
-    This approach should seem straightforward and reasonable, but note that
+  This approach should seem straightforward and reasonable, but note that
 the classification problem gets harder the more classes you have. Consider the
 monkey. By flipping a coin, a monkey should be able to correctly label 50% of
 the examples in any binary classification problem. But now assume there are
 a hundred classes. The monkey will only guess correctly 1% of the time. The
-task is now very hard, and even an excellent classifier will have a difficult time
+task is now very hard, and even an excellent classifier will have a difficul  ime
 producing good results on it.
 
-9.7.3     Hierarchical Classification
+9.7.3  Hierarchical Classification
 When your problem contains a large number of classes, it pays to group them
 into a tree or hierarchy so as to improve both accuracy and efficiency. Suppose
 
-
 [PAGE 314]
-9.7. ISSUES IN LOGISTIC CLASSIFICATION                                          299
+9.7. ISSUES IN LOGISTIC CLASSIFICATION  299
 
 we built a binary tree, where each individual category is represented by a leaf
 node. Each internal node represents a classifier for distinguishing between the
 left descendants and the right descendants.
-     To use this hierarchy to classify a new item x, we start at the root. Running
+  To use this hierarchy to classify a new item x, we start a  he root. Running
 the root classifier on x will specify it as belonging to either the left or right
 subtree. Moving down one level, we compare x with the new node’s classifier
 and keep recurring until we hit a leaf, which defines the label assigned to x.
-The time it takes is proportional to the height of the tree, ideally logarithmic
+The time i  akes is proportional to the height of the tree, ideally logarithmic
 in the number of classes c, instead of being linear in c if we explicitly compare
 against every class. Classifiers based on this approach are called decision trees,
 and will be discussed further in Section 11.2.
-     Ideally this hierarchy can be built from domain knowledge, ensuring that
+  Ideally this hierarchy can be built from domain knowledge, ensuring that
 categories representing similar classes are grouped together. This has two ben-
 efits. First, it makes it more likely that misclassifications will still produce
 labels from similar classes. Second, it means that intermediate nodes can define
 higher-order concepts, which can be more accurately recognized. Suppose that
 the one hundred categories in a image classification problem included “car,”
 “truck,” “boat,” and “bicycle”. When all of these categories are descendants of
-an intermediate node called “vehicle,” we can interpret the path to this node as
+an intermediate node called “vehicle,” we can interpre  he path to this node as
 a lower-resolution, higher-accuracy classifier.
-     There is another, independent danger with classification that becomes more
+  There is another, independent danger with classification that becomes more
 acute as the number of classes grows. Members of certain classes (think “college
 students”) are much more plentiful than others, like “rock stars.” The relative
 disparity between the size of the largest and smallest classes typically grows
 along with number of classes.
-     For this example, let’s agree that “rock stars” tend to be sullen, grungy-
+  For this example, let’s agree that “rock stars” tend to be sullen, grungy-
 looking males, providing useful features for any classifier. However, only a
 small fraction of sullen, grungy-looking males are rock stars, because there are
 extremely few people who have succeeded in this demanding profession. Clas-
 sification systems which do not have a proper sense of the prior distribution on
 labels are doomed having many false positives, by assigning rare labels much
 too frequently.
-     This is the heart of Baysian analysis: updating our current (prior) under-
+  This is the heart of Baysian analysis: updating our current (prior) under-
 standing of the probability distribution in the face of new evidence. Here, the
 evidence is the result is from a classifier. If we incorporate a sound prior distri-
 bution into our reasoning, we can ensure that items require particularly strong
 evidence to be assigned to rare classes.
 
 
-9.7.4     Partition Functions and Multinomial Regression
+9.7.4  Partition Functions and Multinomial Regression
 Recall that our preferred means of multi-class classification involved training
 independent single-class vs. all logistic classifiers Fi (x), where 1 ≤ i ≤ c and c
 is the number of distinct labels. One minor issue remains. The probabilities we
 get from logistic regression aren’t really probabilities. Turning them into real
 probabilities requires the idea of a partition function.
 
-
 [PAGE 315]
-300                  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+300  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
 
-   For any particular item x, summing up the “probabilities” over all possible
+  For any particular item x, summing up the “probabilities” over all possible
 labels for x should yield T = 1, where
-                                       c
-                                       X
-                                 T =         Fi (x).
-                                       i=1
+  c
+  X
+  T =  Fi (x).
+  i=1
 
 But should doesn’t mean is. All of these classifiers were trained independently,
 and hence there is nothing forcing them to sum to T = 1.
-    A solution is to divide all of these probabilities by the appropriate constant,
-namely F 0 (x) = F (x)/T . This may sound like a kludge, because it is. But this
+  A solution is to divide all of these probabilities by the appropriate constant,
+namely F 0 (x) = F (x)/T . This may sound like a kludge, because it is. Bu  his
 is essentially what physicists do when they talk about partition functions, which
 serve as denominators turning something proportional to probabilities into real
 probabilities.
-    Multinomial regression is a more principled method of training independent
-single-class vs. all classifiers, so that the probabilities work out right. This
+  Multinomial regression is a more principled method of training independent
+single-class vs. all classifiers, so tha  he probabilities work out right. This
 involves using the correct partition function for log odds ratios, which are com-
 puted with exponentials of the resulting values. More than this I will not say,
 but it is reasonable to look for a multinomial regression function in your favorite
 machine learning library and see how it does when faced with a multi-class re-
 gression problem.
-    A related notion to the partition function arises in Baysian analysis. We are
+  A related notion to the partition function arises in Baysian analysis. We are
 often faced with a challenge of identifying the most likely item label, say A, as
 a function of evidence E. Recall that Bayes’ theorem states that
-                                        P (E|A)P (A)
-                            P (A|E) =
-                                            P (E)
+  P (E|A)P (A)
+  P (A|E) =
+  P (E)
 
 Computing this as a real probability requires knowing the denominator P (E),
 which can be a murky thing to compute. But comparing P (A|E) to P (B|E) in
 order to determine whether label A is more likely than label B does not require
 knowing P (E), since it is the same in both expressions. Like a physicist, we can
-waive it away, mumbling about the “partition function.”
+waive it away, mumbling abou  he “partition function.”
 
 
-9.8     Chapter Notes
+9.8  Chapter Notes
 Linear and logistic regression are standard topics in statistics and optimization.
 Textbooks on linear/logistic regression and its applications include [JWHT13,
 Wei05].
-   The treatment of the gradient descent approach to solving regression here
+  The treatment of the gradient descent approach to solving regression here
 was inspired by Andrew Ng, as presented in his Coursera machine learning
 course. I strongly recommend his video lectures to those interested in a more
 thorough treatment of the subject.
-   The discovery that butter production in Bangladesh accurately forecasted
+  The discovery that butter production in Bangladesh accurately forecasted
 the S&P 500 stock index is due to Leinweber [Lei07]. Unfortunately, like most
 spurious correlations it broke down immediately after its discovery, and no
 longer has predictive power.
 
-
 [PAGE 316]
-9.9. EXERCISES                                                                          301
+9.9. EXERCISES  301
 
-9.9      Exercises
+9.9  Exercises
 Linear Regression
  9-1. [3] Construct an example on n ≥ 6 points where the optimal regression line is
-      y = x, even though none of the input points lie directly on this line.
- 9-2. [3] Suppose we fit a regression line to predict the shelf life of an apple based on
-      its weight. For a particular apple, we predict the shelf life to be 4.6 days. The
-      apples residual is −0.6 days. Did we over or under estimate the shelf-life of the
-      apple? Explain your reasoning.
- 9-3. [3] Suppose we want to find the best-fitting function y = f (x) where y = w2 x +
-      wx. How can we use linear regression to find the best value of w?
+  y = x, even though none of the input points lie directly on this line.
+ 9-2. [3] Suppose we fit a regression line to predic  he shelf life of an apple based on
+  its weight. For a particular apple, we predic  he shelf life to be 4.6 days. The
+  apples residual is −0.6 days. Did we over or under estimate the shelf-life of the
+  apple? Explain your reasoning.
+ 9-3. [3] Suppose we wan  o find the best-fitting function y = f (x) where y = w2 x +
+  wx. How can we use linear regression to find the best value of w?
  9-4. [3] Suppose we have the opportunity to pick between using the best fitting
-      model of the form y = f (x) where y = w2 x or y = wx, for constant coefficient
-      w. Which of these is more general, or are they identical?
+  model of the form y = f (x) where y = w2 x or y = wx, for constant coefficient
+  w. Which of these is more general, or are they identical?
  9-5. [5] Explain what a long-tailed distribution is, and provide three examples of rel-
-      evant phenomena that have long tails. Why are they important in classification
-      and regression problems?
- 9-6. [5] Using a linear algebra library/package, implement the closed form regression
-      solver w = (AT A)−1 AT b. How well does it perform, relative to an existing
-      solver?
- 9-7. [3] Establish the effect that different values for the constant c of the logit function
-      have on the probability of classification being 0.01, 1, 2, and 10 units from the
-      boundary.
+  evant phenomena that have long tails. Why are they important in classification
+  and regression problems?
+ 9-6. [5] Using a linear algebra library/package, implemen  he closed form regression
+  solver w = (AT A)−1 AT b. How well does it perform, relative to an existing
+  solver?
+ 9-7. [3] Establish the effec  hat different values for the constant c of the logit function
+  have on the probability of classification being 0.01, 1, 2, and 10 units from the
+  boundary.
 
 Experiments with Linear Regression
  9-8. [5] Experiment with the effects of fitting non-linear functions with linear regres-
-      sion. For a given (x, y) data set, construct the best fitting line where the set
-      of variables are {1, x, . . . , xk }, for a range of different k. Does the model get
-      better or worse over the course of this process, both in terms of fitting error and
-      general robustness?
+  sion. For a given (x, y) data set, construc  he best fitting line where the set
+  of variables are {1, x, . . . , xk }, for a range of different k. Does the model get
+  better or worse over the course of this process, both in terms of fitting error and
+  general robustness?
  9-9. [5] Experiment with the effects of feature scaling in linear regression. For a
-      given data set with at least two features (dimensions), multiply all the values
-      of one feature by 10k , for −10 ≤ k ≤ 10. Does this operation cause a loss of
-      numerical accuracy in fitting?
+  given data set with at leas  wo features (dimensions), multiply all the values
+  of one feature by 10k , for −10 ≤ k ≤ 10. Does this operation cause a loss of
+  numerical accuracy in fitting?
 9-10. [5] Experiment with the effects of highly correlated features in linear regression.
-      For a given (x, y) data set, replicate the value of x with small but increasing
-      amounts of random noise. What is returned when the new column is perfectly
-      correlated with the original? What happens with increasing amounts of random
-      noise?
+  For a given (x, y) data set, replicate the value of x with small but increasing
+  amounts of random noise. What is returned when the new column is perfectly
+  correlated with the original? What happens with increasing amounts of random
+  noise?
 9-11. [5] Experiment with the effects of outliers on linear regression. For a given (x, y)
-      data set, construct the best fitting line. Repeatedly delete the point with the
-      largest residual, and refit. Is the sequence of predicted slopes relatively stable
-      for much of this process?
+  data set, construc  he best fitting line. Repeatedly delete the point with the
+  largest residual, and refit. Is the sequence of predicted slopes relatively stable
+  for much of this process?
 9-12. [5] Experiment with the effects of regularization on linear/logistic regression.
-      For a given multi-dimensional data set, construct the best fitting line with (a)
-
+  For a given multi-dimensional data set, construc  he best fitting line with (a)
 
 [PAGE 317]
-302                   CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
+302  CHAPTER 9. LINEAR AND LOGISTIC REGRESSION
 
-      no regularization, (b) ridge regression, and (c) LASSO regression; the latter two
-      with a range of constraint values. How does the accuracy of the model change
-      as we reduce the size and number of parameters?
+  no regularization, (b) ridge regression, and (c) LASSO regression; the latter two
+  with a range of constraint values. How does the accuracy of the model change
+  as we reduce the size and number of parameters?
 
 Implementation Projects
 9-13. [5] Use linear/logistic regression to build a model for one of the following The
-      Quant Shop challenges:
+  Quant Shop challenges:
 
-       (a) Miss Universe.
-       (b) Movie gross.
-       (c) Baby weight.
-       (d) Art auction price.
-       (e) White Christmas.
-       (f) Football champions.
-       (g) Ghoul pool.
-       (h) Gold/oil prices.
+  (a) Miss Universe.
+  (b) Movie gross.
+  (c) Baby weight.
+  (d) Art auction price.
+  (e) White Christmas.
+  (f) Football champions.
+  (g) Ghoul pool.
+  (h) Gold/oil prices.
 
 9-14. [5] This story about predicting the results of the NCAA college basketball
-      tournament is instructive:
-      http://www.nytimes.com/2015/03/22/opinion/sunday/making-march-madness-easy.
-      html.
-      Implement such a logistic regression classifier, and extend it to other sports like
-      football.
+  ournament is instructive:
+  http://www.nytimes.com/2015/03/22/opinion/sunday/making-march-madness-easy.
+  html.
+  Implement such a logistic regression classifier, and extend i  o other sports like
+  football.
 
 Interview Questions
 9-15. [8] Suppose we are training a model using stochastic gradient descent. How do
-      we know if we are converging to a solution?
+  we know if we are converging to a solution?
 9-16. [5] Do gradient descent methods always converge to the same point?
 9-17. [5] What assumptions are required for linear regression? What if some of these
-      assumptions are violated?
+  assumptions are violated?
 9-18. [5] How do we train a logistic regression model? How do we interpret its coeffi-
-      cients?
+  cients?
 
 Kaggle Challenges
 9-19. Identify what is being cooked, given the list of ingredients.
-      https://www.kaggle.com/c/whats-cooking
+  https://www.kaggle.com/c/whats-cooking
 9-20. Which customers are satisfied with their bank?
-      https://www.kaggle.com/c/santander-customer-satisfaction
+  https://www.kaggle.com/c/santander-customer-satisfaction
 9-21. What does a worker need access to in order to do their job?
-      https://www.kaggle.com/c/amazon-employee-access-challenge
-
+  https://www.kaggle.com/c/amazon-employee-access-challenge
 
 [PAGE 318]
 Chapter 10
@@ -259,89 +254,87 @@ Chapter 10
 Distance and Network
 Methods
 
-      When a measure becomes a target, it ceases to be a measure.
-                                          – Charles Goodhart (Goodhart’s Law)
+  When a measure becomes a target, it ceases to be a measure.
+  – Charles Goodhart (Goodhart’s Law)
 
 
 An n × d data matrix, consisting of n examples/rows each defined by d fea-
 tures/columns, naturally defines a set of n points in a d-dimensional geometric
 space. Interpreting examples as points in space provides a powerful way to
-think about them – like the stars in the heavens. Which stars are the closest
+think abou  hem – like the stars in the heavens. Which stars are the closest
 to our sun, i.e. our nearest neighbors? Galaxies are natural groupings of stars
 identified by clustering the data. Which stars share the Milky Way with our
 sun?
-    There is a close connection between collections of points in space and vertices
+  There is a close connection between collections of points in space and vertices
 in networks. Often we build networks from geometric point sets, by connecting
 close pairs of points by edges. Conversely, we can build point sets from networks,
 by embedding the vertices in space, so that pairs of connected vertices are
 located near each other in the embedding.
-    Several of the important problems on geometric data readily generalize to
+  Several of the important problems on geometric data readily generalize to
 network data, including nearest neighbor classification and clustering. Thus
-we treat both topics together in this chapter, to better exploit the synergies
+we treat both topics together in this chapter, to better exploi  he synergies
 between them.
 
 
 
-10.1        Measuring Distances
+10.1  Measuring Distances
 The most basic issue in the geometry of points p and q in d dimensions is how
-best to measure the distance between them. It might not be obvious that there
+bes  o measure the distance between them. It might not be obvious tha  here
 is any issue here to speak of, since the traditional Euclidean metric is obviously
 
-                                             303
+  303
 © The Author(s) 2017
 S.S. Skiena, The Data Science Design Manual,
 Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_10
 
-
 [PAGE 319]
-304                  CHAPTER 10. DISTANCE AND NETWORK METHODS
+304  CHAPTER 10. DISTANCE AND NETWORK METHODS
 
 how you measure distances. The Euclidean matrix defines
-                                    v
-                                    u d
-                                    uX
-                          d(p, q) = t   |pi − qi |2
-                                           i=1
+  v
+  u d
+  uX
+  d(p, q) =  |pi − qi |2
+  i=1
 
-    But there are other reasonable notions of distance to consider. Indeed, what
+  Bu  here are other reasonable notions of distance to consider. Indeed, what
 is a distance metric? How does it differ from an arbitrary scoring function?
 
-10.1.1       Distance Metrics
+10.1.1  Distance Metrics
 Distance measures most obviously differ from similarity scores, like the correla-
 tion coefficient, in their direction of growth. Distance measures get smaller as
 items become more similar, while the converse is true of similarity functions.
-    There are certain useful mathematical properties we assume of any reason-
+  There are certain useful mathematical properties we assume of any reason-
 able distance measure. We say a distance measure is a metric if it satisfies the
 following properties:
-      • Positivity: d(x, y) ≥ 0 for all x and y.
-      • Identity: d(x, y) = 0 if and only if x = y.
-      • Symmetry: d(x, y) = d(y, x) for all x and y.
-      • Triangle inequality: d(x, y) ≤ d(x, z) + d(z, y) for all x, y, and z.
+  • Positivity: d(x, y) ≥ 0 for all x and y.
+  • Identity: d(x, y) = 0 if and only if x = y.
+  • Symmetry: d(x, y) = d(y, x) for all x and y.
+  • Triangle inequality: d(x, y) ≤ d(x, z) + d(z, y) for all x, y, and z.
 These properties are important for reasoning about data. Indeed, many algo-
 rithms work correctly only when the distance function is a metric.
-    The Euclidean distance is a metric, which is why these conditions seem
+  The Euclidean distance is a metric, which is why these conditions seem
 so natural to us. However, other equally-natural similarity measures are not
 distance metrics:
 
-      • Correlation coefficient: Fails positivity because it ranges from −1 to 1.
-        Also fails identity, as the correlation of a sequence with itself is 1.
-      • Cosine similarity/dot product: Similar to correlation coefficient, it fails
-        positivity and identity for the same reason.
-      • Travel times in a directed network: In a world with one-way streets, the
-        distance from x to y is not necessarily the same as the distance from y to
-        x.
-      • Cheapest airfare: This often violates the triangle inequality, because the
-        cheapest way to fly from x to y might well involve taking a detour through
-        z, due to bizarre airline pricing strategies.
+  • Correlation coefficient: Fails positivity because it ranges from −1 to 1.
+  Also fails identity, as the correlation of a sequence with itself is 1.
+  • Cosine similarity/dot product: Similar to correlation coefficient, it fails
+  positivity and identity for the same reason.
+  • Travel times in a directed network: In a world with one-way streets, the
+  distance from x to y is not necessarily the same as the distance from y to
+  x.
+  • Cheapest airfare: This often violates the triangle inequality, because the
+  cheapest way to fly from x to y might well involve taking a detour through
+  z, due to bizarre airline pricing strategies.
 
-   By contrast, it is not immediately obvious that certain well-known distance
+  By contrast, it is not immediately obvious that certain well-known distance
 functions are metrics, such as edit distance used in string matching. Instead of
 making assumptions, prove or disprove each of the four basic properties, to be
 sure you understand what you are working with.
 
-
 [PAGE 320]
-10.1. MEASURING DISTANCES                                                     305
+10.1. MEASURING DISTANCES  305
 
 
 
@@ -349,33 +342,33 @@ sure you understand what you are working with.
 Figure 10.1: Many different paths across a grid have equal Manhattan (L1 )
 distance.
 
-10.1.2     The Lk Distance Metric
+10.1.2  The Lk Distance Metric
 The Euclidean distance is just a special case of a more general family of distance
 functions, known as the Lk distance metric or norm:
-                            v
-                            u d                   d
-                            uX                    X
-                dk (p, q) = k
-                            t     |pi − qi |k = (   |pi − qi |k )1/k
-                              i=1               i=1
+  v
+  u d  d
+  uX  X
+  dk (p, q) = k
+  |pi − qi |k = (  |pi − qi |k )1/k
+  i=1  i=1
 
 The parameter k provides a way to trade off between the largest and the total
 dimensional differences. The value for k can be any number between 1 and ∞,
 with particularly popular values including:
-   • Manhattan distance (k = 1): If we ignore exceptions like Broadway,
-     all streets in Manhattan run east–west and all avenues north–south, thus
-     defining a regular grid. The distance between two locations is then the
-     sum of this north–south difference and the east–west difference, since tall
-     buildings prevent any chance of shortcuts.
-     Similarly, the L1 or Manhattan distance is the total sum of the deviations
-     between the dimensions. Everything is linear, so a difference of 1 in each
-     of two dimensions is the same as a difference of 2 in only one dimension.
-     Because we cannot take advantage of diagonal short-cuts, there are typi-
-     cally many possible shortest paths between two points, as shown in Figure
-     10.1.
-   • Euclidean distance (k = 2): This is the most popular distance metric,
-     offering more weight to the largest dimensional deviation without over-
-     whelming the lesser dimensions.
-   • Maximum component (k = ∞): As the value of k increases, smaller
-     dimensional differences fade into irrelevance. If a > b, then ak  bk .
-     Taking the kth root of ak + bk approaches a as bk /ak → 0.
+  • Manhattan distance (k = 1): If we ignore exceptions like Broadway,
+  all streets in Manhattan run east–west and all avenues north–south, thus
+  defining a regular grid. The distance between two locations is then the
+  sum of this north–south difference and the east–west difference, since tall
+  buildings prevent any chance of shortcuts.
+  Similarly, the L1 or Manhattan distance is the total sum of the deviations
+  between the dimensions. Everything is linear, so a difference of 1 in each
+  of two dimensions is the same as a difference of 2 in only one dimension.
+  Because we canno  ake advantage of diagonal short-cuts, there are typi-
+  cally many possible shortest paths between two points, as shown in Figure
+  10.1.
+  • Euclidean distance (k = 2): This is the most popular distance metric,
+  offering more weigh  o the largest dimensional deviation without over-
+  whelming the lesser dimensions.
+  • Maximum component (k = ∞): As the value of k increases, smaller
+  dimensional differences fade into irrelevance. If a > b, then ak  bk .
+  Taking the kth root of ak + bk approaches a as bk /ak → 0.

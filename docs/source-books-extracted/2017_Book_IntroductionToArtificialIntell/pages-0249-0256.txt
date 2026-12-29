@@ -1,8 +1,8 @@
 [PAGE 249]
-236                                              8   Machine Learning and Data Mining
+236  8  Machine Learning and Data Mining
 
-    In summary, we can say the following about KNIME (and similar tools): for
-projects with data analysis requirements which are not too exotic, it is worthwhile to
+  In summary, we can say the following about KNIME (and similar tools): for
+projects with data analysis requirements which are no  oo exotic, it is worthwhile to
 work with such a powerful workbench for analysis of data. The user already saves a
 lot of time with the preprocessing stage. There is a large selection of easily usable
 “mining tools”, such as nearest neighbor classiﬁers, simple Bayesian network
@@ -12,7 +12,7 @@ remains to be mentioned, that besides those shown, there are many other tools fo
 visualization of the data. Furthermore, the developers of KNIME have made an
 extension to KNIME available, with which the user can program his own tools in
 Java or Python.
-    However, it should also be mentioned that the user of this type of data mining
+  However, it should also be mentioned tha  he user of this type of data mining
 system should bring along solid prior knowledge of machine learning and the use
 of data mining techniques. The software alone cannot analyze data, but in the
 hand of a specialist it becomes a powerful tool for the extraction of knowledge
@@ -23,7 +23,7 @@ cise 8.22 on page 243.
 
 
 
-8.11    Summary
+8.11  Summary
 
 We have thoroughly covered several algorithms from the established ﬁeld of
 supervised learning, including decision tree learning, Bayesian networks, and the
@@ -32,13 +32,13 @@ various applications and thus belong to the standard repertoire in AI and data
 mining. The same is true for the clustering algorithms, which work without a
 “supervisor” and can be found, for example, in search engine applications. Rein-
 forcement learning as another ﬁeld of machine learning uses no supervisor either. In
-contrast to supervised learning, where the learner receives the correct actions or
+contras  o supervised learning, where the learner receives the correct actions or
 answers as the labels in the training data, in reinforcement learning only now and
 then positive or negative feedback is received from the environment. In Chap. 10
 we will show how this works. Not quite as hard is the task in semi-supervised
 learning, a young sub-area of machine learning, where only very few out of a large
 number of training data are labeled.
-   Supervised learning is now a well established area with lots of successful
+  Supervised learning is now a well established area with lots of successful
 applications. For supervised learning of data with continuous labels any function
 approximation algorithm can be employed. Thus there are many algorithms from
 various areas of mathematics and computer science. In Chap. 9 we will introduce
@@ -47,44 +47,43 @@ machines, which are all function approximators. Nowadays, Gaussian processes are
 very popular because they are very universal and easy to apply and provide the user
 with an estimate of the uncertainty of the output values [RW06].
 
-
 [PAGE 250]
-8.11   Summary                                                                      237
+8.11  Summary  237
 
-   The following taxonomy gives an overview of the most important learning
+  The following taxonomy gives an overview of the most important learning
 algorithms and their classiﬁcation.
 Supervised learning
-     • Lazy learning
-        – k nearest neighbor method (classiﬁcation + approximation)
-        – Locally weighted regression (approximation)
-        – Case-based learning (classiﬁcation + approximation)
-     • Eager learning
-        – Decision trees induction (classiﬁcation)
-        – Learning of Bayesian networks (classiﬁcation + approximation)
-        – Neural networks (classiﬁcation + approximation)
-        – Gaussian processes (classiﬁcation + approximation)
-        – Support vector machines
-        – Wavelets, splines, radial basis functions, …
+  • Lazy learning
+  – k nearest neighbor method (classiﬁcation + approximation)
+  – Locally weighted regression (approximation)
+  – Case-based learning (classiﬁcation + approximation)
+  • Eager learning
+  – Decision trees induction (classiﬁcation)
+  – Learning of Bayesian networks (classiﬁcation + approximation)
+  – Neural networks (classiﬁcation + approximation)
+  – Gaussian processes (classiﬁcation + approximation)
+  – Support vector machines
+  – Wavelets, splines, radial basis functions, …
 Unsupervised learning (clustering)
-     • Nearest neighbor algorithm
-     • Farthest neighbor algorithm
-     • k-means
-     • Neural networks
+  • Nearest neighbor algorithm
+  • Farthest neighbor algorithm
+  • k-means
+  • Neural networks
 Reinforcement learning
-     • Value iteration
-     • Q learning
-     • TD learning
-     • Policy gradient methods
-     • Neural networks
-     What has been said about supervised learning is only true, however, when
+  • Value iteration
+  • Q learning
+  • TD learning
+  • Policy gradient methods
+  • Neural networks
+  What has been said about supervised learning is only true, however, when
 working with a ﬁxed set of known attributes. An interesting, still open ﬁeld under
 intensive research is automatic feature selection. In Sect. 8.4, for learning with
 decision trees, we presented an algorithm for the calculation of the information gain
 of attributes that sorts the attributes according to their relevance and uses only those
 which improve the quality of the classiﬁcation. With this type of method it is
-possible to automatically select the relevant attributes from a potentially large base
+possible to automatically selec  he relevant attributes from a potentially large base
 set. This base set, however, must be manually selected.
-   Still open and also not clearly deﬁned is the question of how the machine
+  Still open and also not clearly deﬁned is the question of how the machine
 can ﬁnd new attributes. Let us imagine a robot which is supposed to pick
 apples. For this he must learn to distinguish between ripe and unripe apples and
 other objects. Traditionally we would determine certain attributes such as the
@@ -95,11 +94,10 @@ resolution is linked with severe computation time problems, however. Approa-
 ches which automatically make suggestions for relevant features would be
 desired here.
 
-
 [PAGE 251]
-238                                               8   Machine Learning and Data Mining
+238  8  Machine Learning and Data Mining
 
-   Clustering provides one approach to feature selection. Before training the
+  Clustering provides one approach to feature selection. Before training the
 apple recognition machine, we let clustering run on the data. For (supervised)
 learning of the classes apple and non apple, the input is no longer all of the
 pixels, rather only the classes found during clustering, potentially together with
@@ -109,12 +107,12 @@ relevant. The relatively young but successful deep learning algorithms, which
 combine large, complex neural networks with unsupervised pre-processing, rep-
 resent a breakthrough in feature generation, and therefore a milestone in AI. We
 will cover this topic in Sect. 9.7.
-   The following problem is yet more difﬁcult: assume that the video camera used
+  The following problem is yet more difﬁcult: assume tha  he video camera used
 for apple recognition only transmits black and white images. The task can no longer
 be solved well. It would be nice if the machine would be creative on its own
-account, for example by suggesting that the camera should be replaced with a color
+account, for example by suggesting tha  he camera should be replaced with a color
 camera. This would be asking for too much today.
-   In addition to specialized works about all subﬁelds of machine learning, there are
+  In addition to specialized works about all subﬁelds of machine learning, there are
 very good textbooks such as [Mit97, Bis06, DHS01, HTF09, Alp04]. Above all, I
 recommend the excellent book by Peter Flach [Fla12], which paves the way to a
 deep understanding of the concepts and algorithms of machine learning with very
@@ -130,165 +128,162 @@ available software (www.mloss.org).
 
 
 
-8.12    Exercises
+8.12  Exercises
 
 8.12.1 Introduction
 
 Exercise 8.1
-(a) Specify the task of an agent which should predict the weather for the next day
-    given measured values for temperature, air pressure, and humidity. The
-    weather should be categorized into one of the three classes: sunny, cloudy, and
-    rainy.
+(a) Specify the task of an agent which should predic  he weather for the next day
+  given measured values for temperature, air pressure, and humidity. The
+  weather should be categorized into one of the three classes: sunny, cloudy, and
+  rainy.
 (b) Describe the structure of a ﬁle with the training data for this agent.
-Exercise 8.2 Show that the correlation matrix is symmetric and that all diagonal
+Exercise 8.2 Show tha  he correlation matrix is symmetric and that all diagonal
 elements are equal to 1.
 
-
 [PAGE 252]
-8.12   Exercises                                                                 239
+8.12  Exercises  239
 
 8.12.2 The Perceptron
 
 Exercise 8.3 Apply the perceptron learning rule to the sets
 
-          M þ ¼ fð0; 1:8Þ; ð2; 0:6Þg and      M ¼ fð 1:2; 1:4Þ; ð0:4; 1Þg
+  M þ ¼ fð0; 1:8Þ; ð2; 0:6Þg and  M ¼ fð 1:2; 1:4Þ; ð0:4; 1Þg
 
 from Example 8.2 on page 186 and give the result of the values of the weight
 vector.
 
 Exercise 8.4 Given the table to the right with the training data:
 
-(a) Using a graph, show that the data are linearly      Num.       x1   x2   Class
-    separable.                                          1          6    1    0
-(b) Manually determine the weights w1 and w2 , as       2          7    3    0
-    well as the threshold H of a perceptron (with       3          8    2    0
-    threshold) which correctly classiﬁes the data.      4          9    0    0
-(c) Program the perceptron learning rule and            5          8    4    1
-    apply your program to the table. Compare            6          8    6    1
-    the discovered weights with the manually            7          9    2    1
-    calculated ones.                                    8          9    5    1
+(a) Using a graph, show tha  he data are linearly  Num.  x1  x2  Class
+  separable.  1  6  1  0
+(b) Manually determine the weights w1 and w2 , as  2  7  3  0
+  well as the threshold H of a perceptron (with  3  8  2  0
+  hreshold) which correctly classiﬁes the data.  4  9  0  0
+(c) Program the perceptron learning rule and  5  8  4  1
+  apply your program to the table. Compare  6  8  6  1
+  he discovered weights with the manually  7  9  2  1
+  calculated ones.  8  9  5  1
 
 Exercise 8.5
 (a) Give a visual interpretation of the heuristic initialization
-                                    X          X
-                            w0 ¼         xi         xi ;
-                                    xi 2M þ     xi 2M
+  X  X
+  w0 ¼  xi  xi ;
+  xi 2M þ  xi 2M
 
-    of the weight vector described in Sect. 8.2.2.
+  of the weight vector described in Sect. 8.2.2.
 (b) Give an example of a linearly separable dataset for which this heuristic does
-    not produce a dividing line.
+  not produce a dividing line.
 
 
 8.12.3 Nearest Neighbor Method
 
 Exercise 8.6
 (a) Show the Voronoi diagram for neighboring
-    sets of points.
+  sets of points.
 (b) Then draw in the class division lines.
 
 
 
 
-Exercise 8.7 Let the table with training data from Exercise 8.4 be given. In
+Exercise 8.7 Le  he table with training data from Exercise 8.4 be given. In
 the following, use the Manhattan distance d(a, b), deﬁned as d(a, b) ¼ |a1 − b1| +
 
-
 [PAGE 253]
- 240                                             8   Machine Learning and Data Mining
+240  8  Machine Learning and Data Mining
 
  |a2 − b2|, to determine the distance d between two data points a ¼ (a1, a2) and b ¼
  (b1, b2).
   (a) Classify the vector v = (8, 3.5) with the nearest neighbor method.
   (b) Classify the vector v = (8, 3.5) with the k nearest neighbor method for
-      k = 2, 3, 5.
+  k = 2, 3, 5.
 
 ❄Exercise 8.8
  (a) Show that in a two-dimensional feature space it is reasonable, as claimed in
-     (8.3) on page 194, to weight the k nearest neighbors by the inverse of the
-     squared distance.
+  (8.3) on page 194, to weigh  he k nearest neighbors by the inverse of the
+  squared distance.
  (b) Why would a weighting using w0i ¼ 1 þ adðx;
-                                            1
-                                                 xi Þ make less sense?
+  1
+  xi Þ make less sense?
 
 
 
  Exercise 8.9
  (a) Write a program implementing the k-Nearest-Neighbor-Method for classiﬁcation.
  (b) Apply this program for k = 1 (i.e. one nearest neighbor) to the Lexmed-data
-     from http://www.hs-weingarten.de/*ertel/kibuch/uebungen/. Use for training
-     the ﬁle app1.data and for testing the ﬁle app1.test. Do not forget to nor-
-     malize all features before training.
+  from http://www.hs-weingarten.de/*ertel/kibuch/uebungen/. Use for training
+  he ﬁle app1.data and for testing the ﬁle app1.test. Do not forge  o nor-
+  malize all features before training.
  (c) Apply leave-one-out cross-validation on the whole data set app1.data [
-     app1.test to determine the optimal number of nearest neighbors k and
-     determine the classiﬁcation error.
- (d) Repeat the cross-validation with not normalized data.
+  app1.tes  o determine the optimal number of nearest neighbors k and
+  determine the classiﬁcation error.
+ (d) Repea  he cross-validation with not normalized data.
  (e) Compare your results with those given in Fig. 9.14 on page 266 for the least
-     squares method and RProp.
+  squares method and RProp.
 
  8.12.4 Decision Trees
 
- Exercise 8.10 Show that the deﬁnition 0 log 2 0 := 0 is reasonable, in
- other words, that the function f(x) = x log2 x thereby becomes continuous in the
+ Exercise 8.10 Show tha  he deﬁnition 0 log 2 0 := 0 is reasonable, in
+ other words, tha  he function f(x) = x log2 x thereby becomes continuous in the
  origin.
  Exercise 8.11 Determine the entropy for the following distributions.
-                                                                         
-                                   1 1                         1 1 1
-     (a) (1, 0, 0, 0, 0)    ðbÞ      ; ; 0; 0; 0        ðcÞ      ; ; ; 0; 0
-                               2 2                        2 4 4            
-         1 1 1 1 1                1 1 1 1 1                 1 1 1 1 1
- ðdÞ      ; ; ;       ;    ðeÞ     ; ; ; ;          ðfÞ      ; ; ;    ;     ;...
-         2 4 8 16 16              5 5 5 5 5                 2 4 8 16 32
+        
+  1 1  1 1 1
+  (a) (1, 0, 0, 0, 0)  ðbÞ  ; ; 0; 0; 0  ðcÞ  ; ; ; 0; 0
+       2 2      2 4 4  
+  1 1 1 1 1  1 1 1 1 1  1 1 1 1 1
+ ðdÞ  ; ; ;  ;  ðeÞ  ; ; ; ;  ðfÞ  ; ; ;  ;  ;...
+  2 4 8 16 16  5 5 5 5 5  2 4 8 16 32
 
 
  Exercise 8.12
- (a) Show that the two different deﬁnitions of entropy from (7.9) on page 138 and
-     Deﬁnition 8.4 on page 202 only differ by a constant factor, that is, that
-
+ (a) Show tha  he two different deﬁnitions of entropy from (7.9) on page 138 and
+  Deﬁnition 8.4 on page 202 only differ by a constant factor, that is, that
 
 [PAGE 254]
- 8.12       Exercises                                                                         241
+8.12  Exercises  241
 
-                                  n
-                                  X                      n
-                                                         X
-                                        pi log2 pi ¼ c         pi ln pi
-                                  i¼1                    i¼1
+  n
+  X  n
+  X
+  pi log2 pi ¼ c  pi ln pi
+  i¼1  i¼1
 
-            and give the constant c.
+  and give the constant c.
   (b) Show that for the MaxEnt method and for decision trees it makes no difference
-      which of the two formulas we use.
+  which of the two formulas we use.
 
  Exercise 8.13 Develop a decision tree for the dataset D from Exercise 8.4 on
  page 239.
  (a) Treat both attributes as discrete.
  (b) Now treat attribute x2 as continuous and x1 as discrete.
  (c) Have C4.5 generate a tree with both variants. Use -m 1 -t 10 as parameters
-      in order to get different suggestions.
+  in order to get different suggestions.
 
  Exercise 8.14 Given the following decision tree and tables for both training and
  test data:
 
-                                                 Training data
-                  t                            A B C Class                  Test data
-                                               t    t     f    t          A B C           Class
-        t                     t                t    f     f    t          t    t      f   t
-                                               t    t     t    f          t    f      f   t
-                      t   t
-                                               f    f     t    f          f    t      f   f
-                                               f    f     f    f          f    f      t   f
-                                               f    t     t    t
+  Training data
+  A B C Class  Test data
+  f  A B C  Class
+  f  f  f  
+  f  f  f  
+  
+  f  f  f  f  f  f
+  f  f  f  f  f  f  f
+  f  
 
 
   (a) Give the correctness of the tree for the training and test data.
-  (b) Give a propositional logic formula equivalent to the tree.
+  (b) Give a propositional logic formula equivalen  o the tree.
   (c) Carry out pruning on the tree, draw the resulting tree, and give its correctness
-      for the training and test data.
+  for the training and test data.
 
 ❄Exercise 8.15
  (a) When determining the current attribute, the algorithm for generating decision
-     trees (Fig. 8.26 on page 207) does not eliminate the attributes which have
-     already been used further up in the tree. Despite this, a discrete attribute occurs
-     in a path at most once. Why?
+  rees (Fig. 8.26 on page 207) does not eliminate the attributes which have
+  already been used further up in the tree. Despite this, a discrete attribute occurs
+  in a path at most once. Why?
  (b) Why can continuous attributes occur multiple times?
 
  8.12.5 Learning of Bayesian Networks
@@ -296,81 +291,79 @@ the following, use the Manhattan distance d(a, b), deﬁned as d(a, b) ¼ |a1 �
  Exercise 8.16 Use the distribution given in Exercise 7.3 on page 172 and deter-
  mine the CPTs for the three Bayesian networks:
 
-
 [PAGE 255]
-    242                                              8   Machine Learning and Data Mining
+242  8  Machine Learning and Data Mining
 
-       (a)                         (b)                          (c)
-
-
+  (a)  (b)  (c)
 
 
-     (d) Determine the distribution for the two networks from (a) and (b) and compare
-         these with the original distribution. Which network is “better”?
-     (e) Now determine the distribution for network (c). What does occur to you? Justify!
+
+
+  (d) Determine the distribution for the two networks from (a) and (b) and compare
+  hese with the original distribution. Which network is “better”?
+  (e) Now determine the distribution for network (c). What does occur to you? Justify!
 ❄❄ Exercise 8.17 Show that for binary variables S1, … , Sn and binary class variable
-   K, a linear score of the form
-                               
-                                 positive if w1 S1 þ    þ wn Sn [ H
-                   decision ¼
-                                 negative else
+  K, a linear score of the form
+  
+  positive if w1 S1 þ    þ wn Sn [ H
+  decision ¼
+  negative else
 
-    is equally expressive in relation to the perceptron and to the naive Bayes classiﬁer,
-    which both decide according to the formula
-                                 
-                                    positive if PðKjS1 ; . . .; Sn Þ [ 1=2;
-                     decision ¼
-                                    negative else
+  is equally expressive in relation to the perceptron and to the naive Bayes classiﬁer,
+  which both decide according to the formula
+  
+  positive if PðKjS1 ; . . .; Sn Þ [ 1=2;
+  decision ¼
+  negative else
 
-    Exercise 8.18 In the implementation of text classiﬁcation with naive Bayes,
-    exponent underflow can happen quickly because the factors P(wi |K) (which appear
-    in (8.10) on page 222) are typically all very small, which can lead to extremely
-    small results. How can we mitigate this problem?
+  Exercise 8.18 In the implementation of text classiﬁcation with naive Bayes,
+  exponent underflow can happen quickly because the factors P(wi |K) (which appear
+  in (8.10) on page 222) are typically all very small, which can lead to extremely
+  small results. How can we mitigate this problem?
 ➳❄ Exercise 8.19 Write a program for naive Bayes text analysis. Then train and test it
-   on text benchmarks using a tool of your choice. Counting the frequency of words in
-   the text can be done easily in Linux with the command
+  on text benchmarks using a tool of your choice. Counting the frequency of words in
+  he text can be done easily in Linux with the command
 
-       cat <datei> | tr -d “[:punct:]” | tr -s “[:space:]” “\n” | sort | uniq -ci
-
-
-       Obtain the Twenty Newsgroups data by Tom Mitchell in the UCI machine
-    learning benchmark collection (Machine Learning Repository) [DNM98]. There
-    you will also ﬁnd a reference to a naive Bayes program for text classiﬁcation by
-    Mitchell.
+  cat <datei> | tr -d “[:punct:]” | tr -s “[:space:]” “\n” | sort | uniq -ci
 
 
-    8.12.6 Clustering
+  Obtain the Twenty Newsgroups data by Tom Mitchell in the UCI machine
+  learning benchmark collection (Machine Learning Repository) [DNM98]. There
+  you will also ﬁnd a reference to a naive Bayes program for text classiﬁcation by
+  Mitchell.
 
-    Exercise 8.20 Show that for algorithms which only compare distances, applying a
-    strictly monotonically increasing function f to the distance makes no difference. In
-    other words you must show that the distance d1(x, y) and the distance d2(x, y): =
-    f (d1(x,y)) lead to the same result with respect to the ordering relation.
 
+  8.12.6 Clustering
+
+  Exercise 8.20 Show that for algorithms which only compare distances, applying a
+  strictly monotonically increasing function f to the distance makes no difference. In
+  other words you must show tha  he distance d1(x, y) and the distance d2(x, y): =
+  f (d1(x,y)) lead to the same result with respec  o the ordering relation.
 
 [PAGE 256]
-8.12   Exercises                                                               243
+8.12  Exercises  243
 
 Exercise 8.21 Determine the distances ds (scalar product) of the following texts to
 each other.
 x1: We will introduce the application of naive Bayes to text analysis on a short
-     example text by Alan Turing from [Tur50].
+  example text by Alan Turing from [Tur50].
 x2: We may hope that machines will eventually compete with men in all purely
-     intellectual ﬁelds. But which are the best ones to start with?
-x3: Again I do not know what the right answer is, but I think both approaches
-     should be tried.
+  intellectual ﬁelds. But which are the best ones to start with?
+x3: Again I do not know wha  he right answer is, but I think both approaches
+  should be tried.
 
 
 8.12.7 Data Mining
 
 Exercise 8.22 Use KNIME (www.knime.de) and
 (a) Load the example ﬁle with the Iris data from the KNIME directory and
-    experiment with the various data representations, especially with the scatter-
-    plot diagrams.
-(b) First train a decision tree for the three classes, and then train an RProp
-    network.
+  experiment with the various data representations, especially with the scatter-
+  plot diagrams.
+(b) Firs  rain a decision tree for the three classes, and then train an RProp
+  network.
 (c) Load the appendicitis data on this book’s website. Compare the classiﬁcation
-    quality of the k nearest neighbor method to that of an RProp network.
-    Optimize k as well as the number of hidden neurons of the RProp network.
+  quality of the k nearest neighbor method to that of an RProp network.
+  Optimize k as well as the number of hidden neurons of the RProp network.
 (d) Obtain a dataset of your choice from the UCI data collection for data mining at
-    http://kdd.ics.uci.edu or for machine learning at http://mlearn.ics.uci.edu/
-    MLRepository.html and experiment with it.
+  http://kdd.ics.uci.edu or for machine learning at http://mlearn.ics.uci.edu/
+  MLRepository.html and experiment with it.

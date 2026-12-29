@@ -1,26 +1,26 @@
 [PAGE 305]
-  set.seed(101)
+set.seed(101)
   index <- sample(1:nrow(iris), 100)
 
-  train_predictors <- iris[index, 1:4]
-  test_predictors <- iris[-index, 1:4]
+  rain_predictors <- iris[index, 1:4]
+  est_predictors <- iris[-index, 1:4]
 
 Because neural networks rely on gradient descent, you need to standardize or
-normalize the inputs. Normalizing is better so that the minimum is zero and the
+normalize the inputs. Normalizing is better so tha  he minimum is zero and the
 maximum is one for every feature. Naturally, you learn how to make the numeric
 conversion using the training set only in order to avoid any chance of using infor-
 mation from the test out-of-sample.
 
-  min_vector   <- apply(train_predictors, 2, min)
+  min_vector  <- apply(train_predictors, 2, min)
   range_vector <- apply(train_predictors, 2, max) -
-    apply(train_predictors, 2, min)
+  apply(train_predictors, 2, min)
 
-  train_scaled <- cbind(scale(train_predictors,
-                              min_vector, range_vector),
-                              target[index,])
-  test_scaled <- cbind(scale(test_predictors,
-                              min_vector, range_vector),
-                              target[-index,])
+  rain_scaled <- cbind(scale(train_predictors,
+  min_vector, range_vector),
+  arget[index,])
+  est_scaled <- cbind(scale(test_predictors,
+  min_vector, range_vector),
+  arget[-index,])
 
   summary(train_scaled)
 
@@ -33,10 +33,10 @@ shown in Figure 16-5.
 
   set.seed(102)
   nn_iris <- neuralnet(setosa + versicolor + virginica ~
-                       Sepal.Length + Sepal.Width
-                       + Petal.Length + Petal.Width,
-                       data=train_scaled, hidden=c(2),
-                       linear.output=F)
+  Sepal.Length + Sepal.Width
+  + Petal.Length + Petal.Width,
+  data=train_scaled, hidden=c(2),
+  linear.output=F)
 
   plot(nn_iris)
 
@@ -47,165 +47,161 @@ shown in Figure 16-5.
 
 
 
-                 CHAPTER 16 Hitting Complexity with Neural Networks              291
-
+  CHAPTER 16 Hitting Complexity with Neural Networks  291
 
 [PAGE 306]
-                     confusion_matrix <- table(y_true, y_predicted)
-                     accuracy <- sum(diag(confusion_matrix)) /
-                       sum(confusion_matrix)
-                     print (confusion_matrix)
-                     print (paste("Accuracy:",accuracy))
+confusion_matrix <- table(y_true, y_predicted)
+  accuracy <- sum(diag(confusion_matrix)) /
+  sum(confusion_matrix)
+  print (confusion_matrix)
+  print (paste("Accuracy:",accuracy))
 
 
 
 
-   FIGURE 16-5:
+  FIGURE 16-5:
   You can plot a
-  trained neural
-        network.
+  rained neural
+  network.
 
 
-                   The following example demonstrates how to predict house values in Boston, using
-                   the Boston dataset. The procedure is the same as in the previous classification, but
-                   here you have a single output unit. The code also plots the test set’s predicted
-                   results against the real values to verify the good fit of the model.
+  The following example demonstrates how to predict house values in Boston, using
+  he Boston dataset. The procedure is the same as in the previous classification, but
+  here you have a single output unit. The code also plots the test set’s predicted
+  results agains  he real values to verify the good fit of the model.
 
-                     no_examples <- nrow(Boston)
-                     features <- colnames(Boston)
+  no_examples <- nrow(Boston)
+  features <- colnames(Boston)
 
-                     set.seed(101)
-                     index <- sample(1:no_examples, 400)
+  set.seed(101)
+  index <- sample(1:no_examples, 400)
 
-                     train <- Boston[index,]
-                     test <- Boston[-index,]
+  rain <- Boston[index,]
+  est <- Boston[-index,]
 
-                     min_vector <- apply(train,2,min)
-                     range_vector <- apply(train,2,max) - apply(train,2,min)
-                     scaled_train <- scale(train,min_vector,range_vector)
-                     scaled_test <- scale(test, min_vector,range_vector)
+  min_vector <- apply(train,2,min)
+  range_vector <- apply(train,2,max) - apply(train,2,min)
+  scaled_train <- scale(train,min_vector,range_vector)
+  scaled_test <- scale(test, min_vector,range_vector)
 
-                     formula = paste("medv ~", paste(features[1:13],
-                                                     collapse='+'))
-
-
+  formula = paste("medv ~", paste(features[1:13],
+  collapse='+'))
 
 
-292     PART 4 Learning from Smart and Big Data
 
+
+292  PART 4 Learning from Smart and Big Data
 
 [PAGE 307]
-         nn_boston <- neuralnet(formula, data=scaled_train,
-                                hidden=c(5,3), linear.output=T)
-         predictions <- compute(nn_boston, scaled_test[,1:13])
-         predicted_values <- (predictions$net.result *
-                                range_vector[14]) + min_vector[14]
+nn_boston <- neuralnet(formula, data=scaled_train,
+  hidden=c(5,3), linear.output=T)
+  predictions <- compute(nn_boston, scaled_test[,1:13])
+  predicted_values <- (predictions$net.result *
+  range_vector[14]) + min_vector[14]
 
-         RMSE <- sqrt(mean((test[,14] - predicted_values)^2))
-         print (paste("RMSE:",RMSE))
-         plot(test[,14],predicted_values, cex=1.5)
-         abline(0,1,lwd=1)
+  RMSE <- sqrt(mean((test[,14] - predicted_values)^2))
+  print (paste("RMSE:",RMSE))
+  plot(test[,14],predicted_values, cex=1.5)
+  abline(0,1,lwd=1)
 
 
 
 
 Introducing Deep Learning
-       After backpropagation, the next improvement in neural networks led to deep
-       learning. Research continued in spite of AI winter and neural networks started to
-       take advantage of the developments in CPUs and GPUs (the graphic processing
-       units better known for their application in gaming but which are actually powerful
-       computing units for matrix and vector calculations). These technologies make
-       training neural networks an achievable task in a shorter time and accessible to
-       more people. Research also opened a world of new applications. Neural networks
-       can learn from huge amounts of data, and because they’re more prone to high
-       variance than to bias, they can take advantage of big data, creating models that
-       continuously perform better, depending on the amounts of data you feed them.
-       However, you need large, complex networks for certain applications (to learn
-       complex features, such as the characteristics of a series of images) and thus incur
-       problems like the vanishing gradient.
+  After backpropagation, the next improvement in neural networks led to deep
+  learning. Research continued in spite of AI winter and neural networks started to
+  ake advantage of the developments in CPUs and GPUs (the graphic processing
+  units better known for their application in gaming but which are actually powerful
+  computing units for matrix and vector calculations). These technologies make
+  raining neural networks an achievable task in a shorter time and accessible to
+  more people. Research also opened a world of new applications. Neural networks
+  can learn from huge amounts of data, and because they’re more prone to high
+  variance than to bias, they can take advantage of big data, creating models that
+  continuously perform better, depending on the amounts of data you feed them.
+  However, you need large, complex networks for certain applications (to learn
+  complex features, such as the characteristics of a series of images) and thus incur
+  problems like the vanishing gradient.
 
-       In fact, when training a large network, the error redistributes among the neurons
-       favoring the layers nearest to the output layer. Layers that are further away receive
-       smaller errors, sometimes too small, making training slow if not impossible.
-       Thanks to the studies of scholars such as Geoffrey Hinton, new turnarounds help
-       avoid the problem of the vanishing gradient. The result definitely helps a larger
-       network, but deep learning isn’t just about neural networks with more layers and
-       units.
+  In fact, when training a large network, the error redistributes among the neurons
+  favoring the layers neares  o the output layer. Layers that are further away receive
+  smaller errors, sometimes too small, making training slow if not impossible.
+  Thanks to the studies of scholars such as Geoffrey Hinton, new turnarounds help
+  avoid the problem of the vanishing gradient. The result definitely helps a larger
+  network, but deep learning isn’t just about neural networks with more layers and
+  units.
 
-       In addition, something inherently qualitative changed in deep learning as com-
-       pared to shallow neural networks, shifting the paradigm in machine learning
-       from feature creation (features that make learning easier) to feature learning
-       (complex features automatically created on the basis of the actual features). Big
-       players such as Google, Facebook, Microsoft, and IBM spotted the new trend and
-       since 2012 have started acquiring companies and hiring experts (Hinton now
-       works with Google; LeCun leads Facebook AI research) in the new fields of deep
+  In addition, something inherently qualitative changed in deep learning as com-
+  pared to shallow neural networks, shifting the paradigm in machine learning
+  from feature creation (features that make learning easier) to feature learning
+  (complex features automatically created on the basis of the actual features). Big
+  players such as Google, Facebook, Microsoft, and IBM spotted the new trend and
+  since 2012 have started acquiring companies and hiring experts (Hinton now
+  works with Google; LeCun leads Facebook AI research) in the new fields of deep
 
 
 
-                       CHAPTER 16 Hitting Complexity with Neural Networks              293
-
+  CHAPTER 16 Hitting Complexity with Neural Networks  293
 
 [PAGE 308]
-              learning. The Google Brain project, run by Andrew Ng and Jeff Dean, put together
-              16,000 computers to calculate a deep learning network with more than a billion
-              weights, thus enabling unsupervised learning from YouTube videos.
+learning. The Google Brain project, run by Andrew Ng and Jeff Dean, pu  ogether
+  16,000 computers to calculate a deep learning network with more than a billion
+  weights, thus enabling unsupervised learning from YouTube videos.
 
-              There is a reason why the quality of deep learning is different. Of course, part of
-              the difference is the increased usage of GPUs. Together with parallelism (more
-              computers put in clusters and operating in parallel), GPUs allow you to success-
-              fully apply pretraining, new activation functions, convolutional networks, and
-              drop-out, a special kind of regularization different from L1 and L2. In fact, it has
-              been estimated that a GPU can perform certain operations 70 times faster than
-              any CPU, allowing a cut in training times for neural networks from weeks to days
-              or even hours (for reference see http://www.machinelearning.org/archive/
-              icml2009/papers/218.pdf).
+  There is a reason why the quality of deep learning is different. Of course, part of
+  he difference is the increased usage of GPUs. Together with parallelism (more
+  computers put in clusters and operating in parallel), GPUs allow you to success-
+  fully apply pretraining, new activation functions, convolutional networks, and
+  drop-out, a special kind of regularization different from L1 and L2. In fact, it has
+  been estimated that a GPU can perform certain operations 70 times faster than
+  any CPU, allowing a cut in training times for neural networks from weeks to days
+  or even hours (for reference see http://www.machinelearning.org/archive/
+  icml2009/papers/218.pdf).
 
-              Both pretraining and new activation functions help solve the problem of the
-              ­vanishing gradient. New activation functions offer better derivative functions, and
-               pretraining helps start a neural network with better initial weights that require just
-               a few adjustments in the latter parts of the network. Advanced ­pretraining tech-
-               niques such as Restricted Boltzanman Machines (https://en.wikipedia.org/
-              wiki/Restricted_Boltzmann_machine), Autoencoders (https://en.wikipedia.
-               org/wiki/Autoencoder), and Deep Belief Networks (https://en.wikipedia.org/
-              wiki/Deep_belief_network) elaborate data in an unsupervised fashion by estab-
-              lishing initial weights that don’t change much ­during the training phase of a deep
-              learning network. Moreover, they can produce better features representing the data
-              and thus achieve better predictions.
+  Both pretraining and new activation functions help solve the problem of the
+  ­vanishing gradient. New activation functions offer better derivative functions, and
+  pretraining helps start a neural network with better initial weights that require just
+  a few adjustments in the latter parts of the network. Advanced ­pretraining tech-
+  niques such as Restricted Boltzanman Machines (https://en.wikipedia.org/
+  wiki/Restricted_Boltzmann_machine), Autoencoders (https://en.wikipedia.
+  org/wiki/Autoencoder), and Deep Belief Networks (https://en.wikipedia.org/
+  wiki/Deep_belief_network) elaborate data in an unsupervised fashion by estab-
+  lishing initial weights that don’t change much ­during the training phase of a deep
+  learning network. Moreover, they can produce better features representing the data
+  and thus achieve better predictions.
 
-              Given the high reliance on neural networks for image recognition tasks, deep
-              learning has achieved great momentum thanks to a certain type of neural net-
-              work, the convolutional neural networks. Discovered in the 1980s, such networks
-              now bring about astonishing results because of the many deep learning additions
-              (for reference, see http://rodrigob.github.io/are_we_there_yet/build/
-              classification_datasets_results.html).
+  Given the high reliance on neural networks for image recognition tasks, deep
+  learning has achieved great momentum thanks to a certain type of neural net-
+  work, the convolutional neural networks. Discovered in the 1980s, such networks
+  now bring about astonishing results because of the many deep learning additions
+  (for reference, see http://rodrigob.github.io/are_we_there_yet/build/
+  classification_datasets_results.html).
 
-              To understand the idea behind convolutional neural networks, think about the
-              convolutions as filters that, when applied to a matrix, transform certain parts of
-              the matrix, make other parts disappear, and make other parts stand out. You can
-              use convolution filters for borders or for specific shapes. Such filters are also use-
-              ful for finding details in images that determine what the image shows. Humans
-              know that a car is a car because it has a certain shape and certain features, not
-              because they have previously seen every type of cars possible. A standard neural
-              network is tied to its input, and if the input is a pixel matrix, it recognizes shapes
-              and features based on their position on the matrix. Convolution neural networks
-              can elaborate images better than a standard neural network because
-
-
+  To understand the idea behind convolutional neural networks, think abou  he
+  convolutions as filters that, when applied to a matrix, transform certain parts of
+  he matrix, make other parts disappear, and make other parts stand out. You can
+  use convolution filters for borders or for specific shapes. Such filters are also use-
+  ful for finding details in images that determine wha  he image shows. Humans
+  know that a car is a car because it has a certain shape and certain features, not
+  because they have previously seen every type of cars possible. A standard neural
+  network is tied to its input, and if the input is a pixel matrix, it recognizes shapes
+  and features based on their position on the matrix. Convolution neural networks
+  can elaborate images better than a standard neural network because
 
 
-294   PART 4 Learning from Smart and Big Data
 
+
+294  PART 4 Learning from Smart and Big Data
 
 [PAGE 309]
- »» The network specializes particular neurons to recognize certain shapes
-     (thanks to convolutions), so that same capability to recognize a shape doesn’t
-     need to appear in different parts of the network.
+»» The network specializes particular neurons to recognize certain shapes
+  (thanks to convolutions), so that same capability to recognize a shape doesn’t
+  need to appear in different parts of the network.
 
  »» By sampling parts of an image into a single value (a task called pooling), you
-     don’t need to strictly tie shapes to a certain position (which would make it
-     impossible to rotate them). The neural network can recognize the shape in
-     every rotation or distortion, thus assuring a high capacity of generalization of
-     the convolutional network.
+  don’t need to strictly tie shapes to a certain position (which would make it
+  impossible to rotate them). The neural network can recognize the shape in
+  every rotation or distortion, thus assuring a high capacity of generalization of
+  he convolutional network.
 
 
 Finally, drop-out is a new type of regularization that is particularly effective with
@@ -219,26 +215,25 @@ rect signals passed along the layers.
 
 
 
-                 CHAPTER 16 Hitting Complexity with Neural Networks                     295
-
+  CHAPTER 16 Hitting Complexity with Neural Networks  295
 
 [PAGE 310]
 
 
 [PAGE 311]
-                                        IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                        Revisiting the nonlinear separability
-                                        problem
+  Revisiting the nonlinear separability
+  problem
 
-                                        Getting into the basic formulation of a
-                                        linear SVM
+  Getting into the basic formulation of a
+  linear SVM
 
-                                        Grasping what kernels are and what
-                                        they can achieve
+  Grasping what kernels are and what
+  hey can achieve
 
-                                        Discovering how R and Python
-                                        implementations of SVMs work
+  Discovering how R and Python
+  implementations of SVMs work
 
 
 
@@ -247,76 +242,75 @@ Chapter 17
 Going a Step beyond
 Using Support Vector
 Machines
-     S
-           ometimes ideas sprout from serendipity, and sometimes from the urgent
-           necessity to solve relevant problems. Knowing the next big thing in machine
-           learning isn’t possible yet because the technology continues to evolve.
-     However, you can discover the tools available that will help machine learning
-     capabilities grow, allowing you to solve more problems and feed new intelligent
-     applications.
+  S
+  ometimes ideas sprout from serendipity, and sometimes from the urgent
+  necessity to solve relevant problems. Knowing the next big thing in machine
+  learning isn’t possible yet because the technology continues to evolve.
+  However, you can discover the tools available that will help machine learning
+  capabilities grow, allowing you to solve more problems and feed new intelligent
+  applications.
 
-     Support vector machines (SVMs) were the next big thing two decades ago, and
-     when they appeared, they initially left many scholars wondering whether they’d
-     really work. Many questioned whether the kind of representation SVMs were
-     capable of could perform useful tasks. The representation is the capability of
-     machine learning to approximate certain kinds of target functions expected at the
-     foundations of a data problem. Having a good representation of a problem implies
-     being able to produce reliable predictions on any new data.
-
-
+  Support vector machines (SVMs) were the next big thing two decades ago, and
+  when they appeared, they initially left many scholars wondering whether they’d
+  really work. Many questioned whether the kind of representation SVMs were
+  capable of could perform useful tasks. The representation is the capability of
+  machine learning to approximate certain kinds of target functions expected a  he
+  foundations of a data problem. Having a good representation of a problem implies
+  being able to produce reliable predictions on any new data.
 
 
-          CHAPTER 17 Going a Step beyond Using Support Vector Machines           297
 
+
+  CHAPTER 17 Going a Step beyond Using Support Vector Machines  297
 
 [PAGE 312]
-              SVMs not only demonstrate an incredible capability of representation but also a
-              useful one, allowing the algorithm to find its niche applications in the large (and
-              growing) world of machine learning applications. You use SVMs to drive the algo-
-              rithm, not the other way around. This chapter helps you discover this fact math-
-              ematically by using a mind-blowing algorithm that, through complex calculations,
-              can solve important problems in image recognition, medical diagnosis, and tex-
-              tual classification.
+SVMs not only demonstrate an incredible capability of representation but also a
+  useful one, allowing the algorithm to find its niche applications in the large (and
+  growing) world of machine learning applications. You use SVMs to drive the algo-
+  rithm, no  he other way around. This chapter helps you discover this fact math-
+  ematically by using a mind-blowing algorithm that, through complex calculations,
+  can solve important problems in image recognition, medical diagnosis, and tex-
+  ual classification.
 
 
 
 
 Revisiting the Separation Problem:
 A New Approach
-              As discussed in Chapter 12, when talking about the perceptron, nonseparability of
-              classes can be a problem when you try to classify the examples of two classes in
-              an exact manner: There is no straight line that traces a precise border between
-              different examples. The set of machine learning algorithms that you choose offers
-              some options in such occurrences:
+  As discussed in Chapter 12, when talking abou  he perceptron, nonseparability of
+  classes can be a problem when you try to classify the examples of two classes in
+  an exact manner: There is no straight line tha  races a precise border between
+  different examples. The set of machine learning algorithms that you choose offers
+  some options in such occurrences:
 
 
-               »» K-Nearest Neighbors: Adapts to nonlinear boundaries between classes when
-                   using a small k.
+  »» K-Nearest Neighbors: Adapts to nonlinear boundaries between classes when
+  using a small k.
 
-               »» Logistic regression: Solves the problem by estimating a probability of being
-                   in a particular class, thus allowing an estimate even if distinguishing between
-                   classes isn’t possible due to partial overlap.
+  »» Logistic regression: Solves the problem by estimating a probability of being
+  in a particular class, thus allowing an estimate even if distinguishing between
+  classes isn’t possible due to partial overlap.
 
-               »» Transforming the features: Solves the problem by employing both feature
-                   creation (adding human creativity and knowledge to the learning process) and
-                   automatic polynomial expansion (creating power transformations and
-                   interactions) to find a new set of features used to distinguish classes by
-                   means of a straight line.
-
-
-              Decision trees (discussed in Chapter 18) naturally don’t fear any nonlinearity
-              because the algorithm builds their classification boundaries using multiple rules
-              that can easily approximate complex curves. The same is true of neural networks,
-              which naturally create feature transformations and nonlinear approximations by
-              making different strata of neurons connect (at the price of high estimate variability
-              when the training process isn’t handled carefully). Given an already large range of
-              possible options, you may wonder why it was necessary to create another type of
-              machine learning algorithm, such as SVM, to solve the nonseparability problem.
-
-              The lack of success that people have had in searching for a master algorithm that
-              learns most problems means that you do have to believe in the no-free-lunch
-              theorem and recognize that you can’t deem one algorithm better than the other.
+  »» Transforming the features: Solves the problem by employing both feature
+  creation (adding human creativity and knowledge to the learning process) and
+  automatic polynomial expansion (creating power transformations and
+  interactions) to find a new set of features used to distinguish classes by
+  means of a straight line.
 
 
+  Decision trees (discussed in Chapter 18) naturally don’t fear any nonlinearity
+  because the algorithm builds their classification boundaries using multiple rules
+  hat can easily approximate complex curves. The same is true of neural networks,
+  which naturally create feature transformations and nonlinear approximations by
+  making different strata of neurons connect (a  he price of high estimate variability
+  when the training process isn’t handled carefully). Given an already large range of
+  possible options, you may wonder why it was necessary to create another type of
+  machine learning algorithm, such as SVM, to solve the nonseparability problem.
 
-298   PART 4 Learning from Smart and Big Data
+  The lack of success that people have had in searching for a master algorithm that
+  learns most problems means that you do have to believe in the no-free-lunch
+  heorem and recognize that you can’t deem one algorithm better than the other.
+
+
+
+298  PART 4 Learning from Smart and Big Data

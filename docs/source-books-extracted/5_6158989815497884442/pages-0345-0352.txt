@@ -4,7 +4,6 @@ Applying
 Learning to Real
 Problems
 
-
 [PAGE 346]
 IN THIS PART . . .
 
@@ -16,238 +15,233 @@ Scoring and classifying text
 
 Using data to make recommendations
 
-
 [PAGE 347]
-                                          IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                          Handling images with Python
+  Handling images with Python
 
-                                          Obtaining features from an image
+  Obtaining features from an image
 
-                                          Using image information to detect
-                                          features from faces
+  Using image information to detect
+  features from faces
 
-                                          Performing image classification tasks
-                                          on images of faces
+  Performing image classification tasks
+  on images of faces
 
 
 
 
 Chapter 19
 Classifying Images
-     A
-             mong the five senses, sight is certainly the most powerful in conveying
-             knowledge and information derived from the world outside. Many people
-             feel that the gift of sight helps children know about the different things
-     and persons around them. In addition, humans receive and transmit knowledge
-     across time by means of pictures, visual arts, and textual documents. This chapter
-     helps you understand how Python can help your computer interact with images.
+  A
+  mong the five senses, sight is certainly the most powerful in conveying
+  knowledge and information derived from the world outside. Many people
+  feel tha  he gift of sight helps children know abou  he differen  hings
+  and persons around them. In addition, humans receive and transmit knowledge
+  across time by means of pictures, visual arts, and textual documents. This chapter
+  helps you understand how Python can help your computer interact with images.
 
-     Because sight is so important and precious, it’s similarly invaluable for a machine
-     learning algorithm because sight opens the algorithm to new capabilities. Most
-     information today is available in digital form (text, music, photos, and videos),
-     yet, being able to read visual information in a binary format doesn’t help you to
-     understand it and to use it properly. In recent years, one of the more important
-     uses of vision in machine learning is to classify images for all sorts of reasons.
-     This chapter helps you discover techniques for obtaining image features for use in
-     machine learning tasks.
+  Because sight is so important and precious, it’s similarly invaluable for a machine
+  learning algorithm because sight opens the algorithm to new capabilities. Most
+  information today is available in digital form (text, music, photos, and videos),
+  yet, being able to read visual information in a binary format doesn’t help you to
+  understand it and to use it properly. In recent years, one of the more important
+  uses of vision in machine learning is to classify images for all sorts of reasons.
+  This chapter helps you discover techniques for obtaining image features for use in
+  machine learning tasks.
 
-     For example, robots need to know which objects they should avoid and which
-     objects they need to work with, yet without image classification, the task is impos-
-     sible. Humans also rely on image classification to perform tasks such as hand-
-     writing recognition and finding particular individuals in a crowd. Here’s a
-     smattering of other vital tasks of image classification: conducting medical scans;
-     detecting pedestrians (an important feature to implement in cars and that could
-     save thousands of lives); and helping farmers determine where fields need the
-     most water. Check out the state of the art in image classification at: http://
-     rodrigob.github.io/are_we_there_yet/build/. The final two sections of this
+  For example, robots need to know which objects they should avoid and which
+  objects they need to work with, yet without image classification, the task is impos-
+  sible. Humans also rely on image classification to perform tasks such as hand-
+  writing recognition and finding particular individuals in a crowd. Here’s a
+  smattering of other vital tasks of image classification: conducting medical scans;
+  detecting pedestrians (an important feature to implement in cars and that could
+  save thousands of lives); and helping farmers determine where fields need the
+  most water. Check ou  he state of the art in image classification at: http://
+  rodrigob.github.io/are_we_there_yet/build/. The final two sections of this
 
 
 
-                                              CHAPTER 19 Classifying Images         333
-
+  CHAPTER 19 Classifying Images  333
 
 [PAGE 348]
-               chapter demonstrate techniques for obtaining image information and then using
-               that information to perform classification tasks.
+chapter demonstrate techniques for obtaining image information and then using
+  hat information to perform classification tasks.
 
 
 
 
 Working with a Set of Images
-               At first sight, image files appear as unstructured data made up of a series of bits.
-               The file doesn’t separate the bits from each other in any way. You can’t simply
-               look into the file and see any image structure because none exists. As with other
-               file formats, image files rely on the user to know how to interpret the data. For
-               example, each pixel of a picture file could consist of three 32-bit fields. Knowing
-               that each field is 32 bits is up to you. A header at the beginning of the file may
-               provide clues about interpreting the file, but even so, it’s up to you to know how
-               to interact with the file using the right package or library.
+  At first sight, image files appear as unstructured data made up of a series of bits.
+  The file doesn’t separate the bits from each other in any way. You can’t simply
+  look into the file and see any image structure because none exists. As with other
+  file formats, image files rely on the user to know how to interpre  he data. For
+  example, each pixel of a picture file could consist of three 32-bit fields. Knowing
+  hat each field is 32 bits is up to you. A header a  he beginning of the file may
+  provide clues about interpreting the file, but even so, it’s up to you to know how
+  o interact with the file using the right package or library.
 
-               You use Scikit-image for examples presented in this chapter. It’s a Python package
-               dedicated to processing images, picking them up from files, and handling them
-               using NumPy arrays. By using Scikit-image, you can obtain all the skills needed to
-               load and transform images for any machine learning algorithm. This package also
-               helps you upload all the necessary images, resize or crop them, and flatten them
-               into a vector of features in order to transform them for learning purposes.
+  You use Scikit-image for examples presented in this chapter. It’s a Python package
+  dedicated to processing images, picking them up from files, and handling them
+  using NumPy arrays. By using Scikit-image, you can obtain all the skills needed to
+  load and transform images for any machine learning algorithm. This package also
+  helps you upload all the necessary images, resize or crop them, and flatten them
+  into a vector of features in order to transform them for learning purposes.
 
-               Scikit-image isn’t the only package that can help you deal with images in Python.
-               There are also other packages, such as the following:
-
-
-                »» scipy.ndimage (http://docs.scipy.org/doc/scipy/reference/
-                    ndimage.html): Allows you to operate on multidimensional images
-
-                »» Mahotas (http://mahotas.readthedocs.org/en/latest/): A fast C++
-                    based processing library
-
-                »» OpenCV (https://opencv-python-tutroals.readthedocs.org/):
-                    A powerful package that specializes in computer vision
-
-                »» ITK (http://www.itk.org/): Designed to work on 3D images for medical
-                    purposes
+  Scikit-image isn’  he only package that can help you deal with images in Python.
+  There are also other packages, such as the following:
 
 
-               The example in this section shows how to work with a picture as an unstructured
-               file. The example image is a public domain offering from http://commons.
-               wikimedia.org/wiki/Main_Page. To work with images, you need to access the
-               Scikit-image library (http://scikit-image.org/), which is an algorithm collec-
-               tion used for image processing. You can find a tutorial for this library at http://
-               scipy-lectures.github.io/packages/scikit-image/. The first task is to dis-
-               play the image onscreen using the following code. (Be patient: The image is ready
-               when the busy indicator disappears from the IPython Notebook tab.)
+  »» scipy.ndimage (http://docs.scipy.org/doc/scipy/reference/
+  ndimage.html): Allows you to operate on multidimensional images
+
+  »» Mahotas (http://mahotas.readthedocs.org/en/latest/): A fast C++
+  based processing library
+
+  »» OpenCV (https://opencv-python-tutroals.readthedocs.org/):
+  A powerful package that specializes in computer vision
+
+  »» ITK (http://www.itk.org/): Designed to work on 3D images for medical
+  purposes
 
 
-334   PART 5 Applying Learning to Real Problems
+  The example in this section shows how to work with a picture as an unstructured
+  file. The example image is a public domain offering from http://commons.
+  wikimedia.org/wiki/Main_Page. To work with images, you need to access the
+  Scikit-image library (http://scikit-image.org/), which is an algorithm collec-
+  ion used for image processing. You can find a tutorial for this library at http://
+  scipy-lectures.github.io/packages/scikit-image/. The firs  ask is to dis-
+  play the image onscreen using the following code. (Be patient: The image is ready
+  when the busy indicator disappears from the IPython Notebook tab.)
 
+
+334  PART 5 Applying Learning to Real Problems
 
 [PAGE 349]
-                      from skimage.io import imread
-                      from skimage.transform import resize
-                      from matplotlib import pyplot as plt
-                      import matplotlib.cm as cm
+from skimage.io import imread
+  from skimage.transform import resize
+  from matplotlib import pyplot as plt
+  import matplotlib.cm as cm
 
-                      %matplotlib inline
+  %matplotlib inline
 
-                      example_file = ("http://upload.wikimedia.org/" +
-                          "wikipedia/commons/7/7d/Dog_face.png")
-                      image = imread(example_file, as_grey=True)
-                      plt.imshow(image, cmap=cm.gray)
-                      plt.show()
+  example_file = ("http://upload.wikimedia.org/" +
+  "wikipedia/commons/7/7d/Dog_face.png")
+  image = imread(example_file, as_grey=True)
+  plt.imshow(image, cmap=cm.gray)
+  plt.show()
 
-                    The code begins by importing a number of libraries. It then creates a string that
-                    points to the example file online and places it in example_file. This string is part
-                    of the imread() method call, along with as_grey, which is set to True. The as_
-                    grey argument tells Python to turn any color images into grayscale. Any images
-                    that are already in grayscale remain that way.
+  The code begins by importing a number of libraries. I  hen creates a string that
+  points to the example file online and places it in example_file. This string is part
+  of the imread() method call, along with as_grey, which is se  o True. The as_
+  grey argumen  ells Python to turn any color images into grayscale. Any images
+  hat are already in grayscale remain that way.
 
-                    After you have an image loaded, you render it (make it ready to display onscreen.
-                    The imshow() function performs the rendering and uses a grayscale color map.
-                    The show() function actually displays image for you, as shown in Figure 19-1.
-
-
+  After you have an image loaded, you render it (make it ready to display onscreen.
+  The imshow() function performs the rendering and uses a grayscale color map.
+  The show() function actually displays image for you, as shown in Figure 19-1.
 
 
-     FIGURE 19-1:
-        The image
+
+
+  FIGURE 19-1:
+  The image
 appears onscreen
  after you render
-     and show it.
+  and show it.
 
 
 
-                    Sometimes images aren’t perfect; they can present noise or other granularity. You
-                    must smooth the erroneous and unusable signals. Filters can help you achieve that
-                    smoothing without hiding or modifying important characteristics of the image,
+  Sometimes images aren’t perfect; they can present noise or other granularity. You
+  must smooth the erroneous and unusable signals. Filters can help you achieve that
+  smoothing without hiding or modifying important characteristics of the image,
 
 
 
 
-                                                             CHAPTER 19 Classifying Images         335
-
+  CHAPTER 19 Classifying Images  335
 
 [PAGE 350]
-                     such as the edges. If you’re looking for an image filter, you can clean up your
-                     images using the following:
+such as the edges. If you’re looking for an image filter, you can clean up your
+  images using the following:
 
 
-                      »» Median filter: Based on the idea that the true signal comes from a median of
-                          a neighborhood of pixels. A function disk provides the area used to apply the
-                          median, which creates a circular window on a neighborhood.
+  »» Median filter: Based on the idea tha  he true signal comes from a median of
+  a neighborhood of pixels. A function disk provides the area used to apply the
+  median, which creates a circular window on a neighborhood.
 
-                      »» Total variation denoising: Based on the idea that noise is variance and this
-                          filter reduces the variance.
+  »» Total variation denoising: Based on the idea that noise is variance and this
+  filter reduces the variance.
 
-                      »» Gaussian filter: Uses a Gaussian function to define the pixels to smooth.
-                     The following code provides you with an idea of the effect every filter has on the
-                     final image, with the effects shown in Figure 19-2:
+  »» Gaussian filter: Uses a Gaussian function to define the pixels to smooth.
+  The following code provides you with an idea of the effect every filter has on the
+  final image, with the effects shown in Figure 19-2:
 
-                       import warnings
-                       warnings.filterwarnings("ignore")
-                       from skimage import filters, restoration
-                       from skimage.morphology import disk
-                       median_filter = filters.rank.median(image, disk(1))
-                       tv_filter = restoration.denoise_tv_chambolle(image,
-                                                                    weight=0.1)
-                       gaussian_filter = filters.gaussian_filter(image,
-                                                                 sigma=0.7)
-
-
+  import warnings
+  warnings.filterwarnings("ignore")
+  from skimage import filters, restoration
+  from skimage.morphology import disk
+  median_filter = filters.rank.median(image, disk(1))
+  v_filter = restoration.denoise_tv_chambolle(image,
+  weight=0.1)
+  gaussian_filter = filters.gaussian_filter(image,
+  sigma=0.7)
 
 
-      FIGURE 19-2:
-       Different
-       filters for
+
+
+  FIGURE 19-2:
+  Different
+  filters for
  different noise
-       cleaning.
+  cleaning.
 
 
 
-                     Don’t worry if a warning appears when you’re running the code. It happens
-                     because the code converts some number during the filtering process and the new
-                     numeric form isn’t as rich as before.
+  Don’t worry if a warning appears when you’re running the code. It happens
+  because the code converts some number during the filtering process and the new
+  numeric form isn’t as rich as before.
 
-                       fig = plt.figure()
-                       for k,(t,F) in enumerate((('Median filter',median_filter),
-                                     ('TV filter',tv_filter),
-                                     ('Gaussian filter', gaussian_filter))):
-                           f=fig.add_subplot(1,3,k+1)
-                           plt.axis('off')
-                           f.set_title(t)
+  fig = plt.figure()
+  for k,(t,F) in enumerate((('Median filter',median_filter),
+  ('TV filter',tv_filter),
+  ('Gaussian filter', gaussian_filter))):
+  f=fig.add_subplot(1,3,k+1)
+  plt.axis('off')
+  f.set_title(t)
 
 
-336       PART 5 Applying Learning to Real Problems
-
+336  PART 5 Applying Learning to Real Problems
 
 [PAGE 351]
-                       plt.imshow(F, cmap=cm.gray)
-                   plt.show()
+plt.imshow(F, cmap=cm.gray)
+  plt.show()
 
-                 If you aren’t working in IPython (or you aren’t using the magic command
-                 %matplotlib inline), just close the image when you’re finished viewing it after
-                 filtering noise from the image. (The asterisk in the In [*]: entry tells you that the
-                 code is still running and you can’t move on to the next step.) The act of closing the
-                 image ends the code segment. You now have an image in memory, and you may
-                 want to find out more about it. When you run the following code, you discover the
-                 image type and size:
+  If you aren’t working in IPython (or you aren’t using the magic command
+  %matplotlib inline), just close the image when you’re finished viewing it after
+  filtering noise from the image. (The asterisk in the In [*]: entry tells you tha  he
+  code is still running and you can’t move on to the next step.) The act of closing the
+  image ends the code segment. You now have an image in memory, and you may
+  wan  o find out more about it. When you run the following code, you discover the
+  image type and size:
 
-                   print("data type: %s, shape: %s" %
-                         (type(image), image.shape))
+  print("data type: %s, shape: %s" %
+  (type(image), image.shape))
 
-                 The output from this call tells you that the image type is a numpy.ndarray and
-                 that the image size is 90 pixels by 90 pixels. The image is actually an array of
-                 pixels that you can manipulate in various ways. For example, if you want to crop
-                 the image, you can use the following code to manipulate the image array:
+  The output from this call tells you tha  he image type is a numpy.ndarray and
+  ha  he image size is 90 pixels by 90 pixels. The image is actually an array of
+  pixels that you can manipulate in various ways. For example, if you wan  o crop
+  he image, you can use the following code to manipulate the image array:
 
-                   image2 = image[5:70,0:70]
-                   plt.imshow(image2, cmap=cm.gray)
-                   plt.show()
+  image2 = image[5:70,0:70]
+  plt.imshow(image2, cmap=cm.gray)
+  plt.show()
 
-                 The numpy.ndarray in image2 is smaller than the one in image, so the output is
-                 smaller as well. Figure 19-3 shows typical results. The purpose of cropping the
-                 image is to make it a specific size. Both images must be the same size for you to
-                 analyze them. Cropping is one way to ensure that the images are the correct size
-                 for analysis.
+  The numpy.ndarray in image2 is smaller than the one in image, so the output is
+  smaller as well. Figure 19-3 shows typical results. The purpose of cropping the
+  image is to make it a specific size. Both images must be the same size for you to
+  analyze them. Cropping is one way to ensure tha  he images are the correct size
+  for analysis.
 
 
 
@@ -255,60 +249,59 @@ appears onscreen
   FIGURE 19-3:
   Cropping the
 image makes it
-      smaller.
+  smaller.
 
 
 
 
-                                                           CHAPTER 19 Classifying Images         337
-
+  CHAPTER 19 Classifying Images  337
 
 [PAGE 352]
-               Another method that you can use to change the image size is to resize it. The fol-
-               lowing code resizes the image to a specific size for analysis:
+Another method that you can use to change the image size is to resize it. The fol-
+  lowing code resizes the image to a specific size for analysis:
 
-                 image3 = resize(image2, (30, 30), mode='nearest')
-                 plt.imshow(image3, cmap=cm.gray)
-                 print("data type: %s, shape: %s" %
-                       (type(image3), image3.shape))
+  image3 = resize(image2, (30, 30), mode='nearest')
+  plt.imshow(image3, cmap=cm.gray)
+  print("data type: %s, shape: %s" %
+  (type(image3), image3.shape))
 
-               The output from the print() function tells you that the image is now 30 pixels by
-               30 pixels in size. You can compare it to any image with the same dimensions.
+  The output from the print() function tells you tha  he image is now 30 pixels by
+  30 pixels in size. You can compare i  o any image with the same dimensions.
 
-               After you have cleaned up all the images and made them the right size, you need
-               to flatten them. A dataset row is always a single dimension, not two or more
-               dimensions. The image is currently an array of 30 pixels by 30 pixels, so you can’t
-               make it part of a dataset. The following code flattens image3, so it becomes an
-               array of 900 elements stored in image_row.
+  After you have cleaned up all the images and made them the right size, you need
+  o flatten them. A dataset row is always a single dimension, no  wo or more
+  dimensions. The image is currently an array of 30 pixels by 30 pixels, so you can’t
+  make it part of a dataset. The following code flattens image3, so it becomes an
+  array of 900 elements stored in image_row.
 
-                 image_row = image3.flatten()
-                 print("data type: %s, shape: %s" %
-                       (type(image_row), image_row.shape))
+  image_row = image3.flatten()
+  print("data type: %s, shape: %s" %
+  (type(image_row), image_row.shape))
 
-               Notice that the type is still a numpy.ndarray. You can add this array to a dataset
-               and then use the dataset for analysis purposes. The size is 900 elements, as
-               anticipated.
+  Notice tha  he type is still a numpy.ndarray. You can add this array to a dataset
+  and then use the dataset for analysis purposes. The size is 900 elements, as
+  anticipated.
 
 
 
 
 Extracting Visual Features
-               Machine learning on images works because it can rely on features to compare
-               pictures and associate an image with another one (because of similarity) or to a
-               specific label (guessing, for instance, the represented objects). Humans can easily
-               choose a car or a tree when we see one in a picture. Even if it’s the first time that
-               we see a certain kind of tree or car, we can correctly associate it with the right
-               object (labeling) or compare it with similar objects in memory (image recall).
+  Machine learning on images works because it can rely on features to compare
+  pictures and associate an image with another one (because of similarity) or to a
+  specific label (guessing, for instance, the represented objects). Humans can easily
+  choose a car or a tree when we see one in a picture. Even if it’s the firs  ime that
+  we see a certain kind of tree or car, we can correctly associate it with the right
+  object (labeling) or compare it with similar objects in memory (image recall).
 
-               In the case of a car, having wheels, doors, a steering wheel, and so on are all ele-
-               ments that help you categorize a new example of a car among other cars. It hap-
-               pens because you see shapes and elements beyond the image itself; thus, no
-               matter how unusual a tree or a car may be, if it owns certain characteristics, you
-               can figure out what it is.
+  In the case of a car, having wheels, doors, a steering wheel, and so on are all ele-
+  ments that help you categorize a new example of a car among other cars. It hap-
+  pens because you see shapes and elements beyond the image itself; thus, no
+  matter how unusual a tree or a car may be, if it owns certain characteristics, you
+  can figure out what it is.
 
-               An algorithm can infer elements (shapes, colors, particulars, relevant elements,
-               and so on) directly from pixels only when you prepare data for it. Apart from
+  An algorithm can infer elements (shapes, colors, particulars, relevant elements,
+  and so on) directly from pixels only when you prepare data for it. Apart from
 
 
 
-338   PART 5 Applying Learning to Real Problems
+338  PART 5 Applying Learning to Real Problems

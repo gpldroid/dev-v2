@@ -1,15 +1,15 @@
 [PAGE 185]
-6.2. DEVELOPING A VISUALIZATION AESTHETIC                                       169
+6.2. DEVELOPING A VISUALIZATION AESTHETIC  169
 
 
 
   Greens
 
-   gray
+  gray
 
-    cool
+  cool
 
-   spring
+  spring
 
   seismic
 
@@ -22,253 +22,248 @@ gist_rainbow
 
 Figure 6.10: Color scales from Python’s MatPlotLib, varying hue, saturation,
 and brightness. Rainbow color maps are perceptually non-linear, making it
-difficult to recognize the magnitudes of differences.
+difficul  o recognize the magnitudes of differences.
 
 
-    Much better are color scales based on a varying either brightness or satura-
+  Much better are color scales based on a varying either brightness or satura-
 tion. The brightness of a color is modulated by blending the hue with a shade
 of gray, somewhere between white and black. Saturation is controlled by mixing
 in a fraction of gray, where 0 produces the pure hue, and 1 removes all color.
-    Another popular color scale features distinct positive/negative colors (say,
+  Another popular color scale features distinct positive/negative colors (say,
 blue and red, as in the seismic color scale of Figure 6.10) reflected around a white
 or gray center at zero. Thus hue tells the viewer the polarity of the number,
 while brightness/saturation reflects magnitude. Certain color scales are much
 better for color-blind people, particularly those avoiding use of red and green.
-    As a general rule, large areas on plots should be shown with unsaturated
+  As a general rule, large areas on plots should be shown with unsaturated
 colors. The converse is true for small regions, which stand out better with
 saturated colors. Color systems are a surprisingly technical and complicated
 matter, which means that you should always use well established color scales,
 instead of inventing your own.
 
 
-6.2.6          The Power of Repetition
+6.2.6  The Power of Repetition
 Small multiple plots and tables are excellent ways to represent multivariate data.
 Recall the power of grids showing all bivariate distributions in Figure 6.1.
-   There are many applications of small multiple charts. We can use them to
+  There are many applications of small multiple charts. We can use them to
 break down a distribution by classes, perhaps plotting separate but comparable
 charts by region, gender, or time period. Arrays of plots facilitate comparisons:
 what has changed between different distributions.
-   Time series plots enable us to compare the same quantities at different cal-
+  Time series plots enable us to compare the same quantities at different cal-
 endar points. Even better is to compare multiple time series, either as lines on
 the same plot, or multiple plots in a logical array reflecting their relationship.
 
-
 [PAGE 186]
-170                                        CHAPTER 6. VISUALIZING DATA
+170  CHAPTER 6. VISUALIZING DATA
 
-6.3       Chart Types
+6.3  Chart Types
 In this section, we will survey the rationale behind the primary types of data
 visualizations. For each chart, I present best practices for using them, and
 outline the degrees of freedom you have to make your presentation as effective
 as possible.
-    Nothing says “Here’s a plot of some data” like a thoughtlessly-produced
+  Nothing says “Here’s a plot of some data” like a thoughtlessly-produced
 graphic, created using the default settings of some software tool. My students
 present me with such undigested data products way too often, and this section
 is somewhat of a personal reaction against it.
 
  Take-Home Lesson: You have the power and responsibility to produce mean-
  ingful and interpretable presentations of your work. Effective visualization
- involves an iterative process of looking at the data, deciding what story it is
+ involves an iterative process of looking a  he data, deciding what story it is
  trying to tell, and then improving the display to tell the story better.
 
-    Figure 6.11 presents a handy decision tree to help select the right data rep-
+  Figure 6.11 presents a handy decision tree to help selec  he right data rep-
 resentation, from Abela [Abe13]. The most important charts will be reviewed
 in this section, but use this tree to better understand why certain visualizations
 are more appropriate in certain contexts. We need to produce the right plot for
-a given data set, not just the first thing that comes to mind.
+a given data set, not jus  he firs  hing that comes to mind.
 
-6.3.1      Tabular Data
+6.3.1  Tabular Data
 Tables of numbers can be beautiful things, and are very effective ways to present
 data. Although they may appear to lack the visual appeal of graphic presenta-
 tions, tables have several advantages over other representations, including:
 
-      • Representation of precision: The resolution of a number tells you some-
-        thing about the process of how it was obtained: an average salary of
-        $79,815 says something different than $80,000. Such subtleties are gener-
-        ally lost on plots, but nakedly clear in numerical tables.
+  • Representation of precision: The resolution of a number tells you some-
+  hing abou  he process of how it was obtained: an average salary of
+  $79,815 says something differen  han $80,000. Such subtleties are gener-
+  ally lost on plots, but nakedly clear in numerical tables.
 
-      • Representation of scale: The digit lengths of numbers in a table can be
-        likened to bar charts, on a logarithmic scale. Right-justifying numbers
-        best communicates order-of-magnitude differences, as (to a lesser extent)
-        does scanning the leading digits of numbers in a column.
+  • Representation of scale: The digit lengths of numbers in a table can be
+  likened to bar charts, on a logarithmic scale. Right-justifying numbers
+  best communicates order-of-magnitude differences, as (to a lesser extent)
+  does scanning the leading digits of numbers in a column.
 
-                                  left   center   right
-                                  1         1         1
-                                  10       10        10
-                                  100     100       100
-                                  1000    1000    1000
+  lef  center  right
+  1  1  1
+  10  10  10
+  100  100  100
+  1000  1000  1000
 
-        Left justifying numbers prevents such comparisons, so always be sure to
-        right justify them.
-
+  Left justifying numbers prevents such comparisons, so always be sure to
+  right justify them.
 
 [PAGE 187]
-                                                                                                                                             Chart Suggestions—A Thought-Starter
-                                                                                        Variable Width             Table or Table with                 Bar Chart                    Column Chart    Circular Area Chart                Line Chart                   Column Chart                     Line Chart
-                                                                                        Column Chart                Embedded Charts
+Chart Suggestions—A Thought-Starter
+  Variable Width  Table or Table with  Bar Char  Column Char  Circular Area Char  Line Char  Column Char  Line Chart
+  Column Char  Embedded Charts
 
 
 
 
-                                                                                                                                                     Many Items                     Few Items        Cyclical Data             Non-Cyclical Data            Single or Few Categories          Many Categories
-                                                                                        Two Variables                   Many
-                                                                                                                                                                                                                                                                                                                             6.3. CHART TYPES
+  Many Items  Few Items  Cyclical Data  Non-Cyclical Data  Single or Few Categories  Many Categories
+  Two Variables  Many
+  6.3. CHART TYPES
 
-                                                                                          per Item                     Categories
-                                                                                                                                                                   Few Categories                                     Many Periods                                                   Few Periods
+  per Item  Categories
+  Few Categories  Many Periods  Few Periods
 
-                                                                                                                               One Variable per Item
-                                                                                                                                                                                                                                                       Over Time
-                                                                                                         Among Items
-                                                                                                                                                                                                                                                                                               Column Histogram
-                                                                                                                                                                                                                                                                                     Few
-                                                                                                                                                                                                                                                                    Single          Data
+  One Variable per Item
+  Over Time
+  Among Items
+  Column Histogram
+  Few
+  Single  Data
 Figure 6.11: A clever decision tree to help identify the best visual representation
 
 
-                                                                                                                                                                                           Comparison                                                              Variable        Points
+  Comparison  Variable  Points
 
-                                                                                         Scatter Chart         Two
-                                                                                                               Variables
-                                                                                                                                                                                         What would you                                                                                            Line Histogram
-                                                                                                                                                     Relationship                                                         Distribution                                             Many
-                                                                                                                                                                                          like to show?                                                                             Data
-                                                                                                                                                                                                                                                                                   Points
+  Scatter Char  Two
+  Variables
+  What would you  Line Histogram
+  Relationship  Distribution  Many
+  like to show?  Data
+  Points
 
-                                                                                         Bubble Chart
+  Bubble Chart
 
-                                                                                                                                                                                           Composition                                                                                             Scatter Chart
-                                                                                                               Th ree
-                                                                                                               Variables                                                                                                                                                          Two
-                                                                                                                                                                                                                                                                              Variables
-
-
-
-                                                                                                                                         Changing                                                                                        Static
-                                                                                                                                         Over Time                                                                                                                                                 3D Area Chart
-                                                                                                                                                                                                                                                                                 Th ree
-                                                                                                              Few Periods                                  Many Periods                                                                                                       Variables
+  Composition  Scatter Chart
+  Th ree
+  Variables  Two
+  Variables
 
 
 
-                                                                                        Only Relative           Relative and Absolute             Only Relative             Relative and Absolute    Simple Share              Accumulation or                      Components
-                                                                                      Diﬀerences Matter          Diﬀerences Matter              Diﬀerences Matter            Diﬀerences Matter         of Total               Subtraction to Total                 of Components
-
-                                                                                         Stacked 100%                     Stacked                     Stacked 100%             Stacked Area Chart       Pie Chart                    Waterfall Chart         Stacked 100% Column Chart
-                                                                                         Column Chart                  Column Chart                     Area Chart                                                                                               with Subcomponents
-
+  Changing  Static
+  Over Time  3D Area Chart
+  Th ree
+  Few Periods  Many Periods  Variables
 
 
 
-                                                                                                                                                                                                                                                                                              www.ExtremePresentation.com
-                                                                                                                                                                                                                                                                                     © 2009 A. Abela — a.v.abela@gmail.com
+  Only Relative  Relative and Absolute  Only Relative  Relative and Absolute  Simple Share  Accumulation or  Components
+  Diﬀerences Matter  Diﬀerences Matter  Diﬀerences Matter  Diﬀerences Matter  of Total  Subtraction to Total  of Components
+
+  Stacked 100%  Stacked  Stacked 100%  Stacked Area Char  Pie Char  Waterfall Char  Stacked 100% Column Chart
+  Column Char  Column Char  Area Char  with Subcomponents
+
+
+
+
+  www.ExtremePresentation.com
+  © 2009 A. Abela — a.v.abela@gmail.com
 for representing data. Reprinted with permission from Abela [Abe13].
 
-                                                                                                                                                                                                                                                                                                                             171
-
+  171
 
 [PAGE 188]
-172                                         CHAPTER 6. VISUALIZING DATA
+172  CHAPTER 6. VISUALIZING DATA
 
-      • Multivariate visualization: Geometry gets complicated to understand
-        once we move beyond two dimensions. But tables can remain manage-
-        able even for large numbers of variables. Recall Babe Ruth’s baseball
-        statistics from Figure 1.1, a table of twenty-eight columns which is readily
-        interpretable by any knowledgeable fan.
-      • Heterogeneous data: Tables generally are the best way to present a mix
-        of numerical and categorical attributes, like text and labels. Glyphs like
-        emojis can even be used to represent the values of certain fields.
-      • Compactness: Tables are particularly useful for representing small num-
-        bers of points. Two points in two dimensions can be drawn as a line, but
-        why bother? A small table is generally better than a sparse visual.
-   Presenting tabular data seems simple to do (“just put it in a table”), akin to
+  • Multivariate visualization: Geometry gets complicated to understand
+  once we move beyond two dimensions. Bu  ables can remain manage-
+  able even for large numbers of variables. Recall Babe Ruth’s baseball
+  statistics from Figure 1.1, a table of twenty-eight columns which is readily
+  interpretable by any knowledgeable fan.
+  • Heterogeneous data: Tables generally are the best way to present a mix
+  of numerical and categorical attributes, like text and labels. Glyphs like
+  emojis can even be used to represen  he values of certain fields.
+  • Compactness: Tables are particularly useful for representing small num-
+  bers of points. Two points in two dimensions can be drawn as a line, but
+  why bother? A small table is generally better than a sparse visual.
+  Presenting tabular data seems simple to do (“just put it in a table”), akin to
 rapping a leg with a stick. But subtleties go into producing the most informative
 tables. Best practices include:
-      • Order rows to invite comparison: You have the freedom to order the rows
-        in a table any way you want, so take advantage of it. Sorting the rows
-        according to the values of an important column is generally a good idea.
-        Thus grouping the rows is valuable to facilitate comparison, by putting
-        likes with likes.
-        Sorting by size or date can be more revealing than the name in many
-        contexts. Using a canonical order of the rows (say, lexicographic by name)
-        can be helpful for looking up items by name, but this is generally not a
-        concern unless the table has many rows.
-      • Order columns to highlight importance, or pairwise relationships: Eyes
-        darting from left-to-right across the page cannot make effective visual com-
-        parisons, but neighboring fields are easy to contrast. Generally speaking,
-        columns should be organized to group similar fields, hiding the least im-
-        portant ones on the right.
-      • Right-justify uniform-precision numbers: Visually comparing 3.1415 with
-        39.2 in a table is a hopeless task: the bigger number has to look bigger.
-        Best is to right justify them, and set all to be the same precision: 3.14 vs.
-        39.20.
-      • Use emphasis, font, or color to highlight important entries: Marking
-        the extreme values in each column so they stand out reveals important
-        information at a glance. It is easy to overdo this, however, so strive for
-        subtlety.
-      • Avoid excessive-length column descriptors: White ribbons in tables are
-        distracting, and usually result from column labels that are longer than the
-        values they represent. Use abbreviations or multiple-line word stacking to
-        minimize the problem, and clarify any ambiguity in the caption attached
-        to the table.
-
+  • Order rows to invite comparison: You have the freedom to order the rows
+  in a table any way you want, so take advantage of it. Sorting the rows
+  according to the values of an important column is generally a good idea.
+  Thus grouping the rows is valuable to facilitate comparison, by putting
+  likes with likes.
+  Sorting by size or date can be more revealing than the name in many
+  contexts. Using a canonical order of the rows (say, lexicographic by name)
+  can be helpful for looking up items by name, bu  his is generally not a
+  concern unless the table has many rows.
+  • Order columns to highlight importance, or pairwise relationships: Eyes
+  darting from left-to-right across the page cannot make effective visual com-
+  parisons, but neighboring fields are easy to contrast. Generally speaking,
+  columns should be organized to group similar fields, hiding the least im-
+  portant ones on the right.
+  • Right-justify uniform-precision numbers: Visually comparing 3.1415 with
+  39.2 in a table is a hopeless task: the bigger number has to look bigger.
+  Best is to right justify them, and set all to be the same precision: 3.14 vs.
+  39.20.
+  • Use emphasis, font, or color to highlight important entries: Marking
+  he extreme values in each column so they stand out reveals important
+  information at a glance. It is easy to overdo this, however, so strive for
+  subtlety.
+  • Avoid excessive-length column descriptors: White ribbons in tables are
+  distracting, and usually result from column labels that are longer than the
+  values they represent. Use abbreviations or multiple-line word stacking to
+  minimize the problem, and clarify any ambiguity in the caption attached
+  o the table.
 
 [PAGE 189]
-6.3. CHART TYPES                                                                 173
+6.3. CHART TYPES  173
 
-    To help illustrate these possible sins, here is a table recording six properties
+  To help illustrate these possible sins, here is a table recording six properties
 of fifteen different nations, with the row and column orders given at random.
 Do you see any possible ways of improving it?
 
 
- Country             Area        Density   Birthrate   Population    Mortality    GDP
- Russia              17075200    8.37      99.6        142893540     15.39        8900.0
- Mexico              1972550     54.47     92.2        107449525     20.91        9000.0
- Japan               377835      337.35    99.0        127463611     3.26         28200.0
- United Kingdom      244820      247.57    99.0        60609153      5.16         27700.0
- New Zealand         268680      15.17     99.0        4076140       5.85         21600.0
- Afghanistan         647500      47.96     36.0        31056997      163.07       700.0
- Israel              20770       305.83    95.4        6352117       7.03         19800.0
- United States       9631420     30.99     97.0        298444215     6.5          37800.0
- China               9596960     136.92    90.9        1313973713    24.18        5000.0
- Tajikistan          143100      51.16     99.4        7320815       110.76       1000.0
- Burma               678500      69.83     85.3        47382633      67.24        1800.0
- Tanzania            945087      39.62     78.2        37445392      98.54        600.0
- Tonga               748         153.33    98.5        114689        12.62        2200.0
- Germany             357021      230.86    99.0        82422299      4.16         27600.0
- Australia           7686850     2.64      100.0       20264082      4.69         29000.0
+ Country  Area  Density  Birthrate  Population  Mortality  GDP
+ Russia  17075200  8.37  99.6  142893540  15.39  8900.0
+ Mexico  1972550  54.47  92.2  107449525  20.91  9000.0
+ Japan  377835  337.35  99.0  127463611  3.26  28200.0
+ United Kingdom  244820  247.57  99.0  60609153  5.16  27700.0
+ New Zealand  268680  15.17  99.0  4076140  5.85  21600.0
+ Afghanistan  647500  47.96  36.0  31056997  163.07  700.0
+ Israel  20770  305.83  95.4  6352117  7.03  19800.0
+ United States  9631420  30.99  97.0  298444215  6.5  37800.0
+ China  9596960  136.92  90.9  1313973713  24.18  5000.0
+ Tajikistan  143100  51.16  99.4  7320815  110.76  1000.0
+ Burma  678500  69.83  85.3  47382633  67.24  1800.0
+ Tanzania  945087  39.62  78.2  37445392  98.54  600.0
+ Tonga  748  153.33  98.5  114689  12.62  2200.0
+ Germany  357021  230.86  99.0  82422299  4.16  27600.0
+ Australia  7686850  2.64  100.0  20264082  4.69  29000.0
 
 
 
-    There are many possible orderings of the rows (countries). Sorting by any
+  There are many possible orderings of the rows (countries). Sorting by any
 single column is an improvement over random, although we could also group
 them by region/continent. The order of the columns can be made more un-
-derstandable by putting like next to like. Finally, tricks like right-justifying
+derstandable by putting like nex  o like. Finally, tricks like right-justifying
 numbers, removing uninformative digits, adding commas, and highlighting the
 biggest value in each column makes the data easier to read:
 
 
-                                                                                        Birth
-Country                Population          Area     Density   Mortality      GDP        Rate
-Afghanistan            31,056,997        647,500      47.96    163.07          700       36.0
-Australia              20,264,082      7,686,850       2.64       4.69      29,000     100.0
-Burma                  47,382,633        678,500      69.83      67.24       1,800       85.3
-China              1,313,973,713       9,596,960     136.92      24.18       5,000       90.9
-Germany                82,422,299        357,021     230.86       4.16      27,600       99.0
-Israel                  6,352,117         20,770     305.83       7.03      19,800       95.4
-Japan                 127,463,611        377,835    337.35        3.26      28,200       99.0
-Mexico                107,449,525      1,972,550      54.47      20.91       9,000       92.2
-New Zealand             4,076,140        268,680      15.17       5.85      21,600       99.0
-Russia                142,893,540    17,075,200        8.37      15.39       8,900       99.6
-Tajikistan              7,320,815        143,100      51.16     110.76       1,000       99.4
-Tanzania               37,445,392        945,087      39.62      98.54         600       78.2
-Tonga                     114,689            748     153.33      12.62       2,200       98.5
-United Kingdom         60,609,153        244,820     247.57       5.16      27,700       99.0
-United States         298,444,215      9,631,420      30.99       6.50     37,800        97.0
-
+  Birth
+Country  Population  Area  Density  Mortality  GDP  Rate
+Afghanistan  31,056,997  647,500  47.96  163.07  700  36.0
+Australia  20,264,082  7,686,850  2.64  4.69  29,000  100.0
+Burma  47,382,633  678,500  69.83  67.24  1,800  85.3
+China  1,313,973,713  9,596,960  136.92  24.18  5,000  90.9
+Germany  82,422,299  357,021  230.86  4.16  27,600  99.0
+Israel  6,352,117  20,770  305.83  7.03  19,800  95.4
+Japan  127,463,611  377,835  337.35  3.26  28,200  99.0
+Mexico  107,449,525  1,972,550  54.47  20.91  9,000  92.2
+New Zealand  4,076,140  268,680  15.17  5.85  21,600  99.0
+Russia  142,893,540  17,075,200  8.37  15.39  8,900  99.6
+Tajikistan  7,320,815  143,100  51.16  110.76  1,000  99.4
+Tanzania  37,445,392  945,087  39.62  98.54  600  78.2
+Tonga  114,689  748  153.33  12.62  2,200  98.5
+United Kingdom  60,609,153  244,820  247.57  5.16  27,700  99.0
+United States  298,444,215  9,631,420  30.99  6.50  37,800  97.0
 
 [PAGE 190]
-174                                          CHAPTER 6. VISUALIZING DATA
+174  CHAPTER 6. VISUALIZING DATA
 
 
 
@@ -277,125 +272,123 @@ Figure 6.12: Many of the line chart styles that we have seen are supported by
 Python’s MatPlotLib package.
 
 
-6.3.2       Dot and Line Plots
+6.3.2  Dot and Line Plots
 Dot and line plots are the most ubiquitous forms of data graphic, providing a
 visual representation of a function y = f (x) defined by a set of (x, y) points.
-Dot plots just show the data points, while line plots connect them or interpolate
+Dot plots just show the data points, while line plots connec  hem or interpolate
 to define a continuous function f (x). Figure 6.12 shows several different styles
 of line plots, varying in the degree of emphasis they give the points vs. the
 interpolated curve. Advantages of line charts include:
-      • Interpolation and fitting: The interpolation curve derived from the points
-        provides a prediction for f (x) over the full range of possible x. This enables
-        us to sanity check or reference other values, and make explicit the trends
-        shown in the data.
-        Overlaying a fitted or smoothed curve on the same graph as the source
-        data is a very powerful combination. The fit provides a model explaining
-        what the data says, while the actual points enable us to make an educated
-        judgment of how well we trust the model.
-      • Dot plots: A great thing about line plots is that you don’t actually have to
-        show the line, resulting in a dot plot. Connecting points by line segments
-        (polylines) proves misleading in many situations. If the function is only
-        defined at integer points, or the x-values represent distinct conditions,
-        then it makes no sense at all to interpolate between them.
-        Further, polylines dramatically swing out of their way to capture outliers,
-        thus visually encouraging us to concentrate on exactly the points we should
-        most ignore. High frequency up-and-down movement distracts us from
-
+  • Interpolation and fitting: The interpolation curve derived from the points
+  provides a prediction for f (x) over the full range of possible x. This enables
+  us to sanity check or reference other values, and make explici  he trends
+  shown in the data.
+  Overlaying a fitted or smoothed curve on the same graph as the source
+  data is a very powerful combination. The fit provides a model explaining
+  wha  he data says, while the actual points enable us to make an educated
+  judgment of how well we trus  he model.
+  • Dot plots: A grea  hing about line plots is that you don’t actually have to
+  show the line, resulting in a dot plot. Connecting points by line segments
+  (polylines) proves misleading in many situations. If the function is only
+  defined at integer points, or the x-values represent distinct conditions,
+  hen it makes no sense at all to interpolate between them.
+  Further, polylines dramatically swing out of their way to capture outliers,
+  hus visually encouraging us to concentrate on exactly the points we should
+  most ignore. High frequency up-and-down movement distracts us from
 
 [PAGE 191]
-6.3. CHART TYPES                                                                 175
+6.3. CHART TYPES  175
 
-    seeing the broader trend, which is the primary reason for staring at a
-    chart.
+  seeing the broader trend, which is the primary reason for staring at a
+  chart.
 
   Best practices with line charts include:
 
-  • Show data points, not just fits: It is generally important to show the
-    actual data, instead of just the fitted or interpolated lines.
-    The key is to make sure that one does not overwhelm the other. To
-    represent large numbers of points unobtrusively, we can (a) reduce the
-    size of the points, possibly to pinpricks, and/or (b) lighten the shade of
-    the points so they sit in the background. Remember that there are fifty
-    shades of gray, and that subtlety is the key.
+  • Show data points, not just fits: It is generally importan  o show the
+  actual data, instead of jus  he fitted or interpolated lines.
+  The key is to make sure that one does not overwhelm the other. To
+  represent large numbers of points unobtrusively, we can (a) reduce the
+  size of the points, possibly to pinpricks, and/or (b) lighten the shade of
+  he points so they sit in the background. Remember tha  here are fifty
+  shades of gray, and that subtlety is the key.
 
   • Show the full variable range if possible: By default, most graphic software
-    plots from xmin to xmax and ymin to ymax , where the mins and maxes are
-    defined over the input data values. But the logical min and max are
-    context specific, and it can reduce the lie factor to show the full range.
-    Counts should logically start from zero, not ymin .
-    But sometimes showing the full range is uninformative, by completely
-    flattening out the effect you are trying to illustrate. This was the case in
-    Figure 6.9. One possible solution is to use a log scale for the axis, so as to
-    embed a wider range of numbers in a space efficient way. But if you must
-    truncate the range, make clear what you are doing, by using axis labels
-    with tick marks, and clarifying any ambiguity in the associated caption.
+  plots from xmin to xmax and ymin to ymax , where the mins and maxes are
+  defined over the input data values. Bu  he logical min and max are
+  context specific, and it can reduce the lie factor to show the full range.
+  Counts should logically start from zero, not ymin .
+  But sometimes showing the full range is uninformative, by completely
+  flattening ou  he effect you are trying to illustrate. This was the case in
+  Figure 6.9. One possible solution is to use a log scale for the axis, so as to
+  embed a wider range of numbers in a space efficient way. But if you must
+  runcate the range, make clear what you are doing, by using axis labels
+  with tick marks, and clarifying any ambiguity in the associated caption.
 
   • Admit uncertainty when plotting averages: The points appearing on a line
-    or dot plot are often obtained by averaging multiple observations. The
-    resulting mean better captures the distribution than any single observa-
-    tion. But means have differing interpretations based on variance. Both
-    {8.5, 11.0, 13.5, 7.0, 10.0} and {9.9, 9.6, 10.3, 10.1, 10.1} average to be 10.0,
-    but the degree to which we trust them to be precise differs substantially.
-    There are several ways to confess the level of measurement uncertainty in
-    our plots. My favorite simply plots all the underlying data values on the
-    same graph as the means, using the same x-value as the associated mean.
-    These points will be visually unobtrusive relative to the heavier trend line,
-    provided they are drawn as small dots and lightly shaded, but they are
-    now available for inspection and analysis.
-    A second approach plots the standard deviation σ around y as a whisker,
-    showing the interval [y − σ, y + σ]. This interval representation is honest,
-    denoting the range with 68% of the values under a normal distribution.
-    Longer whiskers means you should be more suspicious of the accuracy of
-    the means, while short whiskers implies greater precision.
-    Box plots concisely record the range and distribution of values at a point
-    with a box. This box shows the range of values from the quartiles (25%
-    and 75%), and is cut at the median (50th percentile). Typically whiskers
-
+  or dot plot are often obtained by averaging multiple observations. The
+  resulting mean better captures the distribution than any single observa-
+  ion. But means have differing interpretations based on variance. Both
+  {8.5, 11.0, 13.5, 7.0, 10.0} and {9.9, 9.6, 10.3, 10.1, 10.1} average to be 10.0,
+  bu  he degree to which we trus  hem to be precise differs substantially.
+  There are several ways to confess the level of measurement uncertainty in
+  our plots. My favorite simply plots all the underlying data values on the
+  same graph as the means, using the same x-value as the associated mean.
+  These points will be visually unobtrusive relative to the heavier trend line,
+  provided they are drawn as small dots and lightly shaded, bu  hey are
+  now available for inspection and analysis.
+  A second approach plots the standard deviation σ around y as a whisker,
+  showing the interval [y − σ, y + σ]. This interval representation is honest,
+  denoting the range with 68% of the values under a normal distribution.
+  Longer whiskers means you should be more suspicious of the accuracy of
+  he means, while short whiskers implies greater precision.
+  Box plots concisely record the range and distribution of values at a point
+  with a box. This box shows the range of values from the quartiles (25%
+  and 75%), and is cut a  he median (50th percentile). Typically whiskers
 
 [PAGE 192]
-176                                                  CHAPTER 6. VISUALIZING DATA
+176  CHAPTER 6. VISUALIZING DATA
 
 
-                        160
-                        140
-                        120
-                        100
+  160
+  140
+  120
+  100
 
-          Weight (kg)
-                        80
-                        60
-                        40
-                        20
-                         0
-                              140   150   160       170     180   190   200
-                                                Height (cm)
+  Weight (kg)
+  80
+  60
+  40
+  20
+  0
+  140  150  160  170  180  190  200
+  Height (cm)
 
 Figure 6.13: Box and whisker plots concisely show the range/quartiles (i.e.
 median and variance) of a distribution.
 
 
-        (hairs) are added to show the range of the highest and lowest values.
-        Figure 6.13 shows a box-and-whisker plot of weight as a function of height
-        in a population sample. The median weight increases with height, but
-        not the maximum, because fewer points in the tallest bucket reduces the
-        chance for an outlier maximum value.
-        Real scientists seem to love box-and-whisker plots, but I personally find
-        them to be overkill. If you really can’t represent the actual data points,
-        perhaps just show the contour lines flanking your mean/median at the
-        25th and 75th percentiles. This conveys exactly the same information as
-        the box in the box plot, with less chartjunk.
+  (hairs) are added to show the range of the highest and lowest values.
+  Figure 6.13 shows a box-and-whisker plot of weight as a function of height
+  in a population sample. The median weight increases with height, but
+  no  he maximum, because fewer points in the tallest bucket reduces the
+  chance for an outlier maximum value.
+  Real scientists seem to love box-and-whisker plots, but I personally find
+  hem to be overkill. If you really can’t represen  he actual data points,
+  perhaps just show the contour lines flanking your mean/median a  he
+  25th and 75th percentiles. This conveys exactly the same information as
+  he box in the box plot, with less chartjunk.
 
-      • Never connect points for categorical data: Suppose you measure some
-        variable (perhaps, median income) for several different classes (say, the
-        fifty states, from Alabama to Wyoming). It might make sense to display
-        this as a dot plot, with 1 ≤ x ≤ 50, but it would be silly and misleading
-        to connect the points. Why? Because there is no meaningful adjacency
-        between state i and state i + 1. Indeed, such graphs are better off thought
-        of as bar charts, discussed in Section 6.3.4
-        Indeed, connecting points by polylines is very often chartjunk. Trend or
-        fit lines are often more revealing and informative. Try to show the raw
-        data points themselves, albeit lightly and unobtrusively.
+  • Never connect points for categorical data: Suppose you measure some
+  variable (perhaps, median income) for several different classes (say, the
+  fifty states, from Alabama to Wyoming). It might make sense to display
+  his as a dot plot, with 1 ≤ x ≤ 50, but it would be silly and misleading
+  o connec  he points. Why? Because there is no meaningful adjacency
+  between state i and state i + 1. Indeed, such graphs are better off thought
+  of as bar charts, discussed in Section 6.3.4
+  Indeed, connecting points by polylines is very often chartjunk. Trend or
+  fit lines are often more revealing and informative. Try to show the raw
+  data points themselves, albeit lightly and unobtrusively.
 
-      • Use color and hatching to distinguish lines/classes: Often we are faced
-        representing the same function f (x) drawn over two or more classes, per-
-        haps income as a function of schooling, separately for men and women.
+  • Use color and hatching to distinguish lines/classes: Often we are faced
+  representing the same function f (x) drawn over two or more classes, per-
+  haps income as a function of schooling, separately for men and women.

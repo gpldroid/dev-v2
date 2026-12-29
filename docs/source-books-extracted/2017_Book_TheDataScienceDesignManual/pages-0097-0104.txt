@@ -1,55 +1,54 @@
 [PAGE 97]
-80                                            CHAPTER 3. DATA MUNGING
+80  CHAPTER 3. DATA MUNGING
 
 sentiment in that day’s news, and then shorting those with the lowest sentiment.
 He got great results. “See,” he said. “We are making money.”
-    The numbers looked great, but I had one quibble. Using today’s news re-
+  The numbers looked great, but I had one quibble. Using today’s news re-
 sults to predict current price movements wasn’t really fair, because the event
 described in the article may have already moved the price before we had any
 chance to read about it. Stock prices should react very quickly to important
 news.
-    So Wenbin simulated the strategy of buying stocks based on sentiment from
+  So Wenbin simulated the strategy of buying stocks based on sentiment from
 the previous day’s news, to create a gap between the observed news and price
 changes. The return rate went down substantially, but was still positive. “See,”
 he said. “We are still making money.”
-    But I remained a little uncomfortable with this. Many economists believe
-that the financial markets are efficient, meaning that all public news is instantly
+  But I remained a little uncomfortable with this. Many economists believe
+tha  he financial markets are efficient, meaning that all public news is instantly
 reflected in changing prices. Prices certainly changed in response to news, but
-you would not be able to get in fast enough to exploit the information. We had
+you would not be able to get in fast enough to exploi  he information. We had
 to remain skeptical enough to make sure there were no data/timing problems
 that could explain our results.
-    So I pressed Wenbin about exactly how he had performed his simulation. His
-strategy bought and sold at the closing price every day. But that left sixteen
-hours until the next day’s open, plenty of time for the world to react to events
+  So I pressed Wenbin about exactly how he had performed his simulation. His
+strategy bought and sold a  he closing price every day. Bu  hat left sixteen
+hours until the next day’s open, plenty of time for the world to reac  o events
 that happened while I slept. He switched his simulated purchase to the opening
 price. Again, the return rate went down substantially, but was still positive.
 “See,” he said. “We are still making some money.”
-    But might there still be other artifacts in how we timed our data, giving
+  But migh  here still be other artifacts in how we timed our data, giving
 us essentially tomorrow’s newspaper today? In good faith, we chased down all
 other possibilities we could think of, such as whether the published article dates
 reflected when they appeared instead of when they were written. After doing
-our best to be skeptical, his strategies still seemed to show positive returns from
+our bes  o be skeptical, his strategies still seemed to show positive returns from
 news sentiment.
-    Our paper on this analysis [ZS10] has been well received, and Wenbin has
+  Our paper on this analysis [ZS10] has been well received, and Wenbin has
 gone on to be a successful quant, using sentiment among other signals to trade
-in the financial markets. But I remain slightly queasy about this result. Clean-
-ing our data to precisely time-stamp each news article was very difficult to do
+in the financial markets. But I remain slightly queasy abou  his result. Clean-
+ing our data to precisely time-stamp each news article was very difficul  o do
 correctly. Our system was originally designed to produce daily time series in a
 batch mode, so it is hard to be sure that we did everything right in the millions
 of articles downloaded over several years to now perform finer-scale analysis.
-    The take-home lesson is that cleanliness is important when there is money
-on the line. Further, it is better to design a clean environment at the beginning
-of analysis instead of furiously washing up at the end.
+  The take-home lesson is that cleanliness is important when there is money
+on the line. Further, it is better to design a clean environment a  he beginning
+of analysis instead of furiously washing up a  he end.
 
 
-3.5     Crowdsourcing
+3.5  Crowdsourcing
 No single person has all the answers. Not even me. Much of what passes for
 wisdom is how we aggregate expertise, assembling opinions from the knowledge
 and experience of others.
 
-
 [PAGE 98]
-3.5. CROWDSOURCING                                                                81
+3.5. CROWDSOURCING  81
 
 
 
@@ -58,179 +57,176 @@ Figure 3.4: Guess how many pennies I have in this jar? (left) The correct answer
 was determined using precise scientific methods (right).
 
 
-    Crowdsourcing harnesses the insights and labor from large numbers of people
-towards a common goal. It exploits the wisdom of crowds, that the collective
+  Crowdsourcing harnesses the insights and labor from large numbers of people
+towards a common goal. It exploits the wisdom of crowds, tha  he collective
 knowledge of a group of people might well be greater than that of the smartest
 individual among them.
-    This notion began with an ox. Francis Galton, a founder of statistical science
+  This notion began with an ox. Francis Galton, a founder of statistical science
 and a relative of Charles Darwin, attended a local livestock fair in 1906. As part
 of the festivities, villagers were invited to guess the weight of this particular ox,
-with the person whose guess proved closest to the mark earning a prize. Almost
+with the person whose guess proved closes  o the mark earning a prize. Almost
 800 participants took a whack at it. No one picked the actual weight of 1,178
-pounds, yet Galton observed that the average guess was amazingly close: 1,179
+pounds, yet Galton observed tha  he average guess was amazingly close: 1,179
 pounds! Galton’s experiment suggests that for certain tasks one can get better
 results by involving a diverse collection of people, instead of just asking the
 experts.
-    Crowdsourcing serves as an important source of data in building models, es-
+  Crowdsourcing serves as an important source of data in building models, es-
 pecially for tasks associated with human perception. Humans remain the state-
 of-the-art system in natural language processing and computer vision, achieving
 the highest level of performance. The best way to gather training data often
 requires asking people to score a particular text or image. Doing this on a large
 enough scale to build substantial training data typically requires a large number
 of annotators, indeed a crowd.
-    Social media and other new technologies have made it easier to collect and
+  Social media and other new technologies have made it easier to collect and
 aggregate opinions on a massive scale. But how can we separate the wisdom of
 crowds from the cries of the rabble?
 
-3.5.1     The Penny Demo
+3.5.1  The Penny Demo
 Let’s start by performing a little wisdom of crowds experiment of our own.
 Figure 3.4 contains photos of a jar of pennies I accumulated in my office over
 many years. How many pennies do I have in this jar? Make your own guess
 now, because I am going to tell you the answer on the next page.
 
-
 [PAGE 99]
-82                                            CHAPTER 3. DATA MUNGING
+82  CHAPTER 3. DATA MUNGING
 
-    To get the right answer, I had my biologist-collaborator Justin Garden weigh
+  To ge  he right answer, I had my biologist-collaborator Justin Garden weigh
 the pennies on a precision laboratory scale. Dividing by the weight of a single
 penny gives the count. Justin can be seen diligently performing his task in
 Figure 3.4 (right).
-    So I ask again: how many pennies do you think I have in this jar? I performed
+  So I ask again: how many pennies do you think I have in this jar? I performed
 this experiment on students in my data science class. How will your answer
 compare to theirs?
 
 
 
-   I first asked eleven of my students to write their opinions on cards and
-quietly pass them up to me at the front of the room. Thus these guesses were
+  I first asked eleven of my students to write their opinions on cards and
+quietly pass them up to me a  he front of the room. Thus these guesses were
 completely independent of each other. The results, sorted for convenience, were:
 
-     537, 556, 600, 636, 1200, 1250, 2350, 3000, 5000, 11,000, 15,000.
+  537, 556, 600, 636, 1200, 1250, 2350, 3000, 5000, 11,000, 15,000.
 
-    I then wrote then wrote these numbers on the board, and computed some
+  I then wrote then wrote these numbers on the board, and computed some
 statistics. The median of these guesses was 1250, with a mean of 3739. In
 fact, there were exactly 1879 pennies in the jar. The median score among my
-students was closer to the right amount than any single guess.
-    But before revealing the actual total, I then asked another dozen students
-to guess. The only difference was that this cohort had seen the guesses from
+students was closer to the right amoun  han any single guess.
+  But before revealing the actual total, I then asked another dozen students
+to guess. The only difference was tha  his cohort had seen the guesses from
 the first set of students written on the board. Their choices were:
 
-     750, 750, 1000, 1000, 1000, 1250, 1400, 1770, 1800, 3500, 4000, 5000.
+  750, 750, 1000, 1000, 1000, 1250, 1400, 1770, 1800, 3500, 4000, 5000.
 
-     Exposing the cohort to other people’s guesses strongly conditioned the dis-
+  Exposing the cohor  o other people’s guesses strongly conditioned the dis-
 tribution by eliminating all outliers: the minimum among the second group was
 greater than four of the previous guesses, and the maximum less than or equal
 to three of the previous round. Within this cohort, the median was 1325 and
 the mean 1935. Both happen to be somewhat closer to the actual answer, but
 it is clear that group-think had settled in to make it happen.
-     Anchoring is the well-known cognitive bias that people’s judgments get ir-
-rationally fixated on the first number they hear. Car dealers exploit this all the
+  Anchoring is the well-known cognitive bias that people’s judgments get ir-
+rationally fixated on the first number they hear. Car dealers exploi  his all the
 time, initially giving an inflated cost for the vehicle so that subsequent prices
 sound like a bargain.
-     I then did one final test before revealing the answer. I allowed my students
-to bid on the jar, meaning that they had to be confident enough to risk money
+  I then did one final test before revealing the answer. I allowed my students
+to bid on the jar, meaning tha  hey had to be confident enough to risk money
 on the result. This yielded exactly two bids from brave students, at 1500 and
 2000 pennies respectively. I pocketed $1.21 from the sucker with the high bid,
-but both proved quite close. This is not a surprise: people willing to bet their
+but both proved quite close. This is not a surprise: people willing to be  heir
 own money on an event are, by definition, confident in their selection.
 
-3.5.2    When is the Crowd Wise?
+3.5.2  When is the Crowd Wise?
 According to James Surowiecki in his book The Wisdom of Crowds [Sur05],
 crowds are wise when four conditions are satisfied:
 
-
 [PAGE 100]
-3.5. CROWDSOURCING                                                          83
+3.5. CROWDSOURCING  83
 
-   • When the opinions are independent: Our experiment highlighted how
-     easy it is for a group to lapse into group-think. People naturally get
-     influenced by others. If you want someone’s true opinion, you must ask
-     them in isolation.
-   • When crowds are people with diverse knowledge and methods: Crowds
-     only add information when there is disagreement. A committee composed
-     of perfectly-correlated experts contributes nothing more than you could
-     learn from any one of them. In the penny-guessing problem, some people
-     estimated the volume of the container, while others gauged the sag of my
-     arm as I lifted the heavy mass. Alternate approaches might have estimated
-     how many pennies I could have accumulated in twenty years of occasionally
-     emptying my pockets, or recalled their own hoarding experiences.
-   • When the problem is in a domain that does not need specialized knowledge:
-     I trust the consensus of the crowd in certain important decisions, like
-     which type of car to buy or who should serve as the president of my
-     country (gulp). But when it comes to deciding whether my tumor sample
-     is cancerous or benign, I will trust the word of one doctor over a cast of
-     1,000 names drawn at random from the phone book.
-     Why? Because the question at hand benefits greatly from specialized
-     knowledge and experience. There is a genuine reason why the doctor
-     should know more than all the others. For simpler perceptual tasks the
-     mob rules, but one must be careful not to ask the crowd something they
-     have no way of knowing.
-   • Opinions can be fairly aggregated: The least useful part of any mass
-     survey form is the open response field “Tell us what you think!”. The
-     problem here is that there is no way to combine these opinions to form
-     a consensus, because different people have different issues and concerns.
-     Perhaps these texts could be put into buckets by similarity, but this is
-     hard to do effectively.
-     The most common use of such free-form responses are anecdotal. People
-     cherry-pick the most positive-sounding ones, then put them on a slide to
-     impress the boss.
+  • When the opinions are independent: Our experiment highlighted how
+  easy it is for a group to lapse into group-think. People naturally get
+  influenced by others. If you want someone’s true opinion, you must ask
+  hem in isolation.
+  • When crowds are people with diverse knowledge and methods: Crowds
+  only add information when there is disagreement. A committee composed
+  of perfectly-correlated experts contributes nothing more than you could
+  learn from any one of them. In the penny-guessing problem, some people
+  estimated the volume of the container, while others gauged the sag of my
+  arm as I lifted the heavy mass. Alternate approaches might have estimated
+  how many pennies I could have accumulated in twenty years of occasionally
+  emptying my pockets, or recalled their own hoarding experiences.
+  • When the problem is in a domain that does not need specialized knowledge:
+  I trus  he consensus of the crowd in certain important decisions, like
+  which type of car to buy or who should serve as the president of my
+  country (gulp). But when it comes to deciding whether my tumor sample
+  is cancerous or benign, I will trus  he word of one doctor over a cast of
+  1,000 names drawn at random from the phone book.
+  Why? Because the question at hand benefits greatly from specialized
+  knowledge and experience. There is a genuine reason why the doctor
+  should know more than all the others. For simpler perceptual tasks the
+  mob rules, but one must be careful no  o ask the crowd something they
+  have no way of knowing.
+  • Opinions can be fairly aggregated: The least useful part of any mass
+  survey form is the open response field “Tell us what you think!”. The
+  problem here is tha  here is no way to combine these opinions to form
+  a consensus, because different people have different issues and concerns.
+  Perhaps these texts could be put into buckets by similarity, bu  his is
+  hard to do effectively.
+  The most common use of such free-form responses are anecdotal. People
+  cherry-pick the most positive-sounding ones, then pu  hem on a slide to
+  impress the boss.
 
  Take-Home Lesson: Be an incomparable element on the partial order of life.
- Diverse, independent thinking contributes the most wisdom to the crowd.
+ Diverse, independen  hinking contributes the most wisdom to the crowd.
 
 
 
-3.5.3    Mechanisms for Aggregation
+3.5.3  Mechanisms for Aggregation
 Collecting wisdom from a set of responses requires using the right aggrega-
 tion mechanism. For estimating numerical quantities, standard techniques like
 plotting the frequency distribution and computing summary statistics are ap-
-propriate. Both the mean and median implicitly assume that the errors are
-
+propriate. Both the mean and median implicitly assume tha  he errors are
 
 [PAGE 101]
-84                                             CHAPTER 3. DATA MUNGING
+84  CHAPTER 3. DATA MUNGING
 
-symmetrically distributed. A quick look at the shape of the distribution can
-generally confirm or reject that hypothesis.
-    The median is, generally speaking, a more appropriate choice than the mean
+symmetrically distributed. A quick look a  he shape of the distribution can
+generally confirm or rejec  hat hypothesis.
+  The median is, generally speaking, a more appropriate choice than the mean
 in such aggregation problems. It reduces the influence of outliers, which is a
 particular problem in the case of mass experiments where a certain fraction of
 your participants are likely to be bozos. On our penny guessing data, the mean
 produced a ghastly over-estimate of 3739, which reduced to 2843 after removing
 the largest and smallest guess, and then down to 2005 once trimming the two
 outliers on each end (recall the correct answer was 1879).
-    Removing outliers is a very good strategy, but we may have other grounds
+  Removing outliers is a very good strategy, but we may have other grounds
 to judge the reliability of our subjects, such as their performance on other tests
 where we do know the answer. Taking a weighted average, where we give more
-weight to the scores deemed more reliable, provides a way to take such confidence
+weigh  o the scores deemed more reliable, provides a way to take such confidence
 measures into account.
-    For classification problems, voting is the basic aggregation mechanism. The
+  For classification problems, voting is the basic aggregation mechanism. The
 Condorcet jury theorem justifies our faith in democracy. It states that if the
 probability of each voter being correct on a given issue is p > 0.5, the probability
 that a majority of the voters are correct (P (n)) is greater than p. In fact, it is
 exactly:
-                                    Xn      
-                                            n   i        n−i
-                         P (n) =             i p (1 − p)
-                                i=(n+1)/2
+  Xn   
+  n  i  n−i
+  P (n) =  i p (1 − p)
+  i=(n+1)/2
 
-    Large voter counts give statistical validity even to highly contested elections.
+  Large voter counts give statistical validity even to highly contested elections.
 Suppose p = 0.51, meaning the forces of right are a bare majority. A jury of 101
 members would reach the correct decision 57% of the time, while P (1001) = 0.73
 and P (10001) = 0.9999. The probability of a correct decision approaches 1 as
 n → ∞.
-    There are natural limitations to the power of electoral systems, however.
+  There are natural limitations to the power of electoral systems, however.
 Arrow’s impossibility theorem states that no electoral system for summing per-
 mutations of preferences as votes satisfies four natural conditions for the fairness
 of an election. This will be discussed in Section 4.6, in the context of scores and
 rankings.
 
-3.5.4     Crowdsourcing Services
+3.5.4  Crowdsourcing Services
 Crowdsourcing services like Amazon Turk and CrowdFlower provide the oppor-
 tunity for you to hire large numbers of people to do small amounts of piecework.
 They help you to wrangle people, in order to create data for you to wrangle.
-    These crowdsourcing services maintain a large stable of freelance workers,
+  These crowdsourcing services maintain a large stable of freelance workers,
 serving as the middleman between them and potential employers. These work-
 ers, generally called Turkers, are provided with lists of available jobs and what
 they will pay, as shown in Figure 3.5. Employers generally have some ability to
@@ -239,135 +235,132 @@ worker’s efforts without pay, if they deem it inadequate. But statistics on em
 ployers’ acceptance rates are published, and good workers are unlikely to labor
 for bad actors.
 
-
 [PAGE 102]
-3.5. CROWDSOURCING                                                            85
+3.5. CROWDSOURCING  85
 
 
 
 
-            Figure 3.5: Representative tasks on Mechanical Turk.
+  Figure 3.5: Representative tasks on Mechanical Turk.
 
 
-    The tasks assigned to Turkers generally involve simple cognitive efforts that
+  The tasks assigned to Turkers generally involve simple cognitive efforts that
 cannot currently be performed well by computers. Good applications of Turkers
 include:
 
-   • Measuring aspects of human perception: Crowdsourcing systems pro-
-     vide efficient ways to gather representative opinions on simple tasks. One
-     nice application was establishing linkages between colors in red-green-blue
-     space, and the names by which people typically identify them in a lan-
-     guage. This is important to know when writing descriptions of products
-     and images.
-     So where is the boundary in color space between “blue” and “light blue,”
-     or “robin’s egg blue” and “teal”? The right names are a function of
-     culture and convention, not physics. To find out, you must ask people,
-     and crowdsourcing permits you to easily query hundreds or thousands of
-     different people.
-   • Obtaining training data for machine learning classifiers: Our primary
-     interest in crowdsourcing will be to produce human annotations that serve
-     as training data. Many machine learning problems seek to do a particular
-     task “as well as people do.” Doing so requires a large number of training
-     instances to establish what people did, when given the chance.
-     For example, suppose we sought to build a sentiment analysis system ca-
-     pable of reading a written review and deciding whether its opinion of a
-     product is favorable or unfavorable. We will need a large number of re-
-     views labeled by annotators to serve as testing/training data. Further, we
-     need the same reviews labeled repeatedly by different annotators, so as to
-
+  • Measuring aspects of human perception: Crowdsourcing systems pro-
+  vide efficient ways to gather representative opinions on simple tasks. One
+  nice application was establishing linkages between colors in red-green-blue
+  space, and the names by which people typically identify them in a lan-
+  guage. This is importan  o know when writing descriptions of products
+  and images.
+  So where is the boundary in color space between “blue” and “light blue,”
+  or “robin’s egg blue” and “teal”? The right names are a function of
+  culture and convention, not physics. To find out, you must ask people,
+  and crowdsourcing permits you to easily query hundreds or thousands of
+  different people.
+  • Obtaining training data for machine learning classifiers: Our primary
+  interest in crowdsourcing will be to produce human annotations that serve
+  as training data. Many machine learning problems seek to do a particular
+  ask “as well as people do.” Doing so requires a large number of training
+  instances to establish what people did, when given the chance.
+  For example, suppose we sough  o build a sentiment analysis system ca-
+  pable of reading a written review and deciding whether its opinion of a
+  product is favorable or unfavorable. We will need a large number of re-
+  views labeled by annotators to serve as testing/training data. Further, we
+  need the same reviews labeled repeatedly by different annotators, so as to
 
 [PAGE 103]
-86                                            CHAPTER 3. DATA MUNGING
+86  CHAPTER 3. DATA MUNGING
 
-       identify any inter-annotator disagreements concerning the exact meaning
-       of a text.
-     • Obtaining evaluation data for computer systems: A/B testing is a stan-
-       dard method for optimizing user interfaces: show half of the judges version
-       A of a given system and the other half version B. Then test which group
-       did better according to some metric. Turkers can provide feedback on how
-       interesting a given app is, or how well a new classifier is performing.
-       One of my grad students (Yanqing Chen) used CrowdFlower to evaluate
-       a system he built to identify the most relevant Wikipedia category for a
-       particular entity. Which category better describes Barack Obama: Presi-
-       dents of the United States or African-American Authors? For $200, he got
-       people to answer a total of 10,000 such multiple-choice questions, enough
-       for him to properly evaluate his system.
-     • Putting humans into the machine: There still exist many cognitive tasks
-       that people do much better than machines. A cleverly-designed interface
-       can supply user queries to people sitting inside the computer, waiting to
-       serve those in need.
-       Suppose you wanted to build an app to help the visually impaired, enabling
-       the user to snap a picture and ask someone for help. Maybe they are in
-       their kitchen, and need someone to read the label on a can to them. This
-       app could call a Turker as a subroutine, to do such a task as it is needed.
-       Of course, these image-annotation pairs should be retained for future anal-
-       ysis. They could serve as training data for a machine learning program to
-       take the people out of the loop, as much as possible.
-     • Independent creative efforts: Crowdsourcing can be used to commission
-       large numbers of creative works on demand. You can order blog posts
-       or articles on demand, or written product reviews both good and bad.
-       Anything that you might imagine can be created, if you just specify what
-       you want.
-       Here are two silly examples that I somehow find inspiring:
+  identify any inter-annotator disagreements concerning the exact meaning
+  of a text.
+  • Obtaining evaluation data for computer systems: A/B testing is a stan-
+  dard method for optimizing user interfaces: show half of the judges version
+  A of a given system and the other half version B. Then test which group
+  did better according to some metric. Turkers can provide feedback on how
+  interesting a given app is, or how well a new classifier is performing.
+  One of my grad students (Yanqing Chen) used CrowdFlower to evaluate
+  a system he buil  o identify the most relevant Wikipedia category for a
+  particular entity. Which category better describes Barack Obama: Presi-
+  dents of the United States or African-American Authors? For $200, he got
+  people to answer a total of 10,000 such multiple-choice questions, enough
+  for him to properly evaluate his system.
+  • Putting humans into the machine: There still exist many cognitive tasks
+  hat people do much better than machines. A cleverly-designed interface
+  can supply user queries to people sitting inside the computer, waiting to
+  serve those in need.
+  Suppose you wanted to build an app to help the visually impaired, enabling
+  he user to snap a picture and ask someone for help. Maybe they are in
+  heir kitchen, and need someone to read the label on a can to them. This
+  app could call a Turker as a subroutine, to do such a task as it is needed.
+  Of course, these image-annotation pairs should be retained for future anal-
+  ysis. They could serve as training data for a machine learning program to
+  ake the people out of the loop, as much as possible.
+  • Independent creative efforts: Crowdsourcing can be used to commission
+  large numbers of creative works on demand. You can order blog posts
+  or articles on demand, or written product reviews both good and bad.
+  Anything that you might imagine can be created, if you just specify what
+  you want.
+  Here are two silly examples that I somehow find inspiring:
 
-         – The Sheep Market (http://www.thesheepmarket.com) commissioned
-           10,000 drawings of sheep for pennies each. As a conceptual art piece,
-           it tries to sell them to the highest bidder. What creative endeavors
-           can you think of that people will do for you at $0.25 a pop?
-         – Emoji Dick (http://www.emojidick.com) was a crowdsourced ef-
-           fort to translate the great American novel Moby Dick completely
-           into emoji images. Its creators partitioned the book into roughly
-           10,000 parts, and farmed out each part to be translated by three
-           separate Turkers. Other Turkers were hired to select the best one of
-           these to be incorporated into the final book. Over 800 Turkers were
-           involved, with the total cost of $3,676 raised by the crowd-funding
-           site Kickstarter.
-
+  – The Sheep Market (http://www.thesheepmarket.com) commissioned
+  10,000 drawings of sheep for pennies each. As a conceptual art piece,
+  i  ries to sell them to the highest bidder. What creative endeavors
+  can you think of that people will do for you at $0.25 a pop?
+  – Emoji Dick (http://www.emojidick.com) was a crowdsourced ef-
+  for  o translate the great American novel Moby Dick completely
+  into emoji images. Its creators partitioned the book into roughly
+  10,000 parts, and farmed out each par  o be translated by three
+  separate Turkers. Other Turkers were hired to selec  he best one of
+  hese to be incorporated into the final book. Over 800 Turkers were
+  involved, with the total cost of $3,676 raised by the crowd-funding
+  site Kickstarter.
 
 [PAGE 104]
-3.5. CROWDSOURCING                                                             87
+3.5. CROWDSOURCING  87
 
-   • Economic/psychological experiments: Crowdsourcing has proven a boon
-     to social scientists conducting experiments in behavioral economics and
-     psychology. Instead of bribing local undergraduates to participate in their
-     studies, these investigators can now expand their subject pool to the entire
-     world. They get the power to harness larger populations, perform inde-
-     pendent replications in different countries, and thus test whether there are
-     cultural biases of their hypotheses.
+  • Economic/psychological experiments: Crowdsourcing has proven a boon
+  o social scientists conducting experiments in behavioral economics and
+  psychology. Instead of bribing local undergraduates to participate in their
+  studies, these investigators can now expand their subject pool to the entire
+  world. They ge  he power to harness larger populations, perform inde-
+  pendent replications in different countries, and thus test whether there are
+  cultural biases of their hypotheses.
 
-    There are many exciting tasks that can be profitably completed using crowd-
+  There are many exciting tasks that can be profitably completed using crowd-
 sourcing. However, you are doomed to disappointment if you employ Turkers
 for the wrong task, in the wrong way. Bad uses of crowdsourcing include:
 
-   • Any task that requires advanced training: Although every person possesses
-     unique skills and expertise, crowdsourcing workers come with no specific
-     training. They are designed to be treated as interchangeable parts. You do
-     not establish a personal relationship with these workers, and any sensible
-     gig will be too short to allow for more than a few minutes training.
-     Tasks requiring specific technical skills are not reasonably crowdsourced.
-     However, they might be reasonably subcontracted, in traditional longer-
-     term arrangements.
-   • Any task you cannot specify clearly: You have no mechanism for back-
-     and-forth communication with Turkers. Generally speaking, they have no
-     way to ask you questions. Thus the system works only if you can specify
-     your tasks clearly, concisely, and unambiguously.
-     This is much harder than it looks. Realize that you are trying to program
-     people instead of computers, with all the attendant bugs associated with
-     “do as I say” trumping “do what I mean.” Test your specifications out
-     on local people before opening up your job to the masses, and then do
-     a small test run on your crowdsourcing platform to evaluate how it goes
-     before cutting loose with the bulk of your budget. You may be in for
-     some cultural surprises. Things that seem obvious to you might mean
-     something quite different to a worker halfway around the world.
-   • Any task where you cannot verify whether they are doing a good job: Turk-
-     ers have a single motivation for taking on your piecework: they are trying
-     to convert their time into money as efficiently as possible. They are look-
-     ing out for jobs offering the best buck for their bang, and the smartest ones
-     will seek to complete your task as quickly and thoughtlessly as possible.
-     Crowdsourcing platforms permit employers to withhold payment if the
-     contracted work is unacceptable. Taking advantage of this requires some
-     efficient way to check the quality of the product. Perhaps you should
-     ask them to complete certain tasks where you already know the correct
-     answer. Perhaps you can compare their responses to that of other inde-
-     pendent workers, and throw out their work if it disagrees too often from
-     the consensus.
+  • Any task that requires advanced training: Although every person possesses
+  unique skills and expertise, crowdsourcing workers come with no specific
+  raining. They are designed to be treated as interchangeable parts. You do
+  not establish a personal relationship with these workers, and any sensible
+  gig will be too shor  o allow for more than a few minutes training.
+  Tasks requiring specific technical skills are not reasonably crowdsourced.
+  However, they might be reasonably subcontracted, in traditional longer-
+  erm arrangements.
+  • Any task you cannot specify clearly: You have no mechanism for back-
+  and-forth communication with Turkers. Generally speaking, they have no
+  way to ask you questions. Thus the system works only if you can specify
+  your tasks clearly, concisely, and unambiguously.
+  This is much harder than it looks. Realize that you are trying to program
+  people instead of computers, with all the attendant bugs associated with
+  “do as I say” trumping “do what I mean.” Test your specifications out
+  on local people before opening up your job to the masses, and then do
+  a small test run on your crowdsourcing platform to evaluate how it goes
+  before cutting loose with the bulk of your budget. You may be in for
+  some cultural surprises. Things that seem obvious to you might mean
+  something quite differen  o a worker halfway around the world.
+  • Any task where you cannot verify whether they are doing a good job: Turk-
+  ers have a single motivation for taking on your piecework: they are trying
+  o conver  heir time into money as efficiently as possible. They are look-
+  ing out for jobs offering the best buck for their bang, and the smartest ones
+  will seek to complete your task as quickly and thoughtlessly as possible.
+  Crowdsourcing platforms permit employers to withhold payment if the
+  contracted work is unacceptable. Taking advantage of this requires some
+  efficient way to check the quality of the product. Perhaps you should
+  ask them to complete certain tasks where you already know the correct
+  answer. Perhaps you can compare their responses to that of other inde-
+  pendent workers, and throw ou  heir work if it disagrees too often from
+  he consensus.

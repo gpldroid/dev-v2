@@ -1,29 +1,29 @@
 [PAGE 393]
-  ratings_movies_norm <- normalize(ratings_movies, row=TRUE)
+ratings_movies_norm <- normalize(ratings_movies, row=TRUE)
   densematrix <- as(ratings_movies_norm, "matrix")
   densematrix[is.na(densematrix)] <- 0
 
 After normalizing, setting the missing ratings to zero, and making the matrix
 dense (you’re not using a sparse matrix anymore), the code uploads the irlba
 library (https://cran.r-project.org/web/packages/irlba/index.html). If
-the library isn’t present on your system, you can use the following code snippet to
+the library isn’t present on your system, you can use the following code snippe  o
 install it:
 
   if (!"irlba" %in% rownames(installed.packages()))
-    {install.packages("irlba")}
+  {install.packages("irlba")}
   library("irlba")
   SVD <- irlba(densematrix, nv = 50, nu = 50)
 
 The library’s core algorithm is the augmented implicitly restarted lanczos bi-
 diagonalization algorithm (IRLBA), which computes an approximate SVD limited
-to a certain number of reconstructed dimensions. By computing just the required
+to a certain number of reconstructed dimensions. By computing jus  he required
 dimensions, it saves times and enables you to apply SVD even to immense matri-
 ces. The Netflix Prize successfully used the algorithm, and it works best when
 computing few SVD dimensions (https://www.youtube.com/watch?feature=
 player_embedded&v=ipkuRqYT8_I).
 
 The following code explores the matrices extracted by the irlba function and uses
-them as a smaller dataset with similar informative content to the original sparse
+them as a smaller dataset with similar informative conten  o the original sparse
 matrix. Notice how the matrix u has the same number of rows as the initial movie
 matrix, while the matrix v has the number of rows equal to the number of col-
 umns of the original matrix. Columns are always 50, the number of dimensions
@@ -31,7 +31,7 @@ requested as part of the irlba call.
 
   print(attributes(SVD))
   $names
-  [1] "d"     "u"     "v"           "iter"   "mprod"
+  [1] "d"  "u"  "v"  "iter"  "mprod"
 
   print(dim(densematrix))
   [1] 943 591
@@ -46,161 +46,156 @@ requested as part of the irlba call.
   [1] 50
 
 
-                     CHAPTER 21 Recommending Products and Movies              379
-
+  CHAPTER 21 Recommending Products and Movies  379
 
 [PAGE 394]
-              The example doesn’t stop at learning from data using an unsupervised approach.
-              It can also learn the likelihood of a user’s having seen a certain film from the data,
-              that is, you can determine whether a person has seen a film or not based on movie
-              interests, thanks to the SVD reconstruction. To make this analysis possible, the
-              code selects a film, extracts it from the dataset, and recomputes the SVD decom-
-              position. This way, the output doesn’t have any hints about the specific film inside
-              the reconstructed matrices.
+The example doesn’t stop at learning from data using an unsupervised approach.
+  It can also learn the likelihood of a user’s having seen a certain film from the data,
+  hat is, you can determine whether a person has seen a film or not based on movie
+  interests, thanks to the SVD reconstruction. To make this analysis possible, the
+  code selects a film, extracts it from the dataset, and recomputes the SVD decom-
+  position. This way, the output doesn’t have any hints abou  he specific film inside
+  he reconstructed matrices.
 
-                chosen_movie <- 45
-                print (paste("Choosen film:",
-                             colnames(densematrix)[chosen_movie]))
-                answer <- as.factor(as.numeric(
-                  densematrix[,chosen_movie]!=0))
-                SVD <- irlba(densematrix[,-chosen_movie], nv=50, nu=50)
-                rotation <- data.frame(movies=colnames(
-                  densematrix[,-chosen_movie]),SVD$v)
+  chosen_movie <- 45
+  print (paste("Choosen film:",
+  colnames(densematrix)[chosen_movie]))
+  answer <- as.factor(as.numeric(
+  densematrix[,chosen_movie]!=0))
+  SVD <- irlba(densematrix[,-chosen_movie], nv=50, nu=50)
+  rotation <- data.frame(movies=colnames(
+  densematrix[,-chosen_movie]),SVD$v)
 
-                [1] "Choosen film: Pulp Fiction (1994)"
+  [1] "Choosen film: Pulp Fiction (1994)"
 
-              Before proceeding to learn from data, the example takes advantage of the v matrix
-              produced from the SVD. The v matrix, the item matrix, contains information about
-              the films, and it tells how SVD calculates the features in the matrix u (user matrix).
-              For learning tasks, the example uses the matrix u and its reconstructed 50 com-
-              ponents. As a machine learning tool, the example relies on a Random Forest
-              ensemble of decision tree models.
+  Before proceeding to learn from data, the example takes advantage of the v matrix
+  produced from the SVD. The v matrix, the item matrix, contains information about
+  he films, and i  ells how SVD calculates the features in the matrix u (user matrix).
+  For learning tasks, the example uses the matrix u and its reconstructed 50 com-
+  ponents. As a machine learning tool, the example relies on a Random Forest
+  ensemble of decision tree models.
 
-                if (!"randomForest" %in% rownames(installed.packages()))
-                  {install.packages("randomForest")}
-                library("randomForest")
-                train <- sample(1:length(answer),500)
-                user_matrix <- as.data.frame(SVD$u[train,])
-                target_matrix <- as.data.frame(SVD$u[-train,])
-                model <- randomForest(answer[train] ~., data=user_matrix,
-                                      importance=TRUE)
+  if (!"randomForest" %in% rownames(installed.packages()))
+  {install.packages("randomForest")}
+  library("randomForest")
+  rain <- sample(1:length(answer),500)
+  user_matrix <- as.data.frame(SVD$u[train,])
+  arget_matrix <- as.data.frame(SVD$u[-train,])
+  model <- randomForest(answer[train] ~., data=user_matrix,
+  importance=TRUE)
 
-              To test the learned model effectively, the example uses 500 users as a training set.
-              The example uses the remaining users to test the prediction accuracy.
+  To tes  he learned model effectively, the example uses 500 users as a training set.
+  The example uses the remaining users to tes  he prediction accuracy.
 
-                response <- predict(model, newdata=target_matrix,
-                                    n.trees=model$n.trees)
-                confusion_matrix <- table(answer[-train],response)
-                precision <- confusion_matrix[2,2] /
-                  sum(confusion_matrix[,2])
-                recall    <- confusion_matrix[2,2] /
-
-
+  response <- predict(model, newdata=target_matrix,
+  n.trees=model$n.trees)
+  confusion_matrix <- table(answer[-train],response)
+  precision <- confusion_matrix[2,2] /
+  sum(confusion_matrix[,2])
+  recall  <- confusion_matrix[2,2] /
 
 
-380   PART 5 Applying Learning to Real Problems
 
+
+380  PART 5 Applying Learning to Real Problems
 
 [PAGE 395]
-                        sum(confusion_matrix[2,])
-                      print (confusion_matrix)
-                      print(paste("Precision:",round(precision,3),
-                                  "Recall:",round(recall,3)))
+sum(confusion_matrix[2,])
+  print (confusion_matrix)
+  print(paste("Precision:",round(precision,3),
+  "Recall:",round(recall,3)))
 
-                         response
-                            0   1
-                        0 214 50
-                        1 36 143
+  response
+  0  1
+  0 214 50
+  1 36 143
 
-                      [1] "Precision: 0.741 Recall: 0.799"
+  [1] "Precision: 0.741 Recall: 0.799"
 
-                    By arranging the predictions on the test set in a confusion matrix, you can observe
-                    that the precision is quite high, as is the recall. Precision is the percentage of cor-
-                    rect predictions. The Random Forest predicts that 210 users have seen the film in
-                    the test set and predicts a true assertion for 158 users of them, which amounts to
-                    a precision of 75.2 percent. Checking the true total of users who have seen the film
-                    (the previous figure was predicted) shows that 188 users watched the film. Because
-                    158 predicted users equates to 84 percent of the 188 users, the model has a recall
-                    of 84 percent, which is the capability of predicting all the positive users.
+  By arranging the predictions on the test set in a confusion matrix, you can observe
+  ha  he precision is quite high, as is the recall. Precision is the percentage of cor-
+  rect predictions. The Random Forest predicts that 210 users have seen the film in
+  he test set and predicts a true assertion for 158 users of them, which amounts to
+  a precision of 75.2 percent. Checking the true total of users who have seen the film
+  (the previous figure was predicted) shows that 188 users watched the film. Because
+  158 predicted users equates to 84 percent of the 188 users, the model has a recall
+  of 84 percent, which is the capability of predicting all the positive users.
 
-                    The model that you prepared can also provide insight about reconstructed features
-                    that helps determine which users have seen a certain film. You can inspect the
-                    information by printing the importance derived from the Random Forest model,
-                    as shown in Figure 21-1.
+  The model that you prepared can also provide insight about reconstructed features
+  hat helps determine which users have seen a certain film. You can inspec  he
+  information by printing the importance derived from the Random Forest model,
+  as shown in Figure 21-1.
 
-                      varImpPlot(model,n.var=10)
-
-
+  varImpPlot(model,n.var=10)
 
 
-     FIGURE 21-1:
-      Importance
+
+
+  FIGURE 21-1:
+  Importance
 measures derived
-   from Random
-          Forest.
+  from Random
+  Forest.
 
 
 
 
-                                          CHAPTER 21 Recommending Products and Movies                 381
-
+  CHAPTER 21 Recommending Products and Movies  381
 
 [PAGE 396]
-              According to the plotted importance, the first component of the u matrix derived
-              from the SVD is the most predictive in determining whether a user has seen the
-              movie. To determine what this component means, you can print its ordered ele-
-              ments from the one contributing the most in a positive fashion to the one contrib-
-              uting the most in a negative one.
+According to the plotted importance, the first component of the u matrix derived
+  from the SVD is the most predictive in determining whether a user has seen the
+  movie. To determine wha  his component means, you can print its ordered ele-
+  ments from the one contributing the most in a positive fashion to the one contrib-
+  uting the most in a negative one.
 
-                rotation[order(rotation[,2]),1:2]
+  rotation[order(rotation[,2]),1:2]
 
-              The resulting output is a long enumeration of films. At the start of the vector, in
-              the negative range, you find films such as Star Wars, The Godfather, Raiders of the
-              Lost Ark, and The Silence of the Lambs. At the end of the vector, in the positive sector,
-              you see films such as Liar Liar, Mars Attacks!, and Broken Arrow. Because the nega-
-              tive values are stronger in absolute value than the positive ones, these values seem
-              to convey more sense to the SVD component. Thus, users who see blockbusters
-              such as Star Wars, The Godfather, or Raiders of the Lost Ark are also likely to see a film
-              like Pulp Fiction. You can test the theory directly by seeing how similar they are to
-              the target film using the cosine distance.
+  The resulting output is a long enumeration of films. A  he start of the vector, in
+  he negative range, you find films such as Star Wars, The Godfather, Raiders of the
+  Lost Ark, and The Silence of the Lambs. A  he end of the vector, in the positive sector,
+  you see films such as Liar Liar, Mars Attacks!, and Broken Arrow. Because the nega-
+  ive values are stronger in absolute value than the positive ones, these values seem
+  o convey more sense to the SVD component. Thus, users who see blockbusters
+  such as Star Wars, The Godfather, or Raiders of the Lost Ark are also likely to see a film
+  like Pulp Fiction. You can tes  he theory directly by seeing how similar they are to
+  he target film using the cosine distance.
 
-                similarity(ratings_movies[,45], ratings_movies[,145],
-                           method ="cosine", which = "items")
+  similarity(ratings_movies[,45], ratings_movies[,145],
+  method ="cosine", which = "items")
 
-                Raiders of the Lost Ark (1981)
-                Pulp Fiction (1994)                                   0.7374849
-
-
-
-                similarity(ratings_movies[,45], ratings_movies[,82],
-                           method ="cosine", which = "items")
-
-                Silence of the Lambs, The (1991)
-                Pulp Fiction (1994)                                      0.7492093
-
-              As shown in the output, users who see films such as Raiders of the Lost Ark or The
-              Silence of the Lambs are also likely to see Pulp Fiction.
-
-              Interpreting results from an SVD is quite an art and requires a lot of domain
-              knowledge (in this case, that means having movie experts). SVD puts sets of users
-              and items together in the u and v matrices. It’s up to you to use them for building
-              recommendations and, if necessary, to provide them with an explanation about
-              their reconstructed features based on your knowledge and intuition.
-
-              SVD always finds the best way to relate a row or column in your data, discovering
-              complex interactions or relations that you didn’t imagine before. You don’t need
-              to imagine anything in advance; it’s a fully data-driven approach.
+  Raiders of the Lost Ark (1981)
+  Pulp Fiction (1994)  0.7374849
 
 
 
+  similarity(ratings_movies[,45], ratings_movies[,82],
+  method ="cosine", which = "items")
 
-382   PART 5 Applying Learning to Real Problems
+  Silence of the Lambs, The (1991)
+  Pulp Fiction (1994)  0.7492093
 
+  As shown in the output, users who see films such as Raiders of the Lost Ark or The
+  Silence of the Lambs are also likely to see Pulp Fiction.
+
+  Interpreting results from an SVD is quite an art and requires a lot of domain
+  knowledge (in this case, that means having movie experts). SVD puts sets of users
+  and items together in the u and v matrices. It’s up to you to use them for building
+  recommendations and, if necessary, to provide them with an explanation about
+  heir reconstructed features based on your knowledge and intuition.
+
+  SVD always finds the best way to relate a row or column in your data, discovering
+  complex interactions or relations that you didn’t imagine before. You don’t need
+  o imagine anything in advance; it’s a fully data-driven approach.
+
+
+
+
+382  PART 5 Applying Learning to Real Problems
 
 [PAGE 397]
 6
 The Part of Tens
-
 
 [PAGE 398]
 IN THIS PART . . .
@@ -215,39 +210,38 @@ Getting tips for learning from data better
 
 Improving your use of models
 
-
 [PAGE 399]
-                                     IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                     Analyzing live-streaming data using
-                                     Cloudera Oryx
+  Analyzing live-streaming data using
+  Cloudera Oryx
 
-                                     Recognizing objects in images using
-                                     CUDA-Convnet
+  Recognizing objects in images using
+  CUDA-Convnet
 
-                                     Adding image recognition to web-
-                                     based apps using ConvNetJS
+  Adding image recognition to web-
+  based apps using ConvNetJS
 
-                                     Obtaining an R SVM implementation
-                                     using e1071
+  Obtaining an R SVM implementation
+  using e1071
 
-                                     Adding R GBM optimization support
-                                     using gbm
+  Adding R GBM optimization support
+  using gbm
 
-                                     Performing natural language interface
-                                     tasks using Gensim
+  Performing natural language interface
+  asks using Gensim
 
-                                     Creating a generalized linear model
-                                     using glmnet
+  Creating a generalized linear model
+  using glmnet
 
-                                     Growing a forest of R decision trees
-                                     using randomForest
+  Growing a forest of R decision trees
+  using randomForest
 
-                                     Performing scientific tasks of all sorts
-                                     in Python using SciPy
+  Performing scientific tasks of all sorts
+  in Python using SciPy
 
-                                     Obtaining GBDT, GBRT, and GBM support
-                                     for a variety of languages with XGBoost
+  Obtaining GBDT, GBRT, and GBM support
+  for a variety of languages with XGBoost
 
 
 
@@ -255,60 +249,59 @@ Improving your use of models
 Chapter 22
 Ten Machine Learning
 Packages to Master
-     T
-         he book provides you with a wealth of information about specific machine
-         learning packages such as caret (R) and NumPy (Python). Of course, these
-         are good, versatile packages you can use to begin your machine learning
+  T
+  he book provides you with a wealth of information about specific machine
+  learning packages such as caret (R) and NumPy (Python). Of course, these
+  are good, versatile packages you can use to begin your machine learning
 
 
-                  CHAPTER 22 Ten Machine Learning Packages to Master            385
-
+  CHAPTER 22 Ten Machine Learning Packages to Master  385
 
 [PAGE 400]
-              journey. It’s important to have more than a few tools in your toolbox, which is
-              where the suggestions found in this chapter come into play. These packages pro-
-              vide you with additional machine learning insights and capabilities. Even though
-              there are many other packages available on the market, these packages will give
-              you some ideas of where to go next and make it easier to explore other packages
-              as well.
+journey. It’s importan  o have more than a few tools in your toolbox, which is
+  where the suggestions found in this chapter come into play. These packages pro-
+  vide you with additional machine learning insights and capabilities. Even though
+  here are many other packages available on the market, these packages will give
+  you some ideas of where to go next and make it easier to explore other packages
+  as well.
 
 
 
 
 Cloudera Oryx
-              http://www.cloudera.com/
+  http://www.cloudera.com/
 
-              Cloudera Oryx is a machine learning project for Apache Hadoop (http://hadoop.
-              apache.org/) that provides you with a basis for performing machine learning
-              tasks. It emphasizes the use of live data streaming. This product helps you add
-              security, governance, and management functionality that’s missing from Hadoop
-              so that you can create enterprise-level applications with greater ease.
+  Cloudera Oryx is a machine learning project for Apache Hadoop (http://hadoop.
+  apache.org/) that provides you with a basis for performing machine learning
+  asks. It emphasizes the use of live data streaming. This product helps you add
+  security, governance, and management functionality that’s missing from Hadoop
+  so that you can create enterprise-level applications with greater ease.
 
-              The functionality provided by Oryx builds on Apache Kafka (http://kafka.
-              apache.org/) and Apache Spark (http://spark.apache.org/) (see the discus-
-              sion of Spark in Chapter 8). Common tasks for this product are real-time spam
-              filters and recommendation engines. You can download Oryx from https://
-              github.com/cloudera/oryx.
+  The functionality provided by Oryx builds on Apache Kafka (http://kafka.
+  apache.org/) and Apache Spark (http://spark.apache.org/) (see the discus-
+  sion of Spark in Chapter 8). Common tasks for this product are real-time spam
+  filters and recommendation engines. You can download Oryx from https://
+  github.com/cloudera/oryx.
 
 
 
 
 CUDA-Convnet
-              https://github.com/dnouri/cuda-convnet
+  https://github.com/dnouri/cuda-convnet
 
-              As described in Chapters 1 and 3, GPUs enable you to perform machine learning
-              tasks significantly faster. Chapter 6 tells how you can add Accelerate to Anaconda
-              to provide basic GPU support for that environment, and Chapter 8 tells about
-              Caffe, a separate product that you can use to process images using Python or
-              MATLAB. You also find GPUs mentioned in Chapter 12 concerning neural ­networks,
-              and in Chapter 19 in the discussion about deep learning applications in image
-              recognition. Even though the book doesn’t discuss how to use a GPU, and it just
-              touches on the complex alchemy of a convolutional network, if you need to per-
-              form serious image processing, you obviously need a GPU to do it. None of the
-              libraries discussed in previous chapters provide as much of a speed boost as they
-              could because they rely on generalized routines. The CUDA-Convnet library
-
-
+  As described in Chapters 1 and 3, GPUs enable you to perform machine learning
+  asks significantly faster. Chapter 6 tells how you can add Accelerate to Anaconda
+  o provide basic GPU support for that environment, and Chapter 8 tells about
+  Caffe, a separate produc  hat you can use to process images using Python or
+  MATLAB. You also find GPUs mentioned in Chapter 12 concerning neural ­networks,
+  and in Chapter 19 in the discussion about deep learning applications in image
+  recognition. Even though the book doesn’t discuss how to use a GPU, and it just
+  ouches on the complex alchemy of a convolutional network, if you need to per-
+  form serious image processing, you obviously need a GPU to do it. None of the
+  libraries discussed in previous chapters provide as much of a speed boost as they
+  could because they rely on generalized routines. The CUDA-Convnet library
 
 
-386   PART 6 The Part of Tens
+
+
+386  PART 6 The Part of Tens

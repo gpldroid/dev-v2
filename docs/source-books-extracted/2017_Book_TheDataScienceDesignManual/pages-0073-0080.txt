@@ -1,159 +1,155 @@
 [PAGE 73]
-56                       CHAPTER 2. MATHEMATICAL PRELIMINARIES
+56  CHAPTER 2. MATHEMATICAL PRELIMINARIES
 
 2-32. [5] What is the difference between a skewed distribution and a uniform one?
 
 Kaggle Challenges
 2-33. Cause–effect pairs: correlation vs. causation.
-      https://www.kaggle.com/c/cause-effect-pairs
-2-34. Predict the next “random number” in a sequence.
-      https://www.kaggle.com/c/random-number-grand-challenge
-2-35. Predict the fate of animals at a pet shelter.
-      https://www.kaggle.com/c/shelter-animal-outcomes
-
+  https://www.kaggle.com/c/cause-effect-pairs
+2-34. Predic  he next “random number” in a sequence.
+  https://www.kaggle.com/c/random-number-grand-challenge
+2-35. Predic  he fate of animals at a pet shelter.
+  https://www.kaggle.com/c/shelter-animal-outcomes
 
 [PAGE 74]
 Chapter 3
 
 Data Munging
 
-      On two occasions I have been asked, “Pray, Mr. Babbage, if you put
-      into the machine wrong figures, will the right answers come out?”
-      . . . I am not able rightly to apprehend the kind of confusion of ideas
-      that could provoke such a question.
-                                              – Charles Babbage
+  On two occasions I have been asked, “Pray, Mr. Babbage, if you put
+  into the machine wrong figures, will the right answers come out?”
+  . . . I am not able rightly to apprehend the kind of confusion of ideas
+  hat could provoke such a question.
+  – Charles Babbage
 
 Most data scientists spend much of their time cleaning and formatting data.
-The rest spend most of their time complaining that there is no data available
-to do what they want to do.
-    In this chapter, we will work through some of the basic mechanics of com-
-puting with data. Not the high-faluting stuff like statistics or machine learning,
-but the grunt work of finding data and cleaning it that goes under the moniker
+The rest spend most of their time complaining tha  here is no data available
+to do wha  hey wan  o do.
+  In this chapter, we will work through some of the basic mechanics of com-
+puting with data. No  he high-faluting stuff like statistics or machine learning,
+bu  he grunt work of finding data and cleaning i  hat goes under the moniker
 of data munging.
-    While practical questions like “What is the best library or programming
+  While practical questions like “What is the best library or programming
 language available?” are clearly important, the answers change so rapidly that
-a book like this one is the wrong place to address them. So I will stick at the
+a book like this one is the wrong place to address them. So I will stick a  he
 level of general principles, instead of shaping this book around a particular set
 of software tools. Still, we will discuss the landscape of available resources in
-this chapter: why they exist, what they do, and how best to use them.
-    The first step in any data science project is getting your hands on the right
-data. But this is often distressingly hard. This chapter will survey the richest
+this chapter: why they exist, wha  hey do, and how bes  o use them.
+  The first step in any data science project is getting your hands on the right
+data. Bu  his is often distressingly hard. This chapter will survey the richest
 hunting grounds for data resources, and then introduce techniques for cleaning
 what you kill. Wrangling your data so you that can safely analyze it is critical
 for meaningful results. As Babbage himself might have said more concisely,
 “garbage in, garbage out.”
 
 
-3.1       Languages for Data Science
+3.1  Languages for Data Science
 In theory, every sufficiently powerful programming language is capable of ex-
 pressing any algorithm worth computing. But in practice, certain programming
 
-                                              57
+  57
 © The Author(s) 2017
 S.S. Skiena, The Data Science Design Manual,
 Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0_3
 
-
 [PAGE 75]
-58                                             CHAPTER 3. DATA MUNGING
+58  CHAPTER 3. DATA MUNGING
 
 languages prove much better than others at specific tasks. Better here might
 denote easier for the programmer or perhaps more computationally efficient,
 depending upon the mission at hand.
-   The primary data science programming languages to be aware of are:
+  The primary data science programming languages to be aware of are:
 
-     • Python: This is today’s bread-and-butter programming language for data
-       science. Python contains a variety of language features to make basic
-       data munging easier, like regular expressions. It is an interpreted lan-
-       guage, making the development process quicker and enjoyable. Python
-       is supported by an enormous variety of libraries, doing everything from
-       scraping to visualization to linear algebra and machine learning.
-       Perhaps the biggest strike against Python is efficiency: interpreted lan-
-       guages cannot compete with compiled ones for speed. But Python compil-
-       ers exist in a fashion, and support linking in efficient C/assembly language
-       libraries for computationally-intensive tasks. Bottom line, Python should
-       probably be your primary tool in working through the material we present
-       in this book.
+  • Python: This is today’s bread-and-butter programming language for data
+  science. Python contains a variety of language features to make basic
+  data munging easier, like regular expressions. It is an interpreted lan-
+  guage, making the development process quicker and enjoyable. Python
+  is supported by an enormous variety of libraries, doing everything from
+  scraping to visualization to linear algebra and machine learning.
+  Perhaps the biggest strike against Python is efficiency: interpreted lan-
+  guages cannot compete with compiled ones for speed. But Python compil-
+  ers exist in a fashion, and support linking in efficient C/assembly language
+  libraries for computationally-intensive tasks. Bottom line, Python should
+  probably be your primary tool in working through the material we present
+  in this book.
 
-     • Perl: This used to be the go to language for data munging on the web,
-       before Python ate it for lunch. In the TIOBE programming language pop-
-       ularity index (http://www.tiobe.com/tiobe-index), Python first ex-
-       ceeded Perl in popularity in 2008 and hasn’t looked back. There are several
-       reasons for this, including stronger support for object-oriented program-
-       ming and better available libraries, but the bottom line is that there are
-       few good reasons to start projects in Perl at this point. Don’t be surprised
-       if you encounter it in some legacy project, however.
+  • Perl: This used to be the go to language for data munging on the web,
+  before Python ate it for lunch. In the TIOBE programming language pop-
+  ularity index (http://www.tiobe.com/tiobe-index), Python first ex-
+  ceeded Perl in popularity in 2008 and hasn’t looked back. There are several
+  reasons for this, including stronger support for object-oriented program-
+  ming and better available libraries, bu  he bottom line is tha  here are
+  few good reasons to start projects in Perl a  his point. Don’t be surprised
+  if you encounter it in some legacy project, however.
 
-     • R: This is the programming language of statisticians, with the deepest
-       libraries available for data analysis and visualization. The data science
-       world is split between R and Python camps, with R perhaps more suit-
-       able for exploration and Python better for production use. The style of
-       interaction with R is somewhat of an acquired taste, so I encourage you
-       to play with it a bit to see whether it feels natural to you.
-       Linkages exist between R and Python, so you can conveniently call R
-       library functions in Python code. This provides access to advanced statis-
-       tical methods, which may not be supported by the native Python libraries.
+  • R: This is the programming language of statisticians, with the deepest
+  libraries available for data analysis and visualization. The data science
+  world is split between R and Python camps, with R perhaps more suit-
+  able for exploration and Python better for production use. The style of
+  interaction with R is somewhat of an acquired taste, so I encourage you
+  o play with it a bi  o see whether it feels natural to you.
+  Linkages exist between R and Python, so you can conveniently call R
+  library functions in Python code. This provides access to advanced statis-
+  ical methods, which may not be supported by the native Python libraries.
 
-     • Matlab: The Mat here stands for matrix, as Matlab is a language de-
-       signed for the fast and efficient manipulation of matrices. As we will see,
-       many machine learning algorithms reduce to operations on matrices, mak-
-       ing Matlab a natural choice for engineers programming at a high-level of
-       abstraction.
-       Matlab is a proprietary system. However, much of its functionality is
-       available in GNU Octave, an open-source alternative.
-
+  • Matlab: The Mat here stands for matrix, as Matlab is a language de-
+  signed for the fast and efficient manipulation of matrices. As we will see,
+  many machine learning algorithms reduce to operations on matrices, mak-
+  ing Matlab a natural choice for engineers programming at a high-level of
+  abstraction.
+  Matlab is a proprietary system. However, much of its functionality is
+  available in GNU Octave, an open-source alternative.
 
 [PAGE 76]
-3.1. LANGUAGES FOR DATA SCIENCE                                                           59
+3.1. LANGUAGES FOR DATA SCIENCE  59
 
-    • Java and C/C++: These mainstream programming languages for the
-      development of large systems are important in big data applications. Par-
-      allel processing systems like Hadoop and Spark are based on Java and
-      C++, respectively. If you are living in the world of distributed comput-
-      ing, then you are living in a world of Java and C++ instead of the other
-      languages listed here.
-    • Mathematica/Wolfram Alpha: Mathematica is a proprietary system pro-
-      viding computational support for all aspects of numerical and symbolic
-      mathematics, built upon the less proprietary Wolfram programming lan-
-      guage. It is the foundation of the Wolfram Alpha computational knowl-
-      edge engine, which processes natural language-like queries through a mix
-      of algorithms and pre-digested data sources. Check it out at http://www.
-      wolframalpha.com.
-      I will confess a warm spot for Mathematica.1 It is what I tend to reach
-      for when I am doing a small data analysis or simulation, but cost has
-      traditionally put it out of the range of many users. The release of the
-      Wolfram language perhaps now opens it up to a wider community.
-    • Excel: Spreadsheet programs like Excel are powerful tools for exploratory
-      data analysis, such as playing with a given data set to see what it contains.
-      They deserve our respect for such applications.
-      Full featured spreadsheet programs contain a surprising amount of hidden
-      functionality for power users. A student of mine who rose to become a
-      Microsoft executive told me that 25% of all new feature requests for Excel
-      proposed functionality already present there. The special functions and
-      data manipulation features you want probably are in Excel if you look
-      hard enough, in the same way that a Python library for what you need
-      probably will be found if you search for it.
+  • Java and C/C++: These mainstream programming languages for the
+  development of large systems are important in big data applications. Par-
+  allel processing systems like Hadoop and Spark are based on Java and
+  C++, respectively. If you are living in the world of distributed comput-
+  ing, then you are living in a world of Java and C++ instead of the other
+  languages listed here.
+  • Mathematica/Wolfram Alpha: Mathematica is a proprietary system pro-
+  viding computational support for all aspects of numerical and symbolic
+  mathematics, built upon the less proprietary Wolfram programming lan-
+  guage. It is the foundation of the Wolfram Alpha computational knowl-
+  edge engine, which processes natural language-like queries through a mix
+  of algorithms and pre-digested data sources. Check it out at http://www.
+  wolframalpha.com.
+  I will confess a warm spot for Mathematica.1 It is what I tend to reach
+  for when I am doing a small data analysis or simulation, but cost has
+  raditionally put it out of the range of many users. The release of the
+  Wolfram language perhaps now opens it up to a wider community.
+  • Excel: Spreadsheet programs like Excel are powerful tools for exploratory
+  data analysis, such as playing with a given data se  o see what it contains.
+  They deserve our respect for such applications.
+  Full featured spreadsheet programs contain a surprising amount of hidden
+  functionality for power users. A student of mine who rose to become a
+  Microsoft executive told me that 25% of all new feature requests for Excel
+  proposed functionality already presen  here. The special functions and
+  data manipulation features you want probably are in Excel if you look
+  hard enough, in the same way that a Python library for what you need
+  probably will be found if you search for it.
 
-3.1.1      The Importance of Notebook Environments
+3.1.1  The Importance of Notebook Environments
 The primary deliverable for a data science project should not be a program. It
 should not be a data set. It should not be the results of running the program
 on your data. It should not just be a written report.
-    The deliverable result of every data science project should be a computable
+  The deliverable result of every data science project should be a computable
 notebook tying together the code, data, computational results, and written
 analysis of what you have learned in the process. Figure 3.1 presents an excerpt
 from a Jupyter/IPython notebook, showing how it integrates code, graphics,
 and documentation into a descriptive document which can be executed like a
 program.
-    The reason this is so important is that computational results are the product
+  The reason this is so important is that computational results are the product
 of long chains of parameter selections and design decisions. This creates several
 problems that are solved by notebook computing environments:
-   1 Full disclosure: I have known Stephen Wolfram for over thirty years. Indeed, we invented
+  1 Full disclosure: I have known Stephen Wolfram for over thirty years. Indeed, we invented
 
 the iPad together [Bar10, MOR+ 88].
 
-
 [PAGE 77]
-60                                       CHAPTER 3. DATA MUNGING
+60  CHAPTER 3. DATA MUNGING
 
 
 
@@ -161,150 +157,147 @@ the iPad together [Bar10, MOR+ 88].
 Figure 3.1: Jupyter/IPython notebooks tie together code, computational re-
 sults, and documentation.
 
-
 [PAGE 78]
-3.1. LANGUAGES FOR DATA SCIENCE                                               61
+3.1. LANGUAGES FOR DATA SCIENCE  61
 
-   • Computations need to be reproducible. We must be able to run the same
-     programs again from scratch, and get exactly the same result. This means
-     that data pipelines must be complete: taking raw input and producing the
-     final output. It is terrible karma to start with a raw data set, do some
-     processing, edit/format the data files by hand, and then do some more
-     processing – because what you did by hand cannot be readily done again
-     on another data set, or undone after you realize that you may have goofed
-     up.
-   • Computations must be tweakable. Often reconsideration or evaluation will
-     prompt a change to one or more parameters or algorithms. This requires
-     rerunning the notebook to produce the new computation. There is nothing
-     more disheartening to be given a big data product without provenance and
-     told that this is the final result and you can’t change anything. A notebook
-     is never finished until after the entire project is done.
-   • Data pipelines need to be documented. That notebooks permit you to
-     integrate text and visualizations with your code provides a powerful way
-     to communicate what you are doing and why, in ways that traditional
-     programming environments cannot match.
+  • Computations need to be reproducible. We must be able to run the same
+  programs again from scratch, and get exactly the same result. This means
+  hat data pipelines must be complete: taking raw input and producing the
+  final output. It is terrible karma to start with a raw data set, do some
+  processing, edit/forma  he data files by hand, and then do some more
+  processing – because what you did by hand cannot be readily done again
+  on another data set, or undone after you realize that you may have goofed
+  up.
+  • Computations must be tweakable. Often reconsideration or evaluation will
+  prompt a change to one or more parameters or algorithms. This requires
+  rerunning the notebook to produce the new computation. There is nothing
+  more disheartening to be given a big data product without provenance and
+  old tha  his is the final result and you can’t change anything. A notebook
+  is never finished until after the entire project is done.
+  • Data pipelines need to be documented. That notebooks permit you to
+  integrate text and visualizations with your code provides a powerful way
+  o communicate what you are doing and why, in ways tha  raditional
+  programming environments cannot match.
 
  Take-Home Lesson: Use a notebook environment like IPython or Mathematica
- to build and report the results of any data science project.
+ to build and repor  he results of any data science project.
 
 
 
-3.1.2    Standard Data Formats
+3.1.2  Standard Data Formats
 Data comes from all sorts of places, and in all kinds of formats. Which represen-
 tation is best depends upon who the ultimate consumer is. Charts and graphs
 are marvelous ways to convey the meaning of numerical data to people. Indeed,
-Chapter 6 will focus on techniques for visualizing data. But these pictures are
+Chapter 6 will focus on techniques for visualizing data. Bu  hese pictures are
 essentially useless as a source of data to compute with. There is a long way
 from printed maps to Google Maps.
-    The best computational data formats have several useful properties:
-   • They are easy for computers to parse: Data written in a useful format is
-     destined to be used again, elsewhere. Sophisticated data formats are often
-     supported by APIs that govern technical details ensuring proper format.
-   • They are easy for people to read: Eyeballing data is an essential operation
-     in many contexts. Which of the data files in this directory is the right one
-     for me to use? What do we know about the data fields in this file? What
-     is the gross range of values for each particular field?
-     These use cases speak to the enormous value of being able to open a data
-     file in a text editor to look at it. Typically, this means presenting the
-     data in a human-readable text-encoded format, with records demarcated
-     by separate lines, and fields separated by delimiting symbols.
-
+  The best computational data formats have several useful properties:
+  • They are easy for computers to parse: Data written in a useful format is
+  destined to be used again, elsewhere. Sophisticated data formats are often
+  supported by APIs that govern technical details ensuring proper format.
+  • They are easy for people to read: Eyeballing data is an essential operation
+  in many contexts. Which of the data files in this directory is the right one
+  for me to use? What do we know abou  he data fields in this file? What
+  is the gross range of values for each particular field?
+  These use cases speak to the enormous value of being able to open a data
+  file in a text editor to look at it. Typically, this means presenting the
+  data in a human-readable text-encoded format, with records demarcated
+  by separate lines, and fields separated by delimiting symbols.
 
 [PAGE 79]
-62                                                 CHAPTER 3. DATA MUNGING
+62  CHAPTER 3. DATA MUNGING
 
-     • They are widely used by other tools and systems: The urge to invent
-       proprietary data standard beats firmly in the corporate heart, and most
-       software developers would rather share a toothbrush than a file format.
-       But these are impulses to be avoided. The power of data comes from
-       mixing and matching it with other data resources, which is best facilitated
-       by using popular standard formats.
-    One property I have omitted from this list is conciseness, since it is generally
+  • They are widely used by other tools and systems: The urge to invent
+  proprietary data standard beats firmly in the corporate heart, and most
+  software developers would rather share a toothbrush than a file format.
+  Bu  hese are impulses to be avoided. The power of data comes from
+  mixing and matching it with other data resources, which is best facilitated
+  by using popular standard formats.
+  One property I have omitted from this list is conciseness, since it is generally
 not a primary concern for most applications running on modern computing
-systems. The quest to minimize data storage costs often works against other
+systems. The ques  o minimize data storage costs often works against other
 goals. Cleverly packing multiple fields into the higher-order bits of integers saves
-space, but at the cost of making it incompatible and unreadable.
-    General compression utilities like gzip prove amazingly good at removing the
+space, but a  he cost of making it incompatible and unreadable.
+  General compression utilities like gzip prove amazingly good at removing the
 redundancy of human-friendly formatting. Disk prices are unbelievably cheap:
 as I write this you can buy a 4TB drive for about $100, meaning less than the
 cost of one hour of developer time wasted programming a tighter format. Unless
-you are operating at the scale of Facebook or Google, conciseness does not have
+you are operating a  he scale of Facebook or Google, conciseness does not have
 nearly the importance you are liable to think it does.2
-    The most important data formats/representations to be aware of are dis-
+  The most important data formats/representations to be aware of are dis-
 cussed below:
-     • CSV (comma separated value) files: These files provide the simplest, most
-       popular format to exchange data between programs. That each line repre-
-       sents a single record, with fields separated by commas, is obvious from in-
-       spection. But subtleties revolve around special characters and text strings:
-       what if your data about names contains a comma, like “Thurston Howell,
-       Jr.” The csv format provides ways to escape code such characters so they
-       are not treated as delimiters, but it is messy. A better alternative is to
-       use a rarer delimiter character, as in tsv or tab separated value files.
-       The best test of whether your csv file is properly formatted is whether
-       Microsoft Excel or some other spreadsheet program can read it without
-       hassle. Make sure the results of every project pass this test as soon as the
-       first csv file has been written, to avoid pain later.
-     • XML (eXtensible Markup Language): Structured but non-tabular data
-       are often written as text with annotations. The natural output of a
-       named-entity tagger for text wraps the relevant substrings of a text in
-       brackets denoting person, place, or thing. I am writing this book in La-
-       Tex, a formatting language with bracketing commands positioned around
-       mathematical expressions and italicized text. All webpages are written in
-       HTML, the hypertext markup language which organizes documents using
-       bracketing commands like <b> and </b> to enclose bold faced text.
-       XML is a language for writing specifications of such markup languages. A
-       proper XML specification enables the user to parse any document comply-
-       ing with the specification. Designing such specifications and fully adhering
-   2 Indeed, my friends at Google assure me that they are often slovenly about space even at
+  • CSV (comma separated value) files: These files provide the simplest, most
+  popular forma  o exchange data between programs. That each line repre-
+  sents a single record, with fields separated by commas, is obvious from in-
+  spection. But subtleties revolve around special characters and text strings:
+  what if your data about names contains a comma, like “Thurston Howell,
+  Jr.” The csv format provides ways to escape code such characters so they
+  are no  reated as delimiters, but it is messy. A better alternative is to
+  use a rarer delimiter character, as in tsv or tab separated value files.
+  The bes  est of whether your csv file is properly formatted is whether
+  Microsoft Excel or some other spreadsheet program can read it without
+  hassle. Make sure the results of every project pass this test as soon as the
+  first csv file has been written, to avoid pain later.
+  • XML (eXtensible Markup Language): Structured but non-tabular data
+  are often written as text with annotations. The natural output of a
+  named-entity tagger for text wraps the relevant substrings of a text in
+  brackets denoting person, place, or thing. I am writing this book in La-
+  Tex, a formatting language with bracketing commands positioned around
+  mathematical expressions and italicized text. All webpages are written in
+  HTML, the hypertext markup language which organizes documents using
+  bracketing commands like <b> and </b> to enclose bold faced text.
+  XML is a language for writing specifications of such markup languages. A
+  proper XML specification enables the user to parse any document comply-
+  ing with the specification. Designing such specifications and fully adhering
+  2 Indeed, my friends at Google assure me tha  hey are often slovenly about space even at
 
 the petabyte scale.
 
-
 [PAGE 80]
-3.1. LANGUAGES FOR DATA SCIENCE                                              63
+3.1. LANGUAGES FOR DATA SCIENCE  63
 
-    to them requires discipline, but is worthwhile. In the first version of our
-    Lydia text analysis system, we wrote our markups in a “pseudo-XML,”
-    read by ad hoc parsers that handled 99% of the documents correctly but
-    broke whenever we tried to extend them. After a painful switch to XML,
-    everything worked more reliably and more efficiently, because we could
-    deploy fast, open-source XML parsers to handle all the dirty work of en-
-    forcing our specifications.
+  o them requires discipline, but is worthwhile. In the first version of our
+  Lydia text analysis system, we wrote our markups in a “pseudo-XML,”
+  read by ad hoc parsers that handled 99% of the documents correctly but
+  broke whenever we tried to extend them. After a painful switch to XML,
+  everything worked more reliably and more efficiently, because we could
+  deploy fast, open-source XML parsers to handle all the dirty work of en-
+  forcing our specifications.
 
   • SQL (structured query language) databases: Spreadsheets are naturally
-    structured around single tables of data. In contrast, relational databases
-    prove excellent for manipulating multiple distinct but related tables, using
-    SQL to provide a clunky but powerful query language.
-    Any reasonable database system imports and exports records as either csv
-    or XML files, as well as an internal content dump. The internal represen-
-    tation in databases is opaque, so it really isn’t accurate to describe them
-    as a data format. Still, I emphasize them here because SQL databases
-    generally prove a better and more powerful solution than manipulating
-    multiple data files in an ad hoc manner.
+  structured around single tables of data. In contrast, relational databases
+  prove excellent for manipulating multiple distinct but related tables, using
+  SQL to provide a clunky but powerful query language.
+  Any reasonable database system imports and exports records as either csv
+  or XML files, as well as an internal content dump. The internal represen-
+  ation in databases is opaque, so it really isn’t accurate to describe them
+  as a data format. Still, I emphasize them here because SQL databases
+  generally prove a better and more powerful solution than manipulating
+  multiple data files in an ad hoc manner.
 
   • JSON (JavaScript Object Notation): This is a format for transmitting data
-    objects between programs. It is a natural way to communicate the state of
-    variables/data structures from one system to another. This representation
-    is basically a list of attribute-value pairs corresponding to variable/field
-    names, and the associated values:
+  objects between programs. It is a natural way to communicate the state of
+  variables/data structures from one system to another. This representation
+  is basically a list of attribute-value pairs corresponding to variable/field
+  names, and the associated values:
 
-    {"employees":[
-        {"firstName":"John", "lastName":"Doe"},
-        {"firstName":"Anna", "lastName":"Smith"},
-        {"firstName":"Peter", "lastName":"Jones"}
-    ]}
+  {"employees":[
+  {"firstName":"John", "lastName":"Doe"},
+  {"firstName":"Anna", "lastName":"Smith"},
+  {"firstName":"Peter", "lastName":"Jones"}
+  ]}
 
-    Because library functions that support reading and writing JSON objects
-    are readily available in all modern programming languages, it has become
-    a very convenient way to store data structures for later use. JSON objects
-    are human readable, but are quite cluttered-looking, representing arrays of
-    records compared to CSV files. Use them for complex structured objects,
-    but not simple tables of data.
+  Because library functions that support reading and writing JSON objects
+  are readily available in all modern programming languages, it has become
+  a very convenient way to store data structures for later use. JSON objects
+  are human readable, but are quite cluttered-looking, representing arrays of
+  records compared to CSV files. Use them for complex structured objects,
+  but not simple tables of data.
 
   • Protocol buffers: These are a language/platform-neutral way of serializing
-    structured data for communications and storage across applications. They
-    are essentially lighter weight versions of XML (where you define the format
-    of your structured data), designed to communicate small amounts of data
-    across programs like JSON. This data format is used for much of the inter-
-    machine communication at Google. Apache Thrift is a related standard,
-    used at Facebook.
+  structured data for communications and storage across applications. They
+  are essentially lighter weight versions of XML (where you define the format
+  of your structured data), designed to communicate small amounts of data
+  across programs like JSON. This data format is used for much of the inter-
+  machine communication at Google. Apache Thrift is a related standard,
+  used at Facebook.

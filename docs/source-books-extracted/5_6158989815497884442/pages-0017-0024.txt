@@ -1,144 +1,141 @@
 [PAGE 17]
-       The first assumption is that you’re familiar with the platform you want to use
-       because the book doesn’t provide any guidance in this regard. (Chapter 4 does,
-       however, provide RStudio installation instructions, and Chapter 6 tells you how to
-       install Anaconda.) To give you the maximum information about R and Python with
-       regard to machine learning, this book doesn’t discuss any platform-specific issues.
-       You really do need to know how to install applications, use applications, and gen-
-       erally work with your chosen platform before you begin working with this book.
+The first assumption is that you’re familiar with the platform you wan  o use
+  because the book doesn’t provide any guidance in this regard. (Chapter 4 does,
+  however, provide RStudio installation instructions, and Chapter 6 tells you how to
+  install Anaconda.) To give you the maximum information about R and Python with
+  regard to machine learning, this book doesn’t discuss any platform-specific issues.
+  You really do need to know how to install applications, use applications, and gen-
+  erally work with your chosen platform before you begin working with this book.
 
-       This book isn’t a math primer. Yes, you see lots of examples of complex math, but
-       the emphasis is on helping you use R, Python, and machine learning to perform
-       analysis tasks rather than learn math theory. However, you do get explanations of
-       many of the algorithms used in the book so that you can understand how the algo-
-       rithms work. Chapters 1 and 2 guide you through a better understanding of pre-
-       cisely what you need to know in order to use this book successfully.
+  This book isn’t a math primer. Yes, you see lots of examples of complex math, but
+  he emphasis is on helping you use R, Python, and machine learning to perform
+  analysis tasks rather than learn math theory. However, you do get explanations of
+  many of the algorithms used in the book so that you can understand how the algo-
+  rithms work. Chapters 1 and 2 guide you through a better understanding of pre-
+  cisely what you need to know in order to use this book successfully.
 
-       This book also assumes that you can access items on the Internet. Sprinkled
-       throughout are numerous references to online material that will enhance your
-       learning experience. However, these added sources are useful only if you actually
-       find and use them.
+  This book also assumes that you can access items on the Internet. Sprinkled
+  hroughout are numerous references to online material that will enhance your
+  learning experience. However, these added sources are useful only if you actually
+  find and use them.
 
 
 
 
 Icons Used in This Book
-       As you read this book, you encounter icons in the margins that indicate material
-       of interest (or not, as the case may be). Here’s what the icons mean:
+  As you read this book, you encounter icons in the margins that indicate material
+  of interest (or not, as the case may be). Here’s wha  he icons mean:
 
-       Tips are nice because they help you save time or perform some task without a lot
-       of extra work. The tips in this book are time-saving techniques or pointers to
-       resources that you should try so that you can get the maximum benefit from R or
-       Python, or in performing machine learning-related tasks.
+  Tips are nice because they help you save time or perform some task without a lot
+  of extra work. The tips in this book are time-saving techniques or pointers to
+  resources that you should try so that you can ge  he maximum benefit from R or
+  Python, or in performing machine learning-related tasks.
 
-       We don’t want to sound like angry parents or some kind of maniacs, but you
-       should avoid doing anything that’s marked with a Warning icon. Otherwise, you
-       might find that your application fails to work as expected, you get incorrect
-       answers from seemingly bulletproof equations, or (in the worst-case scenario)
-       you lose data.
+  We don’t wan  o sound like angry parents or some kind of maniacs, but you
+  should avoid doing anything that’s marked with a Warning icon. Otherwise, you
+  might find that your application fails to work as expected, you get incorrect
+  answers from seemingly bulletproof equations, or (in the worst-case scenario)
+  you lose data.
 
-       Whenever you see this icon, think advanced tip or technique. You might find these
-       tidbits of useful information just too boring for words, or they could contain the
-       solution you need to get a program running. Skip these bits of information when-
-       ever you like.
-
-
+  Whenever you see this icon, think advanced tip or technique. You might find these
+  idbits of useful information jus  oo boring for words, or they could contain the
+  solution you need to get a program running. Skip these bits of information when-
+  ever you like.
 
 
-                                                                       Introduction     3
 
+
+  Introduction  3
 
 [PAGE 18]
-              If you don’t get anything else out of a particular chapter or section, remember the
-              material marked by this icon. This text usually contains an essential process or a
-              bit of information that you must know to work with R or Python, or to perform
-              machine learning–related tasks successfully.
+If you don’t get anything else out of a particular chapter or section, remember the
+  material marked by this icon. This text usually contains an essential process or a
+  bit of information that you must know to work with R or Python, or to perform
+  machine learning–related tasks successfully.
 
-              RStudio and Anaconda come equipped to perform a wide range of general tasks.
-              However, machine learning also requires that you perform some specific tasks,
-              which means downloading additional support from the web. This icon indicates
-              that the following text contains a reference to an online source that you need to
-              know about, and that you need to pay particular attention to so that you install
-              everything needed to make the examples work.
+  RStudio and Anaconda come equipped to perform a wide range of general tasks.
+  However, machine learning also requires that you perform some specific tasks,
+  which means downloading additional support from the web. This icon indicates
+  ha  he following text contains a reference to an online source that you need to
+  know about, and that you need to pay particular attention to so that you install
+  everything needed to make the examples work.
 
 
 
 
 Beyond the Book
-              This book isn’t the end of your R, Python, or machine learning experience — it’s
-              really just the beginning. We provide online content to make this book more flex-
-              ible and better able to meet your needs. That way, as we receive email from you,
-              we can address questions and tell you how updates to R, Python, or their associ-
-              ated add-ons affect book content. In fact, you gain access to all these cool
-              additions:
+  This book isn’  he end of your R, Python, or machine learning experience — it’s
+  really jus  he beginning. We provide online conten  o make this book more flex-
+  ible and better able to meet your needs. That way, as we receive email from you,
+  we can address questions and tell you how updates to R, Python, or their associ-
+  ated add-ons affect book content. In fact, you gain access to all these cool
+  additions:
 
 
-                »» Cheat sheet: You remember using crib notes in school to make a better mark
-                   on a test, don’t you? You do? Well, a cheat sheet is sort of like that. It provides
-                   you with some special notes about tasks that you can do with R, Python,
-                   RStudio, Anaconda, and machine learning that not every other person knows.
-                   To view this book’s Cheat Sheet, simply go to www.dummies.com and search
-                   for “Machine Learning For Dummies Cheat Sheet” in the Search box. It
-                   contains really neat information such as finding the algorithms you commonly
-                   need for machine learning.
+  »» Cheat sheet: You remember using crib notes in school to make a better mark
+  on a test, don’t you? You do? Well, a cheat sheet is sort of like that. It provides
+  you with some special notes abou  asks that you can do with R, Python,
+  RStudio, Anaconda, and machine learning that not every other person knows.
+  To view this book’s Cheat Sheet, simply go to www.dummies.com and search
+  for “Machine Learning For Dummies Cheat Sheet” in the Search box. It
+  contains really neat information such as finding the algorithms you commonly
+  need for machine learning.
 
-                »» Updates: Sometimes changes happen. For example, we might not have seen
-                   an upcoming change when we looked into our crystal ball during the writing
-                   of this book. In the past, this possibility simply meant that the book became
-                   outdated and less useful, but you can now find updates to the book at
-                   http://www.dummies.com/extras/machinelearning.
+  »» Updates: Sometimes changes happen. For example, we might not have seen
+  an upcoming change when we looked into our crystal ball during the writing
+  of this book. In the past, this possibility simply mean  ha  he book became
+  outdated and less useful, but you can now find updates to the book at
+  http://www.dummies.com/extras/machinelearning.
 
-                   In addition to these updates, check out the blog posts with answers to reader
-                   questions and demonstrations of useful book-related techniques at http://
-                   blog.johnmuellerbooks.com/.
+  In addition to these updates, check ou  he blog posts with answers to reader
+  questions and demonstrations of useful book-related techniques at http://
+  blog.johnmuellerbooks.com/.
 
-                »» Companion files: Hey! Who really wants to type all the code in the book and
-                   reconstruct all those plots manually? Most readers prefer to spend their time
-                   actually working with R, Python, performing machine learning tasks, and
-
-
+  »» Companion files: Hey! Who really wants to type all the code in the book and
+  reconstruct all those plots manually? Most readers prefer to spend their time
+  actually working with R, Python, performing machine learning tasks, and
 
 
-4   Machine Learning For Dummies
 
+
+4  Machine Learning For Dummies
 
 [PAGE 19]
-            seeing the interesting things they can do, rather than typing. Fortunately for
-            you, the examples used in the book are available for download, so all you
-            need to do is read the book to learn machine learning usage techniques. You
-            can find these files at http://www.dummies.com/extras/machinelearning.
+seeing the interesting things they can do, rather than typing. Fortunately for
+  you, the examples used in the book are available for download, so all you
+  need to do is read the book to learn machine learning usage techniques. You
+  can find these files at http://www.dummies.com/extras/machinelearning.
 
 
 
 
 Where to Go from Here
-       It’s time to start your machine learning adventure! If you’re completely new to
-       machine learning tasks, you should start with Chapter 1 and progress through the
-       book at a pace that allows you to absorb as much of the material as possible. Make
-       sure to read about both R and Python because the book uses both languages as
-       needed for the examples.
+  It’s time to start your machine learning adventure! If you’re completely new to
+  machine learning tasks, you should start with Chapter 1 and progress through the
+  book at a pace that allows you to absorb as much of the material as possible. Make
+  sure to read about both R and Python because the book uses both languages as
+  needed for the examples.
 
-       If you’re a novice who’s in an absolute rush to get going with machine learning as
-       quickly as possible, you can skip to Chapter 4 with the understanding that you
-       may find some topics a bit confusing later. If you already have RStudio installed,
-       you can skim Chapter 4. Likewise, if you already have Anaconda installed, you can
-       skim Chapter 6. To use this book, you must install R version 3.2.3. The Python
-       version we use is 2.7.11. The examples won’t work with the 3.x version of Python
-       because this version doesn’t support some of the libraries we use.
+  If you’re a novice who’s in an absolute rush to get going with machine learning as
+  quickly as possible, you can skip to Chapter 4 with the understanding that you
+  may find some topics a bit confusing later. If you already have RStudio installed,
+  you can skim Chapter 4. Likewise, if you already have Anaconda installed, you can
+  skim Chapter 6. To use this book, you must install R version 3.2.3. The Python
+  version we use is 2.7.11. The examples won’t work with the 3.x version of Python
+  because this version doesn’t support some of the libraries we use.
 
-       Readers who have some exposure to both R and Python, and have the appropriate
-       language versions installed, can save reading time by moving directly to ­Chapter 8.
-       You can always go back to earlier chapters as necessary when you have questions.
-       However, you do need to understand how each technique works before moving to
-       the next one. Every technique, coding example, and procedure has important
-       l­essons for you, and you could miss vital content if you start skipping too much
-        information.
-
-
+  Readers who have some exposure to both R and Python, and have the appropriate
+  language versions installed, can save reading time by moving directly to ­Chapter 8.
+  You can always go back to earlier chapters as necessary when you have questions.
+  However, you do need to understand how each technique works before moving to
+  he next one. Every technique, coding example, and procedure has important
+  l­essons for you, and you could miss vital content if you start skipping too much
+  information.
 
 
-                                                                         Introduction        5
 
+
+  Introduction  5
 
 [PAGE 20]
 
@@ -148,39 +145,37 @@ Where to Go from Here
 Introducing How
 Machines Learn
 
-
 [PAGE 22]
 IN THIS PART . . .
 
 Discovering how AI really works and what it can do
 for you
 
-Considering what the term big data means
+Considering wha  he term big data means
 
 Understanding the role of statistics in machine learning
 
 Defining where machine learning will take society in
 the future
 
-
 [PAGE 23]
-                                           IN THIS CHAPTER
+IN THIS CHAPTER
 
-                                           Getting beyond the hype of artificial
-                                           intelligence (AI)
+  Getting beyond the hype of artificial
+  intelligence (AI)
 
-                                           Defining the dream of AI
+  Defining the dream of AI
 
-                                           Differentiating between the real
-                                           world and fantasy
+  Differentiating between the real
+  world and fantasy
 
-                                           Comparing AI to machine learning
+  Comparing AI to machine learning
 
-                                           Understanding the engineering
-                                           portion of AI and machine learning
+  Understanding the engineering
+  portion of AI and machine learning
 
-                                           Delineating where engineering ends
-                                           and art begins
+  Delineating where engineering ends
+  and art begins
 
 
 
@@ -188,70 +183,69 @@ the future
 Chapter 1
 Getting the Real
 Story about AI
-     A
-              rtificial Intelligence (AI) is a huge topic today, and it’s getting bigger all
-              the time thanks to the success of technologies such as Siri (http://www.
-              apple.com/ios/siri/). Talking to your smartphone is both fun and help-
-     ful to find out things like the location of the best sushi restaurant in town or to
-     discover how to get to the concert hall. As you talk to your smartphone, it learns
-     more about the way you talk and makes fewer mistakes in understanding your
-     requests. The capability of your smartphone to learn and interpret your particular
-     way of speaking is an example of an AI, and part of the technology used to make
-     it happen is machine learning. You likely make limited use of machine learning
-     and AI all over the place today without really thinking about it. For example, the
-     capability to speak to devices and have them actually do what you intend is an
-     example of machine learning at work. Likewise, recommender systems, such as
-     those found on Amazon, help you make purchases based on criteria such as
+  A
+  rtificial Intelligence (AI) is a huge topic today, and it’s getting bigger all
+  he time thanks to the success of technologies such as Siri (http://www.
+  apple.com/ios/siri/). Talking to your smartphone is both fun and help-
+  ful to find ou  hings like the location of the best sushi restaurant in town or to
+  discover how to ge  o the concert hall. As you talk to your smartphone, it learns
+  more abou  he way you talk and makes fewer mistakes in understanding your
+  requests. The capability of your smartphone to learn and interpret your particular
+  way of speaking is an example of an AI, and part of the technology used to make
+  it happen is machine learning. You likely make limited use of machine learning
+  and AI all over the place today without really thinking about it. For example, the
+  capability to speak to devices and have them actually do what you intend is an
+  example of machine learning at work. Likewise, recommender systems, such as
+  hose found on Amazon, help you make purchases based on criteria such as
 
 
 
 
-                                      CHAPTER 1 Getting the Real Story about AI           9
-
+  CHAPTER 1 Getting the Real Story about AI  9
 
 [PAGE 24]
-               previous product purchases or products that complement a current choice. The
-               use of both AI and machine learning will only increase with time.
+previous product purchases or products that complement a current choice. The
+  use of both AI and machine learning will only increase with time.
 
-               In this chapter, you delve into AI and discover what it means from several per-
-               spectives, including how it affects you as a consumer and as a scientist or engi-
-               neer. You also discover that AI doesn’t equal machine learning, even though the
-               media often confuse the two. Machine learning is definitely different from AI,
-               even though the two are related.
+  In this chapter, you delve into AI and discover what it means from several per-
+  spectives, including how it affects you as a consumer and as a scientist or engi-
+  neer. You also discover that AI doesn’t equal machine learning, even though the
+  media often confuse the two. Machine learning is definitely different from AI,
+  even though the two are related.
 
 
 
 
 Moving beyond the Hype
-               As any technology becomes bigger, so does the hype, and AI certainly has a lot of
-               hype surrounding it. For one thing, some people have decided to engage in fear
-               mongering rather than science. Killer robots, such as those found in the film The
-               Terminator, really aren’t going to be the next big thing. Your first real experience
-               with an android AI is more likely to be in the form a health care assistant (http://
-               magazine.good.is/articles/robots-elder-care-pepper-exoskeletons-
-               japan) or possibly as a coworker (http://www.computerworld.com/article/
-               2990849/robotics/meet-the-virtual-woman-who-may-take-your-job.html).
-               The reality is that you interact with AI and machine learning in far more mundane
-               ways already. Part of the reason you need to read this chapter is to get past the
-               hype and discover what AI can do for you today.
+  As any technology becomes bigger, so does the hype, and AI certainly has a lot of
+  hype surrounding it. For one thing, some people have decided to engage in fear
+  mongering rather than science. Killer robots, such as those found in the film The
+  Terminator, really aren’t going to be the next big thing. Your first real experience
+  with an android AI is more likely to be in the form a health care assistant (http://
+  magazine.good.is/articles/robots-elder-care-pepper-exoskeletons-
+  japan) or possibly as a coworker (http://www.computerworld.com/article/
+  2990849/robotics/meet-the-virtual-woman-who-may-take-your-job.html).
+  The reality is that you interact with AI and machine learning in far more mundane
+  ways already. Part of the reason you need to read this chapter is to get pas  he
+  hype and discover what AI can do for you today.
 
-               You may also have heard machine learning and AI used interchangeably. AI
-               includes machine learning, but machine learning doesn’t fully define AI. This
-               chapter helps you understand the relationship between machine learning and AI
-               so that you can better understand how this book helps you move into a technology
-               that used to appear only within the confines of science fiction novels.
+  You may also have heard machine learning and AI used interchangeably. AI
+  includes machine learning, but machine learning doesn’t fully define AI. This
+  chapter helps you understand the relationship between machine learning and AI
+  so that you can better understand how this book helps you move into a technology
+  hat used to appear only within the confines of science fiction novels.
 
-               Machine learning and AI both have strong engineering components. That is, you
-               can quantify both technologies precisely based on theory (substantiated and tested
-               explanations) rather than simply hypothesis (a suggested explanation for a phe-
-               nomenon). In addition, both have strong science components, through which
-               people test concepts and create new ideas of how expressing the thought process
-               might be possible. Finally, machine learning also has an artistic component, and
-               this is where a talented scientist can excel. In some cases, AI and machine learn-
-               ing both seemingly defy logic, and only the true artist can make them work as
-               expected.
-
-
+  Machine learning and AI both have strong engineering components. That is, you
+  can quantify both technologies precisely based on theory (substantiated and tested
+  explanations) rather than simply hypothesis (a suggested explanation for a phe-
+  nomenon). In addition, both have strong science components, through which
+  people test concepts and create new ideas of how expressing the thought process
+  might be possible. Finally, machine learning also has an artistic component, and
+  his is where a talented scientist can excel. In some cases, AI and machine learn-
+  ing both seemingly defy logic, and only the true artist can make them work as
+  expected.
 
 
-10   PART 1 Introducing How Machines Learn
+
+
+10  PART 1 Introducing How Machines Learn

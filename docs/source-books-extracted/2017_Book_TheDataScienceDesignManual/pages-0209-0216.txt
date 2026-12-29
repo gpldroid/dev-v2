@@ -1,272 +1,267 @@
 [PAGE 209]
-6.5. READING GRAPHS                                                                        193
+6.5. READING GRAPHS  193
 
 
-                                   1e7
-                             3.0
+  1e7
+  3.0
 
 
-                             2.5
+  2.5
 
 
-                             2.0
-
-
-
-                 Frequency
-                             1.5
-
-
-                             1.0
-
-
-                             0.5
-
-
-                             0.0
-                                   0     20000   40000   60000   80000   100000   120000
-                                                          Rank
+  2.0
 
 
 
-    Figure 6.30: A dotplot of word frequency by rank. What do you see?
+  Frequency
+  1.5
 
 
-    But I also repeatedly see plots with the same basic problems. In this section,
-for a few of my pet peeves, I present the original plot along with the way to
+  1.0
+
+
+  0.5
+
+
+  0.0
+  0  20000  40000  60000  80000  100000  120000
+  Rank
+
+
+
+  Figure 6.30: A dotplot of word frequency by rank. What do you see?
+
+
+  But I also repeatedly see plots with the same basic problems. In this section,
+for a few of my pet peeves, I presen  he original plot along with the way to
 remedy the problem. With experience, you should be able to identify these
-kinds of problems just by looking at the initial plot.
+kinds of problems just by looking a  he initial plot.
 
-6.5.1     The Obscured Distribution
+6.5.1  The Obscured Distribution
 Figure 6.30 portrays the frequency of 10,000 English words, sorted by frequency.
 It doesn’t look very exciting: all you can see is a single point at (1, 2.5). What
 happened, and how can you fix it?
-    If you stare at the figure long enough, you will see there are actually a lot
-more points. But they all sit on the line y = 0, and overlap each other to the
-extent that they form an undifferentiated mass.
-    The alert reader will realize that this single point is in fact an outlier, with
+  If you stare a  he figure long enough, you will see there are actually a lot
+more points. Bu  hey all sit on the line y = 0, and overlap each other to the
+exten  ha  hey form an undifferentiated mass.
+  The alert reader will realize tha  his single point is in fact an outlier, with
 magnitude so large as to shrink all other totals toward zero. A natural reaction
 would delete the biggest point, but curiously the remaining points will look
 much the same.
-    The problem is that this distribution is a power law, and plotting a power
+  The problem is tha  his distribution is a power law, and plotting a power
 law on a linear scale shows nothing. The key here is to plot it on log scale, as in
 Figure 6.31 (left). Now you can see the points, and the mapping from ranks to
 frequency. Even better is plotting it on a log-log scale, as in Figure 6.31 (right).
 The straight line here confirms that we are dealing with a power law.
 
-6.5.2     Overinterpreting Variance
+6.5.2  Overinterpreting Variance
 In bioinformatics, one seeks to discover how life works by looking at data. Figure
 6.32 (left) presents a graph of the folding energy of genes as a function of their
-length. Look at this graph, and see if you can make a discovery.
-    It is pretty clear that something is going on in there. For gene lengths above
+length. Look a  his graph, and see if you can make a discovery.
+  It is pretty clear that something is going on in there. For gene lengths above
 1500, the plot starts jumping around, producing some very negative values. Did
 
-
 [PAGE 210]
-            194                                                            CHAPTER 6. VISUALIZING DATA
+194  CHAPTER 6. VISUALIZING DATA
 
 
 
 
-            10 8                                                                        10 8
+  10 8  10 8
 
-            10 7                                                                        10 7
+  10 7  10 7
 
-            10 6                                                                        10 6
-
-
-
-Frequency                                                                   Frequency
-                 5
-            10                                                                          10 5
-
-            10 4                                                                        10 4
-
-            10 3                                                                        10 3
-
-                 2
-            10                                                                          10 2
-
-            10 1                                                                        10 1 2
-                     0   20000   40000   60000   80000   100000   120000                   10    10 3   10 4
-                                          Rank                                                   Rank
+  10 6  10 6
 
 
 
+Frequency  Frequency
+  5
+  10  10 5
 
-            Figure 6.31: Frequency of 10,000 English words. Plotting the word frequencies
-            on a log scale (left), or even better on a log-log scale reveals that it is power law
-            (right).
+  10 4  10 4
+
+  10 3  10 3
+
+  2
+  10  10 2
+
+  10 1  10 1 2
+  0  20000  40000  60000  80000  100000  120000  10  10 3  10 4
+  Rank  Rank
 
 
 
 
-            Figure 6.32: Folding energy of genes as a function of their length. Mistak-
-            ing variance for signal: the extreme values in the left figure are artifacts from
-            averaging small numbers of samples.
+  Figure 6.31: Frequency of 10,000 English words. Plotting the word frequencies
+  on a log scale (left), or even better on a log-log scale reveals that it is power law
+  (right).
 
+
+
+
+  Figure 6.32: Folding energy of genes as a function of their length. Mistak-
+  ing variance for signal: the extreme values in the left figure are artifacts from
+  averaging small numbers of samples.
 
 [PAGE 211]
-6.6. INTERACTIVE VISUALIZATION                                               195
+6.6. INTERACTIVE VISUALIZATION  195
 
 we just discover that energy varies inversely with gene length?
-    No. We just overinterpreted variance. The first clue is that what looked
+  No. We just overinterpreted variance. The first clue is that what looked
 very steady starts to go haywire as the length increases. Most genes are very
 short in length. Thus the points on the right side of the left plot are based on
 very little data. The average of a few points is not as robust as the average of
 many points. Indeed, a frequency plot of the number of genes by length (on
-right) shows that the counts drop off to nothing right where it starts jumping.
-    How could we fix it? The right thing to do here is to threshold the plot by
+right) shows tha  he counts drop off to nothing right where it starts jumping.
+  How could we fix it? The righ  hing to do here is to threshold the plot by
 only showing the values with enough data support, perhaps at length 500 or a
 bit more. Beyond that, we might bin them by length and take the average, in
-order to prove that the jumping effect goes away.
+order to prove tha  he jumping effect goes away.
 
 
-6.6     Interactive Visualization
+6.6  Interactive Visualization
 The charts and graphs we have discussed so far were all static images, designed
 to be studied by the viewer, but not manipulated. Interactive visualization
 techniques are becoming increasingly important for exploratory data analysis.
-    Mobile apps, notebooks, and webpages with interactive visualization widgets
-can be especially effective in presenting data, and disseminating it to larger
+  Mobile apps, notebooks, and webpages with interactive visualization widgets
+can be especially effective in presenting data, and disseminating i  o larger
 audiences to explore. Providing viewers with the power to play with the actual
-data helps ensure that the story presented by a graphic is the true and complete
+data helps ensure tha  he story presented by a graphic is the true and complete
 story.
-    If you are going to view your data online, it makes sense to do so using
+  If you are going to view your data online, it makes sense to do so using
 interactive widgets. These are generally extensions of the basic plots that we
 have described in this chapter, with features like offering pop-ups with more
 information when the user scrolls over points, or encouraging the user to change
 the scale ranges with sliders.
-    There are few potential downsides to interactive visualization. First, it is
+  There are few potential downsides to interactive visualization. First, it is
 harder to communicate exactly what you are seeing to others, compared with
 static images. They might not be seeing exactly the same thing as you. Screen-
 shots of interactive systems generally cannot compare to publication-quality
 graphics optimized on traditional systems. The problem with what you see is
 what you get (WYSIWYG) systems is that, generally, what you see is all you
 get. Interactive systems are best for exploration, not presentation.
-    There are also excesses which tend to arise in interactive visualization.
-Knobs and features get added because they can, but the visual effects they
+  There are also excesses which tend to arise in interactive visualization.
+Knobs and features get added because they can, bu  he visual effects they
 add can distract rather than add to the message. Rotating three-dimensional
 point clouds always looks cool, but I find them hard to interpret and very seldom
 find such views insightful.
-    Making data tell a story requires some insight into how to tell stories.
-Films and television represent the state-of-the-art in narrative presentation.
+  Making data tell a story requires some insight into how to tell stories.
+Films and television represen  he state-of-the-art in narrative presentation.
 Like them, the best interactive presentations show a narrative, such as moving
 through time or rifling through alternative hypotheses. For inspiration, I en-
 courage you to watch the late Han Rosling’s TED talk1 using animated bubble
   1 https://www.ted.com/talks/hans_rosling_shows_the_best_stats_you_ve_ever_seen
 
-
 [PAGE 212]
-196                                      CHAPTER 6. VISUALIZING DATA
+196  CHAPTER 6. VISUALIZING DATA
 
 
 
 
-       Figure 6.33: The TextMap dashboard for Barack Obama, circa 2008.
+  Figure 6.33: The TextMap dashboard for Barack Obama, circa 2008.
 
 
-charts to present the history of social and economic development for all the
+charts to presen  he history of social and economic development for all the
 world’s nations.
-    Recent trends in cloud-based visualization encourage you to upload your
+  Recen  rends in cloud-based visualization encourage you to upload your
 data to a site like Google Charts https://developers.google.com/chart/,
 so you can take advantage of interactive visualization tools and widgets that
 they provide. These tools produce very nice interactive plots, and are easy to
 use.
-    The possible sticking point is security, since you are giving your data to a
-third party. I hope and trust that the CIA analysts have access to their own in-
+  The possible sticking point is security, since you are giving your data to a
+third party. I hope and trus  ha  he CIA analysts have access to their own in-
 house solutions which keep their data confidential. But feel free to experiment
 with these tools in less sensitive situations.
 
 
-6.7       War Story: TextMapping the World
+6.7  War Story: TextMapping the World
 My biggest experience in data visualization came as a result of our large scale
 news/sentiment analysis system. TextMap presented a news analysis dashboard,
 for every entity whose name appeared in news articles of the time. Barack
 Obama’s page is shown in Figure 6.33. Our dashboard was made up of a variety
 of subcomponents:
 
-      • Reference time series: Here we reported how often the given entity ap-
-        peared in the news, as a function of time. Spikes corresponded to more
-        important news events. Further, we partitioned these counts according
-
+  • Reference time series: Here we reported how often the given entity ap-
+  peared in the news, as a function of time. Spikes corresponded to more
+  important news events. Further, we partitioned these counts according
 
 [PAGE 213]
-6.7. WAR STORY: TEXTMAPPING THE WORLD                                          197
+6.7. WAR STORY: TEXTMAPPING THE WORLD  197
 
-     to appearances in each section of the newspaper: news, sports, entertain-
-     ment, or business.
+  o appearances in each section of the newspaper: news, sports, entertain-
+  ment, or business.
 
-   • News sector distribution: This graph contains exactly the same data as
-     in the reference time series, but presented as a stacked area plot to show
-     the fraction of entity references in each section of the paper. Obama
-     clearly presents as a news figure. But other people exhibited interesting
-     transitions, such as Arnold Schwarzenegger when he shifted from acting
-     to politics.
+  • News sector distribution: This graph contains exactly the same data as
+  in the reference time series, but presented as a stacked area plo  o show
+  he fraction of entity references in each section of the paper. Obama
+  clearly presents as a news figure. But other people exhibited interesting
+  ransitions, such as Arnold Schwarzenegger when he shifted from acting
+  o politics.
 
-   • Sentiment analysis: Here we present a time series measuring the senti-
-     ment of the entity, by presenting the normalized difference of the number
-     of positive news mentions to total references. Thus zero represented a
-     neutral reputation, and we provided a central reference line to put the
-     placement into perspective. Here Obama’s sentiment ebbs and flows with
-     events, but generally stays on the right side of the line.
-     It was nice to see bad things happen to bad people, by watching their news
-     sentiment drop. As I recall, the lowest news sentiment ever achieved was
-     by a mom who achieved notoriety by cyberbullying one of her daughter’s
-     social rivals into committing suicide.
+  • Sentiment analysis: Here we present a time series measuring the senti-
+  ment of the entity, by presenting the normalized difference of the number
+  of positive news mentions to total references. Thus zero represented a
+  neutral reputation, and we provided a central reference line to pu  he
+  placement into perspective. Here Obama’s sentiment ebbs and flows with
+  events, but generally stays on the right side of the line.
+  It was nice to see bad things happen to bad people, by watching their news
+  sentiment drop. As I recall, the lowest news sentiment ever achieved was
+  by a mom who achieved notoriety by cyberbullying one of her daughter’s
+  social rivals into committing suicide.
 
-   • Heatmap: Here we presented a data map showing the relative reference
-     frequency of the entity. Obama’s great red patch around Illinois is because
-     he was serving as a senator from there at the time he first ran for president.
-     Many classes entities showed strong regional biases, like sports figures and
-     politicians, but less so entertainment figures like movie stars and singers.
+  • Heatmap: Here we presented a data map showing the relative reference
+  frequency of the entity. Obama’s great red patch around Illinois is because
+  he was serving as a senator from there a  he time he first ran for president.
+  Many classes entities showed strong regional biases, like sports figures and
+  politicians, but less so entertainment figures like movie stars and singers.
 
-   • Juxtapositions and relational network: Our system built a network on
-     news entities, by linking two entities whenever they were mentioned in
-     the same article. The strength of this relationship could be measured by
-     the number of articles linking them together. The strongest of these asso-
-     ciations are reported as juxtapositions, with their frequency and strength
-     shown by a bar chart on a logarithmic scale.
-     We have not really talked so far about network visualization, but the
-     key idea is to position vertices so neighbors are located near each other,
-     meaning the edges are short. Stronger friendships are shown by thicker
-     lines.
+  • Juxtapositions and relational network: Our system built a network on
+  news entities, by linking two entities whenever they were mentioned in
+  he same article. The strength of this relationship could be measured by
+  he number of articles linking them together. The strongest of these asso-
+  ciations are reported as juxtapositions, with their frequency and strength
+  shown by a bar chart on a logarithmic scale.
+  We have not really talked so far about network visualization, bu  he
+  key idea is to position vertices so neighbors are located near each other,
+  meaning the edges are short. Stronger friendships are shown by thicker
+  lines.
 
-   • Related articles: We provided links to representative news articles men-
-     tioning the given entity.
+  • Related articles: We provided links to representative news articles men-
+  ioning the given entity.
 
-    One deficiency of our dashboard was that it was not interactive. In fact, it
+  One deficiency of our dashboard was that it was not interactive. In fact, it
 was anti-interactive: the only animation was a gif of the world spinning forlornly
 in the upper-left corner. Many of the plots we rendered required large amounts
 of data access from our clunky database, particularly the heatmap. Since it
 could not be rendered interactively, we precomputed these maps offline and
 showed them on demand.
 
-
 [PAGE 214]
-198                                       CHAPTER 6. VISUALIZING DATA
+198  CHAPTER 6. VISUALIZING DATA
 
-    After Mikhail updated our infrastructure (see the war story of Section 12.2),
+  After Mikhail updated our infrastructure (see the war story of Section 12.2),
 it became possible for us to support some interactive plots, particularly time
 series. We developed a new user interface called TextMap Access that let users
 play with our data.
-    But when General Sentiment licensed the technology, the first thing it dis-
+  But when General Sentiment licensed the technology, the firs  hing it dis-
 posed of was our user interface. It didn’t make sense to the business analysts
 who were our customers. It was too complicated. There is a substantial differ-
 ence between surface appeal and the real effectiveness of an interface for users.
 Look carefully at our TextMap dashboard: it had “What is this?” buttons
 in several locations. This was a sign of weakness: if our graphics were really
 intuitive enough we would not have needed them.
-    Although I grumbled about the new interface, I was undoubtedly wrong.
+  Although I grumbled abou  he new interface, I was undoubtedly wrong.
 General Sentiment employed a bunch of analysts who used our system all day
 long, and were available to talk to our developers. Presumably the interface
 evolved to serve them better. The best interfaces are built by a dialog between
 developers and users.
-    What are the take-home lessons from this experience? There is a lot I still
-find cool about this dashboard: the presentation was rich enough to really expose
+  What are the take-home lessons from this experience? There is a lot I still
+find cool abou  his dashboard: the presentation was rich enough to really expose
 interesting things about how the world worked. But not everyone agreed. Dif-
-ferent customers preferred different interfaces, because they did different things
+ferent customers preferred different interfaces, because they did differen  hings
 with them.
-    One lesson here is the power of providing alternate views of the same data.
+  One lesson here is the power of providing alternate views of the same data.
 The reference time series and news sector distribution were exactly the same
 data, but provided quite different insights when presented in different ways.
 All songs are made from the same notes, but how you arrange them makes for
@@ -274,111 +269,109 @@ different kinds of music.
 
 
 
-6.8     Chapter Notes
+6.8  Chapter Notes
 I strongly recommend Edward Tufte’s books [Tuf83, Tuf90, Tuf97] to anyone
 interested in the art of scientific visualization. You don’t even have to read
-them. Just look at the pictures for effective contrasts between good and bad
+them. Just look a  he pictures for effective contrasts between good and bad
 graphics, and plots that really convey stories in data.
-    Similarly good books on data visualization are Few [Few09] and far between.
+  Similarly good books on data visualization are Few [Few09] and far between.
 Interesting blogs about data visualization are http://flowingdata.com and
 http://viz.wtf. The first focuses on great visualizations, the second seeking
-out the disasters. The story of Snow’s cholera map is reported in Johnson
+ou  he disasters. The story of Snow’s cholera map is reported in Johnson
 [Joh07].
-    The chartjunk removal example from Section 6.2.3 was inspired by an ex-
+  The chartjunk removal example from Section 6.2.3 was inspired by an ex-
 ample by Tim Bray at http://www.tbray.org. Anscombe’s quartet was first
 presented in [Ans73]. The basic architecture of our Lydia/TextMap news analy-
 sis system is reported in Lloyd et al. [LKS05], with additional papers describing
 heatmaps [MBL+ 06] and the Access user interface [BWPS10].
 
-
 [PAGE 215]
-6.9. EXERCISES                                                                       199
+6.9. EXERCISES  199
 
-6.9      Exercises
+6.9  Exercises
 Exploratory Data Analysis
  6-1. [5] Provide answers to the questions associated with the following data sets,
-      available at http://www.data-manual.com/data.
+  available at http://www.data-manual.com/data.
 
-       (a) Analyze the movie data set. What is the range of movie gross in the United
-           States? Which type of movies are most likely to succeed in the market?
-           Comedy? PG-13? Drama?
-       (b) Analyze the Manhattan rolling sales data set. Where in Manhattan is the
-           most/least expensive real estate located? What is the relationship between
-           sales price and gross square feet?
-       (c) Analyze the 2012 Olympic data set. What can you say about the relation-
-           ship between a country’s population and the number of medals it wins?
-           What can you say about the relationship between the ratio of female and
-           male counts and the GDP of that country?
-       (d) Analyze the GDP per capita data set. How do countries from Europe, Asia,
-           and Africa compare in the rates of growth in GDP? When have countries
-           faced substantial changes in GDP, and what historical events were likely
-           most responsible for it?
+  (a) Analyze the movie data set. What is the range of movie gross in the United
+  States? Which type of movies are most likely to succeed in the market?
+  Comedy? PG-13? Drama?
+  (b) Analyze the Manhattan rolling sales data set. Where in Manhattan is the
+  most/least expensive real estate located? What is the relationship between
+  sales price and gross square feet?
+  (c) Analyze the 2012 Olympic data set. What can you say abou  he relation-
+  ship between a country’s population and the number of medals it wins?
+  What can you say abou  he relationship between the ratio of female and
+  male counts and the GDP of that country?
+  (d) Analyze the GDP per capita data set. How do countries from Europe, Asia,
+  and Africa compare in the rates of growth in GDP? When have countries
+  faced substantial changes in GDP, and what historical events were likely
+  most responsible for it?
 
  6-2. [3] For one or more of the data sets from http://www.data-manual.com/data,
-      answer the following basic questions:
-       (a) Who constructed it, when, and why?
-       (b) How big is it?
-       (c) What do the fields mean?
-       (d) Identify a few familiar or interpretable records.
-       (e) Provide Tukey’s five number summary for each column.
-       (f) Construct a pairwise correlation matrix for each pair of columns.
-       (g) Construct a pairwise distribution plot for each interesting pair of columns.
+  answer the following basic questions:
+  (a) Who constructed it, when, and why?
+  (b) How big is it?
+  (c) What do the fields mean?
+  (d) Identify a few familiar or interpretable records.
+  (e) Provide Tukey’s five number summary for each column.
+  (f) Construct a pairwise correlation matrix for each pair of columns.
+  (g) Construct a pairwise distribution plot for each interesting pair of columns.
 
 Interpreting Visualizations
  6-3. [5] Search your favorite news websites until you find ten interesting charts/plots,
-      ideally half good and half bad. For each, please critique along the following
-      dimensions, using the vocabulary we have developed in this chapter:
+  ideally half good and half bad. For each, please critique along the following
+  dimensions, using the vocabulary we have developed in this chapter:
 
-       (a) Does it do a good job or a bad job of presenting the data?
-       (b) Does the presentation appear to be biased, either deliberately or acciden-
-           tally?
-       (c) Is there chartjunk in the figure?
-       (d) Are the axes labeled in a clear and informative way?
-       (e) Is the color used effectively?
-       (f) How can we make the graphic better?
-
+  (a) Does it do a good job or a bad job of presenting the data?
+  (b) Does the presentation appear to be biased, either deliberately or acciden-
+  ally?
+  (c) Is there chartjunk in the figure?
+  (d) Are the axes labeled in a clear and informative way?
+  (e) Is the color used effectively?
+  (f) How can we make the graphic better?
 
 [PAGE 216]
-200                                            CHAPTER 6. VISUALIZING DATA
+200  CHAPTER 6. VISUALIZING DATA
 
  6-4. [3] Visit http://www.wtfviz.net. Find five laughably bad visualizations, and
-      explain why they are both bad and amusing.
+  explain why they are both bad and amusing.
 
 Creating Visualizations
  6-5. [5] Construct a revealing visualization of some aspect of your favorite data set,
-      using:
-       (a) A well-designed table.
-       (b) A dot and/or line plot.
-       (c) A scatter plot.
-       (d) A heatmap.
-       (e) A bar plot or pie chart.
-        (f) A histogram.
-       (g) A data map.
+  using:
+  (a) A well-designed table.
+  (b) A dot and/or line plot.
+  (c) A scatter plot.
+  (d) A heatmap.
+  (e) A bar plot or pie chart.
+  (f) A histogram.
+  (g) A data map.
  6-6. [5] Create ten different versions of line charts for a particular set of (x, y) points.
-      Which ones are best and which ones worst? Explain why.
+  Which ones are best and which ones worst? Explain why.
  6-7. [3] Construct scatter plots for sets of 10, 100, 1000, and 10,000 points. Experi-
-      ment with the point size to find the most revealing value for each data set.
+  ment with the point size to find the most revealing value for each data set.
  6-8. [5] Experiment with different color scales to construct scatter plots for a par-
-      ticular set of (x, y, z) points, where color is used to represent the z dimension.
-      Which color schemes work best? Which are the worst? Explain why.
+  icular set of (x, y, z) points, where color is used to represen  he z dimension.
+  Which color schemes work best? Which are the worst? Explain why.
 
 Implementation Projects
  6-9. [5] Build an interactive exploration widget for your favorite data set, using
-      appropriate libraries and tools. Start simple, but be as creative as you want to
-      be.
+  appropriate libraries and tools. Start simple, but be as creative as you wan  o
+  be.
 6-10. [5] Create a data video/movie, by recording/filming an interactive data explo-
-      ration. It should not be long, but how interesting/revealing can you make it?
+  ration. It should not be long, but how interesting/revealing can you make it?
 
 Interview Questions
 6-11. [3] Describe some good practices in data visualization?
 6-12. [5] Explain Tufte’s concept of chart junk.
 6-13. [8] How would you to determine whether the statistics published in an article
-      are either wrong or presented to support a biased view?
+  are either wrong or presented to support a biased view?
 
 Kaggle Challenges
 6-14. Analyze data from San Francisco Bay Area bike sharing.
-      https://www.kaggle.com/benhamner/sf-bay-area-bike-share
+  https://www.kaggle.com/benhamner/sf-bay-area-bike-share
 6-15. Predict whether West Nile virus is present in a given time and place.
-      https://www.kaggle.com/c/predict-west-nile-virus
-6-16. What type of crime is most likely at a given time and place?
-      https://www.kaggle.com/c/sf-crime
+  https://www.kaggle.com/c/predict-west-nile-virus
+6-16. Wha  ype of crime is most likely at a given time and place?
+  https://www.kaggle.com/c/sf-crime

@@ -1,366 +1,359 @@
 [PAGE 441]
-                                                                                429
+429
 
-[GBC16]     Ian Goodfellow, Yoshua Bengio, and Aaron Courville. Deep Learning.
-            MIT Press, 2016.
-[GFH13]     Frank R. Giordano, William P. Fox, and Steven B. Horton. A First
-            Course in Mathematical Modeling. Nelson Education, 2013.
-[Gle96]     James Gleick. A bug and a crash: sometimes a bug is more than a
-            nuisance. The New York Times Magazine, December 1, 1996.
-[GMP+ 09]   Jeremy Ginsberg, Matthew H Mohebbi, Rajan S Patel, Lynnette Bram-
-            mer, Mark S Smolinski, and Larry Brilliant. Detecting influenza epi-
-            demics using search engine query data. Nature, 457(7232):1012–1014,
-            2009.
-[Gol16]     David Goldenberg. The biggest dinosaur in history may never have ex-
-            isted. FiveThirtyEight, http://fivethirtyeight.com/features/the-biggest-
-            dinosaur-in-history-may-never-have-existed/, January 11, 2016.
-[Gru15]     Joel Grus. Data Science from Scratch: First principles with Python.
-            O’Reilly Media, Inc., 2015.
-[GSS07]     Namrata Godbole, Manja Srinivasaiah, and Steven Skiena. Large-scale
-            sentiment analysis for news and blogs. Int. Conf. Weblogs and Social
-            Media, 7:21, 2007.
-[HC88]      Diane F Halpern and Stanley Coren. Do right-handers live longer? Na-
-            ture, 333:213, 1988.
-[HC91]      Diane F Halpern and Stanley Coren. Handedness and life span. N Engl
-            J Med, 324(14):998–998, 1991.
-[HS10]      Yancheng Hong and Steven Skiena. The wisdom of bookies? sentiment
-            analysis vs. the NFL point spread. In Int. Conf. on Weblogs and Social
-            Media, 2010.
-[Huf10]     Darrell Huff. How to Lie with Statistics. WW Norton & Company, 2010.
-[Ind04]     Piotr Indyk. Nearest neighbors in high-dimensional spaces. In J. Good-
-            man and J. O’Rourke, editors, Handbook of Discrete and Computational
-            Geometry, pages 877–892. CRC Press, 2004.
-[Jam10]     Bill James. The New Bill James Historical Baseball Abstract. Simon and
-            Schuster, 2010.
-[JLSI99]    Vic Jennings, Bill Lloyd-Smith, and Duncan Ironmonger. Household
-            size and the Poisson distribution. J. Australian Population Association,
-            16:65–84, 1999.
-[Joa02]     Thorsten Joachims. Optimizing search engines using clickthrough data.
-            In Proceedings of the Eighth ACM SIGKDD International Conference on
-            Knowledge Discovery and Data Mining, pages 133–142. ACM, 2002.
-[Joh07]     Steven Johnson. The Ghost Map: The story of London’s most terrifying
-            epidemic – and how it changed science, cities, and the modern world.
-            Riverhead Books, 2007.
-[JWHT13]    Gareth James, Daniela Witten, Trevor Hastie, and Robert Tibshirani.
-            An Introduction to Statistical Learning. Springer-Verlag, sixth edition,
-            2013.
-[Kap12]     Karl M Kapp. The Gamification of Learning and Instruction: Game-
-            based methods and strategies for training and education. Wiley, 2012.
-
+[GBC16]  Ian Goodfellow, Yoshua Bengio, and Aaron Courville. Deep Learning.
+  MIT Press, 2016.
+[GFH13]  Frank R. Giordano, William P. Fox, and Steven B. Horton. A First
+  Course in Mathematical Modeling. Nelson Education, 2013.
+[Gle96]  James Gleick. A bug and a crash: sometimes a bug is more than a
+  nuisance. The New York Times Magazine, December 1, 1996.
+[GMP+ 09]  Jeremy Ginsberg, Matthew H Mohebbi, Rajan S Patel, Lynnette Bram-
+  mer, Mark S Smolinski, and Larry Brilliant. Detecting influenza epi-
+  demics using search engine query data. Nature, 457(7232):1012–1014,
+  2009.
+[Gol16]  David Goldenberg. The biggest dinosaur in history may never have ex-
+  isted. FiveThirtyEight, http://fivethirtyeight.com/features/the-biggest-
+  dinosaur-in-history-may-never-have-existed/, January 11, 2016.
+[Gru15]  Joel Grus. Data Science from Scratch: First principles with Python.
+  O’Reilly Media, Inc., 2015.
+[GSS07]  Namrata Godbole, Manja Srinivasaiah, and Steven Skiena. Large-scale
+  sentiment analysis for news and blogs. Int. Conf. Weblogs and Social
+  Media, 7:21, 2007.
+[HC88]  Diane F Halpern and Stanley Coren. Do right-handers live longer? Na-
+  ure, 333:213, 1988.
+[HC91]  Diane F Halpern and Stanley Coren. Handedness and life span. N Engl
+  J Med, 324(14):998–998, 1991.
+[HS10]  Yancheng Hong and Steven Skiena. The wisdom of bookies? sentiment
+  analysis vs. the NFL point spread. In Int. Conf. on Weblogs and Social
+  Media, 2010.
+[Huf10]  Darrell Huff. How to Lie with Statistics. WW Norton & Company, 2010.
+[Ind04]  Piotr Indyk. Nearest neighbors in high-dimensional spaces. In J. Good-
+  man and J. O’Rourke, editors, Handbook of Discrete and Computational
+  Geometry, pages 877–892. CRC Press, 2004.
+[Jam10]  Bill James. The New Bill James Historical Baseball Abstract. Simon and
+  Schuster, 2010.
+[JLSI99]  Vic Jennings, Bill Lloyd-Smith, and Duncan Ironmonger. Household
+  size and the Poisson distribution. J. Australian Population Association,
+  16:65–84, 1999.
+[Joa02]  Thorsten Joachims. Optimizing search engines using clickthrough data.
+  In Proceedings of the Eighth ACM SIGKDD International Conference on
+  Knowledge Discovery and Data Mining, pages 133–142. ACM, 2002.
+[Joh07]  Steven Johnson. The Ghost Map: The story of London’s mos  errifying
+  epidemic – and how it changed science, cities, and the modern world.
+  Riverhead Books, 2007.
+[JWHT13]  Gareth James, Daniela Witten, Trevor Hastie, and Robert Tibshirani.
+  An Introduction to Statistical Learning. Springer-Verlag, sixth edition,
+  2013.
+[Kap12]  Karl M Kapp. The Gamification of Learning and Instruction: Game-
+  based methods and strategies for training and education. Wiley, 2012.
 
 [PAGE 442]
-430                                           CHAPTER 14. BIBLIOGRAPHY
+430  CHAPTER 14. BIBLIOGRAPHY
 
 [KARPS15] Vivek Kulkarni, Rami Al-Rfou, Bryan Perozzi, and Steven Skiena. Sta-
-          tistically significant detection of linguistic change. In Proceedings of
-          the 24th International Conference on World Wide Web, pages 625–635.
-          ACM, 2015.
-[KCS08]      Aniket Kittur, Ed H Chi, and Bongwon Suh. Crowdsourcing user studies
-             with mechanical turk. In Proceedings of the SIGCHI Conference on
-             Human Factors in Computing Systems, pages 453–456. ACM, 2008.
-[KKK+ 10]    Slava Kisilevich, Milos Krstajic, Daniel Keim, Natalia Andrienko, and
-             Gennady Andrienko. Event-based analysis of people’s activities and be-
-             havior using flickr and panoramio geotagged photo collections. In 2010
-             14th International Conference Information Visualisation, pages 289–296.
-             IEEE, 2010.
-[Kle13]      Phillip Klein. Coding the Matrix: Linear Algebra through Computer
-             Science Applications. Newtonian Press, 2013.
-[KSG13]      Michal Kosinski, David Stillwell, and Thore Graepel. Private traits and
-             attributes are predictable from digital records of human behavior. Proc.
-             National Academy of Sciences, 110(15):5802–5805, 2013.
-[KTDS17]     Vivek Kulkarni, Yingtao Tian, Parth Dandiwala, and Steven Skiena.
-             Dating documents: A domain independent approach to predict year of
-             authorship. Submitted for publication, 2017.
-[Lei07]      David J. Leinweber. Stupid data miner tricks: overfitting the S&P 500.
-             The Journal of Investing, 16(1):15–22, 2007.
-[Lew04]      Michael Lewis. Moneyball: The art of winning an unfair game. WW
-             Norton & Company, 2004.
-[LG14]       Omer Levy and Yoav Goldberg. Neural word embedding as implicit ma-
-             trix factorization. In Advances in Neural Information Processing Sys-
-             tems, pages 2177–2185, 2014.
-[LKKV14]     David Lazer, Ryan Kennedy, Gary King, and Alessandro Vespignani.
-             The parable of Google flu: traps in big data analysis. Science,
-             343(6176):1203–1205, 2014.
-[LKS05]      Levon Lloyd, Dimitrios Kechagias, and Steven Skiena. Lydia: A system
-             for large-scale news analysis. In SPIRE, pages 161–166, 2005.
-[LLM15]      David Lay, Steven Lay, and Judi McDonald. Linear Algebra and its
-             Applications. Pearson, 5th edition, 2015.
-[LM12]       Amy Langville and Carl Meyer. Who’s #1? The Science of Rating and
-             Ranking. Princeton Univ. Press, 2012.
-[LRU14]      Jure Leskovec, Anand Rajaraman, and Jeffrey David Ullman. Mining of
-             Massive Datasets. Cambridge University Press, 2014.
-[Mal99]      Burton Gordon Malkiel. A Random Walk Down Wall Street: Including
-             a life-cycle guide to personal investing. WW Norton & Company, 1999.
-[MAV+ 11]    J. Michel, Y. Shen A. Aiden, A. Veres, M. Gray, Google Books Team,
-             J. Pickett, D. Hoiberg, D. Clancy, P. Norvig, J. Orwant, S. Pinker,
-             M. Nowak, and E. Aiden. Quantitative analysis of culture using millions
-             of digitized books. Science, 331:176–182, 2011.
-
+  istically significant detection of linguistic change. In Proceedings of
+  he 24th International Conference on World Wide Web, pages 625–635.
+  ACM, 2015.
+[KCS08]  Aniket Kittur, Ed H Chi, and Bongwon Suh. Crowdsourcing user studies
+  with mechanical turk. In Proceedings of the SIGCHI Conference on
+  Human Factors in Computing Systems, pages 453–456. ACM, 2008.
+[KKK+ 10]  Slava Kisilevich, Milos Krstajic, Daniel Keim, Natalia Andrienko, and
+  Gennady Andrienko. Event-based analysis of people’s activities and be-
+  havior using flickr and panoramio geotagged photo collections. In 2010
+  14th International Conference Information Visualisation, pages 289–296.
+  IEEE, 2010.
+[Kle13]  Phillip Klein. Coding the Matrix: Linear Algebra through Computer
+  Science Applications. Newtonian Press, 2013.
+[KSG13]  Michal Kosinski, David Stillwell, and Thore Graepel. Private traits and
+  attributes are predictable from digital records of human behavior. Proc.
+  National Academy of Sciences, 110(15):5802–5805, 2013.
+[KTDS17]  Vivek Kulkarni, Yingtao Tian, Parth Dandiwala, and Steven Skiena.
+  Dating documents: A domain independent approach to predict year of
+  authorship. Submitted for publication, 2017.
+[Lei07]  David J. Leinweber. Stupid data miner tricks: overfitting the S&P 500.
+  The Journal of Investing, 16(1):15–22, 2007.
+[Lew04]  Michael Lewis. Moneyball: The art of winning an unfair game. WW
+  Norton & Company, 2004.
+[LG14]  Omer Levy and Yoav Goldberg. Neural word embedding as implicit ma-
+  rix factorization. In Advances in Neural Information Processing Sys-
+  ems, pages 2177–2185, 2014.
+[LKKV14]  David Lazer, Ryan Kennedy, Gary King, and Alessandro Vespignani.
+  The parable of Google flu: traps in big data analysis. Science,
+  343(6176):1203–1205, 2014.
+[LKS05]  Levon Lloyd, Dimitrios Kechagias, and Steven Skiena. Lydia: A system
+  for large-scale news analysis. In SPIRE, pages 161–166, 2005.
+[LLM15]  David Lay, Steven Lay, and Judi McDonald. Linear Algebra and its
+  Applications. Pearson, 5th edition, 2015.
+[LM12]  Amy Langville and Carl Meyer. Who’s #1? The Science of Rating and
+  Ranking. Princeton Univ. Press, 2012.
+[LRU14]  Jure Leskovec, Anand Rajaraman, and Jeffrey David Ullman. Mining of
+  Massive Datasets. Cambridge University Press, 2014.
+[Mal99]  Burton Gordon Malkiel. A Random Walk Down Wall Street: Including
+  a life-cycle guide to personal investing. WW Norton & Company, 1999.
+[MAV+ 11]  J. Michel, Y. Shen A. Aiden, A. Veres, M. Gray, Google Books Team,
+  J. Pickett, D. Hoiberg, D. Clancy, P. Norvig, J. Orwant, S. Pinker,
+  M. Nowak, and E. Aiden. Quantitative analysis of culture using millions
+  of digitized books. Science, 331:176–182, 2011.
 
 [PAGE 443]
-                                                                                431
+431
 
-[MBL+ 06]   Andrew Mehler, Yunfan Bao, Xin Li, Yue Wang, and Steven Skiena.
-            Spatial Analysis of News Sources. In IEEE Trans. Vis. Comput. Graph.,
-            volume 12, pages 765–772, 2006.
-[MCCD13]    Tomas Mikolov, Kai Chen, Greg Corrado, and Jeffrey Dean. Effi-
-            cient estimation of word representations in vector space. arXiv preprint
-            arXiv:1301.3781, 2013.
-[McK12]     Wes McKinney. Python for Data Analysis: Data wrangling with Pandas,
-            NumPy, and IPython. O’Reilly Media, Inc., 2012.
-[McM04]     Chris McManus. Right Hand, Left Hand: The origins of asymmetry in
-            brains, bodies, atoms and cultures. Harvard University Press, 2004.
-[MCP+ 10]   Steffen Mueller, J Robert Coleman, Dimitris Papamichail, Charles B
-            Ward, Anjaruwee Nimnual, Bruce Futcher, Steven Skiena, and Eckard
-            Wimmer. Live attenuated influenza virus vaccines by computer-aided
-            rational design. Nature Biotechnology, 28(7):723–726, 2010.
-[MOR+ 88]   Bartlett W Mel, Stephen M Omohundro, Arch D Robison, Steven S
-            Skiena, Kurt H. Thearling, Luke T. Young, and Stephen Wolfram.
-            Tablet: personal computer of the year 2000. Communications of the
-            ACM, 31(6):638–648, 1988.
-[NYC15]     Anh Nguyen, Jason Yosinski, and Jeff Clune. Deep neural networks are
-            easily fooled: High confidence predictions for unrecognizable images. In
-            Computer Vision and Pattern Recognition (CVPR), 2015 IEEE Confer-
-            ence on, pages 427–436. IEEE, 2015.
-[O’N16]     Cathy O’Neil. Weapons of Math Destruction: How big data increases
-            inequality and threatens democracy. Crown Publishing Group, 2016.
-[O’R01]     Joseph O’Rourke. Computational Geometry in C. Cambridge University
-            Press, New York, 2nd edition, 2001.
-[Pad15]     Sydney Padua. The Thrilling Adventures of Lovelace and Babbage: The
-            (mostly) true story of the first computer. Penguin, 2015.
-[PaRS14]    Bryan Perozzi, Rami al Rfou, and Steven Skiena. Deepwalk: Online
-            learning of social representations. In Proceedings of the 20th ACM
-            SIGKDD International Conference on Knowledge Discovery and Data
-            Mining, pages 701–710. ACM, 2014.
-[PFTV07]    William Press, Brian Flannery, Saul Teukolsky, and William T. Vetter-
-            ling. Numerical Recipes: The art of scientific computing. Cambridge
-            University Press, 3rd edition, 2007.
-[PSM14]     Jeffrey Pennington, Richard Socher, and Christopher D. Manning.
-            Glove: Global vectors for word representation. In Empirical Methods
-            in Natural Language Processing (EMNLP), pages 1532–1543, 2014.
-[RD01]      Ed Reingold and Nachum Dershowitz. Calendrical Calculations: The
-            Millennium Edition. Cambridge University Press, New York, 2001.
-[RLOW15]    Sandy Ryza, Uri Laserson, Sean Owen, and Josh Wills. Advanced An-
-            alytics with Spark: Patterns for Learning from Data at Scale. O’Reilly
-            Media, Inc., 2015.
-[Sam05]     H. Samet. Multidimensional spatial data structures. In D. Mehta and
-            S. Sahni, editors, Handbook of Data Structures and Applications, pages
-            16:1–16:29. Chapman and Hall/CRC, 2005.
-
+[MBL+ 06]  Andrew Mehler, Yunfan Bao, Xin Li, Yue Wang, and Steven Skiena.
+  Spatial Analysis of News Sources. In IEEE Trans. Vis. Comput. Graph.,
+  volume 12, pages 765–772, 2006.
+[MCCD13]  Tomas Mikolov, Kai Chen, Greg Corrado, and Jeffrey Dean. Effi-
+  cient estimation of word representations in vector space. arXiv preprint
+  arXiv:1301.3781, 2013.
+[McK12]  Wes McKinney. Python for Data Analysis: Data wrangling with Pandas,
+  NumPy, and IPython. O’Reilly Media, Inc., 2012.
+[McM04]  Chris McManus. Right Hand, Left Hand: The origins of asymmetry in
+  brains, bodies, atoms and cultures. Harvard University Press, 2004.
+[MCP+ 10]  Steffen Mueller, J Robert Coleman, Dimitris Papamichail, Charles B
+  Ward, Anjaruwee Nimnual, Bruce Futcher, Steven Skiena, and Eckard
+  Wimmer. Live attenuated influenza virus vaccines by computer-aided
+  rational design. Nature Biotechnology, 28(7):723–726, 2010.
+[MOR+ 88]  Bartle  W Mel, Stephen M Omohundro, Arch D Robison, Steven S
+  Skiena, Kurt H. Thearling, Luke T. Young, and Stephen Wolfram.
+  Tablet: personal computer of the year 2000. Communications of the
+  ACM, 31(6):638–648, 1988.
+[NYC15]  Anh Nguyen, Jason Yosinski, and Jeff Clune. Deep neural networks are
+  easily fooled: High confidence predictions for unrecognizable images. In
+  Computer Vision and Pattern Recognition (CVPR), 2015 IEEE Confer-
+  ence on, pages 427–436. IEEE, 2015.
+[O’N16]  Cathy O’Neil. Weapons of Math Destruction: How big data increases
+  inequality and threatens democracy. Crown Publishing Group, 2016.
+[O’R01]  Joseph O’Rourke. Computational Geometry in C. Cambridge University
+  Press, New York, 2nd edition, 2001.
+[Pad15]  Sydney Padua. The Thrilling Adventures of Lovelace and Babbage: The
+  (mostly) true story of the first computer. Penguin, 2015.
+[PaRS14]  Bryan Perozzi, Rami al Rfou, and Steven Skiena. Deepwalk: Online
+  learning of social representations. In Proceedings of the 20th ACM
+  SIGKDD International Conference on Knowledge Discovery and Data
+  Mining, pages 701–710. ACM, 2014.
+[PFTV07]  William Press, Brian Flannery, Saul Teukolsky, and William T. Vetter-
+  ling. Numerical Recipes: The art of scientific computing. Cambridge
+  University Press, 3rd edition, 2007.
+[PSM14]  Jeffrey Pennington, Richard Socher, and Christopher D. Manning.
+  Glove: Global vectors for word representation. In Empirical Methods
+  in Natural Language Processing (EMNLP), pages 1532–1543, 2014.
+[RD01]  Ed Reingold and Nachum Dershowitz. Calendrical Calculations: The
+  Millennium Edition. Cambridge University Press, New York, 2001.
+[RLOW15]  Sandy Ryza, Uri Laserson, Sean Owen, and Josh Wills. Advanced An-
+  alytics with Spark: Patterns for Learning from Data at Scale. O’Reilly
+  Media, Inc., 2015.
+[Sam05]  H. Samet. Multidimensional spatial data structures. In D. Mehta and
+  S. Sahni, editors, Handbook of Data Structures and Applications, pages
+  16:1–16:29. Chapman and Hall/CRC, 2005.
 
 [PAGE 444]
-432                                           CHAPTER 14. BIBLIOGRAPHY
+432  CHAPTER 14. BIBLIOGRAPHY
 
-[Sam06]     Hanan Samet. Foundations of Multidimensional and Metric Data Struc-
-            tures. Morgan Kaufmann, 2006.
-[SAMS97]    George N Sazaklis, Esther M Arkin, Joseph SB Mitchell, and Steven S
-            Skiena. Geometric decision trees for optical character recognition. In
-            Proceedings of the 13th Annual Symposium on Computational Geometry,
-            pages 394–396. ACM, 1997.
-[SF12]      Gail M. Sullivan and Richard Feinn. Using effect size: or why the p value
-            is not enough. J. Graduate Medical Education, 4:279282, 2012.
-[Sil12]     Nate Silver. The Signal and the Noise: Why so many predictions fail-but
-            some don’t. Penguin, 2012.
-[Ski01]     S. Skiena. Calculated Bets: Computers, Gambling, and Mathematical
-            Modeling to Win. Cambridge University Press, New York, 2001.
-[Ski08]     S. Skiena. The Algorithm Design Manual. Springer-Verlag, London,
-            second edition, 2008.
-[Ski12]     Steven Skiena. Redesigning viral genomes. Computer, 45(3):0047–53,
-            2012.
-[SMB+ 99]   Arthur G Stephenson, Daniel R Mulville, Frank H Bauer, Greg A Duke-
-            man, Peter Norvig, Lia S LaPiana, Peter J Rutledge, David Folta, and
-            Robert Sackheim. Mars climate orbiter mishap investigation board phase
-            i report. NASA, Washington, DC, page 44, 1999.
-[SRS+ 14]   Paolo Santi, Giovanni Resta, Michael Szell, Stanislav Sobolevsky,
-            Steven H Strogatz, and Carlo Ratti. Quantifying the benefits of ve-
-            hicle pooling with shareability networks. Proceedings of the National
-            Academy of Sciences, 111(37):13290–13294, 2014.
-[SS15]      Oleksii Starov and Steven Skiena. GIS technology supports taxi tip
-            prediction. Esri Map Book, 2014 User Conference, July 14-17, San Diego,
-            2015.
-[Str11]     Gilbert Strang. Introduction to Linear Algebra. Wellesley-Cambridge
-            Press, 2011.
-[Sur05]     James Surowiecki. The wisdom of crowds. Anchor, 2005.
-[SW13]      Steven S. Skiena and Charles B. Ward. Who’s Bigger?: Where Historical
-            Figures Really Rank. Cambridge University Press, 2013.
-[Tij12]     Henk Tijms. Understanding Probability. Cambridge University Press,
-            2012.
-[Tuc88]     Alan Tucker. A Unified Introduction to Linear Algebra: Models, methods,
-            and theory. Macmillan, 1988.
-[Tuf83]     Edward R Tufte. The Visual Display of Quantitative Information.
-            Graphics Press, Cheshire, CT, 1983.
-[Tuf90]     Edward R Tufte. Envisioning Information. Graphics Press, Cheshire,
-            CT, 1990.
-[Tuf97]     Edward R Tufte. Visual Explanations. Graphics Press, Cheshire, CT,
-            1997.
+[Sam06]  Hanan Samet. Foundations of Multidimensional and Metric Data Struc-
+  ures. Morgan Kaufmann, 2006.
+[SAMS97]  George N Sazaklis, Esther M Arkin, Joseph SB Mitchell, and Steven S
+  Skiena. Geometric decision trees for optical character recognition. In
+  Proceedings of the 13th Annual Symposium on Computational Geometry,
+  pages 394–396. ACM, 1997.
+[SF12]  Gail M. Sullivan and Richard Feinn. Using effect size: or why the p value
+  is not enough. J. Graduate Medical Education, 4:279282, 2012.
+[Sil12]  Nate Silver. The Signal and the Noise: Why so many predictions fail-but
+  some don’t. Penguin, 2012.
+[Ski01]  S. Skiena. Calculated Bets: Computers, Gambling, and Mathematical
+  Modeling to Win. Cambridge University Press, New York, 2001.
+[Ski08]  S. Skiena. The Algorithm Design Manual. Springer-Verlag, London,
+  second edition, 2008.
+[Ski12]  Steven Skiena. Redesigning viral genomes. Computer, 45(3):0047–53,
+  2012.
+[SMB+ 99]  Arthur G Stephenson, Daniel R Mulville, Frank H Bauer, Greg A Duke-
+  man, Peter Norvig, Lia S LaPiana, Peter J Rutledge, David Folta, and
+  Robert Sackheim. Mars climate orbiter mishap investigation board phase
+  i report. NASA, Washington, DC, page 44, 1999.
+[SRS+ 14]  Paolo Santi, Giovanni Resta, Michael Szell, Stanislav Sobolevsky,
+  Steven H Strogatz, and Carlo Ratti. Quantifying the benefits of ve-
+  hicle pooling with shareability networks. Proceedings of the National
+  Academy of Sciences, 111(37):13290–13294, 2014.
+[SS15]  Oleksii Starov and Steven Skiena. GIS technology supports taxi tip
+  prediction. Esri Map Book, 2014 User Conference, July 14-17, San Diego,
+  2015.
+[Str11]  Gilbert Strang. Introduction to Linear Algebra. Wellesley-Cambridge
+  Press, 2011.
+[Sur05]  James Surowiecki. The wisdom of crowds. Anchor, 2005.
+[SW13]  Steven S. Skiena and Charles B. Ward. Who’s Bigger?: Where Historical
+  Figures Really Rank. Cambridge University Press, 2013.
+[Tij12]  Henk Tijms. Understanding Probability. Cambridge University Press,
+  2012.
+[Tuc88]  Alan Tucker. A Unified Introduction to Linear Algebra: Models, methods,
+  and theory. Macmillan, 1988.
+[Tuf83]  Edward R Tufte. The Visual Display of Quantitative Information.
+  Graphics Press, Cheshire, CT, 1983.
+[Tuf90]  Edward R Tufte. Envisioning Information. Graphics Press, Cheshire,
+  CT, 1990.
+[Tuf97]  Edward R Tufte. Visual Explanations. Graphics Press, Cheshire, CT,
+  1997.
 [VAMM+ 08] Luis Von Ahn, Benjamin Maurer, Colin McMillen, David Abraham, and
-           Manuel Blum. recaptcha: Human-based character recognition via web
-           security measures. Science, 321(5895):1465–1468, 2008.
-
+  Manuel Blum. recaptcha: Human-based character recognition via web
+  security measures. Science, 321(5895):1465–1468, 2008.
 
 [PAGE 445]
-                                                                              433
+433
 
-[Vig15]   Tyler Vigen. Spurious Correlations. Hatchette Books, 2015.
-[Wat16]   Thayer Watkins.         Arrow’s impossibility theorem for ag-
-          gregating   individual    preferences   into   social preferences.
-          http://www.sjsu.edu/faculty/watkins/arrow.htm, 2016.
-[Wea82]   Warren Weaver. Lady Luck. Dover Publications, 1982.
-[Wei05]   Sanford Weisberg. Applied linear regression, volume 528. Wiley, 2005.
-[Wes00]   Doug West. Introduction to Graph Theory. Prentice-Hall, Englewood
-          Cliffs NJ, second edition, 2000.
-[Whe13]   Charles Wheelan. Naked Statistics: Stripping the dread from the data.
-          WW Norton & Company, 2013.
-[ZS09]    Wenbin Zhang and Steven Skiena. Improving movie gross prediction
-          through news analysis. In Proceedings of the 2009 IEEE/WIC/ACM
-          International Joint Conference on Web Intelligence and Intelligent Agent
-          Technology-Volume 01, pages 301–304. IEEE Computer Society, 2009.
-[ZS10]    Wenbin Zhang and Steven Skiena. Trading strategies to exploit blog and
-          news sentiment. In Proc. Int. Conf. Weblogs and Social Media (ICWSM),
-          2010.
-
+[Vig15]  Tyler Vigen. Spurious Correlations. Hatchette Books, 2015.
+[Wat16]  Thayer Watkins.  Arrow’s impossibility theorem for ag-
+  gregating  individual  preferences  into  social preferences.
+  http://www.sjsu.edu/faculty/watkins/arrow.htm, 2016.
+[Wea82]  Warren Weaver. Lady Luck. Dover Publications, 1982.
+[Wei05]  Sanford Weisberg. Applied linear regression, volume 528. Wiley, 2005.
+[Wes00]  Doug West. Introduction to Graph Theory. Prentice-Hall, Englewood
+  Cliffs NJ, second edition, 2000.
+[Whe13]  Charles Wheelan. Naked Statistics: Stripping the dread from the data.
+  WW Norton & Company, 2013.
+[ZS09]  Wenbin Zhang and Steven Skiena. Improving movie gross prediction
+  hrough news analysis. In Proceedings of the 2009 IEEE/WIC/ACM
+  International Joint Conference on Web Intelligence and Intelligent Agent
+  Technology-Volume 01, pages 301–304. IEEE Computer Society, 2009.
+[ZS10]  Wenbin Zhang and Steven Skiena. Trading strategies to exploit blog and
+  news sentiment. In Proc. Int. Conf. Weblogs and Social Media (ICWSM),
+  2010.
 
 [PAGE 446]
 Index
 
-A/B testing, 86                                     average link, 340
+A/B testing, 86  average link, 340
 Aaron Schwartz case, 68
-AB testing, 137                                     Babbage, Charles, 57, 90
-academic data, 66                                   backpropagation, 382
-accuracy, 215, 228                                  Bacon, Kevin, 9
-activation function, 380                            bag of words, 14
-AdaBoost, 364                                       bagging, 362
-add-one discounting, 357                            balanced training classes, 295
-agglomerative cluster trees, 338                    bar charts, 179
-aggregation mechanisms, 83                               best practices, 181
-Akaike information criterion, 289,                       stacked, 181
-          335                                       Barzun, Jacques, 5
-algorithm analysis, 397                             baseball encyclopedia, 5
-Amazon Turk, 67, 84                                 baseline models, 210
-     tasks assigned, 85                                  for classification, 210
-     Turkers, 84                                         for value prediction, 212
-American basketball players, 97                     Bayes’ theorem, 150, 205, 299
-analogies, 312                                      Baysian information criteria, 289
-anchoring, 82                                       bell-shaped, 123, 141
-angular distance, 310                                    distribution, 101
-Anscombe’s Quartet, 159                             bias, 202, 417
-AOL, 64                                                  lexicographic, 405
-API, 65                                                  numerical, 405
-Apple iPhone sales, 34                                   temporal, 405
-application program interfaces, 65                  bias–variance trade-off, 202
-area under the ROC curve, 219                       big data, 391
-Aristotle, 326, 327                                      algorithms, 397
-Arrow’s impossibility theorem, 84,                       bad data, 392
-          114                                            statistics, 392
-artifacts, 69                                       big data engineer, 4
-Ascombe quartet, 272                                big oh analysis, 397
-asking interesting questions, 4                     binary relations, 320
-associativity, 244                                  binary search, 398
-autocorrelation, 46                                 binomial distribution, 123
+AB testing, 137  Babbage, Charles, 57, 90
+academic data, 66  backpropagation, 382
+accuracy, 215, 228  Bacon, Kevin, 9
+activation function, 380  bag of words, 14
+AdaBoost, 364  bagging, 362
+add-one discounting, 357  balanced training classes, 295
+agglomerative cluster trees, 338  bar charts, 179
+aggregation mechanisms, 83  best practices, 181
+Akaike information criterion, 289,  stacked, 181
+  335  Barzun, Jacques, 5
+algorithm analysis, 397  baseball encyclopedia, 5
+Amazon Turk, 67, 84  baseline models, 210
+  asks assigned, 85  for classification, 210
+  Turkers, 84  for value prediction, 212
+American basketball players, 97  Bayes’ theorem, 150, 205, 299
+analogies, 312  Baysian information criteria, 289
+anchoring, 82  bell-shaped, 123, 141
+angular distance, 310  distribution, 101
+Anscombe’s Quartet, 159  bias, 202, 417
+AOL, 64  lexicographic, 405
+API, 65  numerical, 405
+Apple iPhone sales, 34  emporal, 405
+application program interfaces, 65  bias–variance trade-off, 202
+area under the ROC curve, 219  big data, 391
+Aristotle, 326, 327  algorithms, 397
+Arrow’s impossibility theorem, 84,  bad data, 392
+  114  statistics, 392
+artifacts, 69  big data engineer, 4
+Ascombe quartet, 272  big oh analysis, 397
+asking interesting questions, 4  binary relations, 320
+associativity, 244  binary search, 398
+autocorrelation, 46  binomial distribution, 123
 
-                                             435
+  435
 © The Author(s) 2017
 S.S. Skiena, The Data Science Design Manual,
 Texts in Computer Science, https://doi.org/10.1007/978-3-319-55444-0
 
-
 [PAGE 447]
-436                                                                INDEX
+436  INDEX
 
-bioinformatician, 50                        evaluating, 213
-Blumenstock, Josh, 27                       one-vs.-all, 298
-Body Mass Index, 96, 177                    perfect, 218
-Bonferroni correction, 141             Clinton, Bill, 326
-boosting, 363, 364                     Clinton, Bill], 326
-     algorithms, 364                   closest pair of points, 398
-bootstrapping, 374                     cloud computing services, 410
-Borda’s method, 108                    cluster
-box plots, 175                              conductance, 343
-Box, George, 201                            distance, 337
-box-and-whisker plots, 176             clustering, 327, 373
-bubble plots, 179                           agglomerative, 336
-bupkis, 391                                 applications, 328
-Bush, George W., 326                        biological, 337
-                                            cut-based, 341
-C–language, 59                              k-means, 330
-cache memory, 401                           single link, 339
-canonical representation, 400               visualization of, 337
-canonization, 400                      clusters
-CAPTCHAs, 89                                number of, 333
-Carroll, Lewis, 423                         organization of, 337
-cartograms, 189                        Clyde, 111, 112
-Center for Disease Control, 204        coefficient vector, 270
-center of mass, 332                    Cohen’s d, 136
-centrality measures, 34                collaborative filtering, 9
-centroids, 331                         communication, 408, 416
-character code unification, 74         commutativity, 243
-characteristic equation, 256           company data, 64
-characterizing distributions, 39       computer scientist, 2
-chart types, 170                       conditional probability, 30, 31
-     bar charts, 179                   Condorcet jury theorem, 84
-     data maps, 187                    confusion matrix, 214, 220
-     dot and line plots, 174           connected components, 324
-     histograms, 183                   contingency table, 214
-     pie charts, 179                   convex, 280
-     scatter plots, 177                convex hull, 368
-     tabular data, 170                 coordination, 408
-cicada, 46                             correlation
-classification, 16, 210, 289                analysis, 40
-     binary, 290, 314                       interpretation, 43
-     multi-class, 297                       significance, 45
-     regression, 290                   correlation and causation, 45, 135
-classification and regression trees,   cosine similarity, 309
-           357                         cross validation, 227
-classifiers                                 advantages, 227
-     balanced, 217                     CrowdFlower, 67, 84, 86
-
+bioinformatician, 50  evaluating, 213
+Blumenstock, Josh, 27  one-vs.-all, 298
+Body Mass Index, 96, 177  perfect, 218
+Bonferroni correction, 141  Clinton, Bill, 326
+boosting, 363, 364  Clinton, Bill], 326
+  algorithms, 364  closest pair of points, 398
+bootstrapping, 374  cloud computing services, 410
+Borda’s method, 108  cluster
+box plots, 175  conductance, 343
+Box, George, 201  distance, 337
+box-and-whisker plots, 176  clustering, 327, 373
+bubble plots, 179  agglomerative, 336
+bupkis, 391  applications, 328
+Bush, George W., 326  biological, 337
+  cut-based, 341
+C–language, 59  k-means, 330
+cache memory, 401  single link, 339
+canonical representation, 400  visualization of, 337
+canonization, 400  clusters
+CAPTCHAs, 89  number of, 333
+Carroll, Lewis, 423  organization of, 337
+cartograms, 189  Clyde, 111, 112
+Center for Disease Control, 204  coefficient vector, 270
+center of mass, 332  Cohen’s d, 136
+centrality measures, 34  collaborative filtering, 9
+centroids, 331  communication, 408, 416
+character code unification, 74  commutativity, 243
+characteristic equation, 256  company data, 64
+characterizing distributions, 39  computer scientist, 2
+char  ypes, 170  conditional probability, 30, 31
+  bar charts, 179  Condorcet jury theorem, 84
+  data maps, 187  confusion matrix, 214, 220
+  dot and line plots, 174  connected components, 324
+  histograms, 183  contingency table, 214
+  pie charts, 179  convex, 280
+  scatter plots, 177  convex hull, 368
+  abular data, 170  coordination, 408
+cicada, 46  correlation
+classification, 16, 210, 289  analysis, 40
+  binary, 290, 314  interpretation, 43
+  multi-class, 297  significance, 45
+  regression, 290  correlation and causation, 45, 135
+classification and regression trees,  cosine similarity, 309
+  357  cross validation, 227
+classifiers  advantages, 227
+  balanced, 217  CrowdFlower, 67, 84, 86
 
 [PAGE 448]
-INDEX                                                                  437
+INDEX  437
 
-crowdsourcing, 67, 80                  data sources, 64
-     bad uses, 87                      data visualization, 155
-crowdsourcing services, 84             data-driven, 156
-cryptographic hashing, 400                  models, 207
-CSV files, 62                          de Méré, Chevalier, 29
-cumulative density function, 33,       decision boundaries, 291
-         132, 186                      decision tree classifiers, 299, 357
-currency conversion, 75                decision trees, 357
-cut, 343                                    advantages, 358
-                                            construction, 359
-damping factor, 325                         ensembles of, 362
-Darwin, Charles, 81                    deep learning, 202, 352, 377
-data, 237, 391                              models, 209
-    quantitative vs. categorical, 15        network, 378
-    big vs. little, 15                 DeepWalk, 385
-    cleaning, 69                       degree of vertex, 325
-    collecting, 64                     depth, 378
-    compatibility, 72                  derivative, 281
-    errors, 69                              partial, 282
-    for evaluation, 225                     second, 281
-    for testing, 225                   descriptive statistics, 34
-    for training, 225                  deterministic sampling algorithms,
-    logging, 68                                   404
-    properties, 14                     developing scoring systems, 99
-    scraping, 67                       dictionary maintenance, 399
-    structured, 14                     DiMaggio, 148
-    types, 14                          dimension reduction, 277, 376
-    unstructured, 14                   dimensional egalitarianism, 308
-    visualizing, 155                   dimensions, 384
-data analysis, 404                     dinosaur vertebra, 78
-data centrism, 2                       directed acyclic graph, 110
-data cleaning, 376                     directed graph, 321
-data errors, 417                       discounting, 209, 356
-data formats, 61                       disk storage, 401
-data hygiene                           distance methods, 303
-    evaluation, 225                    distance metrics, 304
-data munging, 57                            Lk , 305
-data parallelism, 409                       euclidean, 305
-data partition, 404                         manhattan distance, 305
-data processing, 10                         maximum component, 305
-data reduction, 329                    distances, 319
-data science, 1                             measuring, 303
-    languages, 57                      distributed file system, 396
-    models, 210                        distributed processing, 407
-data science television, 17            divide and conquer, 411
-data scientist, 2                      DNA sequences, 402
+crowdsourcing, 67, 80  data sources, 64
+  bad uses, 87  data visualization, 155
+crowdsourcing services, 84  data-driven, 156
+cryptographic hashing, 400  models, 207
+CSV files, 62  de Méré, Chevalier, 29
+cumulative density function, 33,  decision boundaries, 291
+  132, 186  decision tree classifiers, 299, 357
+currency conversion, 75  decision trees, 357
+cut, 343  advantages, 358
+  construction, 359
+damping factor, 325  ensembles of, 362
+Darwin, Charles, 81  deep learning, 202, 352, 377
+data, 237, 391  models, 209
+  quantitative vs. categorical, 15  network, 378
+  big vs. little, 15  DeepWalk, 385
+  cleaning, 69  degree of vertex, 325
+  collecting, 64  depth, 378
+  compatibility, 72  derivative, 281
+  errors, 69  partial, 282
+  for evaluation, 225  second, 281
+  for testing, 225  descriptive statistics, 34
+  for training, 225  deterministic sampling algorithms,
+  logging, 68  404
+  properties, 14  developing scoring systems, 99
+  scraping, 67  dictionary maintenance, 399
+  structured, 14  DiMaggio, 148
+  ypes, 14  dimension reduction, 277, 376
+  unstructured, 14  dimensional egalitarianism, 308
+  visualizing, 155  dimensions, 384
+data analysis, 404  dinosaur vertebra, 78
+data centrism, 2  directed acyclic graph, 110
+data cleaning, 376  directed graph, 321
+data errors, 417  discounting, 209, 356
+data formats, 61  disk storage, 401
+data hygiene  distance methods, 303
+  evaluation, 225  distance metrics, 304
+data munging, 57  Lk , 305
+data parallelism, 409  euclidean, 305
+data partition, 404  manhattan distance, 305
+data processing, 10  maximum component, 305
+data reduction, 329  distances, 319
+data science, 1  measuring, 303
+  languages, 57  distributed file system, 396
+  models, 210  distributed processing, 407
+data science television, 17  divide and conquer, 411
+data scientist, 2  DNA sequences, 402

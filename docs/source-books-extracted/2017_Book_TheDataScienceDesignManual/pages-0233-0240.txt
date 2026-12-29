@@ -1,58 +1,57 @@
 [PAGE 233]
-7.4. EVALUATING MODELS                                                           217
+7.4. EVALUATING MODELS  217
 
 tionate large effect. Achieving a high F-score requires both high recall and high
 precision. None of our baseline classifiers manage a decent F-score despite high
 accuracy and recall values, because their precision is too low.
-    The F-score and related evaluation metrics were developed to evaluate mean-
+  The F-score and related evaluation metrics were developed to evaluate mean-
 ingful classifiers, not monkeys or sharps. To gain insight in how to interpret
 them, let’s consider a class of magically balanced classifiers, which somehow
 show equal accuracy on both positive and negative instances. This isn’t usually
 the case, but classifiers selected to achieve high F-scores must balance precision
 and recall statistics, which means they must show decent performance on both
 positive and negative instances.
-    Figure 7.5 summarizes the performance of both baseline and balanced classi-
+  Figure 7.5 summarizes the performance of both baseline and balanced classi-
 fiers on our cancer detection problem, benchmarked on all four of our evaluation
 metrics. The take away lessons are:
-   • Accuracy is a misleading statistic when the class sizes are substantially
-     different: A baseline classifier mindlessly answering “no” for every in-
-     stance achieved an accuracy of 95% on the cancer problem, better even
-     than a balanced classifier that got 94% right on each class.
-   • Recall equals accuracy if and only if the classifiers are balanced: Good
-     things happen when the accuracy for recognizing both classes is the same.
-     This doesn’t happen automatically during training, when the class sizes
-     are different. Indeed, this is one reason why it is generally a good practice
-     to have an equal number of positive and negative examples in your training
-     set.
-   • High precision is very hard to achieve in unbalanced class sizes: Even a
-     balanced classifier that gets 99% accuracy on both positive and negative
-     examples cannot achieve a precision above 84% on the cancer problem.
-     This is because there are twenty times more negative instances than pos-
-     itive ones. The false positives from misclassifying the larger class at a 1%
-     rate remains substantial against the background of 5% true positives.
-   • F-score does the best job of any single statistic, but all four work together to
-     describe the performance of a classifier: Is the precision of your classifier
-     greater than its recall? Then it is labeling too few instances as positives,
-     and so perhaps you can tune it better. Is the recall higher than the
-     precision? Maybe we can improve the F-score by being less aggressive in
-     calling positives. Is the accuracy far from the recall? Then our classifier
-     isn’t very balanced. So check which side is doing worse, and how we might
-     be able to fix it.
-    A useful trick to increase the precision of a model at the expense of recall
-is to give it the power to say “I don’t know.” Classifiers typically do better on
+  • Accuracy is a misleading statistic when the class sizes are substantially
+  different: A baseline classifier mindlessly answering “no” for every in-
+  stance achieved an accuracy of 95% on the cancer problem, better even
+  han a balanced classifier that got 94% right on each class.
+  • Recall equals accuracy if and only if the classifiers are balanced: Good
+  hings happen when the accuracy for recognizing both classes is the same.
+  This doesn’t happen automatically during training, when the class sizes
+  are different. Indeed, this is one reason why it is generally a good practice
+  o have an equal number of positive and negative examples in your training
+  set.
+  • High precision is very hard to achieve in unbalanced class sizes: Even a
+  balanced classifier that gets 99% accuracy on both positive and negative
+  examples cannot achieve a precision above 84% on the cancer problem.
+  This is because there are twenty times more negative instances than pos-
+  itive ones. The false positives from misclassifying the larger class at a 1%
+  rate remains substantial agains  he background of 5% true positives.
+  • F-score does the best job of any single statistic, but all four work together to
+  describe the performance of a classifier: Is the precision of your classifier
+  greater than its recall? Then it is labeling too few instances as positives,
+  and so perhaps you can tune it better. Is the recall higher than the
+  precision? Maybe we can improve the F-score by being less aggressive in
+  calling positives. Is the accuracy far from the recall? Then our classifier
+  isn’t very balanced. So check which side is doing worse, and how we might
+  be able to fix it.
+  A useful trick to increase the precision of a model a  he expense of recall
+is to give i  he power to say “I don’t know.” Classifiers typically do better on
 easy cases than hard ones, with the difficulty defined by how far the example is
 from being assigned the alternate label.
-    Defining a notion of confidence that your proposed classification is correct is
+  Defining a notion of confidence that your proposed classification is correct is
 the key to when you should pass on a question. Only venture a guess when your
 
-
 [PAGE 234]
-218                                CHAPTER 7. MATHEMATICAL MODELS
+218  CHAPTER 7. MATHEMATICAL MODELS
 
 
 
 
-Figure 7.6: The ROC curve helps us select the best threshold to use in a clas-
+Figure 7.6: The ROC curve helps us selec  he bes  hreshold to use in a clas-
 sifier, by displaying the trade-off between true positives and false positive at
 every possible setting. The monkey ROCs the main diagonal here.
 
@@ -60,116 +59,114 @@ every possible setting. The monkey ROCs the main diagonal here.
 confidence is above a given threshold. Patients whose test scores are near the
 boundary would generally prefer a diagnosis of “borderline result” to “you’ve
 got cancer,” particularly if the classifier is not really confident in its decision.
-   Our precision and recall statistics must be reconsidered to properly accom-
+  Our precision and recall statistics must be reconsidered to properly accom-
 modate the new indeterminate class. There is no need to change the precision
-formula: we evaluate only on the instances we call positive. But the denom-
+formula: we evaluate only on the instances we call positive. Bu  he denom-
 inator for recall must explicitly account for all elements we refused to label.
 Assuming we are accurate in our confidence measures, precision will increase at
 the expense of recall.
 
 
-7.4.2     Receiver-Operator Characteristic (ROC) Curves
+7.4.2  Receiver-Operator Characteristic (ROC) Curves
 Many classifiers come with natural knobs that you can tweak to alter the trade-
 off between precision and recall. For example, consider systems which compute
 a numerical score reflecting “in classness,” perhaps by assessing how much the
 given test sample looks like cancer. Certain samples will score more positively
 than others. But where do we draw the line between positive and negative?
-    If our “in classness” score is accurate, then it should generally be higher for
+  If our “in classness” score is accurate, then it should generally be higher for
 positive items than negative ones. The positive examples will define a different
 score distribution than the negative instances, as shown in Figure 7.6 (left).
 It would be great if these distributions were completely disjoint, because then
-there would be a score threshold t such that all instances with scores ≥ t are
-positive and all < t are negative. This would define a perfect classifier.
-    But it is more likely that the two distributions will overlap, to at least some
-degree, turning the problem of identifying the best threshold into a judgment
+there would be a score threshold  such that all instances with scores ≥  are
+positive and all <  are negative. This would define a perfect classifier.
+  But it is more likely tha  he two distributions will overlap, to at least some
+degree, turning the problem of identifying the bes  hreshold into a judgment
 call based on our relative distaste towards false positives and false negatives.
-    The Receiver Operating Characteristic (ROC) curve provides a visual repre-
+  The Receiver Operating Characteristic (ROC) curve provides a visual repre-
 sentation of our complete space of options in putting together a classifier. Each
 
-
 [PAGE 235]
-7.4. EVALUATING MODELS                                                                 219
+7.4. EVALUATING MODELS  219
 
 point on this curve represents a particular classifier threshold, defined by its
 false positive and false negative rates.2 These rates are in turn defined by the
 count of errors divided by the total number of positives in the evaluation data,
 and perhaps multiplied by one hundred to turn into percentages.
-    Consider what happens as we sweep our threshold from left to right over
+  Consider what happens as we sweep our threshold from lef  o right over
 these distributions. Every time we pass over another example, we either increase
 the number of true positives (if this example was positive) or false positives (if
-this example was in fact a negative). At the very left, we achieve true/false
-positive rates of 0%, since the classifier labeled nothing as positive at that cutoff.
+this example was in fact a negative). A  he very left, we achieve true/false
+positive rates of 0%, since the classifier labeled nothing as positive a  hat cutoff.
 Moving as far to the right as possible, all examples will be labeled positively, and
 hence both rates become 100%. Each threshold in between defines a possible
 classifier, and the sweep defines a staircase curve in true/false positive rate space
 taking us from (0%,0%) to (100%,100%).
-    Suppose the score function was defined by a monkey, i.e. an arbitrary ran-
+  Suppose the score function was defined by a monkey, i.e. an arbitrary ran-
 dom value for each instance. Then as we sweep our threshold to the right, the
 label of the next example should be positive or negative with equal probability.
 Thus we are equally likely to increase our true positive rate as false, and the
 ROC curve should cruise along the main diagonal.
-    Doing better than the monkey implies an ROC curve that lies above the
+  Doing better than the monkey implies an ROC curve that lies above the
 diagonal. The best possible ROC curve shoots up immediately from (0%,0%)
 to (0%,100%), meaning it encounters all positive instances before any negative
-ones. It then steps to the right with each negative example, until it finally
+ones. I  hen steps to the right with each negative example, until it finally
 reaches the upper right corner.
-    The area under the ROC curve (AUC) is often used as a statistic measuring
+  The area under the ROC curve (AUC) is often used as a statistic measuring
 the quality of scoring function defining the classifier. The best possible ROC
 curve has an area of 100% × 100% → 1, while the monkey’s triangle has an area
 of 1/2. The closer the area is to 1, the better our classification function is.
 
-7.4.3     Evaluating Multiclass Systems
-Many classification problems are non-binary, meaning that they must decide
+7.4.3  Evaluating Multiclass Systems
+Many classification problems are non-binary, meaning tha  hey must decide
 among more than two classes. Google News has separate sections for U.S. and
 world news, plus business, entertainment, sports, health, science, and technol-
 ogy. Thus the article classifier which governs the behavior of this site must
 assign each article a label from eight different classes.
-    The more possible class labels you have, the harder it is to get the classifi-
+  The more possible class labels you have, the harder it is to ge  he classifi-
 cation right. The expected accuracy of a classification monkey with d labels is
 1/d, so the accuracy drops rapidly with increased class complexity.
-    This makes properly evaluating multiclass classifiers a challenge, because low
+  This makes properly evaluating multiclass classifiers a challenge, because low
 success numbers get disheartening. A better statistic is the top-k success rate,
 which generalizes accuracy for some specific value of k ≥ 1. How often was the
 right label among the top k possibilities?
-    This measure is good, because it gives us partial credit for getting close to
+  This measure is good, because it gives us partial credit for getting close to
 the right answer. How close is good enough is defined by the parameter k. For
-   2 The strange name for this beast is a legacy of its original application, in tuning the
+  2 The strange name for this beast is a legacy of its original application, in tuning the
 
 performance of radar systems.
 
-
 [PAGE 236]
-220                                                                                                CHAPTER 7. MATHEMATICAL MODELS
+220  CHAPTER 7. MATHEMATICAL MODELS
 
 
-                                                                             0.11 0.32 0.37 0.11 0.11 0.00 0.00 0.00 0.00 0.00 0.00
-
-
-
-
-                    2000 1980 1960 1940 1920 1900 1880 1860 1840 1820 1800
-                                                                             0.17 0.42 0.33 0.00 0.00 0.08 0.00 0.00 0.00 0.00 0.00   0.5
-
-                                                                             0.04 0.52 0.34 0.09 0.01 0.00 0.00 0.00 0.00 0.00 0.00
-                                                                             0.02 0.31 0.32 0.16 0.10 0.01 0.01 0.01 0.04 0.00 0.02   0.4
+  0.11 0.32 0.37 0.11 0.11 0.00 0.00 0.00 0.00 0.00 0.00
 
 
 
 
-      Actual Time Period
-                                                                             0.01 0.08 0.21 0.28 0.21 0.05 0.06 0.01 0.02 0.03 0.03
-                                                                                                                                      0.3
-                                                                             0.01 0.07 0.12 0.16 0.25 0.15 0.08 0.04 0.03 0.04 0.06
-                                                                             0.00 0.00 0.01 0.06 0.07 0.16 0.23 0.13 0.09 0.10 0.13
-                                                                                                                                      0.2
-                                                                             0.00 0.00 0.00 0.01 0.01 0.03 0.14 0.25 0.16 0.18 0.21
-                                                                             0.00 0.00 0.00 0.00 0.00 0.05 0.05 0.00 0.45 0.20 0.25
-                                                                                                                                      0.1
-                                                                             0.00 0.00 0.00 0.00 0.00 0.00 0.04 0.08 0.06 0.24 0.57
-                                                                             0.00 0.00 0.00 0.00 0.00 0.00 0.01 0.03 0.07 0.35 0.52
-                                                                                                                                      0.0
-                                                                             1800 1820 1840 1860 1880 1900 1920 1940 1960 1980 2000
-                                                                                              Predicted Time Period
+  2000 1980 1960 1940 1920 1900 1880 1860 1840 1820 1800
+  0.17 0.42 0.33 0.00 0.00 0.08 0.00 0.00 0.00 0.00 0.00  0.5
+
+  0.04 0.52 0.34 0.09 0.01 0.00 0.00 0.00 0.00 0.00 0.00
+  0.02 0.31 0.32 0.16 0.10 0.01 0.01 0.01 0.04 0.00 0.02  0.4
+
+
+
+
+  Actual Time Period
+  0.01 0.08 0.21 0.28 0.21 0.05 0.06 0.01 0.02 0.03 0.03
+  0.3
+  0.01 0.07 0.12 0.16 0.25 0.15 0.08 0.04 0.03 0.04 0.06
+  0.00 0.00 0.01 0.06 0.07 0.16 0.23 0.13 0.09 0.10 0.13
+  0.2
+  0.00 0.00 0.00 0.01 0.01 0.03 0.14 0.25 0.16 0.18 0.21
+  0.00 0.00 0.00 0.00 0.00 0.05 0.05 0.00 0.45 0.20 0.25
+  0.1
+  0.00 0.00 0.00 0.00 0.00 0.00 0.04 0.08 0.06 0.24 0.57
+  0.00 0.00 0.00 0.00 0.00 0.00 0.01 0.03 0.07 0.35 0.52
+  0.0
+  1800 1820 1840 1860 1880 1900 1920 1940 1960 1980 2000
+  Predicted Time Period
 
 Figure 7.7: Confusion matrix for a document dating system: the main diagonal
 reflects accurate classification.
@@ -178,64 +175,63 @@ reflects accurate classification.
 k = 1, this reduces to accuracy. For k = d, any possible label suffices, and
 the success rate is 100% by definition. Typical values are 3, 5, or 10: high
 enough that a good classifier should achieve an accuracy above 50% and be
-visibly better than the monkey. But not too much better, because an effective
+visibly better than the monkey. But no  oo much better, because an effective
 evaluation should leave us with substantial room to do better. In fact, it is a
 good practice to compute the top k rate for all k from 1 to d, or at least high
-enough that the task becomes easy.
-    An even more powerful evaluation tool is the confusion matrix C, a d × d
+enough tha  he task becomes easy.
+  An even more powerful evaluation tool is the confusion matrix C, a d × d
 matrix where C[x, y] reports the number (or fraction) of instances of class x
 which get labeled as class y.
-    How do we read a confusion matrix, like the one shown in Figure 7.7? It
-is taken from the evaluation environment we built to test a document dating
-classifier, which analyzes texts to predict the period of authorship. Such docu-
+  How do we read a confusion matrix, like the one shown in Figure 7.7? It
+is taken from the evaluation environment we buil  o test a document dating
+classifier, which analyzes texts to predic  he period of authorship. Such docu-
 ment dating will be the ongoing example on evaluation through the rest of this
 chapter.
-    The most important feature is the main diagonal, C[i, i], which counts how
+  The most important feature is the main diagonal, C[i, i], which counts how
 many (or what fraction of) items from class i were correctly labeled as class i.
 We hope for a heavy main diagonal in our matrix. Ours in a hard task, and
 Figure 7.7 shows a strong but not perfect main diagonal. There are several
 places where documents are more frequently classified in the neighboring period
 than the correct one.
-    But the most interesting features of the confusion matrix are the large counts
-
+  Bu  he most interesting features of the confusion matrix are the large counts
 
 [PAGE 237]
-7.4. EVALUATING MODELS                                                          221
+7.4. EVALUATING MODELS  221
 
 C[i, j] that do not lie along the main diagonal. These represent commonly
 confused classes. In our example, the matrix shows a distressingly high number
 of documents (6%) from 1900 classified as 2000, when none are classified as
 1800. Such asymmetries suggest directions to improve the classifier.
-    There are two possible explanations for class confusions. The first is a bug in
+  There are two possible explanations for class confusions. The first is a bug in
 the classifier, which means that we have to work harder to make it distinguish i
-from j. But the second involves humility, the realization that classes i and j may
-overlap to such a degree that it is ill-defined what the right answer should be.
+from j. Bu  he second involves humility, the realization that classes i and j may
+overlap to such a degree that it is ill-defined wha  he right answer should be.
 Maybe writing styles don’t really change that much over a twenty-year period?
-    In the Google News example, the lines between the science and technology
+  In the Google News example, the lines between the science and technology
 categories is very fuzzy. Where should an article about commercial space flights
 go? Google says science, but I say technology. Frequent confusion might suggest
 merging the two categories, as they represent a difference without a distinction.
-    Sparse rows in the confusion matrix indicate classes poorly represented in
+  Sparse rows in the confusion matrix indicate classes poorly represented in
 the training data, while sparse columns indicate labels which the classifier is
-reluctant to assign. Either indication is an argument that perhaps we should
+reluctan  o assign. Either indication is an argumen  hat perhaps we should
 consider abandoning this label, and merge the two similar categories.
-    The rows and columns of the confusion matrix provide analogous perfor-
+  The rows and columns of the confusion matrix provide analogous perfor-
 mance statistics to those of Section 7.4.1 for multiple classes, parameterized by
 class. Precisioni is the fraction of all items declared class i that were in fact of
 class i:
-                                                Xd
-                          precisioni = C[i, i]/     C[j, i].
-                                               j=1
+  Xd
+  precisioni = C[i, i]/  C[j, i].
+  j=1
 
 Recalli is the fraction of all members of class i that were correctly identified as
 such:
-                                               d
-                                               X
-                            recalli = C[i, i]/   C[i, j].
-                                             j=1
+  d
+  X
+  recalli = C[i, i]/  C[i, j].
+  j=1
 
 
-7.4.4     Evaluating Value Prediction Models
+7.4.4  Evaluating Value Prediction Models
 Value prediction problems can be thought of as classification tasks, but over
 an infinite number of classes. However, there are more direct ways to evaluate
 regression systems, based on the distance between the predicted and actual
@@ -245,15 +241,14 @@ Error Statistics
 For numerical values, error is a function of the difference between a forecast y 0 =
 f (x) and the actual result y. Measuring the performance of a value prediction
 system involves two decisions: (1) fixing the specific individual error function,
-and (2) selecting the statistic to best represent the full error distribution.
-    The primary choices for the individual error function include:
+and (2) selecting the statistic to best represen  he full error distribution.
+  The primary choices for the individual error function include:
 
-   • Absolute error: The value ∆ = y 0 − y has the virtue of being simple
-     and symmetric, so the sign can distinguish the case where y 0 > y from
-
+  • Absolute error: The value ∆ = y 0 − y has the virtue of being simple
+  and symmetric, so the sign can distinguish the case where y 0 > y from
 
 [PAGE 238]
-222                                 CHAPTER 7. MATHEMATICAL MODELS
+222  CHAPTER 7. MATHEMATICAL MODELS
 
 
 
@@ -262,58 +257,57 @@ Figure 7.8: Error distribution histograms for random (left) and naive Bayes
 classifiers predicting the year of authorship for documents (right).
 
 
-        y > y 0 . The problem comes in aggregating these values into a summary
-        statistic. Do offsetting errors like −1 and 1 mean that the system is
-        perfect? Typically the absolute value of the error is taken to obliterate
-        the sign.
+  y > y 0 . The problem comes in aggregating these values into a summary
+  statistic. Do offsetting errors like −1 and 1 mean tha  he system is
+  perfect? Typically the absolute value of the error is taken to obliterate
+  he sign.
 
-      • Relative error: The absolute magnitude of error is meaningless without a
-        sense of the units involved. An absolute error of 1.2 in a person’s predicted
-        height is good if it is measured in millimeters, but terrible if measured in
-        miles.
-        Normalizing the error by the magnitude of the observation produces a
-        unit-less quantity, which can be sensibly interpreted as a fraction or (mul-
-        tiplied by 100%) as a percentage:  = (y − y 0 )/y. Absolute error weighs
-        instances with larger values of y as more important than smaller ones, a
-        bias corrected when computing relative errors.
+  • Relative error: The absolute magnitude of error is meaningless without a
+  sense of the units involved. An absolute error of 1.2 in a person’s predicted
+  height is good if it is measured in millimeters, bu  errible if measured in
+  miles.
+  Normalizing the error by the magnitude of the observation produces a
+  unit-less quantity, which can be sensibly interpreted as a fraction or (mul-
+  iplied by 100%) as a percentage:  = (y − y 0 )/y. Absolute error weighs
+  instances with larger values of y as more importan  han smaller ones, a
+  bias corrected when computing relative errors.
 
-      • Squared error: The value ∆2 = (y 0 − y)2 is always positive, and hence
-        these values can be meaningfully summed. Large errors values contribute
-        disproportionately to the total when squaring: ∆2 for ∆ = 2 is four times
-        larger than ∆2 for ∆ = 1. Thus outliers can easily come to dominate the
-        error statistic in a large ensemble.
+  • Squared error: The value ∆2 = (y 0 − y)2 is always positive, and hence
+  hese values can be meaningfully summed. Large errors values contribute
+  disproportionately to the total when squaring: ∆2 for ∆ = 2 is four times
+  larger than ∆2 for ∆ = 1. Thus outliers can easily come to dominate the
+  error statistic in a large ensemble.
 
-    It is a very good idea to plot a histogram of the absolute error distribution
+  It is a very good idea to plot a histogram of the absolute error distribution
 for any value predictor, as there is much you can learn from it. The distribution
 should be symmetric, and centered around zero. It should be bell-shaped, mean-
 ing small errors are more common than big errors. And extreme outliers should
 be rare. If any of the conditions are wrong, there is likely a simple way to im-
 prove the forecasting procedure. For example, if it is not centered around zero,
-adding an constant offset to all forecasts will improve the consensus results.
-    Figure 7.8 presents the absolute error distributions from two models for pre-
+adding an constant offse  o all forecasts will improve the consensus results.
+  Figure 7.8 presents the absolute error distributions from two models for pre-
 dicting the year of authorship of documents from their word usage distribution.
 On the left, we see the error distribution for the monkey, randomly guessing a
 
-
 [PAGE 239]
-7.4. EVALUATING MODELS                                                           223
+7.4. EVALUATING MODELS  223
 
 
-                                 Validation
-                                   Data
+  Validation
+  Data
 
-                                                        Performance Statistics
-
-
-                                 Evaluation
-             Model                                       Error Distributions
-                                Environment
+  Performance Statistics
 
 
-                                                         Confusion Matrices
+  Evaluation
+  Model  Error Distributions
+  Environment
 
 
-     Figure 7.9: Block diagram of a basic model evaluation environment.
+  Confusion Matrices
+
+
+  Figure 7.9: Block diagram of a basic model evaluation environment.
 
 
 year from 1800 to 2005. What do we see? The error distribution is broad and
@@ -322,38 +316,37 @@ produced positive errors than negative ones. Why? The test corpus apparently
 contained more modern documents than older ones, so (year − monkey year) is
 more often positive than negative. Even the monkey can learn something from
 seeing the distribution.
-   In contrast, Figure 7.8 (right) presents the error distribution for our naive
+  In contrast, Figure 7.8 (right) presents the error distribution for our naive
 Bayes classifier for document dating. This looks much better: there is a sharp
-peak around zero, and much narrower tails. But the longer tail now resides to
+peak around zero, and much narrower tails. Bu  he longer tail now resides to
 the left of zero, telling us that we are still calling a distressing number of very
 old documents modern. We need to examine some of these instances, to figure
 out why that is the case.
-    We need a summary statistic reducing such error distributions to a single
+  We need a summary statistic reducing such error distributions to a single
 number, in order to compare the performance of different value prediction mod-
 els. A commonly-used statistic is mean squared error (MSE), which is computed
 
-                                                 n
-                                              1X 0
-                         M SE(Y, Y 0 ) =           (y − yi )2
-                                              n i=1 i
+  n
+  1X 0
+  M SE(Y, Y 0 ) =  (y − yi )2
+  n i=1 i
 
 
 Because it weighs each term quadratically, outliers have a disproportionate ef-
 fect. Thus median squared error might be a more informative statistic for noisy
 instances.
-    Root mean squared (RMSD) error is simply the square root of mean squared
+  Root mean squared (RMSD) error is simply the square root of mean squared
 error:
-                                    p
-                       RM SD(Θ) = M SE(Y, Y 0 ).
+  p
+  RM SD(Θ) = M SE(Y, Y 0 ).
 
 The advantage of RMSD is that its magnitude is interpretable on the same
 scale as the original values, just as standard deviation is a more interpretable
-quantity than variance. But this does not eliminate the problem that outlier
+quantity than variance. Bu  his does not eliminate the problem that outlier
 elements can substantially skew the total.
 
-
 [PAGE 240]
-224                                 CHAPTER 7. MATHEMATICAL MODELS
+224  CHAPTER 7. MATHEMATICAL MODELS
 
 
 
@@ -363,32 +356,32 @@ ship for documents, comparing the monkey (left) to a naive Bayes classifier
 (right).
 
 
-7.5        Evaluation Environments
+7.5  Evaluation Environments
 A substantial part of any data science project revolves around building a reason-
 able evaluation environment. In particular, you need a single-command program
 to run your model on the evaluation data, and produce plots/reports on its ef-
 fectiveness, as shown in Figure 7.9.
-    Why single command? If it is not easy to run, you won’t try it often enough.
+  Why single command? If it is not easy to run, you won’  ry it often enough.
 If the results are not easy to read and interpret, you will not glean enough
 information to make it worth the effort.
-    The input to an evaluation environment is a set of instances with the associ-
+  The inpu  o an evaluation environment is a set of instances with the associ-
 ated output results/labels, plus a model under test. The system runs the model
-on each instance, compares each result against this gold standard, and outputs
+on each instance, compares each result agains  his gold standard, and outputs
 summary statistics and distribution plots showing the performance it achieved
 on this test set.
-    A good evaluation system has the following properties:
+  A good evaluation system has the following properties:
 
-      • It produces error distributions in addition to binary outcomes: how close
-        your prediction was, not just whether it was right or wrong. Recall Figure
-        7.8 for inspiration.
+  • It produces error distributions in addition to binary outcomes: how close
+  your prediction was, not just whether it was right or wrong. Recall Figure
+  7.8 for inspiration.
 
-      • It produces a report with multiple plots about several different input dis-
-        tributions automatically, to read carefully at your leisure.
+  • It produces a report with multiple plots about several different input dis-
+  ributions automatically, to read carefully at your leisure.
 
-      • It outputs the relevant summary statistics about performance, so you can
-        quickly gauge quality. Are you doing better or worse than last time?
+  • It outputs the relevant summary statistics about performance, so you can
+  quickly gauge quality. Are you doing better or worse than las  ime?
 
-   As an example, Figure 7.10 presents the output of our evaluation environ-
+  As an example, Figure 7.10 presents the output of our evaluation environ-
 ment for the two document-dating models presented in the previous section.
-Recall that the task is to predict the year of authorship of a given document
+Recall tha  he task is to predic  he year of authorship of a given document
 from word usage. What is worth noting?

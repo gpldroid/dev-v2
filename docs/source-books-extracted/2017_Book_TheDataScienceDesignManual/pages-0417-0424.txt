@@ -1,44 +1,44 @@
 [PAGE 417]
-12.4. FILTERING AND SAMPLING                                                   403
+12.4. FILTERING AND SAMPLING  403
 
-bulk of the individual records. We need to decide what to do with each element
+bulk of the individual records. We need to decide wha  o do with each element
 when we see it, and then it is gone.
-    For example, suppose we seek to compute the mean of a stream of numbers
+  For example, suppose we seek to compute the mean of a stream of numbers
 as it passes by. This is not a hard problem: we can keep two variables: s
 representing the running sum to date, and n the number of items we have seen
-so far. For each new observation ai , we add it to s and increment n. Whenever
-someone needs to know the current mean µ = Ā of the stream A, we report the
+so far. For each new observation ai , we add i  o s and increment n. Whenever
+someone needs to know the current mean µ = Ā of the stream A, we repor  he
 value of s/n.
-    What about computing the variance or standard deviation of the stream?
+  What about computing the variance or standard deviation of the stream?
 This seems harder. Recall that
-                                        Pn
-                                              (ai − Ā)2
-                          V (A) = σ 2 = i=1
-                                            n−1
-The problem is that the sequence mean Ā cannot be known until we hit the
-end of the stream, at which point we have lost the original elements to subtract
-against the mean.
-   But all is not lost. Recall that there is an alternate formula for the variance,
+  Pn
+  (ai − Ā)2
+  V (A) = σ 2 = i=1
+  n−1
+The problem is tha  he sequence mean Ā cannot be known until we hi  he
+end of the stream, at which point we have los  he original elements to subtract
+agains  he mean.
+  But all is not lost. Recall tha  here is an alternate formula for the variance,
 the mean of the square minus the square of the mean:
-                                          n
-                                       1X
-                           V (a) = (         (ai )2 ) − (Ā)2
-                                       n i=1
+  n
+  1X
+  V (a) = (  (ai )2 ) − (Ā)2
+  n i=1
 
 Thus by keeping track of a running sum of squares of the elements in addition to
 n and s, we have all the material we need to compute the variance on demand.
-    Many quantities cannot be computed exactly under the streaming model.
+  Many quantities cannot be computed exactly under the streaming model.
 An example would be finding the median element of a long sequence. Suppose
 we don’t have enough memory to store half the elements of the full stream. The
-first element that we chose to delete, whatever it is, could be made to be the
+first elemen  hat we chose to delete, whatever it is, could be made to be the
 median by a carefully-designed stream of elements yet unseen. We need to have
 all the data simultaneously available to us to solve certain problems.
-    But even if we cannot compute something exactly, we can often come up with
+  But even if we cannot compute something exactly, we can often come up with
 an estimate that is good enough for government work. Important problems of
 this type include identifying the most frequent items in a stream, the number
 of distinct elements, or even estimating element frequency when we do not have
 enough memory to keep an exact counter.
-    Sketching involves using what storage we do have to keep track of a partial
+  Sketching involves using what storage we do have to keep track of a partial
 representation of the sequence. Perhaps this is a frequency histogram of items
 binned by value, or a small hash table of values we have seen to date. The quality
 of our estimate increases with the amount of memory we have to store our sketch.
@@ -46,309 +46,302 @@ Random sampling is an immensely useful tool for constructing sketches, and is
 the focus of Section 12.4.
 
 
-12.4      Filtering and Sampling
+12.4  Filtering and Sampling
 One important benefit of big data is that with sufficient volume you can afford
 to throw most of your data away. And this can be quite worthwhile, to make
 
-
 [PAGE 418]
-404                           CHAPTER 12. BIG DATA: ACHIEVING SCALE
+404  CHAPTER 12. BIG DATA: ACHIEVING SCALE
 
 your analysis cleaner and easier.
-    I distinguish between two distinct ways to throw data away, filtering and
+  I distinguish between two distinct ways to throw data away, filtering and
 sampling. Filtering means selecting a relevant subset of data based on a specific
 criteria. For example, suppose we wanted to build a language model for an
 application in the United States, and we wanted to train it on data from Twitter.
 English accounts for only about one third of all tweets on Twitter, so filtering
 out all other languages leaves enough for meaningful analysis.
-    We can think of filtering as a special form of cleaning, where we remove data
+  We can think of filtering as a special form of cleaning, where we remove data
 not because it is erroneous but because it is distracting to the matter at hand.
 Filtering away irrelevant or hard-to-interpret data requires application-specific
 knowledge. English is indeed the primary language in use in the United States,
 making the decision to filter the data in this way perfectly reasonable.
-    But filtering introduces biases. Over 10% of the U.S. population speaks
-Spanish. Shouldn’t they be represented in the language model, amigo? It is
-important to select the right filtering criteria to achieve the outcome we seek.
+  But filtering introduces biases. Over 10% of the U.S. population speaks
+Spanish. Shouldn’  hey be represented in the language model, amigo? It is
+importan  o selec  he right filtering criteria to achieve the outcome we seek.
 Perhaps we might better filter tweets based on location of origin, instead of
 language.
-    In contrast, sampling means selecting an appropriate size subset in an arbi-
+  In contrast, sampling means selecting an appropriate size subset in an arbi-
 trary manner, without domain-specific criteria. There are several reasons why
-we may want to subsample good, relevant data:
-      • Right-sizing training data: Simple, robust models generally have few pa-
-        rameters, making big data unnecessary to fit them. Subsampling your
-        data in an unbiased way leads to efficient model fitting, but is still repre-
-        sentative of the entire data set.
-      • Data partitioning: Model-building hygiene requires cleanly separating
-        training, testing, and evaluation data, typically in a 60%, 20%, and 20%
-        mix. Constructing these partitions in an unbiased manner is necessary for
-        the veracity of this process.
-      • Exploratory data analysis and visualization: Spreadsheet-sized data sets
-        are fast and easy to explore. An unbiased sample is representative of the
-        whole while remaining comprehensible.
-   Sampling n records in an efficient and unbiased manner is a more subtle task
+we may wan  o subsample good, relevant data:
+  • Right-sizing training data: Simple, robust models generally have few pa-
+  rameters, making big data unnecessary to fi  hem. Subsampling your
+  data in an unbiased way leads to efficient model fitting, but is still repre-
+  sentative of the entire data set.
+  • Data partitioning: Model-building hygiene requires cleanly separating
+  raining, testing, and evaluation data, typically in a 60%, 20%, and 20%
+  mix. Constructing these partitions in an unbiased manner is necessary for
+  he veracity of this process.
+  • Exploratory data analysis and visualization: Spreadsheet-sized data sets
+  are fast and easy to explore. An unbiased sample is representative of the
+  whole while remaining comprehensible.
+  Sampling n records in an efficient and unbiased manner is a more subtle task
 than it may appear at first. There are two general approaches, deterministic
 and randomized, which detailed in the following sections.
 
-12.4.1       Deterministic Sampling Algorithms
+12.4.1  Deterministic Sampling Algorithms
 Our straw man sampling algorithm will be sampling by truncation, which simply
 takes the first n records in the file as the desired sample. This is simple, and
 has the property that it is readily reproducible, meaning someone else with the
-full data file could easily reconstruct the sample.
-    However, the order of records in a file often encodes semantic information,
-meaning that truncated samples often contain subtle effects from factors such
+full data file could easily reconstruc  he sample.
+  However, the order of records in a file often encodes semantic information,
+meaning tha  runcated samples often contain subtle effects from factors such
 as:
 
-
 [PAGE 419]
-12.4. FILTERING AND SAMPLING                                                  405
+12.4. FILTERING AND SAMPLING  405
 
-   • Temporal biases: Log files are typically constructed by appending new
-     records to the end of the file. Thus the first n records would be the oldest
-     available, and will not reflect recent regime changes.
+  • Temporal biases: Log files are typically constructed by appending new
+  records to the end of the file. Thus the first n records would be the oldest
+  available, and will not reflect recent regime changes.
 
-   • Lexicographic biases: Many files are sorted according to the primary key,
-     which means that the first n records are biased to a particular population.
-     Imagine a personnel roster sorted by name. The first n records might
-     consist only of the As, which means that we will probably over-sample
-     Arabic names from the general population, and under-sample Chinese
-     ones.
+  • Lexicographic biases: Many files are sorted according to the primary key,
+  which means tha  he first n records are biased to a particular population.
+  Imagine a personnel roster sorted by name. The first n records might
+  consist only of the As, which means that we will probably over-sample
+  Arabic names from the general population, and under-sample Chinese
+  ones.
 
-   • Numerical biases: Often files are sorted by identity numbers, which may
-     appear to be arbitrarily defined. But ID numbers can encode meaning.
-     Consider sorting the personnel records by their U.S. social security num-
-     bers. In fact, the first five digits of social security numbers are generally
-     a function of the year and place of birth. Thus truncation leads to a
-     geographically and age-biased sample.
-     Often data files are constructed by concatenating smaller files together,
-     some of which may be far more enriched in positive examples than others.
-     In particularly pathological cases, the record number might completely
-     encode the class variable, meaning that an accurate but totally useless
-     classifier may follow from using the class ID as a feature.
+  • Numerical biases: Often files are sorted by identity numbers, which may
+  appear to be arbitrarily defined. But ID numbers can encode meaning.
+  Consider sorting the personnel records by their U.S. social security num-
+  bers. In fact, the first five digits of social security numbers are generally
+  a function of the year and place of birth. Thus truncation leads to a
+  geographically and age-biased sample.
+  Often data files are constructed by concatenating smaller files together,
+  some of which may be far more enriched in positive examples than others.
+  In particularly pathological cases, the record number might completely
+  encode the class variable, meaning that an accurate bu  otally useless
+  classifier may follow from using the class ID as a feature.
 
-     So truncation is generally a bad idea. A somewhat better approach is uni-
+  So truncation is generally a bad idea. A somewhat better approach is uni-
 form sampling. Suppose we seek to sample n/m records out of n from a given
 file. A straightforward approach is to start from the ith record, where i is some
 value between 1 and m, and then sample every mth record starting from i.
-Another way of saying this is that we output the jth record if j(mod m) = i.
+Another way of saying this is that we outpu  he jth record if j(mod m) = i.
 Such uniform sampling provides a way to balance many concerns:
 
-   • We obtain exactly the desired number of records for our sample.
+  • We obtain exactly the desired number of records for our sample.
 
-   • It is quick and reproducible by anyone given the file and the values of i
-     and m.
+  • It is quick and reproducible by anyone given the file and the values of i
+  and m.
 
-   • It is easy to construct multiple disjoint samples. If we repeat the process
-     with a different offset i, we get an independent sample.
+  • It is easy to construct multiple disjoint samples. If we repea  he process
+  with a different offset i, we get an independent sample.
 
-   Twitter uses this method to govern API services that provide access to
+  Twitter uses this method to govern API services that provide access to
 tweets. The free level of access (the spritzer hose) rations out 1% of the stream
 by giving every 100th tweet. Professional levels of access dispense every tenth
 tweet or even more, depending upon what you are willing to pay for.
-   This is generally better than truncation, but there still exist potential peri-
+  This is generally better than truncation, bu  here still exist potential peri-
 odic temporal biases. If you sample every mth record in the log, perhaps every
 item you see will be associated with an event from a Tuesday, or at 11PM each
 night. On files sorted by numbers, you are in danger of ending up with items
 with the same lower order digits. Telephone numbers ending in “000” or repeat
 
-
 [PAGE 420]
-406                         CHAPTER 12. BIG DATA: ACHIEVING SCALE
+406  CHAPTER 12. BIG DATA: ACHIEVING SCALE
 
 digits like “8888” are often reserved for business use instead of residential, thus
 biasing the sample. You can minimize the chances of such phenomenon by forc-
-ing m to be a large-enough prime number, but the only certain way to avoid
+ing m to be a large-enough prime number, bu  he only certain way to avoid
 sampling biases is to use randomization.
 
-12.4.2     Randomized and Stream Sampling
+12.4.2  Randomized and Stream Sampling
 Randomly sampling records with a probability p results in a selection of an
 expected p · n items, without any explicit biases. Typical random number gen-
 erators return a value between 0 and 1, drawn from a uniform distribution. We
 can use the sampling probability p as a threshold. As we scan each new record,
-generate a new random number r. When r ≤ p, we accept this record into our
+generate a new random number r. When r ≤ p, we accep  his record into our
 sample, but when r > p we ignore it.
-    Random sampling is a generally sound methodology, but it comes with cer-
+  Random sampling is a generally sound methodology, but it comes with cer-
 tain technical quirks. Statistical discrepancies ensure that certain regions or
 demographics will be over-sampled relative to population, however in an unbi-
 ased manner and to a predictable extent. Multiple random samples will not be
-disjoint, and random sampling is not reproducible without the seed and random
+disjoint, and random sampling is not reproducible withou  he seed and random
 generator.
-    Because the ultimate number of sampled records depends upon randomness,
+  Because the ultimate number of sampled records depends upon randomness,
 we may end up with slightly too many or too few items. If we need exactly k
 items, we can construct a random permutation of the items and truncate it after
 the first k. Algorithms for constructing random permutations were discussed
 in Section 5.5.1. These are simple, but require large amounts of irregular data
 movement, making them potentially bad news for large files. A simpler approach
 is to append a new random number field to each record, and sort with this as
-the key. Taking the first k records from this sorted file is equivalent to randomly
+the key. Taking the first k records from this sorted file is equivalen  o randomly
 sampling exactly k records.
-    Obtaining a fixed size random sample from a stream is a trickier problem,
+  Obtaining a fixed size random sample from a stream is a trickier problem,
 because we cannot store all the items until the end. Indeed, we don’t even know
 how big n will ultimately be.
-    To solve this problem, we will maintain a uniformly selected sample in an
+  To solve this problem, we will maintain a uniformly selected sample in an
 array of size k, updated as each new element arrives from the stream. The
-probability that the nth stream element belongs in the sample is k/n, and so
+probability tha  he nth stream element belongs in the sample is k/n, and so
 we will insert it into our array if random number r ≤ k/n. Doing so must kick
 a current resident out of the table, and selecting which current array element is
 the victim can be done with another call to the random number generator.
 
 
-12.5      Parallelism
+12.5  Parallelism
 Two heads are better than one, and a hundred heads better than two. Com-
 puting technology has matured in ways that make it increasingly feasible to
 commandeer multiple processing elements on demand for your application. Mi-
 croprocessors routinely have 4 cores and beyond, making it worth thinking about
 parallelism even on individual machines. The advent of data centers and cloud
 
-
 [PAGE 421]
-12.5. PARALLELISM                                                          407
+12.5. PARALLELISM  407
 
 computing has made it easy to rent large numbers of machines on demand,
 enabling even small-time operators to take advantage of big distributed infras-
 tructures.
-    There are two distinct approaches to simultaneously computing with multi-
+  There are two distinct approaches to simultaneously computing with multi-
 ple machines, namely parallel and distributed computing. The distinction here
 is how tightly coupled the machines are, and whether the tasks are CPU-bound
 or memory/IO-bound. Roughly:
 
-   • Parallel processing happens on one machine, involving multiple cores and/or
-     processors that communicate through threads and operating system re-
-     sources. Such tightly-coupled computation is often CPU-bound, limited
-     more by the number of cycles than the movement of data through the
-     machine. The emphasis is solving a particular computing problem faster
-     than one could sequentially.
+  • Parallel processing happens on one machine, involving multiple cores and/or
+  processors that communicate through threads and operating system re-
+  sources. Such tightly-coupled computation is often CPU-bound, limited
+  more by the number of cycles than the movement of data through the
+  machine. The emphasis is solving a particular computing problem faster
+  han one could sequentially.
 
-   • Distributed processing happens on many machines, using network com-
-     munication. The potential scale here is enormous, but most appropriate
-     to loosely-coupled jobs which do not communicate much. Often the goal
-     of distributed processing involves sharing resources like memory and sec-
-     ondary storage across multiple machines, more so than exploiting multiple
-     CPUs. Whenever the speed of reading data from a disk is the bottleneck,
-     we are better off having many machines reading as many different disks
-     as possible, simultaneously.
+  • Distributed processing happens on many machines, using network com-
+  munication. The potential scale here is enormous, but most appropriate
+  o loosely-coupled jobs which do not communicate much. Often the goal
+  of distributed processing involves sharing resources like memory and sec-
+  ondary storage across multiple machines, more so than exploiting multiple
+  CPUs. Whenever the speed of reading data from a disk is the bottleneck,
+  we are better off having many machines reading as many different disks
+  as possible, simultaneously.
 
-    In this section, we introduce the basic principles of parallel computing,
+  In this section, we introduce the basic principles of parallel computing,
 and two relatively simple ways to exploit it: data parallelism and grid search.
 MapReduce is the primary paradigm for distributed computing on big data, and
 will be the topic of Section 12.6.
 
 
-12.5.1    One, Two, Many
+12.5.1  One, Two, Many
 Primitive cultures were not very numerically savvy, and supposedly only counted
 using the words one, two, and many. This is actually a very good way to think
 about parallel and distributed computing, because the complexity increases very
 rapidly with the number of machines:
 
-   • One: Try to keep all the cores of your box busy, but you are working on
-     one computer. This isn’t distributed computing.
+  • One: Try to keep all the cores of your box busy, but you are working on
+  one computer. This isn’t distributed computing.
 
-   • Two: Perhaps you will try to manually divide the work between a few
-     machines on your local network. This is barely distributed computing,
-     and is generally managed through ad hoc techniques.
+  • Two: Perhaps you will try to manually divide the work between a few
+  machines on your local network. This is barely distributed computing,
+  and is generally managed through ad hoc techniques.
 
-   • Many: To take advantage of dozens or even hundreds of machines, per-
-     haps in the cloud, we have no choice but to employ a system like MapRe-
-     duce that can efficiently manage these resources.
-
+  • Many: To take advantage of dozens or even hundreds of machines, per-
+  haps in the cloud, we have no choice bu  o employ a system like MapRe-
+  duce that can efficiently manage these resources.
 
 [PAGE 422]
-408                           CHAPTER 12. BIG DATA: ACHIEVING SCALE
+408  CHAPTER 12. BIG DATA: ACHIEVING SCALE
 
-    Complexity increases hand-in-hand with the number of agents being coor-
+  Complexity increases hand-in-hand with the number of agents being coor-
 dinated towards a task. Consider what changes as social gatherings scale in
 size. There is a continual trend of making do with looser coordination as size
 increases, and a greater chance of unexpected and catastrophic events occurring,
-until they become so likely that the unexpected must be expected:
+until they become so likely tha  he unexpected must be expected:
 
-      • 1 person: A date is easy to arrange using personal communication.
+  • 1 person: A date is easy to arrange using personal communication.
 
-      • > 2 persons: A dinner among friends requires active coordination.
+  • > 2 persons: A dinner among friends requires active coordination.
 
-      • > 10 persons: A group meeting requires that there be a leader in charge.
+  • > 10 persons: A group meeting requires tha  here be a leader in charge.
 
-      • > 100 persons: A wedding dinner requires a fixed menu, because the
-        kitchen cannot manage the diversity of possible orders.
+  • > 100 persons: A wedding dinner requires a fixed menu, because the
+  kitchen cannot manage the diversity of possible orders.
 
-      • > 1000 persons: At any community festival or parade, no one knows the
-        majority of attendees.
+  • > 1000 persons: At any community festival or parade, no one knows the
+  majority of attendees.
 
-      • > 10, 000 persons: After any major political demonstration, somebody
-        is going to spend the night in the hospital, even if the march is peaceful.
+  • > 10, 000 persons: After any major political demonstration, somebody
+  is going to spend the night in the hospital, even if the march is peaceful.
 
-      • > 100, 000 persons: At any large sporting event, one of the spectators
-        will presumably die that day, either through a heart attack [BSC+ 11] or
-        an accident on the drive home.
+  • > 100, 000 persons: At any large sporting event, one of the spectators
+  will presumably die that day, either through a heart attack [BSC+ 11] or
+  an accident on the drive home.
 
-    If some of these sound unrealistic to you, recall that the length of a typical
+  If some of these sound unrealistic to you, recall tha  he length of a typical
 human life is 80 years × 365 days/year = 29, 200 days. But perhaps this sheds
 light on some of the challenges of parallelization and distributed computing:
 
-      • Coordination: How do we assign work units to processors, particularly
-        when we have more work units than workers? How do we aggregate or
-        combine each worker’s efforts into a single result?
+  • Coordination: How do we assign work units to processors, particularly
+  when we have more work units than workers? How do we aggregate or
+  combine each worker’s efforts into a single result?
 
-      • Communication: To what extent can workers share partial results? How
-        can we know when all the workers have finished their tasks?
+  • Communication: To what extent can workers share partial results? How
+  can we know when all the workers have finished their tasks?
 
-      • Fault tolerance: How do we reassign tasks if workers quit or die? Must we
-        protect against malicious and systematic attacks, or just random failures?
+  • Faul  olerance: How do we reassign tasks if workers quit or die? Must we
+  protect against malicious and systematic attacks, or just random failures?
 
 
  Take-Home Lesson: Parallel computing works when we can minimize commu-
  nication and coordination complexity, and complete the task with low proba-
  bility of failure.
 
-
 [PAGE 423]
-12.5. PARALLELISM                                                                 409
+12.5. PARALLELISM  409
 
-12.5.2     Data Parallelism
+12.5.2  Data Parallelism
 Data parallelism involves partitioning and replicating the data among multiple
 processors and disks, running the same algorithm on each piece, and then col-
 lecting the results together to produce the final results. We assume a master
-machine divvying out tasks to a bunch of slaves, and collecting the results.
-    A representative task is aggregating statistics from a large collection of files,
+machine divvying ou  asks to a bunch of slaves, and collecting the results.
+  A representative task is aggregating statistics from a large collection of files,
 say, counting how often words appear in a massive text corpus. The counts for
 each file can be computed independently as partial results towards the whole,
 and the task of merging these resulting count files easily computed by a single
-machine at the end. The primary advantage of this is simplicity, because all
+machine a  he end. The primary advantage of this is simplicity, because all
 counting processes are running the same program. The inter-processor com-
 munication is straightforward: moving the files to the appropriate machine,
 starting the job, and then reporting the results back to the master machine.
-    The most straightforward approach to multicore computing involves data
+  The most straightforward approach to multicore computing involves data
 parallelism. Data naturally forms partitions established by time, clustering
 algorithms, or natural categories. For most aggregation problems, records can
 be partitioned arbitrarily, provided all subproblems will be merged together at
 the end, as shown in Figure 12.1.
-    For more complicated problems, it takes additional work to combine the
+  For more complicated problems, i  akes additional work to combine the
 results of these runs together later. Recall the k-means clustering algorithm
 (Section 10.5.1), which has two steps:
-   1. For each point, identifies which current cluster center is closest to it.
-   2. Computes the new centroid of the points now associated with it.
+  1. For each point, identifies which current cluster center is closes  o it.
+  2. Computes the new centroid of the points now associated with it.
 Assuming the points have been spread across multiple machines, the first step
 requires the master to communicate all current centers to each machine, while
 the second step requires each slave to report back to the master the new centroids
 of the points in its partition. The master then appropriately computes the
 averages of these centroids to end the iteration.
 
-12.5.3     Grid Search
+12.5.3  Grid Search
 A second approach to exploit parallelism involves multiple independent runs
 on the same data. We have seen that many machine learning methods involve
-parameters which impact the quality of the ultimate result, such as selecting the
+parameters which impac  he quality of the ultimate result, such as selecting the
 right number of clusters k for k-means clustering. Picking the best one means
 trying them all, and each of these runs can be conducted simultaneously on
 different machines.
-     Grid search is the quest for the right meta-parameters in training. It is diffi-
-cult to predict exactly how varying the learning rate or batch size in stochastic-
+  Grid search is the quest for the right meta-parameters in training. It is diffi-
+cul  o predict exactly how varying the learning rate or batch size in stochastic-
 gradient descent affects the quality of the final model. Multiple independent
 fits can be run in parallel, and in the end we take the best one according to our
 evaluation.
-     Effectively searching the space over k different parameters is difficult because
+  Effectively searching the space over k different parameters is difficult because
 of interactions: identifying the best value single of each parameter separately
 
-
 [PAGE 424]
-410                          CHAPTER 12. BIG DATA: ACHIEVING SCALE
+410  CHAPTER 12. BIG DATA: ACHIEVING SCALE
 
 does not necessarily produce the best parameter set when combined. Typically,
 reasonable minimum and maximum values for each parameter pi are established
@@ -356,41 +349,41 @@ by the user, as well as the number of values ti for this parameter to be tested
 at. Each interval is partitioned into equally-spaced values governed by this ti .
 We then try all parameter sets which can be formed by picking one value per
 interval, establishing the grid in grid search.
-    How much should we believe that the best model in a grid search is really
+  How much should we believe tha  he best model in a grid search is really
 better than the others? Often there is simple variance that explains the small
 differences in performance on a given test set, turning grid search into cherry-
 picking for the number which makes our performance sound best. If you have
 the computational resources available to conduct a grid search for your model,
-feel free to go ahead, but recognize the limits of what trial-and-error can do.
+feel free to go ahead, but recognize the limits of wha  rial-and-error can do.
 
 
-12.5.4     Cloud Computing Services
+12.5.4  Cloud Computing Services
 Platforms such as Amazon AWS, Google Cloud, and Microsoft Azure make
 it easy to rent large (or small) numbers of machines for short-term (or long-
 term) jobs. They provide you with the ability to get access to exactly the right
 computing resources when you need them, provided that you can pay for them,
 of course.
-    The cost models for these service providers are somewhat complicated, how-
+  The cost models for these service providers are somewhat complicated, how-
 ever. They will typically be hourly charges for each virtual machine, as a
 function of the processor type, number of cores, and main memory involved.
 Reasonable machines will rent for between 10 and 50 cents/hour. You will pay
 for the amount of long-term storage as a function of gigabyte/months, with dif-
-ferent cost tiers depending upon access patterns. Further, you pay bandwidth
+ferent cos  iers depending upon access patterns. Further, you pay bandwidth
 charges covering the volume of data transfer between machines and over the
 web.
-    Spot pricing and reserved instances can lead to lower hourly costs for special
+  Spot pricing and reserved instances can lead to lower hourly costs for special
 usage patterns, but with extra caveats. Under spot pricing, machines go to the
 highest bidder, so your job is at risk of being interrupted if someone else needs it
 more than you do. With reserved instances, you pay a certain amount up front
 in order to get a lower hourly price. This makes sense if you will be needing
 one computer 24/7 for a year, but not if you need a hundred computers each
 for one particular day.
-    Fortunately, it can be free to experiment. All the major cloud providers
+  Fortunately, it can be free to experiment. All the major cloud providers
 provide some free time to new users, so you can play with the setup and decide
 on their dime whether it is appropriate for you.
 
 
-12.6      MapReduce
+12.6  MapReduce
 Google’s MapReduce paradigm for distributed computing has spread widely
 through open-source implementations like Hadoop and Spark. It offers a simple
 programming model with several benefits, including straightforward scaling to

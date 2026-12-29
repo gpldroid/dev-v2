@@ -1,5 +1,5 @@
 [PAGE 113]
-100                                                   6   Search, Games and Problem Solving
+100  6  Search, Games and Problem Solving
 
 
 
@@ -23,41 +23,40 @@ the search to completeness.
 We begin the depth-ﬁrst search with a depth limit of 1. If no solution is found, we
 raise the limit by 1 and start searching from the beginning, and so on, as shown in
 Fig. 6.10. This iterative raising of the depth limit is called iterative deepening.
-   We must augment the depth-ﬁrst search program given in Fig. 6.8 on page 99
+  We must augmen  he depth-ﬁrst search program given in Fig. 6.8 on page 99
 with the two additional parameters “Depth” and “Limit”. “Depth” is raised by one
-at the recursive call, and the head line of the while loop is replaced by “While
+a  he recursive call, and the head line of the while loop is replaced by “While
 NewNodes 6¼ ; And Depth < Limit”. The modiﬁed algorithm is represented in
 Fig. 6.11 on page 101.
 
 Analysis The memory requirement is the same as in depth-ﬁrst search. One could
 argue that repeatedly re-starting depth-ﬁrst search at depth zero causes a lot of
-redundant work. For large branching factors this is not the case. We now show that
-
+redundant work. For large branching factors this is no  he case. We now show that
 
 [PAGE 114]
-6.2 Uninformed Search                                                                                           101
+6.2 Uninformed Search  101
 
 
 
-           I TERATIVE D EEPENING(Node, Goal)
-           DepthLimit = 0
-           Repeat
-              Result = D EPTH F IRST S EARCH -B(Node, Goal, 0, DepthLimit)
-              DepthLimit = DepthLimit + 1
-           Until Result = “Solution found”
+  I TERATIVE D EEPENING(Node, Goal)
+  DepthLimit = 0
+  Repeat
+  Result = D EPTH F IRST S EARCH -B(Node, Goal, 0, DepthLimit)
+  DepthLimit = DepthLimit + 1
+  Until Result = “Solution found”
 
 
 
 
-         D EPTH F IRST S EARCH -B(Node, Goal, Depth, Limit)
-         If GoalReached(Node, Goal) Return(“Solution found”)
-         NewNodes = Successors(Node)
-         While NewNodes          And Depth < Limit
-             Result =
-                 D EPTH F IRST S EARCH -B(First(NewNodes), Goal, Depth + 1, Limit)
-             If Result = “Solution found” Return(“Solution found”)
-             NewNodes = Rest(NewNodes)
-         Return(“No solution”)
+  D EPTH F IRST S EARCH -B(Node, Goal, Depth, Limit)
+  If GoalReached(Node, Goal) Return(“Solution found”)
+  NewNodes = Successors(Node)
+  While NewNodes  And Depth < Limit
+  Result =
+  D EPTH F IRST S EARCH -B(First(NewNodes), Goal, Depth + 1, Limit)
+  If Result = “Solution found” Return(“Solution found”)
+  NewNodes = Rest(NewNodes)
+  Return(“No solution”)
 
 
 
@@ -65,62 +64,61 @@ Fig. 6.11 The algorithm for iterative deepening, which calls the slightly modi�
 search with a depth limit (TIEFENSUCHE-B)
 
 the sum of the number of nodes of all depths up to the one before last dmax − 1
-in all trees searched is much smaller than the number of nodes in the last tree
+in all trees searched is much smaller than the number of nodes in the las  ree
 searched.
-   Let Nb(d) be the number of nodes of a search tree with branching factor b and
-depth d and dmax be the last depth searched. The last tree searched contains
+  Let Nb(d) be the number of nodes of a search tree with branching factor b and
+depth d and dmax be the last depth searched. The las  ree searched contains
 
-                                                       d
-                                                       X max
-                                                                         bdmax þ 1 1
-                               Nb ðdmax Þ ¼                    bi ¼
-                                                       i¼0
-                                                                            b 1
+  d
+  X max
+  bdmax þ 1 1
+  Nb ðdmax Þ ¼  bi ¼
+  i¼0
+  b 1
 
 nodes. All trees searched beforehand together have
-                                                                                             !              !
-       dX
-        max 1              dmax
-                            X 1 bd þ 1                                      dmax
-                                                                             X1
-                                                   1             1                     dþ1
-                Nb ðdÞ ¼                                ¼                          b             dmax þ 1
-        d¼1                 d¼1
-                                       b      1              b       1       d¼1
-                                                        !                    !
-                                           d max
-                               1           X
-                      ¼                            bd            dmax þ 1
-                           b       1       d¼2
-                             dmax þ 1                     
-                             b 1       1
-                      ¼                    1 b dmax þ 1
-                        b 1     b 1
-                             dmax þ 1   
-                         1   b         1      1
-                                          ¼     Nb ðdmax Þ
-                        b 1     b 1          b 1
-
+  !  !
+  dX
+  max 1  dmax
+  X 1 bd þ 1  dmax
+  X1
+  1  1  dþ1
+  Nb ðdÞ ¼  ¼  b  dmax þ 1
+  d¼1  d¼1
+  b  1  b  1  d¼1
+  !  !
+  d max
+  1  X
+  ¼  bd  dmax þ 1
+  b  1  d¼2
+   dmax þ 1  
+  b 1  1
+  ¼  1 b dmax þ 1
+  b 1  b 1
+   dmax þ 1  
+  1  b  1  1
+    ¼  Nb ðdmax Þ
+  b 1  b 1  b 1
 
 [PAGE 115]
-102                                                  6   Search, Games and Problem Solving
+102  6  Search, Games and Problem Solving
 
 
-nodes. For b > 2 this is less than the number Nb(dmax) of nodes in the last tree. For
+nodes. For b > 2 this is less than the number Nb(dmax) of nodes in the las  ree. For
 b = 20 the ﬁrst dmax − 1 trees together contain only about b 1 1 ¼ 1=19 of the number of
-nodes in the last tree. The computation time for all iterations besides the last
+nodes in the las  ree. The computation time for all iterations besides the last
 can be ignored.
-   Just like breadth-ﬁrst search, this method is complete, and given a constant cost
+  Just like breadth-ﬁrst search, this method is complete, and given a constant cost
 for all actions, it ﬁnds the shortest solution.
 
 
 6.2.4 Comparison
 
 The described search algorithms have been put side-by-side in Table 6.1.
-   We can clearly see that iterative deepening is the winner of this test because it
+  We can clearly see that iterative deepening is the winner of this test because it
 gets the best grade in all categories. In fact, of all four algorithms presented it is the
 only practically usable one.
-   We do indeed have a winner for this test, although for realistic applications it is
+  We do indeed have a winner for this test, although for realistic applications it is
 usually not successful. Even for the 15-puzzle, the 8-puzzle’s big brother (see
 Exercise 6.4 on page 122), there are about 2  1013 different states. For non-trivial
 inference systems the state space is many orders of magnitude bigger. As shown in
@@ -141,135 +139,132 @@ constant factor of additional memory space and increases the constant computatio
 time c by an additional constant d for the check itself for a total of c þ d. This
 overhead for the cycle check is (hopefully) offset by a reduction in the cost of the
 
-Table 6.1 Comparison of the uninformed search algorithms. (*) means that the statement is only
+Table 6.1 Comparison of the uninformed search algorithms. (*) means tha  he statement is only
 true given a constant action cost. ds is the maximal depth for a ﬁnite search tree
-                      Breadth-ﬁrst       Uniform cost       Depth-ﬁrst       Iterative
-                      search             search             search           deepening
-Completeness          Yes                Yes                No               Yes
-Optimal solution      Yes (*)            Yes                No               Yes (*)
-Computation time      bd                 bd                 1 or bd          bd
-Memory use            bd                 bd                 bd               bd
-
+  Breadth-ﬁrs  Uniform cos  Depth-ﬁrs  Iterative
+  search  search  search  deepening
+Completeness  Yes  Yes  No  Yes
+Optimal solution  Yes (*)  Yes  No  Yes (*)
+Computation time  bd  bd  1 or bd  bd
+Memory use  bd  bd  bd  bd
 
 [PAGE 116]
-6.2 Uninformed Search                                                                 103
+6.2 Uninformed Search  103
 
 search. The reduction depends, of course, on the particular application and therefore
 cannot be given in general terms.
-   For the 8-puzzle we obtain the result as follows. If, for example, during
+  For the 8-puzzle we obtain the result as follows. If, for example, during
 breadth-ﬁrst search with effective branching factor b on a ﬁnite tree of depth d, the
-computation time without the cycle check is c  bd , the required time with the cycle
+computation time withou  he cycle check is c  bd , the required time with the cycle
 check becomes
 
-                                      ðc þ dÞ  ðb        1Þd :
+  ðc þ dÞ  ðb  1Þd :
 
 The check thus practically always results in a clear gain because reducing the branching
 factor by one has an exponentially growing effect as the depth increases, whereas the
 additional computation time d only somewhat increases the constant factor.
-   Now the question arises as to how a check on cycles of arbitrary length would
-affect the search performance. The list of all predecessors must now be stored for each
+  Now the question arises as to how a check on cycles of arbitrary length would
+affec  he search performance. The list of all predecessors must now be stored for each
 node, which can be done very efﬁciently (see Exercise 6.8 on page 123). During the
 search, each newly created node must now be compared with all its predecessors. The
 computation time of depth-ﬁrst search or breadth-ﬁrst search is given by
-                                      d
-                                      X                  d
-                                                         X
-                               c1          bi þ c 2          i  bi :
-                                      i¼0                i¼0
+  d
+  X  d
+  X
+  c1   bi þ c 2   i  bi :
+  i¼0  i¼0
 
 
-Here, the ﬁrst term is the already-known cost of generating the nodes, and the
+Here, the ﬁrs  erm is the already-known cost of generating the nodes, and the
 second term is the cost of the cycle check. We can show that for large values of
 b and d,
 
-                                      d
-                                      X
-                                            i  b i  d  bd :
-                                      i¼0
+  d
+  X
+  i  b i  d  bd :
+  i¼0
 
 
 The complexity of the search with the full cycle check therefore only increases by a
 factor of d faster than for the search without a cycle check. In search trees that are not
 very deep, this extra complexity is not important. For search tasks with very deep,
 weakly branching trees, it may be advantageous to use a hash table [CLR90] to store
-the list of predecessors. Lookups in the table can be done in constant time such that
+the list of predecessors. Lookups in the table can be done in constan  ime such that
 the computation time of the search algorithm only grows by a small constant factor.
-   In summary, we can conclude that the cycle check implies hardly any additional
+  In summary, we can conclude tha  he cycle check implies hardly any additional
 overhead and is therefore worthwhile for applications with repeatedly occurring
 nodes.
 
 
-6.3    Heuristic Search
+6.3  Heuristic Search
 
 Heuristics are problem-solving strategies which in many cases ﬁnd a solution faster
 than uninformed search. However, this is not guaranteed. Heuristic search could
 require a lot more time and can even result in the solution not being found.
 
-
 [PAGE 117]
-104                                                   6   Search, Games and Problem Solving
+104  6  Search, Games and Problem Solving
 
-    We humans successfully use heuristic processes for all kinds of things. When
-buying vegetables at the supermarket, for example, we judge the various options for
+  We humans successfully use heuristic processes for all kinds of things. When
+buying vegetables a  he supermarket, for example, we judge the various options for
 a pound of strawberries using only a few simple criteria like price, appearance,
 source of production, and trust in the seller, and then we decide on the best option
-by gut feeling. It might theoretically be better to subject the strawberries to a basic
+by gut feeling. It migh  heoretically be better to subjec  he strawberries to a basic
 chemical analysis before deciding whether to buy them. For example, the straw-
 berries might be poisoned. If that were the case the analysis would have been worth
-the trouble. However, we do not carry out this kind of analysis because there is a
+the trouble. However, we do not carry ou  his kind of analysis because there is a
 very high probability that our heuristic selection will succeed and will quickly get
 us to our goal of eating tasty strawberries.
-    Heuristic decisions are closely linked with the need to make real-time decisions
+  Heuristic decisions are closely linked with the need to make real-time decisions
 with limited resources. In practice a good solution found quickly is preferred over a
 solution that is optimal, but very expensive to derive.
-    A heuristic evaluation function f(s) for states is used to mathematically model a
+  A heuristic evaluation function f(s) for states is used to mathematically model a
 heuristic. The goal is to ﬁnd, with little effort, a solution to the stated search
-problem with minimal total cost. Please note that there is a subtle difference
-between the effort to ﬁnd a solution and the total cost of this solution. For example
-it may take Google Maps half a second’s worth of effort to ﬁnd a route from the
+problem with minimal total cost. Please note tha  here is a subtle difference
+between the effor  o ﬁnd a solution and the total cost of this solution. For example
+it may take Google Maps half a second’s worth of effor  o ﬁnd a route from the
 City Hall in San Francisco to Tuolumne Meadows in Yosemite National Park, but
 the ride from San Francisco to Tuolumne Meadows by car may take four hours and
 some money for gasoline etc. (total cost).
-    Next we will modify the breadth-ﬁrst search algorithm by adding the evaluation
-function to it. The currently open nodes are no longer expanded left to right by row,
+  Next we will modify the breadth-ﬁrst search algorithm by adding the evaluation
+function to it. The currently open nodes are no longer expanded lef  o right by row,
 but rather according to their heuristic rating. From the set of open nodes, the node
 with the minimal rating is always expanded ﬁrst. This is achieved by immediately
 evaluating nodes as they are expanded and sorting them into the list of open nodes.
 The list may then contain nodes from different depths in the tree.
-    Because heuristic evaluation of states is very important for the search, we will
+  Because heuristic evaluation of states is very important for the search, we will
 differentiate from now on between states and their associated nodes. The node
-contains the state and further information relevant to the search, such as its depth in
+contains the state and further information relevan  o the search, such as its depth in
 the search tree and the heuristic rating of the state. As a result, the function
 “Successors”, which generates the successors (children) of a node, must also
 immediately calculate for these successor nodes their heuristic ratings as a com-
 ponent of each node. We deﬁne the general search algorithm HEURISTICSEARCH in
 Fig. 6.12 on page 105.
-    The node list is initialized with the starting nodes. Then, in the loop, the ﬁrst
+  The node list is initialized with the starting nodes. Then, in the loop, the ﬁrst
 node from the list is removed and tested for whether it is a solution node. If not, it
 will be expanded with the function “Successors” and its successors added to the list
 with the function “SortIn”. “SortIn(X,Y)” inserts the elements from the unsorted list
 X into the ascendingly sorted list Y. The heuristic rating is used as the sorting key.
-Thus it is guaranteed that the best node (that is, the one with the lowest heuristic
-value) is always at the beginning of the list.3
+Thus it is guaranteed tha  he best node (that is, the one with the lowest heuristic
+value) is always a  he beginning of the list.3
 
 3
  When sorting in a new node from the node list, it may be advantageous to check whether the node
 is already available and, if so, to delete the duplicate.
 
-
 [PAGE 118]
-6.3 Heuristic Search                                                                      105
+6.3 Heuristic Search  105
 
 
 
-           H EURISTIC S EARCH(Start, Goal)
-           NodeList = [Start]
-           While True
-              If NodeList = ∅ Return(“No solution”)
-              Node = First(NodeList)
-              NodeList = Rest(NodeList)
-              If GoalReached(Node, Goal) Return(“Solution found”, Node)
-              NodeList = SortIn(Successors(Node),NodeList)
+  H EURISTIC S EARCH(Start, Goal)
+  NodeList = [Start]
+  While True
+  If NodeList = ∅ Return(“No solution”)
+  Node = First(NodeList)
+  NodeList = Rest(NodeList)
+  If GoalReached(Node, Goal) Return(“Solution found”, Node)
+  NodeList = SortIn(Successors(Node),NodeList)
 
 
 Fig. 6.12 The algorithm for heuristic search
@@ -278,25 +273,24 @@ Fig. 6.12 The algorithm for heuristic search
 
 
 Fig. 6.13 He: “Dear, think of the fuel cost! I’ll pluck one for you somewhere else.” She: “No,
-I want that one over there!”
+I wan  hat one over there!”
 
 
-   Depth-ﬁrst and breadth-ﬁrst search also happen to be special cases of the
+  Depth-ﬁrst and breadth-ﬁrst search also happen to be special cases of the
 function HEURISTICSEARCH. We can easily generate them by plugging in the
 appropriate evaluation function (Exercise 6.11 on page 123).
-   The best heuristic would be a function that calculates the actual costs from each
+  The best heuristic would be a function that calculates the actual costs from each
 node to the goal. To do that, however, would require a traversal of the entire search
-space, which is exactly what the heuristic is supposed to prevent. Therefore we need
+space, which is exactly wha  he heuristic is supposed to prevent. Therefore we need
 a heuristic that is fast and simple to compute. How do we ﬁnd such a heuristic?
-   An interesting idea for ﬁnding a heuristic is simpliﬁcation of the problem. The
+  An interesting idea for ﬁnding a heuristic is simpliﬁcation of the problem. The
 original task is simpliﬁed enough that it can be solved with little computational
 cost. The costs from a state to the goal in the simpliﬁed problem then serve as an
 estimate for the actual problem (see Fig. 6.13). This cost estimate function we
 denote h.
 
-
 [PAGE 119]
-106                                                   6   Search, Games and Problem Solving
+106  6  Search, Games and Problem Solving
 
 6.3.1 Greedy Search
 
@@ -310,30 +304,29 @@ the problem. Instead of searching the optimal route, we ﬁrst determine from ev
 node a route with minimal flying distance to the goal. We choose Ulm as the
 destination. Thus the cost estimate function becomes
 
-                      hðsÞ ¼ flying distance from city s to Ulm.
+  hðsÞ ¼ flying distance from city s to Ulm.
 
-The flying distances from all cities to Ulm are given in Fig. 6.14 next to the graph.
-   The search tree for starting in Linz is represented in Fig. 6.15 on page 107 left.
-We can see that the tree is very slender. The search thus ﬁnishes quickly. Unfor-
+The flying distances from all cities to Ulm are given in Fig. 6.14 nex  o the graph.
+  The search tree for starting in Linz is represented in Fig. 6.15 on page 107 left.
+We can see tha  he tree is very slender. The search thus ﬁnishes quickly. Unfor-
 tunately, this search does not always ﬁnd the optimal solution. For example, this
 algorithm fails to ﬁnd the optimal solution when starting in Mannheim (Fig. 6.15
 on page 107 right). The Mannheim–Nürnberg–Ulm path has a length of 401 km.
 The route Mannheim–Karlsruhe–Stuttgart–Ulm would be signiﬁcantly shorter at
 238 km. As we observe the graph, the cause of this problem becomes clear.
-Nürnberg is in fact somewhat closer than Karlsruhe to Ulm, but the distance from
+Nürnberg is in fact somewhat closer than Karlsruhe to Ulm, bu  he distance from
 Mannheim to Nürnberg is signiﬁcantly greater than that from Mannheim to Karl-
 sruhe. The heuristic only looks ahead “greedily” to the goal instead of also taking
-into account the stretch that has already been laid down to the current node. This is
-why we give it the name greedy search.
+into accoun  he stretch that has already been laid down to the current node. This is
+why we give i  he name greedy search.
 
 
 
 
 Fig. 6.14 City graph with flying distances from all cities to Ulm
 
-
 [PAGE 120]
-6.3 Heuristic Search                                                                               107
+6.3 Heuristic Search  107
 
 
 
@@ -345,24 +338,24 @@ München is given
 
 6.3.2 A★-Search
 
-We now want to take into account the costs that have accrued during the search up
+We now wan  o take into accoun  he costs that have accrued during the search up
 to the current node s. First we deﬁne the cost function
 
-           gðsÞ ¼ Sum of accrued costs from the start to the current node;
+  gðsÞ ¼ Sum of accrued costs from the star  o the current node;
 
-then add to that the estimated cost to the goal and obtain as the heuristic evaluation
+then add to tha  he estimated cos  o the goal and obtain as the heuristic evaluation
 function
 
-                                        f ðsÞ ¼ gðsÞ þ hðsÞ:
+  f ðsÞ ¼ gðsÞ þ hðsÞ:
 
  Now we add yet another small, but important requirement.
 
 
-   Deﬁnition 6.4 A heuristic cost estimate function h(s) that never overestimates
-   the actual cost from state s to the goal is called admissible.
+  Deﬁnition 6.4 A heuristic cost estimate function h(s) that never overestimates
+  he actual cost from state s to the goal is called admissible.
 
 
-    The function HEURISTICSEARCH together with an evaluation function
+  The function HEURISTICSEARCH together with an evaluation function
 f(s) = g(s) + h(s) and an admissible heuristic function h is called A★-algorithm. This
 famous algorithm is complete and optimal. A★ thus always ﬁnds the shortest
 solution for every solvable search problem. We will explain and prove this in the
