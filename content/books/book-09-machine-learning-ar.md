@@ -5,6 +5,7 @@ date: 2026-12-29
 slug: "machine-learning-for-beginners-ar"
 draft: true
 author: "عماد لمراني"
+original_author: "John Paul Mueller وLuca Massaron"
 language: "العربية"
 edition: "الإصدار العربي قيد الإعداد · الأصل 2016"
 pages: 435
