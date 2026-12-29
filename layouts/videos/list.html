@@ -14,11 +14,11 @@
   {{ end }}
   {{ if gt (len $videoPages) 0 }}
     <p class="video-library-count">{{ len $videoPages }} فيديو تعليمي</p>
-    <div class="video-library-grid">
-      {{ range $videoPages }}
-        {{ $article := .article }}
-        {{ $video := .video }}
-        <article class="video-library-card">
+    <div class="video-library-grid" id="videoLibraryGrid">
+      {{ range $index, $entry := $videoPages }}
+        {{ $article := $entry.article }}
+        {{ $video := $entry.video }}
+        <article class="video-library-card"{{ if ge $index 6 }} hidden data-video-hidden="true"{{ end }}>
           <div class="video-library-player">
             <video controls preload="none" playsinline poster="{{ $video.poster | safeURL }}" aria-label="{{ printf "فيديو: %s" $article.Title }}">
               <source src="{{ $video.video | safeURL }}" type="video/mp4">
@@ -39,6 +39,15 @@
         </article>
       {{ end }}
     </div>
+    {{ if gt (len $videoPages) 6 }}
+      <div class="video-library-more-wrap">
+        <button class="btn btn-primary video-library-more" type="button" data-video-load-more aria-controls="videoLibraryGrid" aria-expanded="false">
+          <span data-video-more-label>مشاهدة المزيد</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <p class="video-library-more-status" data-video-more-status role="status" aria-live="polite"></p>
+      </div>
+    {{ end }}
   {{ else }}
     <div class="video-library-empty" role="status">
       <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
