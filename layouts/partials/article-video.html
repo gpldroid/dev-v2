@@ -15,6 +15,5 @@
       <a href="{{ .video | safeURL }}">مشاهدة الفيديو التعليمي</a>.
     </video>
   </div>
-  {{ with .transcript }}<p class="article-video__transcript"><a href="{{ . | safeURL }}">قراءة نص التعليق الصوتي</a></p>{{ end }}
 </section>
 {{- end -}}
