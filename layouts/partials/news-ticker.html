@@ -1,7 +1,7 @@
 {{- $config := .config -}}
 {{- $section := site.GetPage (printf "/%s" $config.section) -}}
 {{- $items := slice -}}
-{{- if eq $config.section "articles" -}}
+{{- if or (eq $config.section "blog") (eq $config.section "articles") -}}
   {{- $allArticles := slice -}}
   {{- range site.RegularPages -}}
     {{- if eq .Type "blog" -}}{{- $allArticles = $allArticles | append . -}}{{- end -}}
