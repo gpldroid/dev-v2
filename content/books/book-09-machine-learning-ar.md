@@ -36,7 +36,9 @@ allow_embed: false
 5. تطبيق التعلم على مشكلات واقعية.
 6. أدوات وحزم تعلم الآلة وتحسين النماذج.
 
-## الفصول المترجمة
+## فهرس الكتاب والفصول المترجمة
+
+- [فهرس الكتاب الكامل](/book-chapters/book-09-machine-learning-ar/contents/)
 
 - [الفصل الأول: معرفة الحقيقة بشأن الذكاء الاصطناعي](/book-chapters/book-09-machine-learning-ar/chapter-01/)
 - [فهرس الكتاب وبيانات الطبعة](/book-chapters/book-09-machine-learning-ar/front-matter/)
