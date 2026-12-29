@@ -4084,3 +4084,7 @@ table {
 .header .nav-dropdown-panel.nav-scroll-list::-webkit-scrollbar-track { background: rgba(255,255,255,.06); border-radius: 8px; }
 .header .nav-dropdown-panel.nav-scroll-list::-webkit-scrollbar-thumb { background: var(--brand-gold); border-radius: 8px; }
 .header .mobile-nav .nav-dropdown-panel.nav-scroll-list { max-height: min(48vh, 360px); overflow-y: auto; }
+
+
+.footer-brand-logo { display: inline-flex; align-items: center; margin-bottom: .5rem; }
+.footer-brand-logo img { display: block; width: 112px; height: 56px; object-fit: contain; }
