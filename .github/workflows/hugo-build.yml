@@ -63,6 +63,14 @@ jobs:
           test -s static/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf
           test -s static/books/pdf/the-data-science-design-manual-steven-skiena.pdf
           test -s static/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf
+          # Keep source PDFs out of Hugo's content resources: publish only the
+          # canonical, author-friendly filenames under /books/pdf/.
+          rm content/books/2017_Book_IntroductionToArtificialIntell.pdf
+          rm content/books/2017_Book_TheDataScienceDesignManual.pdf
+          rm content/books/5_6158989815497884442.pdf
+          test ! -e content/books/2017_Book_IntroductionToArtificialIntell.pdf
+          test ! -e content/books/2017_Book_TheDataScienceDesignManual.pdf
+          test ! -e content/books/5_6158989815497884442.pdf
 
       - name: Build site
         run: hugo --gc --minify --destination public
