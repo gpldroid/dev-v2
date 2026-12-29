@@ -420,3 +420,21 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
   }catch(error){output.textContent='تعذر تحميل فهرس البحث. أعد المحاولة بعد قليل.';console.error(error);}
  });
 })();
+
+/* Progressive video library: reveal six more videos on demand. */
+(()=>{'use strict';
+ const button=document.querySelector('[data-video-load-more]');
+ const grid=document.getElementById('videoLibraryGrid');
+ if(!button||!grid)return;
+ const status=document.querySelector('[data-video-more-status]');
+ const label=button.querySelector('[data-video-more-label]');
+ button.addEventListener('click',()=>{
+  const hidden=[...grid.querySelectorAll('[data-video-hidden="true"]')].slice(0,6);
+  hidden.forEach(card=>{card.hidden=false;card.removeAttribute('data-video-hidden');});
+  const remaining=grid.querySelector('[data-video-hidden="true"]');
+  button.setAttribute('aria-expanded',remaining?'false':'true');
+  if(status)status.textContent=hidden.length?'تم عرض '+hidden.length+' فيديوهات إضافية.':'';
+  if(!remaining){button.remove();return;}
+  if(label)label.textContent='مشاهدة المزيد';
+ });
+})();
