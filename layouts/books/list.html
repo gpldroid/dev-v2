@@ -1,14 +1,5 @@
 {{ define "main" }}
   {{ $books := where .RegularPages "Draft" false }}
-  {{/* Force Hugo to publish the three PDF page resources from this books section bundle. */}}
-  {{ range .Resources }}
-    {{ if eq .MediaType.SubType "pdf" }}
-      {{ $name := .Name }}
-      {{ if eq $name "2017_Book_IntroductionToArtificialIntell.pdf" }}{{ $pdf := resources.Copy "books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf" . }}{{ $pdf.RelPermalink }}{{ end }}
-      {{ if eq $name "2017_Book_TheDataScienceDesignManual.pdf" }}{{ $pdf := resources.Copy "books/pdf/the-data-science-design-manual-steven-skiena.pdf" . }}{{ $pdf.RelPermalink }}{{ end }}
-      {{ if eq $name "5_6158989815497884442.pdf" }}{{ $pdf := resources.Copy "books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" . }}{{ $pdf.RelPermalink }}{{ end }}
-    {{ end }}
-  {{ end }}
   <section class="container section books-archive" aria-labelledby="books-title">
     <header class="section-head">
       <span class="kicker">المعرفة متاحة للجميع</span>
