@@ -1,6 +1,6 @@
 ---
 title: "Machine Learning For Dummies"
-description: "John Paul Mueller's approachable introduction to machine learning explains how computers find patterns in data and how those patterns are turned into useful predictions. The book introduces core concepts, common techniques and practical considerations in an accessible style for readers who are new to the subject."
+description: "مدخل مبسط إلى تعلم الآلة يشرح كيف تكتشف الحواسيب الأنماط في البيانات وتستخدمها لإجراء التوقعات والتصنيفات. يقدم John Paul Mueller المفاهيم الأساسية والتقنيات الشائعة والاعتبارات العملية بأسلوب مناسب لمن يبدأ التعرف إلى هذا المجال."
 date: 2026-12-29
 slug: "machine-learning-for-dummies-john-paul-mueller"
 draft: false
@@ -17,14 +17,14 @@ pdf_file: "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf"
 allow_download: true
 allow_embed: true
 ---
-## About this book
+## عن هذا الكتاب
 
-Machine learning can sound intimidating when it is introduced through equations and specialist terminology. John Paul Mueller's *Machine Learning For Dummies* takes a more welcoming route, introducing the central idea of learning patterns from examples and using those patterns to make decisions or predictions.
+قد يبدو تعلم الآلة معقداً بسبب المصطلحات والمعادلات، لكن فكرته الأساسية يمكن فهمها ببساطة: يتعلم الحاسوب من الأمثلة والبيانات، ثم يستخدم الأنماط التي اكتشفها للمساعدة في التنبؤ أو التصنيف أو اتخاذ القرار.
 
-The book is intended to help newcomers build a mental map of the field: what machine learning can do, how a learning task is approached, and why data, model choice and evaluation all matter. It offers an accessible first step before readers move on to more technical material.
+يأخذ John Paul Mueller القارئ في جولة تمهيدية للتعرف إلى هذا المجال، ويوضح المفاهيم الأساسية والطرائق الشائعة، مع إبراز أهمية البيانات واختيار النموذج وتقييم أدائه. إنه مدخل يساعدك على فهم الصورة العامة قبل الانتقال إلى دراسة الخوارزميات والبرمجة بصورة أكثر تخصصاً.
 
-## Who is it for?
+## لمن هذا الكتاب؟
 
-It is suited to curious beginners, students and professionals who want a readable orientation before studying algorithms in detail. Readers should treat it as an introductory guide and consult current technical documentation when implementing specific tools or methods.
+للمبتدئين والطلاب والمهنيين الذين يريدون التعرف إلى تعلم الآلة دون افتراض خبرة تقنية متقدمة. وهو مناسب كبداية تمهيدية، مع الرجوع إلى المراجع والتوثيق الحديث عند تطبيق الأدوات عملياً.
 
-**Original language:** English. The source PDF is offered as the original edition, not as a newly translated or revised release.
+**لغة الكتاب:** الإنجليزية. ملف التنزيل هو الإصدار الأصلي، والوصف أعلاه تعريف عربي بمحتواه.
