@@ -13,7 +13,7 @@ import tinycss2
 PUBLIC = Path("public")
 CSS_ROOT = PUBLIC / "assets" / "css"
 HOMEPAGE = PUBLIC / "index.html"
-SOURCE_STYLESHEETS = ("style.css", "custom-theme.css", "home.css", "news-tickers.css")
+SOURCE_STYLESHEETS = ("home.css", "news-tickers.css", "style.css", "custom-theme.css")
 BUNDLE_HREF = "/assets/css/homepage.css?v=20261229-1"
 NESTED_RULE_AT_RULES = {"media", "supports", "container", "layer", "document", "scope", "starting-style"}
 CLASS_PATTERN = re.compile(r"\.([A-Za-z_][A-Za-z0-9_-]*)")
