@@ -97,6 +97,17 @@ jobs:
             machine-learning-for-dummies-john-paul-mueller; do
             test -s "public/books/$page/index.html"
           done
+          test -s public/books/index.html
+          grep -Fq "تنزيل PDF" public/books/index.html
+          grep -Fq "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf" public/books/index.html
+          grep -Fq "/books/pdf/the-data-science-design-manual-steven-skiena.pdf" public/books/index.html
+          grep -Fq "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" public/books/index.html
+          for file in \
+            introduction-to-artificial-intelligence-wolfgang-ertel.pdf \
+            the-data-science-design-manual-steven-skiena.pdf \
+            machine-learning-for-dummies-john-paul-mueller.pdf; do
+            grep -Fq "/books/pdf/$file" public/books/*/index.html
+          done
 
       - name: Validate article taxonomy archives and legacy aliases
         run: python3 .github/scripts/validate_article_taxonomy.py --public-dir public
