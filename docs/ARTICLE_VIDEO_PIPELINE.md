@@ -52,7 +52,7 @@ Every new or materially updated published article in the supported sections ente
 
 - Manifest snapshot: **9 article entries** in `data/article_videos.json`.
 - Every entry currently contains all seven expected metadata fields: MP4 URL, WebP poster URL, Arabic VTT URL, transcript URL, source hash, release tag, and generation timestamp.
-- The nine entries reference **3 distinct GitHub Release tags**. This is a repository-manifest count, not an independent HTTP availability check of every release asset or a confirmation that every corresponding page has been re-verified after deployment.
+- The nine entries reference **3 published GitHub Release tags**. GitHub's release metadata reports **12 uploaded assets per release (36 total)**, covering the four expected asset types for each article. This verifies the release asset inventory and upload state, but is not an independent HTTP download test or a confirmation that every corresponding page has been re-verified after deployment.
 - Standard batch capacity: **up to 3 articles per run**; the workflow's manual input allows 1–10.
 - Scheduled cadence: daily at **02:35 UTC**; qualifying content or generator/workflow pushes to `main` can also trigger a run.
 - Queue state and the latest workflow execution result must be checked in GitHub Actions before describing another batch as pending, running, or complete. Do not count queued or in-progress renders as published videos.
