@@ -318,7 +318,7 @@ text-transform: uppercase;
     z-index: 1002;
     inset: auto 12px max(10px, env(safe-area-inset-bottom)) 12px;
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 3px;
     padding: 8px 5px;
     border: 1px solid rgba(212,175,55,.42);
@@ -334,8 +334,8 @@ text-transform: uppercase;
 @media (max-width: 520px) {
   .header .mobile-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tab-bar { inset-inline: 7px; padding: 6px 3px; }
-  .tab-bar a { font-size: .61rem; }
-  .tab-bar a i { font-size: .92rem; }
+  .tab-bar a { font-size: .56rem; gap: 2px; }
+  .tab-bar a i { font-size: .88rem; }
 }
 
 /* 5. BUTTONS & UI ELEMENTS

@@ -9,9 +9,18 @@ on:
       - "content/digital-marketing/**"
       - "content/productivity/**"
       - ".github/scripts/article-video-batch.mjs"
+      - "static/images/article-video-teacher.svg"
       - ".github/workflows/article-video-batch.yml"
   workflow_dispatch:
     inputs:
+      video_style:
+        description: "Visual style for generated videos"
+        required: true
+        default: "animated_characters"
+        type: choice
+        options:
+          - animated_characters
+          - classic
       limit:
         description: "Maximum number of articles to render in this batch"
         required: false
@@ -76,9 +85,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          LIMIT="${{ github.event.inputs.limit || '3' }}"
+          LIMIT="${{ github.event.inputs.limit || (github.event_name == 'push' && '1' || '3') }}"
+          STYLE="${{ github.event.inputs.video_style || 'animated_characters' }}"
           TAG="article-videos-${GITHUB_RUN_ID}"
-          node .github/scripts/article-video-batch.mjs --limit "$LIMIT" --release-tag "$TAG"
+          node .github/scripts/article-video-batch.mjs --limit "$LIMIT" --style "$STYLE" --release-tag "$TAG"
           if [ -z "$(find dist/article-videos -type f -name '*.mp4' -print -quit)" ]; then
             echo "No new videos; nothing to publish."
             exit 0

@@ -153,15 +153,16 @@ test("homepage sidebar and footer reuse the same accessible social links", () =>
   const social = read("layouts/partials/social-links.html");
   assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(footer, /partial "social-links\.html"/);
-  for (const platform of ["social-whatsapp", "social-facebook", "social-github", "social-email"]) {
+  for (const platform of ["social-whatsapp", "social-facebook", "social-email"]) {
     assert.ok(social.includes(platform), "missing social platform " + platform);
   }
+  assert.doesNotMatch(social, /social-github|fa-github/);
 });
 
 test("primary navigation exposes Books without a duplicate mobile tab bar", () => {
   const header = read("layouts/partials/header.html");
   const footer = read("layouts/partials/footer.html");
-  assert.match(header, /href=.*books.*الكتب/);
+  assert.match(header, /href=.*books.*كتب/);
   assert.doesNotMatch(footer, /class="tab-bar"|data-page=/);
 });
 
