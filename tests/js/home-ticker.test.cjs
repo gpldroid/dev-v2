@@ -250,7 +250,10 @@ test("news ticker moves left-to-right while keeping Arabic headline text RTL", (
   assert.match(css, /\.home-news-ticker__track\{[^}]*direction:ltr/);
   assert.match(css, /\.home-news-ticker__item\{[^}]*direction:rtl/);
   assert.match(css, /@keyframes home-news-ticker-marquee\{from\{transform:translate3d\(-50%,0,0\)\}to\{transform:translate3d\(0,0,0\)\}\}/);
-  assert.ok(partial.includes("range $items") && partial.includes('aria-hidden="true" inert'));
+  assert.match(partial, /range \\(slice 1 2\\)[\\s\\S]*?home-news-ticker__group/);
+  assert.match(partial, /aria-hidden="true" inert/);
+  assert.match(css, /\\.home-news-ticker__track\\{[^}]*gap:0/);
+  assert.match(css, /\\.home-news-ticker__group\\{[^}]*padding:0 30px 0 0/);
 });
 
 test("original English source books are discoverable with descriptions, authors, covers and PDF links", () => {
