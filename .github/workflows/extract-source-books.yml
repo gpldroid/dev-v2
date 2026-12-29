@@ -34,13 +34,14 @@ jobs:
             pdfinfo "$pdf" > "$out/metadata.txt"
             pdftotext -layout -enc UTF-8 "$pdf" "$out/full-text.txt"
             python - "$out/full-text.txt" "$out" <<'PY'
-          import pathlib, sys
+          import pathlib, sys, re
           source = pathlib.Path(sys.argv[1])
           target = pathlib.Path(sys.argv[2])
           pages = source.read_text(encoding="utf-8", errors="replace").split("\f")
           if pages and not pages[-1].strip():
               pages.pop()
           (target / "page-count.txt").write_text(str(len(pages)) + "\n", encoding="utf-8")
+          pages = [re.sub(r"[ \\t]{3,}", "  ", page).strip() for page in pages]
           for start in range(0, len(pages), 8):
               chunk = pages[start:start+8]
               (target / f"pages-{start+1:04d}-{start+len(chunk):04d}.txt").write_text(
