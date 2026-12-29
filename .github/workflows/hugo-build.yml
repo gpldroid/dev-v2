@@ -53,6 +53,17 @@ jobs:
       - name: Generate article covers before Hugo build
         run: python generate_article_images.py
 
+      - name: Stage original English book PDFs
+        run: |
+          set -euo pipefail
+          mkdir -p static/books/pdf
+          cp content/books/2017_Book_IntroductionToArtificialIntell.pdf static/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf
+          cp content/books/2017_Book_TheDataScienceDesignManual.pdf static/books/pdf/the-data-science-design-manual-steven-skiena.pdf
+          cp content/books/5_6158989815497884442.pdf static/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf
+          test -s static/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf
+          test -s static/books/pdf/the-data-science-design-manual-steven-skiena.pdf
+          test -s static/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf
+
       - name: Build site
         run: hugo --gc --minify --destination public
 
