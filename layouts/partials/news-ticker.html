@@ -21,14 +21,20 @@
       <div class="home-news-ticker__viewport" aria-label="{{ $config.ariaLabel }}">
         <div class="home-news-ticker__track">
           {{- range (slice 1 2) }}
-            <ul class="home-news-ticker__group"{{ if eq . 2 }} aria-hidden="true" inert{{ end }}>
+            {{- $copy := . -}}
+            <ul class="home-news-ticker__group"{{ if eq $copy 2 }} aria-hidden="true" inert{{ end }}>
               {{- range $items }}
                 <li class="home-news-ticker__item">
-                  {{- if eq $ . }}
+                  {{- if eq $copy 1 }}
                     <a href="{{ .RelPermalink }}">
                       <span class="home-news-ticker__item-title">{{ .LinkTitle | plainify }}</span>
                       {{- with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{- end }}
                     </a>
+                  {{- else }}
+                    <span class="home-news-ticker__item-copy">
+                      <span class="home-news-ticker__item-title">{{ .LinkTitle | plainify }}</span>
+                      {{- with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{- end }}
+                    </span>
                   {{- end }}
                 </li>
               {{- end }}
