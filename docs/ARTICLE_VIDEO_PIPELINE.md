@@ -48,12 +48,14 @@ Every new or materially updated published article in the supported sections ente
 - [ ] The article page displays the player before the conclusion, with native controls and captions.
 - [ ] The published page works on mobile and desktop; no article permalink or SEO metadata changes are introduced by video generation.
 
-## Current production baseline — 2026-12-28
+## Current production baseline — 2026-12-29
 
-- Confirmed published video assets: **3** (first successful batch).
-- Confirmed article entries in `data/article_videos.json`: **3**.
-- Confirmed standard batch capacity: **3 articles per run**.
-- The next batch is pending until a subsequent workflow run completes and its release plus manifest are verified. Do not count queued or in-progress renders as published videos.
+- Manifest snapshot: **9 article entries** in `data/article_videos.json`.
+- Every entry currently contains all seven expected metadata fields: MP4 URL, WebP poster URL, Arabic VTT URL, transcript URL, source hash, release tag, and generation timestamp.
+- The nine entries reference **3 distinct GitHub Release tags**. This is a repository-manifest count, not an independent HTTP availability check of every release asset or a confirmation that every corresponding page has been re-verified after deployment.
+- Standard batch capacity: **up to 3 articles per run**; the workflow's manual input allows 1–10.
+- Scheduled cadence: daily at **02:35 UTC**; qualifying content or generator/workflow pushes to `main` can also trigger a run.
+- Queue state and the latest workflow execution result must be checked in GitHub Actions before describing another batch as pending, running, or complete. Do not count queued or in-progress renders as published videos.
 
 ## Implementation references
 
