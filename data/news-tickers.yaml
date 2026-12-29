@@ -12,7 +12,7 @@ tools:
   limit: 8
 articles:
   title: "آخر المقالات"
-  section: "articles"
+  section: "blog"
   ariaLabel: "أحدث المقالات المنشورة"
   emptyText: "ستظهر المقالات الجديدة هنا فور نشرها."
   limit: 8
