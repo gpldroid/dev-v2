@@ -1,0 +1,61 @@
+name: Extract English source books for Arabic translation
+on:
+  push:
+    branches:
+      - translation/arabic-source-books
+    paths:
+      - ".github/workflows/extract-source-books.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: extract-source-books
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: translation/arabic-source-books
+      - name: Install PDF text extraction tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+      - name: Extract PDFs and split into reviewable source chunks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/source-books-extracted
+          for pdf in content/books/*.pdf; do
+            name="$(basename "${pdf%.pdf}")"
+            out="docs/source-books-extracted/$name"
+            mkdir -p "$out"
+            pdfinfo "$pdf" > "$out/metadata.txt"
+            pdftotext -layout -enc UTF-8 "$pdf" "$out/full-text.txt"
+            python - "$out/full-text.txt" "$out" <<'PY'
+          import pathlib, sys
+          source = pathlib.Path(sys.argv[1])
+          target = pathlib.Path(sys.argv[2])
+          pages = source.read_text(encoding="utf-8", errors="replace").split("\f")
+          if pages and not pages[-1].strip():
+              pages.pop()
+          (target / "page-count.txt").write_text(str(len(pages)) + "\n", encoding="utf-8")
+          for start in range(0, len(pages), 8):
+              chunk = pages[start:start+8]
+              (target / f"pages-{start+1:04d}-{start+len(chunk):04d}.txt").write_text(
+                  "\n\n".join(f"[PAGE {start+i+1}]\n{page}" for i, page in enumerate(chunk)),
+                  encoding="utf-8"
+              )
+          PY
+            rm "$out/full-text.txt"
+          done
+      - name: Commit extracted source text
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/source-books-extracted
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract source PDFs for Arabic translation"
+            git push origin translation/arabic-source-books
+          fi
