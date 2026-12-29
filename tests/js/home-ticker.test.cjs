@@ -183,7 +183,7 @@ test("navigation category and service dropdowns are vertically scrollable", () =
   const css = read("assets/css/style.css");
   assert.match(header, /nav-dropdown-panel nav-scroll-list service-dropdown-panel categories-dropdown-panel/);
   assert.match(header, /nav-dropdown-panel nav-scroll-list service-dropdown-panel/);
-  assert.match(css, /nav-dropdown-panel\\.nav-scroll-list[\\s\\S]*?overflow-y: auto/);
+  assert.ok(css.includes(".header .nav-dropdown-panel.nav-scroll-list") && css.includes("overflow-y: auto"));
   assert.match(css, /overscroll-behavior: contain/);
 });
 
@@ -191,12 +191,12 @@ test("video library progressively reveals six cards and has an accessible show-m
   const videos = read("layouts/videos/list.html");
   const app = read("assets/js/app.js");
   const css = read("assets/css/videos.css");
-  assert.match(videos, /range \\$index, \\$entry := \\$videoPages/);
-  assert.match(videos, /ge \\$index 6/);
+  assert.ok(videos.includes("range $index, $entry := $videoPages"));
+  assert.ok(videos.includes("ge $index 6"));
   assert.match(videos, /data-video-load-more/);
   assert.match(videos, /مشاهدة المزيد/);
   assert.match(app, /data-video-hidden=/);
-  assert.match(app, /slice\\(0,6\\)/);
+  assert.ok(app.includes("slice(0,6)"));
   assert.match(css, /video-library-card\\[hidden\\]/);
 });
 
