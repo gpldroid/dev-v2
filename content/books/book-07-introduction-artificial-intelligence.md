@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Artificial Intelligence"
-description: "A clear, academically grounded introduction to the ideas that shaped artificial intelligence—from logic, search and problem solving to uncertainty, machine learning, neural networks and reinforcement learning. Wolfgang Ertel connects foundational theory with practical examples, making this a useful reference for students and curious readers who want to understand how AI systems reason and learn."
+description: "مدخل منظم لفهم الذكاء الاصطناعي من جذوره: كيف تبحث الأنظمة عن الحلول، وتمثل المعرفة، وتتعامل مع عدم اليقين، ثم تتعلم من البيانات. يربط Wolfgang Ertel بين الأسس النظرية والأمثلة العملية، ليمنح القارئ تصوراً متماسكاً عن طرائق بناء الأنظمة الذكية وحدودها."
 date: 2026-12-29
 slug: "introduction-to-artificial-intelligence-wolfgang-ertel"
 draft: false
@@ -17,14 +17,14 @@ pdf_file: "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf
 allow_download: true
 allow_embed: true
 ---
-## About this book
+## عن هذا الكتاب
 
-Artificial intelligence is easier to understand when its major ideas are seen as parts of one evolving discipline. Wolfgang Ertel's *Introduction to Artificial Intelligence* offers that broad view: it starts with the foundations of intelligent problem solving and logic, then moves through search, reasoning under uncertainty, learning, neural networks and reinforcement learning.
+إذا كنت تريد فهم الذكاء الاصطناعي بعيداً عن الضجيج المحيط به، فهذا الكتاب يأخذك إلى الأفكار التي يقوم عليها المجال. يبدأ بالمفاهيم المنطقية وحل المشكلات والبحث، ثم ينتقل إلى تمثيل المعرفة والاستدلال في ظل عدم اليقين، وصولاً إلى التعلم والشبكات العصبية والتعلم المعزز.
 
-Rather than treating AI as a collection of fashionable applications, the book explains the concepts and methods behind them. Its examples and exercises help readers connect formal ideas to the kinds of problems intelligent systems are designed to solve.
+ما يميز هذا العمل أنه لا يكتفي بسرد أسماء التقنيات؛ بل يشرح لماذا نحتاج إليها، وكيف ترتبط ببعضها، وما نوع المشكلات التي يمكن أن تعالجها. لذلك يمنح القارئ خريطة علمية تساعده على الانتقال من الفضول العام إلى دراسة أكثر عمقاً.
 
-## Who may find it useful?
+## لمن يناسب؟
 
-The book is a strong starting point for computer-science students, self-learners with some mathematical curiosity, and practitioners who want a structured overview of classical and modern AI foundations. Readers can use it as a course companion or as a reference while exploring individual topics in greater depth.
+يناسب طلاب علوم الحاسوب والمهتمين بالتعلم الذاتي وكل من يرغب في بناء أساس متين قبل التخصص في أحد فروع الذكاء الاصطناعي. يتطلب الاستفادة الكاملة استعداداً للتعامل مع بعض المفاهيم الرياضية والمنطقية.
 
-**Original language:** English. This listing preserves the source edition; no translated or abridged text is presented as the original.
+**لغة النسخة المتاحة:** الإنجليزية. هذا هو الإصدار الأصلي الكامل، وليس ترجمة أو مختصراً عربياً.
