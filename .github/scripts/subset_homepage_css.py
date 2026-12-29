@@ -17,14 +17,14 @@ SOURCE_STYLESHEETS = ("style.css", "custom-theme.css", "home.css", "news-tickers
 BUNDLE_HREF = "/assets/css/homepage.css?v=20261229-1"
 NESTED_RULE_AT_RULES = {"media", "supports", "container", "layer", "document", "scope", "starting-style"}
 CLASS_PATTERN = re.compile(r"\.([A-Za-z_][A-Za-z0-9_-]*)")
-CLASS_ASSIGN_PATTERN = re.compile(r"""\\bclassName?\\s*[:=]\\s*["']([^"']+)["']""", re.I)
-SET_ATTRIBUTE_PATTERN = re.compile(r"""setAttribute\\(\\s*["']class["']\\s*,\\s*["']([^"']+)["']""", re.I)
-CLASS_LIST_PATTERN = re.compile(r"""classList\\.(?:add|remove|toggle|contains)\\(([^)]*)\\)""", re.I)
+CLASS_ASSIGN_PATTERN = re.compile(r"""\bclassName?\s*[:=]\s*["']([^"']+)["']""", re.I)
+SET_ATTRIBUTE_PATTERN = re.compile(r"""setAttribute\(\s*["']class["']\s*,\s*["']([^"']+)["']""", re.I)
+CLASS_LIST_PATTERN = re.compile(r"""classList\.(?:add|remove|toggle|contains)\(([^)]*)\)""", re.I)
 STRING_PATTERN = re.compile(r"""["']([^"']+)["']""")
 TOKEN_PATTERN = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
-SCRIPT_PATTERN = re.compile(r"<script\\b[^>]*>(.*?)</script\\s*>", re.I | re.S)
-SCRIPT_SRC_PATTERN = re.compile(r"""<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>""", re.I)
-LINK_PATTERN = re.compile(r"<link\\b[^>]*>", re.I)
+SCRIPT_PATTERN = re.compile(r"<script\b[^>]*>(.*?)</script\s*>", re.I | re.S)
+SCRIPT_SRC_PATTERN = re.compile(r"""<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>""", re.I)
+LINK_PATTERN = re.compile(r"<link\b[^>]*>", re.I)
 
 SAFE_CLASSES = {
     "dark", "js", "open", "active", "visible", "hidden", "is-visible",
@@ -129,8 +129,8 @@ def rewrite_homepage_stylesheets(homepage: Path) -> int:
     def rewrite_link(match: re.Match[str]) -> str:
         nonlocal bundle_inserted
         tag = match.group(0)
-        rel_match = re.search(r"""\\brel=["']([^"']+)["']""", tag, re.I)
-        href_match = re.search(r"""\\bhref=["']([^"']+)["']""", tag, re.I)
+        rel_match = re.search(r"""\brel=["']([^"']+)["']""", tag, re.I)
+        href_match = re.search(r"""\bhref=["']([^"']+)["']""", tag, re.I)
         if not rel_match or "stylesheet" not in rel_match.group(1).lower() or not href_match:
             return tag
 
