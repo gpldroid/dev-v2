@@ -20,7 +20,7 @@ permissions:
   contents: read
 concurrency:
   group: validate-arabic-source-books
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -28,6 +28,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: translation/arabic-source-books
+          sparse-checkout: |
+            content/books
+            content/book-chapters
+            static/books/covers
+          sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
