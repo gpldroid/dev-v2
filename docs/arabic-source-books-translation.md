@@ -14,9 +14,9 @@
 
 | الملف الأصلي | الحجم التقريبي | حالة المعالجة |
 |---|---:|---|
-| `2017_Book_IntroductionToArtificialIntell.pdf` | 7.9 MB | بانتظار استخراج النص |
-| `2017_Book_TheDataScienceDesignManual.pdf` | 18.3 MB | بانتظار استخراج النص |
-| `5_6158989815497884442.pdf` | 12.4 MB | بانتظار استخراج البيانات والتعرف على العنوان |
+| `2017_Book_IntroductionToArtificialIntell.pdf` | 7.9 MB | تم استخراج 365 صفحة؛ المؤلف Wolfgang Ertel؛ العنوان: Introduction to Artificial Intelligence (Second Edition) |
+| `2017_Book_TheDataScienceDesignManual.pdf` | 18.3 MB | تم استخراج 456 صفحة؛ المؤلف Steven S. Skiena؛ العنوان: The Data Science Design Manual |
+| `5_6158989815497884442.pdf` | 12.4 MB | تم استخراج 435 صفحة؛ العنوان: Machine Learning For Dummies؛ المؤلفان John Paul Mueller وLuca Massaron |
 
 لا تُستنتج بيانات المؤلف أو الناشر أو الطبعة من اسم الملف. تُستخرج من صفحة العنوان وبيانات PDF ثم تراجع قبل اعتماد صفحة الكتاب.
 
@@ -62,4 +62,4 @@
 
 ## ملفات الاستخراج
 
-سيضع سير العمل ملفات النص المقسمة في `docs/source-books-extracted/<source-id>/` مع ملف بيانات وعدد الصفحات. هذه ملفات عمل داخلية للمراجعة والترجمة، وليست ملفات النشر النهائية.
+اكتمل الاستخراج الآلي بنجاح للملفات الثلاثة (إجمالي 1,256 صفحة). وضع سير العمل ملفات النص المقسمة في `docs/source-books-extracted/<source-id>/` مع ملف بيانات وعدد الصفحات. هذه ملفات عمل داخلية للمراجعة والترجمة، وليست ملفات النشر النهائية.
