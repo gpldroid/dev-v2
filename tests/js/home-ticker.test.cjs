@@ -175,7 +175,7 @@ test("video library uses a responsive grid and only lists videos from the manife
   assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 980px\)/);
   assert.match(css, /@media \(max-width: 640px\)/);
-  assert.doesNotMatch(base, /partial "category-cloud\.html"/);
+  assert.match(base, /partial "category-cloud\.html"/);
 });
 
 test("navigation category and service dropdowns are vertically scrollable", () => {
@@ -203,4 +203,41 @@ test("video library progressively reveals six cards and has an accessible show-m
 test("homepage sidebar no longer displays the all-articles shortcut", () => {
   const home = read("layouts/home.html");
   assert.doesNotMatch(home, /home-side-archive|جميع المقالات/);
+});
+
+
+test("article ticker uses the canonical blog section and resolves article pages by blog type", () => {
+  const config = read("data/news-tickers.yaml");
+  const ticker = read("layouts/partials/news-ticker.html");
+  const dispatch = read("layouts/partials/news-tickers.html");
+  assert.ok(config.includes('section: "blog"'));
+  assert.ok(ticker.includes('eq $config.section "blog"'));
+  assert.ok(ticker.includes('eq .Type "blog"'));
+  assert.ok(ticker.includes('href="{{ .RelPermalink }}"'));
+  assert.ok(dispatch.includes('eq $section "blog"'));
+});
+
+test("global footer category navigation is inserted above footer and has no numeric counts", () => {
+  const base = read("layouts/_default/baseof.html");
+  const categories = read("layouts/partials/category-cloud.html");
+  const css = read("assets/css/style.css");
+  assert.ok(base.indexOf('partial "category-cloud.html"') < base.indexOf('partial "footer.html"'));
+  assert.ok(categories.includes("site.Taxonomies.categories.Alphabetical"));
+  assert.ok(categories.includes('class="cloud-tag"'));
+  assert.doesNotMatch(categories, /\.Count|category-count|جميع المقالات/);
+  assert.ok(css.includes(".global-category-cloud .cloud-tag") && css.includes("color:#fff!important"));
+});
+
+test("cookie settings control uses a text label instead of a gear icon", () => {
+  const consent = read("assets/js/consent.js");
+  const css = read("assets/css/style.css");
+  assert.ok(consent.includes('title="إعدادات الخصوصية">إعدادات الخصوصية</button>'));
+  assert.doesNotMatch(consent, /class="cookie-manage"[^>]*>⚙/);
+  assert.ok(css.includes(".cookie-manage") && css.includes("width: auto"));
+});
+
+test("article video no longer exposes a transcript reading link", () => {
+  const video = read("layouts/partials/article-video.html");
+  assert.doesNotMatch(video, /قراءة نص التعليق الصوتي/);
+  assert.doesNotMatch(video, /article-video__transcript/);
 });
