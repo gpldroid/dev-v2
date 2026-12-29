@@ -241,3 +241,31 @@ test("article video no longer exposes a transcript reading link", () => {
   assert.doesNotMatch(video, /قراءة نص التعليق الصوتي/);
   assert.doesNotMatch(video, /article-video__transcript/);
 });
+
+
+test("news ticker moves left-to-right while keeping Arabic headline text RTL", () => {
+  const css = read("assets/css/news-tickers.css");
+  const partial = read("layouts/partials/news-ticker.html");
+  assert.match(css, /\.home-news-ticker__viewport\{[^}]*direction:ltr/);
+  assert.match(css, /\.home-news-ticker__track\{[^}]*direction:ltr/);
+  assert.match(css, /\.home-news-ticker__item\{[^}]*direction:rtl/);
+  assert.match(css, /@keyframes home-news-ticker-marquee\{from\{transform:translate3d\(-50%,0,0\)\}to\{transform:translate3d\(0,0,0\)\}\}/);
+  assert.match(partial, /range \$items[\s\S]*?aria-hidden="true" inert/);
+});
+
+test("original English source books are discoverable with descriptions, authors, covers and PDF links", () => {
+  const books = [
+    ["content/books/book-07-introduction-artificial-intelligence.md", "Wolfgang Ertel", "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf", "book-07-introduction-ai-original.svg"],
+    ["content/books/book-08-data-science-design-manual.md", "Steven S. Skiena", "/books/pdf/the-data-science-design-manual-steven-skiena.pdf", "book-08-data-science-design-original.svg"],
+    ["content/books/book-09-machine-learning-for-dummies.md", "John Paul Mueller", "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf", "book-09-machine-learning-dummies-original.svg"]
+  ];
+  for (const [path, author, pdf, cover] of books) {
+    const page = read(path);
+    assert.match(page, /draft: false/);
+    assert.ok(page.includes(author));
+    assert.ok(page.includes(pdf));
+    assert.ok(page.includes(cover));
+    assert.match(page, /## About this book/);
+    assert.match(page, /## Who|## What|## Who may|## What makes/);
+  }
+});
