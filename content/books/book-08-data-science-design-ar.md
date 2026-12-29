@@ -38,7 +38,9 @@ allow_embed: false
 7. البيانات الضخمة وتحقيق قابلية التوسع.
 8. خاتمة ومراجع.
 
-## الفصول المترجمة
+## فهرس الكتاب والفصول المترجمة
+
+- [فهرس الكتاب الكامل](/book-chapters/book-08-data-science-design-ar/contents/)
 
 - [الفصل الأول: ما علم البيانات؟](/book-chapters/book-08-data-science-design-ar/chapter-01/)
 - [مقدمة الكتاب](/book-chapters/book-08-data-science-design-ar/front-matter/)
