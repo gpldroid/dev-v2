@@ -4,8 +4,10 @@ description: "كتاب متخصص يستكشف توظيف الوكلاء الذ�
 date: 2026-12-30
 slug: "ai-agents-secure-software-defined-networking"
 draft: false
-author: "Authors and publisher as listed in the source PDF"
+author: "Het Mehta"
 language: "English"
+pages: 270
+publisher: "Apress"
 edition: "Original edition"
 cover: "/books/covers/ai-agents-secure-networking.svg"
 image: "/books/covers/ai-agents-secure-networking.svg"
