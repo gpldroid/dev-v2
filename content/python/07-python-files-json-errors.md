@@ -49,7 +49,13 @@ print(loaded["language"])
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [الدرس السابق](/python/06-python-functions-modules/)، [الدرس التالي](/python/08-python-oop/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [الدوال والوحدات](/python/06-python-functions-modules/)
+- [البرمجة كائنية التوجه](/python/08-python-oop/)
+- [مشروع Python مع API](/python/10-python-project-api-data/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
