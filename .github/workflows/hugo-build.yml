@@ -66,6 +66,16 @@ jobs:
           install -m 0644 "content/books/AI-Assisted Drug Design.pdf" "static/books/pdf/ai-assisted-drug-design.pdf"
           install -m 0644 "content/books/AI Identities.pdf" "static/books/pdf/ai-identities.pdf"
           install -m 0644 "content/books/Architecting Intelligent Agents in Azure.pdf" "static/books/pdf/architecting-intelligent-agents-azure.pdf"
+          # The public files must be byte-for-byte copies of the uploaded originals.
+          cmp -s content/books/2017_Book_IntroductionToArtificialIntell.pdf static/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf
+          cmp -s content/books/2017_Book_TheDataScienceDesignManual.pdf static/books/pdf/the-data-science-design-manual-steven-skiena.pdf
+          cmp -s content/books/5_6158989815497884442.pdf static/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf
+          cmp -s "content/books/Agentic AI for Engineers.pdf" static/books/pdf/agentic-ai-for-engineers.pdf
+          cmp -s "content/books/Agentic AI for Procurement.pdf" static/books/pdf/agentic-ai-for-procurement.pdf
+          cmp -s "content/books/AI Agents for Secure and Software-Defined Networking.pdf" static/books/pdf/ai-agents-secure-software-defined-networking.pdf
+          cmp -s "content/books/AI-Assisted Drug Design.pdf" static/books/pdf/ai-assisted-drug-design.pdf
+          cmp -s "content/books/AI Identities.pdf" static/books/pdf/ai-identities.pdf
+          cmp -s "content/books/Architecting Intelligent Agents in Azure.pdf" static/books/pdf/architecting-intelligent-agents-azure.pdf
           test -s static/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf
           test -s static/books/pdf/the-data-science-design-manual-steven-skiena.pdf
           test -s static/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf
@@ -89,6 +99,16 @@ jobs:
           test ! -e "content/books/AI-Assisted Drug Design.pdf"
           test ! -e "content/books/AI Identities.pdf"
           test ! -e "content/books/Architecting Intelligent Agents in Azure.pdf"
+
+      - name: Verify self-hosted PDF.js runtime assets
+        run: |
+          set -euo pipefail
+          test "$(cat static/vendor/js/pdfjs/VERSION.txt)" = "6.5.438"
+          test -s static/vendor/js/pdfjs/pdf.mjs
+          test -s static/vendor/js/pdfjs/pdf.worker.mjs
+          test -s static/vendor/js/pdfjs/standard_fonts/FoxitSans.pfb
+          test -s static/vendor/js/pdfjs/cmaps/UniJIS-UTF16-H.bcmap
+          test -s static/vendor/js/pdfjs/wasm/openjpeg.wasm
 
       - name: Build site
         run: hugo --gc --minify --destination public
@@ -119,7 +139,11 @@ jobs:
             introduction-to-artificial-intelligence-wolfgang-ertel \
             the-data-science-design-manual-steven-skiena \
             machine-learning-for-dummies-john-paul-mueller; do
-            test -s "public/books/$page/index.html"
+            test -s public/vendor/js/pdfjs/pdf.mjs
+          test -s public/vendor/js/pdfjs/pdf.worker.mjs
+          grep -Fq "6.5.438" public/vendor/js/pdfjs/VERSION.txt
+          grep -Fq "6.5.438" public/assets/js/book-reader.js
+          test -s "public/books/$page/index.html"
           done
           test -s public/books/index.html
           ! grep -Fq "book-download-link" public/books/index.html
