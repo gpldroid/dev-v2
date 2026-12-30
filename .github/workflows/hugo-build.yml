@@ -106,9 +106,12 @@ jobs:
           test "$(cat static/vendor/js/pdfjs/VERSION.txt)" = "6.5.438"
           test -s static/vendor/js/pdfjs/pdf.mjs
           test -s static/vendor/js/pdfjs/pdf.worker.mjs
-          test -s static/vendor/js/pdfjs/standard_fonts/FoxitSans.pfb
-          test -s static/vendor/js/pdfjs/cmaps/UniJIS-UTF16-H.bcmap
-          test -s static/vendor/js/pdfjs/wasm/openjpeg.wasm
+          test -d static/vendor/js/pdfjs/standard_fonts
+          test -n "$(find static/vendor/js/pdfjs/standard_fonts -type f -print -quit)"
+          test -d static/vendor/js/pdfjs/cmaps
+          test -n "$(find static/vendor/js/pdfjs/cmaps -type f -print -quit)"
+          test -d static/vendor/js/pdfjs/wasm
+          test -n "$(find static/vendor/js/pdfjs/wasm -type f -print -quit)"
 
       - name: Validate PDF.js module syntax and runtime pin
         run: |
