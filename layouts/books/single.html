@@ -27,7 +27,7 @@
         </dl>
         {{ with .Params.categories }}<div class="book-tags" aria-label="تصنيفات الكتاب">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
         {{ with .Params.public_domain_note }}<p class="book-rights-proof"><strong>بيان الحقوق:</strong> {{ . }}</p>{{ end }}
-        {{ with .Params.license_source }}<p><strong>مصدر الترخيص:</strong> <a href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">الاطلاع على مصدر إثبات الحقوق</a></p>{{ end }}
+        {{ with .Params.bibliographic_source }}<p><strong>المرجع الببليوغرافي:</strong> <a href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">بيانات الكتاب لدى الناشر</a></p>{{ end }}
         {{ if and (not $pdfURL) .Params.pdf_pending }}<p class="book-pdf-pending" role="status">نسخة PDF قيد الإعداد. يمكنك قراءة الفصول المنشورة أدناه.</p>{{ end }}
         <div class="book-actions">
           {{ if and $pdfURL .Params.allow_download }}<a class="btn btn-primary" href="{{ $pdfURL }}" download><i class="fa-solid fa-download" aria-hidden="true"></i> تنزيل PDF</a>{{ end }}
