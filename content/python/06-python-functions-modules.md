@@ -20,7 +20,7 @@ weight: 6
 
 تُعرّف الدالة باستخدام `def` ثم الاسم والأقواس والنقطتين. جسم الدالة مزاح إلى الداخل ولا ينفذ بمجرد تعريفها؛ يبدأ التنفيذ عند استدعائها:
 
-```py
+```python
 def greet():
     print("مرحباً بك!")
 
@@ -34,7 +34,7 @@ greet()
 
 تستقبل الدالة بيانات عبر المعاملات (parameters)، وتُمرر لها قيم عند الاستدعاء (arguments). استخدم `return` لإرجاع نتيجة يمكن للبرنامج تخزينها أو استخدامها:
 
-```py
+```python
 def calculate_area(width, height):
     return width * height
 
@@ -44,7 +44,7 @@ print(area)  # 15
 
 يمكن استدعاء المعاملات بالاسم لتوضيح المقصود: `calculate_area(height=3, width=5)`. وتدعم Python القيم الافتراضية:
 
-```py
+```python
 def greet(name, prefix="أهلاً"):
     return f"{prefix} {name}"
 
@@ -58,7 +58,7 @@ print(greet("نور", prefix="مرحباً"))
 
 المتغير الذي تنشئه داخل الدالة يكون محلياً في العادة ولا يمكن الوصول إليه من خارجها. أما المتغير العام فيُعرّف خارج الدوال. الاعتماد المفرط على المتغيرات العامة يجعل سلوك الدالة مرتبطاً بحالة خفية، لذا مرّر البيانات كوسائط وأعد النتائج صراحة.
 
-```py
+```python
 def apply_tax(price, rate):
     if price < 0 or rate < 0:
         raise ValueError("السعر ومعدل الضريبة يجب أن يكونا غير سالبين")
@@ -73,14 +73,14 @@ print(apply_tax(100, 0.2))  # 120.0
 
 كل ملف Python يمكن استخدامه كوحدة. إذا كان لديك `math_tools.py`:
 
-```py
+```python
 def double(value):
     return value * 2
 ```
 
 وفي ملف آخر داخل المجلد نفسه:
 
-```py
+```python
 from math_tools import double
 print(double(7))  # 14
 ```
@@ -96,7 +96,7 @@ print(double(7))  # 14
 
 عند تنفيذ ملف مباشرة، تكون قيمة `__name__` مساوية لـ `"__main__"`. استخدم النمط التالي لمنع تشغيل جزء التطبيق عند استيراد الملف:
 
-```py
+```python
 def main():
     print("تشغيل التطبيق")
 
@@ -108,7 +108,7 @@ if __name__ == "__main__":
 
 أنشئ ملفين. في `calculations.py` ضع:
 
-```py
+```python
 def average(values):
     if not values:
         raise ValueError("لا يمكن حساب متوسط قائمة فارغة")
@@ -117,7 +117,7 @@ def average(values):
 
 وفي `app.py`:
 
-```py
+```python
 from calculations import average
 
 def main():
