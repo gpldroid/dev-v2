@@ -45,7 +45,7 @@ python -m pip freeze > requirements.txt
 
 أنشئ ملف `app.py` واكتب دالة جلب البيانات:
 
-```py
+```python
 import requests
 
 API_URL = "https://jsonplaceholder.typicode.com/posts"
@@ -73,7 +73,7 @@ def fetch_posts():
 
 أضف دالة تلخص عدد المنشورات وتختار عينة من العناوين، ثم تحفظ النتيجة:
 
-```py
+```python
 import json
 from pathlib import Path
 
@@ -105,7 +105,7 @@ def save_report(report):
 
 أكمل الملف بنقطة دخول واضحة:
 
-```py
+```python
 def main():
     try:
         posts = fetch_posts()
