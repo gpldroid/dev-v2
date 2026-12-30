@@ -1,5 +1,6 @@
 {{ define "main" }}
-  {{ $books := where .RegularPages "Draft" false }}
+  {{ $books := where site.RegularPages "Section" "books" }}
+  {{ $books = where $books "Draft" false }}
   <section class="container section books-archive" aria-labelledby="books-title">
     <header class="section-head">
       <span class="kicker">المعرفة متاحة للجميع</span>
