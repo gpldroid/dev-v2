@@ -1,4 +1,26 @@
 ---
+title: "AI Identities"
+description: "يتناول الكتاب هويات الذكاء الاصطناعي، وتعريف الوكلاء والأنظمة الذكية، وإدارة الهوية والثقة والحوكمة في البيئات الرقمية."
+date: 2026-12-30
+slug: "ai-identities"
+draft: false
+author: "Rosario Mastrogiacomo"
+language: "English"
+pages: 383
+publisher: "Apress"
+edition: "Original edition"
+cover: "/books/covers/ai-identities.svg"
+image: "/books/covers/ai-identities.svg"
+cover_alt: "غلاف مخصص لكتاب AI Identities"
+categories: ["Artificial Intelligence", "Identity", "Governance"]
+license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
+bibliographic_source: "https://doi.org/10.1007/979-8-8688-2034-2"
+pdf_file: ""
+allow_download: false
+allow_embed: false
+---
+
+---
 ## نبذة عن الكتاب
 
 يتناول الكتاب هويات الذكاء الاصطناعي، وتعريف الوكلاء والأنظمة الذكية، وإدارة الهوية والثقة والحوكمة في البيئات الرقمية.
