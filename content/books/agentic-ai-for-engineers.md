@@ -4,8 +4,10 @@ description: "مدخل هندسي إلى بناء الأنظمة الوكيلة�
 date: 2026-12-30
 slug: "agentic-ai-for-engineers"
 draft: false
-author: "Authors and publisher as listed in the source PDF"
+author: "Dhivya Nagasubramanian"
 language: "English"
+pages: 442
+publisher: "Apress"
 edition: "Original edition"
 cover: "/books/covers/agentic-ai-engineers.svg"
 image: "/books/covers/agentic-ai-engineers.svg"
