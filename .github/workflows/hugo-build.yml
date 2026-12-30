@@ -60,6 +60,12 @@ jobs:
           install -m 0644 content/books/2017_Book_IntroductionToArtificialIntell.pdf static/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf
           install -m 0644 content/books/2017_Book_TheDataScienceDesignManual.pdf static/books/pdf/the-data-science-design-manual-steven-skiena.pdf
           install -m 0644 content/books/5_6158989815497884442.pdf static/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf
+          install -m 0644 "content/books/Agentic AI for Engineers.pdf" "static/books/pdf/agentic-ai-for-engineers.pdf"
+          install -m 0644 "content/books/Agentic AI for Procurement.pdf" "static/books/pdf/agentic-ai-for-procurement.pdf"
+          install -m 0644 "content/books/AI Agents for Secure and Software-Defined Networking.pdf" "static/books/pdf/ai-agents-secure-software-defined-networking.pdf"
+          install -m 0644 "content/books/AI-Assisted Drug Design.pdf" "static/books/pdf/ai-assisted-drug-design.pdf"
+          install -m 0644 "content/books/AI Identities.pdf" "static/books/pdf/ai-identities.pdf"
+          install -m 0644 "content/books/Architecting Intelligent Agents in Azure.pdf" "static/books/pdf/architecting-intelligent-agents-azure.pdf"
           test -s static/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf
           test -s static/books/pdf/the-data-science-design-manual-steven-skiena.pdf
           test -s static/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf
@@ -98,7 +104,7 @@ jobs:
             test -s "public/books/$page/index.html"
           done
           test -s public/books/index.html
-          grep -Fq "تنزيل PDF" public/books/index.html
+          grep -Fq "تحميل الكتاب" public/books/index.html
           grep -Fq "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf" public/books/index.html
           grep -Fq "/books/pdf/the-data-science-design-manual-steven-skiena.pdf" public/books/index.html
           grep -Fq "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" public/books/index.html
