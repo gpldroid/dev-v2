@@ -467,9 +467,6 @@ jobs:
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 --max-time 60 "${base_url}${asset}?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/vendor/js/pdfjs/VERSION.txt" "6.5.438"
-          for directory in standard_fonts cmaps wasm; do
-            curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 --max-time 60 "${base_url}/vendor/js/pdfjs/${directory}/?deploy=${GITHUB_SHA}" -o /dev/null || true
-          done
           check_url "/admin/config.yml" "name: turbo-github"
           check_url "/admin/config.yml" "publish_mode: editorial_workflow"
           # GitHub Pages serves the custom 404 document with an HTTP 404 status.
