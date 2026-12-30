@@ -47,7 +47,13 @@ print(calculate_total(12.5, 3))
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [الدرس السابق](/python/05-python-collections/)، [الدرس التالي](/python/07-python-files-json-errors/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [القوائم والقواميس والمجموعات](/python/05-python-collections/)
+- [الملفات وJSON والاستثناءات](/python/07-python-files-json-errors/)
+- [البيئات الافتراضية والاختبارات](/python/09-python-packages-venv-testing/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
