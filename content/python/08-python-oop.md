@@ -51,7 +51,13 @@ print(book.summary())
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [الدرس السابق](/python/07-python-files-json-errors/)، [الدرس التالي](/python/09-python-packages-venv-testing/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [الملفات وJSON والاستثناءات](/python/07-python-files-json-errors/)
+- [البيئات الافتراضية والاختبارات](/python/09-python-packages-venv-testing/)
+- [مشروع Python مع API](/python/10-python-project-api-data/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
