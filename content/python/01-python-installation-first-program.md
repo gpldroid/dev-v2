@@ -44,7 +44,13 @@ print(2 + 3)
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [مقدمة السلسلة](/python/)، [الدرس التالي](/python/02-python-variables-data-types/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [المتغيرات وأنواع البيانات](/python/02-python-variables-data-types/)
+- [المعاملات والشروط](/python/03-python-operators-conditionals/)
+- [الدوال والوحدات](/python/06-python-functions-modules/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
