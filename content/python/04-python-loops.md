@@ -48,7 +48,13 @@ while attempts < 3:
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [الدرس السابق](/python/03-python-operators-conditionals/)، [الدرس التالي](/python/05-python-collections/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [المعاملات والشروط](/python/03-python-operators-conditionals/)
+- [القوائم والقواميس والمجموعات](/python/05-python-collections/)
+- [الدوال والوحدات](/python/06-python-functions-modules/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
