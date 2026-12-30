@@ -78,7 +78,7 @@ my_project/
 
 تتيح مكتبة `unittest` المضمنة كتابة اختبارات دون تثبيت إطار إضافي. لنفترض أن `app.py` يحتوي:
 
-```py
+```python
 def add_tax(price, rate):
     if price < 0 or rate < 0:
         raise ValueError("القيم يجب ألا تكون سالبة")
@@ -87,7 +87,7 @@ def add_tax(price, rate):
 
 اكتب `tests/test_app.py`:
 
-```py
+```python
 import unittest
 from app import add_tax
 
