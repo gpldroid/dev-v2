@@ -16,9 +16,9 @@ cover_alt: "غلاف مخصص لكتاب AI Agents for Secure and Software-Defin
 categories: ["Artificial Intelligence", "Cybersecurity", "Networking"]
 license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 bibliographic_source: "https://doi.org/10.1007/979-8-8688-2358-9"
-pdf_file: ""
-allow_download: false
-allow_embed: false
+pdf_file: "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/AI%20Agents%20for%20Secure%20and%20Software-Defined%20Networking.pdf"
+allow_download: true
+allow_embed: true
 ---
 
 ---
