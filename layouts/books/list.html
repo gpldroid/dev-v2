@@ -24,11 +24,14 @@
           {{ $searchText := printf "%s %s %s %s" .Title .Params.author .Description (delimit (.Params.categories | default (slice)) " ") | plainify | lower }}
           <article class="book-card" data-book-card data-search="{{ $searchText }}">
             <a class="book-cover-link" href="{{ $book.RelPermalink }}" aria-label="تفاصيل كتاب {{ $book.Title }}">
-              {{ with $cover }}
-                <img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $book.Params.cover_alt | default (printf "غلاف كتاب %s" $book.Title) }}" loading="lazy" decoding="async">
-              {{ else }}
-                <span class="book-cover book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
-              {{ end }}
+              <span class="book-cover-frame">
+                {{ with $cover }}
+                  <img class="book-cover" src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $book.Params.cover_alt | default (printf "غلاف كتاب %s" $book.Title) }}" loading="lazy" decoding="async">
+                {{ else }}
+                  <span class="book-cover book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+                {{ end }}
+                <img class="book-cover-logo" src="{{ "assets/brand/larache-logo-source.png" | relURL }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              </span>
             </a>
             <div class="book-card-body">
               <h2><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h2>
