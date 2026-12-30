@@ -49,7 +49,13 @@ print(profile.get("name"), unique_tags)
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [الدرس السابق](/python/04-python-loops/)، [الدرس التالي](/python/06-python-functions-modules/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [الحلقات التكرارية](/python/04-python-loops/)
+- [الدوال والوحدات](/python/06-python-functions-modules/)
+- [الملفات وJSON والاستثناءات](/python/07-python-files-json-errors/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
