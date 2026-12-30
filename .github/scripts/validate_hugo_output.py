@@ -277,8 +277,11 @@ else:
     missing_lessons = [route for route in lesson_routes if f'href="{route}"' not in archive_html]
     if missing_lessons:
         fail("python/index.html: learning archive does not link to every lesson: " + ", ".join(missing_lessons))
-    if len(re.findall(r'<article\\b[^>]*\\bclass="[^"]*\\barticle-card\\b', archive_html)) < len(python_lessons):
-        fail(f"python/index.html: expected {len(python_lessons)} visible lesson cards")
+    archive_parser = OutputParser()
+    archive_parser.feed(archive_html)
+    archive_parser.close()
+    if archive_parser.article_card_count < len(python_lessons):
+        fail(f"python/index.html: expected {len(python_lessons)} visible lesson cards, found {archive_parser.article_card_count}")
 for lesson in python_lessons:
     route = markdown_article_route(lesson)
     output = generated_route_path(route)
