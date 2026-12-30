@@ -48,7 +48,13 @@ print(grade)
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [الدرس السابق](/python/02-python-variables-data-types/)، [الدرس التالي](/python/04-python-loops/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [المتغيرات وأنواع البيانات](/python/02-python-variables-data-types/)
+- [الحلقات التكرارية](/python/04-python-loops/)
+- [القوائم والقواميس والمجموعات](/python/05-python-collections/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
