@@ -110,6 +110,15 @@ jobs:
           test -s static/vendor/js/pdfjs/cmaps/UniJIS-UTF16-H.bcmap
           test -s static/vendor/js/pdfjs/wasm/openjpeg.wasm
 
+      - name: Validate PDF.js module syntax and runtime pin
+        run: |
+          set -euo pipefail
+          node --check assets/js/book-reader.js
+          grep -Fq "6.5.438" static/vendor/js/pdfjs/VERSION.txt
+          grep -Fq "pdf.worker.mjs" assets/js/book-reader.js
+          grep -Fq "standardFontDataUrl" assets/js/book-reader.js
+          grep -Fq "cMapUrl" assets/js/book-reader.js
+
       - name: Build site
         run: hugo --gc --minify --destination public
 
@@ -219,6 +228,26 @@ jobs:
           test -s public/admin/preview.css
           grep -Fq "name: turbo-github" public/admin/config.yml
           grep -Fq "publish_mode: editorial_workflow" public/admin/config.yml
+
+      - name: Verify Python learning series publication
+        run: |
+          set -euo pipefail
+          test -s public/python/index.html
+          for page in \
+            01-python-installation-first-program \
+            02-python-variables-data-types \
+            03-python-operators-conditionals \
+            04-python-loops \
+            05-python-collections \
+            06-python-functions-modules \
+            07-python-files-json-errors \
+            08-python-oop \
+            09-python-packages-venv-testing \
+            10-python-project-api-data; do
+            test -s "public/python/$page/index.html"
+            grep -Fq "Python" "public/python/$page/index.html"
+          done
+          grep -Fq "python/" public/sitemap.xml
 
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
