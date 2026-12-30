@@ -13,7 +13,7 @@ cover: "/books/covers/agentic-ai-procurement.svg"
 image: "/books/covers/agentic-ai-procurement.svg"
 cover_alt: "Original editorial cover for Agentic AI for Procurement"
 categories: ["Agentic AI", "Procurement", "Business"]
-license: "بيانات الإتاحة وإعادة التوزيع قيد المراجعة."
+license: "حقوق النشر محفوظة للناشر والمؤلف؛ حالة الإتاحة العامة قيد المراجعة."\nlicense_source: "https://doi.org/10.1007/978-3-032-23024-9"
 pdf_pending: true
 pdf_source_path: "content/books/Agentic AI for Procurement.pdf"
 pdf_file: ""
