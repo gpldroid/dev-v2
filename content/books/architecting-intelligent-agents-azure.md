@@ -1,4 +1,26 @@
 ---
+title: "Architecting Intelligent Agents in Azure"
+description: "يركز الكتاب على تصميم وبناء وكلاء ذكيين على منصة Azure، مع الاهتمام بالمعمارية والتكامل والخدمات السحابية والاعتبارات التشغيلية."
+date: 2026-12-30
+slug: "architecting-intelligent-agents-azure"
+draft: false
+author: "Hari Narayn"
+language: "English"
+pages: 459
+publisher: "Apress"
+edition: "Original edition"
+cover: "/books/covers/architecting-intelligent-agents-azure.svg"
+image: "/books/covers/architecting-intelligent-agents-azure.svg"
+cover_alt: "غلاف مخصص لكتاب Architecting Intelligent Agents in Azure"
+categories: ["Agentic AI", "Microsoft Azure", "Cloud Architecture"]
+license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
+bibliographic_source: "https://doi.org/10.1007/979-8-8688-2433-3"
+pdf_file: ""
+allow_download: false
+allow_embed: false
+---
+
+---
 ## نبذة عن الكتاب
 
 يركز الكتاب على تصميم وبناء وكلاء ذكيين على منصة Azure، مع الاهتمام بالمعمارية والتكامل والخدمات السحابية والاعتبارات التشغيلية.
