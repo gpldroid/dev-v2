@@ -55,6 +55,21 @@
         <p class="book-reader-error" id="bookReaderError" hidden></p>
         <noscript><p>يلزم تفعيل JavaScript لعرض الكتاب داخل القارئ. يمكنك استخدام زر «تنزيل PDF» لتنزيل النسخة.</p></noscript>
       </section>
+    {{ else }}
+      <section class="book-reader" id="book-reader" aria-labelledby="book-reader-title" data-book-pdf="pending" hidden>
+        <div class="book-reader-heading"><div><span class="kicker">النسخة الرقمية</span><h2 id="book-reader-title">قارئ الكتاب</h2></div></div>
+        <div class="book-reader-toolbar" role="toolbar" aria-label="أدوات قراءة الكتاب">
+          <button class="btn btn-primary" id="bookReaderStart" type="button" hidden>إعادة المحاولة</button>
+          <button class="btn btn-ghost" id="bookReaderPrev" type="button" disabled>السابق</button>
+          <span class="book-reader-page" id="bookReaderPage" aria-live="polite">— / —</span>
+          <button class="btn btn-ghost" id="bookReaderNext" type="button" disabled>التالي</button>
+          <button class="btn btn-ghost" id="bookReaderZoomOut" type="button" disabled aria-label="تصغير">−</button>
+          <button class="btn btn-ghost" id="bookReaderZoomIn" type="button" disabled aria-label="تكبير">+</button>
+        </div>
+        <p class="book-reader-status" id="bookReaderStatus" role="status" aria-live="polite">قارئ PDF غير متاح لهذا الإصدار حالياً.</p>
+        <div class="book-reader-canvas-wrap" id="bookReaderCanvasWrap" hidden><canvas id="bookReaderCanvas" aria-label="صفحة من الكتاب"></canvas></div>
+        <p class="book-reader-error" id="bookReaderError" hidden></p>
+      </section>
     {{ end }}
     {{ with .Content }}<div class="content book-content">{{ . }}</div>{{ end }}
     <p class="book-back-link"><a href="{{ "/books/" | relURL }}">العودة إلى مكتبة الكتب</a></p>
