@@ -2,6 +2,7 @@
 title: "Architecting Intelligent Agents in Azure"
 description: "يركز الكتاب على تصميم وبناء وكلاء ذكيين على منصة Azure، مع الاهتمام بالمعمارية والتكامل والخدمات السحابية والاعتبارات التشغيلية."
 date: 2026-12-30
+publishDate: "2025-01-01T00:00:00Z"
 slug: "architecting-intelligent-agents-azure"
 draft: false
 author: "Hari Narayn"
