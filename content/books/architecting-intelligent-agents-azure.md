@@ -4,8 +4,10 @@ description: "يركز على تصميم وبناء وكلاء ذكيين على
 date: 2026-12-30
 slug: "architecting-intelligent-agents-azure"
 draft: false
-author: "Authors and publisher as listed in the source PDF"
+author: "Hari Narayn"
 language: "English"
+pages: 459
+publisher: "Apress"
 edition: "Original edition"
 cover: "/books/covers/architecting-intelligent-agents-azure.svg"
 image: "/books/covers/architecting-intelligent-agents-azure.svg"
