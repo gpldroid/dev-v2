@@ -20,7 +20,7 @@ weight: 7
 
 تسهل `pathlib.Path` بناء المسارات والتعامل معها دون تركيب نصوص يدوياً:
 
-```py
+```python
 from pathlib import Path
 
 data_dir = Path("data")
@@ -35,7 +35,7 @@ print(file_path)
 
 استخدم `with` حتى يُغلق الملف تلقائياً عند الخروج من الكتلة، حتى إذا وقع استثناء:
 
-```py
+```python
 from pathlib import Path
 
 path = Path("notes.txt")
@@ -47,7 +47,7 @@ print(content)
 
 الناتج سطران بالنص العربي. عند التعامل مع ملفات كبيرة، لا تقرأها كاملة بالضرورة؛ افتح الملف ومرّ على أسطره:
 
-```py
+```python
 with open("notes.txt", encoding="utf-8") as file:
     for line in file:
         print(line.rstrip())
@@ -66,7 +66,7 @@ with open("notes.txt", encoding="utf-8") as file:
 
 JSON صيغة نصية لتبادل البيانات. تحوّل `json.loads()` نص JSON إلى أنواع Python، بينما تحوّل `json.dumps()` قيمة Python إلى نص JSON. مع الملفات استخدم `load()` و`dump()`:
 
-```py
+```python
 import json
 from pathlib import Path
 
@@ -87,7 +87,7 @@ print(loaded["theme"])
 
 الاستثناء كائن يعبّر عن خطأ أثناء التنفيذ. استخدم `try` للجزء الذي قد يفشل، و`except` لمعالجة نوع محدد، و`else` لما يحدث عند النجاح، و`finally` للتنظيف الذي يجب أن يتم في كل الحالات:
 
-```py
+```python
 import json
 from pathlib import Path
 
@@ -107,7 +107,7 @@ else:
 
 أنشئ برنامجاً يحفظ المهام في ملف JSON:
 
-```py
+```python
 import json
 from pathlib import Path
 
