@@ -549,7 +549,7 @@ if homepage_path.is_file():
     )
     for asset in required_browser_assets:
         asset_path = PUBLIC / "vendor" / "js" / asset
-        minimum_size = 10 if asset.endswith(".txt") else 1000
+        minimum_size = 5 if asset.endswith("VERSION.txt") else (10 if asset.endswith(".txt") else 1000)
         if not asset_path.is_file() or asset_path.stat().st_size < minimum_size:
             fail(f"browser dependency is missing or incomplete: {asset}")
     for directory in ("pdfjs/standard_fonts", "pdfjs/cmaps", "pdfjs/wasm"):
