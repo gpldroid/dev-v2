@@ -11,7 +11,7 @@ cover: "/books/covers/book-07-introduction-ai-original.svg"
 image: "/books/covers/book-07-introduction-ai-original.svg"
 cover_alt: "Introduction to Artificial Intelligence by Wolfgang Ertel — original English edition"
 categories: ["Artificial Intelligence", "Computer Science", "Machine Learning"]
-license: "Original English edition; see rights notice in the source PDF."
+license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 pdf_pending: false
 pdf_file: "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf"
 allow_download: true
