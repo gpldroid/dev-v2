@@ -74,9 +74,21 @@ jobs:
           rm content/books/2017_Book_IntroductionToArtificialIntell.pdf
           rm content/books/2017_Book_TheDataScienceDesignManual.pdf
           rm content/books/5_6158989815497884442.pdf
+          rm "content/books/Agentic AI for Engineers.pdf"
+          rm "content/books/Agentic AI for Procurement.pdf"
+          rm "content/books/AI Agents for Secure and Software-Defined Networking.pdf"
+          rm "content/books/AI-Assisted Drug Design.pdf"
+          rm "content/books/AI Identities.pdf"
+          rm "content/books/Architecting Intelligent Agents in Azure.pdf"
           test ! -e content/books/2017_Book_IntroductionToArtificialIntell.pdf
           test ! -e content/books/2017_Book_TheDataScienceDesignManual.pdf
           test ! -e content/books/5_6158989815497884442.pdf
+          test ! -e "content/books/Agentic AI for Engineers.pdf"
+          test ! -e "content/books/Agentic AI for Procurement.pdf"
+          test ! -e "content/books/AI Agents for Secure and Software-Defined Networking.pdf"
+          test ! -e "content/books/AI-Assisted Drug Design.pdf"
+          test ! -e "content/books/AI Identities.pdf"
+          test ! -e "content/books/Architecting Intelligent Agents in Azure.pdf"
 
       - name: Build site
         run: hugo --gc --minify --destination public
@@ -87,7 +99,13 @@ jobs:
           for file in \
             introduction-to-artificial-intelligence-wolfgang-ertel.pdf \
             the-data-science-design-manual-steven-skiena.pdf \
-            machine-learning-for-dummies-john-paul-mueller.pdf; do
+            machine-learning-for-dummies-john-paul-mueller.pdf \
+            agentic-ai-for-engineers.pdf \
+            agentic-ai-for-procurement.pdf \
+            ai-agents-secure-software-defined-networking.pdf \
+            ai-assisted-drug-design.pdf \
+            ai-identities.pdf \
+            architecting-intelligent-agents-azure.pdf; do
             test -s "public/books/pdf/$file"
             test "$(stat -c %s "public/books/pdf/$file")" -gt 1000000
           done
@@ -109,11 +127,29 @@ jobs:
           grep -Fq "/books/pdf/the-data-science-design-manual-steven-skiena.pdf" public/books/index.html
           grep -Fq "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" public/books/index.html
           for file in \
-            introduction-to-artificial-intelligence-wolfgang-ertel.pdf \
-            the-data-science-design-manual-steven-skiena.pdf \
-            machine-learning-for-dummies-john-paul-mueller.pdf; do
-            grep -Fq "/books/pdf/$file" public/books/*/index.html
+            agentic-ai-for-engineers.pdf \
+            agentic-ai-for-procurement.pdf \
+            ai-agents-secure-software-defined-networking.pdf \
+            ai-assisted-drug-design.pdf \
+            ai-identities.pdf \
+            architecting-intelligent-agents-azure.pdf; do
+            grep -Fq "/books/pdf/$file" public/books/index.html
           done
+          for page in \
+            agentic-ai-for-engineers \
+            agentic-ai-for-procurement \
+            ai-agents-secure-software-defined-networking \
+            ai-assisted-drug-design \
+            ai-identities \
+            architecting-intelligent-agents-azure \
+            introduction-to-artificial-intelligence-wolfgang-ertel \
+            the-data-science-design-manual-steven-skiena \
+            machine-learning-for-dummies-john-paul-mueller; do
+            test -s "public/books/$page/index.html"
+            grep -Fq "تحميل الكتاب" "public/books/$page/index.html"
+            grep -Fq "قراءة الكتاب" "public/books/$page/index.html"
+          done
+          grep -Fq "قراءة الكتاب" public/books/index.html
 
       - name: Validate article taxonomy archives and legacy aliases
         run: python3 .github/scripts/validate_article_taxonomy.py --public-dir public
