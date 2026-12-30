@@ -13,7 +13,7 @@ cover: "/books/covers/architecting-intelligent-agents-azure.svg"
 image: "/books/covers/architecting-intelligent-agents-azure.svg"
 cover_alt: "Original editorial cover for Architecting Intelligent Agents in Azure"
 categories: ["Agentic AI", "Microsoft Azure", "Cloud Architecture"]
-license: "بيانات الإتاحة وإعادة التوزيع قيد المراجعة."
+license: "حقوق النشر محفوظة للناشر والمؤلف؛ حالة الإتاحة العامة قيد المراجعة."\nlicense_source: "https://doi.org/10.1007/979-8-8688-2433-3"
 pdf_pending: true
 pdf_source_path: "content/books/Architecting Intelligent Agents in Azure.pdf"
 pdf_file: ""
