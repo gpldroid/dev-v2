@@ -48,7 +48,13 @@ print(name, age, height, is_student)
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [الدرس السابق](/python/01-python-installation-first-program/)، [الدرس التالي](/python/03-python-operators-conditionals/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [التثبيت وكتابة أول برنامج](/python/01-python-installation-first-program/)
+- [المعاملات والشروط](/python/03-python-operators-conditionals/)
+- [الدوال والوحدات](/python/06-python-functions-modules/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
