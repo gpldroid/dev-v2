@@ -149,7 +149,7 @@ def main():
     for article in sorted((path for directory in ARTICLES for path in directory.glob("*.md")),key=lambda path:path.as_posix()):
         raw=article.read_text(encoding="utf-8")
         m=re.match(r"\A---\s*\n(.*?)\n---\s*\n?",raw,re.S)
-        if not m: print(f"SKIP: no YAML front matter: {article}"); continue
+        if not m: raise ValueError(f"Cannot generate a cover: missing YAML front matter in {article}")
         data=yaml.safe_load(m.group(1)) or {}
         if data.get("draft") is True: continue
         slug=article.stem; rel=f"/images/posts/{slug}.webp"
@@ -169,6 +169,12 @@ def main():
             front=re.sub(pattern,lambda _:line,front,count=1) if re.search(pattern,front) else front+"\n"+line
         updated="---\n"+front.strip()+"\n---\n"+raw[m.end():]
         if updated!=raw: article.write_text(updated,encoding="utf-8"); changed+=1
-    print(f"Generated {made} topic-specific 1200x675 WebP covers; normalized {changed} front matters.")
+    if made == 0:
+        raise RuntimeError("No published articles were found; refusing to continue without generated covers.")
+    expected = [OUTPUT / f"{article.stem}.webp" for directory in ARTICLES for article in directory.glob("*.md")]
+    missing_outputs = [path for path in expected if not path.is_file() or path.stat().st_size < 5000]
+    if missing_outputs:
+        raise RuntimeError("Article cover generation incomplete: " + ", ".join(map(str, missing_outputs)))
+    print(f"Generated and verified {made} topic-specific 1200x675 WebP covers; normalized {changed} front matters.")
 
 if __name__=="__main__": main()
