@@ -40,16 +40,7 @@
               {{ with $book.Description }}<p class="book-description">{{ . }}</p>{{ end }}
               {{ with $book.Params.categories }}<div class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
               <div class="book-card-actions">
-                <a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب والتفاصيل</a>
-                {{ with $book.Params.pdf_file }}
-                  {{ if $book.Params.allow_download }}
-                    <a class="btn btn-primary book-download-link" href="{{ . | safeURL }}" download aria-label="تحميل كتاب {{ $book.Title }}">
-                      <i class="fa-solid fa-download" aria-hidden="true"></i>
-                      تحميل الكتاب
-                    </a>
-                  {{ end }}
-                {{ end }}
-                {{ if $book.Params.allow_embed }}
+                <a class="btn btn-ghost book-details-link" href="{{ $book.RelPermalink }}">عرض الكتاب والتفاصيل</a>                {{ if $book.Params.allow_embed }}
                   <a class="btn btn-ghost book-read-link" href="{{ $book.RelPermalink }}" aria-label="قراءة كتاب {{ $book.Title }}">
                     <i class="fa-solid fa-book-open" aria-hidden="true"></i>
                     قراءة الكتاب

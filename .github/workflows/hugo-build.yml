@@ -122,10 +122,11 @@ jobs:
             test -s "public/books/$page/index.html"
           done
           test -s public/books/index.html
-          grep -Fq "تحميل الكتاب" public/books/index.html
-          grep -Fq "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf" public/books/index.html
-          grep -Fq "/books/pdf/the-data-science-design-manual-steven-skiena.pdf" public/books/index.html
-          grep -Fq "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" public/books/index.html
+          ! grep -Fq "book-download-link" public/books/index.html
+          ! grep -Fq "تحميل الكتاب" public/books/index.html
+          grep -R -Fq "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf" public/books
+          grep -R -Fq "/books/pdf/the-data-science-design-manual-steven-skiena.pdf" public/books
+          grep -R -Fq "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" public/books
           for file in \
             agentic-ai-for-engineers.pdf \
             agentic-ai-for-procurement.pdf \
@@ -133,7 +134,7 @@ jobs:
             ai-assisted-drug-design.pdf \
             ai-identities.pdf \
             architecting-intelligent-agents-azure.pdf; do
-            grep -Fq "/books/pdf/$file" public/books/index.html
+            grep -R -Fq "/books/pdf/$file" public/books
           done
           for page in \
             agentic-ai-for-engineers \
@@ -430,6 +431,10 @@ jobs:
           done
           check_url "/blog/" "articleSearch"
           check_url "/blog/" "articleSort"
+          check_url "/python/" "سلسلة تعلم Python"
+          for lesson in 01-python-installation-first-program 02-python-variables-data-types 03-python-operators-conditionals 04-python-loops 05-python-collections 06-python-functions-modules 07-python-files-json-errors 08-python-oop 09-python-packages-venv-testing 10-python-project-api-data; do
+            check_url "/python/${lesson}/" "Python"
+          done
           check_url "/robots.txt" "Sitemap: https://larache.xyz/sitemap.xml"
           check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-chrome-devtools-performance-flame-chart/"
           check_url "/sitemap.xml" "https://larache.xyz/web-development/2026-12-19-dns-troubleshooting-dig-nslookup/"
@@ -657,10 +662,10 @@ jobs:
           check_url "/assets/js/app.js" "link.dataset.page==='books'"
           check_url "/books/" "books-title"
           check_url "/books/" "bookSearch"
-          check_url "/books/seo-geo-foundations/" "bookReaderStart"
-          check_url "/books/seo-geo-foundations/" "bookReaderCanvas"
-          check_url "/books/seo-geo-foundations/" "data-book-pdf"
-          check_url "/books/seo-geo-foundations/" "/books/pdf/book-01-seo-geo-2027.pdf"
+          ! curl --fail --silent --show-error --location "${base_url}/books/?deploy=${GITHUB_SHA}" | grep -Fq "book-download-link"
+          check_url "/books/introduction-to-artificial-intelligence-wolfgang-ertel/" "تحميل الكتاب"
+          check_url "/books/introduction-to-artificial-intelligence-wolfgang-ertel/" "قراءة الكتاب"
+          check_url "/books/introduction-to-artificial-intelligence-wolfgang-ertel/" "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf"
           check_url "/assets/js/book-reader.js" "pdfjs.getDocument({"
           check_url "/assets/js/book-reader.js" "const openBook = async () =>"
           check_url "/assets/js/book-reader.js" "disableAutoFetch: true"

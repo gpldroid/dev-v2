@@ -290,7 +290,7 @@ test("all nine catalogue books expose local PDF links and reading and download a
   ];
   const template = read("layouts/books/list.html");
   const single = read("layouts/books/single.html");
-  assert.match(template, /تحميل الكتاب/);
+  assert.doesNotMatch(template, /book-download-link|تحميل الكتاب/);
   assert.match(template, /قراءة الكتاب/);
   assert.match(single, /تحميل الكتاب/);
   assert.match(single, /قراءة الكتاب/);
