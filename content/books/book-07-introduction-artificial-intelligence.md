@@ -13,7 +13,7 @@ cover_alt: "Introduction to Artificial Intelligence by Wolfgang Ertel — origin
 categories: ["Artificial Intelligence", "Computer Science", "Machine Learning"]
 license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 pdf_pending: false
-pdf_file: "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/2017_Book_IntroductionToArtificialIntell.pdf"
+pdf_file: "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf"
 allow_download: true
 allow_embed: true
 ---
