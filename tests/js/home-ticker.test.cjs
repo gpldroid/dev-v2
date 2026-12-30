@@ -265,10 +265,39 @@ test("original English source books are discoverable with descriptions, authors,
   for (const [path, author, pdf, cover] of books) {
     const page = read(path);
     assert.match(page, /draft: false/);
+    assert.match(page, /allow_download: true/);
+    assert.match(page, /allow_embed: true/);
     assert.ok(page.includes(author));
     assert.ok(page.includes(pdf));
     assert.ok(page.includes(cover));
     assert.match(page, /## عن هذا الكتاب/);
     assert.match(page, /## لمن يناسب\\?|## ما الذي ستستفيده\\?|## لمن هذا الكتاب\\?/);
+  }
+});
+
+
+test("all nine catalogue books expose local PDF links and reading and download actions", () => {
+  const books = [
+    ["agentic-ai-for-engineers.md", "agentic-ai-for-engineers.pdf"],
+    ["agentic-ai-for-procurement.md", "agentic-ai-for-procurement.pdf"],
+    ["ai-agents-secure-software-defined-networking.md", "ai-agents-secure-software-defined-networking.pdf"],
+    ["ai-assisted-drug-design.md", "ai-assisted-drug-design.pdf"],
+    ["ai-identities.md", "ai-identities.pdf"],
+    ["architecting-intelligent-agents-azure.md", "architecting-intelligent-agents-azure.pdf"],
+    ["book-07-introduction-artificial-intelligence.md", "introduction-to-artificial-intelligence-wolfgang-ertel.pdf"],
+    ["book-08-data-science-design-manual.md", "the-data-science-design-manual-steven-skiena.pdf"],
+    ["book-09-machine-learning-for-dummies.md", "machine-learning-for-dummies-john-paul-mueller.pdf"]
+  ];
+  const template = read("layouts/books/list.html");
+  const single = read("layouts/books/single.html");
+  assert.match(template, /تحميل الكتاب/);
+  assert.match(template, /قراءة الكتاب/);
+  assert.match(single, /تحميل الكتاب/);
+  assert.match(single, /قراءة الكتاب/);
+  for (const [record, pdf] of books) {
+    const content = read("content/books/" + record);
+    assert.ok(content.includes('pdf_file: "/books/pdf/' + pdf + '"'), "wrong PDF URL in " + record);
+    assert.match(content, /allow_download: true/);
+    assert.match(content, /allow_embed: true/);
   }
 });

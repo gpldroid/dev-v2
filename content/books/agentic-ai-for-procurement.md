@@ -16,9 +16,9 @@ cover_alt: "غلاف مخصص لكتاب Agentic AI for Procurement"
 categories: ["Agentic AI", "Procurement", "Business"]
 license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 bibliographic_source: "https://doi.org/10.1007/978-3-032-23024-9"
-pdf_file: ""
-allow_download: false
-allow_embed: false
+pdf_file: "/books/pdf/agentic-ai-for-procurement.pdf"
+allow_download: true
+allow_embed: true
 ---
 
 ---
