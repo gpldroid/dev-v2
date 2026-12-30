@@ -16,7 +16,7 @@ cover_alt: "غلاف مخصص لكتاب Agentic AI for Engineers"
 categories: ["Agentic AI", "Engineering", "Software Development"]
 license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 bibliographic_source: "https://doi.org/10.1007/979-8-8688-2361-9"
-pdf_file: "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/Agentic%20AI%20for%20Engineers.pdf"
+pdf_file: "/books/pdf/agentic-ai-for-engineers.pdf"
 allow_download: true
 allow_embed: true
 ---
