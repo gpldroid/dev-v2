@@ -3,6 +3,8 @@ title: "المعاملات والشروط واتخاذ القرار"
 description: "استخدم العمليات الحسابية والمقارنات والمنطقية وبنى if وelif وelse لبناء برامج تتفاعل مع المدخلات."
 date: 2026-12-30
 draft: false
+url: "/python/03-python-operators-conditionals/"
+authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "تعلم البرمجة"]
 tags: ["Python", "بايثون", "تعلم Python"]
@@ -39,3 +41,17 @@ print(grade)
 ## الدرس التالي
 
 تابع الجزء التالي من سلسلة **Python من الصفر إلى التطبيق** من صفحة السلسلة، وطبّق التمرين قبل الانتقال.
+
+## مراجع موثوقة ومتابعة المسار
+
+| المفهوم | متى تستخدمه؟ |
+|---|---|
+| Python language reference | لفهم قواعد اللغة وسلوكها بدقة |
+| Python standard library | لاكتشاف الأدوات المدمجة قبل تثبيت حزم إضافية |
+| التطبيق العملي | لتحويل المفهوم إلى برنامج صغير قابل للاختبار |
+
+للتوسع راجع [توثيق Python الرسمي](https://docs.python.org/3/) و[دليل أسلوب كتابة الكود PEP 8](https://peps.python.org/pep-0008/). هذان المرجعان مصدران أساسيان لقواعد اللغة وتنظيم الشيفرة.
+
+تابع الدروس المرتبطة: [البدء مع Python](/python/01-python-installation-first-program/)، [المتغيرات وأنواع البيانات](/python/02-python-variables-data-types/)، [الدوال والوحدات](/python/06-python-functions-modules/).
+
+<!-- article-quality: no-educational-image-needed — هذا درس نصي يعتمد على أمثلة كود قابلة للنسخ والتشغيل، وإضافة صورة زخرفية لن تضيف شرحاً تعليمياً مستقلاً. -->
