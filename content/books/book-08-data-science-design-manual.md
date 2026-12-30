@@ -13,7 +13,7 @@ cover_alt: "The Data Science Design Manual by Steven S. Skiena — original Engl
 categories: ["Data Science", "Statistics", "Machine Learning"]
 license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 pdf_pending: false
-pdf_file: "/books/pdf/the-data-science-design-manual-steven-skiena.pdf"
+pdf_file: "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/2017_Book_TheDataScienceDesignManual.pdf"
 allow_download: true
 allow_embed: true
 ---
