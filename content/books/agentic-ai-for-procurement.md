@@ -2,6 +2,7 @@
 title: "Agentic AI for Procurement"
 description: "يعرض الكتاب تطبيقات الذكاء الاصطناعي الوكيلي في المشتريات، من تحليل الاحتياجات والبحث عن الموردين إلى دعم التقييم والعمليات الشرائية."
 date: 2026-12-30
+publishDate: "2025-01-01T00:00:00Z"
 slug: "agentic-ai-for-procurement"
 draft: false
 author: "Bernardo Nicoletti"
