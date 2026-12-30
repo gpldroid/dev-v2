@@ -1,6 +1,8 @@
 ---
 title: "سلسلة تعلم Python من الصفر إلى التطبيق"
 description: "مسار عربي منظم لتعلم Python عبر دروس متسلسلة وأمثلة عملية وتمارين ومشروع تطبيقي."
+cascade:
+  type: blog
 date: 2026-12-30
 draft: false
 ---
