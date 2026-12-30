@@ -14,7 +14,7 @@ image: "/books/covers/ai-identities.svg"
 cover_alt: "Original editorial cover for AI Identities"
 categories: ["Artificial Intelligence", "Identity", "Governance"]
 license: "حقوق النشر محفوظة للناشر والمؤلف؛ حالة الإتاحة العامة قيد المراجعة."
-license_source: "https://doi.org/10.1007/979-8-8688-2034-2"
+bibliographic_source: "https://doi.org/10.1007/979-8-8688-2034-2"
 pdf_pending: true
 pdf_source_path: "content/books/AI Identities.pdf"
 pdf_file: ""
