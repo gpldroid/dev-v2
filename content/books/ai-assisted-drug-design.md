@@ -4,8 +4,10 @@ description: "مرجع في تقاطع الذكاء الاصطناعي واكت�
 date: 2026-12-30
 slug: "ai-assisted-drug-design"
 draft: false
-author: "Authors and publisher as listed in the source PDF"
+author: "Shan Chang; Liangxu Xie"
 language: "English"
+pages: 386
+publisher: "Springer Singapore"
 edition: "Original edition"
 cover: "/books/covers/ai-assisted-drug-design.svg"
 image: "/books/covers/ai-assisted-drug-design.svg"
