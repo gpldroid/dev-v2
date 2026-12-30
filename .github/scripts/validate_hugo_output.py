@@ -542,16 +542,20 @@ if homepage_path.is_file():
             if not (PUBLIC / "vendor" / "fontawesome" / "webfonts" / name).is_file():
                 fail(f"homepage: local Font Awesome font file is missing: {name}")
     required_browser_assets = (
-        "pdfjs/pdf.min.js", "pdfjs/pdf.worker.min.js",
+        "pdfjs/pdf.mjs", "pdfjs/pdf.worker.mjs", "pdfjs/VERSION.txt",
         "prettier/standalone.js", "prettier/plugins/html.js",
         "prettier/plugins/postcss.js", "prettier/plugins/babel.js",
         "terser/bundle.min.js", "decap-cms.js", "DEPENDENCIES.txt",
     )
     for asset in required_browser_assets:
         asset_path = PUBLIC / "vendor" / "js" / asset
-        minimum_size = 10 if asset.endswith(".txt") else 1000
+        minimum_size = 5 if asset.endswith("VERSION.txt") else (10 if asset.endswith(".txt") else 1000)
         if not asset_path.is_file() or asset_path.stat().st_size < minimum_size:
             fail(f"browser dependency is missing or incomplete: {asset}")
+    for directory in ("pdfjs/standard_fonts", "pdfjs/cmaps", "pdfjs/wasm"):
+        directory_path = PUBLIC / "vendor" / "js" / directory
+        if not directory_path.is_dir() or not any(path.is_file() for path in directory_path.rglob("*")):
+            fail(f"missing or empty browser dependency directory: {directory}")
 
     for name in ("Tajawal-Regular.ttf", "Tajawal-Medium.ttf", "Tajawal-Bold.ttf", "Tajawal-ExtraBold.ttf"):
         if not (PUBLIC / "vendor" / "fonts" / "tajawal" / name).is_file():

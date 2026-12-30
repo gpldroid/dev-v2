@@ -30,6 +30,7 @@
     catch { return null; }
   })();
   const pdfCdn = '/vendor/js/pdfjs/';
+  const expectedPdfJsVersion = '6.5.438';
 
   let pdfDocument = null;
   let currentPage = 1;
@@ -65,27 +66,17 @@
   };
 
   const loadPdfJs = () => {
-    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-
-    return new Promise((resolve, reject) => {
-      const existing = document.querySelector('script[data-book-pdfjs]');
-      if (existing) {
-        existing.addEventListener('load', () => window.pdfjsLib
-          ? resolve(window.pdfjsLib) : reject(new Error('لم يتم تهيئة مكتبة PDF.js.')), { once: true });
-        existing.addEventListener('error', () => reject(new Error('تعذر تحميل مكتبة PDF.js.')), { once: true });
-        return;
+    if (window.__larachePdfJsPromise) return window.__larachePdfJsPromise;
+    window.__larachePdfJsPromise = import(pdfCdn + 'pdf.mjs').then((pdfjs) => {
+      if (pdfjs.version !== expectedPdfJsVersion) {
+        throw new Error('إصدار قارئ PDF غير متطابق. المتوقع ' + expectedPdfJsVersion + ' والمحمّل ' + pdfjs.version + '.');
       }
-
-      const script = document.createElement('script');
-      script.src = pdfCdn + 'pdf.min.js';
-      script.async = true;
-      script.crossOrigin = 'anonymous';
-      script.dataset.bookPdfjs = 'true';
-      script.onload = () => window.pdfjsLib
-        ? resolve(window.pdfjsLib) : reject(new Error('لم يتم تهيئة مكتبة PDF.js.'));
-      script.onerror = () => reject(new Error('تعذر تحميل مكتبة PDF.js من شبكة التوزيع.'));
-      document.head.appendChild(script);
+      return pdfjs;
+    }).catch((error) => {
+      window.__larachePdfJsPromise = null;
+      throw error;
     });
+    return window.__larachePdfJsPromise;
   };
 
   const renderCurrentPage = async () => {
@@ -146,14 +137,19 @@
 
     try {
       const pdfjs = await loadPdfJs();
-      pdfjs.GlobalWorkerOptions.workerSrc = pdfCdn + 'pdf.worker.min.js';
+      pdfjs.GlobalWorkerOptions.workerSrc = pdfCdn + 'pdf.worker.mjs';
 
       const loadingTask = pdfjs.getDocument({
         url: pdfUrl.href,
         rangeChunkSize: 65536,
         disableStream: true,
         disableAutoFetch: true,
-        isEvalSupported: false
+        isEvalSupported: false,
+        useSystemFonts: true,
+        cMapUrl: pdfCdn + 'cmaps/',
+        cMapPacked: true,
+        standardFontDataUrl: pdfCdn + 'standard_fonts/',
+        wasmUrl: pdfCdn + 'wasm/'
       });
 
       loadingTask.onProgress = (progress) => {
@@ -232,5 +228,5 @@
   }, true);
 
   updateControls();
-  console.info('[book-reader] Ready; PDF:', pdfUrl ? pdfUrl.href : 'invalid URL');
+  console.info('[book-reader] Ready; PDF.js ' + expectedPdfJsVersion + '; PDF:', pdfUrl ? pdfUrl.href : 'invalid URL');
 })();

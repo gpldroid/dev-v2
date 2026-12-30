@@ -40,13 +40,19 @@ test("browser libraries use pinned local assets installed by the build", () => {
   }
   assert.match(tools, /\/vendor\/js\/terser\/bundle\.min\.js/);
   assert.match(reader, /\/vendor\/js\/pdfjs\//);
+  assert.match(reader, /expectedPdfJsVersion = '6\.5\.438'/);
+  assert.match(reader, /pdf\.worker\.mjs/);
+  assert.match(installer, /legacy\/build\/pdf\.mjs/);
+  assert.match(installer, /standard_fonts/);
+  assert.match(installer, /cmaps/);
+  assert.match(installer, /wasm/);
   assert.match(cms, /\/vendor\/js\/decap-cms\.js/);
   assert.match(iconOptimizer, /tinycss2\.parse_stylesheet/);
   assert.match(iconOptimizer, /used_icons/);
   assert.match(toolImageBuilder, /larache-logo\.svg/);
   assert.match(toolImageBuilder, /larache-logo-source\.png/);
   assert.match(toolImageBuilder, /WEBP/);
-  for (const version of ["3.11.174", "3.10.3", "5.43.1", "3.20.0"]) {
+  for (const version of ["6.5.438", "3.10.3", "5.43.1", "3.20.0"]) {
     assert.ok(installer.includes(version), `Missing pinned browser dependency version: ${version}`);
   }
 });
