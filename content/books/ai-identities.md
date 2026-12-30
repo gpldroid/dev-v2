@@ -2,6 +2,7 @@
 title: "AI Identities"
 description: "يتناول الكتاب هويات الذكاء الاصطناعي، وتعريف الوكلاء والأنظمة الذكية، وإدارة الهوية والثقة والحوكمة في البيئات الرقمية."
 date: 2026-12-30
+publishDate: "2025-01-01T00:00:00Z"
 slug: "ai-identities"
 draft: false
 author: "Rosario Mastrogiacomo"
