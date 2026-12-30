@@ -13,7 +13,7 @@ cover: "/books/covers/ai-assisted-drug-design.svg"
 image: "/books/covers/ai-assisted-drug-design.svg"
 cover_alt: "Original editorial cover for AI-Assisted Drug Design"
 categories: ["Artificial Intelligence", "Drug Discovery", "Biotechnology"]
-license: "بيانات الإتاحة وإعادة التوزيع قيد المراجعة."
+license: "حقوق النشر محفوظة للناشر والمؤلف؛ حالة الإتاحة العامة قيد المراجعة."\nlicense_source: "https://doi.org/10.1007/978-981-95-8364-5"
 pdf_pending: true
 pdf_source_path: "content/books/AI-Assisted Drug Design.pdf"
 pdf_file: ""
