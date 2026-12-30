@@ -11,7 +11,7 @@ relativeURLs = false
   tag = "tags"
 
 [frontmatter]
-  date = [":filename", ":default"]
+  date = ["date", ":filename", ":default"]
 
 [permalinks]
   blog = "/blog/:slug/"
