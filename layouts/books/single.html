@@ -6,11 +6,14 @@
     <header class="book-detail-header">
       <div class="book-detail-cover">
         {{ $cover := .Params.cover | default .Params.image }}
-        {{ with $cover }}
-          <img src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $.Params.cover_alt | default (printf "غلاف كتاب %s" $.Title) }}" decoding="async">
-        {{ else }}
-          <span class="book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
-        {{ end }}
+        <span class="book-detail-cover-frame">
+          {{ with $cover }}
+            <img src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $.Params.cover_alt | default (printf "غلاف كتاب %s" $.Title) }}" decoding="async">
+          {{ else }}
+            <span class="book-cover-placeholder" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+          {{ end }}
+          <img class="book-cover-logo" src="{{ "assets/brand/larache-logo-source.png" | relURL }}" alt="" aria-hidden="true" decoding="async">
+        </span>
       </div>
       <div class="book-detail-meta">
         <span class="kicker">المكتبة الرقمية · الإصدار {{ .Params.edition | default "الأول" }}</span>
