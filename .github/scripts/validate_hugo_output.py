@@ -266,6 +266,22 @@ for article in published_markdown_articles:
 
 # Python is a first-class learning archive: all ten lessons must be visible,
 # indexable, and use their own generated social/Article image metadata.
+# Homepage category discovery must opt in to the shared progressive-reveal controller.
+homepage_path = PUBLIC / "index.html"
+if not homepage_path.is_file():
+    fail("index.html: homepage output is missing")
+else:
+    homepage_html = homepage_path.read_text(encoding="utf-8")
+    category_section = re.search(
+        r'<section\\b(?=[^>]*class="[^"]*\\bhome-category-grid-section\\b")(?=[^>]*data-discovery-section)[^>]*>(.*?)</section>',
+        homepage_html,
+        re.S,
+    )
+    if not category_section:
+        fail("index.html: category discovery section must opt in to progressive reveal")
+    elif not re.search(r'<button\\b(?=[^>]*class="[^"]*\\bdiscovery-load-more\\b")[^>]*>', category_section.group(1)):
+        fail("index.html: category discovery load-more button is missing")
+
 python_lessons = sorted((ROOT / "content" / "python").glob("*.md"))
 python_lessons = [path for path in python_lessons if path.name != "_index.md"]
 python_archive = PUBLIC / "python" / "index.html"

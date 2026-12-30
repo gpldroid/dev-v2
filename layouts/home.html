@@ -38,7 +38,7 @@
         {{ with site.GetPage "/blog" }}
           {{ $categories := site.Taxonomies.categories.Alphabetical }}
           {{ if $categories }}
-            <section class="home-category-grid-section" aria-labelledby="home-category-grid-title">
+            <section class="home-category-grid-section" aria-labelledby="home-category-grid-title" data-discovery-section>
               <div class="home-category-grid-heading">
                 <span class="home-category-grid-eyebrow">اكتشف حسب التصنيف</span>
                 <h2 id="home-category-grid-title">مختارات متنوعة</h2>
