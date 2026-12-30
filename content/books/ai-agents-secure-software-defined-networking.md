@@ -1,4 +1,26 @@
 ---
+title: "AI Agents for Secure and Software-Defined Networking"
+description: "يستكشف هذا الكتاب توظيف الوكلاء الذكيين في أمن الشبكات والشبكات المعرفة برمجياً، مع التركيز على الأتمتة والاستجابة الذكية وإدارة البنية الشبكية."
+date: 2026-12-30
+slug: "ai-agents-secure-software-defined-networking"
+draft: false
+author: "Het Mehta"
+language: "English"
+pages: 270
+publisher: "Apress"
+edition: "Original edition"
+cover: "/books/covers/ai-agents-secure-networking.svg"
+image: "/books/covers/ai-agents-secure-networking.svg"
+cover_alt: "غلاف مخصص لكتاب AI Agents for Secure and Software-Defined Networking"
+categories: ["Artificial Intelligence", "Cybersecurity", "Networking"]
+license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
+bibliographic_source: "https://doi.org/10.1007/979-8-8688-2358-9"
+pdf_file: ""
+allow_download: false
+allow_embed: false
+---
+
+---
 ## نبذة عن الكتاب
 
 يستكشف هذا الكتاب توظيف الوكلاء الذكيين في أمن الشبكات والشبكات المعرفة برمجياً، مع التركيز على الأتمتة والاستجابة الذكية وإدارة البنية الشبكية.
