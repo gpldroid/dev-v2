@@ -4,8 +4,10 @@ description: "يتناول موضوع هويات الذكاء الاصطناعي
 date: 2026-12-30
 slug: "ai-identities"
 draft: false
-author: "Authors and publisher as listed in the source PDF"
+author: "Rosario Mastrogiacomo"
 language: "English"
+pages: 383
+publisher: "Apress"
 edition: "Original edition"
 cover: "/books/covers/ai-identities.svg"
 image: "/books/covers/ai-identities.svg"
