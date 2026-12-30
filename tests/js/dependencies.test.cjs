@@ -40,9 +40,9 @@ test("browser libraries use pinned local assets installed by the build", () => {
   }
   assert.match(tools, /\/vendor\/js\/terser\/bundle\.min\.js/);
   assert.match(reader, /\/vendor\/js\/pdfjs\//);
-  assert.match(reader, /expectedPdfJsVersion = '6\\.5\\.438'/);
-  assert.match(reader, /pdf\\.worker\\.mjs/);
-  assert.match(installer, /legacy\\/build\\/pdf\\.mjs/);
+  assert.match(reader, /expectedPdfJsVersion = '6\.5\.438'/);
+  assert.match(reader, /pdf\.worker\.mjs/);
+  assert.match(installer, /legacy\/build\/pdf\.mjs/);
   assert.match(installer, /standard_fonts/);
   assert.match(installer, /cmaps/);
   assert.match(installer, /wasm/);
