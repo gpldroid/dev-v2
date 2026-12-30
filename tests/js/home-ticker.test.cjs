@@ -258,9 +258,9 @@ test("news ticker moves left-to-right while keeping Arabic headline text RTL", (
 
 test("original English source books are discoverable with descriptions, authors, covers and PDF links", () => {
   const books = [
-    ["content/books/book-07-introduction-artificial-intelligence.md", "Wolfgang Ertel", "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/2017_Book_IntroductionToArtificialIntell.pdf", "book-07-introduction-ai-original.svg"],
-    ["content/books/book-08-data-science-design-manual.md", "Steven S. Skiena", "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/2017_Book_TheDataScienceDesignManual.pdf", "book-08-data-science-design-original.svg"],
-    ["content/books/book-09-machine-learning-for-dummies.md", "John Paul Mueller", "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/5_6158989815497884442.pdf", "book-09-machine-learning-dummies-original.svg"]
+    ["content/books/book-07-introduction-artificial-intelligence.md", "Wolfgang Ertel", "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf", "book-07-introduction-ai-original.svg"],
+    ["content/books/book-08-data-science-design-manual.md", "Steven S. Skiena", "/books/pdf/the-data-science-design-manual-steven-skiena.pdf", "book-08-data-science-design-original.svg"],
+    ["content/books/book-09-machine-learning-for-dummies.md", "John Paul Mueller", "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf", "book-09-machine-learning-dummies-original.svg"]
   ];
   for (const [path, author, pdf, cover] of books) {
     const page = read(path);
