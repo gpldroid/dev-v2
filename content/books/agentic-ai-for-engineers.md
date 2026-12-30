@@ -13,7 +13,7 @@ cover: "/books/covers/agentic-ai-engineers.svg"
 image: "/books/covers/agentic-ai-engineers.svg"
 cover_alt: "Original editorial cover for Agentic AI for Engineers"
 categories: ["Agentic AI", "Engineering", "Software Development"]
-license: "بيانات الإتاحة وإعادة التوزيع قيد المراجعة."
+license: "حقوق النشر محفوظة للناشر والمؤلف؛ حالة الإتاحة العامة قيد المراجعة."\nlicense_source: "https://doi.org/10.1007/979-8-8688-2361-9"
 pdf_pending: true
 pdf_source_path: "content/books/Agentic AI for Engineers.pdf"
 pdf_file: ""
