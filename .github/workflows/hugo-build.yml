@@ -251,6 +251,20 @@ jobs:
             grep -Fq "Python" "public/python/$page/index.html"
           done
           grep -Fq "python/" public/sitemap.xml
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lessons = sorted(Path("content/python").glob("*.md"))
+          lessons = [path for path in lessons if path.name != "_index.md"]
+          assert len(lessons) == 10, f"Expected 10 Python lessons, found {len(lessons)}"
+          for lesson in lessons:
+              source = lesson.read_text(encoding="utf-8")
+              blocks = re.findall(r"```python\s*\n(.*?)```", source, flags=re.S)
+              assert blocks, f"{lesson}: missing runnable Python example"
+              for number, block in enumerate(blocks, 1):
+                  compile(block, f"{lesson.name}:example-{number}", "exec")
+          print(f"Syntax-checked Python examples in all {len(lessons)} lessons.")
+          PY
 
       - name: Validate generated routes and SEO
         run: python .github/scripts/validate_hugo_output.py
