@@ -13,7 +13,7 @@ cover_alt: "Machine Learning For Dummies by John Paul Mueller — original Engli
 categories: ["Machine Learning", "Artificial Intelligence", "Data Science"]
 license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 pdf_pending: false
-pdf_file: "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf"
+pdf_file: "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/5_6158989815497884442.pdf"
 allow_download: true
 allow_embed: true
 ---
