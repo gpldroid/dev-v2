@@ -139,10 +139,6 @@ jobs:
             introduction-to-artificial-intelligence-wolfgang-ertel \
             the-data-science-design-manual-steven-skiena \
             machine-learning-for-dummies-john-paul-mueller; do
-            test -s public/vendor/js/pdfjs/pdf.mjs
-          test -s public/vendor/js/pdfjs/pdf.worker.mjs
-          grep -Fq "6.5.438" public/vendor/js/pdfjs/VERSION.txt
-          grep -Fq "6.5.438" public/assets/js/book-reader.js
           test -s "public/books/$page/index.html"
           done
           test -s public/books/index.html
@@ -175,6 +171,11 @@ jobs:
             grep -Fq "قراءة الكتاب" "public/books/$page/index.html"
           done
           grep -Fq "قراءة الكتاب" public/books/index.html
+          test -s public/vendor/js/pdfjs/pdf.mjs
+          test -s public/vendor/js/pdfjs/pdf.worker.mjs
+          test -s public/vendor/js/pdfjs/VERSION.txt
+          grep -Fq "6.5.438" public/vendor/js/pdfjs/VERSION.txt
+          grep -Fq "6.5.438" public/assets/js/book-reader.js
 
       - name: Validate article taxonomy archives and legacy aliases
         run: python3 .github/scripts/validate_article_taxonomy.py --public-dir public
