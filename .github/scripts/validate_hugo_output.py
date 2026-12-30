@@ -135,7 +135,7 @@ LEGACY = ROOT / "legacy"
 source_html = sorted(LEGACY.rglob("*.html"))
 expected_urls: set[str] = set()
 article_sources = [p for p in source_html if p.relative_to(LEGACY).as_posix().startswith("blog/articles/")]
-ARTICLE_SECTIONS = ("web-development", "artificial-intelligence", "digital-marketing", "productivity")
+ARTICLE_SECTIONS = ("web-development", "artificial-intelligence", "digital-marketing", "productivity", "python")
 markdown_articles = sorted(article for section in ARTICLE_SECTIONS for article in (ROOT / "content" / section).glob("*.md") if article.name != "_index.md")
 now_utc = datetime.now(timezone.utc)
 future_article_urls: set[str] = set()
