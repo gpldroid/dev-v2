@@ -263,6 +263,35 @@ for article in published_markdown_articles:
     route = markdown_article_route(article)
     if not generated_route_path(route).is_file():
         fail(f"{article.name}: published Markdown article has no generated page at {route}")
+
+# Python is a first-class learning archive: all ten lessons must be visible,
+# indexable, and use their own generated social/Article image metadata.
+python_lessons = sorted((ROOT / "content" / "python").glob("*.md"))
+python_lessons = [path for path in python_lessons if path.name != "_index.md"]
+python_archive = PUBLIC / "python" / "index.html"
+if not python_archive.is_file():
+    fail("python/index.html: learning-series archive is missing")
+else:
+    archive_html = python_archive.read_text(encoding="utf-8")
+    lesson_routes = [markdown_article_route(path) for path in python_lessons]
+    missing_lessons = [route for route in lesson_routes if f'href="{route}"' not in archive_html]
+    if missing_lessons:
+        fail("python/index.html: learning archive does not link to every lesson: " + ", ".join(missing_lessons))
+    if len(re.findall(r'<article\\b[^>]*\\bclass="[^"]*\\barticle-card\\b', archive_html)) < len(python_lessons):
+        fail(f"python/index.html: expected {len(python_lessons)} visible lesson cards")
+for lesson in python_lessons:
+    route = markdown_article_route(lesson)
+    output = generated_route_path(route)
+    if not output.is_file():
+        continue
+    lesson_html = output.read_text(encoding="utf-8")
+    if 'property="og:type" content="article"' not in lesson_html:
+        fail(f"{lesson.name}: Python lesson must emit Open Graph article metadata")
+    expected_image = f"/images/posts/{lesson.stem}.webp"
+    if f'property="og:image" content="{BASE}{expected_image}"' not in lesson_html:
+        fail(f"{lesson.name}: social preview must use its own article cover, not the site logo")
+    if '"@type":"Article"' not in lesson_html and '"@type": "Article"' not in lesson_html:
+        fail(f"{lesson.name}: missing Article structured data")
 if len(generated_articles) != len(published_markdown_articles):
     fail(
         f"article count mismatch: {len(published_markdown_articles)} currently published Markdown sources, "
