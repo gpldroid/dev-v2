@@ -36,7 +36,7 @@ unzip -q "$PDFJS_TMP/pdfjs-dist.zip" "web/wasm/*" -d "$PDFJS_TMP/release"
 WASM_SOURCE="$PDFJS_TMP/release/web/wasm"
 test -n "$(find "$WASM_SOURCE" -type f -print -quit)"
 cp -R "$WASM_SOURCE/." "${DEST}/pdfjs/wasm/"
-printf '%s\\n' "$PDFJS_VERSION" > "${DEST}/pdfjs/VERSION.txt"
+printf '%s\n' "$PDFJS_VERSION" > "${DEST}/pdfjs/VERSION.txt"
 # Prettier 3.10.3 — pinned standalone browser build and parsers used by the tools.
 fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/standalone.js" "${DEST}/prettier/standalone.js" 50000
 fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/plugins/html.js" "${DEST}/prettier/plugins/html.js" 10000
