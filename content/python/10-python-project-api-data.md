@@ -47,7 +47,13 @@ print(data["full_name"], data["stargazers_count"])
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [الدرس السابق](/python/09-python-packages-venv-testing/)، [العودة إلى خريطة السلسلة](/python/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [الملفات وJSON والاستثناءات](/python/07-python-files-json-errors/)
+- [البرمجة كائنية التوجه](/python/08-python-oop/)
+- [البيئات الافتراضية والاختبارات](/python/09-python-packages-venv-testing/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
