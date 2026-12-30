@@ -1,4 +1,26 @@
 ---
+title: "Agentic AI for Engineers"
+description: "يقدم الكتاب مدخلاً هندسياً إلى بناء الأنظمة الوكيلة، وتصميم سير العمل المستقل وربط الأدوات والذاكرة والتخطيط والتقييم."
+date: 2026-12-30
+slug: "agentic-ai-for-engineers"
+draft: false
+author: "Dhivya Nagasubramanian"
+language: "English"
+pages: 442
+publisher: "Apress"
+edition: "Original edition"
+cover: "/books/covers/agentic-ai-engineers.svg"
+image: "/books/covers/agentic-ai-engineers.svg"
+cover_alt: "غلاف مخصص لكتاب Agentic AI for Engineers"
+categories: ["Agentic AI", "Engineering", "Software Development"]
+license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
+bibliographic_source: "https://doi.org/10.1007/979-8-8688-2361-9"
+pdf_file: ""
+allow_download: false
+allow_embed: false
+---
+
+---
 ## نبذة عن الكتاب
 
 يقدم الكتاب مدخلاً هندسياً إلى بناء الأنظمة الوكيلة، وتصميم سير العمل المستقل وربط الأدوات والذاكرة والتخطيط والتقييم.
