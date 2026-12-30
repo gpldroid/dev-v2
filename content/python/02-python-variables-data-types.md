@@ -20,7 +20,7 @@ weight: 2
 
 استخدم علامة الإسناد `=` لربط اسم بقيمة:
 
-```py
+```python
 student_name = "ليلى"
 age = 21
 is_enrolled = True
@@ -37,7 +37,7 @@ print(student_name, age, is_enrolled)
 
 يمكن إسناد قيم متعددة في سطر واحد، لكن لا تجعل الاختصار يضر الوضوح:
 
-```py
+```python
 width, height = 8, 5
 area = width * height
 print(area)  # 40
@@ -57,7 +57,7 @@ print(area)  # 40
 
 افحص النوع باستخدام `type()`:
 
-```py
+```python
 price = 12.5
 print(type(price))
 print(type("12.5"))
@@ -69,7 +69,7 @@ print(type("12.5"))
 
 يمكن إنشاء النص بعلامات اقتباس مفردة أو مزدوجة، ودمج القيم داخل النص باستخدام f-string:
 
-```py
+```python
 product = "كتاب"
 quantity = 3
 unit_price = 25.5
@@ -81,7 +81,7 @@ print(f"{quantity} من {product}: {total:.2f} درهم")
 
 عند قراءة إدخال المستخدم، تعيد `input()` نصاً دائماً. حوّل القيمة قبل الحساب:
 
-```py
+```python
 age_text = input("كم عمرك؟ ")
 age = int(age_text)
 print(f"بعد سنة سيكون عمرك {age + 1}")
@@ -93,7 +93,7 @@ print(f"بعد سنة سيكون عمرك {age + 1}")
 
 القيمتان `True` و`False` أساس اتخاذ القرار. تنتج المقارنات قيمة منطقية:
 
-```py
+```python
 score = 76
 print(score >= 50)  # True
 print(score == 100) # False
@@ -108,7 +108,7 @@ print(score != 0)   # True
 
 اكتب برنامجاً يقرأ الكمية والسعر، ويتحقق من تحويلهما:
 
-```py
+```python
 quantity_text = input("الكمية: ")
 price_text = input("سعر الوحدة: ")
 
