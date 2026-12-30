@@ -13,7 +13,8 @@ cover: "/books/covers/ai-agents-secure-networking.svg"
 image: "/books/covers/ai-agents-secure-networking.svg"
 cover_alt: "Original editorial cover for AI Agents for Secure and Software-Defined Networking"
 categories: ["Artificial Intelligence", "Cybersecurity", "Networking"]
-license: "حقوق النشر محفوظة للناشر والمؤلف؛ حالة الإتاحة العامة قيد المراجعة."\nlicense_source: "https://doi.org/10.1007/979-8-8688-2358-9"
+license: "حقوق النشر محفوظة للناشر والمؤلف؛ حالة الإتاحة العامة قيد المراجعة."
+license_source: "https://doi.org/10.1007/979-8-8688-2358-9"
 pdf_pending: true
 pdf_source_path: "content/books/AI Agents for Secure and Software-Defined Networking.pdf"
 pdf_file: ""
