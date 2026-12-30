@@ -20,7 +20,7 @@ weight: 8
 
 الصنف (class) قالب يحدد الخصائص والطرق، والكائن (instance) نسخة منشأة من ذلك الصنف. تستخدم `__init__` لتهيئة حالة الكائن، ويشير `self` إلى النسخة الحالية:
 
-```py
+```python
 class Product:
     def __init__(self, name, price):
         self.name = name
@@ -37,7 +37,7 @@ print(book.price)
 
 الطريقة دالة معرفة داخل الصنف وتعمل عادة على حالة الكائن. يمكن إضافة طريقة تحسب قيمة مشتقة:
 
-```py
+```python
 class Product:
     def __init__(self, name, price):
         self.name = name
@@ -56,7 +56,7 @@ print(item.price_after_discount(0.10))  # 180.0
 
 تسمح الوراثة بإنشاء صنف فرعي يرث خصائص وطرق صنف أساسي، ويمكنه تخصيص السلوك. استخدم `super()` لاستدعاء تهيئة الصنف الأب:
 
-```py
+```python
 class User:
     def __init__(self, name):
         self.name = name
@@ -86,7 +86,7 @@ print(admin.describe())
 
 يمكن استخدام `@property` لتقديم واجهة قراءة أو تحقق مع الاحتفاظ بصياغة الوصول كخاصية:
 
-```py
+```python
 class Temperature:
     def __init__(self, celsius):
         self.celsius = celsius
@@ -108,7 +108,7 @@ class Temperature:
 
 المثال التالي يضم حالة ورصيداً وعمليات إيداع وسحب مع التحقق من القيم:
 
-```py
+```python
 class BankAccount:
     def __init__(self, owner, balance=0):
         if balance < 0:
