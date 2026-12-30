@@ -9,7 +9,7 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT=Path(__file__).resolve().parent
-ARTICLE_SECTIONS=("web-development","artificial-intelligence","digital-marketing","productivity")
+ARTICLE_SECTIONS=("web-development","artificial-intelligence","digital-marketing","productivity","python")
 ARTICLES=[ROOT/"content"/section for section in ARTICLE_SECTIONS]
 OUTPUT=ROOT/"static/images/posts"
 LOGO=ROOT/"assets/brand/larache-logo-source.png"
