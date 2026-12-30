@@ -274,3 +274,34 @@ test("original English source books are discoverable with descriptions, authors,
     assert.match(page, /## لمن يناسب\\?|## ما الذي ستستفيده\\?|## لمن هذا الكتاب\\?/);
   }
 });
+
+
+test("all nine catalogue books expose local PDF links and reading and download actions", () => {
+  const paths = [
+    ["agentic-ai-for-engineers", "agentic-ai-for-engineers.pdf"],
+    ["agentic-ai-for-procurement", "agentic-ai-for-procurement.pdf"],
+    ["ai-agents-secure-software-defined-networking", "ai-agents-secure-software-defined-networking.pdf"],
+    ["ai-assisted-drug-design", "ai-assisted-drug-design.pdf"],
+    ["ai-identities", "ai-identities.pdf"],
+    ["architecting-intelligent-agents-azure", "architecting-intelligent-agents-azure.pdf"],
+    ["introduction-to-artificial-intelligence-wolfgang-ertel", "introduction-to-artificial-intelligence-wolfgang-ertel.pdf"],
+    ["the-data-science-design-manual-steven-skiena", "the-data-science-design-manual-steven-skiena.pdf"],
+    ["machine-learning-for-dummies-john-paul-mueller", "machine-learning-for-dummies-john-paul-mueller.pdf"]
+  ];
+  const template = read("layouts/books/list.html");
+  const single = read("layouts/books/single.html");
+  assert.match(template, /تحميل الكتاب/);
+  assert.match(template, /قراءة الكتاب/);
+  assert.match(single, /تحميل الكتاب/);
+  assert.match(single, /قراءة الكتاب/);
+  for (const [slug, pdf] of paths) {
+    const files = require("node:fs");
+    const bookFiles = files.readdirSync(path.join(__dirname, "../../content/books"));
+    const page = bookFiles.find(name => name.endsWith(".md") && read("content/books/" + name).includes('slug: "' + slug + '"'));
+    assert.ok(page, "missing book record: " + slug);
+    const content = read("content/books/" + page);
+    assert.ok(content.includes('pdf_file: "/books/pdf/' + pdf + '"'), "wrong PDF URL for " + slug);
+    assert.match(content, /allow_download: true/);
+    assert.match(content, /allow_embed: true/);
+  }
+});
