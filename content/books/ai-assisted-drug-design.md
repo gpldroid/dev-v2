@@ -17,7 +17,7 @@ cover_alt: "غلاف مخصص لكتاب AI-Assisted Drug Design"
 categories: ["Artificial Intelligence", "Drug Discovery", "Biotechnology"]
 license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 bibliographic_source: "https://doi.org/10.1007/978-981-95-8364-5"
-pdf_file: "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/AI-Assisted%20Drug%20Design.pdf"
+pdf_file: "/books/pdf/ai-assisted-drug-design.pdf"
 allow_download: true
 allow_embed: true
 ---
