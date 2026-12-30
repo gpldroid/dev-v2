@@ -115,5 +115,32 @@
     "sourceHash": "3e661c841cadddf485cdeeaa9df4012f2e8e6f64af7801863c1f1006e76223ec",
     "releaseTag": "article-videos-52495380884",
     "generatedAt": "2026-12-29T10:04:50.251Z"
+  },
+  "/artificial-intelligence/2026-12-21-ai-agent-control-plane-governance/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-agent-control-plane-governance.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-agent-control-plane-governance.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-agent-control-plane-governance.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-agent-control-plane-governance.txt",
+    "sourceHash": "d1c61e50022c6c3dc122e0947be9aad772670da023a4dc804bd03fd8fe90a034",
+    "releaseTag": "article-videos-52723642612",
+    "generatedAt": "2026-12-30T09:47:39.469Z"
+  },
+  "/artificial-intelligence/ai-agents-practical-guide/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-agents-practical-guide.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-agents-practical-guide.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-agents-practical-guide.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-agents-practical-guide.txt",
+    "sourceHash": "43ea24a09d579868e527729f37580baf01eeabe6323a61ec7c900e51da40db3e",
+    "releaseTag": "article-videos-52723642612",
+    "generatedAt": "2026-12-30T09:51:02.104Z"
+  },
+  "/artificial-intelligence/2026-12-21-ai-coding-agents-safe-workflow/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-coding-agents-safe-workflow.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-coding-agents-safe-workflow.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-coding-agents-safe-workflow.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52723642612/2026-12-21-ai-coding-agents-safe-workflow.txt",
+    "sourceHash": "240c96162320db75cd84af2772887756f398780605dda1e4ea5b9b4808bee798",
+    "releaseTag": "article-videos-52723642612",
+    "generatedAt": "2026-12-30T09:54:27.460Z"
   }
 }
