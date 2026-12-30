@@ -190,3 +190,46 @@
 .books-search-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .books-search-button:focus-visible{outline:2px solid var(--text-primary);outline-offset:3px}
 @media(max-width:420px){.books-search-control{grid-template-columns:1fr}.books-search-button{width:100%}}
+
+
+/* Branded book covers: preserve the artwork and apply the site logo consistently. */
+.book-cover-frame,
+.book-detail-cover-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  isolation: isolate;
+}
+.book-cover-frame { min-height: 230px; }
+.book-cover-frame .book-cover { position: relative; z-index: 0; }
+.book-cover-logo {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: .45rem;
+  bottom: .45rem;
+  width: clamp(38px, 16%, 58px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: .2rem;
+  border: 1px solid rgb(255 255 255 / .62);
+  border-radius: 50%;
+  background: rgb(255 255 255 / .9);
+  box-shadow: 0 2px 12px rgb(0 0 0 / .28);
+}
+.book-detail-cover-frame { max-width: 100%; }
+.book-detail-cover-frame > img:not(.book-cover-logo) {
+  position: relative;
+  z-index: 0;
+}
+.book-detail-cover-frame .book-cover-logo {
+  width: clamp(48px, 22%, 72px);
+  inset-inline-end: .35rem;
+  bottom: .35rem;
+}
+.book-detail-cover { overflow: hidden; }
+.book-cover-link:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 4px; }
+@media (max-width: 680px) {
+  .book-detail-cover-frame { max-width: 240px; margin-inline: auto; }
+}
