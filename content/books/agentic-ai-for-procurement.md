@@ -4,8 +4,10 @@ description: "يعرض تطبيقات الذكاء الاصطناعي الوكي
 date: 2026-12-30
 slug: "agentic-ai-for-procurement"
 draft: false
-author: "Authors and publisher as listed in the source PDF"
+author: "Bernardo Nicoletti"
 language: "English"
+pages: 446
+publisher: "Palgrave Macmillan"
 edition: "Original edition"
 cover: "/books/covers/agentic-ai-procurement.svg"
 image: "/books/covers/agentic-ai-procurement.svg"
