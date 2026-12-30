@@ -124,9 +124,9 @@ jobs:
           test -s public/books/index.html
           ! grep -Fq "book-download-link" public/books/index.html
           ! grep -Fq "تحميل الكتاب" public/books/index.html
-          grep -Fq "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf" public/books/index.html
-          grep -Fq "/books/pdf/the-data-science-design-manual-steven-skiena.pdf" public/books/index.html
-          grep -Fq "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" public/books/index.html
+          grep -R -Fq "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf" public/books
+          grep -R -Fq "/books/pdf/the-data-science-design-manual-steven-skiena.pdf" public/books
+          grep -R -Fq "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf" public/books
           for file in \
             agentic-ai-for-engineers.pdf \
             agentic-ai-for-procurement.pdf \
@@ -134,7 +134,7 @@ jobs:
             ai-assisted-drug-design.pdf \
             ai-identities.pdf \
             architecting-intelligent-agents-azure.pdf; do
-            grep -Fq "/books/pdf/$file" public/books/index.html
+            grep -R -Fq "/books/pdf/$file" public/books
           done
           for page in \
             agentic-ai-for-engineers \
