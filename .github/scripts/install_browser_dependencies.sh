@@ -27,15 +27,14 @@ install -m 0644 "$PDFJS_PACKAGE/legacy/build/pdf.mjs" "${DEST}/pdfjs/pdf.mjs"
 install -m 0644 "$PDFJS_PACKAGE/legacy/build/pdf.worker.mjs" "${DEST}/pdfjs/pdf.worker.mjs"
 cp -R "$PDFJS_PACKAGE/standard_fonts" "${DEST}/pdfjs/standard_fonts"
 cp -R "$PDFJS_PACKAGE/cmaps" "${DEST}/pdfjs/cmaps"
-WASM_SOURCE="$PDFJS_PACKAGE/wasm"
-if [ ! -d "$WASM_SOURCE" ] || [ -z "$(find "$WASM_SOURCE" -type f -print -quit)" ]; then
-  WASM_SOURCE="$PDFJS_PACKAGE/web/wasm"
-fi
-if [ ! -d "$WASM_SOURCE" ] || [ -z "$(find "$WASM_SOURCE" -type f -print -quit)" ]; then
-  echo "PDF.js ${PDFJS_VERSION} image decoder assets are missing from the npm package." >&2
-  exit 1
-fi
-mkdir -p "${DEST}/pdfjs/wasm"
+# Fetch the matching decoder payload from Mozilla’s versioned distribution archive.
+curl --fail --location --silent --show-error --retry 4 --retry-all-errors --retry-delay 2 \
+  "https://github.com/mozilla/pdf.js/releases/download/v${PDFJS_VERSION}/pdfjs-${PDFJS_VERSION}-dist.zip" \
+  -o "$PDFJS_TMP/pdfjs-dist.zip"
+mkdir -p "$PDFJS_TMP/release" "${DEST}/pdfjs/wasm"
+unzip -q "$PDFJS_TMP/pdfjs-dist.zip" "web/wasm/*" -d "$PDFJS_TMP/release"
+WASM_SOURCE="$PDFJS_TMP/release/web/wasm"
+test -n "$(find "$WASM_SOURCE" -type f -print -quit)"
 cp -R "$WASM_SOURCE/." "${DEST}/pdfjs/wasm/"
 printf '%s\\n' "$PDFJS_VERSION" > "${DEST}/pdfjs/VERSION.txt"
 # Prettier 3.10.3 — pinned standalone browser build and parsers used by the tools.
