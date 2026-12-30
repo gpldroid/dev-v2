@@ -2,6 +2,7 @@
 title: "AI Agents for Secure and Software-Defined Networking"
 description: "يستكشف هذا الكتاب توظيف الوكلاء الذكيين في أمن الشبكات والشبكات المعرفة برمجياً، مع التركيز على الأتمتة والاستجابة الذكية وإدارة البنية الشبكية."
 date: 2026-12-30
+publishDate: "2025-01-01T00:00:00Z"
 slug: "ai-agents-secure-software-defined-networking"
 draft: false
 author: "Het Mehta"

@@ -2,6 +2,7 @@
 title: "Agentic AI for Engineers"
 description: "يقدم الكتاب مدخلاً هندسياً إلى بناء الأنظمة الوكيلة، وتصميم سير العمل المستقل وربط الأدوات والذاكرة والتخطيط والتقييم."
 date: 2026-12-30
+publishDate: "2025-01-01T00:00:00Z"
 slug: "agentic-ai-for-engineers"
 draft: false
 author: "Dhivya Nagasubramanian"

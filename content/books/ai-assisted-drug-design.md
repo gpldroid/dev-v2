@@ -2,7 +2,9 @@
 title: "AI-Assisted Drug Design"
 description: "يستعرض الكتاب دور الذكاء الاصطناعي في اكتشاف الأدوية، وتحليل الجزيئات وتصميم المركبات ودعم مراحل البحث الدوائي."
 date: 2026-12-30
+publishDate: "2025-01-01T00:00:00Z"
 slug: "ai-assisted-drug-design"
+url: "/books/ai-assisted-drug-design/"
 draft: false
 author: "Shan Chang; Liangxu Xie"
 language: "English"
