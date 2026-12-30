@@ -1,0 +1,34 @@
+---
+title: "Agentic AI for Procurement"
+description: "يعرض تطبيقات الذكاء الاصطناعي الوكيلي في المشتريات، من تحليل الاحتياجات والبحث عن الموردين إلى دعم التقييم وسير العمل والعمليات الشرائية."
+date: 2026-12-30
+slug: "agentic-ai-for-procurement"
+draft: false
+author: "Authors and publisher as listed in the source PDF"
+language: "English"
+edition: "Original edition"
+cover: "/books/covers/agentic-ai-procurement.svg"
+image: "/books/covers/agentic-ai-procurement.svg"
+cover_alt: "Original editorial cover for Agentic AI for Procurement"
+categories: ["Agentic AI", "Procurement", "Business"]
+license: "بيانات الإتاحة وإعادة التوزيع قيد المراجعة."
+pdf_pending: true
+pdf_source_path: "content/books/Agentic AI for Procurement.pdf"
+pdf_file: ""
+allow_download: false
+allow_embed: false
+---
+## عن هذا الكتاب
+
+يعرض تطبيقات الذكاء الاصطناعي الوكيلي في المشتريات، من تحليل الاحتياجات والبحث عن الموردين إلى دعم التقييم وسير العمل والعمليات الشرائية.
+
+## بيانات النسخة
+
+- **العنوان:** Agentic AI for Procurement
+- **اللغة:** الإنجليزية
+- **الملف الأصلي:** Agentic AI for Procurement.pdf
+- **حالة الإتاحة:** قيد مراجعة بيانات الحقوق والترخيص. لن يُتاح رابط تنزيل أو قارئ مباشر قبل اكتمال المراجعة.
+
+## ملاحظة تحريرية
+
+أُضيف هذا العنوان إلى فهرس المكتبة للتعريف بموضوعه وتنظيمه. ستُحدّث بيانات المؤلف والناشر والطبعة عند استكمال التحقق من بيانات صفحة العنوان في النسخة الأصلية.
