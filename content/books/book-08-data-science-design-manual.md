@@ -11,7 +11,7 @@ cover: "/books/covers/book-08-data-science-design-original.svg"
 image: "/books/covers/book-08-data-science-design-original.svg"
 cover_alt: "The Data Science Design Manual by Steven S. Skiena — original English edition"
 categories: ["Data Science", "Statistics", "Machine Learning"]
-license: "Original English edition; see rights notice in the source PDF."
+license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 pdf_pending: false
 pdf_file: "/books/pdf/the-data-science-design-manual-steven-skiena.pdf"
 allow_download: true

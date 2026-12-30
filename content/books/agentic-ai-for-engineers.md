@@ -1,6 +1,6 @@
 ---
 title: "Agentic AI for Engineers"
-description: "مدخل هندسي إلى بناء الأنظمة الوكيلة، يركز على تصميم سير العمل المستقل وربط الأدوات والذاكرة والتخطيط والتقييم ضمن تطبيقات عملية."
+description: "يقدم الكتاب مدخلاً هندسياً إلى بناء الأنظمة الوكيلة، وتصميم سير العمل المستقل وربط الأدوات والذاكرة والتخطيط والتقييم."
 date: 2026-12-30
 slug: "agentic-ai-for-engineers"
 draft: false
@@ -11,27 +11,27 @@ publisher: "Apress"
 edition: "Original edition"
 cover: "/books/covers/agentic-ai-engineers.svg"
 image: "/books/covers/agentic-ai-engineers.svg"
-cover_alt: "Original editorial cover for Agentic AI for Engineers"
+cover_alt: "غلاف مخصص لكتاب Agentic AI for Engineers"
 categories: ["Agentic AI", "Engineering", "Software Development"]
-license: "حقوق النشر محفوظة للناشر والمؤلف؛ حالة الإتاحة العامة قيد المراجعة."
+license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 bibliographic_source: "https://doi.org/10.1007/979-8-8688-2361-9"
-pdf_pending: true
-pdf_source_path: "content/books/Agentic AI for Engineers.pdf"
 pdf_file: ""
 allow_download: false
 allow_embed: false
 ---
-## عن هذا الكتاب
 
-مدخل هندسي إلى بناء الأنظمة الوكيلة، يركز على تصميم سير العمل المستقل وربط الأدوات والذاكرة والتخطيط والتقييم ضمن تطبيقات عملية.
+---
+## نبذة عن الكتاب
 
-## بيانات النسخة
+يقدم الكتاب مدخلاً هندسياً إلى بناء الأنظمة الوكيلة، وتصميم سير العمل المستقل وربط الأدوات والذاكرة والتخطيط والتقييم.
 
-- **العنوان:** Agentic AI for Engineers
+## بيانات الكتاب
+
+- **المؤلف:** Dhivya Nagasubramanian
+- **الناشر:** Apress
 - **اللغة:** الإنجليزية
-- **الملف الأصلي:** Agentic AI for Engineers.pdf
-- **حالة الإتاحة:** قيد مراجعة بيانات الحقوق والترخيص. لن يُتاح رابط تنزيل أو قارئ مباشر قبل اكتمال المراجعة.
+- **عدد الصفحات:** 442
 
-## ملاحظة تحريرية
+## المرجع الببليوغرافي
 
-أُضيف هذا العنوان إلى فهرس المكتبة للتعريف بموضوعه وتنظيمه. ستُحدّث بيانات المؤلف والناشر والطبعة عند استكمال التحقق من بيانات صفحة العنوان في النسخة الأصلية.
+للاطلاع على بيانات الطبعة، يمكن زيارة صفحة الكتاب لدى الناشر.

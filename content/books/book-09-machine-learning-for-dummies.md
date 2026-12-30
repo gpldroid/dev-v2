@@ -11,7 +11,7 @@ cover: "/books/covers/book-09-machine-learning-dummies-original.svg"
 image: "/books/covers/book-09-machine-learning-dummies-original.svg"
 cover_alt: "Machine Learning For Dummies by John Paul Mueller — original English edition"
 categories: ["Machine Learning", "Artificial Intelligence", "Data Science"]
-license: "Original English edition; see rights notice in the source PDF."
+license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 pdf_pending: false
 pdf_file: "/books/pdf/machine-learning-for-dummies-john-paul-mueller.pdf"
 allow_download: true
