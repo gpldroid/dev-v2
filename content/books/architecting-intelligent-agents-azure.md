@@ -16,7 +16,7 @@ cover_alt: "غلاف مخصص لكتاب Architecting Intelligent Agents in Azur
 categories: ["Agentic AI", "Microsoft Azure", "Cloud Architecture"]
 license: "© عماد لمراني – Larache Web Dev. جميع الحقوق محفوظة."
 bibliographic_source: "https://doi.org/10.1007/979-8-8688-2433-3"
-pdf_file: "https://raw.githubusercontent.com/gpldroid/dev-v2/main/content/books/Architecting%20Intelligent%20Agents%20in%20Azure.pdf"
+pdf_file: "/books/pdf/architecting-intelligent-agents-azure.pdf"
 allow_download: true
 allow_embed: true
 ---
