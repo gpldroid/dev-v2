@@ -727,8 +727,8 @@ jobs:
           check_url "/books/introduction-to-artificial-intelligence-wolfgang-ertel/" "قراءة الكتاب"
           check_url "/books/introduction-to-artificial-intelligence-wolfgang-ertel/" "/books/pdf/introduction-to-artificial-intelligence-wolfgang-ertel.pdf"
           check_url "/vendor/js/pdfjs/VERSION.txt" "6.5.438"
-          check_url "/vendor/js/pdfjs/pdf.mjs" "PDF.js"
-          check_url "/vendor/js/pdfjs/pdf.worker.mjs" "PDF.js"
+          curl --fail --silent --show-error --location "${base_url}/vendor/js/pdfjs/pdf.mjs?deploy=${GITHUB_SHA}" -o /dev/null
+          curl --fail --silent --show-error --location "${base_url}/vendor/js/pdfjs/pdf.worker.mjs?deploy=${GITHUB_SHA}" -o /dev/null
           check_url "/assets/js/book-reader.js" "pdfjs.getDocument({"
           check_url "/assets/js/book-reader.js" "const openBook = async () =>"
           check_url "/assets/js/book-reader.js" "disableAutoFetch: true"
