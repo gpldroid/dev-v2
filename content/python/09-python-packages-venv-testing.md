@@ -52,7 +52,13 @@ if __name__ == "__main__":
 
 ## دروس مرتبطة
 
-للحفاظ على تسلسل التعلم، انتقل إلى [خريطة سلسلة تعلم Python](/python/)، [الدرس السابق](/python/08-python-oop/)، [الدرس التالي](/python/10-python-project-api-data/).
+تابع الموضوعات التالية لتعزيز المهارات التي تناولها هذا الدرس:
+
+- [الدوال والوحدات](/python/06-python-functions-modules/)
+- [البرمجة كائنية التوجه](/python/08-python-oop/)
+- [مشروع Python مع API](/python/10-python-project-api-data/)
+
+[العودة إلى خريطة سلسلة تعلم Python](/python/)
 
 ## مراجع رسمية
 
