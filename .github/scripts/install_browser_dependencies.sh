@@ -27,7 +27,16 @@ install -m 0644 "$PDFJS_PACKAGE/legacy/build/pdf.mjs" "${DEST}/pdfjs/pdf.mjs"
 install -m 0644 "$PDFJS_PACKAGE/legacy/build/pdf.worker.mjs" "${DEST}/pdfjs/pdf.worker.mjs"
 cp -R "$PDFJS_PACKAGE/standard_fonts" "${DEST}/pdfjs/standard_fonts"
 cp -R "$PDFJS_PACKAGE/cmaps" "${DEST}/pdfjs/cmaps"
-cp -R "$PDFJS_PACKAGE/wasm" "${DEST}/pdfjs/wasm"
+WASM_SOURCE="$PDFJS_PACKAGE/wasm"
+if [ ! -d "$WASM_SOURCE" ] || [ -z "$(find "$WASM_SOURCE" -type f -print -quit)" ]; then
+  WASM_SOURCE="$PDFJS_PACKAGE/web/wasm"
+fi
+if [ ! -d "$WASM_SOURCE" ] || [ -z "$(find "$WASM_SOURCE" -type f -print -quit)" ]; then
+  echo "PDF.js ${PDFJS_VERSION} image decoder assets are missing from the npm package." >&2
+  exit 1
+fi
+mkdir -p "${DEST}/pdfjs/wasm"
+cp -R "$WASM_SOURCE/." "${DEST}/pdfjs/wasm/"
 printf '%s\\n' "$PDFJS_VERSION" > "${DEST}/pdfjs/VERSION.txt"
 # Prettier 3.10.3 — pinned standalone browser build and parsers used by the tools.
 fetch "https://cdn.jsdelivr.net/npm/prettier@3.10.3/standalone.js" "${DEST}/prettier/standalone.js" 50000
