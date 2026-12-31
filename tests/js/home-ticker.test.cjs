@@ -64,7 +64,7 @@ test("homepage article discovery reuses the standard article card and chronologi
   assert.match(home, /partial "article-card\.html" \$article/);
   assert.match(home, /class="discovery-load-more"/);
   assert.match(home, /id="home-featured-title">أحدث المقالات/);
-  assert.match(home, /id="home-category-grid-title">مختارات متنوعة/);
+  assert.doesNotMatch(home, /home-category-grid-section|اكتشف حسب المجال|مختارات متنوعة/);
   assert.match(home, /أقسام الموقع/);
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
 });
@@ -77,7 +77,7 @@ test("homepage sidebar search uses global index and article picks cover each cat
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
   assert.match(home, /range site\.RegularPages/);
-  assert.match(home, /range first 4 \(sort \$popularArticles "Date" "asc"\)/);
+  assert.match(home, /range first 4 \(sort \$popularArticles "Date" "desc"\)/);
   assert.ok(app.includes("fetch\('/search-index.json'"));
   assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
@@ -100,7 +100,7 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
   assert.doesNotMatch(index, /site\.Taxonomies|Params\.tags|Params\.categories/);
 });
 
-test("homepage sidebar and category grid use the eight-parent editorial taxonomy", () => {
+test("homepage sidebar retains the eight-parent taxonomy without the removed category discovery section", () => {
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
   const taxonomy = read("data/taxonomy.yml");
@@ -120,7 +120,7 @@ test("homepage sidebar and category grid use the eight-parent editorial taxonomy
   assert.match(css, /@media\(max-width:560px\)/);
 });
 
-test("homepage exposes all eight parent categories and their child links", () => {
+test("homepage sidebar exposes the eight parent categories without a duplicate category showcase", () => {
   const home = read("layouts/home.html");
   const taxonomy = read("data/taxonomy.yml");
   assert.match(home, /range site\.Data\.taxonomy\.parents/);
@@ -138,7 +138,7 @@ test("gold filled buttons use white text in homepage and global styles", () => {
   assert.match(globalCss, /\.load-more-btn/);
 });
 
-test("homepage category picks render in a stable responsive CSS grid", () => {
+test("homepage tool cards render in a stable responsive grid with branded action links", () => {
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
   assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
