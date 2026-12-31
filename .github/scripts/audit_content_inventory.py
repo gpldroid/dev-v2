@@ -4,6 +4,7 @@ import argparse
 import ast
 import difflib
 import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -61,14 +62,18 @@ def main():
     if args.target_per_category < 1:
         parser.error("--target-per-category must be at least 1")
 
-    article_sections = ("web-development", "artificial-intelligence", "digital-marketing", "productivity")
-    files = sorted(
-        article
-        for section in article_sections
-        for article in (args.root / "content" / section).glob("*.md")
-        if article.name != "_index.md"
-    )
+    article_sections = {"web-development", "artificial-intelligence", "digital-marketing", "python"}
+    content_root = args.root / "content"
+    files = []
+    for article in sorted(content_root.rglob("*.md")):
+        if article.name == "_index.md":
+            continue
+        front = get_front_matter(article.read_text(encoding="utf-8"))
+        section = article.relative_to(content_root).parts[0]
+        if section in article_sections or get_scalar(front, "type") == "blog":
+            files.append(article)
     categories = defaultdict(list)
+    tag_usage = defaultdict(list)
     titles = []
     missing = []
     status_counts = defaultdict(int)
@@ -82,6 +87,8 @@ def main():
         assigned = get_list(front, "categories")
         if not assigned:
             assigned = ["غير مصنف"]
+        for tag in get_list(front, "tags"):
+            tag_usage[tag].append(path.relative_to(args.root).as_posix())
         if len(assigned) > 1:
             multi_category.append(path.relative_to(args.root).as_posix())
         draft = get_scalar(front, "draft")
@@ -144,6 +151,53 @@ def main():
         for filename, title, words, status in entries:
             lines.append(f"- {title} — `{filename}` — {words} كلمة تقريباً — {status}")
         lines.append("")
+
+    def normalize_tag(value):
+        value = unicodedata.normalize("NFKC", value).casefold().strip()
+        value = "".join(char for char in unicodedata.normalize("NFD", value) if unicodedata.category(char) != "Mn")
+        value = value.replace("ـ", "")
+        value = re.sub(r"\\s+", " ", value)
+        aliases = {
+            "بايثون": "python", "python 3": "python",
+            "جافاسكريبت": "javascript", "js": "javascript", "java script": "javascript",
+            "nodejs": "node.js", "node js": "node.js",
+            "ووردبريس": "wordpress",
+            "تحسين محركات البحث": "seo",
+            "لغة html": "html", "لغة css": "css",
+        }
+        return aliases.get(value, value)
+
+    tag_groups = defaultdict(list)
+    for tag, paths in tag_usage.items():
+        tag_groups[normalize_tag(tag)].append((tag, len(paths)))
+    duplicate_tag_groups = [group for group in tag_groups.values() if len(group) > 1]
+    lines += [
+        "",
+        "## جرد الوسوم",
+        "",
+        f"- عدد استخدامات الوسوم: **{sum(len(paths) for paths in tag_usage.values())}**",
+        f"- أسماء الوسوم المختلفة قبل التنظيف: **{len(tag_usage)}**",
+        f"- مجموعات مرشحة للتوحيد بعد تطبيع الكتابة والمرادفات الصريحة: **{len(duplicate_tag_groups)}**",
+        "",
+        "| الوسم | مرات الاستخدام |",
+        "|---|---:|",
+    ]
+    for tag, paths in sorted(tag_usage.items(), key=lambda item: (-len(item[1]), item[0].casefold())):
+        lines.append(f"| {tag.replace('|', '\\\\|')} | {len(paths)} |")
+    lines += ["", "### مجموعات وسوم مرشحة للتوحيد", ""]
+    if duplicate_tag_groups:
+        for group in sorted(duplicate_tag_groups, key=lambda items: sorted(items)[0][0]):
+            lines.append("- " + "؛ ".join(f"{tag} ({count})" for tag, count in sorted(group)))
+    else:
+        lines.append("- لم تُكتشف أسماء متكررة بعد التطبيع المحافظ.")
+    lines += [
+        "",
+        "> هذه مجموعات مرشحة وليست حذفاً تلقائياً؛ يجب الحفاظ على المصطلحات التقنية التي تختلف دلالياً.",
+        "",
+    ]
+    print(f"Tag audit: {len(tag_usage)} distinct labels, {sum(len(paths) for paths in tag_usage.values())} uses, {len(duplicate_tag_groups)} candidate groups.")
+    for group in sorted(duplicate_tag_groups, key=lambda items: sorted(items)[0][0]):
+        print("TAG_ALIAS_CANDIDATE: " + " | ".join(f"{tag} ({count})" for tag, count in sorted(group)))
 
     normalized = defaultdict(list)
     for filename, title in titles:
