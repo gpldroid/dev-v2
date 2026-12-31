@@ -46,7 +46,7 @@
 <title>{{ $seoTitle | htmlEscape }}</title>
 <meta name="description" content="{{ $description | htmlEscape }}">
 <meta name="author" content="{{ .Params.author | default $author | htmlEscape }}">
-{{- $thinTerm := and (eq .Kind "term") (eq .Data.Plural "categories") (le (len .Pages) 1) -}}
+{{- $thinTerm := and (eq .Kind "term") (in (slice "categories" "tags") .Data.Plural) (le (len .Pages) 1) -}}
 {{- $thinSection := and (eq .Kind "section") (eq .Section "productivity") (le (len .RegularPagesRecursive) 1) -}}
 <meta name="robots" content="{{ if or .Draft (eq .Kind "404") }}noindex,nofollow{{ else if or $thinTerm $thinSection }}noindex,follow{{ else }}index,follow,max-image-preview:large{{ end }}">
 {{- if ne .Kind "404" }}
