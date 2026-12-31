@@ -170,7 +170,7 @@ def classify(section: str, title: str) -> tuple[str, str]:
             return "developer-tools", "ci-cd-quality"
         return "developer-tools", "chrome-devtools"
 
-    if matches(title, r"WordPress", r"Blogger", r"إدارة المحتوى", r"نظام إدارة محتوى", r"قالب Blogger", r"مدونة Blogger", r"Taxonomies", r"Gutenberg", r"WP-Cron", r"إضافات WordPress", r"تصنيفات", r"مجموعات محتوى", r"بنية المحتوى", r"Content Model", r"Taxonomy"):
+    if matches(title, r"WordPress", r"Blogger", r"إدارة المحتوى", r"نظام إدارة محتوى", r"قالب Blogger", r"مدونة Blogger", r"Taxonomies", r"Gutenberg", r"WP-Cron", r"إضافات WordPress", r"تصنيفات", r"مجموعات محتوى", r"بنية المحتوى", r"Content Model", r"Taxonomy", r"سير عمل لتحديث المقالات", r"الأرشيف", r"إدارة المقالات", r"المقالات القديمة", r"سير عمل المحتوى"):
         return "content-management", "wordpress" if matches(title, r"WordPress") else ("blogger" if matches(title, r"Blogger") else "content-architecture")
 
     if matches(title, r"حماية", r"أمن", r"تأمين", r"ثغرات", r"CSRF", r"SSRF", r"IDOR", r"\bWAF\b", r"\bCSP\b", r"المصادقة", r"الصلاحيات", r"Passkeys", r"WebAuthn", r"Supply Chain", r"رفع الملفات", r"SPF", r"DKIM", r"DMARC", r"BIMI", r"أسرار الموقع", r"مفاتيح API"):
