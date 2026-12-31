@@ -1,29 +1,17 @@
 {{ $current := . }}
-{{ $currentAssignment := index site.Data.article_taxonomy.articles .File.Path }}
-{{ if $currentAssignment }}
-  {{ $sameChild := slice }}
-  {{ $sameParent := slice }}
-  {{ range site.RegularPages }}
-    {{ if ne .RelPermalink $current.RelPermalink }}
-      {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
-      {{ if $assignment }}
-        {{ if and (eq $assignment.parent $currentAssignment.parent) (eq $assignment.child $currentAssignment.child) }}
-          {{ $sameChild = $sameChild | append . }}
-        {{ else if eq $assignment.parent $currentAssignment.parent }}
-          {{ $sameParent = $sameParent | append . }}
-        {{ end }}
-      {{ end }}
+{{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+{{ if $assignment }}
+  {{ $relatedPages := slice }}
+  {{ range $assignment.related }}
+    {{ with site.GetPage (printf "/%s" .) }}
+      {{ $relatedPages = $relatedPages | append . }}
     {{ end }}
   {{ end }}
-  {{ $related := sort $sameChild "Date" "desc" | first 12 }}
-  {{ if lt (len $related) 4 }}
-    {{ $related = sort $sameParent "Date" "desc" | first 12 }}
-  {{ end }}
-  {{ if $related }}
+  {{ with $relatedPages }}
     <section class="article-discovery related-discovery" aria-labelledby="related-title" data-discovery-section>
-      <div class="discovery-heading"><span class="kicker">قراءة مرتبطة</span><h2 id="related-title">مقالات ذات صلة</h2><p>مقالات تشترك مع هذا الموضوع في التصنيف الهرمي.</p></div>
-      <div class="discovery-grid">{{ range $index, $page := $related }}{{ partial "article-recommendation-card.html" (dict "page" $page "hidden" (ge $index 4)) }}{{ end }}</div>
-      {{ if gt (len $related) 4 }}<div class="discovery-more"><a class="btn btn-ghost discovery-load-more" href="/topics/">استكشف الأقسام</a><p class="discovery-status" role="status" aria-live="polite"></p></div>{{ end }}
+      <div class="discovery-heading"><span class="kicker">قراءة مرتبطة</span><h2 id="related-title">مقالات ذات صلة</h2><p>موضوعات قريبة من عنوان هذا المقال وتصنيفه.</p></div>
+      <div class="discovery-grid">{{ range $index, $page := . }}{{ partial "article-recommendation-card.html" (dict "page" $page "hidden" (ge $index 4)) }}{{ end }}</div>
+      {{ if gt (len .) 4 }}<div class="discovery-more"><a class="btn btn-ghost discovery-load-more" href="/topics/">استكشف الأقسام</a><p class="discovery-status" role="status" aria-live="polite"></p></div>{{ end }}
     </section>
   {{ end }}
 {{ end }}
