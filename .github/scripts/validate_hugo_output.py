@@ -341,7 +341,7 @@ if error_page_path.is_file():
         ('class="navlinks"', "desktop navigation"),
         ('id="mobileNav"', "mobile navigation"),
         ('class="nav-dropdown-panel', "shared dropdown navigation"),
-        ('<footer class="footer">', "shared footer"),
+        ('<footer class="footer"', "shared footer"),
         ('/assets/css/style.css', "shared stylesheet"),
         ('/assets/js/app.js', "shared site JavaScript"),
         ('name="robots" content="noindex,nofollow"', "noindex policy"),
@@ -709,8 +709,8 @@ tools_index = PUBLIC / "tools" / "index.html"
 if tools_index.is_file():
     tools_html = tools_index.read_text(encoding="utf-8")
     blog_index = PUBLIC / "blog" / "index.html"
-    if not blog_index.is_file() or "articleSearch" not in blog_index.read_text(encoding="utf-8") or "articleSort" not in blog_index.read_text(encoding="utf-8"):
-        fail("blog archive: search and sorting controls are missing")
+    if not blog_index.is_file() or "articleSearch" not in blog_index.read_text(encoding="utf-8"):
+        fail("blog archive: search control is missing")
     if (tools_html.count("<article class=tool-card") + tools_html.count('<article class="tool-card"')) != 21:
         fail("tools/index.html: expected exactly 21 tool cards")
     for slug in ("meta-generator", "serp-preview", "robots-generator", "sitemap-validator", "schema-generator", "json-formatter", "html-formatter", "css-formatter", "javascript-formatter", "typescript-formatter", "markdown-formatter", "yaml-formatter", "javascript-minifier", "word-counter", "seo-slug-generator", "blogger-cleaner", "open-graph-generator", "htaccess-generator", "json-csv-converter", "faq-schema-generator", "keyword-density-checker"):

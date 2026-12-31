@@ -4154,3 +4154,28 @@ table {
 @media(max-width:900px){.category-cloud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:1fr}.footer-nav-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.category-cloud-grid{grid-template-columns:1fr}.category-cloud-card>p{min-height:0}.footer-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-social-links{gap:9px}.footer-social-links a,.footer-social-links>span{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.category-cloud-card,.footer-social-links a{transition:none}.category-cloud-card:hover,.footer-social-links a:hover{transform:none}}
+
+/* Newly verified social profiles use recognizable brand colors in the footer. */
+.footer .social a.social-instagram,
+.footer .social a.social-instagram i { color:#E4405F !important; }
+.footer .social a.social-threads,
+.footer .social a.social-threads i { color:#FFFFFF !important; }
+.footer .social a.social-linkedin,
+.footer .social a.social-linkedin i { color:#0A66C2 !important; }
+.footer .social a.social-pinterest,
+.footer .social a.social-pinterest i { color:#E60023 !important; }
+
+
+/* Mobile-only refinement: keep article card titles compact without affecting desktop. */
+@media (max-width: 640px) {
+  .article-card .article-card-body h2,
+  .home-article-card h2,
+  .home-article-card h3,
+  .discovery-card .article-card-body h2 {
+    font-size: clamp(.98rem, 3.8vw, 1.12rem);
+    line-height: 1.45;
+  }
+}
+
+/* The article archive keeps search only; avoid empty sort-control columns. */
+.blog-archive-page .archive-toolbar { grid-template-columns: minmax(0, 1fr); }

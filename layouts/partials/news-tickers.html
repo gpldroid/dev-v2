@@ -6,11 +6,13 @@
   {{- $tickerKey = "books" -}}
 {{- else if eq $section "tools" -}}
   {{- $tickerKey = "tools" -}}
+{{- else if eq $section "services" -}}
+  {{- $tickerKey = "services" -}}
 {{- else if or (eq $section "blog") (eq .Type "blog") -}}
   {{- $tickerKey = "articles" -}}
 {{- end -}}
 {{- with index (index site.Data "news-tickers") $tickerKey -}}
-  <div class="section-news-ticker" aria-label="آخر المستجدات">
+  <div class="section-news-ticker" aria-label="{{ .ariaLabel | default "آخر المستجدات" }}">
     {{ partial "news-ticker.html" (dict "config" . "title" (cond $.IsHome "أحدث المقالات" .title)) }}
   </div>
 {{- end -}}

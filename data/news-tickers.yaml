@@ -4,6 +4,12 @@ books:
   ariaLabel: "أحدث الكتب المنشورة"
   emptyText: "ستظهر الكتب الجديدة هنا فور نشرها."
   limit: 8
+services:
+  title: "آخر الخدمات"
+  section: "services"
+  ariaLabel: "أحدث الخدمات المنشورة"
+  emptyText: "ستظهر الخدمات الجديدة هنا فور نشرها."
+  limit: 8
 tools:
   title: "آخر الأدوات"
   section: "tools"
