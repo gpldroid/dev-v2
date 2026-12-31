@@ -803,10 +803,16 @@ jobs:
           homepage="$(mktemp)"
           curl --fail --silent --show-error --location --retry 12 --retry-all-errors --retry-delay 5 --max-time 30 \
             "${base_url}/?deploy=${GITHUB_SHA}" -o "${homepage}"
-          if ! grep -Fq "home-category-grid-section" "${homepage}"; then
-            echo "Homepage editorial category grid is missing" >&2
+          if grep -Fq "home-category-grid-section" "${homepage}"; then
+            echo "Removed homepage editorial category grid is still present" >&2
             exit 1
           fi
+          for marker in "home-tools-section" "home-tool-brand" "استخدم الأداة"; do
+            if ! grep -Fq "${marker}" "${homepage}"; then
+              echo "Homepage branded tool showcase marker is missing: ${marker}" >&2
+              exit 1
+            fi
+          done
           if grep -Fq "مختارات حديثة" "${homepage}" || grep -Fq "أحدث المقالات التقنية" "${homepage}"; then
             echo "Removed homepage featured-articles section is still present" >&2
             exit 1
