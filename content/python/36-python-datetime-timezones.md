@@ -7,7 +7,7 @@ url: "/python/36-python-datetime-timezones/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "datetime timezones", "برمجة احترافية"]
+tags: ["Python","datetime timezones","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 36
 ---
