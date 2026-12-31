@@ -318,5 +318,6 @@ test("the standalone 404 document includes shared site navigation and footer", (
   assert.match(page, /partial "header\.html"/);
   assert.match(page, /partial "tab-bar\.html"/);
   assert.match(page, /partial "footer\.html"/);
-  assert.match(page, /<main id="main">/);\n  assert.match(page, /aria-labelledby="not-found-title"/);
+  assert.match(page, /<main id="main">/);
+  assert.match(page, /aria-labelledby="not-found-title"/);
 });
