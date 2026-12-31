@@ -72,6 +72,15 @@ def main():
         section = article.relative_to(content_root).parts[0]
         if section in article_sections or get_scalar(front, "type") == "blog":
             files.append(article)
+    outside_primary_sections = [
+        article.relative_to(content_root).as_posix()
+        for article in files
+        if article.relative_to(content_root).parts[0] not in article_sections
+    ]
+    print(f"Article inventory: {len(files)} blog articles; {len(outside_primary_sections)} are outside the four primary editorial sections.")
+    for article_path in outside_primary_sections:
+        print("BLOG_OUTSIDE_PRIMARY_SECTIONS: " + article_path)
+
     categories = defaultdict(list)
     tag_usage = defaultdict(list)
     titles = []
