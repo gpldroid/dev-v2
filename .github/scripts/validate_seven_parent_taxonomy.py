@@ -76,8 +76,10 @@ def main() -> int:
         for related in assignment.get("related", []):
             if related not in article_files:
                 raise SystemExit(f"Broken related-article reference {related} in {relative}")
-        if not (PUBLIC / path.relative_to(ROOT / "content").with_suffix("") / "index.html").is_file():
-            raise SystemExit(f"Article route missing from Hugo output: {relative}")
+        route = fm.get("url") or f"/{path.parent.name}/{fm.get('slug') or re.sub(r'^\\d{4}-\\d{2}-\\d{2}-', '', path.stem)}/"
+        route_path = route.strip("/")
+        if not (PUBLIC / route_path / "index.html").is_file():
+            raise SystemExit(f"Article route missing from Hugo output: {relative} -> {route}")
 
     if not (PUBLIC / "topics" / "index.html").is_file():
         raise SystemExit("Missing /topics/ taxonomy directory.")
