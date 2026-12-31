@@ -4176,4 +4176,6 @@ table {
     line-height: 1.45;
   }
 }
-\n/* The article archive keeps search only; avoid empty sort-control columns. */\n.blog-archive-page .archive-toolbar { grid-template-columns: minmax(0, 1fr); }\n
+
+/* The article archive keeps search only; avoid empty sort-control columns. */
+.blog-archive-page .archive-toolbar { grid-template-columns: minmax(0, 1fr); }
