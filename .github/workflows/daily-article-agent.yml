@@ -55,15 +55,6 @@ jobs:
       - name: Validate article quality
         run: python3 .github/scripts/validate_article_quality.py --base origin/main
 
-      - name: Build the Hugo site
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: '0.145.0'
-          extended: true
-
-      - name: Run Hugo build
-        run: hugo --minify --destination public
-
       - name: Push branch and open review pull request
         env:
           GH_TOKEN: ${{ github.token }}
