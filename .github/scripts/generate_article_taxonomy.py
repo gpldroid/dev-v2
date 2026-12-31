@@ -281,7 +281,10 @@ def main() -> int:
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tag_routes = {slug: counter.most_common(1)[0][0] for slug, counter in tag_targets.items() if counter}
+    tag_routes = {}
+    for slug, counter in tag_targets.items():
+        mapped = Counter({key: count for key, count in counter.items() if key[0]})
+        tag_routes[slug] = mapped.most_common(1)[0][0] if mapped else ("", "")
     write_legacy_tag_redirects(tag_routes, args.root)
     print(f"Generated title-based taxonomy for {len(assignments)} articles across {len(counts)} parent categories.")
     print(f"Generated {len(tag_routes)} legacy tag redirects (not tag archives).")
