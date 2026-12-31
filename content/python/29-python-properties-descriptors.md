@@ -33,7 +33,7 @@ property تربط getter وsetter وdeleter وتناسب التحقق المحل
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 class Product:
     def __init__(self, price): self.price = price
     @property
@@ -44,7 +44,7 @@ class Product:
         self._price = float(value)
 p = Product(12); p.price = 15
 print(p.price)
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
