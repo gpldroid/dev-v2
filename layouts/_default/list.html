@@ -12,7 +12,10 @@
         {{ if eq .Type "blog" }}{{ $articles = $articles | append . }}{{ end }}
       {{ end }}
       {{ $paginator := .Paginate (sort $articles "Date" "desc") 8 }}
-      <div class="archive-toolbar" role="search" aria-label="البحث في المقالات">\n        <label class="archive-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="articleSearch" type="search" placeholder="ابحث في عناوين المقالات ووصفها..." autocomplete="off" aria-label="ابحث في المقالات"></label>\n      </div>\n      <div class="grid blog-article-grid" id="articleGrid" aria-live="polite">
+      <div class="archive-toolbar" role="search" aria-label="البحث في المقالات">
+        <label class="archive-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="articleSearch" type="search" placeholder="ابحث في عناوين المقالات ووصفها..." autocomplete="off" aria-label="ابحث في المقالات"></label>
+      </div>
+      <div class="grid blog-article-grid" id="articleGrid" aria-live="polite">
         {{ range $paginator.Pages }}{{ partial "article-card.html" . }}{{ end }}
       </div>
       <p id="articleNoResults" class="category-empty" hidden>لا توجد مقالات تطابق كلمات البحث أو التصنيف المحدد.</p>
