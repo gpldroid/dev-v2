@@ -196,7 +196,22 @@ jobs:
             07-python-files-json-errors \
             08-python-oop \
             09-python-packages-venv-testing \
-            10-python-project-api-data; do
+            10-python-project-api-data \
+            11-python-decorators \
+            12-python-iterators-generators \
+            13-python-context-managers \
+            14-python-type-hints \
+            15-python-dataclasses-enums \
+            16-python-logging \
+            17-python-asyncio \
+            18-python-multithreading \
+            19-python-multiprocessing \
+            20-python-performance-profiling \
+            21-python-sqlite \
+            22-python-cli-argparse \
+            23-python-packaging-pypi \
+            24-python-application-security \
+            25-python-integrated-project; do
             test -s "public/python/$page/index.html"
             grep -Fq "Python" "public/python/$page/index.html"
           done
@@ -205,10 +220,10 @@ jobs:
           import re
           from pathlib import Path
           lessons = [p for p in Path("content/python").glob("*.md") if p.name != "_index.md"]
-          assert len(lessons) == 10, f"Expected 10 Python lessons, found {len(lessons)}"
+          assert len(lessons) == 25, f"Expected 25 Python lessons, found {len(lessons)}"
           for lesson in lessons:
               source = lesson.read_text(encoding="utf-8")
-              blocks = re.findall(r'```python\s*\n(.*?)```', source, flags=re.S)
+              blocks = re.findall(r'\x60\x60\x60python\s*\n(.*?)\x60\x60\x60', source, flags=re.S)
               assert blocks, f"{lesson}: missing runnable Python example"
               for number, block in enumerate(blocks, 1):
                   compile(block, f"{lesson.name}:example-{number}", "exec")

@@ -53,7 +53,11 @@
         <h2 id="section-latest-title">أحدث المقالات</h2>
         {{ if $sectionPages }}
           <div class="grid blog-article-grid">
-            {{ range first 12 $sectionPages }}{{ partial "article-card.html" . }}{{ end }}
+            {{ if eq .Section "python" }}
+              {{ range $sectionPages }}{{ partial "article-card.html" . }}{{ end }}
+            {{ else }}
+              {{ range first 12 $sectionPages }}{{ partial "article-card.html" . }}{{ end }}
+            {{ end }}
           </div>
         {{ else }}
           <p class="category-empty">يجري إعداد المقالات لهذا المحور. ستظهر هنا عند نشرها.</p>
