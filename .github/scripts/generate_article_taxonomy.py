@@ -198,6 +198,9 @@ def main() -> int:
     print(f"Generated title-based taxonomy for {len(assignments)} articles across {len(counts)} parent categories.")
     for parent, count in sorted(counts.items()):
         print(f"{parent}: {count}")
+    print("Child category counts:")
+    for child, count in sorted(child_counts.items()):
+        print(f"{child}: {count}")
     return 0
 
 if __name__ == "__main__":
