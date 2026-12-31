@@ -91,9 +91,9 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
   assert.match(config, /SearchIndex/);
   assert.doesNotMatch(config, /keyword\s*=\s*"keywords"/);
   assert.ok(index.includes("site.RegularPages"));
-  assert.ok(index.includes("site.Taxonomies"));
-  assert.ok(index.includes(".Params.tags"));
-  assert.ok(index.includes(".Params.keywords"));
+  assert.ok(index.includes("site.Data.article_taxonomy"));
+  assert.ok(index.includes(".keywords"));
+  assert.doesNotMatch(index, /site\.Taxonomies|Params\.tags|Params\.categories/);
 });
 
 test("homepage sidebar and category grid use the seven-parent editorial taxonomy", () => {
