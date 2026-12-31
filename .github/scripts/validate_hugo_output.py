@@ -265,24 +265,44 @@ for article in published_markdown_articles:
         fail(f"{article.name}: published Markdown article has no generated page at {route}")
 
 # Python is a first-class learning archive: every lesson must be visible,
-# indexable, and use their own generated social/Article image metadata.
-# The homepage exposes exactly eight parent-category cards and links.
+# indexable, and use its own generated social/Article image metadata.
+# The homepage replaces the redundant category showcase with six branded tool cards;
+# the eight parent categories remain available in the sidebar navigation.
 homepage_path = PUBLIC / "index.html"
 if not homepage_path.is_file():
     fail("index.html: homepage output is missing")
 else:
     homepage_html = homepage_path.read_text(encoding="utf-8")
-    category_section = re.search(
-        r'<section\b(?=[^>]*class="[^"]*\bhome-category-grid-section\b")[^>]*>(.*?)</section>',
+    if re.search(r'class="[^"]*\bhome-category-grid-section\b', homepage_html):
+        fail("index.html: removed category discovery section is still present")
+    category_nav = re.search(
+        r'<nav\b(?=[^>]*class="[^"]*\bhome-side-categories\b")[^>]*>(.*?)</nav>',
         homepage_html,
         re.S,
     )
-    if not category_section:
-        fail("index.html: eight-parent category section is missing")
+    if not category_nav:
+        fail("index.html: homepage sidebar category navigation is missing")
     else:
-        parent_links = re.findall(r'href="/topics/([^/]+)/"', category_section.group(1))
+        parent_links = re.findall(r'href="/topics/([^/]+)/"', category_nav.group(1))
         if len(set(parent_links)) != 8:
-            fail(f"index.html: expected exactly eight parent category links, found {len(set(parent_links))}")
+            fail(f"index.html: expected eight parent category links in the sidebar, found {len(set(parent_links))}")
+
+    tool_section = re.search(
+        r'<section\b(?=[^>]*class="[^"]*\bhome-tools-section\b")[^>]*>(.*?)</section>',
+        homepage_html,
+        re.S,
+    )
+    if not tool_section:
+        fail("index.html: branded homepage tools showcase is missing")
+    else:
+        tool_html = tool_section.group(1)
+        tool_cards = len(re.findall(r'class="home-tool-card"', tool_html))
+        if tool_cards != 6:
+            fail(f"index.html: expected six featured tool cards, found {tool_cards}")
+        if tool_html.count('class="home-tool-brand"') != 6:
+            fail("index.html: each featured tool card must display the site logo")
+        if tool_html.count("استخدم الأداة") != 6:
+            fail("index.html: each featured tool card must include an 'استخدم الأداة' action")
 
 python_lessons = sorted((ROOT / "content" / "python").glob("*.md"))
 python_lessons = [path for path in python_lessons if path.name != "_index.md"]

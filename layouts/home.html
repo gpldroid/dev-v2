@@ -35,34 +35,21 @@
             </section>
           {{ end }}
         {{ end }}
-        <section class="home-category-grid-section" aria-labelledby="home-category-grid-title">
-          <div class="home-category-grid-heading">
-            <span class="home-category-grid-eyebrow">اكتشف حسب المجال</span>
-            <h2 id="home-category-grid-title">مختارات متنوعة</h2>
-            <p>ثمانية مجالات رئيسية تجمع المقالات في تصنيفات فرعية واضحة.</p>
-          </div>
-          <div class="topics-groups home-category-grid home-featured-grid homepage-article-grid">
-            {{ range site.Data.taxonomy.parents }}
-              {{ $parent := . }}
-              {{ with site.GetPage (printf "/topics/%s" $parent.slug) }}
-                <article class="topics-group">
-                  <header class="topics-group-heading">
-                    <i class="fa-solid {{ $parent.icon }}" aria-hidden="true"></i>
-                    <div><h2><a href="{{ .RelPermalink }}">{{ $parent.name }}</a></h2><p>{{ $parent.description }}</p></div>
-                  </header>
-                  <div class="topics-children">
-                    {{ range $parent.children }}
-                      {{ $child := . }}
-                      {{ with site.GetPage (printf "/topics/%s/%s" $parent.slug $child.slug) }}
-                        <a class="topics-child" href="{{ .RelPermalink }}">{{ $child.name }}</a>
-                      {{ end }}
-                    {{ end }}
-                  </div>
-                </article>
-              {{ end }}
-            {{ end }}
-          </div>
-        </section>
+        {{ $toolPages := where site.RegularPages "Section" "tools" }}
+        {{ $toolPages = sort $toolPages "Weight" "asc" }}
+        {{ if $toolPages }}
+          <section class="home-tools-section" aria-labelledby="home-tools-title">
+            <div class="home-tools-heading">
+              <span class="home-tools-eyebrow">أدوات عملية مجانية</span>
+              <h2 id="home-tools-title">أنجز مهامك بأدوات ويب سهلة</h2>
+              <p>مجموعة أدوات عملية لتنسيق الأكواد وفحص البيانات وتحسين صفحات موقعك، مباشرة من المتصفح.</p>
+            </div>
+            <div class="home-tools-grid">
+              {{ range first 6 $toolPages }}{{ partial "homepage-tool-card.html" . }}{{ end }}
+            </div>
+            <a class="home-tools-all" href="{{ "/tools/" | relURL }}">استكشف جميع الأدوات <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+          </section>
+        {{ end }}
       </div>
 
       <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
@@ -72,6 +59,18 @@
             <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
           </form>
           <div id="home-global-search-results" class="home-global-search-results" aria-live="polite" hidden></div>
+        </section>
+        <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
+          <h2 id="home-side-popular-title">أحدث المقالات</h2>
+          <div class="home-popular-grid">
+            {{ $popularArticles := slice }}
+            {{ range site.RegularPages }}
+              {{ if eq .Type "blog" }}{{ $popularArticles = $popularArticles | append . }}{{ end }}
+            {{ end }}
+            {{ range first 4 (sort $popularArticles "Date" "desc") }}
+              {{ partial "article-card.html" . }}
+            {{ end }}
+          </div>
         </section>
         <nav class="home-side-card home-side-categories" aria-label="أقسام الموقع">
           <h2>الأقسام الرئيسية</h2>
@@ -84,18 +83,7 @@
             {{ end }}
           </ul>
         </nav>
-        <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
-          <h2 id="home-side-popular-title">مواضيع مميزة</h2>
-          <div class="home-popular-grid">
-            {{ $popularArticles := slice }}
-            {{ range site.RegularPages }}
-              {{ if eq .Type "blog" }}{{ $popularArticles = $popularArticles | append . }}{{ end }}
-            {{ end }}
-            {{ range first 4 (sort $popularArticles "Date" "asc") }}
-              {{ partial "article-card.html" . }}
-            {{ end }}
-          </div>
-        </section>
+
         <section class="home-side-card home-side-social" aria-labelledby="home-side-social-title">
           <h2 id="home-side-social-title">تابعنا وتواصل معنا</h2>
           {{ partial "social-links.html" . }}

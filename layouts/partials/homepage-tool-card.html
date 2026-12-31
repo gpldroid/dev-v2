@@ -1,0 +1,13 @@
+{{- $page := . -}}
+{{- $cover := printf "/images/tools/%s.svg" $page.Params.tool -}}
+<article class="home-tool-card">
+  <a class="home-tool-art" href="{{ $page.RelPermalink }}" aria-label="استخدام أداة {{ $page.Title }}">
+    <img src="{{ $cover | relURL }}" alt="صورة {{ $page.Title }}" width="1200" height="630" loading="lazy" decoding="async">
+    <span class="home-tool-brand" aria-hidden="true"><img src="{{ "assets/brand/larache-logo.svg" | relURL }}" alt="" width="96" height="48" loading="lazy"></span>
+  </a>
+  <div class="home-tool-body">
+    <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+    <p>{{ $page.Description | default $page.Summary | plainify | htmlUnescape | truncate 145 }}</p>
+    <a class="home-tool-action" href="{{ $page.RelPermalink }}">استخدم الأداة <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+  </div>
+</article>

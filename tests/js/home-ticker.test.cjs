@@ -104,11 +104,11 @@ test("homepage sidebar retains the eight-parent taxonomy without the removed cat
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
   const taxonomy = read("data/taxonomy.yml");
-  assert.match(home, /range first 4 \(sort \$popularArticles "Date" "asc"\)/);
-  assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
+  assert.match(home, /range first 4 \(sort \$popularArticles "Date" "desc"\)/);
+  assert.doesNotMatch(home, /home-category-grid-section|home-category-grid home-featured-grid/);
   assert.match(home, /range site\.Data\.taxonomy\.parents/);
-  assert.match(home, /range \$parent\.children/);
-  assert.match(home, /class="topics-child"/);
+  assert.doesNotMatch(home, /range \$parent\.children/);
+  assert.doesNotMatch(home, /class="topics-child"/);
   assert.match(home, /class="discovery-card is-hidden"/);
   assert.doesNotMatch(home, /<span>بحث<\/span>/);
   assert.doesNotMatch(home, /الإنتاجية/);
@@ -124,8 +124,8 @@ test("homepage sidebar exposes the eight parent categories without a duplicate c
   const home = read("layouts/home.html");
   const taxonomy = read("data/taxonomy.yml");
   assert.match(home, /range site\.Data\.taxonomy\.parents/);
-  assert.match(home, /range \$parent\.children/);
-  assert.match(home, /site\.GetPage \(printf "\/topics\/%s\/%s"/);
+  assert.doesNotMatch(home, /range \$parent\.children/);
+  assert.doesNotMatch(home, /topics-child|\/topics\/%s\/%s/);
   assert.equal((taxonomy.match(/^  - name:/gm) || []).length, 8);
   assert.match(taxonomy, /children:/);
 });
@@ -140,12 +140,16 @@ test("gold filled buttons use white text in homepage and global styles", () => {
 
 test("homepage tool cards render in a stable responsive grid with branded action links", () => {
   const home = read("layouts/home.html");
-  const css = read("assets/css/home.css");
-  assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
-  assert.match(css, /home-category-grid-section[\s\S]*?display:grid!important/);
-  assert.match(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
-  assert.match(css, /@media\(max-width:980px\)[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
-  assert.match(css, /@media\(max-width:560px\)[\s\S]*?grid-template-columns:1fr!important/);
+  const css = read("assets/css/style.css");
+  assert.match(home, /home-tools-grid/);
+  assert.match(home, /partial "homepage-tool-card\.html"/);
+  const card = read("layouts/partials/homepage-tool-card.html");
+  assert.match(card, /استخدم الأداة/);
+  assert.match(css, /home-tools-grid[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:980px\)[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:560px\)[\s\S]*?grid-template-columns:1fr/);
+  assert.match(card, /home-tool-brand/);
+  assert.match(card, /assets\/brand\/larache-logo\.svg/);
 });
 
 test("homepage sidebar and footer reuse the same accessible social links", () => {
@@ -154,6 +158,8 @@ test("homepage sidebar and footer reuse the same accessible social links", () =>
   const social = read("layouts/partials/social-links.html");
   assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(footer, /partial "social-links\.html"/);
+  assert.ok(footer.indexOf("footer-bottom") > footer.indexOf("footer-grid"));
+  assert.match(footer, /footer-bottom[\s\S]*?© \{\{ now\.Year \}\}/);
   for (const platform of ["social-whatsapp", "social-facebook", "social-email"]) {
     assert.ok(social.includes(platform), "missing social platform " + platform);
   }
