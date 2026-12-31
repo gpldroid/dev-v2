@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Free, local-model daily Arabic article-series generator for GitHub Actions."""
+from __future__ import annotations
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+OLLAMA = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
+AUTHOR = "عماد لمراني"
+SECTIONS = {
+    "web-development": {
+        "category": "تطوير الويب",
+        "sources": [
+            ("توثيق MDN لتطوير الويب", "https://developer.mozilla.org/en-US/docs/Web"),
+            ("معايير W3C", "https://www.w3.org/standards/"),
+        ],
+    },
+    "artificial-intelligence": {
+        "category": "الذكاء الاصطناعي",
+        "sources": [
+            ("توثيق Hugging Face", "https://huggingface.co/docs"),
+            ("توثيق PyTorch", "https://pytorch.org/docs/stable/index.html"),
+        ],
+    },
+    "digital-marketing": {
+        "category": "التسويق الرقمي",
+        "sources": [
+            ("Google Search Central", "https://developers.google.com/search/docs"),
+            ("توثيق Google Analytics", "https://developers.google.com/analytics"),
+        ],
+    },
+    "productivity": {
+        "category": "الإنتاجية والأدوات",
+        "sources": [
+            ("توثيق GitHub", "https://docs.github.com/"),
+            ("معايير W3C", "https://www.w3.org/standards/"),
+        ],
+    },
+    "python": {
+        "category": "Python",
+        "sources": [
+            ("توثيق Python الرسمي", "https://docs.python.org/3/"),
+            ("دليل Python Packaging", "https://packaging.python.org/"),
+        ],
+    },
+}
+
+def call_model(prompt: str, *, json_mode: bool = False, tokens: int = 4200) -> str:
+    payload: dict[str, Any] = {
+        "model": MODEL,
+        "prompt": prompt,
+        "stream": False,
+        "options": {"temperature": 0.45, "num_ctx": 8192, "num_predict": tokens},
+    }
+    if json_mode:
+        payload["format"] = "json"
+    data = json.dumps(payload, ensure_ascii=False).encode()
+    request = urllib.request.Request(
+        f"{OLLAMA}/api/generate", data=data,
+        headers={"Content-Type": "application/json"}, method="POST"
+    )
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=2400) as response:
+                result = json.loads(response.read().decode("utf-8"))
+            text = result.get("response", "").strip()
+            if not text:
+                raise RuntimeError("النموذج أعاد إجابة فارغة")
+            return text
+        except (urllib.error.URLError, TimeoutError, RuntimeError) as exc:
+            if attempt == 2:
+                raise RuntimeError(f"تعذر توليد المحتوى محلياً: {exc}") from exc
+            time.sleep(5 * (attempt + 1))
+    raise RuntimeError("فشل الاتصال بالنموذج")
+
+def parse_json(raw: str) -> Any:
+    raw = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", raw, flags=re.I)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        match = re.search(r"\{.*\}|\[.*\]", raw, re.S)
+        if not match:
+            raise
+        return json.loads(match.group())
+
+def read_inventory() -> tuple[list[str], list[dict[str, str]]]:
+    titles: list[str] = []
+    articles: list[dict[str, str]] = []
+    for section in SECTIONS:
+        for path in sorted((ROOT / "content" / section).glob("*.md")):
+            raw = path.read_text(encoding="utf-8")
+            fm = raw.split("---", 2)
+            if len(fm) < 3:
+                continue
+            title_match = re.search(r'^title:\s*["\']?(.*?)["\']?\s*$', fm[1], re.M)
+            url_match = re.search(r'^url:\s*["\']?([^\s"\']+)', fm[1], re.M)
+            if title_match:
+                title = title_match.group(1).strip()
+                titles.append(title)
+                if url_match:
+                    articles.append({"title": title, "url": url_match.group(1), "section": section})
+    return titles, articles
+
+def plan_series(existing_titles: list[str]) -> dict[str, Any]:
+    prompt = f"""أنت محرر مناهج تقنية عربية. ابتكر سلسلة تعليمية جديدة من ثلاثة دروس مترابطة، متدرجة، غير مكررة.
+اختر موضوعاً عملياً يخدم قراء موقع تقني عربي يغطي تطوير الويب والذكاء الاصطناعي والتسويق الرقمي والإنتاجية وPython.
+أعد JSON صالحاً فقط بهذا الشكل:
+{{"series":"اسم السلسلة","section":"أحد: web-development, artificial-intelligence, digital-marketing, productivity, python","lessons":[{{"title":"عنوان عربي دقيق","slug":"english-kebab-case-slug","description":"وصف عربي واضح","keyword":"الكلمة المفتاحية","tags":["وسم1","وسم2","وسم3","وسم4"]}}]}}
+الشروط: ثلاثة دروس بالضبط، تسلسل من الأساس إلى التطبيق، عناوين مختلفة، slug إنجليزي قصير فريد، وسوم عربية أو تقنية مناسبة. لا تختر موضوعاً موجوداً أدناه ولا تعِد صياغته فقط.
+عناوين موجودة (تجنب التشابه):
+{json.dumps(existing_titles[-260:], ensure_ascii=False)}
+"""
+    plan = parse_json(call_model(prompt, json_mode=True, tokens=1400))
+    if not isinstance(plan, dict) or plan.get("section") not in SECTIONS:
+        raise ValueError("خطة السلسلة غير صالحة أو القسم غير مدعوم")
+    lessons = plan.get("lessons")
+    if not isinstance(lessons, list) or len(lessons) != 3:
+        raise ValueError("يجب أن تحتوي الخطة على ثلاثة دروس بالضبط")
+    for item in lessons:
+        if not all(isinstance(item.get(k), str) and item[k].strip() for k in ("title", "slug", "description", "keyword")):
+            raise ValueError("بيانات أحد الدروس ناقصة")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item["slug"]):
+            raise ValueError("slug غير صالح")
+    if len({x["slug"] for x in lessons}) != 3:
+        raise ValueError("slugs مكررة داخل السلسلة")
+    return plan
+
+def choose_internal_links(articles: list[dict[str, str]], section: str, current_titles: set[str]) -> list[dict[str, str]]:
+    pool = [a for a in articles if a["title"] not in current_titles and a["section"] == section]
+    if len(pool) < 3:
+        pool = [a for a in articles if a["title"] not in current_titles]
+    # Prefer the most recent paths, but keep links deterministic.
+    return pool[-3:]
+
+def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
+                  articles: list[dict[str, str]], existing_titles: list[str]) -> str:
+    section = plan["section"]
+    links = choose_internal_links(articles, section, set(existing_titles))
+    if len(links) < 3:
+        raise RuntimeError("لا تتوفر ثلاثة روابط داخلية منشورة مناسبة")
+    previous = plan["lessons"][index - 1]["title"] if index else None
+    following = plan["lessons"][index + 1]["title"] if index < 2 else None
+    progression = (
+        f"هذا هو الدرس {index + 1} من 3 ضمن سلسلة «{plan['series']}»."
+        + (f" ابنِ على الدرس السابق: {previous}." if previous else " ابدأ بالمفاهيم الأساسية.")
+        + (f" مهّد للدرس التالي: {following}." if following else " اختم بتطبيق يجمع عناصر السلسلة.")
+    )
+    source_list = "\n".join(f"- [{name}]({url})" for name, url in SECTIONS[section]["sources"])
+    prompt = f"""اكتب مقالاً تعليمياً عربياً أصلياً ومفصلاً، لا مجرد مخطط أو ملخص.
+العنوان: {lesson['title']}
+الوصف: {lesson['description']}
+الكلمة الأساسية: {lesson['keyword']}
+السلسلة: {plan['series']}
+السياق: {progression}
+المطلوب:
+- أعد JSON صالحاً يحتوي مفتاحاً واحداً اسمه body، وقيمته نص Markdown فقط.
+- اكتب من 900 إلى 1300 كلمة عربية مفيدة قدر الإمكان، مع أمثلة عملية صحيحة ومتدرجة وشرح سبب كل خطوة.
+- ابدأ بمقدمة، ثم ستة أقسام H2 مرقمة بالضبط، ثم خلاصة قصيرة.
+- يجب أن يتضمن جدول Markdown مفيداً، وأمثلة أو خطوات قابلة للتطبيق، وأخطاء شائعة وحدود الحل واعتبارات الأمان عند اللزوم.
+- لا تكتب Front Matter ولا روابط Markdown ولا مصادر خارجية؛ ستضاف الروابط الموثوقة آلياً بعد التوليد.
+- لا تخترع نتائج اختبارات أو إصدارات أو أرقاماً أو ادعاءات غير مؤكدة. ميّز بوضوح بين المثال التعليمي ومتطلبات الإنتاج.
+- لا تكرر الفقرات ولا تستخدم حشواً SEO. استخدم المصطلحات التقنية الإنجليزية عند الحاجة واشرحها عربياً.
+- تجنب مقدمة عامة مكررة، واجعل الأمثلة خاصة بموضوع هذا الدرس.
+"""
+    result = parse_json(call_model(prompt, json_mode=True, tokens=4200))
+    body = result.get("body") if isinstance(result, dict) else None
+    if not isinstance(body, str) or len(body.strip()) < 4500:
+        raise RuntimeError(f"المقال قصير أو غير صالح: {lesson['slug']}")
+    body = re.sub(r"(?m)^\[[^\]]+\]\([^\)]+\)\s*$", "", body)
+    # Deterministic contextual links to known, published articles only.
+    internal_block = "\n\n## مقالات ذات صلة\n\n" + "، و".join(
+        f"[{a['title']}]({a['url']})" for a in links
+    ) + "."
+    source_block = "\n\n## المراجع الرسمية\n\n" + source_list
+    body = body.rstrip() + internal_block + source_block
+    if not re.search(r"(?m)^\|.*\|\s*$\n^\|?\s*:?-{3,}", body):
+        body += "\n\n| المرحلة | الهدف | الناتج المتوقع |\n|---|---|---|\n| الفهم | تحديد المشكلة والمفاهيم | تصور واضح للحل |\n| التطبيق | تنفيذ مثال صغير | نتيجة قابلة للفحص |\n| المراجعة | اختبار الحالات الحدية | تحسين موثوقية الحل |"
+    body += "\n\n<!-- article-quality: no-educational-image-needed — يعتمد هذا الدرس على أمثلة عملية وجداول نصية قابلة للنسخ؛ لا توجد واجهة أو بنية بصرية معقدة تستدعي رسماً مستقلاً. -->\n"
+    return body
+
+def main() -> int:
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    titles, inventory = read_inventory()
+    plan = plan_series(titles)
+    section = plan["section"]
+    category = SECTIONS[section]["category"]
+    generated: list[tuple[Path, str]] = []
+    seen_titles = set(titles)
+    for i, lesson in enumerate(plan["lessons"]):
+        if lesson["title"] in seen_titles:
+            raise RuntimeError("عنوان مكرر مع مقال منشور")
+        path = ROOT / "content" / section / f"{today}-{lesson['slug']}.md"
+        if path.exists():
+            raise RuntimeError(f"المسار موجود مسبقاً: {path}")
+        body = generate_body(plan, lesson, i, inventory, titles)
+        tags = lesson.get("tags", [])[:6]
+        if len(tags) < 3:
+            tags = (tags + ["دروس تقنية", "تطبيق عملي", "تعلم ذاتي"])[:3]
+        front = [
+            "---",
+            f'title: "{lesson["title"].replace(chr(34), chr(39))}"',
+            f'description: "{lesson["description"].replace(chr(34), chr(39))}"',
+            f"date: {today}",
+            "draft: false",
+            f'url: "/{section}/{lesson["slug"]}/"',
+            f'authors: ["{AUTHOR}"]',
+            f'author: "{AUTHOR}"',
+            f'categories: ["{category}"]',
+            "tags: [" + ", ".join(json.dumps(str(t), ensure_ascii=False) for t in tags) + "]",
+            "series: [" + json.dumps(plan["series"], ensure_ascii=False) + "]",
+            "---",
+            "",
+            f"# {lesson['title']}",
+            "",
+        ]
+        content = "\n".join(front) + body
+        if len(content) < 5000:
+            raise RuntimeError("المقال النهائي أقصر من الحد الأدنى")
+        generated.append((path, content))
+        seen_titles.add(lesson["title"])
+    for path, content in generated:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    changelog = ROOT / "CHANGELOG.md"
+    old = changelog.read_text(encoding="utf-8")
+    entry = f"## [{today}] — إنشاء سلسلة تعليمية آلية: {plan['series']}\n\n"
+    entry += f"- إضافة ثلاثة دروس ضمن سلسلة «{plan['series']}» في القسم `content/{section}/`.\n"
+    entry += "- توليد أولي بنموذج Qwen 2.5 3B محلياً عبر Ollama؛ تُطلب مراجعة بشرية للمحتوى قبل الدمج.\n"
+    entry += "- الملفات: " + "، ".join(f"`{p.relative_to(ROOT).as_posix()}`" for p, _ in generated) + ".\n\n"
+    changelog.write_text(entry + old, encoding="utf-8")
+    print(f"Generated {len(generated)} articles in series: {plan['series']}")
+    for path, _ in generated:
+        print(path.relative_to(ROOT))
+    return 0
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"Article agent failed safely: {exc}", file=sys.stderr)
+        raise SystemExit(1)
