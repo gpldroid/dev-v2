@@ -40,7 +40,7 @@ def title_keywords(title: str) -> list[str]:
         "your", "with", "from", "how", "what", "when", "the", "and", "for",
         "using", "guide", "practical", "build", "setup", "secure", "website",
     }
-    tokens = re.findall(r"[A-Za-z][A-Za-z0-9.+#-]{1,}|[\\u0600-\\u06FF]{3,}", title)
+    tokens = re.findall(r"[A-Za-z][A-Za-z0-9.+#-]{1,}|[\u0600-\u06FF]{3,}", title)
     result = []
     for token in tokens:
         normalized = token.strip(" .+-#").lower()
