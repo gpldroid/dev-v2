@@ -69,7 +69,7 @@
         {{ $sidebarBlogArticles = sort $sidebarBlogArticles "Date" "asc" }}
         {{ $usedSidebarArticles := newScratch }}
 
-        {{ $latestSidebarArticles := first 2 $sidebarBlogArticles }}
+        {{ $latestSidebarArticles := last 2 $sidebarBlogArticles }}
         {{ if $latestSidebarArticles }}
           <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
             <h3 id="home-side-popular-title">أحدث المقالات</h3>
@@ -89,7 +89,7 @@
             {{ $aiSidebarArticles = $aiSidebarArticles | append . }}
           {{ end }}
         {{ end }}
-        {{ $aiSidebarArticles = first 2 $aiSidebarArticles }}
+        {{ $aiSidebarArticles = last 2 $aiSidebarArticles }}
         {{ if $aiSidebarArticles }}
           <section class="home-side-card home-side-popular" aria-labelledby="home-side-featured-title">
             <h3 id="home-side-featured-title">مقالات مميزة</h3>
@@ -109,7 +109,7 @@
             {{ $seoSidebarArticles = $seoSidebarArticles | append . }}
           {{ end }}
         {{ end }}
-        {{ $seoSidebarArticles = first 2 $seoSidebarArticles }}
+        {{ $seoSidebarArticles = last 2 $seoSidebarArticles }}
         {{ if $seoSidebarArticles }}
           <section class="home-side-card home-side-popular" aria-labelledby="home-side-most-viewed-title">
             <h3 id="home-side-most-viewed-title">الأكثر مشاهدة</h3>
@@ -129,7 +129,7 @@
             {{ $webSidebarArticles = $webSidebarArticles | append . }}
           {{ end }}
         {{ end }}
-        {{ $webSidebarArticles = first 2 $webSidebarArticles }}
+        {{ $webSidebarArticles = last 2 $webSidebarArticles }}
         {{ if $webSidebarArticles }}
           <section class="home-side-card home-side-popular" aria-labelledby="home-side-web-development-title">
             <h3 id="home-side-web-development-title">تطوير المواقع</h3>
