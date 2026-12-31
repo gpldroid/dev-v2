@@ -7,7 +7,7 @@ url: "/python/11-python-decorators/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "الدوال القابلة للتوسعة"]
+tags: ["Python","برمجة متقدمة","الدوال القابلة للتوسعة"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 11
 ---
