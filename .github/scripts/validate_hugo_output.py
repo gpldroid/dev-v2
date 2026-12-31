@@ -413,6 +413,24 @@ for section in ARTICLE_SECTIONS:
         if "noindex" not in section_parser.robots.lower():
             expected_urls.add(expected_section)
 
+# The hierarchical topic directory is a first-class, indexable section page.
+topics_path = PUBLIC / "topics" / "index.html"
+if not topics_path.is_file():
+    fail("missing generated topic directory page: /topics/")
+else:
+    topics_html = topics_path.read_text(encoding="utf-8")
+    topics_parser = OutputParser()
+    topics_parser.feed(topics_html)
+    topics_parser.close()
+    expected_topics = f"{BASE}/topics/"
+    if topics_parser.canonicals != [expected_topics]:
+        fail("topics/index.html: canonical URL must be /topics/")
+    if topics_parser.h1 != 1 or topics_parser.h2 < 4:
+        fail("topics/index.html: expected one H1 and a heading for each main topic group")
+    if 'class="topics-groups"' not in topics_html or 'class="topics-tag-cloud"' not in topics_html:
+        fail("topics/index.html: hierarchical categories or cross-topic tag links are missing")
+    expected_urls.add(expected_topics)
+
 # The explainer-video library is a first-class, indexable section page.
 videos_path = PUBLIC / "videos" / "index.html"
 if not videos_path.is_file():
