@@ -7,7 +7,7 @@ url: "/python/29-python-properties-descriptors/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "properties descriptors", "برمجة احترافية"]
+tags: ["Python","properties descriptors","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 29
 ---
