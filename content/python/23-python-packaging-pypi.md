@@ -37,6 +37,20 @@ weight: 23
 
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
+
+
+مثال Python صغير لإنشاء مجلد الحزمة وملف نقطة الدخول قبل عملية البناء:
+
+```python
+from pathlib import Path
+
+package = Path("src/my_tool")
+package.mkdir(parents=True, exist_ok=True)
+(package / "__init__.py").write_text(
+    '__version__ = "0.1.0"\n', encoding="utf-8"
+)
+print(f"تم تجهيز {package}")
+```
 ```toml
 # pyproject.toml
 [build-system]
