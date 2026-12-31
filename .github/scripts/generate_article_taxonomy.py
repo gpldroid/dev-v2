@@ -137,8 +137,8 @@ def classify(section: str, title: str) -> tuple[str, str]:
             return "developer-tools", "ci-cd-quality"
         return "developer-tools", "chrome-devtools"
 
-    if matches(title, r"\bCSS\b", r"\bJavaScript\b", r"\bNode\.?js\b", r"\bPHP\b", r"\bMySQL\b", r"\bAPI\b", r"\bREST\b", r"Web Components", r"View Transitions", r"برمجة", r"تطوير", r"قواعد البيانات", r"واجهات"):
-        if matches(title, r"\bCSS\b", r"واجهات", r"Responsive", r"View Transitions", r"Web Components"):
+    if matches(title, r"\bCSS\b", r"\bJavaScript\b", r"\bNode\.?js\b", r"\bPHP\b", r"\bMySQL\b", r"\bAPI\b", r"\bREST\b", r"Web Components", r"View Transitions", r"نماذج المواقع", r"النماذج", r"التحقق من المدخلات", r"سهولة الاستخدام", r"إمكانية الوصول", r"برمجة", r"تطوير", r"قواعد البيانات", r"واجهات"):
+        if matches(title, r"\bCSS\b", r"واجهات", r"Responsive", r"View Transitions", r"Web Components", r"نماذج المواقع", r"النماذج", r"التحقق من المدخلات", r"سهولة الاستخدام", r"إمكانية الوصول"):
             return "web-development", "frontend-development"
         if matches(title, r"\bAPI\b", r"\bREST\b", r"\bMySQL\b", r"قواعد البيانات", r"الخلفيات"):
             return "web-development", "backend-apis-databases"
