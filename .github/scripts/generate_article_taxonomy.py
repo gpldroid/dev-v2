@@ -271,6 +271,10 @@ def main() -> int:
             counts[parent] += 1
             child_counts[f"{parent}/{child}"] += 1
 
+    unused_overrides = sorted(set(ARTICLE_OVERRIDES) - set(assignments))
+    if unused_overrides:
+        raise SystemExit(f"Editorial overrides reference missing articles: {unused_overrides}")
+
     if len(counts) != 8:
         raise SystemExit(f"Expected exactly eight parent categories to be populated; found {len(counts)}: {dict(counts)}")
 
