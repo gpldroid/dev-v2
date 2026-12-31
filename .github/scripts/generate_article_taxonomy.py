@@ -77,6 +77,33 @@ def classify(section: str, title: str) -> tuple[str, str]:
         return "digital-marketing", "marketing-strategy-campaigns"
 
     # Web development: classify by the subject expressed in the article title.
+    # Web development: classify by the primary subject in the title. Security,
+    # infrastructure and developer tooling take precedence over platform names.
+    if matches(title, r"حماية", r"أمن", r"الأمان", r"آمن", r"تأمين", r"ثغرات", r"CSRF", r"SSRF", r"IDOR", r"\\bWAF\\b", r"\\bCSP\\b", r"المصادقة", r"الصلاحيات", r"Passkeys", r"WebAuthn", r"Supply Chain", r"رفع الملفات", r"SPF", r"DKIM", r"DMARC", r"BIMI", r"أسرار الموقع", r"مفاتيح API", r"OIDC", r"Application Passwords"):
+        if matches(title, r"البريد", r"SPF", r"DKIM", r"DMARC", r"BIMI", r"خصوصية"):
+            return "web-security", "privacy-email-security"
+        if matches(title, r"المصادقة", r"الصلاحيات", r"Passkeys", r"WebAuthn", r"جلسات PHP", r"OIDC", r"Application Passwords"):
+            return "web-security", "identity-authentication"
+        return "web-security", "application-api-security"
+
+    if matches(title, r"DNS", r"النطاق", r"الدومين", r"استضافة", r"Hosting", r"Cloudflare", r"GitHub Pages", r"\\bTLS\\b", r"\\bSSL\\b", r"HTTPS", r"الشهادات", r"QUIC", r"CDN", r"النسخ الاحتياطي", r"ترحيل", r"الانقطاع", r"التوفر", r"Cache-Control", r"CAA", r"DNSSEC"):
+        if matches(title, r"DNS", r"النطاق", r"الدومين"):
+            return "hosting-infrastructure", "dns-domains"
+        if matches(title, r"Cloudflare"):
+            return "hosting-infrastructure", "cloudflare-cdn"
+        if matches(title, r"\\bTLS\\b", r"\\bSSL\\b", r"HTTPS", r"الشهادات", r"CAA"):
+            return "hosting-infrastructure", "https-tls"
+        if matches(title, r"أداء", r"سرعة", r"Cache-Control", r"QUIC", r"الموثوقية", r"التوفر"):
+            return "hosting-infrastructure", "web-performance-reliability"
+        return "hosting-infrastructure", "hosting-deployment"
+
+    if matches(title, r"Chrome DevTools", r"Playwright", r"Lighthouse", r"GitHub Actions", r"axe-core", r"أدوات المطورين", r"Network Waterfall", r"Heap Snapshots", r"Source Maps", r"Coverage", r"Performance Monitor", r"Recorder", r"Rendering", r"اختبار", r"تشخيص", r"Profiler", r"Breakpoints", r"تسرب الذاكرة"):
+        if matches(title, r"Playwright", r"axe-core", r"اختبار", r"اختبارات"):
+            return "developer-tools", "automated-testing"
+        if matches(title, r"GitHub Actions", r"Lighthouse CI"):
+            return "developer-tools", "ci-cd-quality"
+        return "developer-tools", "chrome-devtools"
+
     if matches(title, r"WordPress", r"Blogger", r"إدارة المحتوى", r"نظام إدارة محتوى", r"قالب Blogger", r"مدونة Blogger", r"Taxonomies", r"Gutenberg", r"WP-Cron", r"إضافات WordPress"):
         return "content-management", "wordpress" if matches(title, r"WordPress") else ("blogger" if matches(title, r"Blogger") else "content-architecture")
 
