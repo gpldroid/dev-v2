@@ -7,7 +7,7 @@ url: "/python/31-python-pytest/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "pytest", "برمجة احترافية"]
+tags: ["Python","pytest","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 31
 ---
