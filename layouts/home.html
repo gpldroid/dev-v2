@@ -61,7 +61,7 @@
           <div id="home-global-search-results" class="home-global-search-results" aria-live="polite" hidden></div>
         </section>
         <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
-          <h2 id="home-side-popular-title">أحدث المقالات</h2>
+          <h3 id="home-side-popular-title">أحدث المقالات</h3>
           <div class="home-popular-grid">
             {{ $popularArticles := slice }}
             {{ range site.RegularPages }}
@@ -73,7 +73,7 @@
           </div>
         </section>
         <nav class="home-side-card home-side-categories" aria-label="أقسام الموقع">
-          <h2>الأقسام الرئيسية</h2>
+          <h3>الأقسام الرئيسية</h3>
           <ul>
             {{ range site.Data.taxonomy.parents }}
               {{ $parent := . }}
@@ -85,7 +85,7 @@
         </nav>
 
         <section class="home-side-card home-side-social" aria-labelledby="home-side-social-title">
-          <h2 id="home-side-social-title">تابعنا وتواصل معنا</h2>
+          <h3 id="home-side-social-title">تابعنا وتواصل معنا</h3>
           {{ partial "social-links.html" . }}
         </section>
       </aside>
