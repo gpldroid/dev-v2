@@ -78,3 +78,6 @@ static/images/posts/*.webp
 /public/
 /resources/_gen/
 /.hugo_build.lock
+
+# Generated legacy tag redirects; rebuilt from article metadata in CI.
+/static/tags/
