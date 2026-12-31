@@ -65,8 +65,8 @@ def main() -> int:
     payload = json.loads(data_path.read_text(encoding="utf-8"))
     assignments = payload.get("articles", {})
     parent_counts = payload.get("counts", {}).get("parents", {})
-    if payload.get("parent_count") != 7 or len(parent_counts) != 7:
-        raise SystemExit("The taxonomy must contain exactly seven populated parent categories.")
+    if payload.get("parent_count") != 8 or len(parent_counts) != 8:
+        raise SystemExit("The taxonomy must contain exactly eight populated parent categories.")
 
     article_files = {}
     for section in SECTIONS:
@@ -108,8 +108,8 @@ def main() -> int:
             if target not in alias_output.read_text(encoding="utf-8"):
                 raise SystemExit(f"Legacy taxonomy alias {alias} does not redirect to {target}")
 
-    if len(parent_slugs) != 7 or len(child_slugs) != 29:
-        raise SystemExit(f"Expected 7 parents and 29 children; found {len(parent_slugs)} parents and {len(child_slugs)} children.")
+    if len(parent_slugs) != 8 or len(child_slugs) != 29:
+        raise SystemExit(f"Expected 8 parents and 29 children; found {len(parent_slugs)} parents and {len(child_slugs)} children.")
 
     child_counts = payload.get("counts", {}).get("children", {})
     empty_children = sorted(child for child in child_slugs if child_counts.get(child, 0) < 1)
