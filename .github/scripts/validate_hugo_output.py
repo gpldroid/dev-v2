@@ -380,6 +380,25 @@ for alias_page in legacy_category_pages:
     if not target_file.is_file():
         fail(f"{alias_page.relative_to(PUBLIC)}: redirect target does not exist")
 
+legacy_tag_pages = sorted((PUBLIC / "tags").glob("*/index.html")) if (PUBLIC / "tags").is_dir() else []
+if not legacy_tag_pages:
+    fail("tags/: no individual legacy tag redirects were generated")
+for alias_page in legacy_tag_pages:
+    alias_html = alias_page.read_text(encoding="utf-8")
+    if not re.search(r'<meta\b[^>]*http-equiv=["\']refresh["\']', alias_html, re.I):
+        fail(f"{alias_page.relative_to(PUBLIC)}: old tag path is not a redirect alias")
+        continue
+    destination = re.search(r"url\s*=\s*([^;\s\"'<>]+)", alias_html, re.I)
+    if not destination:
+        fail(f"{alias_page.relative_to(PUBLIC)}: tag redirect destination is missing")
+        continue
+    target_path = unquote(urlsplit(html.unescape(destination.group(1))).path).lstrip("/")
+    target_file = PUBLIC / target_path
+    if target_path.endswith("/") or not target_file.suffix:
+        target_file = target_file / "index.html"
+    if not target_file.is_file():
+        fail(f"{alias_page.relative_to(PUBLIC)}: tag redirect target does not exist")
+
 # All seven parent pages and their child archives are canonical and indexable.
 topic_sources = sorted((ROOT / "content" / "topics").rglob("_index.md"))
 for topic_source in topic_sources:
