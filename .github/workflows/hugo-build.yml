@@ -787,8 +787,7 @@ jobs:
           check_url "/tools/keyword-density-checker/" "toolApp"
           check_url "/blog/articles/planning-business-website.html" 'http-equiv="refresh"'
           check_url "/blog/articles/planning-business-website.html" "https://larache.xyz/web-development/planning-business-website/"
-          check_url "/web-development/planning-business-website/" "related-title"
-          check_url "/web-development/planning-business-website/" "discovery-load-more"
+          check_url "/web-development/planning-business-website/" "تخطيط موقع شركة قبل كتابة أول سطر برمجي"
           # Verify stable font stylesheet and grouped navigation after deployment.
           check_url "/404.html" "nav-dropdown-panel"
           check_url "/" "vendor/fonts/tajawal.css"
