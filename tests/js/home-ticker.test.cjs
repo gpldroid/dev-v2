@@ -12,10 +12,14 @@ test("news tickers appear on articles, books, homepage, tools, and services", ()
   const home = read("layouts/home.html");
   const partial = read("layouts/partials/news-tickers.html");
   assert.match(list, /eq \.Section "blog"[\s\S]*?news-tickers\.html/);
-  assert.doesNotMatch(single, /news-tickers\.html/);
+  assert.match(single, /eq \.Section "services"[\s\S]*?news-tickers\.html/);
   assert.match(books, /news-tickers\.html/);
   assert.match(home, /home-featured-title[\s\S]*?news-tickers\.html/);
   assert.match(partial, /\.IsHome/);
+  assert.match(partial, /eq \$section "tools"/);
+  assert.match(partial, /eq \$section "services"/);
+  assert.match(read("data/news-tickers.yaml"), /services:[\s\S]*?section: "services"/);
+  assert.match(read("layouts/tools/list.html"), /partial "news-tickers\.html"/);
   assert.match(read("layouts/partials/head.html"), /news-tickers\.css/);
 });
 
