@@ -33,7 +33,7 @@ weight: 34
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 import tracemalloc
 tracemalloc.start()
 before = tracemalloc.take_snapshot()
@@ -41,7 +41,7 @@ items = [str(i) for i in range(100_000)]
 after = tracemalloc.take_snapshot()
 for stat in after.compare_to(before, "lineno")[:5]: print(stat)
 print(len(items))
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
