@@ -7,7 +7,7 @@ url: "/python/28-python-abstract-classes-protocols/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "abstract classes protocols", "برمجة احترافية"]
+tags: ["Python","abstract classes protocols","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 28
 ---
