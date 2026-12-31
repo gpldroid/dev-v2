@@ -4,7 +4,6 @@
       <a class="footer-brand-logo" href="{{ "/" | relURL }}" aria-label="{{ site.Title }}"><img src="{{ "assets/brand/larache-logo-source.png" | relURL }}" width="112" height="56" alt="شعار Larache Web Dev"></a>
       <h2>Larache Web Dev</h2>
       <p>مساحة تقنية عربية تقدم شروحات عملية في البرمجة وتطوير الويب والأمن السيبراني والبنية التحتية والذكاء الاصطناعي والتسويق الرقمي، مع أدوات وموارد تساعدك على بناء حضور رقمي أفضل.</p>
-      <p class="footer-copyright">© {{ now.Year }} <a href="{{ "/" | relURL }}">عماد لمراني</a> — جميع الحقوق محفوظة.</p>
     </section>
     <nav class="footer-nav-grid" aria-label="روابط الموقع">
       <section class="footer-nav-card">
@@ -37,5 +36,8 @@
       <h2>تابعنا وتواصل معنا</h2>
       {{ partial "social-links.html" . }}
     </section>
+  </div>
+  <div class="container footer-bottom">
+    <p class="footer-copyright">© {{ now.Year }} <a href="{{ "/" | relURL }}">عماد لمراني</a> — جميع الحقوق محفوظة.</p>
   </div>
 </footer>
