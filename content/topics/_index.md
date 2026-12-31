@@ -1,5 +1,7 @@
 ---
 aliases:
+  - "/categories/"
+  - "/tags/"
   - "/categories/digital-learning/"
   - "/categories/التعلم-الرقمي/"
 title: "الأقسام والتصنيفات"
