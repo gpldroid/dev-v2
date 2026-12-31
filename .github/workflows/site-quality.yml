@@ -2,7 +2,7 @@ name: Site quality checks
 
 on:
   push:
-    branches: ["main", "maintenance/**", "fix/**", "feat/**", "feature/**", "security/**", "refactor/**", "perf/**", "quality/**", "quality-improvements", "prompt-encyclopedia-batch-01"]
+    branches: ["main", "maintenance/**", "fix/**", "feat/**", "feature/**", "security/**", "refactor/**", "perf/**", "quality/**", "taxonomy/**", "quality-improvements", "prompt-encyclopedia-batch-01"]
   pull_request:
     branches: ["main"]
     types: [opened, synchronize, reopened, ready_for_review]
@@ -40,16 +40,53 @@ jobs:
           python3 .github/scripts/validate_article_quality.py --base origin/main
 
       - name: Compile Python validation scripts
-        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/validate_jsonld.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py .github/scripts/minify_css.py .github/scripts/subset_fontawesome_css.py .github/scripts/validate_article_quality.py .github/scripts/audit_content_inventory.py .github/scripts/validate_article_taxonomy.py .github/scripts/generate_article_taxonomy.py .github/scripts/validate_seven_parent_taxonomy.py .github/scripts/validate_hugo_output.py tests/python/test_check_lighthouse_thresholds.py
+        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/validate_jsonld.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py .github/scripts/minify_css.py .github/scripts/subset_fontawesome_css.py .github/scripts/validate_article_quality.py .github/scripts/audit_content_inventory.py .github/scripts/validate_article_taxonomy.py .github/scripts/generate_article_taxonomy.py .github/scripts/validate_eight_parent_taxonomy.py .github/scripts/validate_hugo_output.py tests/python/test_check_lighthouse_thresholds.py
 
       - name: Generate article inventory smoke-test report
         run: python3 .github/scripts/audit_content_inventory.py --output /tmp/article-inventory.md --target-per-category 20
 
-      - name: Generate title-based seven-parent taxonomy
+      - name: Generate title-based eight-parent taxonomy
         run: python3 .github/scripts/generate_article_taxonomy.py
 
-      - name: Ensure editorial article files remain untouched
-        run: git diff --exit-code origin/main -- content/web-development content/artificial-intelligence content/digital-marketing content/python
+      - name: Ensure editorial article bodies and URLs remain unchanged
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+
+          def without_tags(source):
+              match = re.match(r"^(---\s*\n)(.*?)(\n---\s*\n)", source, re.S)
+              if not match:
+                  return source
+              lines = match.group(2).splitlines()
+              kept = []
+              skipping = False
+              for line in lines:
+                  if re.match(r"^tags:\s*", line):
+                      skipping = True
+                      continue
+                  if skipping and line and not line[0].isspace():
+                      skipping = False
+                  if not skipping:
+                      kept.append(line)
+              return match.group(1) + "\n".join(kept) + match.group(3) + source[match.end():]
+
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", "origin/main", "--",
+               "content/web-development", "content/artificial-intelligence",
+               "content/digital-marketing", "content/python"],
+              text=True,
+          ).splitlines()
+          for path in changed:
+              if not path.endswith(".md"):
+                  raise SystemExit(f"Unexpected non-article change: {path}")
+              original = subprocess.check_output(["git", "show", f"origin/main:{path}"], text=True)
+              with open(path, encoding="utf-8") as handle:
+                  current = handle.read()
+              if without_tags(original) != without_tags(current):
+                  raise SystemExit(f"Article content or URL changed outside tags: {path}")
+          print(f"Verified {len(changed)} article files: only tag metadata changed; bodies and URLs are unchanged.")
+          PY
 
       - name: Check JavaScript syntax
         run: |

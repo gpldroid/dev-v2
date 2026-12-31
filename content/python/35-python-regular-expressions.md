@@ -7,7 +7,7 @@ url: "/python/35-python-regular-expressions/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "regular expressions", "برمجة احترافية"]
+tags: ["Python","regular expressions","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 35
 ---

@@ -7,7 +7,7 @@ url: "/python/07-python-files-json-errors/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "تعلم البرمجة"]
-tags: ["Python", "بايثون", "الملفات", "JSON", "الاستثناءات"]
+tags: ["Python","الملفات","JSON","الاستثناءات"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 7
 ---

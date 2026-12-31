@@ -7,7 +7,7 @@ url: "/python/02-python-variables-data-types/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "تعلم البرمجة"]
-tags: ["Python", "بايثون", "المتغيرات", "أنواع البيانات"]
+tags: ["Python","المتغيرات","أنواع البيانات"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 2
 ---

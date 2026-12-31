@@ -7,7 +7,7 @@ url: "/python/15-python-dataclasses-enums/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "نماذج بيانات واضحة"]
+tags: ["Python","برمجة متقدمة","نماذج بيانات واضحة"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 15
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/categories/github-pages/"
   - "/categories/cloudflare/"
   - "/categories/ssl-و-tls/"
-title: "الاستضافة والنطاقات والبنية التحتية"
-description: "إدارة DNS والنطاقات والاستضافة والنشر وCloudflare وHTTPS."
+title: "البنية التحتية"
+description: "إدارة DNS والنطاقات والاستضافة والنشر وHTTPS وأداء المواقع."
 type: topics
 layout: taxonomy
 taxonomy_parent: "hosting-infrastructure"

@@ -7,7 +7,7 @@ url: "/python/18-python-multithreading/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "الخيوط ومشاركة الذاكرة"]
+tags: ["Python","برمجة متقدمة","الخيوط ومشاركة الذاكرة"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 18
 ---

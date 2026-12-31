@@ -7,7 +7,7 @@ url: "/python/21-python-sqlite/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "قاعدة بيانات مدمجة"]
+tags: ["Python","برمجة متقدمة","قاعدة بيانات مدمجة"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 21
 ---

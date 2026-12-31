@@ -7,7 +7,7 @@ url: "/python/13-python-context-managers/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "إدارة عمر الموارد"]
+tags: ["Python","برمجة متقدمة","إدارة عمر الموارد"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 13
 ---

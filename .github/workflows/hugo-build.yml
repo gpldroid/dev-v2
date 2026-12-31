@@ -2,7 +2,7 @@ name: Hugo build and GitHub Pages deployment
 
 on:
   push:
-    branches: ["main", "refactor/**", "feature/**", "fix/**", "perf/**", "quality/**", "quality-improvements", "prompt-encyclopedia-batch-01"]
+    branches: ["main", "refactor/**", "feature/**", "fix/**", "perf/**", "quality/**", "taxonomy/**", "quality-improvements", "prompt-encyclopedia-batch-01"]
   pull_request:
     branches: ["main"]
     types: [opened, synchronize, reopened, ready_for_review]
@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: hugo-pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -183,7 +183,7 @@ jobs:
           grep -Fq "قراءة الكتاب" public/books/index.html
 
       - name: Validate article taxonomy archives and legacy aliases
-        run: python3 .github/scripts/validate_seven_parent_taxonomy.py
+        run: python3 .github/scripts/validate_eight_parent_taxonomy.py
 
       - name: Verify Python learning series publication
         run: |

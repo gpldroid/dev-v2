@@ -7,7 +7,7 @@ url: "/python/08-python-oop/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "تعلم البرمجة"]
-tags: ["Python", "بايثون", "OOP", "البرمجة كائنية التوجه", "class"]
+tags: ["Python","OOP","البرمجة كائنية التوجه","class"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 8
 ---

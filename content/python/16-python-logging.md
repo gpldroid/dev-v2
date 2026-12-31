@@ -7,7 +7,7 @@ url: "/python/16-python-logging/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "تسجيل الأحداث والتشخيص"]
+tags: ["Python","برمجة متقدمة","تسجيل الأحداث والتشخيص"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 16
 ---

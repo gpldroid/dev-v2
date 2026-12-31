@@ -112,7 +112,7 @@ def write_legacy_tag_redirects(tag_targets: dict[str, tuple[str, str]], root: Pa
 def classify(section: str, title: str) -> tuple[str, str]:
     # Classification is driven by the article title, not its source folder.
     if matches(title, r"\bPython\b", r"بايثون", r"\bFastAPI\b", r"\bPydantic\b", r"\bPytest\b", r"\bDjango\b", r"\bFlask\b", r"\bAsyncio\b"):
-        return "web-development", "python-development"
+        return "programming", "python-development"
 
     # Marketing/search/commerce terms take precedence over generic "AI search"
     # phrasing, while AI-specific terms route to the AI parent below.
@@ -203,13 +203,47 @@ def classify(section: str, title: str) -> tuple[str, str]:
             return "web-development", "frontend-development"
         if matches(title, r"\bAPI\b", r"\bREST\b", r"\bMySQL\b", r"قواعد البيانات", r"الخلفيات"):
             return "web-development", "backend-apis-databases"
-        return "web-development", "programming-languages"
+        return "programming", "programming-languages"
 
     # Broad development concepts are accepted only when the title itself
     # identifies a web/software subject; otherwise fail for editorial review.
     if matches(title, r"\bweb\b", r"موقع", r"تطوير", r"برمجة", r"واجهة", r"قواعد", r"خادم", r"متصفح", r"تطبيق", r"HTTP", r"HTML", r"React", r"Vue", r"Angular", r"Next\.js", r"Vite", r"أداء", r"سرعة", r"مكتبة", r"مكونات", r"بنية", r"نشر", r"استضافة"):
-        return "web-development", "programming-languages"
+        return "programming", "programming-languages"
     raise ValueError(f"Title does not identify a taxonomy category: {title!r} ({section})")
+
+# Editorial corrections for titles whose broad keywords are ambiguous. These
+# explicit assignments take precedence over the general title rules.
+ARTICLE_OVERRIDES = {
+    "web-development/2026-12-14-website-performance-checklist.md": ("hosting-infrastructure", "web-performance-reliability"),
+    "web-development/2026-12-18-content-security-policy-csp-report-only-nonce.md": ("web-security", "application-api-security"),
+    "web-development/2026-12-21-browser-extension-security-review.md": ("web-security", "application-api-security"),
+    "web-development/2026-12-21-nodejs-heap-profiling-production-memory.md": ("developer-tools", "chrome-devtools"),
+    "web-development/mobile-first-website-review.md": ("web-development", "frontend-development"),
+    "web-development/website-maintenance-schedule.md": ("hosting-infrastructure", "hosting-deployment"),
+    "web-development/2026-12-14-web-hosting-selection.md": ("hosting-infrastructure", "hosting-deployment"),
+    "web-development/2026-12-14-wordpress-staging-release-rollback.md": ("content-management", "wordpress"),
+    "web-development/2026-12-14-blogger-template-backup-safe-update.md": ("content-management", "blogger"),
+    "web-development/cloudflare-cache-rules-practical.md": ("hosting-infrastructure", "cloudflare-cdn"),
+    "web-development/2026-12-19-http-cache-control-etag-validation.md": ("hosting-infrastructure", "web-performance-reliability"),
+    "web-development/mixed-content-https-cleanup.md": ("hosting-infrastructure", "https-tls"),
+    "web-development/2026-12-14-static-site-or-cms.md": ("content-management", "content-architecture"),
+    "web-development/choose-content-management-system.md": ("content-management", "content-architecture"),
+    "web-development/content-taxonomy-editorial-structure.md": ("content-management", "content-architecture"),
+    "web-development/website-content-migration-without-url-loss.md": ("content-management", "content-architecture"),
+    "web-development/website-information-architecture.md": ("content-management", "content-architecture"),
+    "web-development/wordpress-performance-diagnostics.md": ("content-management", "wordpress"),
+    "web-development/website-security-update-backup-routine.md": ("web-security", "application-api-security"),
+    "digital-marketing/landing-page-analytics-analysis.md": ("digital-marketing", "analytics-measurement"),
+    "digital-marketing/2026-12-21-influencer-marketing-campaigns.md": ("digital-marketing", "marketing-strategy-campaigns"),
+    "digital-marketing/2026-12-21-paid-advertising-roas-guide.md": ("digital-marketing", "marketing-strategy-campaigns"),
+    "digital-marketing/ga4-ecommerce-events-purchase-refund-tracking.md": ("digital-marketing", "analytics-measurement"),
+    "artificial-intelligence/2026-12-21-ai-observability-monitoring.md": ("artificial-intelligence", "ai-evaluation-observability"),
+    "web-development/2026-12-18-rest-api-security-auth-cors-rate-limiting.md": ("web-security", "application-api-security"),
+    "web-development/2026-12-19-nodejs-graceful-shutdown.md": ("web-development", "backend-apis-databases"),
+    "artificial-intelligence/2026-12-21-llm-structured-outputs-json-schema.md": ("artificial-intelligence", "llm-prompt-engineering"),
+    "artificial-intelligence/2026-12-21-ai-prompt-injection-defense.md": ("artificial-intelligence", "ai-security-governance"),
+    "artificial-intelligence/2026-12-21-llm-model-routing-fallback-architecture.md": ("artificial-intelligence", "llm-prompt-engineering"),
+}
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -229,13 +263,20 @@ def main() -> int:
             relative = path.relative_to(args.root / "content").as_posix()
             source = path.read_text(encoding="utf-8")
             title = front_matter_title(source, path.stem)
-            parent, child = classify(section, title)
+            if relative in ARTICLE_OVERRIDES:
+                parent, child = ARTICLE_OVERRIDES[relative]
+            else:
+                parent, child = classify(section, title)
             assignments[relative] = {"title": title, "parent": parent, "child": child, "keywords": title_keywords(title)}
             counts[parent] += 1
             child_counts[f"{parent}/{child}"] += 1
 
-    if len(counts) != 7:
-        raise SystemExit(f"Expected exactly seven parent categories to be populated; found {len(counts)}: {dict(counts)}")
+    unused_overrides = sorted(set(ARTICLE_OVERRIDES) - set(assignments))
+    if unused_overrides:
+        raise SystemExit(f"Editorial overrides reference missing articles: {unused_overrides}")
+
+    if len(counts) != 8:
+        raise SystemExit(f"Expected exactly eight parent categories to be populated; found {len(counts)}: {dict(counts)}")
 
     # Preserve every historical tag URL across the entire content tree. Tags
     # never assign categories; they only choose a redirect destination when an
@@ -293,6 +334,15 @@ def main() -> int:
     print("Child category counts:")
     for child, count in sorted(child_counts.items()):
         print(f"{child}: {count}")
+    print("Article mapping detail:")
+    for relative, assignment in sorted(assignments.items()):
+        record = {
+            "path": relative,
+            "title": assignment["title"],
+            "parent": assignment["parent"],
+            "child": assignment["child"],
+        }
+        print("ARTICLE_MAPPING_JSON: " + json.dumps(record, ensure_ascii=False))
     return 0
 
 if __name__ == "__main__":

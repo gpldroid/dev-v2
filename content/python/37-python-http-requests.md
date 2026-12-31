@@ -7,7 +7,7 @@ url: "/python/37-python-http-requests/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "http requests", "برمجة احترافية"]
+tags: ["Python","http requests","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 37
 ---

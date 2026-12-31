@@ -7,7 +7,7 @@ url: "/python/32-python-mocking/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "mocking", "برمجة احترافية"]
+tags: ["Python","mocking","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 32
 ---

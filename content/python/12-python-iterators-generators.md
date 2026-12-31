@@ -7,7 +7,7 @@ url: "/python/12-python-iterators-generators/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "التقييم الكسول وتدفق البيانات"]
+tags: ["Python","برمجة متقدمة","التقييم الكسول وتدفق البيانات"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 12
 ---

@@ -7,7 +7,7 @@ url: "/python/27-python-design-patterns/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "design patterns", "برمجة احترافية"]
+tags: ["Python","design patterns","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 27
 ---

@@ -266,7 +266,7 @@ for article in published_markdown_articles:
 
 # Python is a first-class learning archive: every lesson must be visible,
 # indexable, and use their own generated social/Article image metadata.
-# The homepage exposes exactly seven parent-category cards and links.
+# The homepage exposes exactly eight parent-category cards and links.
 homepage_path = PUBLIC / "index.html"
 if not homepage_path.is_file():
     fail("index.html: homepage output is missing")
@@ -278,11 +278,11 @@ else:
         re.S,
     )
     if not category_section:
-        fail("index.html: seven-parent category section is missing")
+        fail("index.html: eight-parent category section is missing")
     else:
         parent_links = re.findall(r'href="/topics/([^/]+)/"', category_section.group(1))
-        if len(set(parent_links)) != 7:
-            fail(f"index.html: expected exactly seven parent category links, found {len(set(parent_links))}")
+        if len(set(parent_links)) != 8:
+            fail(f"index.html: expected exactly eight parent category links, found {len(set(parent_links))}")
 
 python_lessons = sorted((ROOT / "content" / "python").glob("*.md"))
 python_lessons = [path for path in python_lessons if path.name != "_index.md"]
@@ -399,7 +399,7 @@ for alias_page in legacy_tag_pages:
     if not target_file.is_file():
         fail(f"{alias_page.relative_to(PUBLIC)}: tag redirect target does not exist")
 
-# All seven parent pages and their child archives are canonical and indexable.
+# All eight parent pages and their child archives are canonical and indexable.
 topic_sources = sorted((ROOT / "content" / "topics").rglob("_index.md"))
 for topic_source in topic_sources:
     relative = topic_source.relative_to(ROOT / "content" / "topics")
@@ -480,8 +480,8 @@ if homepage_path.is_file():
     else:
         taxonomy_source = (ROOT / "data" / "taxonomy.yml").read_text(encoding="utf-8")
         parent_slugs = re.findall(r'^    slug: "([^"]+)"$', taxonomy_source, re.M)
-        if len(parent_slugs) != 7:
-            fail(f"taxonomy.yml must define exactly seven parents; found {len(parent_slugs)}")
+        if len(parent_slugs) != 8:
+            fail(f"taxonomy.yml must define exactly eight parents; found {len(parent_slugs)}")
         for slug in parent_slugs:
             route = f'href="/topics/{slug}/"'
             if route not in desktop_nav_match.group(1):
