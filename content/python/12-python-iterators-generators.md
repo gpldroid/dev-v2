@@ -31,16 +31,7 @@ weight: 12
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
 ```python
-undefined
-```
-
-## 5. الأخطاء الشائعة والتحقق
-
-لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. التقييم الكسول وتدفق البيانات يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
-
-## 6. الخلاصة والمراجع
-
-راجع [Iterator Types](https://docs.python.org/3/library/stdtypes.html#iterator-types) و[Generators](https://docs.python.org/3/howto/functional.html#generators) و[itertools](https://docs.python.org/3/library/itertools.html). راجع [هياكل البيانات](/python/05-python-collections/). def even_numbers(limit):
+def even_numbers(limit):
     number = 0
     while number <= limit:
         yield number
@@ -49,5 +40,16 @@ undefined
 for value in even_numbers(8):
     print(value)
 # 0, 2, 4, 6, 8
+```
+
+## 5. الأخطاء الشائعة والتحقق
+
+لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. التقييم الكسول وتدفق البيانات يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
+
+## 6. الخلاصة والمراجع
+
+## 6. الخلاصة والمراجع
+
+راجع [Iterator Types](https://docs.python.org/3/library/stdtypes.html#iterator-types) و[Generators](https://docs.python.org/3/howto/functional.html#generators) و[itertools](https://docs.python.org/3/library/itertools.html). راجع [هياكل البيانات](/python/05-python-collections/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

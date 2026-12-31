@@ -31,16 +31,7 @@ Enum يمثل مجموعة حالات محدودة بأسماء واضحة مث�
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
 ```python
-undefined
-```
-
-## 5. الأخطاء الشائعة والتحقق
-
-لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. نماذج بيانات واضحة يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
-
-## 6. الخلاصة والمراجع
-
-راجع [dataclasses](https://docs.python.org/3/library/dataclasses.html) و[enum](https://docs.python.org/3/library/enum.html). راجع [OOP](/python/08-python-oop/) و[Type Hints](/python/14-python-type-hints/). from dataclasses import dataclass, field
+from dataclasses import dataclass, field
 from enum import Enum, auto
 
 class Status(Enum):
@@ -56,5 +47,16 @@ class Task:
 task = Task("كتابة الاختبارات")
 task.tags.append("Python")
 print(task.status.name, task.tags)
+```
+
+## 5. الأخطاء الشائعة والتحقق
+
+لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. نماذج بيانات واضحة يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
+
+## 6. الخلاصة والمراجع
+
+## 6. الخلاصة والمراجع
+
+راجع [dataclasses](https://docs.python.org/3/library/dataclasses.html) و[enum](https://docs.python.org/3/library/enum.html). راجع [OOP](/python/08-python-oop/) و[Type Hints](/python/14-python-type-hints/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

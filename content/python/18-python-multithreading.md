@@ -31,16 +31,7 @@ weight: 18
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
 ```python
-undefined
-```
-
-## 5. الأخطاء الشائعة والتحقق
-
-لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. الخيوط ومشاركة الذاكرة يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
-
-## 6. الخلاصة والمراجع
-
-راجع [threading](https://docs.python.org/3/library/threading.html) و[concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html). قارن مع [asyncio](/python/17-python-asyncio/) و[Multiprocessing](/python/19-python-multiprocessing/). from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from time import sleep
 
 def work(name):
@@ -50,5 +41,16 @@ def work(name):
 with ThreadPoolExecutor(max_workers=3) as pool:
     for result in pool.map(work, ["A", "B", "C"]):
         print(result)
+```
+
+## 5. الأخطاء الشائعة والتحقق
+
+لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. الخيوط ومشاركة الذاكرة يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
+
+## 6. الخلاصة والمراجع
+
+## 6. الخلاصة والمراجع
+
+راجع [threading](https://docs.python.org/3/library/threading.html) و[concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html). قارن مع [asyncio](/python/17-python-asyncio/) و[Multiprocessing](/python/19-python-multiprocessing/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

@@ -31,16 +31,7 @@ print مناسبة للتجربة السريعة، لكنها لا توفر مس
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
 ```python
-undefined
-```
-
-## 5. الأخطاء الشائعة والتحقق
-
-لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. تسجيل الأحداث والتشخيص يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
-
-## 6. الخلاصة والمراجع
-
-راجع [logging](https://docs.python.org/3/library/logging.html) و[Logging Cookbook](https://docs.python.org/3/howto/logging-cookbook.html). طبّق ذلك على [مشروع API](/python/10-python-project-api-data/). import logging
+import logging
 from logging.handlers import RotatingFileHandler
 
 logger = logging.getLogger("service")
@@ -51,5 +42,16 @@ handler.setFormatter(logging.Formatter(
     "%(asctime)s %(levelname)s %(name)s %(message)s"))
 logger.addHandler(handler)
 logger.info("بدأت الخدمة")
+```
+
+## 5. الأخطاء الشائعة والتحقق
+
+لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. تسجيل الأحداث والتشخيص يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
+
+## 6. الخلاصة والمراجع
+
+## 6. الخلاصة والمراجع
+
+راجع [logging](https://docs.python.org/3/library/logging.html) و[Logging Cookbook](https://docs.python.org/3/howto/logging-cookbook.html). طبّق ذلك على [مشروع API](/python/10-python-project-api-data/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

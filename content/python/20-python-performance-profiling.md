@@ -31,7 +31,14 @@ tracemalloc يتتبع تخصيصات ذاكرة Python ويمكنه مقارن�
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
 ```python
-undefined
+import tracemalloc
+
+tracemalloc.start()
+values = [n * 2 for n in range(100_000)]
+current, peak = tracemalloc.get_traced_memory()
+print(f"الحالي: {current} بايت")
+print(f"الذروة: {peak} بايت")
+tracemalloc.stop()
 ```
 
 ## 5. الأخطاء الشائعة والتحقق
@@ -40,13 +47,8 @@ undefined
 
 ## 6. الخلاصة والمراجع
 
-راجع [timeit](https://docs.python.org/3/library/timeit.html) و[cProfile](https://docs.python.org/3/library/profile.html) و[tracemalloc](https://docs.python.org/3/library/tracemalloc.html). قارن مع [Generators](/python/12-python-iterators-generators/). import tracemalloc
+## 6. الخلاصة والمراجع
 
-tracemalloc.start()
-values = [n * 2 for n in range(100_000)]
-current, peak = tracemalloc.get_traced_memory()
-print(f"الحالي: {current} بايت")
-print(f"الذروة: {peak} بايت")
-tracemalloc.stop()
+راجع [timeit](https://docs.python.org/3/library/timeit.html) و[cProfile](https://docs.python.org/3/library/profile.html) و[tracemalloc](https://docs.python.org/3/library/tracemalloc.html). قارن مع [Generators](/python/12-python-iterators-generators/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

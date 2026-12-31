@@ -31,16 +31,7 @@ Multiprocessing ينشئ عمليات مستقلة يمكن للنظام تشغ�
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
 ```python
-undefined
-```
-
-## 5. الأخطاء الشائعة والتحقق
-
-لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. التوازي عبر العمليات يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
-
-## 6. الخلاصة والمراجع
-
-راجع [multiprocessing](https://docs.python.org/3/library/multiprocessing.html) و[ProcessPoolExecutor](https://docs.python.org/3/library/concurrent.futures.html#processpoolexecutor). قارن مع [Threads](/python/18-python-multithreading/). from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 
 def square(value):
     return value * value
@@ -51,5 +42,16 @@ def main():
 
 if __name__ == "__main__":
     main()
+```
+
+## 5. الأخطاء الشائعة والتحقق
+
+لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. التوازي عبر العمليات يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
+
+## 6. الخلاصة والمراجع
+
+## 6. الخلاصة والمراجع
+
+راجع [multiprocessing](https://docs.python.org/3/library/multiprocessing.html) و[ProcessPoolExecutor](https://docs.python.org/3/library/concurrent.futures.html#processpoolexecutor). قارن مع [Threads](/python/18-python-multithreading/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

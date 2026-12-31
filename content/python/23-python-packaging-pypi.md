@@ -30,17 +30,8 @@ weight: 23
 
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
-```python
-undefined
-```
-
-## 5. الأخطاء الشائعة والتحقق
-
-لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. توزيع الحزم يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
-
-## 6. الخلاصة والمراجع
-
-راجع [Python Packaging User Guide](https://packaging.python.org/) و[pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) و[Trusted Publishers](https://docs.pypi.org/trusted-publishers/). راجع [البيئات الافتراضية](/python/09-python-packages-venv-testing/). # pyproject.toml
+```toml
+# pyproject.toml
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
@@ -56,5 +47,16 @@ where = ["src"]
 
 # python -m pip install build
 # python -m build
+```
+
+## 5. الأخطاء الشائعة والتحقق
+
+لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. توزيع الحزم يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
+
+## 6. الخلاصة والمراجع
+
+## 6. الخلاصة والمراجع
+
+راجع [Python Packaging User Guide](https://packaging.python.org/) و[pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) و[Trusted Publishers](https://docs.pypi.org/trusted-publishers/). راجع [البيئات الافتراضية](/python/09-python-packages-venv-testing/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

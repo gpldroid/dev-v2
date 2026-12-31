@@ -31,16 +31,7 @@ SQLite قاعدة علائقية تحفظ البيانات في ملف ولا ت
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
 ```python
-undefined
-```
-
-## 5. الأخطاء الشائعة والتحقق
-
-لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. قاعدة بيانات مدمجة يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
-
-## 6. الخلاصة والمراجع
-
-راجع [sqlite3](https://docs.python.org/3/library/sqlite3.html) و[SQLite Docs](https://www.sqlite.org/docs.html) و[SQL Injection في OWASP](https://owasp.org/www-community/attacks/SQL_Injection). طبّق ذلك في [المشروع المتكامل](/python/25-python-integrated-project/). import sqlite3
+import sqlite3
 
 with sqlite3.connect("shop.db") as db:
     db.execute("""CREATE TABLE IF NOT EXISTS products (
@@ -53,5 +44,16 @@ with sqlite3.connect("shop.db") as db:
     rows = db.execute("SELECT name, price FROM products WHERE price >= ?",
                       (10,)).fetchall()
     print(rows)
+```
+
+## 5. الأخطاء الشائعة والتحقق
+
+لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. قاعدة بيانات مدمجة يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
+
+## 6. الخلاصة والمراجع
+
+## 6. الخلاصة والمراجع
+
+راجع [sqlite3](https://docs.python.org/3/library/sqlite3.html) و[SQLite Docs](https://www.sqlite.org/docs.html) و[SQL Injection في OWASP](https://owasp.org/www-community/attacks/SQL_Injection). طبّق ذلك في [المشروع المتكامل](/python/25-python-integrated-project/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

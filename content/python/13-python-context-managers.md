@@ -31,16 +31,7 @@ weight: 13
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
 ```python
-undefined
-```
-
-## 5. الأخطاء الشائعة والتحقق
-
-لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. إدارة عمر الموارد يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
-
-## 6. الخلاصة والمراجع
-
-راجع [عبارة with](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement) و[contextlib](https://docs.python.org/3/library/contextlib.html). تطبيقات إضافية في [الملفات](/python/07-python-files-json-errors/). from contextlib import contextmanager
+from contextlib import contextmanager
 
 @contextmanager
 def managed(name):
@@ -52,5 +43,16 @@ def managed(name):
 
 with managed("المورد") as resource:
     print(f"استخدام {resource}")
+```
+
+## 5. الأخطاء الشائعة والتحقق
+
+لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. إدارة عمر الموارد يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
+
+## 6. الخلاصة والمراجع
+
+## 6. الخلاصة والمراجع
+
+راجع [عبارة with](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement) و[contextlib](https://docs.python.org/3/library/contextlib.html). تطبيقات إضافية في [الملفات](/python/07-python-files-json-errors/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

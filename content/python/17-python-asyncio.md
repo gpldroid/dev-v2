@@ -31,16 +31,7 @@ weight: 17
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
 
 ```python
-undefined
-```
-
-## 5. الأخطاء الشائعة والتحقق
-
-لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. التزامن التعاوني لمهام I/O يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
-
-## 6. الخلاصة والمراجع
-
-راجع [asyncio](https://docs.python.org/3/library/asyncio.html) و[Coroutines and Tasks](https://docs.python.org/3/library/asyncio-task.html). قارن مع [Threads](/python/18-python-multithreading/). import asyncio
+import asyncio
 
 async def fetch_label(label, delay):
     await asyncio.sleep(delay)
@@ -52,5 +43,16 @@ async def main():
     print(await asyncio.gather(*tasks))
 
 asyncio.run(main())
+```
+
+## 5. الأخطاء الشائعة والتحقق
+
+لا تفترض أن المثال التعليمي يغطي كل حالات الإنتاج. اختبر المدخلات الفارغة وغير المتوقعة، وحالات الفشل، وحدود الموارد. افصل منطق العمل عن واجهة الإدخال، ولا تخفِ الاستثناءات لمجرد استمرار البرنامج. عند إضافة اعتماد خارجي، ثبت إصداره واختبره في بيئة افتراضية. التزامن التعاوني لمهام I/O يحتاج إلى قياس واختبار يناسب طبيعة التطبيق.
+
+## 6. الخلاصة والمراجع
+
+## 6. الخلاصة والمراجع
+
+راجع [asyncio](https://docs.python.org/3/library/asyncio.html) و[Coroutines and Tasks](https://docs.python.org/3/library/asyncio-task.html). قارن مع [Threads](/python/18-python-multithreading/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->
