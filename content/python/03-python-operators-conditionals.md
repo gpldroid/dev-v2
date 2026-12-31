@@ -7,7 +7,7 @@ url: "/python/03-python-operators-conditionals/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "تعلم البرمجة"]
-tags: ["Python", "بايثون", "المعاملات", "الشروط", "if else"]
+tags: ["Python","المعاملات","الشروط","if else"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 3
 ---
