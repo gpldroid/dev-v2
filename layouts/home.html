@@ -38,10 +38,10 @@
         <section class="home-category-grid-section" aria-labelledby="home-category-grid-title">
           <div class="home-category-grid-heading">
             <span class="home-category-grid-eyebrow">اكتشف حسب المجال</span>
-            <h2 id="home-category-grid-title">الأقسام الرئيسية</h2>
+            <h2 id="home-category-grid-title">مختارات متنوعة</h2>
             <p>سبعة مجالات رئيسية تجمع المقالات في تصنيفات فرعية واضحة.</p>
           </div>
-          <div class="topics-groups">
+          <div class="topics-groups home-category-grid home-featured-grid homepage-article-grid">
             {{ range site.Data.taxonomy.parents }}
               {{ $parent := . }}
               {{ with site.GetPage (printf "/topics/%s" $parent.slug) }}
