@@ -7,7 +7,7 @@ url: "/python/30-python-metaclasses/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "metaclasses", "برمجة احترافية"]
+tags: ["Python","metaclasses","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 30
 ---
