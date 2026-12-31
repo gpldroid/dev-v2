@@ -33,7 +33,7 @@ Method يحدد العملية، وHeaders تحمل بيانات وصفية، و
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 import requests
 def fetch_user(user_id):
     response = requests.get(f"https://jsonplaceholder.typicode.com/users/{user_id}", timeout=(3.05, 10))
@@ -42,7 +42,7 @@ def fetch_user(user_id):
     if not isinstance(data, dict) or "id" not in data: raise ValueError("unexpected response")
     return data
 print(fetch_user(1)["id"])
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
