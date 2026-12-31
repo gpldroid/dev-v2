@@ -142,5 +142,32 @@
     "sourceHash": "240c96162320db75cd84af2772887756f398780605dda1e4ea5b9b4808bee798",
     "releaseTag": "article-videos-52723642612",
     "generatedAt": "2026-12-30T09:54:27.460Z"
+  },
+  "/artificial-intelligence/ai-data-privacy-governance/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-data-privacy-governance.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-data-privacy-governance.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-data-privacy-governance.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-data-privacy-governance.txt",
+    "sourceHash": "925c133ec3a5cb1dcd7c3c479c5456d15bc1490dbb250288a4301df16fea3009",
+    "releaseTag": "article-videos-52941917058",
+    "generatedAt": "2026-12-31T09:49:27.234Z"
+  },
+  "/artificial-intelligence/2026-12-21-ai-observability-monitoring/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-observability-monitoring.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-observability-monitoring.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-observability-monitoring.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-observability-monitoring.txt",
+    "sourceHash": "8c319d6cff24f6c43c80d5b8088558d5db8db7f9e5b5df6a46a01cb1d95685b7",
+    "releaseTag": "article-videos-52941917058",
+    "generatedAt": "2026-12-31T09:53:50.972Z"
+  },
+  "/artificial-intelligence/ai-output-evaluation-framework/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-output-evaluation-framework.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-output-evaluation-framework.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-output-evaluation-framework.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-52941917058/2026-12-21-ai-output-evaluation-framework.txt",
+    "sourceHash": "aed574b090b80c777c8b091ad1523db44d1ff13c99cfc852be13ba7da14ff40d",
+    "releaseTag": "article-videos-52941917058",
+    "generatedAt": "2026-12-31T09:57:41.041Z"
   }
 }
