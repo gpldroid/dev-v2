@@ -79,6 +79,9 @@ def classify(section: str, title: str) -> tuple[str, str]:
             return "artificial-intelligence", "ai-evaluation-observability"
         return "artificial-intelligence", "llm-prompt-engineering"
 
+    if section != "web-development":
+        raise ValueError(f"Title does not identify a taxonomy category: {title!r} ({section})")
+
     # Web development: classify by the primary subject in the title. Security,
     # infrastructure and developer tooling take precedence over platform names.
     if matches(title, r"حماية", r"أمن", r"الأمان", r"آمن", r"تأمين", r"ثغرات", r"CSRF", r"SSRF", r"IDOR", r"\bWAF\b", r"\bCSP\b", r"المصادقة", r"الصلاحيات", r"Passkeys", r"WebAuthn", r"Supply Chain", r"رفع الملفات", r"SPF", r"DKIM", r"DMARC", r"BIMI", r"أسرار الموقع", r"مفاتيح API", r"OIDC", r"Application Passwords"):
