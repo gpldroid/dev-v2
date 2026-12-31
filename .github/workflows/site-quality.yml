@@ -55,21 +55,21 @@ jobs:
           import subprocess
 
           def without_tags(source):
-              match = re.match(r"^(---\\s*\\n)(.*?)(\\n---\\s*\\n)", source, re.S)
+              match = re.match(r"^(---\s*\n)(.*?)(\n---\s*\n)", source, re.S)
               if not match:
                   return source
               lines = match.group(2).splitlines()
               kept = []
               skipping = False
               for line in lines:
-                  if re.match(r"^tags:\\s*", line):
+                  if re.match(r"^tags:\s*", line):
                       skipping = True
                       continue
                   if skipping and line and not line[0].isspace():
                       skipping = False
                   if not skipping:
                       kept.append(line)
-              return match.group(1) + "\\n".join(kept) + match.group(3) + source[match.end():]
+              return match.group(1) + "\n".join(kept) + match.group(3) + source[match.end():]
 
           changed = subprocess.check_output(
               ["git", "diff", "--name-only", "origin/main", "--",
