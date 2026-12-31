@@ -1,4 +1,8 @@
 ---
+aliases:
+  - "/categories/ecommerce/"
+  - "/categories/المتاجر-الإلكترونية/"
+  - "/categories/woocommerce/"
 title: "التجارة الإلكترونية وWooCommerce"
 description: "مقالات وشروحات عملية حول التجارة الإلكترونية وWooCommerce."
 type: topics
