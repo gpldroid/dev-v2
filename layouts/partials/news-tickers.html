@@ -7,7 +7,7 @@
 {{- else if eq $section "tools" -}}
   {{- $tickerKey = "tools" -}}
 {{- else if eq $section "services" -}}
-  {{- $tickerKey = "tools" -}}
+  {{- $tickerKey = "services" -}}
 {{- else if or (eq $section "blog") (eq .Type "blog") -}}
   {{- $tickerKey = "articles" -}}
 {{- end -}}
