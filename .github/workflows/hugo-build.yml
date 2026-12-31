@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: hugo-pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
