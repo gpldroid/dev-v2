@@ -12,12 +12,6 @@
         {{ if eq .Type "blog" }}{{ $articles = $articles | append . }}{{ end }}
       {{ end }}
       {{ $paginator := .Paginate (sort $articles "Date" "desc") 8 }}
-      <div class="archive-toolbar" role="search" aria-label="البحث في المقالات">
-        <label class="archive-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="articleSearch" type="search" placeholder="ابحث في عناوين المقالات ووصفها..." autocomplete="off" aria-label="ابحث في المقالات"></label>
-        <label class="archive-sort-label" for="articleSort">ترتيب المقالات</label>
-        <select id="articleSort" class="archive-sort"><option value="newest">الأحدث أولاً</option><option value="oldest">الأقدم أولاً</option><option value="title">العنوان: أ–ي</option></select>
-        <p id="articleFilterStatus" class="archive-filter-status" role="status" aria-live="polite"></p>
-      </div>
       <div class="grid blog-article-grid" id="articleGrid" aria-live="polite">
         {{ range $paginator.Pages }}{{ partial "article-card.html" . }}{{ end }}
       </div>
