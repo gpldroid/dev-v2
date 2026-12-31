@@ -50,8 +50,6 @@ if __name__ == "__main__":
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [multiprocessing](https://docs.python.org/3/library/multiprocessing.html) و[ProcessPoolExecutor](https://docs.python.org/3/library/concurrent.futures.html#processpoolexecutor). قارن مع [Threads](/python/18-python-multithreading/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

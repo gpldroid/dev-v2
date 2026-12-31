@@ -52,8 +52,6 @@ with sqlite3.connect("shop.db") as db:
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [sqlite3](https://docs.python.org/3/library/sqlite3.html) و[SQLite Docs](https://www.sqlite.org/docs.html) و[SQL Injection في OWASP](https://owasp.org/www-community/attacks/SQL_Injection). طبّق ذلك في [المشروع المتكامل](/python/25-python-integrated-project/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

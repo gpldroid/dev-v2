@@ -48,8 +48,6 @@ print(args.price * (1 + args.tax))
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [argparse](https://docs.python.org/3/library/argparse.html) و[sys.exit](https://docs.python.org/3/library/sys.html#sys.exit). ابن أداة تخزن بياناتها في [SQLite](/python/21-python-sqlite/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

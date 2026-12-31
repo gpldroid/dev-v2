@@ -57,8 +57,6 @@ print(total(100_000))
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [تعريف الدوال](https://docs.python.org/3/tutorial/controlflow.html#defining-functions) و[functools.wraps](https://docs.python.org/3/library/functools.html#functools.wraps). انظر أيضاً [الدوال والوحدات](/python/06-python-functions-modules/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

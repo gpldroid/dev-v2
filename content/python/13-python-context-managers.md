@@ -51,8 +51,6 @@ with managed("المورد") as resource:
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [عبارة with](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement) و[contextlib](https://docs.python.org/3/library/contextlib.html). تطبيقات إضافية في [الملفات](/python/07-python-files-json-errors/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

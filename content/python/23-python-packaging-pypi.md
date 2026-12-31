@@ -55,8 +55,6 @@ where = ["src"]
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [Python Packaging User Guide](https://packaging.python.org/) و[pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) و[Trusted Publishers](https://docs.pypi.org/trusted-publishers/). راجع [البيئات الافتراضية](/python/09-python-packages-venv-testing/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

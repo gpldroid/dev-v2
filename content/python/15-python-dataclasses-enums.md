@@ -55,8 +55,6 @@ print(task.status.name, task.tags)
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [dataclasses](https://docs.python.org/3/library/dataclasses.html) و[enum](https://docs.python.org/3/library/enum.html). راجع [OOP](/python/08-python-oop/) و[Type Hints](/python/14-python-type-hints/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

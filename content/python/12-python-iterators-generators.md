@@ -48,8 +48,6 @@ for value in even_numbers(8):
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [Iterator Types](https://docs.python.org/3/library/stdtypes.html#iterator-types) و[Generators](https://docs.python.org/3/howto/functional.html#generators) و[itertools](https://docs.python.org/3/library/itertools.html). راجع [هياكل البيانات](/python/05-python-collections/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

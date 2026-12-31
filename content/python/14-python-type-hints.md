@@ -49,8 +49,6 @@ print(first([10, 20]))
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [typing](https://docs.python.org/3/library/typing.html) و[mypy](https://mypy.readthedocs.io/) و[Pyright](https://microsoft.github.io/pyright/). طبّقها على [الدوال](/python/06-python-functions-modules/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

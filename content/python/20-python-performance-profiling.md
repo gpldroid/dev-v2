@@ -47,8 +47,6 @@ tracemalloc.stop()
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [timeit](https://docs.python.org/3/library/timeit.html) و[cProfile](https://docs.python.org/3/library/profile.html) و[tracemalloc](https://docs.python.org/3/library/tracemalloc.html). قارن مع [Generators](/python/12-python-iterators-generators/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

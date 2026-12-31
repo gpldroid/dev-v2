@@ -47,8 +47,6 @@ print("تم تحميل إعدادات الخدمة")
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [OWASP Top 10](https://owasp.org/www-project-top-ten/) و[OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/) و[تحذيرات أمان Python](https://docs.python.org/3/library/security_warnings.html). راجع [SQLite](/python/21-python-sqlite/) و[Logging](/python/16-python-logging/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

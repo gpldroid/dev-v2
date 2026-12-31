@@ -51,8 +51,6 @@ asyncio.run(main())
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [asyncio](https://docs.python.org/3/library/asyncio.html) و[Coroutines and Tasks](https://docs.python.org/3/library/asyncio-task.html). قارن مع [Threads](/python/18-python-multithreading/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

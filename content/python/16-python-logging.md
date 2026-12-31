@@ -50,8 +50,6 @@ logger.info("بدأت الخدمة")
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [logging](https://docs.python.org/3/library/logging.html) و[Logging Cookbook](https://docs.python.org/3/howto/logging-cookbook.html). طبّق ذلك على [مشروع API](/python/10-python-project-api-data/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->

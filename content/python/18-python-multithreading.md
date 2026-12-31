@@ -49,8 +49,6 @@ with ThreadPoolExecutor(max_workers=3) as pool:
 
 ## 6. الخلاصة والمراجع
 
-## 6. الخلاصة والمراجع
-
 راجع [threading](https://docs.python.org/3/library/threading.html) و[concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html). قارن مع [asyncio](/python/17-python-asyncio/) و[Multiprocessing](/python/19-python-multiprocessing/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->
