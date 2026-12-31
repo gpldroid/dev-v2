@@ -35,7 +35,7 @@ Regular Expressions في Python: معالجة النصوص واستخراج ال
 
 ~~~python
 import re
-pattern = re.compile(r"Order-(?P<year>\\d{4})-(?P<number>\\d{5})")
+pattern = re.compile(r"Order-(?P<year>\d{4})-(?P<number>\d{5})")
 match = pattern.fullmatch("Order-2026-00421")
 if match: print(match.groupdict())
 ~~~
