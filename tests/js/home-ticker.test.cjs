@@ -305,3 +305,18 @@ test("all nine catalogue books expose local PDF links and reading and download a
     assert.match(content, /allow_embed: true/);
   }
 });
+
+test("article archive keeps search and removes sorting and loaded-count controls", () => {
+  const list = read("layouts/_default/list.html");
+  assert.match(list, /id="articleSearch"/);
+  assert.doesNotMatch(list, /articleSort|articleFilterStatus|ترتيب المقالات|الأحدث أولاً|الأقدم أولاً|العنوان: أ–ي/);
+});
+
+test("the standalone 404 document includes shared site navigation and footer", () => {
+  const page = read("layouts/404.html");
+  assert.match(page, /<!doctype html>/i);
+  assert.match(page, /partial "header\.html"/);
+  assert.match(page, /partial "tab-bar\.html"/);
+  assert.match(page, /partial "footer\.html"/);
+  assert.match(page, /<main id="main">/);
+});
