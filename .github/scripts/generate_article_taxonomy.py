@@ -293,6 +293,15 @@ def main() -> int:
     print("Child category counts:")
     for child, count in sorted(child_counts.items()):
         print(f"{child}: {count}")
+    print("Article mapping detail:")
+    for relative, assignment in sorted(assignments.items()):
+        record = {
+            "path": relative,
+            "title": assignment["title"],
+            "parent": assignment["parent"],
+            "child": assignment["child"],
+        }
+        print("ARTICLE_MAPPING_JSON: " + json.dumps(record, ensure_ascii=False))
     return 0
 
 if __name__ == "__main__":
