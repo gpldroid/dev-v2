@@ -264,7 +264,7 @@ for article in published_markdown_articles:
     if not generated_route_path(route).is_file():
         fail(f"{article.name}: published Markdown article has no generated page at {route}")
 
-# Python is a first-class learning archive: all ten lessons must be visible,
+# Python is a first-class learning archive: every lesson must be visible,
 # indexable, and use their own generated social/Article image metadata.
 # Homepage category discovery must opt in to the shared progressive-reveal controller.
 homepage_path = PUBLIC / "index.html"
@@ -273,13 +273,13 @@ if not homepage_path.is_file():
 else:
     homepage_html = homepage_path.read_text(encoding="utf-8")
     category_section = re.search(
-        r'<section\\b(?=[^>]*class="[^"]*\\bhome-category-grid-section\\b")(?=[^>]*data-discovery-section)[^>]*>(.*?)</section>',
+        r'<section\b(?=[^>]*class="[^"]*\bhome-category-grid-section\b")(?=[^>]*data-discovery-section)[^>]*>(.*?)</section>',
         homepage_html,
         re.S,
     )
     if not category_section:
         fail("index.html: category discovery section must opt in to progressive reveal")
-    elif not re.search(r'<button\\b(?=[^>]*class="[^"]*\\bdiscovery-load-more\\b")[^>]*>', category_section.group(1)):
+    elif not re.search(r'<button\b(?=[^>]*class="[^"]*\bdiscovery-load-more\b")[^>]*>', category_section.group(1)):
         fail("index.html: category discovery load-more button is missing")
 
 python_lessons = sorted((ROOT / "content" / "python").glob("*.md"))
