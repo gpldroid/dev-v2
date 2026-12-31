@@ -33,7 +33,7 @@ Metaclasses في Python: فهم آلية إنشاء الأصناف وتخصيص 
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 class PluginMeta(type):
     registry = {}
     def __new__(mcls, name, bases, namespace):
@@ -43,7 +43,7 @@ class PluginMeta(type):
 class BasePlugin(metaclass=PluginMeta): pass
 class CsvPlugin(BasePlugin): pass
 print(sorted(PluginMeta.registry))
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
