@@ -27,17 +27,18 @@
   {{ else if .Params.taxonomy_parent }}
     {{ range $parents }}
       {{ if eq .slug $.Params.taxonomy_parent }}
+        {{ $parent := . }}
         <div class="topics-children">
           {{ range .children }}
             {{ $child := . }}
             {{ $count := 0 }}
             {{ range site.RegularPages }}
               {{ $assignment := index $assignments .File.Path }}
-              {{ if and $assignment (eq $assignment.parent $.slug) (eq $assignment.child $child.slug) }}
+              {{ if and $assignment (eq $assignment.parent $parent.slug) (eq $assignment.child $child.slug) }}
                 {{ $count = add $count 1 }}
               {{ end }}
             {{ end }}
-            {{ with site.GetPage (printf "/topics/%s/%s" $.slug $child.slug) }}
+            {{ with site.GetPage (printf "/topics/%s/%s" $parent.slug $child.slug) }}
               <a class="topics-child" href="{{ .RelPermalink }}"><span>{{ $child.name }}</span><span class="topics-child-count">{{ $count }} مقال</span></a>
             {{ end }}
           {{ end }}
