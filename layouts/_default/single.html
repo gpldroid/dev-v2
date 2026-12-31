@@ -6,6 +6,7 @@
     <article class="article-page{{ if .Params.tool }} tool-article-page{{ end }}">
       <header class="post">
         {{ with .Params.categories }}<nav class="post-categories" aria-label="تصنيفات المقال">{{ range . }}{{ $category := . }}{{ with site.GetPage (printf "/categories/%s" (urlize $category)) }}<a class="category-tag" href="{{ .RelPermalink }}">{{ $category }}</a>{{ end }}{{ end }}</nav>{{ end }}
+        {{ with .Params.tags }}<nav class="post-tags" aria-label="وسوم المقال"><span class="post-tags-label">وسوم:</span>{{ range . }}<a class="post-tag" href="{{ printf "/tags/%s/" (urlize .) | relURL }}">{{ . }}</a>{{ end }}</nav>{{ end }}
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}
         <p class="meta post-published-date"><time datetime="{{ .Date.Format "2006-01-02" }}">تاريخ النشر: {{ .Date.Format "02/01/2006" }}</time></p>
