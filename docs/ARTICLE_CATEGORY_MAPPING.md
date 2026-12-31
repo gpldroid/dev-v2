@@ -1,7 +1,7 @@
 # خريطة إسناد المقالات — ثمانية أقسام
 
-**المصدر:** مخرجات مولّد التصنيفات في GitHub Actions، commit `fa84221970792def8673d2f0cdd42830606cd6b9`.
-**الحالة:** خريطة كاملة للمراجعة قبل الدمج. الإسناد مبني على عنوان المقال؛ لا تُعدّل روابط المقالات أو canonical URLs.
+**المصدر:** مخرجات مولّد التصنيفات في GitHub Actions، commit `e5bd3a8c0fb176dcc95c6cebc7f075d159422a10`.
+**الحالة:** خريطة كاملة للمراجعة قبل الدمج. أُضيفت قواعد إسناد تحريرية صريحة للعناوين الملتبسة. روابط المقالات وcanonical URLs محفوظة.
 
 - المقالات المدرجة: **243**
 - الأقسام الرئيسية: **8**
@@ -13,29 +13,23 @@
 
 | القسم | عدد المقالات |
 |---|---:|
-| البرمجة (`programming`) | 50 |
-| تطوير الويب (`web-development`) | 10 |
+| البرمجة (`programming`) | 44 |
+| تطوير الويب (`web-development`) | 12 |
 | أدوات المطورين (`developer-tools`) | 22 |
-| الأمن السيبراني (`web-security`) | 22 |
-| البنية التحتية (`hosting-infrastructure`) | 26 |
-| إدارة المحتوى (`content-management`) | 11 |
-| الذكاء الاصطناعي (`artificial-intelligence`) | 12 |
-| SEO والتسويق الرقمي (`digital-marketing`) | 90 |
+| الأمن السيبراني (`web-security`) | 24 |
+| البنية التحتية (`hosting-infrastructure`) | 31 |
+| إدارة المحتوى (`content-management`) | 19 |
+| الذكاء الاصطناعي (`artificial-intelligence`) | 14 |
+| SEO والتسويق الرقمي (`digital-marketing`) | 77 |
 
 ## خريطة كل مقال
 
 | المسار | عنوان المقال | القسم الرئيسي | التصنيف الفرعي |
 |---|---|---|---|
-| `web-development/2026-12-14-website-performance-checklist.md` | تحسين سرعة الموقع: قائمة عملية قبل وبعد النشر | البرمجة | Programming (`programming-languages`) |
-| `web-development/2026-12-18-content-security-policy-csp-report-only-nonce.md` | تطبيق Content Security Policy في الموقع باستخدام Report-Only وNonces | البرمجة | Programming (`programming-languages`) |
 | `web-development/2026-12-19-nodejs-async-error-handling.md` | معالجة الأخطاء غير المتزامنة في Node.js | البرمجة | Programming (`programming-languages`) |
 | `web-development/2026-12-19-nodejs-streams-backpressure.md` | استخدام Streams في Node.js دون استنزاف الذاكرة | البرمجة | Programming (`programming-languages`) |
 | `web-development/2026-12-19-nodejs-worker-threads-cpu-tasks.md` | استخدام Worker Threads للمهام الثقيلة في Node.js | البرمجة | Programming (`programming-languages`) |
-| `web-development/2026-12-21-browser-extension-security-review.md` | مراجعة أمان إضافات المتصفح قبل تثبيتها أو تطويرها | البرمجة | Programming (`programming-languages`) |
-| `web-development/2026-12-21-nodejs-heap-profiling-production-memory.md` | تحليل استهلاك الذاكرة في Node.js باستخدام Heap Profiles | البرمجة | Programming (`programming-languages`) |
-| `web-development/mobile-first-website-review.md` | تحسين تجربة الموقع على الهاتف دون إضعاف نسخة الحاسوب | البرمجة | Programming (`programming-languages`) |
 | `web-development/php-application-architecture-planning.md` | تخطيط تطبيق PHP قبل تصميم قاعدة البيانات | البرمجة | Programming (`programming-languages`) |
-| `web-development/website-maintenance-schedule.md` | جدولة صيانة الموقع دون تعطيل الزوار | البرمجة | Programming (`programming-languages`) |
 | `python/01-python-installation-first-program.md` | البدء مع Python: التثبيت وكتابة أول برنامج | البرمجة | Python (`python-development`) |
 | `python/02-python-variables-data-types.md` | المتغيرات وأنواع البيانات في Python | البرمجة | Python (`python-development`) |
 | `python/03-python-operators-conditionals.md` | المعاملات والشروط واتخاذ القرار في Python | البرمجة | Python (`python-development`) |
@@ -78,16 +72,17 @@
 | `python/40-python-fastapi-integrated-project.md` | مشروع عملي متكامل: بناء REST API باستخدام FastAPI وقاعدة البيانات والاختبارات | البرمجة | Python (`python-development`) |
 | `web-development/2026-12-18-mysql-query-optimization-indexes-explain.md` | تحسين استعلامات MySQL باستخدام Indexes وEXPLAIN | تطوير الويب | Backend (`backend-apis-databases`) |
 | `web-development/2026-12-18-nodejs-rest-api-design-validation-errors.md` | تصميم REST API باستخدام Node.js وExpress من المسار إلى الاستجابة | تطوير الويب | Backend (`backend-apis-databases`) |
+| `web-development/2026-12-19-nodejs-graceful-shutdown.md` | الإيقاف الآمن لتطبيقات Node.js دون فقد الطلبات | تطوير الويب | Backend (`backend-apis-databases`) |
 | `web-development/mysql-schema-relational-data-design.md` | تصميم جداول MySQL وعلاقات تحافظ على سلامة البيانات | تطوير الويب | Backend (`backend-apis-databases`) |
 | `web-development/2026-12-14-website-forms-accessibility-validation.md` | نماذج المواقع: تحسين سهولة الاستخدام والتحقق من المدخلات | تطوير الويب | Frontend (`frontend-development`) |
 | `web-development/2026-12-18-css-architecture-cascade-specificity-variables.md` | تنظيم CSS في المشاريع الكبيرة: Cascade وSpecificity وCSS Variables | تطوير الويب | Frontend (`frontend-development`) |
 | `web-development/2026-12-18-css-container-queries-responsive-components.md` | CSS Container Queries: تصميم مكونات تتكيف مع مساحة الحاوية | تطوير الويب | Frontend (`frontend-development`) |
 | `web-development/2026-12-21-view-transitions-api-progressive-enhancement.md` | View Transitions API: انتقالات سلسة بين صفحات ومكونات الويب | تطوير الويب | Frontend (`frontend-development`) |
 | `web-development/2026-12-21-web-components-shadow-dom-reusable-ui.md` | بناء مكونات واجهة قابلة لإعادة الاستخدام باستخدام Web Components | تطوير الويب | Frontend (`frontend-development`) |
+| `web-development/mobile-first-website-review.md` | تحسين تجربة الموقع على الهاتف دون إضعاف نسخة الحاسوب | تطوير الويب | Frontend (`frontend-development`) |
 | `web-development/responsive-website-accessibility-checklist.md` | كيف تراجع سهولة استخدام موقعك على الهاتف وإمكانية الوصول؟ | تطوير الويب | Frontend (`frontend-development`) |
 | `web-development/shadow-animated.md` | مكتبة حركات الظل والتوهج: 9 تأثيرات CSS وJavaScript وJavaFX | تطوير الويب | Frontend (`frontend-development`) |
 | `web-development/2026-12-14-website-launch-testing.md` | اختبار الموقع قبل الإطلاق: قائمة تحقق للمطور وصاحب المشروع | أدوات المطورين | Testing (`automated-testing`) |
-| `web-development/2026-12-14-wordpress-staging-release-rollback.md` | تحديث WordPress عبر بيئة Staging: الاختبار والنشر والتراجع | أدوات المطورين | Testing (`automated-testing`) |
 | `web-development/2026-12-18-nodejs-rest-api-testing-node-test-supertest.md` | اختبار REST API في Node.js: بناء اختبارات موثوقة للمسارات والاستجابات | أدوات المطورين | Testing (`automated-testing`) |
 | `web-development/2026-12-20-chrome-devtools-local-overrides-request-blocking.md` | اختبار الواجهات وواجهات API باستخدام Chrome DevTools Local Overrides | أدوات المطورين | Testing (`automated-testing`) |
 | `web-development/2026-12-20-playwright-trace-viewer-flaky-test-debugging.md` | تشخيص اختبارات Playwright المتقطعة باستخدام Trace Viewer | أدوات المطورين | Testing (`automated-testing`) |
@@ -106,30 +101,34 @@
 | `web-development/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.md` | مراقبة CPU وDOM وJavaScript في Chrome DevTools Performance Monitor | أدوات المطورين | DevTools (`chrome-devtools`) |
 | `web-development/2026-12-20-chrome-devtools-recorder-user-flow-replay.md` | تسجيل وإعادة تشغيل رحلات المستخدم باستخدام Chrome DevTools Recorder | أدوات المطورين | DevTools (`chrome-devtools`) |
 | `web-development/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics.md` | تشخيص Repaints وLayers وRendering باستخدام Chrome DevTools | أدوات المطورين | DevTools (`chrome-devtools`) |
+| `web-development/2026-12-21-nodejs-heap-profiling-production-memory.md` | تحليل استهلاك الذاكرة في Node.js باستخدام Heap Profiles | أدوات المطورين | DevTools (`chrome-devtools`) |
 | `web-development/2026-12-14-github-actions-hugo-quality-gates.md` | بناء بوابة جودة لموقع Hugo باستخدام GitHub Actions | أدوات المطورين | CI/CD (`ci-cd-quality`) |
 | `web-development/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.md` | أتمتة Lighthouse CI ووضع Performance Budgets في GitHub Actions | أدوات المطورين | CI/CD (`ci-cd-quality`) |
 | `web-development/2026-12-14-cloudflare-worker-security-headers-github-pages.md` | إضافة ترويسات الأمان إلى GitHub Pages عبر Cloudflare Worker | الأمن السيبراني | App Security (`application-api-security`) |
-| `web-development/2026-12-14-web-hosting-selection.md` | كيف تختار استضافة موقعك؟ معايير الأداء والأمان والتكلفة | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/2026-12-14-website-security-basics.md` | أساسيات حماية موقع الشركة: إجراءات لا ينبغي تأجيلها | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/2026-12-18-cloudflare-waf-rate-limiting-practical.md` | إعداد Cloudflare WAF وRate Limiting لحماية المواقع | الأمن السيبراني | App Security (`application-api-security`) |
+| `web-development/2026-12-18-content-security-policy-csp-report-only-nonce.md` | تطبيق Content Security Policy في الموقع باستخدام Report-Only وNonces | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/2026-12-18-php-pdo-prepared-statements-transactions.md` | التعامل الآمن مع قواعد البيانات في PHP باستخدام PDO | الأمن السيبراني | App Security (`application-api-security`) |
+| `web-development/2026-12-18-rest-api-security-auth-cors-rate-limiting.md` | تأمين REST API: المصادقة والصلاحيات وCORS وحدود الطلبات | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/2026-12-19-csrf-protection-web-applications.md` | حماية تطبيقات الويب من CSRF | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/2026-12-19-dependency-supply-chain-security.md` | تأمين اعتماديات المشروع البرمجية | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/2026-12-19-preventing-id-or-id-authorization-flaws.md` | منع ثغرات IDOR في التطبيقات | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/2026-12-19-secure-file-upload-validation-storage.md` | تأمين رفع الملفات في تطبيقات الويب | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/2026-12-19-ssrf-prevention-server-side-requests.md` | الوقاية من هجمات SSRF | الأمن السيبراني | App Security (`application-api-security`) |
+| `web-development/2026-12-21-browser-extension-security-review.md` | مراجعة أمان إضافات المتصفح قبل تثبيتها أو تطويرها | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/github-pages-cloudflare-security-headers.md` | إضافة ترويسات الأمان إلى موقع GitHub Pages عبر Cloudflare Worker | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/secure-php-forms-input-validation.md` | حماية نماذج PHP من SQL Injection وCSRF | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/website-secrets-api-key-rotation.md` | إدارة أسرار الموقع وتدوير مفاتيح API دون تعطيل الخدمة | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/website-security-baseline.md` | تأمين موقع ويب بخطوات دفاعية قابلة للتحقق | الأمن السيبراني | App Security (`application-api-security`) |
+| `web-development/website-security-update-backup-routine.md` | روتين أمان وصيانة للمواقع: التحديثات والنسخ الاحتياطي ومراجعة الصلاحيات | الأمن السيبراني | App Security (`application-api-security`) |
 | `web-development/2026-12-18-php-sessions-authentication-authorization.md` | إدارة جلسات PHP والمصادقة والصلاحيات بطريقة آمنة | الأمن السيبراني | Authentication (`identity-authentication`) |
 | `web-development/2026-12-18-wordpress-login-roles-hardening.md` | تأمين WordPress: حماية تسجيل الدخول والصلاحيات وتقليل سطح الهجوم | الأمن السيبراني | Authentication (`identity-authentication`) |
 | `web-development/2026-12-20-wordpress-rest-api-application-passwords-integration.md` | ربط WordPress REST API باستخدام Application Passwords بأمان | الأمن السيبراني | Authentication (`identity-authentication`) |
 | `web-development/2026-12-21-github-actions-oidc-keyless-deployments.md` | GitHub Actions OIDC: نشر آمن دون مفاتيح وصول طويلة الأجل | الأمن السيبراني | Authentication (`identity-authentication`) |
 | `web-development/2026-12-21-passkeys-webauthn-website-authentication.md` | Passkeys وWebAuthn: بناء تسجيل دخول حديث دون كلمات مرور | الأمن السيبراني | Authentication (`identity-authentication`) |
-| `web-development/website-security-update-backup-routine.md` | روتين أمان وصيانة للمواقع: التحديثات والنسخ الاحتياطي ومراجعة الصلاحيات | الأمن السيبراني | Authentication (`identity-authentication`) |
 | `web-development/2026-12-21-dmarc-bimi-email-domain-authentication.md` | تأمين هوية البريد الإلكتروني باستخدام SPF وDKIM وDMARC وBIMI | الأمن السيبراني | Privacy (`privacy-email-security`) |
 | `web-development/hostinger-email-domain-authentication.md` | إعداد مصادقة البريد للنطاق مع Hostinger Mail: SPF وDKIM وDMARC | الأمن السيبراني | Privacy (`privacy-email-security`) |
+| `web-development/cloudflare-cache-rules-practical.md` | ضبط Cloudflare Cache للمحتوى الثابت والديناميكي | البنية التحتية | Cloudflare (`cloudflare-cdn`) |
 | `web-development/cloudflare-ssl-mode-origin-security.md` | اختيار إعدادات SSL في Cloudflare وفهم وضع الاتصال | البنية التحتية | Cloudflare (`cloudflare-cdn`) |
 | `web-development/2026-12-19-dns-troubleshooting-dig-nslookup.md` | تشخيص مشكلات DNS باستخدام dig وnslookup خطوة بخطوة | البنية التحتية | DNS (`dns-domains`) |
 | `web-development/2026-12-20-dnssec-deployment-ds-record-validation.md` | تفعيل DNSSEC والتحقق من DS Record دون تعطيل النطاق | البنية التحتية | DNS (`dns-domains`) |
@@ -137,7 +136,7 @@
 | `web-development/cloudflare-dns-zone-setup.md` | إعداد DNS في Cloudflare دون تعطيل خدمات النطاق | البنية التحتية | DNS (`dns-domains`) |
 | `web-development/dns-management-multiple-services.md` | إدارة منطقة DNS عند استخدام أكثر من خدمة | البنية التحتية | DNS (`dns-domains`) |
 | `web-development/dns-records-explained-for-site-owners.md` | فهم سجلات DNS قبل تعديل النطاق | البنية التحتية | DNS (`dns-domains`) |
-| `web-development/2026-12-14-blogger-template-backup-safe-update.md` | تحديث قالب Blogger بأمان: النسخ الاحتياطي واختبار التغييرات | البنية التحتية | Hosting (`hosting-deployment`) |
+| `web-development/2026-12-14-web-hosting-selection.md` | كيف تختار استضافة موقعك؟ معايير الأداء والأمان والتكلفة | البنية التحتية | Hosting (`hosting-deployment`) |
 | `web-development/2026-12-14-website-uptime-monitoring-incident-runbook.md` | مراقبة توفر الموقع: إعداد التنبيهات وخطة التعامل مع الانقطاع | البنية التحتية | Hosting (`hosting-deployment`) |
 | `web-development/choose-web-hosting-plan.md` | اختيار استضافة ويب بناءً على احتياجات الموقع الفعلية | البنية التحتية | Hosting (`hosting-deployment`) |
 | `web-development/github-pages-custom-domain-dns.md` | ربط نطاق مخصص بموقع GitHub Pages | البنية التحتية | Hosting (`hosting-deployment`) |
@@ -147,17 +146,28 @@
 | `web-development/shared-hosting-vps-managed-hosting.md` | مقارنة استضافة مشتركة وVPS وخدمات الاستضافة المُدارة | البنية التحتية | Hosting (`hosting-deployment`) |
 | `web-development/website-backup-and-restore-plan.md` | تصميم سياسة نسخ احتياطي يمكن استعادتها فعلاً | البنية التحتية | Hosting (`hosting-deployment`) |
 | `web-development/website-hosting-migration-checklist.md` | نقل موقع إلى استضافة جديدة مع تقليل الانقطاع | البنية التحتية | Hosting (`hosting-deployment`) |
+| `web-development/website-maintenance-schedule.md` | جدولة صيانة الموقع دون تعطيل الزوار | البنية التحتية | Hosting (`hosting-deployment`) |
 | `web-development/2026-12-19-tls-certificate-chain-openssl-diagnostics.md` | تشخيص سلسلة شهادات TLS باستخدام OpenSSL | البنية التحتية | HTTPS (`https-tls`) |
 | `web-development/2026-12-20-caa-dns-record-certificate-issuance-controls.md` | إعداد سجلات CAA لتقييد جهات إصدار شهادات TLS | البنية التحتية | HTTPS (`https-tls`) |
 | `web-development/https-certificate-installation-checklist.md` | تركيب شهادة HTTPS والتحقق من سلسلة الثقة | البنية التحتية | HTTPS (`https-tls`) |
+| `web-development/mixed-content-https-cleanup.md` | معالجة تحذير المحتوى المختلط بعد تفعيل HTTPS | البنية التحتية | HTTPS (`https-tls`) |
 | `web-development/tls-certificate-renewal-monitoring.md` | فهم تجديد شهادات TLS ومراقبة تاريخ الانتهاء | البنية التحتية | HTTPS (`https-tls`) |
 | `web-development/2026-12-14-blogger-speed-optimization.md` | تسريع مدونة Blogger: تحسين الصور والقالب والموارد الخارجية | البنية التحتية | Performance (`web-performance-reliability`) |
+| `web-development/2026-12-14-website-performance-checklist.md` | تحسين سرعة الموقع: قائمة عملية قبل وبعد النشر | البنية التحتية | Performance (`web-performance-reliability`) |
 | `web-development/2026-12-19-cls-layout-shift-debugging.md` | تشخيص تحولات التخطيط CLS ومنع قفز عناصر الصفحة | البنية التحتية | Performance (`web-performance-reliability`) |
+| `web-development/2026-12-19-http-cache-control-etag-validation.md` | ضبط HTTP Cache-Control وETag لتسريع الموقع دون عرض محتوى قديم | البنية التحتية | Performance (`web-performance-reliability`) |
 | `web-development/2026-12-19-inp-interaction-responsiveness-diagnostics.md` | تشخيص بطء التفاعل في المواقع وتحسين INP | البنية التحتية | Performance (`web-performance-reliability`) |
 | `web-development/2026-12-19-lcp-image-priority-responsive-loading.md` | تحسين LCP لصورة الصفحة الرئيسية وأولوية تحميل الصور | البنية التحتية | Performance (`web-performance-reliability`) |
 | `web-development/2026-12-20-http3-quic-enable-verify-performance.md` | تفعيل HTTP/3 وQUIC والتحقق من بروتوكول الاتصال بالموقع | البنية التحتية | Performance (`web-performance-reliability`) |
+| `web-development/2026-12-14-blogger-template-backup-safe-update.md` | تحديث قالب Blogger بأمان: النسخ الاحتياطي واختبار التغييرات | إدارة المحتوى | Blogger (`blogger`) |
 | `web-development/blogger-editorial-blog-setup.md` | إنشاء مدونة Blogger بهوية تحريرية واضحة | إدارة المحتوى | Blogger (`blogger`) |
+| `web-development/2026-12-14-static-site-or-cms.md` | موقع ثابت أم نظام إدارة محتوى؟ كيف تختار التقنية المناسبة لمشروعك | إدارة المحتوى | Content (`content-architecture`) |
+| `web-development/choose-content-management-system.md` | اختيار نظام إدارة محتوى يناسب فريقك وميزانيتك | إدارة المحتوى | Content (`content-architecture`) |
+| `web-development/content-taxonomy-editorial-structure.md` | بناء تصنيفات ومجموعات محتوى تمنع الفوضى | إدارة المحتوى | Content (`content-architecture`) |
 | `web-development/editorial-content-update-workflow.md` | سير عمل لتحديث المقالات القديمة دون إرباك الأرشيف | إدارة المحتوى | Content (`content-architecture`) |
+| `web-development/website-content-migration-without-url-loss.md` | ترحيل محتوى موقع مع الحفاظ على الروابط والبيانات | إدارة المحتوى | Content (`content-architecture`) |
+| `web-development/website-information-architecture.md` | اختيار بنية صفحات الموقع بما يخدم الزائر ومحركات البحث | إدارة المحتوى | Content (`content-architecture`) |
+| `web-development/2026-12-14-wordpress-staging-release-rollback.md` | تحديث WordPress عبر بيئة Staging: الاختبار والنشر والتراجع | إدارة المحتوى | WordPress (`wordpress`) |
 | `web-development/2026-12-19-wordpress-responsive-images-webp-media-optimization.md` | تحسين صور WordPress باستخدام WebP وsrcset وأحجام responsive | إدارة المحتوى | WordPress (`wordpress`) |
 | `web-development/2026-12-20-wordpress-child-themes-template-hierarchy-customization.md` | إنشاء WordPress Child Theme وتخصيص Template Hierarchy بأمان | إدارة المحتوى | WordPress (`wordpress`) |
 | `web-development/2026-12-20-wordpress-cron-scheduling-reliable-jobs.md` | إدارة WP-Cron وجدولة المهام في WordPress باستخدام System Cron | إدارة المحتوى | WordPress (`wordpress`) |
@@ -165,18 +175,21 @@
 | `web-development/2026-12-20-wordpress-multisite-network-architecture-setup.md` | تصميم شبكة WordPress Multisite وإعداد المواقع الفرعية | إدارة المحتوى | WordPress (`wordpress`) |
 | `web-development/2026-12-20-wordpress-roles-capabilities-editorial-access.md` | إدارة أدوار WordPress وصلاحيات المستخدمين وفق مبدأ أقل امتياز | إدارة المحتوى | WordPress (`wordpress`) |
 | `web-development/2026-12-21-wordpress-interactivity-api-block-themes.md` | WordPress Interactivity API: بناء تفاعلات حديثة لكتل Gutenberg | إدارة المحتوى | WordPress (`wordpress`) |
+| `web-development/wordpress-performance-diagnostics.md` | تشخيص بطء WordPress من القياس إلى السبب | إدارة المحتوى | WordPress (`wordpress`) |
 | `web-development/wordpress-plugin-management.md` | إدارة إضافات WordPress بأقل تعارض ومخاطر | إدارة المحتوى | WordPress (`wordpress`) |
 | `web-development/wordpress-site-setup-structure.md` | إعداد موقع WordPress بهيكل يسهل إدارته لاحقاً | إدارة المحتوى | WordPress (`wordpress`) |
 | `artificial-intelligence/2026-12-21-ai-a2a-agent-interoperability-guide.md` | بروتوكول A2A: كيف تتواصل وكلاء الذكاء الاصطناعي وتتعاون بأمان؟ | الذكاء الاصطناعي | AI Agents (`ai-agents`) |
 | `artificial-intelligence/2026-12-21-ai-agent-control-plane-governance.md` | البنية التشغيلية لوكلاء الذكاء الاصطناعي: بناء Control Plane للحوكمة والمراقبة | الذكاء الاصطناعي | AI Agents (`ai-agents`) |
 | `artificial-intelligence/2026-12-21-ai-agents-practical-guide.md` | وكلاء الذكاء الاصطناعي AI Agents: متى تستخدمهم وكيف تضبط صلاحياتهم؟ | الذكاء الاصطناعي | AI Agents (`ai-agents`) |
 | `artificial-intelligence/2026-12-21-ai-coding-agents-safe-workflow.md` | وكلاء البرمجة بالذكاء الاصطناعي: سير عمل آمن لمراجعة الكود ودمجه | الذكاء الاصطناعي | AI Agents (`ai-agents`) |
-| `artificial-intelligence/2026-12-21-ai-prompt-injection-defense.md` | حماية وكلاء الذكاء الاصطناعي من Prompt Injection: ضوابط عملية للتطبيقات | الذكاء الاصطناعي | AI Agents (`ai-agents`) |
+| `artificial-intelligence/2026-12-21-ai-observability-monitoring.md` | مراقبة تطبيقات الذكاء الاصطناعي: تتبع الطلبات وجودة الإجابات والتكلفة | الذكاء الاصطناعي | AI Evaluation (`ai-evaluation-observability`) |
 | `artificial-intelligence/2026-12-21-ai-output-evaluation-framework.md` | كيف تختبر جودة إجابات الذكاء الاصطناعي قبل الاعتماد عليها؟ | الذكاء الاصطناعي | AI Evaluation (`ai-evaluation-observability`) |
-| `artificial-intelligence/2026-12-21-llm-model-routing-fallback-architecture.md` | توجيه طلبات النماذج اللغوية: بناء Model Router يوازن الجودة والتكلفة | الذكاء الاصطناعي | AI Evaluation (`ai-evaluation-observability`) |
 | `artificial-intelligence/2026-12-21-ai-data-privacy-governance.md` | حماية البيانات والخصوصية عند استخدام أدوات الذكاء الاصطناعي | الذكاء الاصطناعي | AI Security (`ai-security-governance`) |
+| `artificial-intelligence/2026-12-21-ai-prompt-injection-defense.md` | حماية وكلاء الذكاء الاصطناعي من Prompt Injection: ضوابط عملية للتطبيقات | الذكاء الاصطناعي | AI Security (`ai-security-governance`) |
 | `artificial-intelligence/2026-12-21-ai-red-teaming-continuous-security-testing.md` | اختبار الاختراق للذكاء الاصطناعي: بناء برنامج AI Red Teaming مستمر | الذكاء الاصطناعي | AI Security (`ai-security-governance`) |
 | `artificial-intelligence/2026-12-21-ai-workflow-automation.md` | أتمتة المهام بالذكاء الاصطناعي: بناء سير عمل عملي وآمن | الذكاء الاصطناعي | AI Automation (`ai-workflow-automation`) |
+| `artificial-intelligence/2026-12-21-llm-model-routing-fallback-architecture.md` | توجيه طلبات النماذج اللغوية: بناء Model Router يوازن الجودة والتكلفة | الذكاء الاصطناعي | LLMs (`llm-prompt-engineering`) |
+| `artificial-intelligence/2026-12-21-llm-structured-outputs-json-schema.md` | Structured Outputs في تطبيقات الذكاء الاصطناعي: ضبط المخرجات باستخدام JSON Schema | الذكاء الاصطناعي | LLMs (`llm-prompt-engineering`) |
 | `web-development/2026-12-21-model-context-protocol-developer-workflows.md` | Model Context Protocol (MCP): ربط أدوات المطورين بالمساعدات الذكية بأمان | الذكاء الاصطناعي | LLMs (`llm-prompt-engineering`) |
 | `artificial-intelligence/2026-12-21-rag-private-knowledge-assistant.md` | كيف تبني مساعد معرفة يعتمد على ملفاتك باستخدام RAG؟ | الذكاء الاصطناعي | RAG (`rag-knowledge-assistants`) |
 | `digital-marketing/2026-12-19-ga4-utm-campaign-naming-governance.md` | تنظيم UTM وقياس الحملات التسويقية في GA4 | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
@@ -191,32 +204,22 @@
 | `digital-marketing/2026-12-20-ga4-measurement-protocol-server-side-event-validation.md` | تنفيذ GA4 Measurement Protocol لإرسال الأحداث من الخادم | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/2026-12-20-ga4-reporting-identity-blended-observed-device.md` | اختيار Reporting Identity في GA4: Blended وObserved وDevice-Based | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/2026-12-20-ga4-user-id-cross-device-measurement-implementation.md` | تطبيق GA4 User-ID لربط رحلة المستخدم بين الأجهزة | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
-| `digital-marketing/2026-12-21-influencer-marketing-campaigns.md` | التسويق عبر المؤثرين وصناع المحتوى: اختيار الشريك وقياس العائد | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/2026-12-21-marketing-mix-modeling-budget-allocation.md` | Marketing Mix Modeling: قياس أثر القنوات وتوزيع ميزانية التسويق بذكاء | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
-| `digital-marketing/2026-12-21-paid-advertising-roas-guide.md` | الإعلانات المدفوعة في 2026: بناء الحملات وقياس ROAS وتقليل الهدر | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/2026-12-21-retail-media-incrementality-measurement.md` | Retail Media Networks في 2026: قياس المبيعات والأثر الإضافي للحملات | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/ga4-bigquery-export-sql-event-analysis.md` | تصدير GA4 إلى BigQuery وتحليل الأحداث باستخدام SQL | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/ga4-cross-domain-measurement-referral-attribution.md` | قياس رحلة الزائر بين نطاقات متعددة في GA4 دون تشويه مصدر الزيارة | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
+| `digital-marketing/ga4-ecommerce-events-purchase-refund-tracking.md` | قياس التجارة الإلكترونية في GA4: أحداث المنتجات والشراء والاسترداد | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/ga4-funnel-exploration-conversion-dropoff.md` | تحليل مسار التحويل في GA4 باستخدام Funnel Exploration | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/ga4-internal-traffic-filter-safe-rollout.md` | استبعاد الزيارات الداخلية في GA4 دون إفساد بيانات التحليل | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/ga4-measurement-plan-events.md` | إعداد GA4 لقياس أحداث مفيدة بدل جمع زيارات فقط | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
+| `digital-marketing/landing-page-analytics-analysis.md` | تحليل صفحات الهبوط من مصدر الزيارة إلى الإجراء | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/looker-studio-ga4-dashboard-guide.md` | إنشاء لوحة GA4 في Looker Studio لمتابعة مؤشرات الموقع | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
-| `web-development/wordpress-performance-diagnostics.md` | تشخيص بطء WordPress من القياس إلى السبب | SEO والتسويق الرقمي | Analytics (`analytics-measurement`) |
 | `digital-marketing/2026-12-14-content-calendar-for-small-business.md` | خطة محتوى لموقع شركة صغيرة: من أسئلة العملاء إلى جدول نشر | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
 | `digital-marketing/2026-12-14-content-refresh-prioritization-audit.md` | تحديث المحتوى القديم: كيف تحدد الصفحات التي تستحق المراجعة؟ | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
 | `digital-marketing/2026-12-21-ai-search-content-readiness.md` | تهيئة المحتوى للبحث المدعوم بالذكاء الاصطناعي دون مطاردة الحيل | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
 | `digital-marketing/2026-12-21-landing-page-conversion-optimization.md` | تحسين صفحات الهبوط لزيادة التحويلات: من الزيارة إلى طلب الخدمة | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
 | `digital-marketing/2026-12-21-multimodal-search-content-optimization.md` | البحث متعدد الوسائط: كيف تهيئ محتوى الصور والنص والفيديو للاكتشاف | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
 | `digital-marketing/2026-12-21-short-form-video-content-strategy.md` | استراتيجية الفيديو القصير: تحويل فكرة واحدة إلى محتوى متعدد المنصات | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
-| `digital-marketing/landing-page-analytics-analysis.md` | تحليل صفحات الهبوط من مصدر الزيارة إلى الإجراء | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
-| `web-development/2026-12-14-static-site-or-cms.md` | موقع ثابت أم نظام إدارة محتوى؟ كيف تختار التقنية المناسبة لمشروعك | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
-| `web-development/2026-12-19-http-cache-control-etag-validation.md` | ضبط HTTP Cache-Control وETag لتسريع الموقع دون عرض محتوى قديم | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
-| `web-development/choose-content-management-system.md` | اختيار نظام إدارة محتوى يناسب فريقك وميزانيتك | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
-| `web-development/cloudflare-cache-rules-practical.md` | ضبط Cloudflare Cache للمحتوى الثابت والديناميكي | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
-| `web-development/content-taxonomy-editorial-structure.md` | بناء تصنيفات ومجموعات محتوى تمنع الفوضى | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
-| `web-development/mixed-content-https-cleanup.md` | معالجة تحذير المحتوى المختلط بعد تفعيل HTTPS | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
-| `web-development/website-content-migration-without-url-loss.md` | ترحيل محتوى موقع مع الحفاظ على الروابط والبيانات | SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) |
-| `artificial-intelligence/2026-12-21-ai-observability-monitoring.md` | مراقبة تطبيقات الذكاء الاصطناعي: تتبع الطلبات وجودة الإجابات والتكلفة | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/2026-12-14-ecommerce-store-readiness.md` | قبل إنشاء متجر إلكتروني: المتطلبات التقنية والتشغيلية الأساسية | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/2026-12-19-woocommerce-webhooks-idempotency-signatures.md` | تأمين Webhooks في WooCommerce ومنع معالجة الطلب مرتين | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/2026-12-20-woocommerce-cart-fragments-mini-cart-performance.md` | تحسين WooCommerce Cart Fragments وأداء Mini Cart | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
@@ -231,7 +234,6 @@
 | `digital-marketing/checkout-optimization-checklist.md` | تقليل خطوات إتمام الطلب ومعالجة أسباب ترك السلة | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/ecommerce-launch-plan.md` | خطة إطلاق متجر إلكتروني من الكتالوج إلى أول طلب | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/ecommerce-product-catalog-structure.md` | تنظيم كتالوج المنتجات لتسهيل البحث والمقارنة | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
-| `digital-marketing/ga4-ecommerce-events-purchase-refund-tracking.md` | قياس التجارة الإلكترونية في GA4: أحداث المنتجات والشراء والاسترداد | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/google-merchant-center-product-feed-quality.md` | إعداد Product Feed لمتجر Google Merchant Center دون أخطاء بيانات | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/woocommerce-inventory-variable-products.md` | إدارة مخزون WooCommerce والمنتجات المتغيرة | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/woocommerce-order-management-refunds-workflow.md` | إدارة طلبات WooCommerce من الدفع إلى الشحن والاسترداد | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
@@ -239,17 +241,16 @@
 | `digital-marketing/woocommerce-product-page-content.md` | كتابة صفحة منتج تساعد العميل على الاختيار في WooCommerce | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/woocommerce-store-configuration.md` | إعداد WooCommerce من المنتجات إلى إعدادات المتجر | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/woocommerce-subscriptions-renewal-management.md` | إدارة اشتراكات WooCommerce والتجديدات والمدفوعات المتعثرة | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
-| `web-development/2026-12-18-rest-api-security-auth-cors-rate-limiting.md` | تأمين REST API: المصادقة والصلاحيات وCORS وحدود الطلبات | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
-| `web-development/2026-12-19-nodejs-graceful-shutdown.md` | الإيقاف الآمن لتطبيقات Node.js دون فقد الطلبات | SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) |
 | `digital-marketing/2026-12-21-account-based-marketing-b2b-abm.md` | التسويق القائم على الحسابات ABM: خطة عملية لاستهداف عملاء B2B ذوي القيمة العالية | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
 | `digital-marketing/2026-12-21-customer-retention-marketing-strategy.md` | التسويق للاحتفاظ بالعملاء: كيف تجعل العميل يعود مرة أخرى؟ | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
 | `digital-marketing/2026-12-21-digital-marketing-plan-small-business.md` | كيف تبني استراتيجية تسويق رقمي لمشروع صغير بميزانية محدودة؟ | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
 | `digital-marketing/2026-12-21-email-marketing-permission-deliverability.md` | التسويق عبر البريد الإلكتروني: بناء قائمة مشتركين وتحويلها إلى عملاء | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
 | `digital-marketing/2026-12-21-first-party-data-privacy-first-marketing.md` | بيانات الطرف الأول في التسويق الرقمي: استراتيجية عملية تحترم الخصوصية | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
+| `digital-marketing/2026-12-21-influencer-marketing-campaigns.md` | التسويق عبر المؤثرين وصناع المحتوى: اختيار الشريك وقياس العائد | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
 | `digital-marketing/2026-12-21-marketing-automation-workflows.md` | أتمتة التسويق الرقمي: بناء رحلات العميل من التسجيل إلى التحويل | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
+| `digital-marketing/2026-12-21-paid-advertising-roas-guide.md` | الإعلانات المدفوعة في 2026: بناء الحملات وقياس ROAS وتقليل الهدر | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
 | `digital-marketing/2026-12-21-whatsapp-business-marketing-consent-workflows.md` | التسويق عبر WhatsApp Business: بناء حملات مفيدة تحترم الموافقة وسياسات Meta | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
 | `web-development/planning-business-website.md` | تخطيط موقع شركة قبل كتابة أول سطر برمجي | SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) |
-| `artificial-intelligence/2026-12-21-llm-structured-outputs-json-schema.md` | Structured Outputs في تطبيقات الذكاء الاصطناعي: ضبط المخرجات باستخدام JSON Schema | SEO والتسويق الرقمي | SEO (`seo-search-visibility`) |
 | `digital-marketing/2026-12-14-blogger-custom-robots-meta-tags.md` | إعداد علامات Robots في Blogger دون منع فهرسة المقالات | SEO والتسويق الرقمي | SEO (`seo-search-visibility`) |
 | `digital-marketing/2026-12-14-blogger-seo-setup.md` | إعداد SEO لمدونة Blogger: العناوين والوصف والروابط والفهرسة | SEO والتسويق الرقمي | SEO (`seo-search-visibility`) |
 | `digital-marketing/2026-12-14-internal-linking-strategy.md` | بناء الروابط الداخلية: كيف تنظم المقالات وتوزع قيمة الصفحات | SEO والتسويق الرقمي | SEO (`seo-search-visibility`) |
@@ -268,40 +269,39 @@
 | `digital-marketing/search-console-content-performance-review.md` | تحليل أداء المقالات في Google Search Console وتحويل البيانات إلى قرارات | SEO والتسويق الرقمي | SEO (`seo-search-visibility`) |
 | `digital-marketing/search-console-property-verification.md` | إضافة موقع إلى Google Search Console والتحقق من الملكية | SEO والتسويق الرقمي | SEO (`seo-search-visibility`) |
 | `digital-marketing/technical-seo-audit-workflow.md` | مراجعة SEO تقنية تبدأ بالزحف والفهرسة لا بالتخمين | SEO والتسويق الرقمي | SEO (`seo-search-visibility`) |
-| `web-development/website-information-architecture.md` | اختيار بنية صفحات الموقع بما يخدم الزائر ومحركات البحث | SEO والتسويق الرقمي | SEO (`seo-search-visibility`) |
 
 ## أعداد التصنيفات الفرعية
 
 | القسم | التصنيف الفرعي | عدد المقالات |
 |---|---|---:|
-| البرمجة | Programming (`programming-languages`) | 10 |
+| البرمجة | Programming (`programming-languages`) | 4 |
 | البرمجة | Python (`python-development`) | 40 |
-| تطوير الويب | Backend (`backend-apis-databases`) | 3 |
-| تطوير الويب | Frontend (`frontend-development`) | 7 |
-| أدوات المطورين | Testing (`automated-testing`) | 8 |
-| أدوات المطورين | DevTools (`chrome-devtools`) | 12 |
+| تطوير الويب | Backend (`backend-apis-databases`) | 4 |
+| تطوير الويب | Frontend (`frontend-development`) | 8 |
+| أدوات المطورين | Testing (`automated-testing`) | 7 |
+| أدوات المطورين | DevTools (`chrome-devtools`) | 13 |
 | أدوات المطورين | CI/CD (`ci-cd-quality`) | 2 |
-| الأمن السيبراني | App Security (`application-api-security`) | 14 |
-| الأمن السيبراني | Authentication (`identity-authentication`) | 6 |
+| الأمن السيبراني | App Security (`application-api-security`) | 17 |
+| الأمن السيبراني | Authentication (`identity-authentication`) | 5 |
 | الأمن السيبراني | Privacy (`privacy-email-security`) | 2 |
-| البنية التحتية | Cloudflare (`cloudflare-cdn`) | 1 |
+| البنية التحتية | Cloudflare (`cloudflare-cdn`) | 2 |
 | البنية التحتية | DNS (`dns-domains`) | 6 |
-| البنية التحتية | Hosting (`hosting-deployment`) | 10 |
-| البنية التحتية | HTTPS (`https-tls`) | 4 |
-| البنية التحتية | Performance (`web-performance-reliability`) | 5 |
-| إدارة المحتوى | Blogger (`blogger`) | 1 |
-| إدارة المحتوى | Content (`content-architecture`) | 1 |
-| إدارة المحتوى | WordPress (`wordpress`) | 9 |
-| الذكاء الاصطناعي | AI Agents (`ai-agents`) | 5 |
+| البنية التحتية | Hosting (`hosting-deployment`) | 11 |
+| البنية التحتية | HTTPS (`https-tls`) | 5 |
+| البنية التحتية | Performance (`web-performance-reliability`) | 7 |
+| إدارة المحتوى | Blogger (`blogger`) | 2 |
+| إدارة المحتوى | Content (`content-architecture`) | 6 |
+| إدارة المحتوى | WordPress (`wordpress`) | 11 |
+| الذكاء الاصطناعي | AI Agents (`ai-agents`) | 4 |
 | الذكاء الاصطناعي | AI Evaluation (`ai-evaluation-observability`) | 2 |
-| الذكاء الاصطناعي | AI Security (`ai-security-governance`) | 2 |
+| الذكاء الاصطناعي | AI Security (`ai-security-governance`) | 3 |
 | الذكاء الاصطناعي | AI Automation (`ai-workflow-automation`) | 1 |
-| الذكاء الاصطناعي | LLMs (`llm-prompt-engineering`) | 1 |
+| الذكاء الاصطناعي | LLMs (`llm-prompt-engineering`) | 3 |
 | الذكاء الاصطناعي | RAG (`rag-knowledge-assistants`) | 1 |
-| SEO والتسويق الرقمي | Analytics (`analytics-measurement`) | 23 |
-| SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) | 14 |
-| SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) | 25 |
-| SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) | 8 |
-| SEO والتسويق الرقمي | SEO (`seo-search-visibility`) | 20 |
+| SEO والتسويق الرقمي | Analytics (`analytics-measurement`) | 22 |
+| SEO والتسويق الرقمي | Content Strategy (`content-internal-linking`) | 6 |
+| SEO والتسويق الرقمي | E-commerce (`ecommerce-woocommerce`) | 21 |
+| SEO والتسويق الرقمي | Marketing (`marketing-strategy-campaigns`) | 10 |
+| SEO والتسويق الرقمي | SEO (`seo-search-visibility`) | 18 |
 
-> تُعرض هذه الخريطة للمراجعة الصريحة قبل دمج PR #343. يمكن تعديل أي إسناد محدد قبل الدمج؛ لا يُنفّذ الدمج تلقائياً.
+> هذه الخريطة هي مرجع المراجعة الصريحة قبل دمج PR #343. أي تعديل على إسناد مقال يُنفّذ على الفرع ويُعاد توليد الخريطة قبل الدمج.
