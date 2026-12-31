@@ -33,7 +33,7 @@ weight: 40
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 import sqlite3
 def initialize(path="tasks.db"):
     with sqlite3.connect(path) as db:
@@ -42,7 +42,7 @@ def initialize(path="tasks.db"):
             title TEXT NOT NULL CHECK(length(trim(title)) > 0),
             completed INTEGER NOT NULL DEFAULT 0 CHECK(completed IN (0, 1))
         )""")
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
