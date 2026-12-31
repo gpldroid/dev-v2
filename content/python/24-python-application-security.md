@@ -7,7 +7,7 @@ url: "/python/24-python-application-security/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "الأمان من التصميم"]
+tags: ["Python","برمجة متقدمة","الأمان من التصميم"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 24
 ---
