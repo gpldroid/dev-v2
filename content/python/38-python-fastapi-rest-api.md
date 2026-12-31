@@ -33,7 +33,7 @@ Router يربط المسار بالعملية. Pydantic model يتحقق من ا
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 app = FastAPI(title="Tasks API")
@@ -44,7 +44,7 @@ def create_task(task: TaskIn):
     task_id = len(tasks) + 1
     tasks[task_id] = {"id": task_id, "title": task.title}
     return tasks[task_id]
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
