@@ -33,12 +33,12 @@ Strategy تبدل خوارزمية، وFactory تعزل قرار الإنشاء�
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 def regular(price): return price
 def member(price): return price * 0.9
 strategies = {"regular": regular, "member": member}
 print(strategies["member"](100))
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
