@@ -7,7 +7,7 @@ url: "/python/17-python-asyncio/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "التزامن التعاوني لمهام I/O"]
+tags: ["Python","برمجة متقدمة","التزامن التعاوني لمهام I/O"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 17
 ---
