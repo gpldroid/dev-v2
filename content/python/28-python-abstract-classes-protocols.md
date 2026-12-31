@@ -33,7 +33,7 @@ ABC يفرض التنفيذ عبر الوراثة ويمكنه توفير سلو
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 from typing import Protocol
 class Store(Protocol):
     def save(self, key: str, value: str) -> None: ...
@@ -42,7 +42,7 @@ class DictStore:
     def save(self, key, value): self.data[key] = value
 def persist(store: Store): store.save("theme", "dark")
 persist(DictStore())
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
