@@ -33,7 +33,7 @@ weight: 26
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 from typing import Protocol
 class Store(Protocol):
     def save(self, item: dict) -> None: ...
@@ -45,7 +45,7 @@ def issue(item, store: Store):
     store.save(item)
 s = MemoryStore(); issue({"total": 10}, s)
 print(len(s.items))
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
