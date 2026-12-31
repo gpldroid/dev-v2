@@ -50,7 +50,7 @@ disableKinds = ["taxonomy", "term"]
   ordered = false
 
 [outputs]
-  home = ["HTML", "SearchIndex"]
+  home = ["HTML", "RSS", "SearchIndex"]
 
 [outputFormats.SearchIndex]
   mediaType = "application/json"
