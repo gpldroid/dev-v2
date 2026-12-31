@@ -211,7 +211,22 @@ jobs:
             22-python-cli-argparse \
             23-python-packaging-pypi \
             24-python-application-security \
-            25-python-integrated-project; do
+            25-python-integrated-project \
+            26-python-solid-principles \
+            27-python-design-patterns \
+            28-python-abstract-classes-protocols \
+            29-python-properties-descriptors \
+            30-python-metaclasses \
+            31-python-pytest \
+            32-python-mocking \
+            33-python-test-driven-development \
+            34-python-memory-management \
+            35-python-regular-expressions \
+            36-python-datetime-timezones \
+            37-python-http-requests \
+            38-python-fastapi-rest-api \
+            39-python-api-authentication-authorization \
+            40-python-fastapi-integrated-project; do
             test -s "public/python/$page/index.html"
             grep -Fq "Python" "public/python/$page/index.html"
           done
@@ -220,7 +235,7 @@ jobs:
           import re
           from pathlib import Path
           lessons = [p for p in Path("content/python").glob("*.md") if p.name != "_index.md"]
-          assert len(lessons) == 25, f"Expected 25 Python lessons, found {len(lessons)}"
+          assert len(lessons) == 40, f"Expected 40 Python lessons, found {len(lessons)}"
           for lesson in lessons:
               source = lesson.read_text(encoding="utf-8")
               blocks = re.findall(r'\x60\x60\x60python\s*\n(.*?)\x60\x60\x60', source, flags=re.S)
