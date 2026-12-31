@@ -11,7 +11,7 @@
       <section class="topics-group" aria-labelledby="topic-group-{{ urlize .title }}">
         <header class="topics-group-heading">
           <i class="fa-solid {{ .icon }}" style="--topic-accent: {{ .color }}" aria-hidden="true"></i>
-          <div><h2 id="topic-group-{{ urlize .title }}">{{ .title }}</h2><p>{{ .description }}</p></div>
+          <div><h2 id="topic-group-{{ urlize .title }}"><a href="{{ .url | relURL }}">{{ .title }}</a></h2><p>{{ .description }}</p></div>
         </header>
         <div class="topics-children">
           {{ range .categories }}
