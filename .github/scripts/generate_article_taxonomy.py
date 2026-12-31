@@ -6,6 +6,7 @@ import argparse
 import ast
 import json
 import re
+import shutil
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -85,6 +86,8 @@ def slugify_tag(tag: str) -> str:
 
 def write_legacy_tag_redirects(tag_targets: dict[str, tuple[str, str]], root: Path) -> None:
     output_root = root / "static" / "tags"
+    if output_root.exists():
+        shutil.rmtree(output_root)
     output_root.mkdir(parents=True, exist_ok=True)
     for slug, (parent, child) in tag_targets.items():
         if not slug:
