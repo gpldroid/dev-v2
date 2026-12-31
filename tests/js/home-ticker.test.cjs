@@ -214,15 +214,16 @@ test("article ticker uses the canonical blog section and resolves article pages 
   assert.ok(dispatch.includes('eq $section "blog"'));
 });
 
-test("global footer category navigation is inserted above footer and has no numeric counts", () => {
+test("global footer contains the complete hierarchical seven-parent taxonomy", () => {
   const base = read("layouts/_default/baseof.html");
-  const categories = read("layouts/partials/category-cloud.html");
+  const footer = read("layouts/partials/footer.html");
   const css = read("assets/css/style.css");
-  assert.ok(base.indexOf('partial "category-cloud.html"') < base.indexOf('partial "footer.html"'));
-  assert.ok(categories.includes("site.Data.taxonomy.parents"));
-  assert.ok(categories.includes('class="cloud-tag"'));
-  assert.doesNotMatch(categories, /\.Count|category-count|جميع المقالات/);
-  assert.ok(css.includes(".global-category-cloud .cloud-tag") && css.includes("color:#fff!important"));
+  assert.ok(base.indexOf('partial "footer.html"') > base.indexOf('<main id="main">'));
+  assert.doesNotMatch(base, /category-cloud\.html/);
+  assert.ok(footer.includes('class="footer-taxonomy"'));
+  assert.ok(footer.includes("site.Data.taxonomy.parents"));
+  assert.ok(footer.includes("range $parent.children"));
+  assert.ok(css.includes(".footer-taxonomy-groups"));
 });
 
 test("cookie settings control uses a text label instead of a gear icon", () => {
