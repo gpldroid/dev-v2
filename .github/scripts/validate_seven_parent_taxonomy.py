@@ -111,6 +111,11 @@ def main() -> int:
     if len(parent_slugs) != 7 or len(child_slugs) != 29:
         raise SystemExit(f"Expected 7 parents and 29 children; found {len(parent_slugs)} parents and {len(child_slugs)} children.")
 
+    child_counts = payload.get("counts", {}).get("children", {})
+    empty_children = sorted(child for child in child_slugs if child_counts.get(child, 0) < 1)
+    if empty_children:
+        raise SystemExit(f"Empty child categories are not allowed: {empty_children}")
+
     sitemap = PUBLIC / "sitemap.xml"
     try:
         root = ET.parse(sitemap).getroot()
