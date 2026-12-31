@@ -33,14 +33,14 @@ date يمثل يوماً، وtime وقتاً، وdatetime يجمع التاري�
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 local = datetime(2026, 12, 31, 9, 30, tzinfo=ZoneInfo("Africa/Casablanca"))
 stored = local.astimezone(timezone.utc)
 print(local.isoformat())
 print(stored.isoformat())
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
