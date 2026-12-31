@@ -81,8 +81,13 @@ def main() -> int:
 
     if not (PUBLIC / "topics" / "index.html").is_file():
         raise SystemExit("Missing /topics/ taxonomy directory.")
-    if (PUBLIC / "categories" / "index.html").exists() or (PUBLIC / "tags" / "index.html").exists():
-        raise SystemExit("Legacy categories/tags archives are still being generated.")
+    for legacy in ("categories", "tags"):
+        redirect = PUBLIC / legacy / "index.html"
+        if not redirect.is_file():
+            raise SystemExit(f"Missing legacy {legacy} redirect to the new taxonomy directory.")
+        html = redirect.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' not in html or "/topics/" not in html:
+            raise SystemExit(f"Legacy /{legacy}/ is not a redirect to /topics/.")
 
     print(f"Validated {len(article_files)} unchanged editorial article files.")
     print(f"Validated exactly 7 parent categories and {len(child_slugs)} child categories.")
