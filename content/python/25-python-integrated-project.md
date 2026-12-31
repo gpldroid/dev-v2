@@ -7,7 +7,7 @@ url: "/python/25-python-integrated-project/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "تطبيق إدارة مهام متكامل"]
+tags: ["Python","برمجة متقدمة","تطبيق إدارة مهام متكامل"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 25
 ---
