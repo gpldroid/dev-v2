@@ -5,6 +5,27 @@
       <p><span class="footer-tagline">حلول الويب والاستضافة وتحسين محركات البحث —</span> <span class="footer-copyright">© <span id="year"></span> <a href="{{ "/" | relURL }}" aria-label="الانتقال إلى الصفحة الرئيسية">عماد لمراني</a></span></p>
       <p class="footer-links"><a href="{{ "/about.html" | relURL }}">من نحن</a> · <a href="{{ "/privacy.html" | relURL }}">الخصوصية</a> · <a href="{{ "/terms.html" | relURL }}">شروط الاستخدام</a> · <a href="{{ "/sitemap.html" | relURL }}">خريطة الموقع</a></p>
     </div>
+    <nav class="footer-taxonomy" aria-label="الأقسام والتصنيفات">
+      <h2>الأقسام</h2>
+      <div class="footer-taxonomy-groups">
+        {{ range site.Data.taxonomy.parents }}
+          {{ $parent := . }}
+          <section class="footer-taxonomy-group">
+            {{ with site.GetPage (printf "/topics/%s" $parent.slug) }}
+              <h3><a href="{{ .RelPermalink }}">{{ $parent.name }}</a></h3>
+            {{ end }}
+            <ul>
+              {{ range $parent.children }}
+                {{ $child := . }}
+                {{ with site.GetPage (printf "/topics/%s/%s" $parent.slug $child.slug) }}
+                  <li><a href="{{ .RelPermalink }}">{{ $child.name }}</a></li>
+                {{ end }}
+              {{ end }}
+            </ul>
+          </section>
+        {{ end }}
+      </div>
+    </nav>
     {{ partial "social-links.html" . }}
   </div>
 </footer>
