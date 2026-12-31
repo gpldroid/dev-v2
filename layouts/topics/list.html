@@ -1,0 +1,42 @@
+{{ define "main" }}
+<section class="container section topics-directory">
+  <header class="section-head">
+    <span class="kicker">مكتبة المعرفة</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="archive-lead">{{ . }}</p>{{ end }}
+    <p class="topics-intro">التصنيف الرئيسي يحدد المجال الواسع، والتصنيف الفرعي يحدد موضوعاً أدق داخله. أما الوسوم فتربط مقالات من أقسام مختلفة عندما تتناول مفهوماً أو أداة مشتركة.</p>
+  </header>
+  <div class="topics-groups">
+    {{ range .Params.groups }}
+      <section class="topics-group" aria-labelledby="topic-group-{{ urlize .title }}">
+        <header class="topics-group-heading">
+          <i class="fa-solid {{ .icon }}" style="--topic-accent: {{ .color }}" aria-hidden="true"></i>
+          <div><h2 id="topic-group-{{ urlize .title }}">{{ .title }}</h2><p>{{ .description }}</p></div>
+        </header>
+        <div class="topics-children">
+          {{ range .categories }}
+            {{ $name := . }}
+            {{ with site.GetPage (printf "/categories/%s" (urlize $name)) }}
+              <a class="topics-child" href="{{ .RelPermalink }}">
+                <span>{{ $name }}</span>
+                <span class="topics-child-count">{{ len .Pages }} موضوع</span>
+              </a>
+            {{ else }}
+              <span class="topics-child topics-child-pending">{{ $name }}</span>
+            {{ end }}
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </div>
+  <section class="topics-tags" aria-labelledby="topics-tags-title">
+    <header><span class="kicker">روابط أفقية</span><h2 id="topics-tags-title">استكشف الوسوم</h2><p>الوسوم ليست مستويات داخل التصنيف؛ إنها كلمات مفتاحية تجمع محتوى متشابهاً عبر الأقسام المختلفة.</p></header>
+    <div class="topics-tag-cloud">
+      {{ range first 36 (sort site.Taxonomies.tags.Alphabetical "Count" "desc") }}
+        <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+      {{ end }}
+    </div>
+    <a class="topics-all-tags" href="{{ "/tags/" | relURL }}">عرض جميع الوسوم</a>
+  </section>
+</section>
+{{ end }}
