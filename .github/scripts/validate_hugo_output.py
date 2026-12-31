@@ -351,7 +351,7 @@ if error_page_path.is_file():
     if 'dir="rtl"' not in error_html or 'lang="ar-MA"' not in error_html:
         fail("404.html: expected Arabic RTL document language")
 
-# Legacy category/tag paths are redirect aliases; the canonical archives live under /topics/.
+# Legacy category/tag paths redirect to the new canonical taxonomy directory.
 for legacy in ("categories", "tags"):
     redirect_page = PUBLIC / legacy / "index.html"
     if not redirect_page.is_file():
@@ -380,7 +380,7 @@ for alias_page in legacy_category_pages:
     if not target_file.is_file():
         fail(f"{alias_page.relative_to(PUBLIC)}: redirect target does not exist")
 
-# Every new parent and child taxonomy page is canonical, indexable and in the sitemap.
+# All seven parent pages and their child archives are canonical and indexable.
 topic_sources = sorted((ROOT / "content" / "topics").rglob("_index.md"))
 for topic_source in topic_sources:
     relative = topic_source.relative_to(ROOT / "content" / "topics")
@@ -613,7 +613,6 @@ for article_path in generated_articles:
         for toc_id in toc_ids:
             if toc_id not in heading_ids:
                 fail(f"{article_path.name}: TOC link target #{toc_id} does not match a heading ID")
-
     if "related-title" in article_html:
         sections = re.findall(
             r'<section\b[^>]*class="[^"]*article-discovery[^"]*"[^>]*>(.*?)</section>',
