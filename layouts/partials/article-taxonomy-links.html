@@ -1,0 +1,9 @@
+{{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+{{ if $assignment }}
+  {{ $parent := site.GetPage (printf "/topics/%s" $assignment.parent) }}
+  {{ $child := site.GetPage (printf "/topics/%s/%s" $assignment.parent $assignment.child) }}
+  <nav class="post-categories" aria-label="تصنيف المقال">
+    {{ with $parent }}<a class="category-tag" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    {{ with $child }}<a class="category-tag" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+  </nav>
+{{ end }}
