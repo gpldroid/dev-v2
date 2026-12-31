@@ -26,6 +26,13 @@ weight: 18
 
 عندما تعدل خيوط عدة بيانات مشتركة قد يحدث Race Condition. استخدم Lock لحماية الجزء الحرج واجعل نطاق القفل صغيراً. استخدم Event لإبلاغ الخيوط بالتوقف، وانتبه إلى Deadlock والخيوط التي لا تنتهي.
 
+
+| الجانب | الاستخدام | ما ينبغي الانتباه إليه |
+|---|---|---|
+| المفهوم الأساسي | تطبيق الفكرة في وحدة مستقلة | وضوح المسؤولية |
+| حدود الاستخدام | اختيار الأداة وفق طبيعة المهمة | لا تفترض أنها الحل لكل حالة |
+| التحقق | اختبار النجاح والفشل | راقب الأثر على بقية التطبيق |
+
 ## 4. تطبيق عملي خطوة بخطوة
 
 ابدأ بالمثال التالي في ملف مستقل وشغله باستخدام إصدار Python مناسب. لاحظ أن المثال يركز على الفكرة الأساسية؛ في مشروع أكبر انقل الإعدادات والتعامل مع الأخطاء إلى وحدات منفصلة.
@@ -50,5 +57,9 @@ with ThreadPoolExecutor(max_workers=3) as pool:
 ## 6. الخلاصة والمراجع
 
 راجع [threading](https://docs.python.org/3/library/threading.html) و[concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html). قارن مع [asyncio](/python/17-python-asyncio/) و[Multiprocessing](/python/19-python-multiprocessing/).
+
+
+
+لربط هذا الموضوع ببقية المسار، راجع [الدوال والوحدات](/python/06-python-functions-modules/)، و[الملفات وJSON والاستثناءات](/python/07-python-files-json-errors/)، و[البرمجة كائنية التوجه](/python/08-python-oop/).
 
 <!-- article-quality: no-educational-image-needed — الأمثلة البرمجية والشرح الإجرائي يقدمان القيمة التعليمية دون صورة زخرفية. -->
