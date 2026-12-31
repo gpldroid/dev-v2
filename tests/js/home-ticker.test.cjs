@@ -91,42 +91,39 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
   assert.match(config, /SearchIndex/);
   assert.doesNotMatch(config, /keyword\s*=\s*"keywords"/);
   assert.ok(index.includes("site.RegularPages"));
-  assert.ok(index.includes("site.Taxonomies"));
-  assert.ok(index.includes(".Params.tags"));
-  assert.ok(index.includes(".Params.keywords"));
+  assert.ok(index.includes("site.Data.article_taxonomy"));
+  assert.ok(index.includes(".keywords"));
+  assert.doesNotMatch(index, /site\.Taxonomies|Params\.tags|Params\.categories/);
 });
 
-test("homepage popular sidebar is oldest-first and category picks reuse standard responsive article cards", () => {
+test("homepage sidebar and category grid use the seven-parent editorial taxonomy", () => {
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
+  const taxonomy = read("data/taxonomy.yml");
   assert.match(home, /range first 4 \(sort \$popularArticles "Date" "asc"\)/);
   assert.match(home, /home-category-grid home-featured-grid homepage-article-grid/);
-  assert.match(home, /\$blogCategoryPages := where \$category\.Page\.Pages "Type" "blog"/);
-  assert.match(home, /first 1 \$blogCategoryPages\.ByDate\.Reverse/);
+  assert.match(home, /range site\.Data\.taxonomy\.parents/);
+  assert.match(home, /range \$parent\.children/);
+  assert.match(home, /class="topics-child"/);
   assert.match(home, /class="discovery-card is-hidden"/);
   assert.doesNotMatch(home, /<span>بحث<\/span>/);
   assert.doesNotMatch(home, /الإنتاجية/);
+  assert.equal((taxonomy.match(/^  - name:/gm) || []).length, 7);
   const header = read("layouts/partials/header.html");
-  for (const category of ["تطوير الويب", "الذكاء الاصطناعي", "التسويق الرقمي", "الإنتاجية"]) {
-    assert.ok(header.includes(category), "missing navigation category " + category);
-  }
-  assert.match(home, /partial "article-card\.html" \./);
+  assert.match(header, /range site\.Data\.taxonomy\.parents/);
+  assert.match(home, /partial "article-card\.html" \$article/);
   assert.doesNotMatch(home, /home-mosaic-item|home-mosaic-category/);
-  assert.match(css, /\.home-category-grid\.home-featured-grid\.homepage-article-grid\s*\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:560px\)/);
 });
 
-test("homepage load more reveals the next batch without forcing a page scroll", () => {
-  const app = read("assets/js/app.js");
+test("homepage exposes all seven parent categories and their child links", () => {
   const home = read("layouts/home.html");
-  const css = read("assets/css/home.css");
-  assert.match(home, /class="discovery-load-more"/);
-  assert.match(app, /card\.replaceWith\(template\.content\.cloneNode\(true\)\)/);
-  assert.doesNotMatch(app, /scrollIntoView/);
-  assert.match(home, /\$categoryArticleCount := 0/);
-  assert.match(home, /if lt \$categoryArticleCount 4/);
-  assert.match(home, /if gt \$categoryArticleCount 4/);
-  assert.match(css, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
+  const taxonomy = read("data/taxonomy.yml");
+  assert.match(home, /range site\.Data\.taxonomy\.parents/);
+  assert.match(home, /range \$parent\.children/);
+  assert.match(home, /site\.GetPage \(printf "\/topics\/%s\/%s"/);
+  assert.equal((taxonomy.match(/^  - name:/gm) || []).length, 7);
+  assert.match(taxonomy, /children:/);
 });
 
 test("gold filled buttons use white text in homepage and global styles", () => {
@@ -175,7 +172,8 @@ test("video library uses a responsive grid and only lists videos from the manife
   assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 980px\)/);
   assert.match(css, /@media \(max-width: 640px\)/);
-  assert.match(base, /partial "category-cloud\.html"/);
+  assert.match(base, /partial "footer\.html"/);
+  assert.doesNotMatch(base, /category-cloud\.html/);
 });
 
 test("navigation category and service dropdowns are vertically scrollable", () => {
@@ -217,15 +215,16 @@ test("article ticker uses the canonical blog section and resolves article pages 
   assert.ok(dispatch.includes('eq $section "blog"'));
 });
 
-test("global footer category navigation is inserted above footer and has no numeric counts", () => {
+test("global footer contains the complete hierarchical seven-parent taxonomy", () => {
   const base = read("layouts/_default/baseof.html");
-  const categories = read("layouts/partials/category-cloud.html");
+  const footer = read("layouts/partials/footer.html");
   const css = read("assets/css/style.css");
-  assert.ok(base.indexOf('partial "category-cloud.html"') < base.indexOf('partial "footer.html"'));
-  assert.ok(categories.includes("site.Taxonomies.categories.Alphabetical"));
-  assert.ok(categories.includes('class="cloud-tag"'));
-  assert.doesNotMatch(categories, /\.Count|category-count|جميع المقالات/);
-  assert.ok(css.includes(".global-category-cloud .cloud-tag") && css.includes("color:#fff!important"));
+  assert.ok(base.indexOf('partial "footer.html"') > base.indexOf('<main id="main">'));
+  assert.doesNotMatch(base, /category-cloud\.html/);
+  assert.ok(footer.includes('class="footer-taxonomy"'));
+  assert.ok(footer.includes("site.Data.taxonomy.parents"));
+  assert.ok(footer.includes("range $parent.children"));
+  assert.ok(css.includes(".footer-taxonomy-groups"));
 });
 
 test("cookie settings control uses a text label instead of a gear icon", () => {

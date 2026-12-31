@@ -5,6 +5,7 @@ title = "Larache Web Dev"
 mainSections = ["web-development", "artificial-intelligence", "digital-marketing", "productivity", "python"]
 canonifyURLs = false
 relativeURLs = false
+disableKinds = ["taxonomy", "term"]
 
 [taxonomies]
   category = "categories"

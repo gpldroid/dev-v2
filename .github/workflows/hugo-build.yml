@@ -117,6 +117,9 @@ jobs:
           grep -Fq "pdf.worker.mjs" assets/js/book-reader.js
           grep -Fq "standardFontDataUrl" assets/js/book-reader.js
           grep -Fq "cMapUrl" assets/js/book-reader.js
+      - name: Generate title-based editorial taxonomy without modifying article files
+        run: python3 .github/scripts/generate_article_taxonomy.py
+
       - name: Build site
         run: hugo --gc --minify --destination public
 
@@ -180,7 +183,7 @@ jobs:
           grep -Fq "قراءة الكتاب" public/books/index.html
 
       - name: Validate article taxonomy archives and legacy aliases
-        run: python3 .github/scripts/validate_article_taxonomy.py --public-dir public
+        run: python3 .github/scripts/validate_seven_parent_taxonomy.py
 
       - name: Verify Python learning series publication
         run: |

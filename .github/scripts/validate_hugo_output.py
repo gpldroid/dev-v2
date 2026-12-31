@@ -266,21 +266,23 @@ for article in published_markdown_articles:
 
 # Python is a first-class learning archive: every lesson must be visible,
 # indexable, and use their own generated social/Article image metadata.
-# Homepage category discovery must opt in to the shared progressive-reveal controller.
+# The homepage exposes exactly seven parent-category cards and links.
 homepage_path = PUBLIC / "index.html"
 if not homepage_path.is_file():
     fail("index.html: homepage output is missing")
 else:
     homepage_html = homepage_path.read_text(encoding="utf-8")
     category_section = re.search(
-        r'<section\b(?=[^>]*class="[^"]*\bhome-category-grid-section\b")(?=[^>]*data-discovery-section)[^>]*>(.*?)</section>',
+        r'<section\b(?=[^>]*class="[^"]*\bhome-category-grid-section\b")[^>]*>(.*?)</section>',
         homepage_html,
         re.S,
     )
     if not category_section:
-        fail("index.html: category discovery section must opt in to progressive reveal")
-    elif not re.search(r'<button\b(?=[^>]*class="[^"]*\bdiscovery-load-more\b")[^>]*>', category_section.group(1)):
-        fail("index.html: category discovery load-more button is missing")
+        fail("index.html: seven-parent category section is missing")
+    else:
+        parent_links = re.findall(r'href="/topics/([^/]+)/"', category_section.group(1))
+        if len(set(parent_links)) != 7:
+            fail(f"index.html: expected exactly seven parent category links, found {len(set(parent_links))}")
 
 python_lessons = sorted((ROOT / "content" / "python").glob("*.md"))
 python_lessons = [path for path in python_lessons if path.name != "_index.md"]
@@ -349,49 +351,74 @@ if error_page_path.is_file():
     if 'dir="rtl"' not in error_html or 'lang="ar-MA"' not in error_html:
         fail("404.html: expected Arabic RTL document language")
 
-# Validate native Hugo category routes and their navigation links.
-categories_root = PUBLIC / "categories" / "index.html"
-category_term_pages = sorted((PUBLIC / "categories").glob("*/index.html")) if (PUBLIC / "categories").is_dir() else []
-if not categories_root.is_file():
-    fail("categories/index.html: native Hugo category index page is missing")
-else:
-    expected_urls.add(f"{BASE}/categories/")
-    category_index_html = categories_root.read_text(encoding="utf-8")
-    if not re.search(r'<a\b[^>]*class="[^"]*\btaxonomy-card\b', category_index_html):
-        fail("categories/index.html: category index contains no category links")
-if not category_term_pages:
-    fail("categories/: no generated category term pages were found")
-for term_page in category_term_pages:
-    term_html = term_page.read_text(encoding="utf-8")
-    if re.search(r'<meta\b[^>]*http-equiv=["\']refresh["\']', term_html, re.I):
-        redirect = re.search(r"url\s*=\s*([^;\s\"'<>]+)", term_html, re.I)
-        if not redirect:
-            fail(f"{term_page.relative_to(PUBLIC)}: legacy category redirect has no destination")
-            continue
-        destination = html.unescape(redirect.group(1))
-        destination_path = unquote(urlsplit(destination).path).lstrip("/")
-        destination_file = PUBLIC / destination_path
-        if destination_path.endswith("/") or not destination_file.suffix:
-            destination_file = destination_file / "index.html"
-        if not destination_file.is_file():
-            fail(f"{term_page.relative_to(PUBLIC)}: legacy category redirect target is missing: {destination}")
+# Legacy category/tag paths redirect to the new canonical taxonomy directory.
+for legacy in ("categories", "tags"):
+    redirect_page = PUBLIC / legacy / "index.html"
+    if not redirect_page.is_file():
+        fail(f"{legacy}/index.html: legacy directory redirect is missing")
         continue
-    term_parser = OutputParser()
-    term_parser.feed(term_html)
-    term_parser.close()
-    if len(term_parser.canonicals) != 1 or not term_parser.canonicals[0].startswith(f"{BASE}/categories/"):
-        fail(f"{term_page.relative_to(PUBLIC)}: category canonical URL is incorrect")
-    else:
-        if "noindex" not in term_parser.robots.lower():
-            expected_urls.add(term_parser.canonicals[0])
-    if term_parser.h1 != 1 or term_parser.h2 < 1:
-        fail(f"{term_page.relative_to(PUBLIC)}: category page must contain one H1 and at least one H2")
-    if not term_parser.has_blog_article_grid:
-        fail(f"{term_page.relative_to(PUBLIC)}: category page is missing its article grid")
-    if term_parser.article_card_count <= 1 and "noindex" not in term_parser.robots.lower():
-        fail(f"{term_page.relative_to(PUBLIC)}: thin category archive must use noindex, follow")
-    if term_parser.article_card_count > 1 and "noindex" in term_parser.robots.lower():
-        fail(f"{term_page.relative_to(PUBLIC)}: category archive with more than one article should remain indexable")
+    redirect_html = redirect_page.read_text(encoding="utf-8")
+    if 'http-equiv="refresh"' not in redirect_html or "/topics/" not in redirect_html:
+        fail(f"{legacy}/index.html: legacy directory must redirect to /topics/")
+
+legacy_category_pages = sorted((PUBLIC / "categories").glob("*/index.html")) if (PUBLIC / "categories").is_dir() else []
+if not legacy_category_pages:
+    fail("categories/: no preserved legacy category aliases were generated")
+for alias_page in legacy_category_pages:
+    alias_html = alias_page.read_text(encoding="utf-8")
+    if not re.search(r'<meta\b[^>]*http-equiv=["\']refresh["\']', alias_html, re.I):
+        fail(f"{alias_page.relative_to(PUBLIC)}: old category path is not a redirect alias")
+        continue
+    destination = re.search(r"url\s*=\s*([^;\s\"'<>]+)", alias_html, re.I)
+    if not destination:
+        fail(f"{alias_page.relative_to(PUBLIC)}: redirect destination is missing")
+        continue
+    target_path = unquote(urlsplit(html.unescape(destination.group(1))).path).lstrip("/")
+    target_file = PUBLIC / target_path
+    if target_path.endswith("/") or not target_file.suffix:
+        target_file = target_file / "index.html"
+    if not target_file.is_file():
+        fail(f"{alias_page.relative_to(PUBLIC)}: redirect target does not exist")
+
+legacy_tag_pages = sorted((PUBLIC / "tags").glob("*/index.html")) if (PUBLIC / "tags").is_dir() else []
+if not legacy_tag_pages:
+    fail("tags/: no individual legacy tag redirects were generated")
+for alias_page in legacy_tag_pages:
+    alias_html = alias_page.read_text(encoding="utf-8")
+    if not re.search(r'<meta\b[^>]*http-equiv=["\']refresh["\']', alias_html, re.I):
+        fail(f"{alias_page.relative_to(PUBLIC)}: old tag path is not a redirect alias")
+        continue
+    destination = re.search(r"url\s*=\s*([^;\s\"'<>]+)", alias_html, re.I)
+    if not destination:
+        fail(f"{alias_page.relative_to(PUBLIC)}: tag redirect destination is missing")
+        continue
+    target_path = unquote(urlsplit(html.unescape(destination.group(1))).path).lstrip("/")
+    target_file = PUBLIC / target_path
+    if target_path.endswith("/") or not target_file.suffix:
+        target_file = target_file / "index.html"
+    if not target_file.is_file():
+        fail(f"{alias_page.relative_to(PUBLIC)}: tag redirect target does not exist")
+
+# All seven parent pages and their child archives are canonical and indexable.
+topic_sources = sorted((ROOT / "content" / "topics").rglob("_index.md"))
+for topic_source in topic_sources:
+    relative = topic_source.relative_to(ROOT / "content" / "topics")
+    route = "/topics/" if relative == Path("_index.md") else f"/topics/{relative.parent.as_posix().strip('/')}/"
+    output = generated_route_path(route)
+    if not output.is_file():
+        fail(f"missing generated taxonomy page: {route}")
+        continue
+    parser = OutputParser()
+    parser.feed(output.read_text(encoding="utf-8"))
+    parser.close()
+    expected = BASE + route
+    if parser.canonicals != [expected]:
+        fail(f"{route}: taxonomy canonical mismatch; expected {expected}")
+    if parser.h1 != 1 or parser.h2 < 1:
+        fail(f"{route}: taxonomy page must contain one H1 and at least one H2")
+    if "noindex" in parser.robots.lower():
+        fail(f"{route}: taxonomy page must be indexable")
+    expected_urls.add(expected)
 
 # Include canonical section landing pages in the expected sitemap inventory.
 for section in ARTICLE_SECTIONS:
@@ -442,23 +469,6 @@ else:
         fail(f"videos/index.html: cannot validate the video manifest ({exc})")
     expected_urls.add(expected_videos)
 
-# Hugo's configured tag taxonomy is intentionally published. Include its
-# generated term pages in the canonical sitemap inventory rather than treating
-# every tag URL as an unexpected route.
-tags_root = PUBLIC / "tags"
-if tags_root.is_dir():
-    for tag_page in sorted(tags_root.rglob("index.html")):
-        relative_tag = tag_page.parent.relative_to(PUBLIC).as_posix()
-        tag_url = f"{BASE}/" if relative_tag == "." else f"{BASE}/{quote(relative_tag, safe='/')}/"
-        tag_html = tag_page.read_text(encoding="utf-8")
-        tag_parser = OutputParser()
-        tag_parser.feed(tag_html)
-        tag_parser.close()
-        if tag_parser.canonicals == [tag_url]:
-            expected_urls.add(tag_url)
-        else:
-            fail(f"{relative_tag}/index.html: tag canonical URL mismatch; expected {tag_url}")
-
 # Validate the editorial homepage category cloud and article discovery sections.
 homepage_path = PUBLIC / "index.html"
 if homepage_path.is_file():
@@ -468,14 +478,16 @@ if homepage_path.is_file():
     if not desktop_nav_match or not mobile_nav_match:
         fail("homepage is missing desktop or mobile navigation")
     else:
-        # All editorial sections are available from the consolidated category menu.
-        NAV_SECTIONS = ARTICLE_SECTIONS
-        for section in NAV_SECTIONS:
-            route = f'href="/{section}/"'
+        taxonomy_source = (ROOT / "data" / "taxonomy.yml").read_text(encoding="utf-8")
+        parent_slugs = re.findall(r'^    slug: "([^"]+)"$', taxonomy_source, re.M)
+        if len(parent_slugs) != 7:
+            fail(f"taxonomy.yml must define exactly seven parents; found {len(parent_slugs)}")
+        for slug in parent_slugs:
+            route = f'href="/topics/{slug}/"'
             if route not in desktop_nav_match.group(1):
-                fail(f"desktop navigation is missing section link /{section}/")
+                fail(f"desktop navigation is missing parent category /topics/{slug}/")
             if route not in mobile_nav_match.group(1):
-                fail(f"mobile navigation is missing section link /{section}/")
+                fail(f"mobile navigation is missing parent category /topics/{slug}/")
     # Scope discovery-card counts to the chronological grid. The sidebar also
     # intentionally renders four article-card components under "مواضيع مميزة".
     grid_match = re.search(
@@ -628,28 +640,21 @@ for article_path in generated_articles:
         for toc_id in toc_ids:
             if toc_id not in heading_ids:
                 fail(f"{article_path.name}: TOC link target #{toc_id} does not match a heading ID")
-    if "recommended-title" in article_html and "related-title" in article_html:
+    if "related-title" in article_html:
         sections = re.findall(
             r'<section\b[^>]*class="[^"]*article-discovery[^"]*"[^>]*>(.*?)</section>',
             article_html,
             re.DOTALL,
         )
-        if len(sections) != 2:
-            fail(f"{article_path.name}: expected separate recommendation and related-content sections")
-        for section in sections:
-            card_count = count_discovery_cards(section)
-            load_more_count = section.count("discovery-load-more")
-            expected_controls = 1 if card_count > 4 else 0
-            if load_more_count != expected_controls:
-                fail(
-                    f"{article_path.name}: discovery section with {card_count} cards "
-                    f"must render {expected_controls} load-more control(s), found {load_more_count}"
-                )
-        if any(count_discovery_cards(section) < 4 for section in sections):
-            fail(f"{article_path.name}: both discovery sections must render at least four cards each")
+        if len(sections) != 1:
+            fail(f"{article_path.name}: expected one title-derived related-content section")
+        elif count_discovery_cards(sections[0]) < 4:
+            fail(f"{article_path.name}: related-content section must render at least four cards")
+        elif count_discovery_cards(sections[0]) > 4 and "discovery-load-more" not in sections[0]:
+            fail(f"{article_path.name}: related-content section needs a show-more control")
         discovery_pages += 1
 if not discovery_pages:
-    fail("blog articles: no page renders both recommendation and related-content sections")
+    fail("blog articles: no page renders the title-derived related-content section")
 
 # Catch regressions where a published tool route has no matching executable configuration.
 tools_source = (ROOT / "assets" / "js" / "tools.js").read_text(encoding="utf-8")

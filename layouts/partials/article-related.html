@@ -1,0 +1,16 @@
+{{ $current := . }}
+{{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+{{ if $assignment }}
+  {{ $relatedPages := slice }}
+  {{ range $assignment.related }}
+    {{ with site.GetPage (printf "/%s" .) }}
+      {{ $relatedPages = $relatedPages | append . }}
+    {{ end }}
+  {{ end }}
+  {{ if ge (len $relatedPages) 4 }}
+    <section class="article-discovery related-discovery" aria-labelledby="related-title">
+      <div class="discovery-heading"><span class="kicker">قراءة مرتبطة</span><h2 id="related-title">مقالات ذات صلة</h2><p>موضوعات قريبة من عنوان هذا المقال وتصنيفه.</p></div>
+      <div class="discovery-grid">{{ range first 4 $relatedPages }}{{ partial "article-recommendation-card.html" (dict "page" . "hidden" false) }}{{ end }}</div>
+    </section>
+  {{ end }}
+{{ end }}
