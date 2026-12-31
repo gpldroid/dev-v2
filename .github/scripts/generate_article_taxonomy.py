@@ -92,7 +92,7 @@ def write_legacy_tag_redirects(tag_targets: dict[str, tuple[str, str]], root: Pa
     for slug, (parent, child) in tag_targets.items():
         if not slug:
             continue
-        route = f"/topics/{parent}/{child}/"
+        route = f"/topics/{parent}/{child}/" if parent and child else "/topics/"
         html = f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -233,13 +233,25 @@ def main() -> int:
             assignments[relative] = {"title": title, "parent": parent, "child": child, "keywords": title_keywords(title)}
             counts[parent] += 1
             child_counts[f"{parent}/{child}"] += 1
-            for tag in front_matter_tags(source):
-                slug = slugify_tag(tag)
-                if slug:
-                    tag_targets[slug][(parent, child)] += 1
 
     if len(counts) != 7:
         raise SystemExit(f"Expected exactly seven parent categories to be populated; found {len(counts)}: {dict(counts)}")
+
+    # Preserve every historical tag URL across the entire content tree. Tags
+    # never assign categories; they only choose a redirect destination when an
+    # article with the same tag has a title-derived parent/child assignment.
+    for path in (args.root / "content").rglob("*.md"):
+        source = path.read_text(encoding="utf-8")
+        relative = path.relative_to(args.root / "content").as_posix()
+        assignment = assignments.get(relative)
+        for tag in front_matter_tags(source):
+            slug = slugify_tag(tag)
+            if not slug:
+                continue
+            if assignment:
+                tag_targets[slug][(assignment["parent"], assignment["child"])] += 1
+            else:
+                tag_targets[slug][("", "")] += 1
 
     # Build a compact internal-link graph from title keywords and taxonomy proximity.
     paths = list(assignments)
