@@ -15,7 +15,7 @@
     {{ range .Data.Terms.Alphabetical }}
       <a class="card taxonomy-card" href="{{ .Page.RelPermalink }}">
         <h2>{{ .Page.Title }}</h2>
-        <span class="taxonomy-count">{{ .Count }} مقال</span>
+        <span class="taxonomy-count">{{ .Count }} {{ if eq $.Data.Plural "tags" }}مقال يحمل الوسم{{ else }}مقال ضمن التصنيف{{ end }}</span>
         {{ with .Page.Description }}<p class="taxonomy-description">{{ . }}</p>{{ end }}
       </a>
     {{ end }}
