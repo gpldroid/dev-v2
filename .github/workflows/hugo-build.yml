@@ -183,7 +183,7 @@ jobs:
           grep -Fq "قراءة الكتاب" public/books/index.html
 
       - name: Validate article taxonomy archives and legacy aliases
-        run: python3 .github/scripts/validate_article_taxonomy.py --public-dir public
+        run: python3 .github/scripts/validate_seven_parent_taxonomy.py
 
       - name: Verify Python learning series publication
         run: |
