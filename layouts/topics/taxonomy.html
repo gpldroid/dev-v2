@@ -1,0 +1,88 @@
+{{ define "main" }}
+{{ $parents := site.Data.taxonomy.parents }}
+{{ $assignments := site.Data.article_taxonomy.articles }}
+<section class="container section taxonomy-page topics-directory">
+  <header class="section-head">
+    <span class="kicker">مكتبة المعرفة</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+
+  {{ if .Params.taxonomy_child }}
+    {{ $matched := slice }}
+    {{ range site.RegularPages }}
+      {{ $assignment := index $assignments .File.Path }}
+      {{ if and $assignment (eq $assignment.parent $.Params.taxonomy_parent) (eq $assignment.child $.Params.taxonomy_child) }}
+        {{ $matched = $matched | append . }}
+      {{ end }}
+    {{ end }}
+    <p class="taxonomy-description">{{ len $matched }} مقالاً ضمن هذا الموضوع.</p>
+    <div class="grid blog-article-grid">
+      {{ range sort $matched "Date" "desc" }}
+        {{ partial "article-card.html" . }}
+      {{ end }}
+    </div>
+    {{ if not $matched }}<p class="category-empty">لا توجد مقالات منشورة في هذا التصنيف حالياً.</p>{{ end }}
+
+  {{ else if .Params.taxonomy_parent }}
+    {{ range $parents }}
+      {{ if eq .slug $.Params.taxonomy_parent }}
+        <div class="topics-children">
+          {{ range .children }}
+            {{ $child := . }}
+            {{ $count := 0 }}
+            {{ range site.RegularPages }}
+              {{ $assignment := index $assignments .File.Path }}
+              {{ if and $assignment (eq $assignment.parent $.slug) (eq $assignment.child $child.slug) }}
+                {{ $count = add $count 1 }}
+              {{ end }}
+            {{ end }}
+            {{ with site.GetPage (printf "/topics/%s/%s" $.slug $child.slug) }}
+              <a class="topics-child" href="{{ .RelPermalink }}"><span>{{ $child.name }}</span><span class="topics-child-count">{{ $count }} مقال</span></a>
+            {{ end }}
+          {{ end }}
+        </div>
+      {{ end }}
+    {{ end }}
+
+  {{ else }}
+    <div class="topics-groups">
+      {{ range $parents }}
+        {{ $parent := . }}
+        {{ $parentCount := 0 }}
+        {{ range site.RegularPages }}
+          {{ $assignment := index $assignments .File.Path }}
+          {{ if and $assignment (eq $assignment.parent $parent.slug) }}
+            {{ $parentCount = add $parentCount 1 }}
+          {{ end }}
+        {{ end }}
+        <section class="topics-group">
+          <header class="topics-group-heading">
+            <i class="fa-solid {{ .icon }}" aria-hidden="true"></i>
+            <div>
+              {{ with site.GetPage (printf "/topics/%s" .slug) }}<h2><a href="{{ .RelPermalink }}">{{ $parent.name }}</a></h2>{{ end }}
+              <p>{{ $parent.description }}</p>
+              <span class="topics-child-count">{{ $parentCount }} مقالاً</span>
+            </div>
+          </header>
+          <div class="topics-children">
+            {{ range $parent.children }}
+              {{ $child := . }}
+              {{ $count := 0 }}
+              {{ range site.RegularPages }}
+                {{ $assignment := index $assignments .File.Path }}
+                {{ if and $assignment (eq $assignment.parent $parent.slug) (eq $assignment.child $child.slug) }}
+                  {{ $count = add $count 1 }}
+                {{ end }}
+              {{ end }}
+              {{ with site.GetPage (printf "/topics/%s/%s" $parent.slug $child.slug) }}
+                <a class="topics-child" href="{{ .RelPermalink }}"><span>{{ $child.name }}</span><span class="topics-child-count">{{ $count }} مقال</span></a>
+              {{ end }}
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
+    </div>
+  {{ end }}
+</section>
+{{ end }}
