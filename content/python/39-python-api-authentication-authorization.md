@@ -7,7 +7,7 @@ url: "/python/39-python-api-authentication-authorization/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python", "بايثون", "api authentication authorization", "برمجة احترافية"]
+tags: ["Python","api authentication authorization","برمجة احترافية"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 39
 ---
