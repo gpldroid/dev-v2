@@ -33,7 +33,7 @@ Authentication تثبت الهوية، وAuthorization تقرر ما يسمح ب
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 class ForbiddenError(Exception): pass
 def ensure_can_edit(user, document):
     if user.id != document.owner_id and not user.is_admin:
@@ -41,7 +41,7 @@ def ensure_can_edit(user, document):
 def update_document(user, document, title):
     ensure_can_edit(user, document)
     document.title = title
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
