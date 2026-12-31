@@ -162,6 +162,14 @@ def main() -> int:
         if 'http-equiv="refresh"' not in html or "/topics/" not in html:
             raise SystemExit(f"Legacy /{legacy}/ is not a redirect to /topics/.")
 
+    tag_redirects = sorted((PUBLIC / "tags").glob("*/index.html"))
+    if not tag_redirects:
+        raise SystemExit("No individual legacy tag redirects were generated.")
+    for redirect in tag_redirects:
+        html = redirect.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' not in html or "/topics/" not in html:
+            raise SystemExit(f"Legacy tag URL is not redirected to a topic: {redirect.relative_to(PUBLIC)}")
+
     print(f"Validated {len(article_files)} unchanged editorial article files.")
     print(f"Validated exactly {len(parent_slugs)} parent categories and {len(child_slugs)} child categories.")
     print("Validated title-derived keywords, related links, canonical URLs, aliases, and sitemap entries.")
