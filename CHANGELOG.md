@@ -1,3 +1,10 @@
+## [2026-12-31] — إضافة وكيل المقالات اليومي المجاني
+
+- إضافة سير GitHub Actions مجدول يومياً عند 15:47 UTC لتوليد ثلاث مقالات عربية مترابطة ضمن سلسلة تعليمية واحدة.
+- تشغيل نموذج Qwen 2.5 3B محلياً عبر Ollama على GitHub-hosted runner دون API مدفوع أو مفتاح خدمة خارجي.
+- إضافة فحوص جودة المقالات وبناء Hugo وفتح Pull Request للمراجعة؛ لا يتم دمج المقالات أو نشرها تلقائياً.
+- الملفات: `.github/workflows/daily-article-agent.yml` و`.github/scripts/daily_article_agent.py`.
+
 ## [2026-12-31] — إضافة الدفعة الاحترافية الثالثة من سلسلة Python
 
 - إضافة 15 مقالاً من `26-python-solid-principles.md` إلى `40-python-fastapi-integrated-project.md` تغطي SOLID وأنماط التصميم والعقود المتقدمة وDescriptors وMetaclasses والاختبارات وTDD وإدارة الذاكرة وRegex والتوقيت وHTTP وFastAPI وأمن الهوية ومشروع REST API.
