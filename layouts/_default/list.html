@@ -30,20 +30,32 @@
       {{ end }}
     {{ else if in (slice "web-development" "artificial-intelligence" "digital-marketing" "productivity" "python") .Section }}
       {{ $sectionPages := .RegularPagesRecursive.ByDate.Reverse }}
-      {{ $categoryNames := slice }}
-      {{ range $sectionPages }}
-        {{ range .Params.categories }}
-          {{ if not (in $categoryNames .) }}{{ $categoryNames = $categoryNames | append . }}{{ end }}
+      {{ $section := .Section }}
+      {{ $taxonomyLinks := slice }}
+      {{ range site.Data.taxonomy.parents }}
+        {{ $parent := . }}
+        {{ range $parent.children }}
+          {{ $child := . }}
+          {{ $count := 0 }}
+          {{ range $sectionPages }}
+            {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+            {{ if and $assignment (eq $assignment.parent $parent.slug) (eq $assignment.child $child.slug) }}
+              {{ $count = add $count 1 }}
+            {{ end }}
+          {{ end }}
+          {{ if gt $count 0 }}
+            {{ $taxonomyLinks = $taxonomyLinks | append (dict "parent" $parent.slug "child" $child.slug "name" $child.name) }}
+          {{ end }}
         {{ end }}
       {{ end }}
-      {{ with $categoryNames }}
+      {{ with $taxonomyLinks }}
         <section class="section-category-links" aria-labelledby="section-categories-title">
           <h2 id="section-categories-title">التصنيفات الفرعية</h2>
           <nav class="category-cloud" aria-label="التصنيفات المرتبطة بهذا المحور">
-            {{ range $categoryNames }}
-              {{ $categoryName := . }}
-              {{ with site.GetPage (printf "/categories/%s" (urlize $categoryName)) }}
-                <a class="category-tag" href="{{ .RelPermalink }}">{{ $categoryName }}</a>
+            {{ range $taxonomyLinks }}
+              {{ $item := . }}
+              {{ with site.GetPage (printf "/topics/%s/%s" $item.parent $item.child) }}
+                <a class="category-tag" href="{{ .RelPermalink }}">{{ $item.name }}</a>
               {{ end }}
             {{ end }}
           </nav>
