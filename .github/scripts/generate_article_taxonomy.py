@@ -146,7 +146,7 @@ def classify(section: str, title: str) -> tuple[str, str]:
 
     # Broad development concepts are accepted only when the title itself
     # identifies a web/software subject; otherwise fail for editorial review.
-    if matches(title, r"\\bweb\\b", r"موقع", r"تطوير", r"برمجة", r"واجهة", r"قواعد", r"خادم", r"متصفح", r"تطبيق", r"HTTP", r"HTML", r"React", r"Vue", r"Angular", r"Next\\.js", r"Vite", r"أداء", r"سرعة", r"مكتبة", r"مكونات", r"بنية", r"نشر", r"استضافة"):
+    if matches(title, r"\bweb\b", r"موقع", r"تطوير", r"برمجة", r"واجهة", r"قواعد", r"خادم", r"متصفح", r"تطبيق", r"HTTP", r"HTML", r"React", r"Vue", r"Angular", r"Next\.js", r"Vite", r"أداء", r"سرعة", r"مكتبة", r"مكونات", r"بنية", r"نشر", r"استضافة"):
         return "web-development", "programming-languages"
     raise ValueError(f"Title does not identify a taxonomy category: {title!r} ({section})")
 
