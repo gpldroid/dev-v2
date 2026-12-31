@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const read = relative => fs.readFileSync(path.join(__dirname, "../..", relative), "utf8");
 
-test("news tickers are scoped to articles, books, and homepage latest articles", () => {
+test("news tickers appear on articles, books, homepage, tools, and services", () => {
   const list = read("layouts/_default/list.html");
   const single = read("layouts/_default/single.html");
   const books = read("layouts/books/list.html");
