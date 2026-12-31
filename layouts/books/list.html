@@ -35,7 +35,7 @@
               </span>
             </a>
             <div class="book-card-body">
-              <h2><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h2>
+              <h3><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h3>
               {{ with $book.Params.author }}<p class="book-author">{{ . }}</p>{{ end }}
               {{ with $book.Description }}<p class="book-description">{{ . }}</p>{{ end }}
               {{ with $book.Params.categories }}<div class="book-tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}

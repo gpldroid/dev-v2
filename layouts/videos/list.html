@@ -30,7 +30,7 @@
               <span class="video-library-category">{{ if eq $article.Section "web-development" }}تطوير الويب{{ else if eq $article.Section "artificial-intelligence" }}الذكاء الاصطناعي{{ else if eq $article.Section "digital-marketing" }}التسويق الرقمي{{ else if eq $article.Section "productivity" }}الإنتاجية{{ else }}مقال تعليمي{{ end }}</span>
               <time datetime="{{ $article.Date.Format "2006-01-02" }}">{{ $article.Date | time.Format ":date_long" }}</time>
             </p>
-            <h2><a href="{{ $article.RelPermalink }}">{{ $article.Title }}</a></h2>
+            <h3><a href="{{ $article.RelPermalink }}">{{ $article.Title }}</a></h3>
             {{ with $article.Description }}<p class="video-library-description">{{ . }}</p>{{ else }}<p class="video-library-description">{{ $article.Summary | plainify | htmlUnescape | truncate 150 }}</p>{{ end }}
             <div class="video-library-actions">
               <a class="btn btn-primary" href="{{ $article.RelPermalink }}">قراءة المقال</a>
