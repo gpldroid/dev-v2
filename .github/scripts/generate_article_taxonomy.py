@@ -144,9 +144,11 @@ def classify(section: str, title: str) -> tuple[str, str]:
             return "web-development", "backend-apis-databases"
         return "web-development", "programming-languages"
 
-    # Every remaining article in the web-development section is routed to the
-    # broad development child rather than silently omitted.
-    return "web-development", "programming-languages"
+    # Broad development concepts are accepted only when the title itself
+    # identifies a web/software subject; otherwise fail for editorial review.
+    if matches(title, r"\\bweb\\b", r"موقع", r"تطوير", r"برمجة", r"واجهة", r"قواعد", r"خادم", r"متصفح", r"تطبيق", r"HTTP", r"HTML", r"React", r"Vue", r"Angular", r"Next\\.js", r"Vite", r"أداء", r"سرعة", r"مكتبة", r"مكونات", r"بنية", r"نشر", r"استضافة"):
+        return "web-development", "programming-languages"
+    raise ValueError(f"Title does not identify a taxonomy category: {title!r} ({section})")
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
