@@ -7,7 +7,7 @@ url: "/python/10-python-project-api-data/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "مشاريع تطبيقية"]
-tags: ["Python", "بايثون", "API", "Requests", "JSON", "مشروع عملي"]
+tags: ["Python","API","Requests","JSON","مشروع عملي"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 10
 ---
