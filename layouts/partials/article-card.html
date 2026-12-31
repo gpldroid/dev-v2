@@ -1,5 +1,5 @@
 {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
-<article class="card article-card" data-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-categories="{{ with $assignment }}{{ .parent }}/{{ .child }}{{ end }}">
+<article class="card article-card" data-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-categories="{{ with $assignment }}{{ .parent }},{{ .child }}{{ end }}">
   <a class="article-card-cover-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "article-cover.html" (dict "page" . "class" "article-card-cover") }}</a>
   <div class="article-card-body">
     <time class="article-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
