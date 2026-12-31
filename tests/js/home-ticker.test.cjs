@@ -77,7 +77,15 @@ test("homepage sidebar search uses global index and article picks cover each cat
   assert.match(home, /name="q"/);
   assert.match(home, /home-side-popular/);
   assert.match(home, /range site\.RegularPages/);
-  assert.match(home, /range first 4 \(sort \$popularArticles "Date" "desc"\)/);
+  assert.match(home, /\$latestSidebarArticles := last 2 \$sidebarBlogArticles/);
+  assert.match(home, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
+  assert.match(home, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
+  assert.match(home, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
+  assert.match(home, /SetInMap "articles" \.RelPermalink true/);
+  assert.match(home, /GetInMap "articles" \.RelPermalink/);
+  for (const heading of ["أحدث المقالات", "مقالات مميزة", "الأكثر مشاهدة", "تطوير المواقع"]) {
+    assert.ok(home.includes(heading), "missing sidebar section " + heading);
+  }
   assert.ok(app.includes("fetch\('/search-index.json'"));
   assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
@@ -104,7 +112,15 @@ test("homepage sidebar retains the eight-parent taxonomy without the removed cat
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
   const taxonomy = read("data/taxonomy.yml");
-  assert.match(home, /range first 4 \(sort \$popularArticles "Date" "desc"\)/);
+  assert.match(home, /\$latestSidebarArticles := last 2 \$sidebarBlogArticles/);
+  assert.match(home, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
+  assert.match(home, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
+  assert.match(home, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
+  assert.match(home, /SetInMap "articles" \.RelPermalink true/);
+  assert.match(home, /GetInMap "articles" \.RelPermalink/);
+  for (const heading of ["أحدث المقالات", "مقالات مميزة", "الأكثر مشاهدة", "تطوير المواقع"]) {
+    assert.ok(home.includes(heading), "missing sidebar section " + heading);
+  }
   assert.doesNotMatch(home, /home-category-grid-section|home-category-grid home-featured-grid/);
   assert.match(home, /range site\.Data\.taxonomy\.parents/);
   assert.doesNotMatch(home, /range \$parent\.children/);
