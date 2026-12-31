@@ -156,7 +156,7 @@ def main():
         value = unicodedata.normalize("NFKC", value).casefold().strip()
         value = "".join(char for char in unicodedata.normalize("NFD", value) if unicodedata.category(char) != "Mn")
         value = value.replace("ـ", "")
-        value = re.sub(r"\\s+", " ", value)
+        value = re.sub(r"\s+", " ", value)
         aliases = {
             "بايثون": "python", "python 3": "python",
             "جافاسكريبت": "javascript", "js": "javascript", "java script": "javascript",
@@ -183,7 +183,7 @@ def main():
         "|---|---:|",
     ]
     for tag, paths in sorted(tag_usage.items(), key=lambda item: (-len(item[1]), item[0].casefold())):
-        lines.append(f"| {tag.replace('|', '\\\\|')} | {len(paths)} |")
+        lines.append(f"| {tag.replace('|', '/')} | {len(paths)} |")
     lines += ["", "### مجموعات وسوم مرشحة للتوحيد", ""]
     if duplicate_tag_groups:
         for group in sorted(duplicate_tag_groups, key=lambda items: sorted(items)[0][0]):
