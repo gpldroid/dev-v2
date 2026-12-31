@@ -96,7 +96,7 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
   assert.doesNotMatch(index, /site\.Taxonomies|Params\.tags|Params\.categories/);
 });
 
-test("homepage sidebar and category grid use the seven-parent editorial taxonomy", () => {
+test("homepage sidebar and category grid use the eight-parent editorial taxonomy", () => {
   const home = read("layouts/home.html");
   const css = read("assets/css/home.css");
   const taxonomy = read("data/taxonomy.yml");
@@ -108,7 +108,7 @@ test("homepage sidebar and category grid use the seven-parent editorial taxonomy
   assert.match(home, /class="discovery-card is-hidden"/);
   assert.doesNotMatch(home, /<span>بحث<\/span>/);
   assert.doesNotMatch(home, /الإنتاجية/);
-  assert.equal((taxonomy.match(/^  - name:/gm) || []).length, 7);
+  assert.equal((taxonomy.match(/^  - name:/gm) || []).length, 8);
   const header = read("layouts/partials/header.html");
   assert.match(header, /range site\.Data\.taxonomy\.parents/);
   assert.match(home, /partial "article-card\.html" \$article/);
@@ -116,13 +116,13 @@ test("homepage sidebar and category grid use the seven-parent editorial taxonomy
   assert.match(css, /@media\(max-width:560px\)/);
 });
 
-test("homepage exposes all seven parent categories and their child links", () => {
+test("homepage exposes all eight parent categories and their child links", () => {
   const home = read("layouts/home.html");
   const taxonomy = read("data/taxonomy.yml");
   assert.match(home, /range site\.Data\.taxonomy\.parents/);
   assert.match(home, /range \$parent\.children/);
   assert.match(home, /site\.GetPage \(printf "\/topics\/%s\/%s"/);
-  assert.equal((taxonomy.match(/^  - name:/gm) || []).length, 7);
+  assert.equal((taxonomy.match(/^  - name:/gm) || []).length, 8);
   assert.match(taxonomy, /children:/);
 });
 
@@ -215,7 +215,7 @@ test("article ticker uses the canonical blog section and resolves article pages 
   assert.ok(dispatch.includes('eq $section "blog"'));
 });
 
-test("global footer contains the complete hierarchical seven-parent taxonomy", () => {
+test("global footer contains the complete hierarchical eight-parent taxonomy", () => {
   const base = read("layouts/_default/baseof.html");
   const footer = read("layouts/partials/footer.html");
   const css = read("assets/css/style.css");
