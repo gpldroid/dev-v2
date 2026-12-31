@@ -33,14 +33,14 @@ Red: اختبار يفشل للسبب المتوقع. Green: أقل تنفيذ �
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 import pytest
 def validate_password(value):
     if len(value) < 12: raise ValueError("too short")
     return True
 def test_short_password():
     with pytest.raises(ValueError): validate_password("short")
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
