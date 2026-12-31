@@ -4154,3 +4154,13 @@ table {
 @media(max-width:900px){.category-cloud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:1fr}.footer-nav-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.category-cloud-grid{grid-template-columns:1fr}.category-cloud-card>p{min-height:0}.footer-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-social-links{gap:9px}.footer-social-links a,.footer-social-links>span{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.category-cloud-card,.footer-social-links a{transition:none}.category-cloud-card:hover,.footer-social-links a:hover{transform:none}}
+
+/* Newly verified social profiles use recognizable brand colors in the footer. */
+.footer .social a.social-instagram,
+.footer .social a.social-instagram i { color:#E4405F !important; }
+.footer .social a.social-threads,
+.footer .social a.social-threads i { color:#FFFFFF !important; }
+.footer .social a.social-linkedin,
+.footer .social a.social-linkedin i { color:#0A66C2 !important; }
+.footer .social a.social-pinterest,
+.footer .social a.social-pinterest i { color:#E60023 !important; }
