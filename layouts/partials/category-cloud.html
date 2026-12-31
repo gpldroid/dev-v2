@@ -2,12 +2,15 @@
   <div class="container">
     <div class="category-cloud-heading">
       <span class="kicker">دليل المحتوى</span>
-      <h2 id="global-category-title">تصفح التصنيفات</h2>
-      <p>انتقل مباشرة إلى التصنيف الذي يهمك لاستكشاف المقالات والموضوعات المرتبطة به.</p>
+      <h2 id="global-category-title">الأقسام الرئيسية</h2>
+      <p>تصفح المجالات السبعة وتصنيفاتها الفرعية للوصول إلى المقالات ذات الصلة.</p>
     </div>
-    <nav class="category-cloud" aria-label="جميع تصنيفات الموقع">
-      {{ range site.Taxonomies.categories.Alphabetical }}
-        <a class="cloud-tag" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+    <nav class="category-cloud" aria-label="الأقسام الرئيسية">
+      {{ range site.Data.taxonomy.parents }}
+        {{ $parent := . }}
+        {{ with site.GetPage (printf "/topics/%s" $parent.slug) }}
+          <a class="cloud-tag" href="{{ .RelPermalink }}">{{ $parent.name }}</a>
+        {{ end }}
       {{ end }}
     </nav>
   </div>
