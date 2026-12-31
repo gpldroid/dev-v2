@@ -7,7 +7,7 @@ url: "/python/22-python-cli-argparse/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
 categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python", "بايثون", "برمجة متقدمة", "واجهات سطر الأوامر"]
+tags: ["Python","برمجة متقدمة","واجهات سطر الأوامر"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 22
 ---
