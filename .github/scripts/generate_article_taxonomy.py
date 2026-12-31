@@ -112,7 +112,7 @@ def write_legacy_tag_redirects(tag_targets: dict[str, tuple[str, str]], root: Pa
 def classify(section: str, title: str) -> tuple[str, str]:
     # Classification is driven by the article title, not its source folder.
     if matches(title, r"\bPython\b", r"بايثون", r"\bFastAPI\b", r"\bPydantic\b", r"\bPytest\b", r"\bDjango\b", r"\bFlask\b", r"\bAsyncio\b"):
-        return "web-development", "python-development"
+        return "programming", "python-development"
 
     # Marketing/search/commerce terms take precedence over generic "AI search"
     # phrasing, while AI-specific terms route to the AI parent below.
@@ -203,12 +203,12 @@ def classify(section: str, title: str) -> tuple[str, str]:
             return "web-development", "frontend-development"
         if matches(title, r"\bAPI\b", r"\bREST\b", r"\bMySQL\b", r"قواعد البيانات", r"الخلفيات"):
             return "web-development", "backend-apis-databases"
-        return "web-development", "programming-languages"
+        return "programming", "programming-languages"
 
     # Broad development concepts are accepted only when the title itself
     # identifies a web/software subject; otherwise fail for editorial review.
     if matches(title, r"\bweb\b", r"موقع", r"تطوير", r"برمجة", r"واجهة", r"قواعد", r"خادم", r"متصفح", r"تطبيق", r"HTTP", r"HTML", r"React", r"Vue", r"Angular", r"Next\.js", r"Vite", r"أداء", r"سرعة", r"مكتبة", r"مكونات", r"بنية", r"نشر", r"استضافة"):
-        return "web-development", "programming-languages"
+        return "programming", "programming-languages"
     raise ValueError(f"Title does not identify a taxonomy category: {title!r} ({section})")
 
 def main() -> int:
@@ -234,8 +234,8 @@ def main() -> int:
             counts[parent] += 1
             child_counts[f"{parent}/{child}"] += 1
 
-    if len(counts) != 7:
-        raise SystemExit(f"Expected exactly seven parent categories to be populated; found {len(counts)}: {dict(counts)}")
+    if len(counts) != 8:
+        raise SystemExit(f"Expected exactly eight parent categories to be populated; found {len(counts)}: {dict(counts)}")
 
     # Preserve every historical tag URL across the entire content tree. Tags
     # never assign categories; they only choose a redirect destination when an
