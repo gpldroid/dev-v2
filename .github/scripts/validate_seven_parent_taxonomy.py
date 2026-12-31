@@ -58,7 +58,7 @@ def main() -> int:
             parent_slugs.add(parent)
         if child:
             child_slugs.add(f"{parent}/{child}")
-        output = PUBLIC / path.relative_to(ROOT / "content" / "topics").parent
+        output = PUBLIC / "topics" / path.relative_to(ROOT / "content" / "topics").parent
         # Hugo renders every _index.md as the index.html of its section.
         if not (output / "index.html").is_file():
             raise SystemExit(f"Missing generated taxonomy archive: {output.relative_to(PUBLIC)}")
