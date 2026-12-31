@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Build a title-only editorial taxonomy without editing article files."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SECTIONS = (
+    "web-development",
+    "artificial-intelligence",
+    "digital-marketing",
+    "python",
+)
+
+def front_matter_title(source: str, fallback: str) -> str:
+    match = re.match(r"^---\s*\n(.*?)\n---\s*(?:\n|$)", source, re.S)
+    block = match.group(1) if match else ""
+    title = re.search(r"^title:\s*(.*?)\s*$", block, re.M)
+    if not title:
+        return fallback
+    value = title.group(1).strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        value = value[1:-1]
+    return value
+
+def matches(title: str, *patterns: str) -> bool:
+    return any(re.search(pattern, title, re.I) for pattern in patterns)
+
+def classify(section: str, title: str) -> tuple[str, str]:
+    if section == "python":
+        return "web-development", "python-development"
+
+    if section == "artificial-intelligence":
+        if matches(title, r"وكلاء", r"\bA2A\b", r"\bAI Agents?\b", r"وكلاء البرمجة"):
+            return "artificial-intelligence", "ai-agents"
+        if matches(title, r"\bRAG\b", r"مساعد معرفة"):
+            return "artificial-intelligence", "rag-knowledge-assistants"
+        if matches(title, r"أتمتة", r"سير عمل"):
+            return "artificial-intelligence", "ai-workflow-automation"
+        if matches(title, r"حماية", r"خصوصية", r"أمن", r"حوكمة", r"Injection", r"Red Team"):
+            return "artificial-intelligence", "ai-security-governance"
+        if matches(title, r"مراقبة", r"تقييم", r"جودة", r"Observability", r"Monitoring"):
+            return "artificial-intelligence", "ai-evaluation-observability"
+        return "artificial-intelligence", "llm-prompt-engineering"
+
+    if section == "digital-marketing":
+        if matches(title, r"WooCommerce", r"التجارة الإلكترونية", r"متجر إلكتروني", r"المتجر", r"السلة", r"الطلبات", r"المنتجات", r"الشحن", r"الكوبونات", r"المخزون", r"Checkout", r"Merchant Center"):
+            return "digital-marketing", "ecommerce-woocommerce"
+        if matches(title, r"\bSEO\b", r"Search Console", r"محركات البحث", r"الفهرسة", r"الزحف", r"Sitemap", r"Canonical", r"hreflang", r"Schema", r"Robots", r"الروابط الداخلية", r"الظهور"):
+            return "digital-marketing", "seo-search-visibility"
+        if matches(title, r"\bGA4\b", r"Google Analytics", r"BigQuery", r"UTM", r"Attribution", r"التحليلات", r"قياس", r"الأحداث", r"التقارير", r"لوحة", r"DebugView", r"Measurement Protocol", r"Audience", r"Consent Mode"):
+            return "digital-marketing", "analytics-measurement"
+        if matches(title, r"المحتوى", r"Content", r"صفحات الهبوط", r"Landing Page", r"الروابط الداخلية"):
+            return "digital-marketing", "content-internal-linking"
+        return "digital-marketing", "marketing-strategy-campaigns"
+
+    # Web development: classify by the subject expressed in the article title.
+    if matches(title, r"WordPress", r"Blogger", r"إدارة المحتوى", r"نظام إدارة محتوى", r"قالب Blogger", r"مدونة Blogger", r"Taxonomies", r"Gutenberg", r"WP-Cron", r"إضافات WordPress"):
+        return "content-management", "wordpress" if matches(title, r"WordPress") else ("blogger" if matches(title, r"Blogger") else "content-architecture")
+
+    if matches(title, r"حماية", r"أمن", r"تأمين", r"ثغرات", r"CSRF", r"SSRF", r"IDOR", r"\bWAF\b", r"\bCSP\b", r"المصادقة", r"الصلاحيات", r"Passkeys", r"WebAuthn", r"Supply Chain", r"رفع الملفات", r"SPF", r"DKIM", r"DMARC", r"BIMI", r"أسرار الموقع", r"مفاتيح API"):
+        if matches(title, r"البريد", r"SPF", r"DKIM", r"DMARC", r"BIMI", r"خصوصية"):
+            return "web-security", "privacy-email-security"
+        if matches(title, r"المصادقة", r"الصلاحيات", r"Passkeys", r"WebAuthn", r"جلسات PHP"):
+            return "web-security", "identity-authentication"
+        return "web-security", "application-api-security"
+
+    if matches(title, r"DNS", r"النطاق", r"الدومين", r"استضافة", r"Hosting", r"Cloudflare", r"GitHub Pages", r"\bTLS\b", r"\bSSL\b", r"HTTPS", r"الشهادات", r"QUIC", r"CDN", r"النسخ الاحتياطي", r"ترحيل", r"الانقطاع", r"التوفر", r"Cache-Control", r"CAA", r"DNSSEC"):
+        if matches(title, r"DNS", r"النطاق", r"الدومين"):
+            return "hosting-infrastructure", "dns-domains"
+        if matches(title, r"Cloudflare"):
+            return "hosting-infrastructure", "cloudflare-cdn"
+        if matches(title, r"\bTLS\b", r"\bSSL\b", r"HTTPS", r"الشهادات", r"CAA"):
+            return "hosting-infrastructure", "https-tls"
+        if matches(title, r"أداء", r"سرعة", r"Cache-Control", r"QUIC", r"الموثوقية"):
+            return "hosting-infrastructure", "web-performance-reliability"
+        return "hosting-infrastructure", "hosting-deployment"
+
+    if matches(title, r"Chrome DevTools", r"Playwright", r"Lighthouse", r"GitHub Actions", r"axe-core", r"أدوات المطورين", r"Network Waterfall", r"Heap Snapshots", r"Source Maps", r"Coverage", r"Performance Monitor", r"Recorder", r"Rendering", r"اختبار", r"تشخيص", r"Profiler", r"Breakpoints", r"تسرب الذاكرة"):
+        if matches(title, r"Playwright", r"axe-core", r"اختبار", r"اختبارات"):
+            return "developer-tools", "automated-testing"
+        if matches(title, r"GitHub Actions", r"Lighthouse CI"):
+            return "developer-tools", "ci-cd-quality"
+        return "developer-tools", "chrome-devtools"
+
+    if matches(title, r"\bCSS\b", r"\bJavaScript\b", r"\bNode\.?js\b", r"\bPHP\b", r"\bMySQL\b", r"\bAPI\b", r"\bREST\b", r"Web Components", r"View Transitions", r"برمجة", r"تطوير", r"قواعد البيانات", r"واجهات"):
+        if matches(title, r"\bCSS\b", r"واجهات", r"Responsive", r"View Transitions", r"Web Components"):
+            return "web-development", "frontend-development"
+        if matches(title, r"\bAPI\b", r"\bREST\b", r"\bMySQL\b", r"قواعد البيانات", r"الخلفيات"):
+            return "web-development", "backend-apis-databases"
+        return "web-development", "programming-languages"
+
+    # Every remaining article in the web-development section is routed to the
+    # broad development child rather than silently omitted.
+    return "web-development", "programming-languages"
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--output", type=Path, default=ROOT / "data" / "article_taxonomy.json")
+    args = parser.parse_args()
+
+    assignments = {}
+    counts: Counter[str] = Counter()
+    child_counts: Counter[str] = Counter()
+    for section in SECTIONS:
+        directory = args.root / "content" / section
+        for path in sorted(directory.glob("*.md")):
+            if path.name == "_index.md":
+                continue
+            relative = path.relative_to(args.root / "content").as_posix()
+            title = front_matter_title(path.read_text(encoding="utf-8"), path.stem)
+            parent, child = classify(section, title)
+            assignments[relative] = {"title": title, "parent": parent, "child": child}
+            counts[parent] += 1
+            child_counts[f"{parent}/{child}"] += 1
+
+    if len(counts) != 7:
+        raise SystemExit(f"Expected exactly seven parent categories to be populated; found {len(counts)}: {dict(counts)}")
+    payload = {
+        "article_count": len(assignments),
+        "parent_count": len(counts),
+        "articles": assignments,
+        "counts": {"parents": dict(sorted(counts.items())), "children": dict(sorted(child_counts.items()))},
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Generated title-based taxonomy for {len(assignments)} articles across {len(counts)} parent categories.")
+    for parent, count in sorted(counts.items()):
+        print(f"{parent}: {count}")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
