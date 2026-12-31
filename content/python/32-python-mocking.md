@@ -33,7 +33,7 @@ Mock يسجل الاستدعاءات، وpatch يستبدل اسماً مؤقت�
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 from unittest.mock import Mock
 import requests
 client = Mock()
@@ -42,7 +42,7 @@ try:
     client.get("https://service.test", timeout=3)
 except requests.Timeout:
     print("timeout handled")
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
