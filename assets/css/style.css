@@ -4116,3 +4116,8 @@ table {
 .topics-all-tags{display:block;width:max-content;margin:1rem auto 0;color:var(--brand-gold-light);font-weight:700;text-decoration:none}
 @media(max-width:760px){.topics-groups{grid-template-columns:1fr}.topics-children{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.topics-children{grid-template-columns:1fr}.topics-group{padding:.9rem}.topics-child{min-height:44px}}
+
+.post-tags{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.6rem 0 0}
+.post-tags-label{color:var(--text-muted);font-size:.82rem;font-weight:700}
+.post-tag{display:inline-flex;align-items:center;min-height:30px;padding:.22rem .65rem;border:1px solid var(--border-color);border-radius:999px;color:var(--text-muted);font-size:.78rem;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+.post-tag:hover,.post-tag:focus-visible{border-color:var(--brand-gold);color:var(--brand-gold-light);background:rgba(212,175,55,.07)}
