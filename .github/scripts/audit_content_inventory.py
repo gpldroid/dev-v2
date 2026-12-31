@@ -169,7 +169,7 @@ def main():
 
     tag_groups = defaultdict(list)
     for tag, paths in tag_usage.items():
-        tag_groups[normalize_tag(tag)].append((tag, len(paths)))
+        tag_groups[normalize_tag(tag)].append((tag, len(paths), paths))
     duplicate_tag_groups = [group for group in tag_groups.values() if len(group) > 1]
     lines += [
         "",
@@ -187,7 +187,7 @@ def main():
     lines += ["", "### مجموعات وسوم مرشحة للتوحيد", ""]
     if duplicate_tag_groups:
         for group in sorted(duplicate_tag_groups, key=lambda items: sorted(items)[0][0]):
-            lines.append("- " + "؛ ".join(f"{tag} ({count})" for tag, count in sorted(group)))
+            lines.append("- " + "؛ ".join(f"{tag} ({count})" for tag, count, paths in sorted(group)))
     else:
         lines.append("- لم تُكتشف أسماء متكررة بعد التطبيع المحافظ.")
     lines += [
@@ -197,7 +197,7 @@ def main():
     ]
     print(f"Tag audit: {len(tag_usage)} distinct labels, {sum(len(paths) for paths in tag_usage.values())} uses, {len(duplicate_tag_groups)} candidate groups.")
     for group in sorted(duplicate_tag_groups, key=lambda items: sorted(items)[0][0]):
-        print("TAG_ALIAS_CANDIDATE: " + " | ".join(f"{tag} ({count})" for tag, count in sorted(group)))
+        print("TAG_ALIAS_CANDIDATE: " + " | ".join(f"{tag} ({count}) [{\", \".join(paths)}]" for tag, count, paths in sorted(group)))
 
     normalized = defaultdict(list)
     for filename, title in titles:
