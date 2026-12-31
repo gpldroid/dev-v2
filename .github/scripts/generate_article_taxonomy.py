@@ -123,7 +123,7 @@ def classify(section: str, title: str) -> tuple[str, str]:
             return "digital-marketing", "seo-search-visibility"
         if matches(title, r"\bGA4\b", r"Google Analytics", r"BigQuery", r"UTM", r"Attribution", r"التحليلات", r"قياس", r"الأحداث", r"التقارير", r"لوحة", r"DebugView", r"Measurement Protocol", r"Audience", r"Consent Mode"):
             return "digital-marketing", "analytics-measurement"
-        if matches(title, r"المحتوى", r"محتوى", r"Content", r"الروابط الداخلية", r"صفحات الهبوط", r"Landing Page"):
+        if matches(title, r"المحتوى", r"محتوى", r"Content", r"الروابط الداخلية", r"روابط داخلية", r"اكتشاف الموضوعات", r"صفحات الهبوط", r"Landing Page"):
             return "digital-marketing", "content-internal-linking"
         return "digital-marketing", "marketing-strategy-campaigns"
 
