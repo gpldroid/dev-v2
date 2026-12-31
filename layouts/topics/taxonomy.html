@@ -28,6 +28,7 @@
     {{ range $parents }}
       {{ if eq .slug $.Params.taxonomy_parent }}
         {{ $parent := . }}
+        <h2>التصنيفات الفرعية</h2>
         <div class="topics-children">
           {{ range .children }}
             {{ $child := . }}
