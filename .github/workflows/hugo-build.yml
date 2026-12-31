@@ -508,7 +508,7 @@ jobs:
             "${base_url}/404.html?deploy=${GITHUB_SHA}" -o "${error_page}"
           grep -Fq '<header class="header">' "${error_page}"
           grep -Fq 'class="navlinks"' "${error_page}"
-          grep -Fq '<footer class="footer">' "${error_page}"
+          grep -Fq 'class="footer"' "${error_page}"
           grep -Fq 'الصفحة غير موجودة' "${error_page}"
           rm -f "${error_page}"
           # Public tools hub and every standalone tool route must be reachable after deployment.
