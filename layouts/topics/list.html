@@ -16,10 +16,15 @@
         <div class="topics-children">
           {{ range .categories }}
             {{ $name := . }}
-            {{ with site.GetPage (printf "/categories/%s" (urlize $name)) }}
-              <a class="topics-child" href="{{ .RelPermalink }}">
+            {{ $termPage := false }}
+            {{ $termCount := 0 }}
+            {{ range site.Taxonomies.categories.Alphabetical }}
+              {{ if eq .Page.Title $name }}{{ $termPage = .Page }}{{ $termCount = .Count }}{{ end }}
+            {{ end }}
+            {{ if $termPage }}
+              <a class="topics-child" href="{{ $termPage.RelPermalink }}">
                 <span>{{ $name }}</span>
-                <span class="topics-child-count">{{ len .Pages }} موضوع</span>
+                <span class="topics-child-count">{{ $termCount }} مقال</span>
               </a>
             {{ else }}
               <span class="topics-child topics-child-pending">{{ $name }}</span>
