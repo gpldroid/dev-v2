@@ -30,6 +30,24 @@ def front_matter_title(source: str, fallback: str) -> str:
 def matches(title: str, *patterns: str) -> bool:
     return any(re.search(pattern, title, re.I) for pattern in patterns)
 
+def title_keywords(title: str) -> list[str]:
+    stopwords = {
+        "كيف", "متى", "لماذا", "دون", "حول", "من", "إلى", "في", "على", "عن",
+        "مع", "بين", "قبل", "بعد", "عند", "هذا", "هذه", "التي", "الذي",
+        "بناء", "إعداد", "تطبيق", "تنفيذ", "إدارة", "تحسين", "تحليل", "مراجعة",
+        "موقع", "الموقع", "المواقع", "المحتوى", "خطوة", "خطوات", "عملي", "عملية",
+        "دليل", "أساسي", "أساسيات", "بطريقة", "آمنة", "آمن", "دون", "استخدام",
+        "your", "with", "from", "how", "what", "when", "the", "and", "for",
+        "using", "guide", "practical", "build", "setup", "secure", "website",
+    }
+    tokens = re.findall(r"[A-Za-z][A-Za-z0-9.+#-]{1,}|[\\u0600-\\u06FF]{3,}", title)
+    result = []
+    for token in tokens:
+        normalized = token.strip(" .+-#").lower()
+        if len(normalized) >= 3 and normalized not in stopwords and normalized not in result:
+            result.append(normalized)
+    return result[:10]
+
 def classify(section: str, title: str) -> tuple[str, str]:
     if section == "python":
         return "web-development", "python-development"
@@ -115,12 +133,33 @@ def main() -> int:
             relative = path.relative_to(args.root / "content").as_posix()
             title = front_matter_title(path.read_text(encoding="utf-8"), path.stem)
             parent, child = classify(section, title)
-            assignments[relative] = {"title": title, "parent": parent, "child": child}
+            assignments[relative] = {"title": title, "parent": parent, "child": child, "keywords": title_keywords(title)}
             counts[parent] += 1
             child_counts[f"{parent}/{child}"] += 1
 
     if len(counts) != 7:
         raise SystemExit(f"Expected exactly seven parent categories to be populated; found {len(counts)}: {dict(counts)}")
+
+    # Build a compact internal-link graph from title keywords and taxonomy proximity.
+    paths = list(assignments)
+    for path in paths:
+        current = assignments[path]
+        scored = []
+        current_keywords = set(current["keywords"])
+        for candidate_path in paths:
+            if candidate_path == path:
+                continue
+            candidate = assignments[candidate_path]
+            overlap = len(current_keywords.intersection(candidate["keywords"]))
+            score = overlap * 2
+            if candidate["parent"] == current["parent"]:
+                score += 2
+            if candidate["child"] == current["child"]:
+                score += 4
+            if score > 0:
+                scored.append((score, candidate_path))
+        current["related"] = [candidate for _, candidate in sorted(scored, key=lambda item: (-item[0], item[1]))[:6]]
+
     payload = {
         "article_count": len(assignments),
         "parent_count": len(counts),
