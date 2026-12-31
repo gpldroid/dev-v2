@@ -2,14 +2,21 @@
 <section class="container section taxonomy-page">
   <header class="section-head">
     <span class="kicker">مكتبة المعرفة</span>
-    <h1>تصنيفات المقالات</h1>
-    <p>تصفح التصنيفات المتاحة وانتقل إلى المقالات المرتبطة بكل موضوع.</p>
+    {{ if eq .Data.Plural "tags" }}
+      <h1>وسوم المحتوى</h1>
+      <p>كلمات مفتاحية أفقية تجمع المقالات المتشابهة عبر الأقسام والتصنيفات المختلفة.</p>
+    {{ else }}
+      <h1>التصنيفات الموضوعية</h1>
+      <p>تصفح المجالات الرئيسية والتصنيفات المرتبطة بها، ثم انتقل إلى المقالات المتخصصة.</p>
+      <a class="topics-all-tags" href="{{ "/topics/" | relURL }}">استكشف دليل الأقسام والتصنيفات</a>
+    {{ end }}
   </header>
   <div class="grid taxonomy-grid">
     {{ range .Data.Terms.Alphabetical }}
       <a class="card taxonomy-card" href="{{ .Page.RelPermalink }}">
         <h2>{{ .Page.Title }}</h2>
         <span class="taxonomy-count">{{ .Count }} مقال</span>
+        {{ with .Page.Description }}<p class="taxonomy-description">{{ . }}</p>{{ end }}
       </a>
     {{ end }}
   </div>
