@@ -49,34 +49,36 @@ def title_keywords(title: str) -> list[str]:
     return result[:10]
 
 def classify(section: str, title: str) -> tuple[str, str]:
-    if section == "python":
+    # Classification is driven by the article title, not its source folder.
+    if matches(title, r"\bPython\b", r"بايثون", r"\bFastAPI\b", r"\bPydantic\b", r"\bPytest\b", r"\bDjango\b", r"\bFlask\b", r"\bAsyncio\b"):
         return "web-development", "python-development"
 
-    if section == "artificial-intelligence":
+    # Marketing/search/commerce terms take precedence over generic "AI search"
+    # phrasing, while AI-specific terms route to the AI parent below.
+    if matches(title, r"\bSEO\b", r"Search Console", r"محركات البحث", r"الفهرسة", r"الزحف", r"Sitemap", r"Canonical", r"hreflang", r"Schema", r"Robots", r"الروابط الداخلية", r"الظهور", r"Keyword Research", r"الكلمات المفتاحية", r"\bGA4\b", r"Google Analytics", r"BigQuery", r"UTM", r"Attribution", r"التحليلات", r"قياس", r"الأحداث", r"التقارير", r"لوحة", r"DebugView", r"Measurement Protocol", r"Audience", r"Consent Mode", r"WooCommerce", r"التجارة الإلكترونية", r"متجر إلكتروني", r"المتجر", r"السلة", r"الطلبات", r"المنتجات", r"الشحن", r"الكوبونات", r"المخزون", r"Checkout", r"Merchant Center", r"التسويق", r"الحملات", r"الإعلانات", r"Email Marketing", r"Influencer", r"Landing Page", r"صفحات الهبوط", r"الاحتفاظ بالعملاء", r"WhatsApp", r"ROAS", r"ABM", r"Content Marketing", r"استراتيجية المحتوى"):
+        if matches(title, r"WooCommerce", r"التجارة الإلكترونية", r"متجر إلكتروني", r"المتجر", r"السلة", r"الطلبات", r"المنتجات", r"الشحن", r"الكوبونات", r"المخزون", r"Checkout", r"Merchant Center"):
+            return "digital-marketing", "ecommerce-woocommerce"
+        if matches(title, r"\bSEO\b", r"Search Console", r"محركات البحث", r"الفهرسة", r"الزحف", r"Sitemap", r"Canonical", r"hreflang", r"Schema", r"Robots", r"الروابط الداخلية", r"الظهور", r"Keyword Research", r"الكلمات المفتاحية"):
+            return "digital-marketing", "seo-search-visibility"
+        if matches(title, r"\bGA4\b", r"Google Analytics", r"BigQuery", r"UTM", r"Attribution", r"التحليلات", r"قياس", r"الأحداث", r"التقارير", r"لوحة", r"DebugView", r"Measurement Protocol", r"Audience", r"Consent Mode"):
+            return "digital-marketing", "analytics-measurement"
+        if matches(title, r"المحتوى", r"Content", r"الروابط الداخلية", r"صفحات الهبوط", r"Landing Page"):
+            return "digital-marketing", "content-internal-linking"
+        return "digital-marketing", "marketing-strategy-campaigns"
+
+    if matches(title, r"وكلاء", r"\bA2A\b", r"\bAI\b", r"ذكاء اصطناعي", r"LLM", r"\bRAG\b", r"\bGPT\b", r"Prompt", r"OpenAI", r"Claude", r"Gemini", r"نماذج لغوية", r"Model Context Protocol", r"\bMCP\b", r"Function Calling", r"Embeddings", r"Vector", r"الاستدلال", r"حقن الأوامر"):
         if matches(title, r"وكلاء", r"\bA2A\b", r"\bAI Agents?\b", r"وكلاء البرمجة"):
             return "artificial-intelligence", "ai-agents"
         if matches(title, r"\bRAG\b", r"مساعد معرفة"):
             return "artificial-intelligence", "rag-knowledge-assistants"
         if matches(title, r"أتمتة", r"سير عمل"):
             return "artificial-intelligence", "ai-workflow-automation"
-        if matches(title, r"حماية", r"خصوصية", r"أمن", r"حوكمة", r"Injection", r"Red Team"):
+        if matches(title, r"حماية", r"خصوصية", r"أمن", r"حوكمة", r"Injection", r"Red Team", r"حقن الأوامر"):
             return "artificial-intelligence", "ai-security-governance"
         if matches(title, r"مراقبة", r"تقييم", r"جودة", r"Observability", r"Monitoring"):
             return "artificial-intelligence", "ai-evaluation-observability"
         return "artificial-intelligence", "llm-prompt-engineering"
 
-    if section == "digital-marketing":
-        if matches(title, r"WooCommerce", r"التجارة الإلكترونية", r"متجر إلكتروني", r"المتجر", r"السلة", r"الطلبات", r"المنتجات", r"الشحن", r"الكوبونات", r"المخزون", r"Checkout", r"Merchant Center"):
-            return "digital-marketing", "ecommerce-woocommerce"
-        if matches(title, r"\bSEO\b", r"Search Console", r"محركات البحث", r"الفهرسة", r"الزحف", r"Sitemap", r"Canonical", r"hreflang", r"Schema", r"Robots", r"الروابط الداخلية", r"الظهور"):
-            return "digital-marketing", "seo-search-visibility"
-        if matches(title, r"\bGA4\b", r"Google Analytics", r"BigQuery", r"UTM", r"Attribution", r"التحليلات", r"قياس", r"الأحداث", r"التقارير", r"لوحة", r"DebugView", r"Measurement Protocol", r"Audience", r"Consent Mode"):
-            return "digital-marketing", "analytics-measurement"
-        if matches(title, r"المحتوى", r"Content", r"صفحات الهبوط", r"Landing Page", r"الروابط الداخلية"):
-            return "digital-marketing", "content-internal-linking"
-        return "digital-marketing", "marketing-strategy-campaigns"
-
-    # Web development: classify by the subject expressed in the article title.
     # Web development: classify by the primary subject in the title. Security,
     # infrastructure and developer tooling take precedence over platform names.
     if matches(title, r"حماية", r"أمن", r"الأمان", r"آمن", r"تأمين", r"ثغرات", r"CSRF", r"SSRF", r"IDOR", r"\bWAF\b", r"\bCSP\b", r"المصادقة", r"الصلاحيات", r"Passkeys", r"WebAuthn", r"Supply Chain", r"رفع الملفات", r"SPF", r"DKIM", r"DMARC", r"BIMI", r"أسرار الموقع", r"مفاتيح API", r"OIDC", r"Application Passwords"):
