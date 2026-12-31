@@ -158,6 +158,8 @@ test("homepage sidebar and footer reuse the same accessible social links", () =>
   const social = read("layouts/partials/social-links.html");
   assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(footer, /partial "social-links\.html"/);
+  assert.ok(footer.indexOf('class="footer-bottom"') > footer.indexOf('class="footer-grid"'));
+  assert.match(footer, /footer-bottom[\s\S]*?© \{\{ now\.Year \}\}/);
   for (const platform of ["social-whatsapp", "social-facebook", "social-email"]) {
     assert.ok(social.includes(platform), "missing social platform " + platform);
   }
