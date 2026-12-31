@@ -33,7 +33,7 @@ Pytest في Python: بناء اختبارات احترافية وضمان جود
 
 جرّب المثال في ملف مستقل، ثم غيّر المدخلات عمداً ولاحظ طريقة استجابة البرنامج.
 
-~~~python
+```python
 import pytest
 def total(amount, rate):
     if amount < 0: raise ValueError("amount")
@@ -41,7 +41,7 @@ def total(amount, rate):
 @pytest.mark.parametrize("amount,rate,expected", [(100,.2,120),(50,.1,55)])
 def test_total(amount, rate, expected):
     assert total(amount, rate) == expected
-~~~
+```
 
 ## 4. التطبيق في مشروع حقيقي
 
