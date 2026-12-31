@@ -26,3 +26,5 @@ draft: false
 **المستوى المتقدم (11–25):** Decorators، وIterators وGenerators، وContext Managers، وType Hints، وDataclasses وEnums، وLogging، وAsyncio، وMultithreading وMultiprocessing، وتحليل الأداء، وSQLite، وأدوات CLI، وتغليف الحزم، وأمان التطبيقات، ثم مشروع متكامل لإدارة البيانات.
 
 كل درس يضم شرحاً ومثالاً قابلاً للتشغيل وتطبيقاً قصيراً. المسار لا يفترض خبرة سابقة، لكنه يفترض استخدام الطرفية والقدرة على إنشاء الملفات وتشغيلها.
+
+**المستوى الاحترافي (26–40):** مبادئ SOLID وأنماط التصميم، وAbstract Classes وProtocols، وProperties وDescriptors، وMetaclasses، واختبارات Pytest وMocking وTDD، وإدارة الذاكرة، وRegular Expressions، والتواريخ والمناطق الزمنية، وعملاء HTTP، وFastAPI، والمصادقة والتفويض، ثم مشروع REST API متكامل.
