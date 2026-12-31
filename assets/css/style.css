@@ -4164,3 +4164,15 @@ table {
 .footer .social a.social-linkedin i { color:#0A66C2 !important; }
 .footer .social a.social-pinterest,
 .footer .social a.social-pinterest i { color:#E60023 !important; }
+
+
+/* Mobile-only refinement: keep article card titles compact without affecting desktop. */
+@media (max-width: 640px) {
+  .article-card .article-card-body h2,
+  .home-article-card h2,
+  .home-article-card h3,
+  .discovery-card .article-card-body h2 {
+    font-size: clamp(.98rem, 3.8vw, 1.12rem);
+    line-height: 1.45;
+  }
+}
