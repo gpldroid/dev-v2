@@ -197,7 +197,10 @@ def main():
     ]
     print(f"Tag audit: {len(tag_usage)} distinct labels, {sum(len(paths) for paths in tag_usage.values())} uses, {len(duplicate_tag_groups)} candidate groups.")
     for group in sorted(duplicate_tag_groups, key=lambda items: sorted(items)[0][0]):
-        print("TAG_ALIAS_CANDIDATE: " + " | ".join(f"{tag} ({count}) [{\", \".join(paths)}]" for tag, count, paths in sorted(group)))
+        print("TAG_ALIAS_CANDIDATE: " + " | ".join(f"{tag} ({count})" for tag, count, paths in sorted(group)))
+        for tag, count, paths in sorted(group):
+            for article_path in paths:
+                print(f"TAG_ALIAS_FILE: {tag} | {article_path}")
 
     normalized = defaultdict(list)
     for filename, title in titles:
