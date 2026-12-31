@@ -1,0 +1,70 @@
+name: Daily AI article series
+
+on:
+  schedule:
+    - cron: "47 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-article-agent
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate and validate three Arabic lessons
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          ollama pull qwen2.5:3b
+
+      - name: Generate three articles with the local open model
+        env:
+          OLLAMA_MODEL: qwen2.5:3b
+          OLLAMA_HOST: http://127.0.0.1:11434
+          GITHUB_OUTPUT: ${{ github.output }}
+        run: python3 .github/scripts/daily_article_agent.py
+
+      - name: Validate generated articles
+        run: |
+          python3 .github/scripts/validate_article_quality.py --base origin/main
+
+      - name: Build the site
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.145.0'
+          extended: true
+      - name: Run Hugo build
+        run: hugo --minify --destination public
+
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet origin/main...HEAD; then
+            echo "No generated articles to submit."
+            exit 0
+          fi
+          gh pr create \
+            --base main \
+            --head "${GITHUB_REF_NAME}" \
+            --title "مقالات تعليمية يومية — $(date -u +%Y-%m-%d)" \
+            --body "## دفعة المقالات اليومية\n\n- ثلاثة دروس عربية ضمن سلسلة تعليمية واحدة.\n- أُنشئت محلياً باستخدام Qwen 2.5 3B عبر Ollama؛ لا توجد واجهة API مدفوعة.\n- اجتازت فحوص بنية المقالات وبناء Hugo.\n- تتطلب مراجعة بشرية لصحة التفاصيل والمراجع قبل الدمج والنشر.\n\nموعد التشغيل: 15:47 UTC يومياً."
