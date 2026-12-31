@@ -809,7 +809,7 @@ jobs:
             echo "Removed homepage featured-articles section is still present" >&2
             exit 1
           fi
-          check_url "/topics/" "topics-groups"
+          check_url "/topics/" "category-cloud-grid"
           check_url "/categories/" 'http-equiv="refresh"'
           if grep -Fq "استكشف مكتبة المقالات وابحث حسب التصنيف" "${homepage}"; then
             echo "Replaced article-library CTA is still present" >&2
