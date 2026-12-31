@@ -173,7 +173,7 @@ test("video library uses a responsive grid and only lists videos from the manife
   assert.match(css, /@media \(max-width: 980px\)/);
   assert.match(css, /@media \(max-width: 640px\)/);
   assert.match(base, /partial "footer\.html"/);
-  assert.doesNotMatch(base, /category-cloud\.html/);
+  assert.match(base, /partial "category-cloud\.html"/);
 });
 
 test("navigation category and service dropdowns are vertically scrollable", () => {
@@ -215,16 +215,17 @@ test("article ticker uses the canonical blog section and resolves article pages 
   assert.ok(dispatch.includes('eq $section "blog"'));
 });
 
-test("global footer contains the complete hierarchical eight-parent taxonomy", () => {
+test("global category cloud sits immediately above the structured footer", () => {
   const base = read("layouts/_default/baseof.html");
+  const cloud = read("layouts/partials/category-cloud.html");
   const footer = read("layouts/partials/footer.html");
   const css = read("assets/css/style.css");
-  assert.ok(base.indexOf('partial "footer.html"') > base.indexOf('<main id="main">'));
-  assert.doesNotMatch(base, /category-cloud\.html/);
-  assert.ok(footer.includes('class="footer-taxonomy"'));
-  assert.ok(footer.includes("site.Data.taxonomy.parents"));
-  assert.ok(footer.includes("range $parent.children"));
-  assert.ok(css.includes(".footer-taxonomy-groups"));
+  assert.ok(base.indexOf('partial "category-cloud.html"') < base.indexOf('partial "footer.html"'));
+  assert.ok(footer.includes('class="footer-nav-grid"'));
+  assert.ok(cloud.includes("site.Data.taxonomy.parents"));
+  assert.ok(cloud.includes("range $parent.children"));
+  assert.ok(css.includes(".category-cloud-grid"));
+  assert.ok(css.includes(".footer-nav-grid"));
 });
 
 test("cookie settings control uses a text label instead of a gear icon", () => {
