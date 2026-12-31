@@ -127,7 +127,7 @@ def classify(section: str, title: str) -> tuple[str, str]:
             return "digital-marketing", "content-internal-linking"
         return "digital-marketing", "marketing-strategy-campaigns"
 
-    if matches(title, r"وكلاء", r"\bA2A\b", r"\bAI\b", r"ذكاء اصطناعي", r"الذكاء الاصطناعي", r"LLM", r"\bRAG\b", r"\bGPT\b", r"Prompt", r"OpenAI", r"Claude", r"Gemini", r"نماذج لغوية", r"Model Context Protocol", r"\bMCP\b", r"Function Calling", r"Embeddings", r"Vector", r"الاستدلال", r"حقن الأوامر"):
+    if matches(title, r"وكلاء", r"\bA2A\b", r"\bAI\b", r"ذكاء اصطناعي", r"الذكاء الاصطناعي", r"LLM", r"\bRAG\b", r"\bGPT\b", r"Prompt", r"OpenAI", r"Claude", r"Gemini", r"نماذج لغوية", r"النماذج اللغوية", r"Model Router", r"توجيه طلبات النماذج", r"Model Context Protocol", r"\bMCP\b", r"Function Calling", r"Embeddings", r"Vector", r"الاستدلال", r"حقن الأوامر"):
         if matches(title, r"وكلاء", r"\bA2A\b", r"\bAI Agents?\b", r"وكلاء البرمجة"):
             return "artificial-intelligence", "ai-agents"
         if matches(title, r"\bRAG\b", r"مساعد معرفة"):
