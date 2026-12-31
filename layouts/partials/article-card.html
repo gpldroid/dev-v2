@@ -1,17 +1,13 @@
-<article class="card article-card" data-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-categories="{{ with .Params.categories }}{{ range $index, $category := . }}{{ if $index }},{{ end }}{{ $category }}{{ end }}{{ end }}">
+{{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+<article class="card article-card" data-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" data-categories="{{ with $assignment }}{{ .parent }}/{{ .child }}{{ end }}">
   <a class="article-card-cover-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "article-cover.html" (dict "page" . "class" "article-card-cover") }}</a>
   <div class="article-card-body">
     <time class="article-card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    {{ with .Description }}<p class="article-card-excerpt">{{ . }}</p>{{ else }}<p class="article-card-excerpt">{{ .Summary | plainify | htmlUnescape | truncate 155 }}</p>{{ end }}
-    {{ with .Params.categories }}
-      <nav class="article-card-categories" aria-label="تصنيفات المقال">
-        {{ range . }}
-          {{ $category := . }}
-          {{ with site.GetPage (printf "/categories/%s" (urlize $category)) }}
-            <a class="category-tag" href="{{ .RelPermalink }}">{{ $category }}</a>
-          {{ end }}
-        {{ end }}
+    {{ with .Description }}<p class="article-card-excerpt">{{ . }}</p>{{ else }}<p class="article-card-excerpt">{{ $.Summary | plainify | htmlUnescape | truncate 155 }}</p>{{ end }}
+    {{ with $assignment }}
+      <nav class="article-card-categories" aria-label="تصنيف المقال">
+        {{ with site.GetPage (printf "/topics/%s/%s" .parent .child) }}<a class="category-tag" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
       </nav>
     {{ end }}
     <a class="article-card-read" href="{{ .RelPermalink }}">قراءة المقال <span aria-hidden="true">←</span></a>
