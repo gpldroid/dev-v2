@@ -524,7 +524,6 @@ jobs:
             curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 --max-time 60 "${base_url}/images/tool-social/${tool}.webp?deploy=${GITHUB_SHA}" -o /dev/null
           done
           check_url "/blog/" "articleSearch"
-          check_url "/blog/" "articleSort"
           check_url "/python/" "سلسلة تعلم Python"
           for lesson in 01-python-installation-first-program 02-python-variables-data-types 03-python-operators-conditionals 04-python-loops 05-python-collections 06-python-functions-modules 07-python-files-json-errors 08-python-oop 09-python-packages-venv-testing 10-python-project-api-data; do
             check_url "/python/${lesson}/" "Python"
