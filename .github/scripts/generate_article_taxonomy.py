@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
-from collections import Counter
+import unicodedata
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,6 +49,62 @@ def title_keywords(title: str) -> list[str]:
         if len(normalized) >= 3 and normalized not in stopwords and normalized not in result:
             result.append(normalized)
     return result[:10]
+
+
+def front_matter_tags(source: str) -> list[str]:
+    match = re.match(r"^---\s*\n(.*?)\n---\s*(?:\n|$)", source, re.S)
+    if not match:
+        return []
+    lines = match.group(1).splitlines()
+    for index, line in enumerate(lines):
+        item = re.match(r"^tags:\s*(.*?)\s*$", line)
+        if not item:
+            continue
+        value = item.group(1).strip()
+        if value.startswith("["):
+            try:
+                parsed = ast.literal_eval(value)
+                return [str(tag).strip() for tag in parsed if str(tag).strip()]
+            except (SyntaxError, ValueError):
+                return [part.strip().strip("\"'") for part in value.strip("[]").split(",") if part.strip()]
+        tags = []
+        for following in lines[index + 1:]:
+            if following and not following[0].isspace():
+                break
+            entry = re.match(r"^\s+-\s+(.+?)\s*$", following)
+            if entry:
+                tags.append(entry.group(1).strip().strip("\"'"))
+        return tags
+    return []
+
+def slugify_tag(tag: str) -> str:
+    value = unicodedata.normalize("NFKC", tag).strip().lower()
+    value = re.sub(r"[\s_]+", "-", value)
+    value = re.sub(r"[^\w-]+", "", value, flags=re.UNICODE)
+    return re.sub(r"-+", "-", value).strip("-")
+
+def write_legacy_tag_redirects(tag_targets: dict[str, tuple[str, str]], root: Path) -> None:
+    output_root = root / "static" / "tags"
+    output_root.mkdir(parents=True, exist_ok=True)
+    for slug, (parent, child) in tag_targets.items():
+        if not slug:
+            continue
+        route = f"/topics/{parent}/{child}/"
+        html = f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://larache.xyz{route}">
+<meta http-equiv="refresh" content="0;url={route}">
+<title>تم نقل هذا الوسم</title>
+</head>
+<body><p>تم نقل صفحة الوسم إلى <a href="{route}">التصنيف الجديد</a>.</p></body>
+</html>
+"""
+        target = output_root / slug / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8")
 
 def classify(section: str, title: str) -> tuple[str, str]:
     # Classification is driven by the article title, not its source folder.
@@ -159,17 +217,23 @@ def main() -> int:
     assignments = {}
     counts: Counter[str] = Counter()
     child_counts: Counter[str] = Counter()
+    tag_targets: dict[str, Counter[tuple[str, str]]] = defaultdict(Counter)
     for section in SECTIONS:
         directory = args.root / "content" / section
         for path in sorted(directory.glob("*.md")):
             if path.name == "_index.md":
                 continue
             relative = path.relative_to(args.root / "content").as_posix()
-            title = front_matter_title(path.read_text(encoding="utf-8"), path.stem)
+            source = path.read_text(encoding="utf-8")
+            title = front_matter_title(source, path.stem)
             parent, child = classify(section, title)
             assignments[relative] = {"title": title, "parent": parent, "child": child, "keywords": title_keywords(title)}
             counts[parent] += 1
             child_counts[f"{parent}/{child}"] += 1
+            for tag in front_matter_tags(source):
+                slug = slugify_tag(tag)
+                if slug:
+                    tag_targets[slug][(parent, child)] += 1
 
     if len(counts) != 7:
         raise SystemExit(f"Expected exactly seven parent categories to be populated; found {len(counts)}: {dict(counts)}")
@@ -202,7 +266,10 @@ def main() -> int:
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tag_routes = {slug: counter.most_common(1)[0][0] for slug, counter in tag_targets.items() if counter}
+    write_legacy_tag_redirects(tag_routes, args.root)
     print(f"Generated title-based taxonomy for {len(assignments)} articles across {len(counts)} parent categories.")
+    print(f"Generated {len(tag_routes)} legacy tag redirects (not tag archives).")
     for parent, count in sorted(counts.items()):
         print(f"{parent}: {count}")
     print("Child category counts:")
