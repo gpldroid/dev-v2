@@ -149,14 +149,14 @@ def classify(section: str, title: str) -> tuple[str, str]:
             return "web-security", "identity-authentication"
         return "web-security", "application-api-security"
 
-    if matches(title, r"DNS", r"النطاق", r"الدومين", r"استضافة", r"Hosting", r"Cloudflare", r"GitHub Pages", r"\bTLS\b", r"\bSSL\b", r"HTTPS", r"الشهادات", r"QUIC", r"CDN", r"النسخ الاحتياطي", r"ترحيل", r"الانقطاع", r"التوفر", r"Cache-Control", r"CAA", r"DNSSEC", r"LCP", r"Core Web Vitals", r"\\bCLS\\b", r"\\bINP\\b", r"\\bFCP\\b", r"\\bTTFB\\b", r"تحميل الصور", r"تحسين الصور", r"التحميل"):
+    if matches(title, r"DNS", r"النطاق", r"الدومين", r"استضافة", r"Hosting", r"Cloudflare", r"GitHub Pages", r"\bTLS\b", r"\bSSL\b", r"HTTPS", r"الشهادات", r"QUIC", r"CDN", r"النسخ الاحتياطي", r"ترحيل", r"الانقطاع", r"التوفر", r"Cache-Control", r"CAA", r"DNSSEC", r"LCP", r"Core Web Vitals", r"\bCLS\b", r"\bINP\b", r"\bFCP\b", r"\bTTFB\b", r"تحميل الصور", r"تحسين الصور", r"التحميل"):
         if matches(title, r"DNS", r"النطاق", r"الدومين"):
             return "hosting-infrastructure", "dns-domains"
         if matches(title, r"Cloudflare"):
             return "hosting-infrastructure", "cloudflare-cdn"
         if matches(title, r"\bTLS\b", r"\bSSL\b", r"HTTPS", r"الشهادات", r"CAA"):
             return "hosting-infrastructure", "https-tls"
-        if matches(title, r"أداء", r"سرعة", r"Cache-Control", r"QUIC", r"الموثوقية", r"التوفر", r"LCP", r"Core Web Vitals", r"\\bCLS\\b", r"\\bINP\\b", r"\\bFCP\\b", r"\\bTTFB\\b", r"تحميل الصور", r"تحسين الصور", r"التحميل"):
+        if matches(title, r"أداء", r"سرعة", r"Cache-Control", r"QUIC", r"الموثوقية", r"التوفر", r"LCP", r"Core Web Vitals", r"\bCLS\b", r"\bINP\b", r"\bFCP\b", r"\bTTFB\b", r"تحميل الصور", r"تحسين الصور", r"التحميل"):
             return "hosting-infrastructure", "web-performance-reliability"
         return "hosting-infrastructure", "hosting-deployment"
 
