@@ -143,11 +143,11 @@ test("homepage tool cards render in a stable responsive grid with branded action
   const css = read("assets/css/style.css");
   assert.match(home, /home-tools-grid/);
   assert.match(home, /partial "homepage-tool-card\.html"/);
-  assert.match(home, /استخدم الأداة/);
+  const card = read("layouts/partials/homepage-tool-card.html");
+  assert.match(card, /استخدم الأداة/);
   assert.match(css, /home-tools-grid[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:980px\)[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:560px\)[\s\S]*?grid-template-columns:1fr/);
-  const card = read("layouts/partials/homepage-tool-card.html");
   assert.match(card, /home-tool-brand/);
   assert.match(card, /assets\/brand\/larache-logo\.svg/);
 });
@@ -158,7 +158,7 @@ test("homepage sidebar and footer reuse the same accessible social links", () =>
   const social = read("layouts/partials/social-links.html");
   assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(footer, /partial "social-links\.html"/);
-  assert.ok(footer.indexOf('class="footer-bottom"') > footer.indexOf('class="footer-grid"'));
+  assert.ok(footer.indexOf('class="footer-bottom"') > footer.indexOf("footer-grid"));
   assert.match(footer, /footer-bottom[\s\S]*?© \{\{ now\.Year \}\}/);
   for (const platform of ["social-whatsapp", "social-facebook", "social-email"]) {
     assert.ok(social.includes(platform), "missing social platform " + platform);
