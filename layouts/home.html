@@ -60,18 +60,87 @@
           </form>
           <div id="home-global-search-results" class="home-global-search-results" aria-live="polite" hidden></div>
         </section>
-        <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
-          <h3 id="home-side-popular-title">أحدث المقالات</h3>
-          <div class="home-popular-grid">
-            {{ $popularArticles := slice }}
-            {{ range site.RegularPages }}
-              {{ if eq .Type "blog" }}{{ $popularArticles = $popularArticles | append . }}{{ end }}
-            {{ end }}
-            {{ range first 4 (sort $popularArticles "Date" "desc") }}
-              {{ partial "article-card.html" . }}
-            {{ end }}
-          </div>
-        </section>
+        {{ $sidebarBlogArticles := slice }}
+        {{ range site.RegularPages }}
+          {{ if eq .Type "blog" }}
+            {{ $sidebarBlogArticles = $sidebarBlogArticles | append . }}
+          {{ end }}
+        {{ end }}
+        {{ $sidebarBlogArticles = sort $sidebarBlogArticles "Date" "asc" }}
+        {{ $usedSidebarArticles := newScratch }}
+
+        {{ $latestSidebarArticles := last 2 $sidebarBlogArticles }}
+        {{ if $latestSidebarArticles }}
+          <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
+            <h3 id="home-side-popular-title">أحدث المقالات</h3>
+            <div class="home-popular-grid">
+              {{ range $latestSidebarArticles }}
+                {{ $usedSidebarArticles.SetInMap "articles" .RelPermalink true }}
+                {{ partial "article-card.html" . }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
+
+        {{ $aiSidebarArticles := slice }}
+        {{ range $sidebarBlogArticles }}
+          {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+          {{ if and $assignment (eq $assignment.parent "artificial-intelligence") (not ($usedSidebarArticles.GetInMap "articles" .RelPermalink)) }}
+            {{ $aiSidebarArticles = $aiSidebarArticles | append . }}
+          {{ end }}
+        {{ end }}
+        {{ $aiSidebarArticles = last 2 $aiSidebarArticles }}
+        {{ if $aiSidebarArticles }}
+          <section class="home-side-card home-side-popular" aria-labelledby="home-side-featured-title">
+            <h3 id="home-side-featured-title">مقالات مميزة</h3>
+            <div class="home-popular-grid">
+              {{ range $aiSidebarArticles }}
+                {{ $usedSidebarArticles.SetInMap "articles" .RelPermalink true }}
+                {{ partial "article-card.html" . }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
+
+        {{ $seoSidebarArticles := slice }}
+        {{ range $sidebarBlogArticles }}
+          {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+          {{ if and $assignment (eq $assignment.parent "digital-marketing") (eq $assignment.child "seo-search-visibility") (not ($usedSidebarArticles.GetInMap "articles" .RelPermalink)) }}
+            {{ $seoSidebarArticles = $seoSidebarArticles | append . }}
+          {{ end }}
+        {{ end }}
+        {{ $seoSidebarArticles = last 2 $seoSidebarArticles }}
+        {{ if $seoSidebarArticles }}
+          <section class="home-side-card home-side-popular" aria-labelledby="home-side-most-viewed-title">
+            <h3 id="home-side-most-viewed-title">الأكثر مشاهدة</h3>
+            <div class="home-popular-grid">
+              {{ range $seoSidebarArticles }}
+                {{ $usedSidebarArticles.SetInMap "articles" .RelPermalink true }}
+                {{ partial "article-card.html" . }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
+
+        {{ $webSidebarArticles := slice }}
+        {{ range $sidebarBlogArticles }}
+          {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+          {{ if and $assignment (eq $assignment.parent "web-development") (not ($usedSidebarArticles.GetInMap "articles" .RelPermalink)) }}
+            {{ $webSidebarArticles = $webSidebarArticles | append . }}
+          {{ end }}
+        {{ end }}
+        {{ $webSidebarArticles = last 2 $webSidebarArticles }}
+        {{ if $webSidebarArticles }}
+          <section class="home-side-card home-side-popular" aria-labelledby="home-side-web-development-title">
+            <h3 id="home-side-web-development-title">تطوير المواقع</h3>
+            <div class="home-popular-grid">
+              {{ range $webSidebarArticles }}
+                {{ $usedSidebarArticles.SetInMap "articles" .RelPermalink true }}
+                {{ partial "article-card.html" . }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
         <nav class="home-side-card home-side-categories" aria-label="أقسام الموقع">
           <h3>الأقسام الرئيسية</h3>
           <ul>
