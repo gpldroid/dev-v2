@@ -515,7 +515,9 @@ jobs:
           # Verify stable homepage structure; advertising scripts are optional and must not gate deployment.
           check_url "/" "home-shell"
           check_url "/" "home-featured-section"
-          check_url "/" "home-category-grid-section"
+          check_url "/" "home-tools-section"
+          check_url "/" "home-tool-brand"
+          check_url "/" "استخدم الأداة"
           check_url "/tools/" "toolsSearch"
           check_url "/tools/" "tool-card"
           for tool in javascript-formatter typescript-formatter markdown-formatter yaml-formatter; do
