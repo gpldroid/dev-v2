@@ -48,5 +48,5 @@ jobs:
           git commit -m "Migrate articles to approved parent and child taxonomy"
           git push --set-upstream origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" \
-            --title "Migrate 243 articles to the eight-parent taxonomy" \
+            --title "Migrate article metadata to the eight-parent taxonomy" \
             --body "Automated metadata-only migration: one approved parent slug in categories and one matching child slug in tags. Historical tag destinations are retained as noindex redirects. Article bodies, canonical URLs and aliases are unchanged."
