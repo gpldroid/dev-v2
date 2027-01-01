@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-wordpress-responsive-images-webp-media-optimization.html"
 url: "/web-development/2026-12-19-wordpress-responsive-images-webp-media-optimization/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Responsive Images", "srcset", "sizes", "WebP", "Media Library", "Image Optimization", "إدارة المحتوى والمنصات"]
+categories: ["content-management"]
+tags: ["wordpress"]
 type: blog
 draft: false
 ---

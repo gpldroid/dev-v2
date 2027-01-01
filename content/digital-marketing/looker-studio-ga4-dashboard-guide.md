@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/looker-studio-ga4-dashboard-guide.html"
 url: "/digital-marketing/looker-studio-ga4-dashboard-guide/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics", "Looker Studio", "Analytics Dashboard", "Data API", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

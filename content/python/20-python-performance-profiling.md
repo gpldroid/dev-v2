@@ -6,8 +6,8 @@ draft: false
 url: "/python/20-python-performance-profiling/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python","برمجة متقدمة","القياس قبل التحسين"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 20
 ---

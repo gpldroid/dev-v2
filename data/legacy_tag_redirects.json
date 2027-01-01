@@ -1,0 +1,2606 @@
+{
+  "304-not-modified": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "a2a-protocol": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "ab-testing": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "abm": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "abstract-classes-protocols": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "access-control": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "accessibility": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "accessibility-testing": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "account-based-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "action-scheduler": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "adversarial-testing": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "agent-interoperability": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "agent-registry": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "agent2agent": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "agentic-ai": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "agentic-workflows": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "ai-agents": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "ai-automation": {
+    "parent": "artificial-intelligence",
+    "child": "ai-workflow-automation"
+  },
+  "ai-coding": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "ai-control-plane": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "ai-cost-optimization": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "ai-evaluation": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "ai-governance": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "ai-integration": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "ai-observability": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "ai-operations": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "ai-privacy": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "ai-red-teaming": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "ai-search": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "ai-security": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "ajax": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "alt-svc": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "analytics": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "analytics-dashboard": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "analytics-engineering": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "analytics-governance": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "analytics-identity": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "api": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "api-authentication": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "api-authentication-authorization": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "api-keys": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "api-mocking": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "api-quotas": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "api-security": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "application-panel": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "application-passwords": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "archive-pages": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "asyncawait": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "attribution": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "audience-triggers": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "audiences": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "authentication": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "authorization": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "automated-testing": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "axe-core": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "b2b-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "backend": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "backorders": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "backpressure": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "backup": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "bigquery": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "bimi": {
+    "parent": "web-security",
+    "child": "privacy-email-security"
+  },
+  "blended": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "block-editor": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "block-themes": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "blogger": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "brand-partnerships": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "breakpoints": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "browser-automation": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "browser-extensions": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "budget-allocation": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "build-tools": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "bulk-product-updates": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "buying-committee": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "caa-record": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "cache-control": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "campaign-measurement": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "campaign-optimization": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "campaign-tracking": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "canonical": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "cardinality": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "cart-fragments": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "cascade-layers": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "certificate-authority": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "certificate-chain": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "checkout": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "checkout-blocks": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "child-theme": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "chrome-devtools": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "chrome-extensions": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "ci": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "cicd": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "class": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "clicks": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "client-id": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "closed-loop-measurement": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "cloudflare": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "cloudflare-workers": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "cls": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "cms": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "code-splitting": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "coding-agents": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "commerce-media": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "concurrency": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "consent-management": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "consent-mode-v2": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "console": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "container-queries": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "content-discovery": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "content-refresh": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "content-security-policy": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "conversational-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "conversion-rate": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "conversion-rate-optimization": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "core-web-vitals": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "cors": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "coupons": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "coverage": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "cpu-bound": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "cpu-usage": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "crawl-budget": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "crawlability": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "creator-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "crm": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "cro": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "cross-device-measurement": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "cross-domain-measurement": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "csp": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "csrf": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "css": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "css-layout": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "css-variables": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "csv-export": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "csv-import": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "cumulative-layout-shift": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "current-user-can": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "custom-channel-groups": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "custom-dimensions": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "custom-elements": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "custom-metrics": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "custom-post-types": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "custom-taxonomies": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "customer-data": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "customer-engagement": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "customer-journey": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "customer-loyalty": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "customer-retention": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "data-api": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "data-deletion": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "data-driven-attribution": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "data-export": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "data-filters": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "data-governance": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "data-minimization": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "data-quality": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "data-retention": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "data-thresholds": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "database-performance": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "database-security": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "datetime-timezones": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "debugging": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "debugview": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "dependency-security": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "design-patterns": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "detached-dom": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "developer-tools": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "device-based": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "diagnostics": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "dig": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "digital-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "discount-rules": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "dkim": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "dmarc": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "dns": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "dns-security": {
+    "parent": "web-security",
+    "child": "privacy-email-security"
+  },
+  "dnskey": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "dnssec": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "dom-nodes": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "dom-snapshots": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "domain-security": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "ds-record": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "e2e-testing": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "ecommerce": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "ecommerce-integrations": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "ecommerce-operations": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "ecommerce-seo": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "ecommerce-tracking": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "ecommerce-ux": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "editorial-workflow": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "email-authentication": {
+    "parent": "web-security",
+    "child": "privacy-email-security"
+  },
+  "email-deliverability": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "email-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "email-workflows": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "end-to-end-testing": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "error-handling": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "error-monitoring": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "etag": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "event-loop": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "event-parameters": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "event-tracking": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "event-validation": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "explain": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "express": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "extension-security": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "fallback-routing": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "fastapi-integrated-project": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "fastapi-rest-api": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "fetchpriority": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "fido2": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "file-handling": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "file-search": {
+    "parent": "artificial-intelligence",
+    "child": "rag-knowledge-assistants"
+  },
+  "file-upload": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "file-upload-security": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "firewall-rules": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "first-party-data": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "flaky-tests": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "flame-chart": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "flat-rate-shipping": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "for": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "free-shipping": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "frontend": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "frontend-architecture": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "frontend-debugging": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "frontend-performance": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "frontend-testing": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "function-calling": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "funnel-exploration": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "ga4": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "geo": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "github-actions": {
+    "parent": "developer-tools",
+    "child": "ci-cd-quality"
+  },
+  "github-pages": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "google-ads": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "google-analytics": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "google-analytics-data-api": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "google-merchant-center": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "google-search": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "google-search-central": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "google-search-console": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "google-tag-manager": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "googlebot": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "graceful-shutdown": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "groundedness": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "gtin": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "gutenberg": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "hardening": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "heap-profiling": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "heap-snapshot": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "high-performance-order-storage": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "hmac": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "hold-stock": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "host-permissions": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "hpos": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "hreflang": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "html-css": {
+    "parent": "content-management",
+    "child": "blogger"
+  },
+  "html-templates": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "http": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "http-caching": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "http-requests": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "http-server": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "http3": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "https": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "https-security": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "hugo": {
+    "parent": "developer-tools",
+    "child": "ci-cd-quality"
+  },
+  "human-approval": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "human-in-the-loop": {
+    "parent": "artificial-intelligence",
+    "child": "ai-workflow-automation"
+  },
+  "idempotency": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "idor": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "if-else": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "image-optimization": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "image-seo": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "import": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "incrementality": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "indexeddb": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "indexes": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "indexing": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "influencer-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "infrastructure": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "inp": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "inspector": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "integration": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "interaction-to-next-paint": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "interactivity-api": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "internal-traffic": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "international-seo": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "inventory": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "javascript": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "javascript-debugging": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "javascript-heap": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "json": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "json-schema": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "key-events": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "landing-page-optimization": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "largest-contentful-paint": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "last-click": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "last-modified": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "layers": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "layout-shift": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "layout-stability": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "lcp": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "lead-generation": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "lead-nurturing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "lifecycle-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "lighthouse-ci": {
+    "parent": "developer-tools",
+    "child": "ci-cd-quality"
+  },
+  "llm-evals": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "llm-evaluation": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "llm-monitoring": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "llm-routing": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "llm-security": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "llm-validation": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "local-overrides": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "local-seo": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "local-storage": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "looker-studio": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "main-thread": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "malware-scanning": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "manifest-v3": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "marketing-analytics": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "marketing-automation": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "marketing-measurement": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "marketing-mix-modeling": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "marketing-strategy": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "mcp": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "measurement-protocol": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "measurement-qa": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "measurement-reconciliation": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "media-library": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "media-mix-modeling": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "memory-leak": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "memory-management": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "message-templates": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "meta-ads": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "metaclasses": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "mime": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "mini-cart": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "mmm": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "mocking": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "model-context-protocol": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "model-gateway": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "model-router": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "multilingual-seo": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "multimodal-search": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "mysql": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "nameservers": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "network-admin": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "network-security": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "network-testing": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "network-waterfall": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "nodejs": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "nodetest": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "nonce": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "npm": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "nslookup": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "observed": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "oidc": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "oop": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "openid-connect": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "openssl": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "operations": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "opt-in": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "order-emails": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "order-management": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "order-migration": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "order-processing": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "organic-search": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "overselling": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "owasp": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "owasp-genai": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "pagination": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "paid-advertising": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "paint-flashing": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "passkeys": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "password-hashing": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "payment-gateway": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "pdo": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "performance": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "performance-budgets": {
+    "parent": "developer-tools",
+    "child": "ci-cd-quality"
+  },
+  "performance-monitor": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "performance-panel": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "permission-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "php": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "pip": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "playwright": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "plugin-compatibility": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "predictive-metrics": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "prepared-statements": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "privacy": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "privacy-first-marketing": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "product-catalog": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "product-data": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "product-feed": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "product-reviews": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "production-debugging": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "profiling": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "progressive-enhancement": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "promises": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "prompt-injection": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "properties-descriptors": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "propertyquota": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "public-key-cryptography": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "pull-requests": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "puppeteer": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "purchase-event": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "pwa": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "pytest": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "python": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "quality-assurance": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "queries": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "query-tuning": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "quic": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "rag": {
+    "parent": "artificial-intelligence",
+    "child": "rag-knowledge-assistants"
+  },
+  "range": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "rate-limiting": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "rbac": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "re2": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "recorder": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "recurring-payments": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "reels": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "referral-traffic": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "refunds": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "regex": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "register-post-type": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "register-taxonomy": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "regular-expressions": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "reliability": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "remarketing": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "rendering": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "renewals": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "repeat-purchase": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "reporting": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "reporting-identity": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "request-blocking": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "requests": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "responsive-design": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "responsive-images": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "rest-api": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "retail-media": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "retrieval-augmented-generation": {
+    "parent": "artificial-intelligence",
+    "child": "rag-knowledge-assistants"
+  },
+  "review-moderation": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "roas": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "robots-meta-tags": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "robotstxt": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "roles-and-capabilities": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "rollback": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "runreport": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "runtime-performance": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "runtime-security": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "samesite-cookies": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "sbom": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "scheduling": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "schema-validation": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "screenshot-testing": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "search-performance": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "secret-management": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "secure-development": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "security": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "security-headers": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "seo": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "seo-المحلي": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "seo-وظهور-المواقع": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "server-logs": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "server-side-request-forgery": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "server-side-tracking": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "service-workers": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "session-id": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "sessions": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "shadow-dom": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "shipping-zones": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "short-form-video": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "sigterm": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "sitemap-index": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "sizes": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "sku": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "small-business": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "smtp": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "sni": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "social-media": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "software-engineering": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "solid-principles": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "source-maps": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "source-medium": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "specificity": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "spf": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "sql": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "sql-optimization": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "srcset": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "ssrf": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "staging": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "star-ratings": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "stock-management": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "store-api": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "streams": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "structured-data": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "structured-outputs": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "subdirectories": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "subdomains": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "supertest": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "supply-chain-security": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "system-cron": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "tag-assistant": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "target-audience": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "technical-seo": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "template-hierarchy": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "test-driven-development": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "test-isolation": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "theme-development": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "themejson": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "threat-modeling": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "tiktok": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "tls": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "tls-13": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "trace-viewer": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "tracing": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "traffic-acquisition": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "transactional-email": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "transactions": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "ttl": {
+    "parent": "hosting-infrastructure",
+    "child": "dns-domains"
+  },
+  "typescript": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "ui-testing": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "uptime-monitoring": {
+    "parent": "hosting-infrastructure",
+    "child": "hosting-deployment"
+  },
+  "usage-restrictions": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "user-data": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "user-flow": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "user-id": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "user-journey": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "user-permissions": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "utm": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "ux": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "v8": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "vector-search": {
+    "parent": "artificial-intelligence",
+    "child": "rag-knowledge-assistants"
+  },
+  "venv": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "verified-owner": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "video-marketing": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "video-seo": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "view-transitions-api": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "visual-regression": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "waf": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "wc-cart-fragments": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "wcag": {
+    "parent": "developer-tools",
+    "child": "automated-testing"
+  },
+  "web-animations": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "web-components": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "web-performance": {
+    "parent": "hosting-infrastructure",
+    "child": "web-performance-reliability"
+  },
+  "web-security": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "webauthn": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "webhooks": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "webp": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "website-security": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "whatsapp-business": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "while": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "woocommerce": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "woocommerce-subscriptions": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "wordpress": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "wordpress-architecture": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "wordpress-multisite": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "wordpress-rest-api": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "wordpress-security": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "worker-threads": {
+    "parent": "programming",
+    "child": "programming-languages"
+  },
+  "workload-identity": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "wp-cli": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "wp-cron": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "wp-mail": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "x509": {
+    "parent": "hosting-infrastructure",
+    "child": "https-tls"
+  },
+  "xml-sitemap": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "xss": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "youtube-shorts": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "zod": {
+    "parent": "web-development",
+    "child": "backend-apis-databases"
+  },
+  "أتمتة-الأعمال": {
+    "parent": "artificial-intelligence",
+    "child": "ai-workflow-automation"
+  },
+  "أدوات-المطورين": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "أمان-المواقع": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "أمان-النماذج": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "أمن-التطبيقات": {
+    "parent": "artificial-intelligence",
+    "child": "llm-prompt-engineering"
+  },
+  "أمن-الذكاء-الاصطناعي": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "أمن-المواقع": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "أمن-المواقع-والتطبيقات": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "أمن-النشر": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "أمن-تسجيل-الدخول": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "أنواع-البيانات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "أول-برنامج-python": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "إدارة-الأسرار": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "إدارة-المحتوى-والمنصات": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "إدارة-عمر-الموارد": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "إمكانية-الوصول": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "اختبار-النماذج": {
+    "parent": "artificial-intelligence",
+    "child": "ai-evaluation-observability"
+  },
+  "اختبارات-المواقع": {
+    "parent": "developer-tools",
+    "child": "ci-cd-quality"
+  },
+  "الأمان-من-التصميم": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الاختبارات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الاستثناءات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الاستضافة-والنطاقات-والبنية-التحتية": {
+    "parent": "hosting-infrastructure",
+    "child": "hosting-deployment"
+  },
+  "البرمجة-كائنية-التوجه": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "التجارة-الإلكترونية": {
+    "parent": "digital-marketing",
+    "child": "ecommerce-woocommerce"
+  },
+  "التحقق-من-المدخلات": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "التحليلات-وقياس-الأداء": {
+    "parent": "digital-marketing",
+    "child": "analytics-measurement"
+  },
+  "التزامن-التعاوني-لمهام-io": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "التسويق-الرقمي": {
+    "parent": "digital-marketing",
+    "child": "marketing-strategy-campaigns"
+  },
+  "التقييم-الكسول-وتدفق-البيانات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "التوازي-عبر-العمليات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الحزم": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الحلقات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الخيوط-ومشاركة-الذاكرة": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الدوال": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الدوال-القابلة-للتوسعة": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الذكاء-الاصطناعي": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  },
+  "الشروط": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الصلاحيات": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "القوائم": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "القواميس": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "القياس-قبل-التحسين": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "المتغيرات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "المحتوى-المحلي": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "المحتوى-المفيد": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "المصادقة": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "المعاملات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "الملفات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "النسخ-الاحتياطي": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "الوحدات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "برمجة-احترافية": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "برمجة-متقدمة": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "بلوجر": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "تثبيت-python": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "تحديث-wordpress": {
+    "parent": "content-management",
+    "child": "wordpress"
+  },
+  "تحديث-القالب": {
+    "parent": "content-management",
+    "child": "blogger"
+  },
+  "تحديث-المحتوى": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "تدقيق-المحتوى": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "تدوير-المفاتيح": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "تسجيل-الأحداث-والتشخيص": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "تسجيل-الدخول": {
+    "parent": "web-security",
+    "child": "identity-authentication"
+  },
+  "تشخيص-الأداء": {
+    "parent": "developer-tools",
+    "child": "chrome-devtools"
+  },
+  "تطبيق-إدارة-مهام-متكامل": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "تطوير-الويب-والبرمجة": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "تكامل-الأدوات": {
+    "parent": "artificial-intelligence",
+    "child": "ai-workflow-automation"
+  },
+  "تنبيهات-الأعطال": {
+    "parent": "hosting-infrastructure",
+    "child": "hosting-deployment"
+  },
+  "تنظيم-الواجهات": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "توزيع-الحزم": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "حماية-البيانات": {
+    "parent": "artificial-intelligence",
+    "child": "ai-security-governance"
+  },
+  "حماية-المواقع": {
+    "parent": "web-security",
+    "child": "application-api-security"
+  },
+  "سير-العمل": {
+    "parent": "artificial-intelligence",
+    "child": "ai-workflow-automation"
+  },
+  "صفحات-الخدمات": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "صيانة-المواقع": {
+    "parent": "hosting-infrastructure",
+    "child": "hosting-deployment"
+  },
+  "عقود-الأنواع-في-المشاريع": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "فهرسة-google": {
+    "parent": "digital-marketing",
+    "child": "seo-search-visibility"
+  },
+  "قاعدة-بيانات-مدمجة": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "قالب-blogger": {
+    "parent": "content-management",
+    "child": "blogger"
+  },
+  "قواعد-المعرفة": {
+    "parent": "artificial-intelligence",
+    "child": "rag-knowledge-assistants"
+  },
+  "مراقبة-المواقع": {
+    "parent": "hosting-infrastructure",
+    "child": "hosting-deployment"
+  },
+  "مشروع-عملي": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "نسخ-احتياطي": {
+    "parent": "content-management",
+    "child": "blogger"
+  },
+  "نماذج-html": {
+    "parent": "web-development",
+    "child": "frontend-development"
+  },
+  "نماذج-بيانات-واضحة": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "نية-البحث": {
+    "parent": "digital-marketing",
+    "child": "content-internal-linking"
+  },
+  "هياكل-البيانات": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "واجهات-سطر-الأوامر": {
+    "parent": "programming",
+    "child": "python-development"
+  },
+  "وكلاء-الذكاء-الاصطناعي": {
+    "parent": "artificial-intelligence",
+    "child": "ai-agents"
+  }
+}

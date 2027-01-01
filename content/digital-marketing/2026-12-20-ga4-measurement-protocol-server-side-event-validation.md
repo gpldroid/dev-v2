@@ -7,8 +7,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-measurement-protocol-server-side-events-validation.html"
 url: "/digital-marketing/2026-12-20-ga4-measurement-protocol-server-side-event-validation/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Measurement Protocol", "Server-side Tracking", "client_id", "session_id", "Event Validation", "Node.js", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

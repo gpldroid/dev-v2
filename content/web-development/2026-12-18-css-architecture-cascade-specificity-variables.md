@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-css-architecture-cascade-specificity-variables.html"
 url: "/web-development/2026-12-18-css-architecture-cascade-specificity-variables/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["CSS", "Cascade Layers", "Specificity", "CSS Variables", "تنظيم الواجهات", "تطوير الويب والبرمجة"]
+categories: ["web-development"]
+tags: ["frontend-development"]
 type: blog
 draft: false
 ---

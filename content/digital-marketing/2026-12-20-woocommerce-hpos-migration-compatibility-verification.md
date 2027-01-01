@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-woocommerce-hpos-migration-compatibility-verification.html"
 url: "/digital-marketing/2026-12-20-woocommerce-hpos-migration-compatibility-verification/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "HPOS", "High-Performance Order Storage", "Order Migration", "WP-CLI", "Plugin Compatibility", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

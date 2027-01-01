@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-view-transitions-api-progressive-enhancement.html"
 url: "/web-development/2026-12-21-view-transitions-api-progressive-enhancement/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["View Transitions API", "CSS", "JavaScript", "Progressive Enhancement", "Web Animations", "Accessibility", "تطوير الويب والبرمجة"]
+categories: ["web-development"]
+tags: ["frontend-development"]
 type: blog
 draft: false
 image_alt: "توضيح انتقال بصري بين حالتين لواجهة موقع باستخدام View Transitions API"

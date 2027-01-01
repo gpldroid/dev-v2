@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/tls-certificate-renewal-monitoring.html"
 url: "/web-development/tls-certificate-renewal-monitoring/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
+categories: ["hosting-infrastructure"]
 images: ["/images/posts/tls-certificate-renewal-monitoring.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: فهم تجديد شهادات TLS ومراقبة تاريخ الانتهاء"
-tags: ["أمن المواقع والتطبيقات"]
+tags: ["https-tls"]
 ---
 <p>انتهاء شهادة TLS قد يجعل المتصفحات تعرض تحذيراً يمنع الزوار من استخدام الموقع. لذلك لا ينبغي أن يعتمد تجديد الشهادة على تذكر موعد الانتهاء؛ الأفضل أتمتة التجديد ومراقبة النتيجة والتنبيه عند الفشل قبل أن يتأثر المستخدمون.</p>
 <h2>جرد الشهادات والنطاقات</h2><p>أنشئ قائمة بالشهادات وأسماء النطاقات التي تغطيها ومكان تثبيتها وجهة إصدارها وطريقة التحقق وتاريخ الانتهاء. انتبه إلى الشهادات المستخدمة على CDN والخادم الأصلي ولوحات الإدارة وواجهات API؛ قد تختلف دورة التجديد بينها.</p>

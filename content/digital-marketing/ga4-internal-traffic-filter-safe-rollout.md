@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/ga4-internal-traffic-filter-safe-rollout.html"
 url: "/digital-marketing/ga4-internal-traffic-filter-safe-rollout/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics", "Internal Traffic", "Data Filters", "Data Quality", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

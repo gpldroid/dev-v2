@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-14-chrome-devtools-network-waterfall-debugging.html"
 url: "/web-development/2026-12-14-chrome-devtools-network-waterfall-debugging/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Network Waterfall", "تشخيص الأداء", "HTTP", "Frontend", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 image_alt: "مقال: تحليل Network Waterfall في Chrome DevTools لتشخيص بطء الموقع"

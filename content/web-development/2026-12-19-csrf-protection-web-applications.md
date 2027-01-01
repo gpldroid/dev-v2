@@ -5,8 +5,8 @@ date: 2026-12-19
 draft: false
 type: blog
 authors: ["عماد الدين لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["CSRF", "SameSite Cookies", "Web Security", "OWASP", "HTTP", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 aliases:
   - "/blog/articles/2026-12-19-csrf-protection-web-applications/"
 url: "/web-development/2026-12-19-csrf-protection-web-applications/"

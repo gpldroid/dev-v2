@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-ai-coding-agents-safe-workflow.html"
 url: "/artificial-intelligence/2026-12-21-ai-coding-agents-safe-workflow/"
 authors: ["عماد الدين لمراني"]
-categories: ["وكلاء الذكاء الاصطناعي"]
-tags: ["Coding Agents", "AI Coding", "Software Engineering", "Pull Requests", "Secure Development", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["ai-agents"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة وكيل البرمجة من وصف المهمة إلى فرع مستقل واختبارات ومراجعة بشرية ثم الدمج"

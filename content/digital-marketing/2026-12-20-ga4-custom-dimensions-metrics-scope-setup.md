@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-custom-dimensions-metrics-scope-setup.html"
 url: "/digital-marketing/2026-12-20-ga4-custom-dimensions-metrics-scope-setup/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics", "Custom Dimensions", "Custom Metrics", "Event Parameters", "Cardinality", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

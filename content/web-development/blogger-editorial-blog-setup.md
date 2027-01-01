@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/blogger-editorial-blog-setup.html"
 url: "/web-development/blogger-editorial-blog-setup/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
+categories: ["content-management"]
 images: ["/images/posts/blogger-editorial-blog-setup.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: إنشاء مدونة Blogger بهوية تحريرية واضحة"
-tags: ["إدارة المحتوى والمنصات"]
+tags: ["blogger"]
 ---
 <p>إنشاء مدونة Blogger ناجحة يبدأ بتحديد ما ستنشره ولمن، ثم تنظيم الموضوعات والقالب والتنقل قبل نشر عدد كبير من المقالات. التصميم وحده لا يصنع مدونة مفيدة؛ يحتاج القارئ إلى وعد تحريري واضح، ومحتوى أصلي، وطريقة سهلة للعثور على الموضوعات ذات الصلة.</p>
 <h2>حدد الجمهور والوعد التحريري</h2>

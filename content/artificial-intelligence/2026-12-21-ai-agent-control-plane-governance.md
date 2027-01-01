@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-ai-agent-control-plane-governance.html"
 url: "/artificial-intelligence/2026-12-21-ai-agent-control-plane-governance/"
 authors: ["عماد الدين لمراني"]
-categories: ["وكلاء الذكاء الاصطناعي"]
-tags: ["Agentic AI", "AI Control Plane", "AI Governance", "Agent Registry", "Runtime Security", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["ai-agents"]
 type: blog
 draft: false
 image_alt: "مخطط معماري يوضح طبقة التحكم المركزية التي تربط سجل الوكلاء بالهوية والسياسات والتشغيل والمراقبة والمراجعة البشرية"

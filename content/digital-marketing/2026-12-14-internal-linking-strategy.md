@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-internal-linking-strategy.html"
 url: "/digital-marketing/2026-12-14-internal-linking-strategy/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
 type: blog
 draft: false
 image_alt: "مقال: بناء الروابط الداخلية: كيف تنظم المقالات وتوزع قيمة الصفحات"
-tags: ["SEO وظهور المواقع"]
+tags: ["seo-search-visibility"]
 ---
 
 ## الروابط الداخلية جزء من بنية المحتوى

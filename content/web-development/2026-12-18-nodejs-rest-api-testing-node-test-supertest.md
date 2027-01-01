@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-nodejs-rest-api-testing-node-test-supertest.html"
 url: "/web-development/2026-12-18-nodejs-rest-api-testing-node-test-supertest/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Node.js", "Express", "REST API", "Automated Testing", "node:test", "Supertest", "تطوير الويب والبرمجة"]
+categories: ["developer-tools"]
+tags: ["automated-testing"]
 type: blog
 draft: false
 ---

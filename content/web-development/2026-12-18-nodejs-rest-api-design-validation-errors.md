@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-nodejs-rest-api-design-validation-errors.html"
 url: "/web-development/2026-12-18-nodejs-rest-api-design-validation-errors/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Node.js", "REST API", "Express", "HTTP", "Zod", "Backend", "تطوير الويب والبرمجة"]
+categories: ["web-development"]
+tags: ["backend-apis-databases"]
 type: blog
 draft: false
 ---

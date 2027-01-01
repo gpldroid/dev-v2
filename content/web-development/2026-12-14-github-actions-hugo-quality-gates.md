@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-14-github-actions-hugo-quality-gates.html"
 url: "/web-development/2026-12-14-github-actions-hugo-quality-gates/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["GitHub Actions", "Hugo", "CI", "اختبارات المواقع", "GitHub Pages", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["ci-cd-quality"]
 type: blog
 draft: false
 image_alt: "مقال: بناء بوابة جودة لموقع Hugo باستخدام GitHub Actions"

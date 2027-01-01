@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/woocommerce-subscriptions-renewal-management.html"
 url: "/digital-marketing/woocommerce-subscriptions-renewal-management/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "WooCommerce Subscriptions", "Recurring Payments", "Renewals", "Ecommerce Operations", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

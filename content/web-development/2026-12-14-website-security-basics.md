@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-website-security-basics.html"
 url: "/web-development/2026-12-14-website-security-basics/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
+categories: ["web-security"]
 type: blog
 draft: false
 image_alt: "مقال: أساسيات حماية موقع الشركة: إجراءات لا ينبغي تأجيلها"
-tags: ["أمن المواقع والتطبيقات"]
+tags: ["application-api-security"]
 ---
 
 ## ابدأ بتحديد ما تريد حمايته

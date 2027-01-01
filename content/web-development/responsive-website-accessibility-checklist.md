@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/responsive-website-accessibility-checklist.html"
 url: "/web-development/responsive-website-accessibility-checklist/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
+categories: ["web-development"]
 type: blog
 draft: false
 images: ["/images/posts/responsive-website-accessibility-checklist.webp"]
 image_alt: "غلاف مقال: كيف تراجع سهولة استخدام موقعك على الهاتف وإمكانية الوصول؟"
-tags: ["تطوير الويب والبرمجة"]
+tags: ["frontend-development"]
 ---
 <p>قد يبدو الموقع جميلاً على شاشة الحاسوب، لكنه يصبح مرهقاً عندما يفتحه الزائر من هاتف صغير أو يحاول استخدامه بلوحة المفاتيح. جودة الواجهة لا تقاس بالمظهر وحده؛ بل بقدرة الزائر على فهم الصفحة والوصول إلى ما يريد دون عوائق. هذه المراجعة تساعدك على اكتشاف المشكلات الشائعة قبل نشر أي تحديث.</p>
 

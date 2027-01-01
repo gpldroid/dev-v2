@@ -6,8 +6,8 @@ draft: false
 url: "/python/04-python-loops/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "تعلم البرمجة"]
-tags: ["Python","الحلقات","for","while","range"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 4
 ---

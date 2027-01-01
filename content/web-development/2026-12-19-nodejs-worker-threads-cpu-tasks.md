@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-nodejs-worker-threads-cpu-tasks.html"
 url: "/web-development/2026-12-19-nodejs-worker-threads-cpu-tasks/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Node.js", "Worker Threads", "Concurrency", "CPU Bound", "JavaScript", "Performance", "تطوير الويب والبرمجة"]
+categories: ["programming"]
+tags: ["programming-languages"]
 type: blog
 draft: false
 ---

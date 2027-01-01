@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/woocommerce-payment-shipping-testing.html"
 url: "/digital-marketing/woocommerce-payment-shipping-testing/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
+categories: ["digital-marketing"]
 images: ["/images/posts/woocommerce-payment-shipping-testing.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: فحص بوابة الدفع والشحن قبل نشر متجر WooCommerce"
-tags: ["التجارة الإلكترونية"]
+tags: ["ecommerce-woocommerce"]
 ---
 <p>إعداد الدفع والشحن في WooCommerce لا يكتمل بمجرد تفعيل بوابة أو إضافة سعر توصيل. يجب اختبار المناطق والعملات والضرائب والطلبات الفاشلة والإلغاء والاسترداد، والتأكد من أن العميل يرى التكلفة والشروط قبل تأكيد الشراء.</p>
 <h2>تهيئة بوابة الدفع</h2><p>تحقق من أن البوابة تدعم بلد المتجر وعملته وطرق الدفع المطلوبة. أدخل مفاتيح الاختبار والإنتاج في المكان الصحيح، ولا تضعها في ملفات عامة. ابدأ بوضع Sandbox واختبر نجاح العملية ورفضها وانقطاع الاتصال قبل الانتقال إلى الإنتاج.</p>

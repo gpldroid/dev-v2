@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-multimodal-search-content-optimization.html"
 url: "/digital-marketing/2026-12-21-multimodal-search-content-optimization/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Multimodal Search", "Image SEO", "Video SEO", "Structured Data", "Accessibility", "Content Discovery", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["content-internal-linking"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح كيف ترتبط النصوص والصور والفيديو والبيانات الوصفية بصفحة محتوى واحدة"

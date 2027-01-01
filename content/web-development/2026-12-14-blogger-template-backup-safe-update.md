@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-14-blogger-template-backup-safe-update.html"
 url: "/web-development/2026-12-14-blogger-template-backup-safe-update/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["قالب Blogger", "بلوجر", "نسخ احتياطي", "تحديث القالب", "HTML CSS", "إدارة المحتوى والمنصات"]
+categories: ["content-management"]
+tags: ["blogger"]
 type: blog
 draft: false
 image_alt: "مقال: تحديث قالب Blogger بأمان: النسخ الاحتياطي واختبار التغييرات"

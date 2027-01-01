@@ -6,8 +6,8 @@ draft: false
 url: "/python/19-python-multiprocessing/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python","برمجة متقدمة","التوازي عبر العمليات"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 19
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics.html"
 url: "/web-development/2026-12-20-chrome-devtools-performance-monitor-runtime-metrics/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Performance Monitor", "CPU Usage", "DOM Nodes", "JavaScript Heap", "Runtime Performance", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 ---

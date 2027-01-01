@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/ai-workflow-automation.html"
 url: "/artificial-intelligence/ai-workflow-automation/"
 authors: ["عماد الدين لمراني"]
-categories: ["أتمتة سير العمل"]
-tags: ["AI Automation", "سير العمل", "أتمتة الأعمال", "Human in the Loop", "تكامل الأدوات", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["ai-workflow-automation"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مراحل سير عمل آلي يبدأ باستقبال الطلب ثم التحقق والمعالجة والمراجعة البشرية"

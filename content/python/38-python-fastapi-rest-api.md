@@ -6,8 +6,8 @@ draft: false
 url: "/python/38-python-fastapi-rest-api/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python","fastapi rest api","برمجة احترافية"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 38
 ---

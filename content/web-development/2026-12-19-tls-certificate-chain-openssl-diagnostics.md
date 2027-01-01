@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-tls-certificate-chain-openssl-diagnostics.html"
 url: "/web-development/2026-12-19-tls-certificate-chain-openssl-diagnostics/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["TLS", "OpenSSL", "Certificate Chain", "X.509", "SNI", "HTTPS", "Security", "أمن المواقع والتطبيقات"]
+categories: ["hosting-infrastructure"]
+tags: ["https-tls"]
 type: blog
 draft: false
 ---

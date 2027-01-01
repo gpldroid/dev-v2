@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/landing-page-analytics-analysis.html"
 url: "/digital-marketing/landing-page-analytics-analysis/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
 images: ["/images/posts/landing-page-analytics-analysis.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تحليل صفحات الهبوط من مصدر الزيارة إلى الإجراء"
-tags: ["التحليلات وقياس الأداء"]
+tags: ["analytics-measurement"]
 ---
 <p>تحليل صفحة الهبوط يبدأ بتحديد الإجراء الذي تريد من الزائر تنفيذه، ثم قياس الطريق الذي يسلكه حتى الإتمام. ارتفاع الزيارات وحده لا يعني نجاح الصفحة إذا لم يفهم الزائر العرض أو لم يستطع إكمال الإجراء.</p>
 <h2>حدد هدف الصفحة ومؤشر النجاح</h2><p>اختر هدفاً أساسياً واحداً مثل إرسال نموذج أو طلب عرض سعر أو شراء منتج. حدد ما يعتبر تحويلاً، وما الأحداث المساعدة مثل النقر على CTA أو بدء النموذج. تجنب جمع أهداف متعارضة في الصفحة نفسها.</p>

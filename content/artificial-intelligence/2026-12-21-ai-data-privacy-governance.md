@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/ai-data-privacy-governance.html"
 url: "/artificial-intelligence/ai-data-privacy-governance/"
 authors: ["عماد الدين لمراني"]
-categories: ["أمن وحوكمة الذكاء الاصطناعي"]
-tags: ["AI Privacy", "Data Governance", "حماية البيانات", "Data Minimization", "AI Security", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["ai-security-governance"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح بوابات حماية البيانات قبل إرسالها إلى أداة ذكاء اصطناعي وبعد استلام المخرجات"

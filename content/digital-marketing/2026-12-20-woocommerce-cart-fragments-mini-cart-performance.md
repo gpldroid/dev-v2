@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-woocommerce-cart-fragments-mini-cart-performance.html"
 url: "/digital-marketing/2026-12-20-woocommerce-cart-fragments-mini-cart-performance/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Cart Fragments", "Mini Cart", "AJAX", "Performance", "wc-cart-fragments", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

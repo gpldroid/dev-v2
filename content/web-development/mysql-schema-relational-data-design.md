@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/mysql-schema-relational-data-design.html"
 url: "/web-development/mysql-schema-relational-data-design/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
+categories: ["web-development"]
 images: ["/images/posts/mysql-schema-relational-data-design.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تصميم جداول MySQL وعلاقات تحافظ على سلامة البيانات"
-tags: ["تطوير الويب والبرمجة"]
+tags: ["backend-apis-databases"]
 ---
 <p>تصميم مخطط MySQL جيد يقلل تكرار البيانات ويجعل التحديثات والاستعلامات أكثر اتساقاً. ابدأ بفهم الكيانات والعلاقات وقواعد العمل، ثم حوّلها إلى جداول ومفاتيح وقيود يمكن لقاعدة البيانات فرضها بدلاً من الاعتماد على منطق التطبيق وحده.</p>
 <h2>استخرج الكيانات والحقول</h2><p>حدد الكيانات الأساسية مثل المستخدم والطلب والمنتج والدفع، ثم اكتب الحقول المطلوبة لكل كيان ونوعها وقواعدها. افصل البيانات التي لها دورة حياة مستقلة، ولا تضع مجموعة قيم متكررة في عمود نصي واحد إذا كان من الأفضل تمثيلها بعلاقة.</p>

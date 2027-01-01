@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-ga4-utm-campaign-naming-governance.html"
 url: "/digital-marketing/2026-12-19-ga4-utm-campaign-naming-governance/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "UTM", "Campaign Tracking", "Attribution", "Google Analytics", "Marketing Analytics", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

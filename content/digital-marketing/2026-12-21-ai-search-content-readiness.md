@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-ai-search-content-readiness.html"
 url: "/digital-marketing/2026-12-21-ai-search-content-readiness/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["AI Search", "SEO", "المحتوى المفيد", "Google Search", "GEO", "نية البحث", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["content-internal-linking"]
 type: blog
 draft: false
 image_alt: "تهيئة محتوى المواقع لتجارب البحث المدعومة بالذكاء الاصطناعي"

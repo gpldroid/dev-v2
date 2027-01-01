@@ -6,8 +6,8 @@ draft: false
 url: "/python/05-python-collections/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "تعلم البرمجة"]
-tags: ["Python","القوائم","القواميس","هياكل البيانات"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 5
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-php-pdo-prepared-statements-transactions.html"
 url: "/web-development/2026-12-18-php-pdo-prepared-statements-transactions/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["PHP", "PDO", "Prepared Statements", "MySQL", "Transactions", "Database Security", "تطوير الويب والبرمجة"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-chrome-devtools-local-overrides-request-blocking.html"
 url: "/web-development/2026-12-20-chrome-devtools-local-overrides-request-blocking/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Local Overrides", "Request Blocking", "API Mocking", "Network Testing", "Frontend Debugging", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["automated-testing"]
 type: blog
 draft: false
 ---

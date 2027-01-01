@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-content-calendar-for-small-business.html"
 url: "/digital-marketing/2026-12-14-content-calendar-for-small-business/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
 type: blog
 draft: false
 image_alt: "مقال: خطة محتوى لموقع شركة صغيرة: من أسئلة العملاء إلى جدول نشر"
-tags: ["SEO وظهور المواقع"]
+tags: ["content-internal-linking"]
 ---
 
 ## اجمع الأسئلة من الواقع

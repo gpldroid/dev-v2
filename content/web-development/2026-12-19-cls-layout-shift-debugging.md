@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-cls-layout-shift-debugging.html"
 url: "/web-development/2026-12-19-cls-layout-shift-debugging/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["CLS", "Cumulative Layout Shift", "Core Web Vitals", "CSS", "Layout Stability", "Web Performance", "أدوات المطورين"]
+categories: ["hosting-infrastructure"]
+tags: ["web-performance-reliability"]
 type: blog
 draft: false
 ---

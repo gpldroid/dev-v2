@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-wordpress-roles-capabilities-editorial-access.html"
 url: "/web-development/2026-12-20-wordpress-roles-capabilities-editorial-access/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Roles and Capabilities", "RBAC", "User Permissions", "current_user_can", "Editorial Workflow", "إدارة المحتوى والمنصات"]
+categories: ["content-management"]
+tags: ["wordpress"]
 type: blog
 draft: false
 ---

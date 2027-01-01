@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-marketing-automation-workflows.html"
 url: "/digital-marketing/2026-12-21-marketing-automation-workflows/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Marketing Automation", "Customer Journey", "Email Workflows", "Lead Nurturing", "CRM", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["marketing-strategy-campaigns"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح رحلة أتمتة التسويق من موافقة الاشتراك إلى التقسيم ورسائل المتابعة ثم قياس التحويل"

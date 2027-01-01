@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-mysql-query-optimization-indexes-explain.html"
 url: "/web-development/2026-12-18-mysql-query-optimization-indexes-explain/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["MySQL", "SQL Optimization", "Indexes", "EXPLAIN", "Database Performance", "Query Tuning", "تطوير الويب والبرمجة"]
+categories: ["web-development"]
+tags: ["backend-apis-databases"]
 type: blog
 draft: false
 ---

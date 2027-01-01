@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/website-secrets-api-key-rotation.html"
 url: "/web-development/website-secrets-api-key-rotation/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["إدارة الأسرار", "API Keys", "Secret Management", "تدوير المفاتيح", "أمن المواقع", "GitHub Actions", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 type: blog
 draft: false
 image_alt: "رسم توضيحي لإدارة أسرار الموقع وتدوير مفاتيح API بأمان"

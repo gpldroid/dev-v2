@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-ai-a2a-agent-interoperability-guide.html"
 url: "/artificial-intelligence/2026-12-21-ai-a2a-agent-interoperability-guide/"
 authors: ["عماد الدين لمراني"]
-categories: ["وكلاء الذكاء الاصطناعي"]
-tags: ["A2A Protocol", "Agent2Agent", "AI Agents", "Agent Interoperability", "MCP", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["ai-agents"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح اكتشاف وكيل ذكاء اصطناعي لوكيل آخر عبر بطاقة Agent Card ثم إرسال مهمة ومتابعة نتيجتها عبر A2A"

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-marketing-mix-modeling-budget-allocation.html"
 url: "/digital-marketing/2026-12-21-marketing-mix-modeling-budget-allocation/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Marketing Mix Modeling", "Media Mix Modeling", "MMM", "Budget Allocation", "Marketing Measurement", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مراحل Marketing Mix Modeling من جمع بيانات المبيعات والإنفاق إلى بناء النموذج وتحليل العائد واقتراح توزيع الميزانية"

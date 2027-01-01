@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-dns-troubleshooting-dig-nslookup.html"
 url: "/web-development/2026-12-19-dns-troubleshooting-dig-nslookup/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["DNS", "dig", "nslookup", "TTL", "DNSSEC", "Nameservers", "Infrastructure", "الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
+tags: ["dns-domains"]
 type: blog
 draft: false
 ---

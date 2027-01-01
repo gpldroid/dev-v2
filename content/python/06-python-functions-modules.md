@@ -6,8 +6,8 @@ draft: false
 url: "/python/06-python-functions-modules/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "تعلم البرمجة"]
-tags: ["Python","الدوال","الوحدات","import"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 6
 ---

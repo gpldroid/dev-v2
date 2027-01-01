@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/shadow-animated.html"
 url: "/web-development/shadow-animated/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
+categories: ["web-development"]
 images: ["/images/posts/shadow-animated.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: مكتبة حركات الظل والتوهج: 9 تأثيرات CSS وJavaScript وJavaFX"
-tags: ["تطوير الويب والبرمجة"]
+tags: ["frontend-development"]
 ---
 <p>أحياناً لا يحتاج العنصر إلى لون جديد أو إطار أكثر سماكة حتى يلفت الانتباه؛ لمسة ظل محسوبة قد تمنحه عمقاً وحركة وشخصية مختلفة تماماً. في هذا الدليل جمعنا تسعة أساليب عملية، من التوهج النيوني الهادئ إلى الإضاءة التي تتبع حركة المؤشر، مع معاينة مباشرة وكود يمكنك نسخه وتجربته.</p>
 <h2>ما الذي ستجده في هذه المكتبة؟</h2>

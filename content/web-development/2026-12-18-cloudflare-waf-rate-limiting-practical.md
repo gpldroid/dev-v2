@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-cloudflare-waf-rate-limiting-practical.html"
 url: "/web-development/2026-12-18-cloudflare-waf-rate-limiting-practical/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["Cloudflare", "WAF", "Rate Limiting", "حماية المواقع", "Firewall Rules", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 type: blog
 draft: false
 ---

@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/php-application-architecture-planning.html"
 url: "/web-development/php-application-architecture-planning/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
+categories: ["programming"]
 images: ["/images/posts/php-application-architecture-planning.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تخطيط تطبيق PHP قبل تصميم قاعدة البيانات"
-tags: ["تطوير الويب والبرمجة"]
+tags: ["programming-languages"]
 ---
 <p>تخطيط معمارية تطبيق PHP يبدأ بتحديد حدود المسؤوليات وتدفق البيانات، لا باختيار إطار عمل أو إنشاء مجلدات كثيرة. الهدف هو بناء تطبيق يمكن اختباره وصيانته وتوسيعه دون ربط منطق العمل بواجهة العرض أو قاعدة البيانات مباشرة.</p>
 <h2>حدد المتطلبات وحدود النظام</h2><p>اكتب حالات الاستخدام والأدوار والبيانات والتكاملات الخارجية. ميز بين الوظائف الأساسية والخصائص الثانوية، وحدد متطلبات الأداء والأمان والنسخ الاحتياطي. ارسم تدفقاً بسيطاً للطلب من المتصفح إلى التطبيق وقاعدة البيانات والخدمات الخارجية.</p>

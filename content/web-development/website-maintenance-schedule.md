@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/website-maintenance-schedule.html"
 url: "/web-development/website-maintenance-schedule/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
+categories: ["hosting-infrastructure"]
 images: ["/images/posts/website-maintenance-schedule.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: جدولة صيانة الموقع دون تعطيل الزوار"
-tags: ["أمن المواقع والتطبيقات"]
+tags: ["hosting-deployment"]
 ---
 <p>صيانة الموقع عملية دورية تقلل الأعطال والثغرات وتراكم الملفات القديمة. الجدول الفعال يحدد المهمة وتكرارها والمسؤول عنها وطريقة التحقق، بدلاً من الاكتفاء بعبارة «تحديث الموقع باستمرار».</p>
 <h2>حدد أصول الموقع ومخاطرها</h2><p>احصر نظام إدارة المحتوى والقالب والإضافات والخادم وقاعدة البيانات والنطاق وشهادات TLS وخدمات البريد والتحليلات. صنف الأصول حسب أهميتها وتأثير توقفها، وحدد الخدمات التي تتطلب مراقبة مستمرة.</p>

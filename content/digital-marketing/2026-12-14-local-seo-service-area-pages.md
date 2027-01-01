@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-14-local-seo-service-area-pages.html"
 url: "/digital-marketing/2026-12-14-local-seo-service-area-pages/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["SEO المحلي", "Local SEO", "صفحات الخدمات", "نية البحث", "المحتوى المحلي", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["seo-search-visibility"]
 type: blog
 draft: false
 image_alt: "مقال: SEO المحلي: بناء صفحات الخدمات والمناطق دون تكرار المحتوى"

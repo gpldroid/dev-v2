@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-data-api-quotas-report-optimization.html"
 url: "/digital-marketing/2026-12-20-ga4-data-api-quotas-report-optimization/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics Data API", "runReport", "API Quotas", "PropertyQuota", "Reporting", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

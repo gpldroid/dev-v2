@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-14-content-refresh-prioritization-audit.html"
 url: "/digital-marketing/2026-12-14-content-refresh-prioritization-audit/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["تحديث المحتوى", "Content Refresh", "تدقيق المحتوى", "Google Search Console", "SEO", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["content-internal-linking"]
 type: blog
 draft: false
 image_alt: "مقال: تحديث المحتوى القديم: كيف تحدد الصفحات التي تستحق المراجعة؟"

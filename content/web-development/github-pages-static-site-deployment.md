@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/github-pages-static-site-deployment.html"
 url: "/web-development/github-pages-static-site-deployment/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
 images: ["/images/posts/github-pages-static-site-deployment.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: نشر موقع HTML ثابت على GitHub Pages خطوة بخطوة"
-tags: ["الاستضافة والنطاقات والبنية التحتية"]
+tags: ["hosting-deployment"]
 ---
 <p>نشر موقع ثابت على GitHub Pages يتكون من مصدر ملفات واضح، وخطوات بناء قابلة للتكرار، ومخرجات يتم رفعها ونشرها. الفصل بين البناء والنشر يجعل التحديثات أكثر أماناً ويساعد على اكتشاف الأخطاء قبل وصولها إلى الموقع العام.</p>
 <h2>اختر مصدر النشر</h2><p>يمكن نشر ملفات جاهزة من فرع أو مجلد محدد، أو استخدام GitHub Actions لبناء المشروع ثم رفع مجلد المخرجات. اختر الطريقة التي تتوافق مع أداة البناء واحتياجات المشروع، ولا تخلط بين ملفات المصدر والملفات التي يجب أن تظهر للزوار.</p>

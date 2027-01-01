@@ -5,8 +5,8 @@ date: 2026-12-19
 draft: false
 type: blog
 authors: ["عماد الدين لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["IDOR", "Authorization", "Access Control", "API Security", "OWASP", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 aliases:
   - "/blog/articles/2026-12-19-preventing-id-or-id-authorization-flaws/"
 url: "/web-development/2026-12-19-preventing-id-or-id-authorization-flaws/"

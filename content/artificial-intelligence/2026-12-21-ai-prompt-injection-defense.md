@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-ai-prompt-injection-defense.html"
 url: "/artificial-intelligence/2026-12-21-ai-prompt-injection-defense/"
 authors: ["عماد الدين لمراني"]
-categories: ["أمن وحوكمة الذكاء الاصطناعي"]
-tags: ["Prompt Injection", "LLM Security", "AI Agents", "OWASP GenAI", "أمن الذكاء الاصطناعي", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["ai-security-governance"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح انتقال مدخل غير موثوق إلى نموذج الذكاء الاصطناعي ثم طبقات التحقق قبل السماح باستدعاء الأدوات"

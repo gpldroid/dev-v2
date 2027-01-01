@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-technical-seo-audit.html"
 url: "/digital-marketing/2026-12-14-technical-seo-audit/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
 type: blog
 draft: false
 image_alt: "مقال: فحص SEO التقني للموقع: خطوات مرتبة لاكتشاف المشاكل"
-tags: ["SEO وظهور المواقع"]
+tags: ["seo-search-visibility"]
 ---
 
 ## افصل بين الزحف والفهرسة والترتيب

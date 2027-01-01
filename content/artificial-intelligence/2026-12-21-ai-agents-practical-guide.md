@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/ai-agents-practical-guide.html"
 url: "/artificial-intelligence/ai-agents-practical-guide/"
 authors: ["عماد الدين لمراني"]
-categories: ["وكلاء الذكاء الاصطناعي"]
-tags: ["AI Agents", "وكلاء الذكاء الاصطناعي", "Agentic Workflows", "Function Calling", "Human Approval", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["ai-agents"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة وكيل الذكاء الاصطناعي من فهم المهمة إلى اختيار أداة ثم التحقق من النتيجة"

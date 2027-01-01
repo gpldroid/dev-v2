@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/github-pages-cloudflare-security-headers.html"
 url: "/web-development/github-pages-cloudflare-security-headers/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
+categories: ["web-security"]
 images: ["/images/posts/github-pages-cloudflare-security-headers.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: إضافة ترويسات الأمان إلى موقع GitHub Pages عبر Cloudflare Worker"
-tags: ["أمن المواقع والتطبيقات"]
+tags: ["application-api-security"]
 ---
 <p>يمكنك إبقاء ملفات الموقع الثابتة على GitHub Pages، مع استخدام Cloudflare Worker أمام النطاق لإضافة ترويسات HTTP الأمنية إلى الاستجابات. هذا الفصل يجعل الاستضافة مسؤولة عن تقديم الملفات، بينما يتولى Worker طبقة المعالجة الأمنية.</p>
 <h2>كيف يعمل المسار؟</h2>

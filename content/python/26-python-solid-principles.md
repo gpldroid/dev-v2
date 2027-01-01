@@ -6,8 +6,8 @@ draft: false
 url: "/python/26-python-solid-principles/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python","solid principles","برمجة احترافية"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 26
 ---

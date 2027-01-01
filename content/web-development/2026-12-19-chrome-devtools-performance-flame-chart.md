@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-chrome-devtools-performance-flame-chart.html"
 url: "/web-development/2026-12-19-chrome-devtools-performance-flame-chart/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Performance Panel", "Flame Chart", "Main Thread", "Frontend Performance", "JavaScript", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 ---

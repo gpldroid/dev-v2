@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-css-container-queries-responsive-components.html"
 url: "/web-development/2026-12-18-css-container-queries-responsive-components/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["CSS", "Container Queries", "Responsive Design", "CSS Layout", "Frontend", "تطوير الويب والبرمجة"]
+categories: ["web-development"]
+tags: ["frontend-development"]
 type: blog
 draft: false
 ---

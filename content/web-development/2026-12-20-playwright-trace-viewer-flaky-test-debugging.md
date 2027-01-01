@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-playwright-trace-viewer-flaky-test-debugging.html"
 url: "/web-development/2026-12-20-playwright-trace-viewer-flaky-test-debugging/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Playwright", "Trace Viewer", "E2E Testing", "Flaky Tests", "CI", "Debugging", "DOM Snapshots", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["automated-testing"]
 type: blog
 draft: false
 ---

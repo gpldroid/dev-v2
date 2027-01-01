@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/ga4-bigquery-export-sql-event-analysis.html"
 url: "/digital-marketing/ga4-bigquery-export-sql-event-analysis/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "BigQuery", "SQL", "Data Export", "Analytics Engineering", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

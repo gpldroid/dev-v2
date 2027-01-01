@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/website-security-update-backup-routine.html"
 url: "/web-development/website-security-update-backup-routine/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
+categories: ["web-security"]
 type: blog
 draft: false
 images: ["/images/posts/website-security-update-backup-routine.webp"]
 image_alt: "غلاف مقال: روتين أمان وصيانة للمواقع: التحديثات والنسخ الاحتياطي ومراجعة الصلاحيات"
-tags: ["أمن المواقع والتطبيقات"]
+tags: ["application-api-security"]
 ---
 <p>أغلب مشكلات المواقع لا تبدأ دائماً بهجوم معقد؛ أحياناً يكون السبب إضافة مهملة أو كلمة مرور ضعيفة أو نسخة احتياطية لم يتم اختبارها. الصيانة المنتظمة لا تضمن انعدام المخاطر، لكنها تقلل مساحة الأخطاء وتجعل التعافي أسهل عند حدوث خلل. الأفضل أن تكون لديك خطوات دورية موثقة بدلاً من انتظار ظهور المشكلة.</p>
 

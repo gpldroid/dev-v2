@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-14-website-forms-accessibility-validation.html"
 url: "/web-development/2026-12-14-website-forms-accessibility-validation/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["نماذج HTML", "إمكانية الوصول", "التحقق من المدخلات", "UX", "أمان النماذج", "تطوير الويب والبرمجة"]
+categories: ["web-development"]
+tags: ["frontend-development"]
 type: blog
 draft: false
 image_alt: "مقال: نماذج المواقع: تحسين سهولة الاستخدام والتحقق من المدخلات"

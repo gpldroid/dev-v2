@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-14-blogger-custom-robots-meta-tags.html"
 url: "/digital-marketing/2026-12-14-blogger-custom-robots-meta-tags/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Blogger", "بلوجر", "Robots Meta Tags", "robots.txt", "فهرسة Google", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["seo-search-visibility"]
 type: blog
 draft: false
 image_alt: "مقال: إعداد علامات Robots في Blogger دون منع فهرسة المقالات"

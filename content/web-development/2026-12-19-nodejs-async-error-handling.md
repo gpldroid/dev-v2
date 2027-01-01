@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-nodejs-async-error-handling.html"
 url: "/web-development/2026-12-19-nodejs-async-error-handling/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Node.js", "JavaScript", "async/await", "Promises", "Error Handling", "Backend", "تطوير الويب والبرمجة"]
+categories: ["programming"]
+tags: ["programming-languages"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-debugview-event-validation-workflow.html"
 url: "/digital-marketing/2026-12-20-ga4-debugview-event-validation-workflow/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics", "DebugView", "Event Tracking", "Tag Assistant", "Measurement QA", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

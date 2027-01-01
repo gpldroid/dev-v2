@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/website-information-architecture.html"
 url: "/web-development/website-information-architecture/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
+categories: ["content-management"]
 images: ["/images/posts/website-information-architecture.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: اختيار بنية صفحات الموقع بما يخدم الزائر ومحركات البحث"
-tags: ["إدارة المحتوى والمنصات"]
+tags: ["content-architecture"]
 ---
 <p>بنية المعلومات هي الطريقة التي ترتب بها صفحات الموقع ومجموعاته ومسارات التنقل. البنية الجيدة تساعد الزائر على فهم ما يقدمه الموقع والوصول إلى الإجابة بأقل جهد، وتساعد فريق المحتوى على إضافة صفحات جديدة دون فوضى أو تكرار.</p>
 <h2>ابدأ بمهام المستخدمين</h2><p>حدد أهم الأسئلة والمهام التي يأتي الزائر لإنجازها. تحدث مع العملاء أو راجع استفساراتهم وبيانات البحث الداخلي والتحليلات. لا تبدأ بتقسيم الأقسام بحسب الهيكل الإداري للشركة إذا كانت لا تطابق لغة الجمهور.</p>

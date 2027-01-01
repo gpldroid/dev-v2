@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-dmarc-bimi-email-domain-authentication.html"
 url: "/web-development/2026-12-21-dmarc-bimi-email-domain-authentication/"
 authors: ["عماد الدين لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["DMARC", "SPF", "DKIM", "BIMI", "Email Authentication", "DNS Security", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["privacy-email-security"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مرور رسالة البريد عبر SPF وDKIM ثم تقييم DMARC وإمكان عرض BIMI"

@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/editorial-content-update-workflow.html"
 url: "/web-development/editorial-content-update-workflow/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
+categories: ["content-management"]
 type: blog
 draft: false
 images: ["/images/posts/editorial-content-update-workflow.webp"]
 image_alt: "غلاف مقال: سير عمل لتحديث المقالات القديمة دون إرباك الأرشيف"
-tags: ["إدارة المحتوى والمنصات"]
+tags: ["content-architecture"]
 ---
 <p>المقال المنشور ليس عملاً ينتهي بمجرد ظهوره في الموقع. قد تتغير الواجهات والخدمات والأسعار والروابط، وقد تكشف أسئلة القراء أن فقرة مهمة تحتاج إلى شرح أفضل. تحديث المحتوى مفيد عندما يعالج حاجة حقيقية، لكنه قد يسبب ارتباكاً إذا تم تغيير العنوان والرابط والتصنيف دفعة واحدة دون خطة.</p>
 

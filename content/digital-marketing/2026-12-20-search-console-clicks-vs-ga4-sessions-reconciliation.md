@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation.html"
 url: "/digital-marketing/2026-12-20-search-console-clicks-vs-ga4-sessions-reconciliation/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Google Search Console", "GA4", "Clicks", "Sessions", "Organic Search", "Measurement Reconciliation", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["seo-search-visibility"]
 type: blog
 draft: false
 ---

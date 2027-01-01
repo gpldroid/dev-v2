@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-user-id-cross-device-measurement-implementation.html"
 url: "/digital-marketing/2026-12-20-ga4-user-id-cross-device-measurement-implementation/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "User-ID", "Cross-Device Measurement", "Google Tag Manager", "BigQuery", "Analytics Identity", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

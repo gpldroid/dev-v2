@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/woocommerce-order-management-refunds-workflow.html"
 url: "/digital-marketing/woocommerce-order-management-refunds-workflow/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Order Management", "Refunds", "Ecommerce Operations", "Inventory", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

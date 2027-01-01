@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-data-retention-user-data-deletion.html"
 url: "/digital-marketing/2026-12-20-ga4-data-retention-user-data-deletion/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Data Retention", "Data Deletion", "User Data", "BigQuery", "Analytics Governance", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

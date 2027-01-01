@@ -6,8 +6,8 @@ draft: false
 url: "/python/01-python-installation-first-program/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "تعلم البرمجة"]
-tags: ["Python","تثبيت Python","أول برنامج Python"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 1
 ---

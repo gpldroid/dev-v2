@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-wordpress-custom-post-types-taxonomies-development.html"
 url: "/web-development/2026-12-20-wordpress-custom-post-types-taxonomies-development/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Custom Post Types", "Custom Taxonomies", "register_post_type", "register_taxonomy", "REST API", "إدارة المحتوى والمنصات"]
+categories: ["content-management"]
+tags: ["wordpress"]
 type: blog
 draft: false
 ---

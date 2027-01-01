@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/landing-page-conversion-optimization.html"
 url: "/digital-marketing/landing-page-conversion-optimization/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Landing Page Optimization", "Conversion Rate Optimization", "CRO", "Lead Generation", "A/B Testing", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["content-internal-linking"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح عناصر صفحة الهبوط التي تقود الزائر من فهم العرض إلى تنفيذ الإجراء"

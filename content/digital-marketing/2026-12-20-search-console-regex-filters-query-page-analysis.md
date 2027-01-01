@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-search-console-regex-filters-query-page-analysis.html"
 url: "/digital-marketing/2026-12-20-search-console-regex-filters-query-page-analysis/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Google Search Console", "Regex", "RE2", "Search Performance", "Queries", "Technical SEO", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["seo-search-visibility"]
 type: blog
 draft: false
 ---

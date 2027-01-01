@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/woocommerce-store-configuration.html"
 url: "/digital-marketing/woocommerce-store-configuration/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
+categories: ["digital-marketing"]
 images: ["/images/posts/woocommerce-store-configuration.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: إعداد WooCommerce من المنتجات إلى إعدادات المتجر"
-tags: ["التجارة الإلكترونية"]
+tags: ["ecommerce-woocommerce"]
 ---
 <p>تهيئة متجر WooCommerce تبدأ من إعدادات المتجر الأساسية ثم تمتد إلى المنتجات والضرائب والشحن والدفع ورسائل البريد والخصوصية. الترتيب الصحيح يقلل التعارضات ويجعل اختبار المتجر قبل الإطلاق أكثر وضوحاً.</p>
 <h2>الإعدادات العامة للمتجر</h2><p>حدد عنوان المتجر وبلد النشاط والبلدان التي تبيع إليها والعملة ووحدة الوزن والأبعاد. راجع تنسيق الأسعار والضرائب والموقع الجغرافي الافتراضي للعملاء. لا تغيّر العملة بعد بدء البيع دون خطة لمعالجة الطلبات والتقارير القديمة.</p>

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/axe-core-playwright-accessibility-testing.html"
 url: "/web-development/axe-core-playwright-accessibility-testing/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["axe-core", "Playwright", "Accessibility Testing", "WCAG", "Automated Testing", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["automated-testing"]
 type: blog
 draft: false
 ---

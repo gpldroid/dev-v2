@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-passkeys-webauthn-website-authentication.html"
 url: "/web-development/2026-12-21-passkeys-webauthn-website-authentication/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["Passkeys", "WebAuthn", "FIDO2", "المصادقة", "أمن تسجيل الدخول", "Public Key Cryptography", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["identity-authentication"]
 type: blog
 draft: false
 image_alt: "رسم يوضح تسجيل الدخول بمفتاح مرور Passkey بدلاً من كلمة المرور"

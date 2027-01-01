@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-woocommerce-stock-reservations-backorders-management.html"
 url: "/digital-marketing/2026-12-20-woocommerce-stock-reservations-backorders-management/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Inventory", "Hold Stock", "Backorders", "Stock Management", "Overselling", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

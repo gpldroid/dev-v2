@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-woocommerce-product-csv-import-export-workflow.html"
 url: "/digital-marketing/2026-12-20-woocommerce-product-csv-import-export-workflow/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "CSV Import", "CSV Export", "Product Catalog", "SKU", "Bulk Product Updates", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

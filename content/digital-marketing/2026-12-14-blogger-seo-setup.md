@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-blogger-seo-setup.html"
 url: "/digital-marketing/2026-12-14-blogger-seo-setup/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
 type: blog
 draft: false
 image_alt: "مقال: إعداد SEO لمدونة Blogger: العناوين والوصف والروابط والفهرسة"
-tags: ["SEO وظهور المواقع"]
+tags: ["seo-search-visibility"]
 ---
 
 ## اكتب عنواناً يصف المقال

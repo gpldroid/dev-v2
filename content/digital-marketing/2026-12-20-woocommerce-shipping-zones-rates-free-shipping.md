@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-woocommerce-shipping-zones-rates-free-shipping.html"
 url: "/digital-marketing/2026-12-20-woocommerce-shipping-zones-rates-free-shipping/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Shipping Zones", "Flat Rate Shipping", "Free Shipping", "Checkout", "Ecommerce Operations", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

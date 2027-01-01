@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-content-security-policy-csp-report-only-nonce.html"
 url: "/web-development/2026-12-18-content-security-policy-csp-report-only-nonce/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["Content Security Policy", "CSP", "XSS", "Nonce", "Security Headers", "Web Security", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 type: blog
 draft: false
 ---

@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/pre-migration-hosting-checklist.html"
 url: "/web-development/pre-migration-hosting-checklist/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
 images: ["/images/posts/pre-migration-hosting-checklist.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: قائمة تجهيز موقع قبل تغيير مزود الاستضافة"
-tags: ["الاستضافة والنطاقات والبنية التحتية"]
+tags: ["hosting-deployment"]
 ---
 <p>الانتقال إلى استضافة جديدة قد يؤثر في الملفات وقواعد البيانات والبريد وDNS وشهادات TLS والروابط. التخطيط المسبق يقلل فترة الانقطاع ويمنع فقد البيانات. لا تبدأ النسخ قبل معرفة ما يجب نقله وكيف ستتحقق من سلامته.</p>
 <h2>جرد البيئة الحالية</h2><p>وثق إصدار نظام التشغيل وPHP وقاعدة البيانات والإضافات والمهام المجدولة ومسارات الملفات ومتغيرات البيئة. سجل النطاقات الفرعية وسجلات DNS والبريد وشهادات TLS والمهام الخارجية. حدد الاعتماديات التي لا تظهر في ملفات الموقع.</p>

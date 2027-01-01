@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-ai-red-teaming-continuous-security-testing.html"
 url: "/artificial-intelligence/2026-12-21-ai-red-teaming-continuous-security-testing/"
 authors: ["عماد الدين لمراني"]
-categories: ["أمن وحوكمة الذكاء الاصطناعي"]
-tags: ["AI Red Teaming", "Adversarial Testing", "LLM Security", "Threat Modeling", "OWASP", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["ai-security-governance"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح برنامج اختبار أمني للذكاء الاصطناعي يبدأ بتحديد سطح الهجوم ثم تنفيذ سيناريوهات عدائية وتقييم النتائج وإضافة اختبارات انحدارية"

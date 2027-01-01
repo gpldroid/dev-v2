@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-google-xml-sitemap-validation-indexing-workflow.html"
 url: "/digital-marketing/2026-12-20-google-xml-sitemap-validation-indexing-workflow/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["XML Sitemap", "Google Search Console", "Technical SEO", "Sitemap Index", "Indexing", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["seo-search-visibility"]
 type: blog
 draft: false
 ---

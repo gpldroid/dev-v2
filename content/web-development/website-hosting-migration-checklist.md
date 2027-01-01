@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/website-hosting-migration-checklist.html"
 url: "/web-development/website-hosting-migration-checklist/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
 images: ["/images/posts/website-hosting-migration-checklist.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: نقل موقع إلى استضافة جديدة مع تقليل الانقطاع"
-tags: ["الاستضافة والنطاقات والبنية التحتية"]
+tags: ["hosting-deployment"]
 ---
 <p>نقل موقع إلى استضافة جديدة مع تقليل الانقطاع يحتاج إلى تحضير بيئة الوجهة قبل تغيير DNS، وإلى خطة واضحة لمزامنة البيانات والتحقق والتراجع. لا تبدأ النقل في وقت الذروة ولا توقف الخادم القديم قبل التأكد من استقرار الوجهة الجديدة.</p>
 <h2>سجل مكونات الموقع</h2><p>احصر ملفات التطبيق وقواعد البيانات وإصدارات PHP أو Node وإعدادات الخادم والمهام المجدولة والتخزين والبريد والنطاقات الفرعية. حدد الخدمات الخارجية ومفاتيح API ومتطلبات الاتصال. وثق أحجام البيانات والوقت اللازم لنقلها.</p>

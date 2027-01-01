@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-ecommerce-store-readiness.html"
 url: "/digital-marketing/2026-12-14-ecommerce-store-readiness/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
+categories: ["digital-marketing"]
 type: blog
 draft: false
 image_alt: "مقال: قبل إنشاء متجر إلكتروني: المتطلبات التقنية والتشغيلية الأساسية"
-tags: ["التجارة الإلكترونية"]
+tags: ["ecommerce-woocommerce"]
 ---
 
 ## ابدأ بتشغيل المتجر لا بتصميمه فقط

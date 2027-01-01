@@ -5,8 +5,8 @@ date: 2026-12-19
 draft: false
 type: blog
 authors: ["عماد الدين لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["Dependency Security", "Supply Chain Security", "npm", "SBOM", "CI/CD", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 aliases:
   - "/blog/articles/2026-12-19-dependency-supply-chain-security/"
 url: "/web-development/2026-12-19-dependency-supply-chain-security/"

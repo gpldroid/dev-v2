@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting.html"
 url: "/digital-marketing/2026-12-20-woocommerce-order-emails-triggers-delivery-troubleshooting/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Order Emails", "Transactional Email", "SMTP", "wp_mail", "Email Deliverability", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---
