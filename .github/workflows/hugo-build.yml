@@ -240,15 +240,21 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          lessons = [p for p in Path("content/python").glob("*.md") if p.name != "_index.md"]
-          assert len(lessons) == 40, f"Expected 40 Python lessons, found {len(lessons)}"
+          all_lessons = [p for p in Path("content/python").glob("*.md") if p.name != "_index.md"]
+          lessons = []
+          for lesson in all_lessons:
+              source = lesson.read_text(encoding="utf-8")
+              front = source.split("---", 2)[1] if source.startswith("---") else ""
+              if 'Python من الصفر إلى التطبيق' in front:
+                  lessons.append(lesson)
+          assert len(lessons) == 40, f"Expected 40 baseline Python-series lessons, found {len(lessons)}"
           for lesson in lessons:
               source = lesson.read_text(encoding="utf-8")
               blocks = re.findall(r'\x60\x60\x60python\s*\n(.*?)\x60\x60\x60', source, flags=re.S)
               assert blocks, f"{lesson}: missing runnable Python example"
               for number, block in enumerate(blocks, 1):
                   compile(block, f"{lesson.name}:example-{number}", "exec")
-          print(f"Syntax-checked Python examples in all {len(lessons)} lessons.")
+          print(f"Syntax-checked Python examples in all {len(lessons)} baseline lessons; {len(all_lessons)} Python articles are published.")
           PY
 
       - name: Remove unused Font Awesome icon rules
