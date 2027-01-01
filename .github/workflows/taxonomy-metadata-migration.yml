@@ -3,7 +3,7 @@ name: Apply article taxonomy metadata migration
 on:
   push:
     branches:
-      - fix/eight-taxonomy-article-video-bots
+      - main
     paths:
       - ".github/scripts/migrate_article_taxonomy_metadata.py"
       - ".github/scripts/generate_article_taxonomy.py"
@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: taxonomy-metadata-migration
@@ -28,10 +29,15 @@ jobs:
           python-version: "3.12.8"
       - name: Apply and verify article metadata
         run: python3 .github/scripts/migrate_article_taxonomy_metadata.py
-      - name: Commit metadata-only migration
+      - name: Create metadata-only migration pull request
+        env:
+          GH_TOKEN: \${{ github.token }}
+          GH_REPO: \${{ github.repository }}
         run: |
           set -euo pipefail
           git diff --check
+          BRANCH="bot/article-taxonomy-metadata-\${GITHUB_RUN_ID}"
+          git switch -c "$BRANCH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+gpldroid@users.noreply.github.com"
           git add content/ data/legacy_tag_redirects.json
@@ -40,4 +46,7 @@ jobs:
             exit 0
           fi
           git commit -m "Migrate articles to approved parent and child taxonomy"
-          git push origin HEAD:\${GITHUB_REF_NAME}
+          git push --set-upstream origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Migrate 243 articles to the eight-parent taxonomy" \
+            --body "Automated metadata-only migration: one approved parent slug in categories and one matching child slug in tags. Historical tag destinations are retained as noindex redirects. Article bodies, canonical URLs and aliases are unchanged."
