@@ -564,15 +564,13 @@ if homepage_path.is_file():
     if 'srcset="' not in homepage_html or "-480.webp 480w" not in homepage_html or "-768.webp 768w" not in homepage_html:
         fail("homepage: article cards must expose 480px and 768px responsive cover sources")
     expected_topic_covers = homepage_html.count('class="home-topic-cover-link"')
-    sidebar_sections = re.findall(
-        r'<section\\b(?=[^>]*class="[^"]*\\bhome-side-popular\\b")[^>]*>(.*?)</section>',
+    sidebar_match = re.search(
+        r'<aside class="home-sidebar"[^>]*>(.*?)</aside>',
         homepage_html,
         re.DOTALL,
     )
-    popular_grid_cards = sum(
-        section.count('class="card article-card"')
-        for section in sidebar_sections
-    )
+    sidebar_html = sidebar_match.group(1) if sidebar_match else ""
+    popular_grid_cards = sidebar_html.count('class="card article-card"')
     category_grid_match = re.search(
         r'<div class="home-category-grid home-featured-grid homepage-article-grid">(.*?)</div>\s*</section>',
         homepage_html,
