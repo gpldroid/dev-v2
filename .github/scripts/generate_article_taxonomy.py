@@ -89,6 +89,19 @@ def write_legacy_tag_redirects(tag_targets: dict[str, tuple[str, str]], root: Pa
     if output_root.exists():
         shutil.rmtree(output_root)
     output_root.mkdir(parents=True, exist_ok=True)
+    root_redirect = """<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://larache.xyz/topics/">
+<meta http-equiv="refresh" content="0;url=/topics/">
+<title>تم نقل الوسوم</title>
+</head>
+<body><p>تم نقل صفحات الوسوم القديمة إلى <a href="/topics/">التصنيفات الجديدة</a>.</p></body>
+</html>
+"""
+    (output_root / "index.html").write_text(root_redirect, encoding="utf-8")
     for slug, (parent, child) in tag_targets.items():
         if not slug:
             continue
