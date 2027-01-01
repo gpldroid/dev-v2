@@ -135,7 +135,7 @@ LEGACY = ROOT / "legacy"
 source_html = sorted(LEGACY.rglob("*.html"))
 expected_urls: set[str] = set()
 article_sources = [p for p in source_html if p.relative_to(LEGACY).as_posix().startswith("blog/articles/")]
-ARTICLE_SECTIONS = ("web-development", "artificial-intelligence", "digital-marketing", "productivity", "python")
+ARTICLE_SECTIONS = ("web-development", "artificial-intelligence", "digital-marketing", "python")
 markdown_articles = sorted(article for section in ARTICLE_SECTIONS for article in (ROOT / "content" / section).glob("*.md") if article.name != "_index.md")
 now_utc = datetime.now(timezone.utc)
 future_article_urls: set[str] = set()
@@ -452,11 +452,8 @@ for section in ARTICLE_SECTIONS:
         expected_section = f"{BASE}/{section}/"
         if section_parser.canonicals != [expected_section]:
             fail(f"{section}/index.html: section canonical mismatch; expected {expected_section}")
-        if section == "productivity":
-            if "noindex" not in section_parser.robots.lower():
-                fail("productivity section must remain noindex until it has substantive content")
-        elif "noindex" in section_parser.robots.lower():
-            fail(f"{section}/index.html: populated section must remain indexable")
+        if "noindex" in section_parser.robots.lower():
+            fail(f"{section}/index.html: populated source section must remain indexable")
         if "noindex" not in section_parser.robots.lower():
             expected_urls.add(expected_section)
 
