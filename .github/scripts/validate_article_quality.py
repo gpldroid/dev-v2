@@ -131,7 +131,7 @@ def main() -> int:
         for field, pattern in (
             ("title", r"^title:\s*[\"']?.+\S"),
             ("description", r"^description:\s*[\"']?.+\S"),
-            ("url", r"^url:\s*[\"']?/(?:web-development|artificial-intelligence|digital-marketing|productivity|python)/[^\"'\s]+"),
+            ("url", r"^url:\s*[\"']?/(?:web-development|artificial-intelligence|digital-marketing|python)/[^\"'\s]+"),
             ("draft", r"^draft:\s*(true|false)\s*$"),
         ):
             if not re.search(pattern, fm, re.M):
