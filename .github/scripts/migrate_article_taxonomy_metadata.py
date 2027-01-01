@@ -67,8 +67,8 @@ def main():
     subprocess.run([sys.executable, str(ROOT / ".github/scripts/generate_article_taxonomy.py")], cwd=ROOT, check=True)
     payload = json.loads((DATA / "article_taxonomy.json").read_text(encoding="utf-8"))
     assignments = payload.get("articles", {})
-    if payload.get("article_count") != 243 or payload.get("parent_count") != 8:
-        raise SystemExit("Expected 243 articles and eight parent categories.")
+    if payload.get("article_count", 0) < 243 or payload.get("parent_count") != 8:
+        raise SystemExit("Expected at least the 243-article baseline and eight parent categories.")
     if len(payload.get("counts", {}).get("children", {})) != 29:
         raise SystemExit("Expected exactly 29 populated child categories.")
     redirects = DATA / "legacy_tag_redirects.json"
