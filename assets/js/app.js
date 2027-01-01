@@ -18,7 +18,30 @@ if(adsenseConfig){
 document.querySelectorAll('link[data-late-stylesheet]').forEach(link=>{link.media='all';link.removeAttribute('data-late-stylesheet')});
 const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
-document.documentElement.classList.add('dark','js');
+document.documentElement.classList.add('js');
+const root=document.documentElement;
+const themeToggle=$('#themeToggle');
+const readTheme=()=>root.dataset.theme==='dark'?'dark':'light';
+const applyTheme=theme=>{
+  const dark=theme==='dark';
+  root.dataset.theme=dark?'dark':'light';
+  root.classList.toggle('dark',dark);
+  if(themeToggle){
+    themeToggle.innerHTML=dark?'<i class="fa-solid fa-sun" aria-hidden="true"></i>':'<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+    themeToggle.setAttribute('aria-label',dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن');
+    themeToggle.setAttribute('aria-pressed',String(dark));
+    themeToggle.title=dark?'الوضع الداكن — التبديل إلى الفاتح':'الوضع الفاتح — التبديل إلى الداكن';
+  }
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=dark?'#090b0e':'#ffffff';
+};
+applyTheme(readTheme());
+themeToggle?.addEventListener('click',()=>{
+  const next=readTheme()==='dark'?'light':'dark';
+  applyTheme(next);
+  try{localStorage.setItem('larache-theme',next);}catch(_){}
+});
+
 const siteIcon=document.querySelector('link[rel~="icon"]')||document.createElement('link');
 siteIcon.rel='icon';
 siteIcon.type='image/svg+xml';
@@ -26,7 +49,7 @@ siteIcon.href='/favicon.svg';
 if(!siteIcon.isConnected)document.head.append(siteIcon);
 const themeColor=document.querySelector('meta[name="theme-color"]')||document.createElement('meta');
 themeColor.name='theme-color';
-themeColor.content='#f04416';
+themeColor.content=document.documentElement.dataset.theme==='dark'?'#090b0e':'#ffffff';
 if(!themeColor.isConnected)document.head.append(themeColor);
 document.querySelectorAll('.header .brand img').forEach(image=>{
   image.src='/assets/brand/larache-logo.svg';
