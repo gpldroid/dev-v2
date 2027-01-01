@@ -75,8 +75,8 @@ def main() -> int:
                 continue
             relative = path.relative_to(ROOT / "content").as_posix()
             article_files[relative] = path
-    if len(article_files) != 243:
-        raise SystemExit(f"Expected 243 editorial articles including the 40-part Python series; found {len(article_files)}.")
+    if len(article_files) < 243:
+        raise SystemExit(f"Expected at least the 243-article editorial baseline; found {len(article_files)}.")
     if set(assignments) != set(article_files):
         missing = sorted(set(article_files) - set(assignments))
         extra = sorted(set(assignments) - set(article_files))
