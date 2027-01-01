@@ -81,8 +81,8 @@ test("homepage sidebar search uses global index and article picks cover each cat
   assert.match(home, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
   assert.match(home, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
   assert.match(home, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
-  assert.match(home, /SetInMap "articles" \.RelPermalink true/);
-  assert.match(home, /GetInMap "articles" \.RelPermalink/);
+  assert.match(home, /Set \.RelPermalink true/);
+  assert.match(home, /Get \.RelPermalink/);
   for (const heading of ["أحدث المقالات", "مقالات مميزة", "الأكثر مشاهدة", "تطوير المواقع"]) {
     assert.ok(home.includes(heading), "missing sidebar section " + heading);
   }
@@ -116,8 +116,8 @@ test("homepage sidebar retains the eight-parent taxonomy without the removed cat
   assert.match(home, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
   assert.match(home, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
   assert.match(home, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
-  assert.match(home, /SetInMap "articles" \.RelPermalink true/);
-  assert.match(home, /GetInMap "articles" \.RelPermalink/);
+  assert.match(home, /Set \.RelPermalink true/);
+  assert.match(home, /Get \.RelPermalink/);
   for (const heading of ["أحدث المقالات", "مقالات مميزة", "الأكثر مشاهدة", "تطوير المواقع"]) {
     assert.ok(home.includes(heading), "missing sidebar section " + heading);
   }
