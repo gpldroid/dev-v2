@@ -1,10 +1,13 @@
 {{ define "main" }}
-  {{ $tools := .RegularPagesRecursive.ByWeight }}
+  <div class="home-shell">
+    <div class="home-content-layout">
+      <div class="home-main">
+{{ $tools := .RegularPagesRecursive.ByWeight }}
   <section class="container section tools-hub" aria-labelledby="tools-title">
     <header class="tools-heading">
       <span class="tools-eyebrow">مركز الأدوات</span>
       <h1 id="tools-title">{{ .Title }}</h1>
-      {{ with .Description }}<p class="tools-lead">{{ . }}</p>{{ end }}
+      {{ with .Description }}<p class="tools-lead">{{ . }}</p>
       {{ with .Content }}<div class="tools-intro">{{ . }}</div>{{ end }}
     </header>
 
@@ -37,4 +40,10 @@
       <div><h2>خصوصيتك أولاً</h2><p>تعمل الأدوات التي تدعم المعالجة المحلية داخل متصفحك. راجع وصف كل أداة لمعرفة طريقة معالجة البيانات.</p></div>
     </aside>
   </section>
+{{ end }}
+        {{ partial "adsense-units.html" . }}
+      </div>
+      {{ partial "home-sidebar.html" . }}
+    </div>
+  </div>
 {{ end }}
