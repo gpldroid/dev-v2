@@ -36,10 +36,12 @@ test("book search submits without navigation and filters as the user types", () 
 
 test("homepage sidebar search uses one accessible input label and an icon-only action", () => {
   const home = read("layouts/home.html");
-  assert.match(home, /aria-label="البحث في الموقع"/);
-  assert.match(home, /aria-label="اكتب كلمة البحث"/);
-  assert.doesNotMatch(home, /<h2 id="home-side-search-title">بحث<\/h2>/);
-  assert.doesNotMatch(home, /visually-hidden[^>]*>إبحث/);
+  const sidebar = read("layouts/partials/home-sidebar.html");
+  assert.match(home, /partial "home-sidebar\.html"/);
+  assert.match(sidebar, /aria-label="البحث في الموقع"/);
+  assert.match(sidebar, /aria-label="اكتب كلمة البحث"/);
+  assert.doesNotMatch(sidebar, /<h2 id="home-side-search-title">بحث<\/h2>/);
+  assert.doesNotMatch(sidebar, /visually-hidden[^>]*>إبحث/);
 });
 
 test("book pages expose their cover as visible artwork and share metadata", () => {
@@ -65,39 +67,43 @@ test("homepage article discovery reuses the standard article card and chronologi
   assert.match(home, /class="discovery-load-more"/);
   assert.match(home, /id="home-featured-title">أحدث المقالات/);
   assert.doesNotMatch(home, /home-category-grid-section|اكتشف حسب المجال|مختارات متنوعة/);
-  assert.match(home, /أقسام الموقع/);
+  assert.match(read("layouts/partials/home-sidebar.html"), /أقسام الموقع/);
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);
 });
 
 test("homepage sidebar search uses global index and article picks cover each category", () => {
   const home = read("layouts/home.html");
+  const sidebar = read("layouts/partials/home-sidebar.html");
   const app = read("assets/js/app.js");
   const css = read("assets/css/home.css");
-  assert.ok(home.includes("home-sidebar-search-form"));
-  assert.match(home, /name="q"/);
-  assert.match(home, /home-side-popular/);
-  assert.match(home, /range site\.RegularPages/);
-  assert.match(home, /\$latestSidebarArticles := last 2 \$sidebarBlogArticles/);
-  assert.match(home, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
-  assert.match(home, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
-  assert.match(home, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
-  assert.match(home, /Set \.RelPermalink true/);
-  assert.match(home, /Get \.RelPermalink/);
+  assert.match(home, /partial "home-sidebar\.html"/);
+  assert.ok(sidebar.includes("home-sidebar-search-form"));
+  assert.match(sidebar, /name="q"/);
+  assert.match(sidebar, /home-side-popular/);
+  assert.match(sidebar, /range site\.RegularPages/);
+  assert.match(sidebar, /\$latestSidebarArticles := last 2 \$sidebarBlogArticles/);
+  assert.match(sidebar, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
+  assert.match(sidebar, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
+  assert.match(sidebar, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
+  assert.match(sidebar, /Set \.RelPermalink true/);
+  assert.match(sidebar, /Get \.RelPermalink/);
   for (const heading of ["أحدث المقالات", "مقالات مميزة", "الأكثر مشاهدة", "تطوير المواقع"]) {
-    assert.ok(home.includes(heading), "missing sidebar section " + heading);
+    assert.ok(sidebar.includes(heading), "missing sidebar section " + heading);
   }
   assert.ok(app.includes("fetch\('/search-index.json'"));
-  assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
+  assert.match(sidebar, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(css, /home-sidebar-search-form button[^}]*linear-gradient/);
 });
 
 test("gold homepage search indexes all site pages and taxonomy terms", () => {
   const home = read("layouts/home.html");
+  const sidebar = read("layouts/partials/home-sidebar.html");
   const app = read("assets/js/app.js");
   const config = read("hugo.toml");
   const index = read("layouts/index.searchindex.json");
-  assert.match(home, /home-sidebar-search-form.*action/);
-  assert.match(home, /home-global-search-results/);
+  assert.match(home, /partial "home-sidebar\.html"/);
+  assert.match(sidebar, /home-sidebar-search-form.*action/);
+  assert.match(sidebar, /home-global-search-results/);
   assert.ok(app.includes("search-index.json"));
   assert.match(app, /home-global-search-results/);
   assert.match(config, /SearchIndex/);
@@ -110,21 +116,23 @@ test("gold homepage search indexes all site pages and taxonomy terms", () => {
 
 test("homepage sidebar retains the eight-parent taxonomy without the removed category discovery section", () => {
   const home = read("layouts/home.html");
+  const sidebar = read("layouts/partials/home-sidebar.html");
   const css = read("assets/css/home.css");
   const taxonomy = read("data/taxonomy.yml");
-  assert.match(home, /\$latestSidebarArticles := last 2 \$sidebarBlogArticles/);
-  assert.match(home, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
-  assert.match(home, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
-  assert.match(home, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
-  assert.match(home, /Set \.RelPermalink true/);
-  assert.match(home, /Get \.RelPermalink/);
+  assert.match(home, /partial "home-sidebar\.html"/);
+  assert.match(sidebar, /\$latestSidebarArticles := last 2 \$sidebarBlogArticles/);
+  assert.match(sidebar, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
+  assert.match(sidebar, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
+  assert.match(sidebar, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
+  assert.match(sidebar, /Set \.RelPermalink true/);
+  assert.match(sidebar, /Get \.RelPermalink/);
   for (const heading of ["أحدث المقالات", "مقالات مميزة", "الأكثر مشاهدة", "تطوير المواقع"]) {
-    assert.ok(home.includes(heading), "missing sidebar section " + heading);
+    assert.ok(sidebar.includes(heading), "missing sidebar section " + heading);
   }
-  assert.doesNotMatch(home, /home-category-grid-section|home-category-grid home-featured-grid/);
-  assert.match(home, /range site\.Data\.taxonomy\.parents/);
-  assert.doesNotMatch(home, /range \$parent\.children/);
-  assert.doesNotMatch(home, /class="topics-child"/);
+  assert.doesNotMatch(sidebar, /home-category-grid-section|home-category-grid home-featured-grid/);
+  assert.match(sidebar, /range site\.Data\.taxonomy\.parents/);
+  assert.doesNotMatch(sidebar, /range \$parent\.children/);
+  assert.doesNotMatch(sidebar, /class="topics-child"/);
   assert.match(home, /class="discovery-card is-hidden"/);
   assert.doesNotMatch(home, /<span>بحث<\/span>/);
   assert.doesNotMatch(home, /الإنتاجية/);
@@ -138,10 +146,12 @@ test("homepage sidebar retains the eight-parent taxonomy without the removed cat
 
 test("homepage sidebar exposes the eight parent categories without a duplicate category showcase", () => {
   const home = read("layouts/home.html");
+  const sidebar = read("layouts/partials/home-sidebar.html");
   const taxonomy = read("data/taxonomy.yml");
-  assert.match(home, /range site\.Data\.taxonomy\.parents/);
-  assert.doesNotMatch(home, /range \$parent\.children/);
-  assert.doesNotMatch(home, /topics-child|\/topics\/%s\/%s/);
+  assert.match(home, /partial "home-sidebar\.html"/);
+  assert.match(sidebar, /range site\.Data\.taxonomy\.parents/);
+  assert.doesNotMatch(sidebar, /range \$parent\.children/);
+  assert.doesNotMatch(sidebar, /topics-child|\/topics\/%s\/%s/);
   assert.equal((taxonomy.match(/^  - name:/gm) || []).length, 8);
   assert.match(taxonomy, /children:/);
 });
@@ -170,9 +180,11 @@ test("homepage tool cards render in a stable responsive grid with branded action
 
 test("homepage sidebar and footer reuse the same accessible social links", () => {
   const home = read("layouts/home.html");
+  const sidebar = read("layouts/partials/home-sidebar.html");
   const footer = read("layouts/partials/footer.html");
   const social = read("layouts/partials/social-links.html");
-  assert.match(home, /home-side-social[\s\S]*?partial "social-links\.html"/);
+  assert.match(home, /partial "home-sidebar\.html"/);
+  assert.match(sidebar, /home-side-social[\s\S]*?partial "social-links\.html"/);
   assert.match(footer, /partial "social-links\.html"/);
   assert.ok(footer.indexOf("footer-bottom") > footer.indexOf("footer-grid"));
   assert.match(footer, /footer-bottom[\s\S]*?© \{\{ now\.Year \}\}/);
@@ -225,8 +237,8 @@ test("video library progressively reveals six cards and has an accessible show-m
 });
 
 test("homepage sidebar no longer displays the all-articles shortcut", () => {
-  const home = read("layouts/home.html");
-  assert.doesNotMatch(home, /home-side-archive|جميع المقالات/);
+  const sidebar = read("layouts/partials/home-sidebar.html");
+  assert.doesNotMatch(sidebar, /home-side-archive|جميع المقالات/);
 });
 
 
