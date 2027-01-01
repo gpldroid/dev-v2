@@ -1,6 +1,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
+  (() => {
+    try {
+      const saved = localStorage.getItem('larache-theme');
+      const preferred = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = preferred === 'dark' ? 'dark' : 'light';
+    } catch (_) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){window.dataLayer.push(arguments);}
   gtag('consent', 'default', {
@@ -30,7 +39,7 @@
 {{- if or .IsHome (eq .Type "blog") (eq .Section "books") (eq .Section "tools") (eq .Section "services") }}
 <link rel="stylesheet" href="{{ "assets/css/news-tickers.css?v=20261225-2" | relURL }}">
 {{- end }}
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#ffffff">
 {{ partial "seo.html" . }}
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ "assets/brand/larache-logo-source.png" | relURL }}">
