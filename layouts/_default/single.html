@@ -1,4 +1,10 @@
 {{ define "main" }}
+  {{ $showEditorialSidebar := or (eq .Type "blog") (eq .Section "tools") }}
+  {{ if $showEditorialSidebar }}
+    <div class="home-shell">
+      <div class="home-content-layout">
+        <div class="home-main">
+  {{ end }}
   {{ if .Params.legacyhtml }}
     {{ if and (eq .Section "services") (eq .File.BaseFileName "services") }}{{ partial "news-tickers.html" . }}{{ end }}
     <div>{{ .Content }}</div>
@@ -19,4 +25,11 @@
     </article>
   {{ end }}
   {{ partial "article-related.html" . }}
+  {{ if $showEditorialSidebar }}
+          {{ partial "adsense-units.html" . }}
+        </div>
+        {{ partial "home-sidebar.html" . }}
+      </div>
+    </div>
+  {{ end }}
 {{ end }}
