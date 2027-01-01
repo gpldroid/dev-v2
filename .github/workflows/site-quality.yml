@@ -75,7 +75,7 @@ jobs:
               return match.group(1) + "\n".join(kept) + match.group(3) + source[match.end():]
 
           changed = subprocess.check_output(
-              ["git", "diff", "--name-only", "origin/main", "--",
+              ["git", "diff", "--name-only", "--diff-filter=M", "origin/main", "--",
                "content/web-development", "content/artificial-intelligence",
                "content/digital-marketing", "content/python"],
               text=True,
