@@ -95,6 +95,11 @@ def main() -> int:
         redirect = route_file(PUBLIC, route)
         if not redirect.is_file() or "/topics/digital-marketing/ecommerce-woocommerce/" not in redirect.read_text(encoding="utf-8"):
             raise SystemExit("Missing or invalid legacy category redirect: " + route)
+    if (ROOT / "content" / "productivity" / "_index.md").exists():
+        raise SystemExit("Obsolete productivity section landing page remains.")
+    productivity_redirect = route_file(PUBLIC, "/productivity/")
+    if not productivity_redirect.is_file() or "/topics/" not in productivity_redirect.read_text(encoding="utf-8"):
+        raise SystemExit("Missing legacy productivity section redirect to /topics/.")
 
     parent_slugs = set()
     child_slugs = set()
