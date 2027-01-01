@@ -50,6 +50,7 @@ function sceneHtml(d){
  return "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><title>"+title+"</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id=\"s\"></canvas><script>"+script+"</script></body></html>";
 }
 function run(cmd,args){execFileSync(cmd,args,{stdio:"inherit"});}
+function runCapture(cmd,args){return execFileSync(cmd,args,{encoding:"utf8",stdio:["inherit","pipe","inherit"]});}
 function duration(file){const s=execFileSync("ffprobe",["-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",file],{encoding:"utf8"}).trim();const n=Number(s);if(!Number.isFinite(n)||n<5)throw Error("Bad audio duration");return Math.ceil(n+1.5);}
 function toVtt(s){const blocks=s.trim().split(/\r?\n\s*\r?\n/).filter(Boolean);return "WEBVTT\n\n"+blocks.map(b=>b.split(/\r?\n/).filter(l=>!/^\d+$/.test(l.trim())).map(l=>l.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,"$1.$2")).join("\n")).join("\n\n")+"\n";}
 async function main(){
@@ -68,7 +69,11 @@ async function main(){
  for(const a of batch){
   console.log("Rendering "+a.title);const work=fs.mkdtempSync(path.join(os.tmpdir(),"larache-video-")),script=path.join(work,"narration.txt"),wav=path.join(work,"voice.wav"),srt=path.join(work,"captions.srt"),html=path.join(work,"index.html");
   fs.writeFileSync(script,a.narration);const d={title:a.title,slug:a.slug,scenes:a.scenes,duration:60,style,teacherData};fs.writeFileSync(html,sceneHtml(d));
-  run(python,[path.join(engine,"core/audio/tts_align.py"),"--script-file",script,"--lang","ar","--voice",voice,"--rate=-5%","--out-wav",wav,"--out-srt",srt]);
+  const ttsOutput=runCapture(python,[path.join(engine,"core/audio/tts_align.py"),"--script-file",script,"--lang","ar","--voice",voice,"--rate=-5%","--out-wav",wav,"--out-srt",srt]);
+  process.stdout.write(ttsOutput);
+  let ttsResult;
+  try{ttsResult=JSON.parse(ttsOutput.trim().split(/\r?\n/).at(-1));}catch{fail("Arabic TTS returned invalid status JSON.");}
+  if(!ttsResult?.ok||ttsResult.engine!=="edge-tts"||ttsResult.voice!==voice)fail("Neural Arabic TTS unavailable; refusing to publish a silent or fallback-voice video.");
   d.duration=duration(wav);fs.writeFileSync(html,sceneHtml(d));
   run("node",[path.join(engine,"core/render/readcheck.mjs"),html,"--aspect","both"]);
   const mp4=path.join(output,a.slug+".mp4"),poster=path.join(output,a.slug+".webp");
