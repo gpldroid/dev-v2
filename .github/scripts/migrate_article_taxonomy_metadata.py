@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Migrate all editorial articles to the approved eight-parent/29-child taxonomy."""
+"""Migrate all editorial articles to the approved eight-parent/29-child taxonomy.
+This operation is idempotent and preserves legacy tag routes separately."""
 from __future__ import annotations
 import json
 import re
