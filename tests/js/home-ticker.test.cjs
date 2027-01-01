@@ -81,10 +81,10 @@ test("homepage sidebar search uses global index and article picks cover each cat
   assert.match(sidebar, /name="q"/);
   assert.match(sidebar, /home-side-popular/);
   assert.match(sidebar, /range site\.RegularPages/);
-  assert.match(sidebar, /\$latestSidebarArticles := last 2 \$sidebarBlogArticles/);
-  assert.match(sidebar, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
-  assert.match(sidebar, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
-  assert.match(sidebar, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
+  assert.match(sidebar, /\$latestSidebarArticles := last 1 \$sidebarBlogArticles/);
+  assert.match(sidebar, /\$aiSidebarArticles = last 1 \$aiSidebarArticles/);
+  assert.match(sidebar, /\$seoSidebarArticles = last 1 \$seoSidebarArticles/);
+  assert.match(sidebar, /\$webSidebarArticles = last 1 \$webSidebarArticles/);
   assert.match(sidebar, /Set \.RelPermalink true/);
   assert.match(sidebar, /Get \.RelPermalink/);
   for (const heading of ["أحدث المقالات", "مقالات مميزة", "الأكثر مشاهدة", "تطوير المواقع"]) {
@@ -120,10 +120,10 @@ test("homepage sidebar retains the eight-parent taxonomy without the removed cat
   const css = read("assets/css/home.css");
   const taxonomy = read("data/taxonomy.yml");
   assert.match(home, /partial "home-sidebar\.html"/);
-  assert.match(sidebar, /\$latestSidebarArticles := last 2 \$sidebarBlogArticles/);
-  assert.match(sidebar, /\$aiSidebarArticles = last 2 \$aiSidebarArticles/);
-  assert.match(sidebar, /\$seoSidebarArticles = last 2 \$seoSidebarArticles/);
-  assert.match(sidebar, /\$webSidebarArticles = last 2 \$webSidebarArticles/);
+  assert.match(sidebar, /\$latestSidebarArticles := last 1 \$sidebarBlogArticles/);
+  assert.match(sidebar, /\$aiSidebarArticles = last 1 \$aiSidebarArticles/);
+  assert.match(sidebar, /\$seoSidebarArticles = last 1 \$seoSidebarArticles/);
+  assert.match(sidebar, /\$webSidebarArticles = last 1 \$webSidebarArticles/);
   assert.match(sidebar, /Set \.RelPermalink true/);
   assert.match(sidebar, /Get \.RelPermalink/);
   for (const heading of ["أحدث المقالات", "مقالات مميزة", "الأكثر مشاهدة", "تطوير المواقع"]) {
