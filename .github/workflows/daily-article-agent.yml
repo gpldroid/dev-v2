@@ -1,6 +1,11 @@
 name: Daily AI article series
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/scripts/daily_article_agent.py"
+      - ".github/workflows/daily-article-agent.yml"
   schedule:
     - cron: "47 15 * * *"
   workflow_dispatch:
