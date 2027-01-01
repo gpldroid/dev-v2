@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 
 const root=process.cwd(), engine=process.env.EXPLAINER_ROOT, python=process.env.EXPLAINER_PYTHON||"python3";
 const voice=process.env.ARTICLE_VIDEO_VOICE||"ar-SA-HamedNeural";
-const sections=["web-development","artificial-intelligence","digital-marketing","productivity"];
+const sections=["web-development","artificial-intelligence","digital-marketing","python"];
 const output=path.join(root,"dist","article-videos"), manifestPath=path.join(root,"data","article_videos.json");
 function fail(message){process.stderr.write(message+"\n");process.exit(1);}
 function frontMatter(source,file){

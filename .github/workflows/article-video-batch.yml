@@ -7,7 +7,7 @@ on:
       - "content/web-development/**"
       - "content/artificial-intelligence/**"
       - "content/digital-marketing/**"
-      - "content/productivity/**"
+      - "content/python/**"
       - ".github/scripts/article-video-batch.mjs"
       - "static/images/article-video-teacher.svg"
       - ".github/workflows/article-video-batch.yml"

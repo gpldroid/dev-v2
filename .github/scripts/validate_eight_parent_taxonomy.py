@@ -129,6 +129,10 @@ def main() -> int:
         assignment = assignments[relative]
         if assignment.get("title") != fm.get("title", "").strip().strip("\"'"):
             raise SystemExit(f"Title mismatch in generated mapping for {relative}")
+        if front_matter_list(path, "categories") != [assignment.get("parent")]:
+            raise SystemExit(f"Parent category metadata mismatch for {relative}")
+        if front_matter_list(path, "tags") != [assignment.get("child")]:
+            raise SystemExit(f"Child category metadata mismatch for {relative}")
         key = f"{assignment.get('parent')}/{assignment.get('child')}"
         if assignment.get("parent") not in parent_slugs or key not in child_slugs:
             raise SystemExit(f"Unknown parent/child assignment {key} for {relative}")
