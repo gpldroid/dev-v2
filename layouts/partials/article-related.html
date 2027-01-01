@@ -9,7 +9,11 @@
   {{ end }}
   {{ if ge (len $relatedPages) 4 }}
     <section class="article-discovery related-discovery" aria-labelledby="related-title">
-      <div class="discovery-heading"><span class="kicker">قراءة مرتبطة</span><h2 id="related-title">مقالات ذات صلة</h2><p>موضوعات قريبة من عنوان هذا المقال وتصنيفه.</p></div>
+      <div class="discovery-heading">
+        <span class="kicker">اقرأ أيضاً</span>
+        <h2 id="related-title">مقالات ذات صلة</h2>
+        <p>محتوى مرتبط بهذا المقال.</p>
+      </div>
       <div class="discovery-grid">{{ range first 4 $relatedPages }}{{ partial "article-recommendation-card.html" (dict "page" . "hidden" false) }}{{ end }}</div>
     </section>
   {{ end }}
