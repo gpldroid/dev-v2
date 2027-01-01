@@ -169,5 +169,32 @@
     "sourceHash": "aed574b090b80c777c8b091ad1523db44d1ff13c99cfc852be13ba7da14ff40d",
     "releaseTag": "article-videos-52941917058",
     "generatedAt": "2026-12-31T09:57:41.041Z"
+  },
+  "/artificial-intelligence/2026-12-21-ai-prompt-injection-defense/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-prompt-injection-defense.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-prompt-injection-defense.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-prompt-injection-defense.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-prompt-injection-defense.txt",
+    "sourceHash": "d5306cd8f4560d99af09ba067ec8104d8c504346857463878b6e9ce78ce8a4dd",
+    "releaseTag": "article-videos-53122882525",
+    "generatedAt": "2027-01-01T10:06:32.215Z"
+  },
+  "/artificial-intelligence/2026-12-21-ai-red-teaming-continuous-security-testing/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-red-teaming-continuous-security-testing.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-red-teaming-continuous-security-testing.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-red-teaming-continuous-security-testing.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-red-teaming-continuous-security-testing.txt",
+    "sourceHash": "b45461d427835db43e470dcd53baf7bf14bb99a29aa848d0b87f892bd702e113",
+    "releaseTag": "article-videos-53122882525",
+    "generatedAt": "2027-01-01T10:09:53.799Z"
+  },
+  "/artificial-intelligence/ai-workflow-automation/": {
+    "video": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-workflow-automation.mp4",
+    "poster": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-workflow-automation.webp",
+    "captions": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-workflow-automation.ar.vtt",
+    "transcript": "https://github.com/gpldroid/dev-v2/releases/download/article-videos-53122882525/2026-12-21-ai-workflow-automation.txt",
+    "sourceHash": "ec3950d949123e851780ab6855de39bde5054b024fc63c57b8a188e35975a6b5",
+    "releaseTag": "article-videos-53122882525",
+    "generatedAt": "2027-01-01T10:13:27.341Z"
   }
 }
