@@ -82,6 +82,20 @@ def main() -> int:
         extra = sorted(set(assignments) - set(article_files))
         raise SystemExit(f"Article mapping coverage mismatch. Missing={missing[:10]} extra={extra[:10]}")
 
+    legacy_category_pages = list((ROOT / "content" / "categories").rglob("_index.md"))
+    if legacy_category_pages:
+        paths = [p.relative_to(ROOT).as_posix() for p in legacy_category_pages]
+        raise SystemExit("Obsolete category landing pages remain: " + str(paths))
+    legacy_category_routes = (
+        "/categories/ecommerce/",
+        "/categories/المتاجر-الإلكترونية/",
+        "/categories/woocommerce/",
+    )
+    for route in legacy_category_routes:
+        redirect = route_file(PUBLIC, route)
+        if not redirect.is_file() or "/topics/digital-marketing/ecommerce-woocommerce/" not in redirect.read_text(encoding="utf-8"):
+            raise SystemExit("Missing or invalid legacy category redirect: " + route)
+
     parent_slugs = set()
     child_slugs = set()
     topic_pages = sorted((ROOT / "content" / "topics").rglob("_index.md"))
