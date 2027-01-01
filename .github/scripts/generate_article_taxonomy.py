@@ -278,21 +278,31 @@ def main() -> int:
     if len(counts) != 8:
         raise SystemExit(f"Expected exactly eight parent categories to be populated; found {len(counts)}: {dict(counts)}")
 
-    # Preserve every historical tag URL across the entire content tree. Tags
-    # never assign categories; they only choose a redirect destination when an
-    # article with the same tag has a title-derived parent/child assignment.
-    for path in (args.root / "content").rglob("*.md"):
-        source = path.read_text(encoding="utf-8")
-        relative = path.relative_to(args.root / "content").as_posix()
-        assignment = assignments.get(relative)
-        for tag in front_matter_tags(source):
-            slug = slugify_tag(tag)
-            if not slug:
-                continue
-            if assignment:
-                tag_targets[slug][(assignment["parent"], assignment["child"])] += 1
-            else:
-                tag_targets[slug][("", "")] += 1
+    # Preserve historical tag URLs separately from active article metadata.
+    legacy_path = args.root / "data" / "legacy_tag_redirects.json"
+    if legacy_path.is_file():
+        legacy = json.loads(legacy_path.read_text(encoding="utf-8"))
+        tag_routes = {slug: (target.get("parent", ""), target.get("child", "")) for slug, target in legacy.items()}
+    else:
+        for path in (args.root / "content").rglob("*.md"):
+            source = path.read_text(encoding="utf-8")
+            relative = path.relative_to(args.root / "content").as_posix()
+            assignment = assignments.get(relative)
+            for tag in front_matter_tags(source):
+                slug = slugify_tag(tag)
+                if not slug:
+                    continue
+                if assignment:
+                    tag_targets[slug][(assignment["parent"], assignment["child"])] += 1
+                else:
+                    tag_targets[slug][("", "")] += 1
+        tag_routes = {}
+        for slug, counter in tag_targets.items():
+            mapped = Counter({key: count for key, count in counter.items() if key[0]})
+            tag_routes[slug] = mapped.most_common(1)[0][0] if mapped else ("", "")
+        legacy_payload = {slug: {"parent": parent, "child": child} for slug, (parent, child) in sorted(tag_routes.items())}
+        legacy_path.parent.mkdir(parents=True, exist_ok=True)
+        legacy_path.write_text(json.dumps(legacy_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Build a compact internal-link graph from title keywords and taxonomy proximity.
     paths = list(assignments)
@@ -322,10 +332,6 @@ def main() -> int:
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tag_routes = {}
-    for slug, counter in tag_targets.items():
-        mapped = Counter({key: count for key, count in counter.items() if key[0]})
-        tag_routes[slug] = mapped.most_common(1)[0][0] if mapped else ("", "")
     write_legacy_tag_redirects(tag_routes, args.root)
     print(f"Generated title-based taxonomy for {len(assignments)} articles across {len(counts)} parent categories.")
     print(f"Generated {len(tag_routes)} legacy tag redirects (not tag archives).")

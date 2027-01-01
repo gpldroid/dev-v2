@@ -1,0 +1,43 @@
+name: Apply article taxonomy metadata migration
+
+on:
+  push:
+    branches:
+      - fix/eight-taxonomy-article-video-bots
+    paths:
+      - ".github/scripts/migrate_article_taxonomy_metadata.py"
+      - ".github/scripts/generate_article_taxonomy.py"
+      - ".github/workflows/taxonomy-metadata-migration.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: taxonomy-metadata-migration
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.8"
+      - name: Apply and verify article metadata
+        run: python3 .github/scripts/migrate_article_taxonomy_metadata.py
+      - name: Commit metadata-only migration
+        run: |
+          set -euo pipefail
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+gpldroid@users.noreply.github.com"
+          git add content/ data/legacy_tag_redirects.json
+          if git diff --cached --quiet; then
+            echo "Taxonomy metadata already migrated."
+            exit 0
+          fi
+          git commit -m "Migrate articles to approved parent and child taxonomy"
+          git push origin HEAD:\${GITHUB_REF_NAME}

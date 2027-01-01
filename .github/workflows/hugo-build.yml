@@ -117,7 +117,10 @@ jobs:
           grep -Fq "pdf.worker.mjs" assets/js/book-reader.js
           grep -Fq "standardFontDataUrl" assets/js/book-reader.js
           grep -Fq "cMapUrl" assets/js/book-reader.js
-      - name: Generate title-based editorial taxonomy without modifying article files
+      - name: Apply approved article taxonomy metadata
+        run: python3 .github/scripts/migrate_article_taxonomy_metadata.py
+
+      - name: Generate title-based editorial taxonomy
         run: python3 .github/scripts/generate_article_taxonomy.py
 
       - name: Build site
