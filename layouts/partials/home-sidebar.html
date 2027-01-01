@@ -1,0 +1,106 @@
+      <aside class="home-sidebar" aria-label="موارد وأقسام الموقع">
+        <section class="home-side-card home-side-search" aria-labelledby="home-side-search-title">
+          <form class="home-sidebar-search-form" action="{{ "/" | relURL }}" method="get" role="search" aria-label="البحث في الموقع">
+            <input id="home-sidebar-search" type="search" name="q" placeholder="اكتب كلمة البحث..." autocomplete="off" aria-label="اكتب كلمة البحث">
+            <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+          </form>
+          <div id="home-global-search-results" class="home-global-search-results" aria-live="polite" hidden></div>
+        </section>
+        {{ $sidebarBlogArticles := slice }}
+        {{ range site.RegularPages }}
+          {{ if eq .Type "blog" }}
+            {{ $sidebarBlogArticles = $sidebarBlogArticles | append . }}
+          {{ end }}
+        {{ end }}
+        {{ $sidebarBlogArticles = sort $sidebarBlogArticles "Date" "asc" }}
+        {{ $usedSidebarArticles := newScratch }}
+
+        {{ $latestSidebarArticles := last 2 $sidebarBlogArticles }}
+        {{ if $latestSidebarArticles }}
+          <section class="home-side-card home-side-popular" aria-labelledby="home-side-popular-title">
+            <h3 id="home-side-popular-title">أحدث المقالات</h3>
+            <div class="home-popular-grid">
+              {{ range $latestSidebarArticles }}
+                {{ $usedSidebarArticles.Set .RelPermalink true }}
+                {{ partial "article-card.html" . }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
+
+        {{ $aiSidebarArticles := slice }}
+        {{ range $sidebarBlogArticles }}
+          {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+          {{ if and $assignment (eq $assignment.parent "artificial-intelligence") (not ($usedSidebarArticles.Get .RelPermalink)) }}
+            {{ $aiSidebarArticles = $aiSidebarArticles | append . }}
+          {{ end }}
+        {{ end }}
+        {{ $aiSidebarArticles = last 2 $aiSidebarArticles }}
+        {{ if $aiSidebarArticles }}
+          <section class="home-side-card home-side-popular" aria-labelledby="home-side-featured-title">
+            <h3 id="home-side-featured-title">مقالات مميزة</h3>
+            <div class="home-popular-grid">
+              {{ range $aiSidebarArticles }}
+                {{ $usedSidebarArticles.Set .RelPermalink true }}
+                {{ partial "article-card.html" . }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
+
+        {{ $seoSidebarArticles := slice }}
+        {{ range $sidebarBlogArticles }}
+          {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+          {{ if and $assignment (eq $assignment.parent "digital-marketing") (eq $assignment.child "seo-search-visibility") (not ($usedSidebarArticles.Get .RelPermalink)) }}
+            {{ $seoSidebarArticles = $seoSidebarArticles | append . }}
+          {{ end }}
+        {{ end }}
+        {{ $seoSidebarArticles = last 2 $seoSidebarArticles }}
+        {{ if $seoSidebarArticles }}
+          <section class="home-side-card home-side-popular" aria-labelledby="home-side-most-viewed-title">
+            <h3 id="home-side-most-viewed-title">الأكثر مشاهدة</h3>
+            <div class="home-popular-grid">
+              {{ range $seoSidebarArticles }}
+                {{ $usedSidebarArticles.Set .RelPermalink true }}
+                {{ partial "article-card.html" . }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
+
+        {{ $webSidebarArticles := slice }}
+        {{ range $sidebarBlogArticles }}
+          {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
+          {{ if and $assignment (eq $assignment.parent "web-development") (not ($usedSidebarArticles.Get .RelPermalink)) }}
+            {{ $webSidebarArticles = $webSidebarArticles | append . }}
+          {{ end }}
+        {{ end }}
+        {{ $webSidebarArticles = last 2 $webSidebarArticles }}
+        {{ if $webSidebarArticles }}
+          <section class="home-side-card home-side-popular" aria-labelledby="home-side-web-development-title">
+            <h3 id="home-side-web-development-title">تطوير المواقع</h3>
+            <div class="home-popular-grid">
+              {{ range $webSidebarArticles }}
+                {{ $usedSidebarArticles.Set .RelPermalink true }}
+                {{ partial "article-card.html" . }}
+              {{ end }}
+            </div>
+          </section>
+        {{ end }}
+        <nav class="home-side-card home-side-categories" aria-label="أقسام الموقع">
+          <h3>الأقسام الرئيسية</h3>
+          <ul>
+            {{ range site.Data.taxonomy.parents }}
+              {{ $parent := . }}
+              {{ with site.GetPage (printf "/topics/%s" $parent.slug) }}
+                <li><a href="{{ .RelPermalink }}"><i class="fa-solid {{ $parent.icon }} nav-link-icon" aria-hidden="true"></i><span class="home-category-label">{{ $parent.name }}</span></a></li>
+              {{ end }}
+            {{ end }}
+          </ul>
+        </nav>
+
+        <section class="home-side-card home-side-social" aria-labelledby="home-side-social-title">
+          <h3 id="home-side-social-title">تابعنا وتواصل معنا</h3>
+          {{ partial "social-links.html" . }}
+        </section>
+      </aside>
