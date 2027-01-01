@@ -272,3 +272,21 @@
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Replace legacy metallic heading gradients with the accessible warm-red accent. */
+:root[data-theme="light"] :where(h1,.page-intro h1,.article-page .post h1),
+:root[data-theme="dark"] :where(h1,.page-intro h1,.article-page .post h1) {
+  background: linear-gradient(105deg,#F06A6E 0%,#E5484D 52%,#C9363D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:root[data-theme="light"] :where(h2,.section-head h2,.page-intro h2,.discovery-heading h2),
+:root[data-theme="light"] :where(h3,.article-page .post h3,.article-page .content h3) {
+  color: #C9363D !important;
+  text-shadow: none;
+}
+:root[data-theme="dark"] :where(h2,.section-head h2,.page-intro h2,.discovery-heading h2),
+:root[data-theme="dark"] :where(h3,.article-page .post h3,.article-page .content h3) {
+  color: #ff8589 !important;
+}
