@@ -20,8 +20,10 @@
     f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-NZ3WCC77');
 </script>
-{{- if .IsHome }}
+{{- if or .IsHome (eq .Section "blog") (eq .Section "tools") }}
 <link rel="stylesheet" href="{{ "assets/css/home.css?v=20261225-2" | relURL }}">
+{{- end }}
+{{- if .IsHome }}
 <link rel="preload" href="{{ "vendor/fonts/tajawal/Tajawal-Regular.ttf" | relURL }}" as="font" type="font/ttf" crossorigin fetchpriority="high">
 <link rel="preload" href="{{ "vendor/fonts/tajawal/Tajawal-ExtraBold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin fetchpriority="high">
 {{- end }}
@@ -62,6 +64,9 @@
 <noscript><link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}"></noscript>
 {{- else }}
 <link rel="stylesheet" href="{{ "vendor/fontawesome/css/all.min.css" | relURL }}">
+{{- end }}
+{{- if or (eq .Section "blog") (eq .Section "tools") }}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6996931662051674" crossorigin="anonymous"></script>
 {{- end }}
 <meta name="adsense-loader" content="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6996931662051674">
 
