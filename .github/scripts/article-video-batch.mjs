@@ -73,7 +73,7 @@ async function main(){
   process.stdout.write(ttsOutput);
   let ttsResult;
   try{ttsResult=JSON.parse(ttsOutput.trim().split(/\r?\n/).at(-1));}catch{fail("Arabic TTS returned invalid status JSON.");}
-  if(!ttsResult?.ok||ttsResult.engine!=="edge-tts"||ttsResult.voice!==voice)fail("Neural Arabic TTS unavailable; refusing to publish a silent or fallback-voice video.");
+  if(!ttsResult?.ok||ttsResult.engine!=="edge-tts"||ttsResult.voice!==voice||ttsResult.fallbackReason||!(ttsResult.cues>0))fail("Neural Arabic TTS or word alignment unavailable; refusing to publish a silent or fallback-voice video.");
   d.duration=duration(wav);fs.writeFileSync(html,sceneHtml(d));
   run("node",[path.join(engine,"core/render/readcheck.mjs"),html,"--aspect","both"]);
   const mp4=path.join(output,a.slug+".mp4"),poster=path.join(output,a.slug+".webp");
