@@ -1,5 +1,5 @@
 {{ define "main" }}
-  {{ $showEditorialSidebar := or (eq .Section "blog") (eq .Section "tools") }}
+  {{ $showEditorialSidebar := or (eq .Type "blog") (eq .Section "tools") }}
   {{ if $showEditorialSidebar }}
     <div class="home-shell">
       <div class="home-content-layout">
