@@ -67,7 +67,7 @@
           {{ end }}
         {{ end }}
         {{ $sidebarBlogArticles = sort $sidebarBlogArticles "Date" "asc" }}
-        {{ $usedSidebarArticles := newScratch }}
+        {{ $usedSidebarArticles := slice }}
 
         {{ $latestSidebarArticles := last 2 $sidebarBlogArticles }}
         {{ if $latestSidebarArticles }}
@@ -75,7 +75,7 @@
             <h3 id="home-side-popular-title">أحدث المقالات</h3>
             <div class="home-popular-grid">
               {{ range $latestSidebarArticles }}
-                {{ $usedSidebarArticles.SetInMap "articles" .RelPermalink true }}
+                {{ $usedSidebarArticles = $usedSidebarArticles | append .RelPermalink }}
                 {{ partial "article-card.html" . }}
               {{ end }}
             </div>
@@ -85,7 +85,7 @@
         {{ $aiSidebarArticles := slice }}
         {{ range $sidebarBlogArticles }}
           {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
-          {{ if and $assignment (eq $assignment.parent "artificial-intelligence") (not ($usedSidebarArticles.GetInMap "articles" .RelPermalink)) }}
+          {{ if and $assignment (eq $assignment.parent "artificial-intelligence") (not (in $usedSidebarArticles .RelPermalink)) }}
             {{ $aiSidebarArticles = $aiSidebarArticles | append . }}
           {{ end }}
         {{ end }}
@@ -95,7 +95,7 @@
             <h3 id="home-side-featured-title">مقالات مميزة</h3>
             <div class="home-popular-grid">
               {{ range $aiSidebarArticles }}
-                {{ $usedSidebarArticles.SetInMap "articles" .RelPermalink true }}
+                {{ $usedSidebarArticles = $usedSidebarArticles | append .RelPermalink }}
                 {{ partial "article-card.html" . }}
               {{ end }}
             </div>
@@ -105,7 +105,7 @@
         {{ $seoSidebarArticles := slice }}
         {{ range $sidebarBlogArticles }}
           {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
-          {{ if and $assignment (eq $assignment.parent "digital-marketing") (eq $assignment.child "seo-search-visibility") (not ($usedSidebarArticles.GetInMap "articles" .RelPermalink)) }}
+          {{ if and $assignment (eq $assignment.parent "digital-marketing") (eq $assignment.child "seo-search-visibility") (not (in $usedSidebarArticles .RelPermalink)) }}
             {{ $seoSidebarArticles = $seoSidebarArticles | append . }}
           {{ end }}
         {{ end }}
@@ -115,7 +115,7 @@
             <h3 id="home-side-most-viewed-title">الأكثر مشاهدة</h3>
             <div class="home-popular-grid">
               {{ range $seoSidebarArticles }}
-                {{ $usedSidebarArticles.SetInMap "articles" .RelPermalink true }}
+                {{ $usedSidebarArticles = $usedSidebarArticles | append .RelPermalink }}
                 {{ partial "article-card.html" . }}
               {{ end }}
             </div>
@@ -125,7 +125,7 @@
         {{ $webSidebarArticles := slice }}
         {{ range $sidebarBlogArticles }}
           {{ $assignment := index site.Data.article_taxonomy.articles .File.Path }}
-          {{ if and $assignment (eq $assignment.parent "web-development") (not ($usedSidebarArticles.GetInMap "articles" .RelPermalink)) }}
+          {{ if and $assignment (eq $assignment.parent "web-development") (not (in $usedSidebarArticles .RelPermalink)) }}
             {{ $webSidebarArticles = $webSidebarArticles | append . }}
           {{ end }}
         {{ end }}
@@ -135,7 +135,7 @@
             <h3 id="home-side-web-development-title">تطوير المواقع</h3>
             <div class="home-popular-grid">
               {{ range $webSidebarArticles }}
-                {{ $usedSidebarArticles.SetInMap "articles" .RelPermalink true }}
+                {{ $usedSidebarArticles = $usedSidebarArticles | append .RelPermalink }}
                 {{ partial "article-card.html" . }}
               {{ end }}
             </div>
