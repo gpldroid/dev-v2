@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-php-sessions-authentication-authorization.html"
 url: "/web-development/2026-12-18-php-sessions-authentication-authorization/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["PHP", "Sessions", "Authentication", "Authorization", "Password Hashing", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["identity-authentication"]
 type: blog
 draft: false
 ---

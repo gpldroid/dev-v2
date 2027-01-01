@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-attribution-models-key-event-credit.html"
 url: "/digital-marketing/2026-12-20-ga4-attribution-models-key-event-credit/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Attribution", "Data-Driven Attribution", "Key Events", "Last Click", "Marketing Analytics", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-wordpress-interactivity-api-block-themes.html"
 url: "/web-development/2026-12-21-wordpress-interactivity-api-block-themes/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Interactivity API", "Gutenberg", "Block Themes", "JavaScript", "Performance", "إدارة المحتوى والمنصات"]
+categories: ["content-management"]
+tags: ["wordpress"]
 type: blog
 draft: false
 image_alt: "واجهة كتل WordPress تفاعلية باستخدام Interactivity API"

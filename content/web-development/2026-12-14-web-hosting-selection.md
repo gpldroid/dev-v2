@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-web-hosting-selection.html"
 url: "/web-development/2026-12-14-web-hosting-selection/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
 type: blog
 draft: false
 image_alt: "مقال: كيف تختار استضافة موقعك؟ معايير الأداء والأمان والتكلفة"
-tags: ["الاستضافة والنطاقات والبنية التحتية"]
+tags: ["hosting-deployment"]
 ---
 
 ## ابدأ بتقدير احتياجات الموقع

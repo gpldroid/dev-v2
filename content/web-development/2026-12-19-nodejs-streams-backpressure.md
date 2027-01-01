@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-nodejs-streams-backpressure.html"
 url: "/web-development/2026-12-19-nodejs-streams-backpressure/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Node.js", "Streams", "Backpressure", "File Handling", "JavaScript", "Performance", "تطوير الويب والبرمجة"]
+categories: ["programming"]
+tags: ["programming-languages"]
 type: blog
 draft: false
 ---

@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-structured-data-practical-guide.html"
 url: "/digital-marketing/2026-12-14-structured-data-practical-guide/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
 type: blog
 draft: false
 image_alt: "مقال: البيانات المنظمة Schema: متى تستخدمها وكيف تختبرها"
-tags: ["SEO وظهور المواقع"]
+tags: ["seo-search-visibility"]
 ---
 
 ## ما وظيفة البيانات المنظمة؟

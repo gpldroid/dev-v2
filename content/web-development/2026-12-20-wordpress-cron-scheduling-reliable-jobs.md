@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-wordpress-cron-scheduling-reliable-jobs.html"
 url: "/web-development/2026-12-20-wordpress-cron-scheduling-reliable-jobs/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "WP-Cron", "System Cron", "WP-CLI", "Scheduling", "Action Scheduler", "إدارة المحتوى والمنصات"]
+categories: ["content-management"]
+tags: ["wordpress"]
 type: blog
 draft: false
 ---

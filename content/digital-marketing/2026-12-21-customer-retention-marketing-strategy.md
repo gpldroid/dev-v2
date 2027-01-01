@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/customer-retention-marketing-strategy.html"
 url: "/digital-marketing/customer-retention-marketing-strategy/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Customer Retention", "Customer Loyalty", "Lifecycle Marketing", "Repeat Purchase", "CRM", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["marketing-strategy-campaigns"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة الاحتفاظ بالعملاء من الشراء الأول إلى الدعم والمتابعة والعودة للشراء"

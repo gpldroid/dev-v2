@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/wordpress-performance-diagnostics.html"
 url: "/web-development/wordpress-performance-diagnostics/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
+categories: ["content-management"]
 images: ["/images/posts/wordpress-performance-diagnostics.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تشخيص بطء WordPress من القياس إلى السبب"
-tags: ["إدارة المحتوى والمنصات"]
+tags: ["wordpress"]
 ---
 <p>تحسين سرعة WordPress يبدأ بتحديد موضع التأخير، لا بتثبيت إضافة تسريع جديدة مباشرة. قد يكون السبب صورة كبيرة في أعلى الصفحة، أو قالباً يحمّل ملفات كثيرة، أو إضافة تنفذ استعلامات بطيئة، أو خادماً يستهلك وقتاً طويلاً قبل إرسال HTML. القياس قبل التعديل وبعده هو الطريقة العملية لمعرفة ما إذا كان الحل قد نجح.</p>
 <h2>1. أنشئ خط أساس للأداء</h2>

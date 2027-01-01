@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics.html"
 url: "/web-development/2026-12-20-chrome-devtools-rendering-panel-paint-layout-diagnostics/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Rendering", "Paint Flashing", "Layers", "Layout Shift", "Frontend Performance", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 ---

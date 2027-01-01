@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-model-context-protocol-developer-workflows.html"
 url: "/web-development/2026-12-21-model-context-protocol-developer-workflows/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["MCP", "Model Context Protocol", "AI Agents", "Developer Tools", "أمن التطبيقات", "تكامل الأدوات", "أدوات المطورين"]
+categories: ["artificial-intelligence"]
+tags: ["llm-prompt-engineering"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح ربط المساعد الذكي بأدوات المطور عبر MCP"

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/playwright-end-to-end-testing-stable-tests.html"
 url: "/web-development/playwright-end-to-end-testing-stable-tests/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Playwright", "End-to-End Testing", "Browser Automation", "TypeScript", "Test Isolation", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["automated-testing"]
 type: blog
 draft: false
 ---

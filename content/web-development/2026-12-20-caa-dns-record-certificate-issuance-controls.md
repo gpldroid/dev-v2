@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-caa-dns-record-certificate-issuance-controls.html"
 url: "/web-development/2026-12-20-caa-dns-record-certificate-issuance-controls/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["CAA Record", "DNS", "TLS", "Certificate Authority", "Cloudflare", "HTTPS Security", "الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
+tags: ["https-tls"]
 type: blog
 draft: false
 ---

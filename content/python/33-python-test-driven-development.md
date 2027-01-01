@@ -6,8 +6,8 @@ draft: false
 url: "/python/33-python-test-driven-development/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python","test driven development","برمجة احترافية"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 33
 ---

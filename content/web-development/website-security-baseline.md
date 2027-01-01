@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/website-security-baseline.html"
 url: "/web-development/website-security-baseline/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
+categories: ["web-security"]
 images: ["/images/posts/website-security-baseline.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تأمين موقع ويب بخطوات دفاعية قابلة للتحقق"
-tags: ["Website Security", "OWASP", "Access Control", "HTTPS", "Backup", "File Upload", "أمن المواقع والتطبيقات"]
+tags: ["application-api-security"]
 ---
 <p>خط أساس أمان الموقع هو مجموعة ضوابط أساسية تقلل سطح الهجوم وتساعد على اكتشاف الحوادث. لا توجد إعدادات واحدة تناسب كل التطبيقات، لكن يمكن بناء قائمة تحقق تبدأ بالحسابات والتحديثات والنسخ والاتصالات ثم تتوسع حسب حساسية البيانات.</p>
 <p>استخدم الجدول التالي كفحص أولي، ثم اربط كل ضابط بدليل قابل للتحقق في بيئتك:</p>

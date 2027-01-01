@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-hreflang-multilingual-seo-implementation.html"
 url: "/digital-marketing/2026-12-19-hreflang-multilingual-seo-implementation/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["hreflang", "International SEO", "Multilingual SEO", "Canonical", "Google Search Central", "XML Sitemap", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["seo-search-visibility"]
 type: blog
 draft: false
 ---

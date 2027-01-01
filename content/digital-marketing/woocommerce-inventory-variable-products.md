@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/woocommerce-inventory-variable-products.html"
 url: "/digital-marketing/woocommerce-inventory-variable-products/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
+categories: ["digital-marketing"]
 images: ["/images/posts/woocommerce-inventory-variable-products.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: إدارة مخزون WooCommerce والمنتجات المتغيرة"
-tags: ["التجارة الإلكترونية"]
+tags: ["ecommerce-woocommerce"]
 ---
 <p>إدارة المخزون والمنتجات المتغيرة في WooCommerce تتطلب نموذجاً واضحاً للمنتج الأب والمتغيرات التابعة له. الإعداد الخاطئ قد يؤدي إلى بيع مقاس غير متوفر أو ظهور سعر ومخزون غير صحيحين، لذلك اختبر كل متغير كعنصر مستقل عند الحاجة.</p>
 <h2>اختر نوع المنتج الصحيح</h2><p>استخدم المنتج البسيط عندما لا توجد خيارات تؤثر في السعر أو المخزون، والمنتج المتغير عندما يختار العميل سمات مثل اللون أو المقاس. أنشئ سمات عامة قابلة لإعادة الاستخدام إذا كانت ستظهر عبر منتجات متعددة، وتجنب اختلاف كتابة القيم.</p>

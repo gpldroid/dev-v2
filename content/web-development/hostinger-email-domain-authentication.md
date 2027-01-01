@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/hostinger-email-domain-authentication.html"
 url: "/web-development/hostinger-email-domain-authentication/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
+categories: ["web-security"]
 type: blog
 draft: false
 images: ["/images/posts/hostinger-email-domain-authentication.webp"]
 image_alt: "غلاف مقال: إعداد مصادقة البريد للنطاق مع Hostinger Mail: SPF وDKIM وDMARC"
-tags: ["الاستضافة والنطاقات والبنية التحتية"]
+tags: ["privacy-email-security"]
 ---
 <p>وصول الرسائل إلى صندوق الوارد لا يعتمد على عنوان البريد وحده؛ إذ تحتاج خوادم الاستقبال إلى مؤشرات تساعدها على التأكد من أن الرسالة مرسلة من جهة مخولة وأن محتواها لم يتعرض للتلاعب أثناء النقل. عند استخدام Hostinger Mail، ينبغي إعداد سجلات مصادقة النطاق ومراجعتها من لوحة الخدمة، مع الانتباه إلى أن قيم السجلات قد تختلف بحسب إعداد الحساب والنطاق.</p>
 

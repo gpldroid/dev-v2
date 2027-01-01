@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-rest-api-security-auth-cors-rate-limiting.html"
 url: "/web-development/2026-12-18-rest-api-security-auth-cors-rate-limiting/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["REST API", "API Security", "Authentication", "Authorization", "CORS", "Rate Limiting", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 type: blog
 draft: false
 ---

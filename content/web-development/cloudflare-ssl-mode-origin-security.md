@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/cloudflare-ssl-mode-origin-security.html"
 url: "/web-development/cloudflare-ssl-mode-origin-security/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
+categories: ["hosting-infrastructure"]
 images: ["/images/posts/cloudflare-ssl-mode-origin-security.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: اختيار إعدادات SSL في Cloudflare وفهم وضع الاتصال"
-tags: ["أمن المواقع والتطبيقات"]
+tags: ["cloudflare-cdn"]
 ---
 <p>وضع SSL/TLS في Cloudflare يحدد كيفية تشفير الاتصال بين الزائر وشبكة Cloudflare، وكذلك بين Cloudflare والخادم الأصلي. اختيار وضع غير مناسب قد يؤدي إلى أخطاء اتصال أو إلى اتصال غير مشفر مع الأصل. افهم مسار الاتصال كاملاً قبل تعديل الإعداد.</p>
 <h2>مسارا التشفير</h2><p>هناك اتصال من المتصفح إلى Cloudflare واتصال آخر من Cloudflare إلى الخادم الأصلي. ظهور قفل HTTPS في المتصفح لا يثبت وحده أن الاتصال بين Cloudflare والأصل مشفر بطريقة صحيحة. يجب أن تكون شهادة الخادم الأصلي صالحة ومطابقة لاسم المضيف عند استخدام التحقق الصارم.</p>

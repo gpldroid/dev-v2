@@ -6,8 +6,8 @@ draft: false
 url: "/python/09-python-packages-venv-testing/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "تعلم البرمجة"]
-tags: ["Python","venv","pip","الحزم","الاختبارات"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 9
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-wordpress-multisite-network-architecture-setup.html"
 url: "/web-development/2026-12-20-wordpress-multisite-network-architecture-setup/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress Multisite", "Network Admin", "Subdomains", "Subdirectories", "WordPress Architecture", "CMS", "إدارة المحتوى والمنصات"]
+categories: ["content-management"]
+tags: ["wordpress"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-wordpress-child-themes-template-hierarchy-customization.html"
 url: "/web-development/2026-12-20-wordpress-child-themes-template-hierarchy-customization/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Child Theme", "Template Hierarchy", "Block Themes", "theme.json", "Theme Development", "إدارة المحتوى والمنصات"]
+categories: ["content-management"]
+tags: ["wordpress"]
 type: blog
 draft: false
 ---

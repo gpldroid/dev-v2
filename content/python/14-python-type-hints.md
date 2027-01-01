@@ -6,8 +6,8 @@ draft: false
 url: "/python/14-python-type-hints/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "دروس متقدمة"]
-tags: ["Python","برمجة متقدمة","عقود الأنواع في المشاريع"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 14
 ---

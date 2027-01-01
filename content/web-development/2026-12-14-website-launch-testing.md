@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-website-launch-testing.html"
 url: "/web-development/2026-12-14-website-launch-testing/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
+categories: ["developer-tools"]
 type: blog
 draft: false
 image_alt: "مقال: اختبار الموقع قبل الإطلاق: قائمة تحقق للمطور وصاحب المشروع"
-tags: ["تطوير الويب والبرمجة"]
+tags: ["automated-testing"]
 ---
 
 ## اختبر الرحلات الأساسية

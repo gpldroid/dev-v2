@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/blogger-archive-internal-links.html"
 url: "/digital-marketing/blogger-archive-internal-links/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
 images: ["/images/posts/blogger-archive-internal-links.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تحسين أرشيف Blogger والروابط الداخلية"
-tags: ["SEO وظهور المواقع"]
+tags: ["seo-search-visibility"]
 ---
 <p>يؤثر تنظيم أرشيف Blogger في قدرة القارئ على اكتشاف الموضوعات القديمة وفي سهولة انتقاله بين المقالات. لا يكفي عرض قائمة طويلة من الروابط؛ الأفضل أن تساعد صفحات الأرشيف والتسميات والزمن على الوصول إلى محتوى محدد من دون إنشاء نسخ متكررة أو صفحات فارغة.</p>
 <h2>كيف يعمل أرشيف Blogger؟</h2>

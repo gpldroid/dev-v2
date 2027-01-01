@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/ga4-cross-domain-measurement-referral-attribution.html"
 url: "/digital-marketing/ga4-cross-domain-measurement-referral-attribution/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Google Analytics", "Cross-domain Measurement", "Referral Traffic", "Attribution", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

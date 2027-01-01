@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-developer-tools-browser-workflow.html"
 url: "/web-development/2026-12-14-developer-tools-browser-workflow/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
+categories: ["developer-tools"]
 type: blog
 draft: false
 image_alt: "مقال: أدوات المطورين في المتصفح: سير عمل أسرع لفحص الأكواد والبيانات"
-tags: ["أدوات المطورين"]
+tags: ["chrome-devtools"]
 ---
 
 ## اختر الأداة حسب المهمة

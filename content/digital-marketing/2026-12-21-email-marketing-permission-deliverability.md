@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/email-marketing-permission-deliverability.html"
 url: "/digital-marketing/email-marketing-permission-deliverability/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Email Marketing", "Permission Marketing", "Email Deliverability", "SPF", "DKIM", "DMARC", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["marketing-strategy-campaigns"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة التسويق بالبريد من الاشتراك بموافقة إلى التقسيم وإرسال الرسالة وقياس النتيجة"

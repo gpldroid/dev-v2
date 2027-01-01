@@ -5,8 +5,8 @@ date: 2026-12-19
 draft: false
 type: blog
 authors: ["عماد الدين لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["SSRF", "Server Side Request Forgery", "Network Security", "OWASP", "API Security", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 aliases:
   - "/blog/articles/2026-12-19-ssrf-prevention-server-side-requests/"
 url: "/web-development/2026-12-19-ssrf-prevention-server-side-requests/"

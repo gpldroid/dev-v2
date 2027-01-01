@@ -7,13 +7,13 @@ aliases:
 url: "/web-development/cloudflare-cache-rules-practical/"
 authors:
   - عماد لمراني
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
 image_alt: "غلاف مقال: ضبط Cloudflare Cache للمحتوى الثابت والديناميكي"
 draft: false
 images:
   - /images/posts/cloudflare-cache-rules-practical.webp
 type: blog
-tags: ["الاستضافة والنطاقات والبنية التحتية"]
+tags: ["cloudflare-cdn"]
 ---
 <p>تساعد قواعد Cache في Cloudflare على تقليل زمن تحميل الملفات المتكررة، لكن التخزين المؤقت غير المناسب قد يعرض المستخدم لمحتوى قديم أو بيانات تخص جلسة أخرى. ابدأ بتقسيم الموارد بحسب طبيعتها، ولا تطبق قاعدة عامة على الموقع كله قبل معرفة سلوك الصفحات الديناميكية.</p>
 <h2>افهم أنواع المحتوى قبل إنشاء القاعدة</h2>

@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-website-performance-checklist.html"
 url: "/web-development/2026-12-14-website-performance-checklist/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
+categories: ["hosting-infrastructure"]
 type: blog
 draft: false
 image_alt: "مقال: تحسين سرعة الموقع: قائمة عملية قبل وبعد النشر"
-tags: ["تطوير الويب والبرمجة"]
+tags: ["web-performance-reliability"]
 ---
 
 ## قِس قبل أن تغيّر

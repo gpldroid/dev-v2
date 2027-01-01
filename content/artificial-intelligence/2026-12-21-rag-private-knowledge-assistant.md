@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/rag-private-knowledge-assistant.html"
 url: "/artificial-intelligence/rag-private-knowledge-assistant/"
 authors: ["عماد الدين لمراني"]
-categories: ["RAG والمساعدات المعرفية"]
-tags: ["RAG", "Retrieval-Augmented Generation", "Vector Search", "File Search", "قواعد المعرفة", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["rag-knowledge-assistants"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مسار RAG من ملفات المعرفة إلى الفهرسة والاسترجاع ثم إجابة مرتبطة بالمصادر"

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions.html"
 url: "/web-development/2026-12-20-chrome-lighthouse-ci-performance-budgets-github-actions/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Lighthouse CI", "Performance Budgets", "GitHub Actions", "Core Web Vitals", "Frontend Testing", "CI/CD", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["ci-cd-quality"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-nodejs-heap-profiling-production-memory.html"
 url: "/web-development/2026-12-21-nodejs-heap-profiling-production-memory/"
 authors: ["عماد الدين لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Node.js", "Heap Profiling", "Memory Leak", "V8", "Inspector", "Production Debugging", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة التقاط ملف Heap Profile وتحليل الدوال الأعلى استهلاكاً ثم إعادة الاختبار"

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-audiences-predictive-triggers-activation.html"
 url: "/digital-marketing/2026-12-20-ga4-audiences-predictive-triggers-activation/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Audiences", "Predictive Metrics", "Audience Triggers", "Remarketing", "Analytics", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/planning-business-website.html"
 url: "/web-development/planning-business-website/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
+categories: ["digital-marketing"]
 images: ["/images/posts/planning-business-website.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تخطيط موقع شركة قبل كتابة أول سطر برمجي"
-tags: ["تطوير الويب والبرمجة"]
+tags: ["marketing-strategy-campaigns"]
 ---
 <p>تخطيط موقع شركة قبل كتابة الكود يوفر وقت إعادة البناء ويمنع إضافة صفحات لا تخدم هدفاً واضحاً. يجب أن يترجم الموقع خدمات الشركة إلى معلومات يستطيع العميل فهمها، وأن يوجهه إلى الإجراء المناسب مثل الاتصال أو طلب عرض سعر.</p>
 <h2>حدد هدف الموقع والجمهور</h2><p>اكتب الهدف التجاري الأساسي، وحدد شرائح الجمهور وأسئلتهم واعتراضاتهم. هل يبحث الزائر عن خدمة أم مقارنة أم دليل ثقة؟ حدد الإجراء المطلوب من كل صفحة، ولا تجعل كل الصفحات تحاول بيع كل شيء.</p>

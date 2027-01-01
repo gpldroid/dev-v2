@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-custom-channel-groups-traffic-classification.html"
 url: "/digital-marketing/2026-12-20-ga4-custom-channel-groups-traffic-classification/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Custom Channel Groups", "Traffic Acquisition", "Source Medium", "Marketing Analytics", "Attribution", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

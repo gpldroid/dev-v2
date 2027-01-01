@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-woocommerce-coupon-restrictions-usage-limits.html"
 url: "/digital-marketing/2026-12-20-woocommerce-coupon-restrictions-usage-limits/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Coupons", "Discount Rules", "Usage Restrictions", "Checkout", "Ecommerce", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

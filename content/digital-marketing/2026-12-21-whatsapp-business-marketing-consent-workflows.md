@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-whatsapp-business-marketing-consent-workflows.html"
 url: "/digital-marketing/2026-12-21-whatsapp-business-marketing-consent-workflows/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["WhatsApp Business", "Conversational Marketing", "Opt-In", "Message Templates", "Customer Engagement", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["marketing-strategy-campaigns"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح رحلة التسويق عبر واتساب من مصدر الاشتراك وتسجيل التفضيلات إلى إرسال الرسالة وقياس التفاعل وإدارة إلغاء الاشتراك"

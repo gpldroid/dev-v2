@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-browser-extension-security-review.html"
 url: "/web-development/2026-12-21-browser-extension-security-review/"
 authors: ["عماد الدين لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["Browser Extensions", "Chrome Extensions", "Manifest V3", "Host Permissions", "Content Security Policy", "Extension Security", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["application-api-security"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مكونات إضافة المتصفح وحدود الصلاحيات والتواصل مع صفحة الويب والخدمة الخلفية"

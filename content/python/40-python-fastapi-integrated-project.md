@@ -6,8 +6,8 @@ draft: false
 url: "/python/40-python-fastapi-integrated-project/"
 authors: ["عماد لمراني"]
 author: "عماد لمراني"
-categories: ["Python", "البرمجة", "دروس احترافية"]
-tags: ["Python","fastapi integrated project","برمجة احترافية"]
+categories: ["programming"]
+tags: ["python-development"]
 series: ["Python من الصفر إلى التطبيق"]
 weight: 40
 ---

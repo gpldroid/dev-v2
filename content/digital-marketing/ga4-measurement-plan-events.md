@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/ga4-measurement-plan-events.html"
 url: "/digital-marketing/ga4-measurement-plan-events/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
 images: ["/images/posts/ga4-measurement-plan-events.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: إعداد GA4 لقياس أحداث مفيدة بدل جمع زيارات فقط"
-tags: ["التحليلات وقياس الأداء"]
+tags: ["analytics-measurement"]
 ---
 <p>إعداد GA4 لا يقتصر على وضع كود التتبع؛ القيمة تأتي من قياس أحداث مرتبطة بأهداف الموقع واتخاذ قرارات بناءً عليها. ابدأ بأسئلة العمل التي تريد الإجابة عنها، ثم حدد الأحداث والمعلمات الضرورية مع احترام الخصوصية.</p>
 <h2>ابدأ بأهداف قابلة للقياس</h2><p>حدد ما يعد نجاحاً للموقع: إرسال نموذج، طلب عرض سعر، شراء، اشتراك أو تنزيل. اربط كل هدف بمسار واضح في الموقع. لا تسجل كل نقرة كحدث مستقل إذا لم تساعد على فهم سلوك المستخدم أو تحسين تجربة الموقع.</p>

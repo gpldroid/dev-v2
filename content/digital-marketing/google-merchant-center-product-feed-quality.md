@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/google-merchant-center-product-feed-quality.html"
 url: "/digital-marketing/google-merchant-center-product-feed-quality/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["Google Merchant Center", "Product Feed", "Ecommerce SEO", "GTIN", "Product Data", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

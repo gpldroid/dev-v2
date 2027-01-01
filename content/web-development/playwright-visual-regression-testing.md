@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/playwright-visual-regression-testing.html"
 url: "/web-development/playwright-visual-regression-testing/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Playwright", "Visual Regression", "Screenshot Testing", "UI Testing", "Browser Automation", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["automated-testing"]
 type: blog
 draft: false
 ---

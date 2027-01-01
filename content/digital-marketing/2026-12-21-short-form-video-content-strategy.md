@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/short-form-video-content-strategy.html"
 url: "/digital-marketing/short-form-video-content-strategy/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Short Form Video", "Video Marketing", "Reels", "YouTube Shorts", "TikTok", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["content-internal-linking"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح تحويل فكرة محتوى واحدة إلى نسخ فيديو قصيرة مهيأة لمنصات مختلفة"

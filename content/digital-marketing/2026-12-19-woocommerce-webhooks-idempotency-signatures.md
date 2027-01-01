@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-woocommerce-webhooks-idempotency-signatures.html"
 url: "/digital-marketing/2026-12-19-woocommerce-webhooks-idempotency-signatures/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Webhooks", "HMAC", "Idempotency", "Order Processing", "Ecommerce Integrations", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-google-crawl-budget-server-log-analysis.html"
 url: "/digital-marketing/2026-12-20-google-crawl-budget-server-log-analysis/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Technical SEO", "Googlebot", "Crawl Budget", "Server Logs", "Google Search Console", "Indexing", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["seo-search-visibility"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-inp-interaction-responsiveness-diagnostics.html"
 url: "/web-development/2026-12-19-inp-interaction-responsiveness-diagnostics/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["INP", "Interaction to Next Paint", "Core Web Vitals", "JavaScript", "Chrome DevTools", "Frontend Performance", "أدوات المطورين"]
+categories: ["hosting-infrastructure"]
+tags: ["web-performance-reliability"]
 type: blog
 draft: false
 ---

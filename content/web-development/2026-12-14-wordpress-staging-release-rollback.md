@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-14-wordpress-staging-release-rollback.html"
 url: "/web-development/2026-12-14-wordpress-staging-release-rollback/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress", "Staging", "تحديث WordPress", "نسخ احتياطي", "Rollback", "إدارة المحتوى والمنصات"]
+categories: ["content-management"]
+tags: ["wordpress"]
 type: blog
 draft: false
 image_alt: "مقال: تحديث WordPress عبر بيئة Staging: الاختبار والنشر والتراجع"

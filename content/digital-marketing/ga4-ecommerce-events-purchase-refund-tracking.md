@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/ga4-ecommerce-events-purchase-refund-tracking.html"
 url: "/digital-marketing/ga4-ecommerce-events-purchase-refund-tracking/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Ecommerce Tracking", "Purchase Event", "Google Tag Manager", "Data Quality", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

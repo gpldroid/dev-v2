@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-account-based-marketing-b2b-abm.html"
 url: "/digital-marketing/2026-12-21-account-based-marketing-b2b-abm/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Account-Based Marketing", "ABM", "B2B Marketing", "Buying Committee", "Lead Generation", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["marketing-strategy-campaigns"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح استراتيجية ABM من اختيار الحسابات المستهدفة إلى فهم لجنة الشراء وتخصيص المحتوى وقياس فرص المبيعات"

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-paid-advertising-roas-guide.html"
 url: "/digital-marketing/2026-12-21-paid-advertising-roas-guide/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Paid Advertising", "Google Ads", "Meta Ads", "ROAS", "Campaign Optimization", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["marketing-strategy-campaigns"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة الإعلان المدفوع من تحديد الهدف إلى إعداد التتبع وإطلاق الحملة وقياس العائد والتحسين"

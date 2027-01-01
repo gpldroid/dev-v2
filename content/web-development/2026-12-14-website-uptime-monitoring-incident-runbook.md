@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-14-website-uptime-monitoring-incident-runbook.html"
 url: "/web-development/2026-12-14-website-uptime-monitoring-incident-runbook/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["مراقبة المواقع", "Uptime Monitoring", "HTTP", "تنبيهات الأعطال", "صيانة المواقع", "الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
+tags: ["hosting-deployment"]
 type: blog
 draft: false
 image_alt: "مقال: مراقبة توفر الموقع: إعداد التنبيهات وخطة التعامل مع الانقطاع"

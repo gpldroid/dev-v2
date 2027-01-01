@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-javascript-debugging-chrome-devtools-console-breakpoints.html"
 url: "/web-development/2026-12-18-javascript-debugging-chrome-devtools-console-breakpoints/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["JavaScript", "Chrome DevTools", "Debugging", "Console", "Breakpoints", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 ---

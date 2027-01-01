@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/ecommerce-product-catalog-structure.html"
 url: "/digital-marketing/ecommerce-product-catalog-structure/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
+categories: ["digital-marketing"]
 images: ["/images/posts/ecommerce-product-catalog-structure.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تنظيم كتالوج المنتجات لتسهيل البحث والمقارنة"
-tags: ["التجارة الإلكترونية"]
+tags: ["ecommerce-woocommerce"]
 ---
 <p>كتالوج المنتجات المنظم يساعد العميل على العثور على المنتج المناسب ومقارنة الخيارات، ويساعد فريق المتجر على إدارة المخزون والأسعار. يبدأ التنظيم من نموذج بيانات ثابت، لا من إنشاء فئات كثيرة أو كتابة أسماء مختلفة للمنتج نفسه.</p>
 <h2>حدد نموذج المنتج</h2><p>ميز بين المنتج البسيط والمنتج ذي المتغيرات مثل المقاس أو اللون، وبين الحزمة والمنتج الرقمي. قرر ما إذا كانت المتغيرات تشترك في SKU أو صور أو مخزون مستقل. لا تجعل كل اختلاف منتجاً منفصلاً إذا كان العميل يتوقع اختيار متغير داخل صفحة واحدة.</p>

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-woocommerce-product-reviews-moderation-verified-owners.html"
 url: "/digital-marketing/2026-12-20-woocommerce-product-reviews-moderation-verified-owners/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Product Reviews", "Verified Owner", "Star Ratings", "Review Moderation", "Ecommerce", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 ---

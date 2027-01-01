@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-chrome-devtools-coverage-unused-code-audit.html"
 url: "/web-development/2026-12-20-chrome-devtools-coverage-unused-code-audit/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Coverage", "JavaScript", "CSS", "Code Splitting", "Web Performance", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-nodejs-performance-event-loop-memory.html"
 url: "/web-development/2026-12-19-nodejs-performance-event-loop-memory/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Node.js", "Performance", "Event Loop", "Memory Leak", "Profiling", "Diagnostics", "تطوير الويب والبرمجة"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 ---

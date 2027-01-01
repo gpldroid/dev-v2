@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-web-components-shadow-dom-reusable-ui.html"
 url: "/web-development/2026-12-21-web-components-shadow-dom-reusable-ui/"
 authors: ["عماد الدين لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Web Components", "Custom Elements", "Shadow DOM", "HTML Templates", "JavaScript", "Frontend Architecture", "تطوير الويب والبرمجة"]
+categories: ["web-development"]
+tags: ["frontend-development"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح العلاقة بين Custom Elements وShadow DOM وHTML Template داخل مكون ويب مستقل"

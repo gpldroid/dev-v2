@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-consent-mode-v2-implementation-verification.html"
 url: "/digital-marketing/2026-12-20-ga4-consent-mode-v2-implementation-verification/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Consent Mode v2", "Google Tag Manager", "Consent Management", "Privacy", "Analytics", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

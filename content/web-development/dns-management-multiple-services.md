@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/dns-management-multiple-services.html"
 url: "/web-development/dns-management-multiple-services/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
 images: ["/images/posts/dns-management-multiple-services.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: إدارة منطقة DNS عند استخدام أكثر من خدمة"
-tags: ["الاستضافة والنطاقات والبنية التحتية"]
+tags: ["dns-domains"]
 ---
 <p>قد يستخدم النطاق الواحد موقعاً وبريداً وخدمة تحقق ومنصة تسويق ونطاقات فرعية لتطبيقات مختلفة. إدارة DNS في هذه الحالة تحتاج إلى جرد موحد حتى لا يؤدي تغيير سجل واحد إلى تعطيل خدمة لا علاقة لها بالموقع.</p>
 <h2>أنشئ سجل جرد لكل خدمة</h2><p>دوّن اسم المضيف ونوع السجل والقيمة وTTL وحالة Proxy والجهة المالكة والغرض. اربط كل سجل بخدمة محددة، مثل الموقع أو البريد أو التحقق أو واجهة API. احتفظ بتاريخ آخر تعديل واسم المسؤول، واجعل نسخة المنطقة متاحة قبل كل عملية نقل.</p>

@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-static-site-or-cms.html"
 url: "/web-development/2026-12-14-static-site-or-cms/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
+categories: ["content-management"]
 type: blog
 draft: false
 image_alt: "مقال: موقع ثابت أم نظام إدارة محتوى؟ كيف تختار التقنية المناسبة لمشروعك"
-tags: ["إدارة المحتوى والمنصات"]
+tags: ["content-architecture"]
 ---
 
 ## ابدأ من طريقة إدارة المحتوى

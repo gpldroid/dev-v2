@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-chrome-devtools-application-panel-storage-service-workers.html"
 url: "/web-development/2026-12-20-chrome-devtools-application-panel-storage-service-workers/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Application Panel", "Service Workers", "Local Storage", "IndexedDB", "PWA", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 ---

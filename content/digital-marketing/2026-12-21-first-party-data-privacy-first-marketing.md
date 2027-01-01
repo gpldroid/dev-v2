@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-first-party-data-privacy-first-marketing.html"
 url: "/digital-marketing/2026-12-21-first-party-data-privacy-first-marketing/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["First-Party Data", "Privacy-First Marketing", "Consent Management", "Customer Data", "Data Governance", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["marketing-strategy-campaigns"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح جمع بيانات الطرف الأول من القنوات المملوكة ثم تسجيل الأذونات وتوحيد البيانات وتفعيلها وفق التفضيلات"

@@ -6,11 +6,11 @@ aliases:
   - "/blog/articles/2026-12-14-blogger-speed-optimization.html"
 url: "/web-development/2026-12-14-blogger-speed-optimization/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
+categories: ["hosting-infrastructure"]
 type: blog
 draft: false
 image_alt: "مقال: تسريع مدونة Blogger: تحسين الصور والقالب والموارد الخارجية"
-tags: ["إدارة المحتوى والمنصات"]
+tags: ["web-performance-reliability"]
 ---
 
 ## قِس الصفحة قبل تعديل القالب

@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/search-console-content-performance-review.html"
 url: "/digital-marketing/search-console-content-performance-review/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
 type: blog
 draft: false
 images: ["/images/posts/search-console-content-performance-review.webp"]
 image_alt: "غلاف مقال: تحليل أداء المقالات في Google Search Console وتحويل البيانات إلى قرارات"
-tags: ["SEO وظهور المواقع"]
+tags: ["seo-search-visibility"]
 ---
 <p>تمنحك Google Search Console صورة عن كيفية ظهور صفحات موقعك في نتائج بحث Google، لكنها لا تقدم حكماً جاهزاً على جودة المقال. الأرقام تحتاج إلى سياق: قد تحصل صفحة على مرات ظهور كثيرة ونقرات قليلة لأنها تظهر لعبارات غير دقيقة، وقد يكون انخفاض الزيارات نتيجة موسمية أو تغير في الطلب. لذلك ابدأ بالسؤال الذي تريد الإجابة عنه قبل تعديل المحتوى.</p>
 

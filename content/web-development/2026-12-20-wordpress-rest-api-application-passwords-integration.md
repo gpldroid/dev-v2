@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-wordpress-rest-api-application-passwords-integration.html"
 url: "/web-development/2026-12-20-wordpress-rest-api-application-passwords-integration/"
 authors: ["عماد لمراني"]
-categories: ["إدارة المحتوى والمنصات"]
-tags: ["WordPress REST API", "Application Passwords", "API Authentication", "HTTPS", "Integration", "Security", "إدارة المحتوى والمنصات"]
+categories: ["web-security"]
+tags: ["identity-authentication"]
 type: blog
 draft: false
 ---

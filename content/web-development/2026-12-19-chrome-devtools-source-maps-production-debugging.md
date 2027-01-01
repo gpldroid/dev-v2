@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-chrome-devtools-source-maps-production-debugging.html"
 url: "/web-development/2026-12-19-chrome-devtools-source-maps-production-debugging/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Source Maps", "JavaScript Debugging", "Production Debugging", "Build Tools", "Error Monitoring", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 ---

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-woocommerce-checkout-blocks-customization.html"
 url: "/digital-marketing/2026-12-21-woocommerce-checkout-blocks-customization/"
 authors: ["عماد الدين لمراني"]
-categories: ["التجارة الإلكترونية"]
-tags: ["WooCommerce", "Checkout Blocks", "Block Editor", "Payment Gateway", "Store API", "Ecommerce UX", "التجارة الإلكترونية"]
+categories: ["digital-marketing"]
+tags: ["ecommerce-woocommerce"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح مكونات WooCommerce Checkout Block وتبادل البيانات مع Store API وبوابة الدفع"

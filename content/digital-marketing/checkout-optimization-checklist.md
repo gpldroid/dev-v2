@@ -6,12 +6,12 @@ aliases:
   - "/blog/articles/checkout-optimization-checklist.html"
 url: "/digital-marketing/checkout-optimization-checklist/"
 authors: ["عماد لمراني"]
-categories: ["التجارة الإلكترونية"]
+categories: ["digital-marketing"]
 images: ["/images/posts/checkout-optimization-checklist.webp"]
 type: blog
 draft: false
 image_alt: "غلاف مقال: تقليل خطوات إتمام الطلب ومعالجة أسباب ترك السلة"
-tags: ["التجارة الإلكترونية"]
+tags: ["ecommerce-woocommerce"]
 ---
 <p>تحسين صفحة إتمام الطلب لا يعني حذف الحقول عشوائياً، بل إزالة الخطوات التي لا يحتاجها العميل وتوضيح ما يلزمه لإتمام الشراء. راقب مسار المستخدم من السلة إلى تأكيد الطلب، وحدد مواضع التوقف ورسائل الخطأ قبل تغيير التصميم.</p>
 <h2>ارسم رحلة الدفع الحالية</h2><p>وثّق خطوات السلة والعنوان والشحن والدفع والمراجعة والتأكيد. سجل الحقول المطلوبة في كل خطوة، وما إذا كان العميل يستطيع الشراء كزائر. قارن بيانات التحليلات مع سجلات أخطاء الدفع، ولا تستنتج سبب ترك السلة من معدل التحويل وحده.</p>

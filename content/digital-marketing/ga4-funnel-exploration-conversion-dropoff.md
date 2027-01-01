@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/ga4-funnel-exploration-conversion-dropoff.html"
 url: "/digital-marketing/ga4-funnel-exploration-conversion-dropoff/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Funnel Exploration", "Conversion Rate", "User Journey", "Analytics", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

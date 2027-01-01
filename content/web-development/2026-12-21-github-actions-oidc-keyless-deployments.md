@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-github-actions-oidc-keyless-deployments.html"
 url: "/web-development/2026-12-21-github-actions-oidc-keyless-deployments/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["GitHub Actions", "OIDC", "OpenID Connect", "CI/CD", "أمن النشر", "Workload Identity", "الاستضافة والنطاقات والبنية التحتية"]
+categories: ["web-security"]
+tags: ["identity-authentication"]
 type: blog
 draft: false
 image_alt: "مخطط تدفق مصادقة GitHub Actions عبر OpenID Connect"

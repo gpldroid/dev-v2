@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-influencer-marketing-campaigns.html"
 url: "/digital-marketing/2026-12-21-influencer-marketing-campaigns/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Influencer Marketing", "Creator Marketing", "Social Media", "Campaign Measurement", "Brand Partnerships", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["marketing-strategy-campaigns"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح حملة التسويق عبر المؤثرين من تحديد الهدف واختيار صانع المحتوى إلى النشر وقياس النتائج"

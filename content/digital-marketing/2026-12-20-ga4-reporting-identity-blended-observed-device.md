@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-ga4-reporting-identity-blended-observed-device.html"
 url: "/digital-marketing/2026-12-20-ga4-reporting-identity-blended-observed-device/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["GA4", "Reporting Identity", "Blended", "Observed", "Device-Based", "User-ID", "Data Thresholds", "التحليلات وقياس الأداء"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 ---

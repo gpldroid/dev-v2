@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/digital-marketing-plan-small-business.html"
 url: "/digital-marketing/digital-marketing-plan-small-business/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Digital Marketing", "Small Business", "Marketing Strategy", "Target Audience", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["marketing-strategy-campaigns"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح بناء استراتيجية التسويق الرقمي من فهم الجمهور إلى اختيار القنوات وقياس النتائج"

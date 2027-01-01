@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-lcp-image-priority-responsive-loading.html"
 url: "/web-development/2026-12-19-lcp-image-priority-responsive-loading/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["LCP", "Largest Contentful Paint", "Core Web Vitals", "fetchpriority", "Responsive Images", "Performance", "أدوات المطورين"]
+categories: ["hosting-infrastructure"]
+tags: ["web-performance-reliability"]
 type: blog
 draft: false
 ---

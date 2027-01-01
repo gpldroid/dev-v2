@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-retail-media-incrementality-measurement.html"
 url: "/digital-marketing/2026-12-21-retail-media-incrementality-measurement/"
 authors: ["عماد الدين لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["Retail Media", "Commerce Media", "Incrementality", "Closed-Loop Measurement", "Marketing Measurement", "التسويق الرقمي"]
+categories: ["digital-marketing"]
+tags: ["analytics-measurement"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح دورة Retail Media من بيانات المتجر إلى ظهور الإعلان ثم قياس المبيعات واختبار الأثر الإضافي"

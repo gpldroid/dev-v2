@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks.html"
 url: "/web-development/2026-12-20-chrome-devtools-heap-snapshots-memory-leaks/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Chrome DevTools", "Heap Snapshot", "Memory Leak", "JavaScript Heap", "Detached DOM", "Performance", "أدوات المطورين"]
+categories: ["developer-tools"]
+tags: ["chrome-devtools"]
 type: blog
 draft: false
 ---

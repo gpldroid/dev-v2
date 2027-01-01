@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-18-wordpress-login-roles-hardening.html"
 url: "/web-development/2026-12-18-wordpress-login-roles-hardening/"
 authors: ["عماد لمراني"]
-categories: ["أمن المواقع والتطبيقات"]
-tags: ["WordPress Security", "تسجيل الدخول", "الصلاحيات", "Hardening", "النسخ الاحتياطي", "أمن المواقع والتطبيقات"]
+categories: ["web-security"]
+tags: ["identity-authentication"]
 type: blog
 draft: false
 ---

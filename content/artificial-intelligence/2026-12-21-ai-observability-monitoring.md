@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-21-ai-observability-monitoring.html"
 url: "/artificial-intelligence/2026-12-21-ai-observability-monitoring/"
 authors: ["عماد الدين لمراني"]
-categories: ["تقييم ومراقبة أنظمة الذكاء الاصطناعي"]
-tags: ["AI Observability", "LLM Monitoring", "Tracing", "LLM Evaluation", "AI Operations", "الذكاء الاصطناعي"]
+categories: ["artificial-intelligence"]
+tags: ["ai-evaluation-observability"]
 type: blog
 draft: false
 image_alt: "مخطط يوضح تتبع طلب الذكاء الاصطناعي من المستخدم إلى النموذج والاسترجاع والأدوات ثم مؤشرات الجودة والتكلفة"

@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-dnssec-deployment-ds-record-validation.html"
 url: "/web-development/2026-12-20-dnssec-deployment-ds-record-validation/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["DNSSEC", "DNS", "DS Record", "DNSKEY", "Cloudflare", "Domain Security", "الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
+tags: ["dns-domains"]
 type: blog
 draft: false
 ---

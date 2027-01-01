@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-19-nodejs-graceful-shutdown.html"
 url: "/web-development/2026-12-19-nodejs-graceful-shutdown/"
 authors: ["عماد لمراني"]
-categories: ["أدوات المطورين"]
-tags: ["Node.js", "Graceful Shutdown", "SIGTERM", "HTTP Server", "Operations", "Reliability", "تطوير الويب والبرمجة"]
+categories: ["web-development"]
+tags: ["backend-apis-databases"]
 type: blog
 draft: false
 ---

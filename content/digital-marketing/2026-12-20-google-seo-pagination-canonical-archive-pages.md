@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-google-seo-pagination-canonical-archive-pages.html"
 url: "/digital-marketing/2026-12-20-google-seo-pagination-canonical-archive-pages/"
 authors: ["عماد لمراني"]
-categories: ["التحليلات وقياس الأداء"]
-tags: ["SEO", "Pagination", "Canonical", "Archive Pages", "Google Search", "Crawlability", "SEO وظهور المواقع"]
+categories: ["digital-marketing"]
+tags: ["seo-search-visibility"]
 type: blog
 draft: false
 ---

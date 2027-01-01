@@ -6,8 +6,8 @@ aliases:
   - "/blog/articles/2026-12-20-http3-quic-enable-verify-performance.html"
 url: "/web-development/2026-12-20-http3-quic-enable-verify-performance/"
 authors: ["عماد لمراني"]
-categories: ["الاستضافة والنطاقات والبنية التحتية"]
-tags: ["HTTP/3", "QUIC", "TLS 1.3", "Cloudflare", "Alt-Svc", "Web Performance", "الاستضافة والنطاقات والبنية التحتية"]
+categories: ["hosting-infrastructure"]
+tags: ["web-performance-reliability"]
 type: blog
 draft: false
 ---
