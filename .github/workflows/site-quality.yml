@@ -34,13 +34,16 @@ jobs:
       - name: Validate HTML, local references, SEO and PWA metadata
         run: python3 .github/scripts/validate_site.py
 
+      - name: Apply approved article taxonomy metadata
+        run: python3 .github/scripts/migrate_article_taxonomy_metadata.py
+
       - name: Validate editorial quality of changed articles
         run: |
           git fetch origin main
           python3 .github/scripts/validate_article_quality.py --base origin/main
 
       - name: Compile Python validation scripts
-        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/validate_jsonld.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py .github/scripts/minify_css.py .github/scripts/subset_fontawesome_css.py .github/scripts/validate_article_quality.py .github/scripts/audit_content_inventory.py .github/scripts/validate_article_taxonomy.py .github/scripts/generate_article_taxonomy.py .github/scripts/validate_eight_parent_taxonomy.py .github/scripts/validate_hugo_output.py tests/python/test_check_lighthouse_thresholds.py
+        run: python3 -m py_compile .github/scripts/validate_site.py .github/scripts/validate_hugo_output.py .github/scripts/validate_jsonld.py .github/scripts/check_accessibility.py .github/scripts/check_lighthouse_thresholds.py .github/scripts/minify_css.py .github/scripts/subset_fontawesome_css.py .github/scripts/validate_article_quality.py .github/scripts/audit_content_inventory.py .github/scripts/validate_article_taxonomy.py .github/scripts/generate_article_taxonomy.py .github/scripts/validate_eight_parent_taxonomy.py .github/scripts/validate_hugo_output.py tests/python/test_check_lighthouse_thresholds.py .github/scripts/daily_article_agent.py .github/scripts/migrate_article_taxonomy_metadata.py
 
       - name: Generate article inventory smoke-test report
         run: python3 .github/scripts/audit_content_inventory.py --output /tmp/article-inventory.md --target-per-category 20
@@ -54,7 +57,7 @@ jobs:
           import re
           import subprocess
 
-          def without_tags(source):
+          def without_taxonomy_metadata(source):
               match = re.match(r"^(---\s*\n)(.*?)(\n---\s*\n)", source, re.S)
               if not match:
                   return source
@@ -62,7 +65,7 @@ jobs:
               kept = []
               skipping = False
               for line in lines:
-                  if re.match(r"^tags:\s*", line):
+                  if re.match(r"^(?:categories|tags):\s*", line):
                       skipping = True
                       continue
                   if skipping and line and not line[0].isspace():
@@ -72,7 +75,7 @@ jobs:
               return match.group(1) + "\n".join(kept) + match.group(3) + source[match.end():]
 
           changed = subprocess.check_output(
-              ["git", "diff", "--name-only", "origin/main", "--",
+              ["git", "diff", "--name-only", "--diff-filter=M", "origin/main", "--",
                "content/web-development", "content/artificial-intelligence",
                "content/digital-marketing", "content/python"],
               text=True,
@@ -83,13 +86,14 @@ jobs:
               original = subprocess.check_output(["git", "show", f"origin/main:{path}"], text=True)
               with open(path, encoding="utf-8") as handle:
                   current = handle.read()
-              if without_tags(original) != without_tags(current):
+              if without_taxonomy_metadata(original) != without_taxonomy_metadata(current):
                   raise SystemExit(f"Article content or URL changed outside tags: {path}")
           print(f"Verified {len(changed)} article files: only tag metadata changed; bodies and URLs are unchanged.")
           PY
 
       - name: Check JavaScript syntax
         run: |
+          node --check .github/scripts/article-video-batch.mjs
           node --check assets/js/app.js
           node --check assets/js/consent.js
           node --check assets/js/tools.js

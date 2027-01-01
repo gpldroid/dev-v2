@@ -12,41 +12,32 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from generate_article_taxonomy import classify
+
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 OLLAMA = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 AUTHOR = "عماد لمراني"
 SECTIONS = {
     "web-development": {
-        "category": "تطوير الويب",
         "sources": [
             ("توثيق MDN لتطوير الويب", "https://developer.mozilla.org/en-US/docs/Web"),
             ("معايير W3C", "https://www.w3.org/standards/"),
         ],
     },
     "artificial-intelligence": {
-        "category": "الذكاء الاصطناعي",
         "sources": [
             ("توثيق Hugging Face", "https://huggingface.co/docs"),
             ("توثيق PyTorch", "https://pytorch.org/docs/stable/index.html"),
         ],
     },
     "digital-marketing": {
-        "category": "التسويق الرقمي",
         "sources": [
             ("Google Search Central", "https://developers.google.com/search/docs"),
             ("توثيق Google Analytics", "https://developers.google.com/analytics"),
         ],
     },
-    "productivity": {
-        "category": "الإنتاجية والأدوات",
-        "sources": [
-            ("توثيق GitHub", "https://docs.github.com/"),
-            ("معايير W3C", "https://www.w3.org/standards/"),
-        ],
-    },
     "python": {
-        "category": "Python",
         "sources": [
             ("توثيق Python الرسمي", "https://docs.python.org/3/"),
             ("دليل Python Packaging", "https://packaging.python.org/"),
@@ -97,6 +88,8 @@ def read_inventory() -> tuple[list[str], list[dict[str, str]]]:
     articles: list[dict[str, str]] = []
     for section in SECTIONS:
         for path in sorted((ROOT / "content" / section).glob("*.md")):
+            if path.name == "_index.md":
+                continue
             raw = path.read_text(encoding="utf-8")
             fm = raw.split("---", 2)
             if len(fm) < 3:
@@ -110,29 +103,60 @@ def read_inventory() -> tuple[list[str], list[dict[str, str]]]:
                     articles.append({"title": title, "url": url_match.group(1), "section": section})
     return titles, articles
 
-def plan_series(existing_titles: list[str]) -> dict[str, Any]:
-    prompt = f"""أنت محرر مناهج تقنية عربية. ابتكر سلسلة تعليمية جديدة من ثلاثة دروس مترابطة، متدرجة، غير مكررة.
-اختر موضوعاً عملياً يخدم قراء موقع تقني عربي يغطي تطوير الويب والذكاء الاصطناعي والتسويق الرقمي والإنتاجية وPython.
+def normalize_title(value: str) -> str:
+    return re.sub(r"[^\w]+", " ", value.casefold(), flags=re.UNICODE).strip()
+
+
+def plan_series(existing_titles: list[str], articles: list[dict[str, str]]) -> dict[str, Any]:
+    base_prompt = f"""أنت محرر مناهج تقنية عربية. ابتكر سلسلة تعليمية جديدة من ثلاثة دروس مترابطة، متدرجة، غير مكررة.
+اختر موضوعاً عملياً يخدم قراء موقع تقني عربي يغطي تطوير الويب والذكاء الاصطناعي والتسويق الرقمي وPython.
 أعد JSON صالحاً فقط بهذا الشكل:
-{{"series":"اسم السلسلة","section":"أحد: web-development, artificial-intelligence, digital-marketing, productivity, python","lessons":[{{"title":"عنوان عربي دقيق","slug":"english-kebab-case-slug","description":"وصف عربي واضح","keyword":"الكلمة المفتاحية","tags":["وسم1","وسم2","وسم3","وسم4"]}}]}}
-الشروط: ثلاثة دروس بالضبط، تسلسل من الأساس إلى التطبيق، عناوين مختلفة، slug إنجليزي قصير فريد، وسوم عربية أو تقنية مناسبة. لا تختر موضوعاً موجوداً أدناه ولا تعِد صياغته فقط.
-عناوين موجودة (تجنب التشابه):
+{{"series":"اسم السلسلة","section":"أحد: web-development, artificial-intelligence, digital-marketing, python","lessons":[{{"title":"عنوان عربي دقيق","slug":"english-kebab-case-slug","description":"وصف عربي واضح","keyword":"الكلمة المفتاحية","tags":["وسم1","وسم2","وسم3"]}}]}}
+الشروط: ثلاثة دروس بالضبط، تسلسل من الأساس إلى التطبيق، عناوين وslugs فريدة وغير منشورة. لا تختَر عنواناً منشوراً أو تعِد صياغته فقط.
+عناوين موجودة (تجنبها تماماً):
 {json.dumps(existing_titles[-260:], ensure_ascii=False)}
 """
-    plan = parse_json(call_model(prompt, json_mode=True, tokens=1400))
-    if not isinstance(plan, dict) or plan.get("section") not in SECTIONS:
-        raise ValueError("خطة السلسلة غير صالحة أو القسم غير مدعوم")
-    lessons = plan.get("lessons")
-    if not isinstance(lessons, list) or len(lessons) != 3:
-        raise ValueError("يجب أن تحتوي الخطة على ثلاثة دروس بالضبط")
-    for item in lessons:
-        if not all(isinstance(item.get(k), str) and item[k].strip() for k in ("title", "slug", "description", "keyword")):
-            raise ValueError("بيانات أحد الدروس ناقصة")
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item["slug"]):
-            raise ValueError("slug غير صالح")
-    if len({x["slug"] for x in lessons}) != 3:
-        raise ValueError("slugs مكررة داخل السلسلة")
-    return plan
+    known_titles = {normalize_title(title) for title in existing_titles}
+    known_slugs = {item["url"].rstrip("/").split("/")[-1] for item in articles if item.get("url")}
+    feedback = ""
+    for _attempt in range(5):
+        plan = parse_json(call_model(base_prompt + feedback, json_mode=True, tokens=1400))
+        errors = []
+        if not isinstance(plan, dict) or plan.get("section") not in SECTIONS:
+            errors.append("اختر قسماً صالحاً من القائمة المحددة.")
+        lessons = plan.get("lessons") if isinstance(plan, dict) else None
+        if not isinstance(lessons, list) or len(lessons) != 3:
+            errors.append("يجب أن تحتوي الخطة على ثلاثة دروس بالضبط.")
+        if not isinstance(plan, dict) or not isinstance(plan.get("series"), str) or not plan["series"].strip():
+            errors.append("اسم السلسلة مطلوب.")
+        if errors:
+            feedback = "\n\nأعد إنشاء الخطة كاملة. أخطاء المحاولة السابقة: " + "؛ ".join(errors)
+            continue
+        seen_titles: set[str] = set()
+        seen_slugs: set[str] = set()
+        for item in lessons:
+            if not isinstance(item, dict) or not all(isinstance(item.get(k), str) and item[k].strip() for k in ("title", "slug", "description", "keyword")):
+                errors.append("بيانات أحد الدروس ناقصة.")
+                continue
+            slug = item["slug"].strip()
+            title_key = normalize_title(item["title"])
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                errors.append("slug غير صالح: " + slug)
+            if slug in known_slugs or slug in seen_slugs:
+                errors.append("slug مستخدم مسبقاً: " + slug)
+            if title_key in known_titles or title_key in seen_titles:
+                errors.append("عنوان مكرر أو منشور: " + item["title"])
+            seen_slugs.add(slug)
+            seen_titles.add(title_key)
+            try:
+                parent, child = classify(plan["section"], item["title"])
+                item["parent"], item["child"] = parent, child
+            except ValueError as exc:
+                errors.append("تعذر تصنيف العنوان تحريرياً: " + item["title"] + " (" + str(exc) + ")")
+        if not errors:
+            return plan
+        feedback = "\n\nأعد إنشاء الخطة كاملة مع الالتزام بهذه الأخطاء: " + "؛ ".join(errors) + ". لا تكرر العناوين أو slugs السابقة."
+    raise RuntimeError("تعذر إنشاء خطة مقالات فريدة ومتوافقة مع التصنيفات بعد خمس محاولات.")
 
 def choose_internal_links(articles: list[dict[str, str]], section: str, current_titles: set[str]) -> list[dict[str, str]]:
     pool = [a for a in articles if a["title"] not in current_titles and a["section"] == section]
@@ -190,9 +214,8 @@ def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
 def main() -> int:
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     titles, inventory = read_inventory()
-    plan = plan_series(titles)
+    plan = plan_series(titles, inventory)
     section = plan["section"]
-    category = SECTIONS[section]["category"]
     generated: list[tuple[Path, str]] = []
     seen_titles = set(titles)
     for i, lesson in enumerate(plan["lessons"]):
@@ -202,9 +225,6 @@ def main() -> int:
         if path.exists():
             raise RuntimeError(f"المسار موجود مسبقاً: {path}")
         body = generate_body(plan, lesson, i, inventory, titles)
-        tags = lesson.get("tags", [])[:6]
-        if len(tags) < 3:
-            tags = (tags + ["دروس تقنية", "تطبيق عملي", "تعلم ذاتي"])[:3]
         front = [
             "---",
             f'title: "{lesson["title"].replace(chr(34), chr(39))}"',
@@ -214,8 +234,8 @@ def main() -> int:
             f'url: "/{section}/{lesson["slug"]}/"',
             f'authors: ["{AUTHOR}"]',
             f'author: "{AUTHOR}"',
-            f'categories: ["{category}"]',
-            "tags: [" + ", ".join(json.dumps(str(t), ensure_ascii=False) for t in tags) + "]",
+            f'categories: ["{lesson["parent"]}"]',
+            f'tags: ["{lesson["child"]}"]',
             "series: [" + json.dumps(plan["series"], ensure_ascii=False) + "]",
             "---",
             "",

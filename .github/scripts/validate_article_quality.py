@@ -9,11 +9,21 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTICLE_SECTIONS = ("web-development", "artificial-intelligence", "digital-marketing", "productivity", "python")
+ARTICLE_SECTIONS = ("web-development", "artificial-intelligence", "digital-marketing", "python")
 ARTICLE_ROOT = ROOT / "content"
 FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 URL = re.compile(r"^url:\s*[\"']?([^\"'\s]+)", re.M)
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+PARENT_CHILDREN = {
+    "programming": {"programming-languages", "python-development"},
+    "web-development": {"frontend-development", "backend-apis-databases"},
+    "developer-tools": {"chrome-devtools", "automated-testing", "ci-cd-quality"},
+    "web-security": {"application-api-security", "identity-authentication", "privacy-email-security"},
+    "hosting-infrastructure": {"dns-domains", "hosting-deployment", "cloudflare-cdn", "https-tls", "web-performance-reliability"},
+    "content-management": {"wordpress", "blogger", "content-architecture"},
+    "artificial-intelligence": {"ai-agents", "llm-prompt-engineering", "rag-knowledge-assistants", "ai-workflow-automation", "ai-security-governance", "ai-evaluation-observability"},
+    "digital-marketing": {"seo-search-visibility", "analytics-measurement", "marketing-strategy-campaigns", "ecommerce-woocommerce", "content-internal-linking"},
+}
 ERRORS: list[str] = []
 
 def fail(path: str, message: str) -> None:
@@ -121,16 +131,18 @@ def main() -> int:
         for field, pattern in (
             ("title", r"^title:\s*[\"']?.+\S"),
             ("description", r"^description:\s*[\"']?.+\S"),
-            ("url", r"^url:\s*[\"']?/(?:web-development|artificial-intelligence|digital-marketing|productivity|python)/[^\"'\s]+"),
+            ("url", r"^url:\s*[\"']?/(?:web-development|artificial-intelligence|digital-marketing|python)/[^\"'\s]+"),
             ("draft", r"^draft:\s*(true|false)\s*$"),
         ):
             if not re.search(pattern, fm, re.M):
                 fail(name, f"missing or invalid front matter field: {field}")
-        for field in ("authors", "categories"):
-            if not items(fm, field):
-                fail(name, f"{field} must be a non-empty inline list")
-        if len(items(fm, "tags")) < 3:
-            fail(name, "at least three relevant tags are required")
+        if not items(fm, "authors"):
+            fail(name, "authors must be a non-empty inline list")
+        categories, tags = items(fm, "categories"), items(fm, "tags")
+        if len(categories) != 1 or categories[0] not in PARENT_CHILDREN:
+            fail(name, "categories must contain exactly one approved parent slug")
+        elif len(tags) != 1 or tags[0] not in PARENT_CHILDREN[categories[0]]:
+            fail(name, "tags must contain exactly one child slug belonging to the selected parent")
 
         # A generated cover does not count as an educational visual inside the article.
         markdown_images = re.findall(r"!\[([^\]]*)\]\(([^)\s]+)", body)

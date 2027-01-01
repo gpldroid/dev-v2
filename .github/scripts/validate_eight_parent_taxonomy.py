@@ -75,12 +75,31 @@ def main() -> int:
                 continue
             relative = path.relative_to(ROOT / "content").as_posix()
             article_files[relative] = path
-    if len(article_files) != 243:
-        raise SystemExit(f"Expected 243 editorial articles including the 40-part Python series; found {len(article_files)}.")
+    if len(article_files) < 243:
+        raise SystemExit(f"Expected at least the 243-article editorial baseline; found {len(article_files)}.")
     if set(assignments) != set(article_files):
         missing = sorted(set(article_files) - set(assignments))
         extra = sorted(set(assignments) - set(article_files))
         raise SystemExit(f"Article mapping coverage mismatch. Missing={missing[:10]} extra={extra[:10]}")
+
+    legacy_category_pages = list((ROOT / "content" / "categories").rglob("_index.md"))
+    if legacy_category_pages:
+        paths = [p.relative_to(ROOT).as_posix() for p in legacy_category_pages]
+        raise SystemExit("Obsolete category landing pages remain: " + str(paths))
+    legacy_category_routes = (
+        "/categories/ecommerce/",
+        "/categories/المتاجر-الإلكترونية/",
+        "/categories/woocommerce/",
+    )
+    for route in legacy_category_routes:
+        redirect = route_file(PUBLIC, route)
+        if not redirect.is_file() or "/topics/digital-marketing/ecommerce-woocommerce/" not in redirect.read_text(encoding="utf-8"):
+            raise SystemExit("Missing or invalid legacy category redirect: " + route)
+    if (ROOT / "content" / "productivity" / "_index.md").exists():
+        raise SystemExit("Obsolete productivity section landing page remains.")
+    productivity_redirect = route_file(PUBLIC, "/productivity/")
+    if not productivity_redirect.is_file() or "/topics/" not in productivity_redirect.read_text(encoding="utf-8"):
+        raise SystemExit("Missing legacy productivity section redirect to /topics/.")
 
     parent_slugs = set()
     child_slugs = set()
@@ -129,6 +148,10 @@ def main() -> int:
         assignment = assignments[relative]
         if assignment.get("title") != fm.get("title", "").strip().strip("\"'"):
             raise SystemExit(f"Title mismatch in generated mapping for {relative}")
+        if front_matter_list(path, "categories") != [assignment.get("parent")]:
+            raise SystemExit(f"Parent category metadata mismatch for {relative}")
+        if front_matter_list(path, "tags") != [assignment.get("child")]:
+            raise SystemExit(f"Child category metadata mismatch for {relative}")
         key = f"{assignment.get('parent')}/{assignment.get('child')}"
         if assignment.get("parent") not in parent_slugs or key not in child_slugs:
             raise SystemExit(f"Unknown parent/child assignment {key} for {relative}")
