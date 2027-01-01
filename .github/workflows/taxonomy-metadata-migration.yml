@@ -31,12 +31,12 @@ jobs:
         run: python3 .github/scripts/migrate_article_taxonomy_metadata.py
       - name: Create metadata-only migration pull request
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           git diff --check
-          BRANCH="bot/article-taxonomy-metadata-\${GITHUB_RUN_ID}"
+          BRANCH="bot/article-taxonomy-metadata-${GITHUB_RUN_ID}"
           git switch -c "$BRANCH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+gpldroid@users.noreply.github.com"
