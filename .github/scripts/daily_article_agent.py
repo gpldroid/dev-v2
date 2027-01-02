@@ -148,6 +148,7 @@ def plan_series(existing_titles: list[str], articles: list[dict[str, str]]) -> d
             feedback = "\n\nأعد إنشاء الخطة كاملة. أخطاء المحاولة السابقة: " + "؛ ".join(errors)
             continue
         seen_titles: set[str] = set()
+        seen_title_list: list[str] = []
         seen_slugs: set[str] = set()
         for item in lessons:
             if not isinstance(item, dict) or not all(isinstance(item.get(k), str) and item[k].strip() for k in ("title", "slug", "description", "keyword")):
@@ -159,7 +160,7 @@ def plan_series(existing_titles: list[str], articles: list[dict[str, str]]) -> d
                 errors.append("slug غير صالح: " + slug)
             if slug in known_slugs or slug in seen_slugs:
                 errors.append("slug مستخدم مسبقاً: " + slug)
-            conflict = title_conflict(item["title"], existing_titles)
+            conflict = title_conflict(item["title"], existing_titles + seen_title_list)
             if conflict or title_key in seen_titles:
                 errors.append("عنوان متطابق أو شبه مكرر: " + item["title"])
             if len(item["title"].strip()) > 65 or len(item["title"].strip()) < 18:
@@ -168,6 +169,7 @@ def plan_series(existing_titles: list[str], articles: list[dict[str, str]]) -> d
                 errors.append("الوصف التعريفي يجب أن يكون بين 80 و170 حرفاً: " + item["title"])
             seen_slugs.add(slug)
             seen_titles.add(title_key)
+            seen_title_list.append(item["title"])
             try:
                 parent, child = classify(plan["section"], item["title"])
                 item["parent"], item["child"] = parent, child
@@ -197,11 +199,10 @@ def choose_internal_links(articles: list[dict[str, str]], section: str,
 
 
 def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
-                  articles: list[dict[str, str]], existing_titles: list[str]) -> str:
+                  articles: list[dict[str, str]], existing_titles: list[str],
+                  retry_feedback: str = "") -> str:
     section = plan["section"]
     links = choose_internal_links(articles, section, set(), lesson)
-    if len(links) < 3:
-        raise RuntimeError("لا تتوفر ثلاثة روابط داخلية منشورة مناسبة")
     previous = plan["lessons"][index - 1]["title"] if index else None
     following = plan["lessons"][index + 1]["title"] if index < 2 else None
     progression = (
@@ -216,6 +217,7 @@ def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
 الكلمة الأساسية: {lesson['keyword']}
 السلسلة: {plan['series']}
 السياق: {progression}
+ملاحظات تصحيح المحاولة السابقة: {retry_feedback or "لا توجد"}
 المطلوب:
 - أعد JSON صالحاً يحتوي مفتاحاً واحداً اسمه body، وقيمته نص Markdown فقط.
 - اكتب بصياغة إنسانية طبيعية باسم عماد لمراني، مع مقدمة شيقة تحفيزية وخلاصة تشجع القارئ على التطبيق.\n- اجعل العناوين قصيرة وهادفة، واستخدم 5 إلى 7 عناوين H2، وH3 عند الحاجة فقط. لا تكتب H1 داخل المتن لأن قالب الموقع يضيفه تلقائياً.\n- اكتب من 900 إلى 1300 كلمة عربية مفيدة قدر الإمكان، بفقرات منتظمة وأمثلة عملية صحيحة ومتدرجة.
@@ -239,9 +241,14 @@ def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
         raise RuntimeError("كل كتلة كود مفتوحة يجب أن تحدد لغتها")
     body = re.sub(r"(?m)^\[[^\]]+\]\([^\)]+\)\s*$", "", body)
     # Deterministic contextual links to known, published articles only.
-    internal_block = "\n\n## مقالات ذات صلة\n\n" + "، و".join(
-        f"[{a['title']}]({a['url']})" for a in links
-    ) + "."
+    internal_block = ""
+    if links:
+        internal_block = "\n\n## مقالات ذات صلة\n\n" + "، و".join(
+            f"[{a['title']}]({a['url']})" for a in links
+        ) + "."
+    if len(links) < 3:
+        reason = f"لم يتوفر سوى {len(links)} مقال منشور ذي صلة بعد فحص العناوين والروابط."
+        internal_block += f"\n\n<!-- article-quality: internal-links-exception — {reason} -->"
     source_block = "\n\n## المراجع الرسمية\n\n" + source_list
     body = body.rstrip() + internal_block + source_block
     if not re.search(r"(?m)^\|.*\|\s*$\n^\|?\s*:?-{3,}", body):
@@ -251,11 +258,16 @@ def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
 
 def generate_body_with_retries(plan, lesson, index, articles, existing_titles):
     last_error = None
+    feedback = ""
     for attempt in range(3):
         try:
-            return generate_body(plan, lesson, index, articles, existing_titles)
+            return generate_body(plan, lesson, index, articles, existing_titles, feedback)
         except Exception as exc:
             last_error = exc
+            feedback = (
+                f"المحاولة السابقة رُفضت بسبب: {exc}. أعد كتابة المقال من البداية، "
+                "وعالج سبب الرفض تحديداً مع الحفاظ على الموضوع والعنوان، ولا تكرر النص السابق."
+            )
             print(f"Article retry {attempt + 1}/3 for {lesson['slug']}: {exc}", file=sys.stderr)
             time.sleep(attempt + 1)
     raise RuntimeError(f"استنفدت محاولات المقال {lesson['slug']}: {last_error}")
@@ -268,17 +280,23 @@ def main() -> int:
     section = plan["section"]
     generated: list[tuple[Path, str]] = []
     seen_titles = {normalize_title(title) for title in titles}
+    accepted_titles: list[str] = list(titles)
+    failures: list[str] = []
     for i, lesson in enumerate(plan["lessons"]):
-        if title_conflict(lesson["title"], titles) or normalize_title(lesson["title"]) in seen_titles:
+        if title_conflict(lesson["title"], accepted_titles) or normalize_title(lesson["title"]) in seen_titles:
+            message = "عنوان مكرر أو شديد التشابه: " + lesson["title"]
+            failures.append(message)
             print("Skipping duplicate title: " + lesson["title"], file=sys.stderr)
             continue
         path = ROOT / "content" / section / f"{today}-{lesson['slug']}.md"
         if path.exists():
+            failures.append(f"مسار موجود مسبقاً: {path}")
             print(f"Skipping existing article path: {path}", file=sys.stderr)
             continue
         try:
             body = generate_body_with_retries(plan, lesson, i, inventory, titles)
         except Exception as exc:
+            failures.append(f"{lesson['title']}: {exc}")
             print(f"Skipping failed lesson {lesson['title']}: {exc}", file=sys.stderr)
             continue
         front = [
@@ -298,10 +316,12 @@ def main() -> int:
         ]
         content = "\n".join(front) + body
         if len(content) < 5000:
+            failures.append("المقال أقصر من الحد الأدنى: " + lesson["title"])
             print("Skipping short generated article: " + lesson["title"], file=sys.stderr)
             continue
         generated.append((path, content))
         seen_titles.add(normalize_title(lesson["title"]))
+        accepted_titles.append(lesson["title"])
     if not generated:
         raise RuntimeError("لم ينجح أي مقال في الدفعة بعد محاولات إعادة التوليد.")
     for path, content in generated:
@@ -315,6 +335,16 @@ def main() -> int:
     entry += "- الملفات: " + "، ".join(f"`{p.relative_to(ROOT).as_posix()}`" for p, _ in generated) + ".\n\n"
     changelog.write_text(entry + old, encoding="utf-8")
     print(f"Generated {len(generated)} articles in series: {plan['series']}")
+    summary_path = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as summary:
+            summary.write(f"## نتائج إنتاج المقالات — {plan['series']}\\n\\n")
+            summary.write(f"- المقالات الجاهزة للنشر: **{len(generated)}** من 3\\n")
+            if failures:
+                summary.write("- المقالات المتجاوزة/الفاشلة:\\n")
+                summary.writelines(f"  - {item}\\n" for item in failures)
+            else:
+                summary.write("- لم تسجل إخفاقات على مستوى المقال.\\n")
     for path, _ in generated:
         print(path.relative_to(ROOT))
     return 0
