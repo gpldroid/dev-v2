@@ -111,6 +111,7 @@ python3 -m http.server 8000 --directory public
 - [دليل كتابة المقالات ومعايير القبول](docs/CONTENT_GUIDELINES.md)
 - [الخطة التشغيلية لإنتاج الفيديوهات اليدوية](docs/ARTICLE_VIDEO_PIPELINE.md)
 - [إعداد قياس أحداث الفيديو في GA4/GTM](docs/GA4_GTM_SETUP.md)
+
 ## الأصول والاعتماديات
 
 - تُدار أصول الموقع الخاصة في `assets/` وتُدار الملفات التي يجب نسخها دون معالجة في `static/`.
