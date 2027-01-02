@@ -160,8 +160,8 @@ def plan_series(existing_titles: list[str], articles: list[dict[str, str]]) -> d
             if slug in known_slugs or slug in seen_slugs:
                 errors.append("slug مستخدم مسبقاً: " + slug)
             conflict = title_conflict(item["title"], existing_titles)
-            if conflict:
-                errors.append("عنوان متطابق أو شبه مكرر (" + conflict + "): " + item["title"])
+            if conflict or title_key in seen_titles:
+                errors.append("عنوان متطابق أو شبه مكرر: " + item["title"])
             if len(item["title"].strip()) > 65 or len(item["title"].strip()) < 18:
                 errors.append("العنوان يجب أن يكون موجزاً بين 18 و65 حرفاً: " + item["title"])
             if not (80 <= len(item["description"].strip()) <= 170):
