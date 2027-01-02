@@ -96,6 +96,7 @@ jobs:
           node --check .github/scripts/article-video-batch.mjs
           node --check assets/js/app.js
           node --check assets/js/consent.js
+          node --check assets/js/code-copy.js
           node --check assets/js/tools.js
           node --check static/admin/preview.js
           node --check tests/js/decap-admin.test.cjs
