@@ -143,24 +143,8 @@ def main() -> int:
     except (OSError, ET.ParseError) as error:
         raise SystemExit(f"Invalid sitemap.xml: {error}")
 
-    # Verify that every taxonomy archive actually links to its assigned articles.
-    # Route existence alone is insufficient: a broken Hugo template/data lookup can
-    # render empty category pages while all archive URLs still return HTTP 200.
-    archive_articles: dict[str, set[str]] = {}
-    for key in child_slugs:
-        parent, child = key.split("/", 1)
-        route = f"/topics/{parent}/{child}/"
-        archive = route_file(PUBLIC, route)
-        if not archive.is_file():
-            raise SystemExit(f"Missing child archive while checking article links: {route}")
-        archive_articles[key] = set()
-        archive_html = archive.read_text(encoding="utf-8")
-        for relative, article_path in article_files.items():
-            assignment = assignments[relative]
-            if f"/{article_path.parent.name}/{(front_matter(article_path).get('slug') or re.sub(r'^\\d{4}-\\d{2}-\\d{2}-', '', article_path.stem))}/" in archive_html:
-                if assignment.get("parent") == parent and assignment.get("child") == child:
-                    archive_articles[key].add(relative)
-
+    # Route existence alone is insufficient: verify every assigned article
+    # appears as a link on both its parent and child archive pages.
     for relative, path in article_files.items():
         fm = front_matter(path)
         assignment = assignments[relative]
