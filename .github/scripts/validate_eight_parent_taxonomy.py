@@ -143,6 +143,35 @@ def main() -> int:
     except (OSError, ET.ParseError) as error:
         raise SystemExit(f"Invalid sitemap.xml: {error}")
 
+    # Verify that every taxonomy archive actually links to its assigned articles.
+    # Route existence alone is insufficient: a broken Hugo template/data lookup can
+    # render empty category pages while all archive URLs still return HTTP 200.
+    archive_articles: dict[str, set[str]] = {}
+    for key in child_slugs:
+        parent, child = key.split("/", 1)
+        route = f"/topics/{parent}/{child}/"
+        archive = route_file(PUBLIC, route)
+        if not archive.is_file():
+            raise SystemExit(f"Missing child archive while checking article links: {route}")
+        archive_articles[key] = set()
+        archive_html = archive.read_text(encoding="utf-8")
+        for relative, article_path in article_files.items():
+            assignment = assignments[relative]
+            if f"/{article_path.parent.name}/{(front_matter(article_path).get('slug') or re.sub(r'^\\d{4}-\\d{2}-\\d{2}-', '', article_path.stem))}/" in archive_html:
+                if assignment.get("parent") == parent and assignment.get("child") == child:
+                    archive_articles[key].add(relative)
+
+    for relative, path in article_files.items():
+        fm = front_matter(path)
+        assignment = assignments[relative]
+        child_key = f"{assignment.get('parent')}/{assignment.get('child')}"
+        expected_route = article_route(path, fm)
+        child_html = route_file(PUBLIC, f"/topics/{child_key}/").read_text(encoding="utf-8")
+        parent_html = route_file(PUBLIC, f"/topics/{assignment.get('parent')}/").read_text(encoding="utf-8")
+        if expected_route not in child_html:
+            raise SystemExit(f"Article is not linked from its child topic archive: {relative} -> {child_key}")
+        if expected_route not in parent_html:
+            raise SystemExit(f"Article is not linked from its parent topic archive: {relative} -> {assignment.get('parent')}")
     for relative, path in article_files.items():
         fm = front_matter(path)
         assignment = assignments[relative]
