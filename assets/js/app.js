@@ -313,6 +313,41 @@ $$('.navlinks a,.mobile-nav a').forEach(link=>{
   });
 })();
 
+/* Progressive load-more controls for every topic taxonomy archive and directory. */
+(()=>{'use strict';
+ const page=document.querySelector('.topics-directory');
+ if(!page)return;
+ const targets=[
+  ...page.querySelectorAll('.blog-article-grid'),
+  ...page.querySelectorAll('.topics-children'),
+  ...page.querySelectorAll('.topics-groups')
+ ];
+ targets.forEach((list,index)=>{
+  const items=[...list.children].filter(node=>node.matches('article,.topics-child,.topics-group'));
+  const limit=list.classList.contains('topics-groups')?6:8;
+  if(items.length<=limit)return;
+  items.forEach((item,i)=>{if(i>=limit)item.hidden=true;});
+  const wrap=document.createElement('div');
+  wrap.className='load-more-wrap taxonomy-load-more';
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='btn btn-primary load-more-btn';
+  button.innerHTML='<span class="load-more-label">تحميل المزيد</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>';
+  const status=document.createElement('p');
+  status.className='load-more-status';
+  status.setAttribute('role','status');
+  status.setAttribute('aria-live','polite');
+  button.addEventListener('click',()=>{
+   const hidden=items.filter(item=>item.hidden).slice(0,limit);
+   hidden.forEach(item=>{item.hidden=false;});
+   status.textContent='تم عرض '+hidden.length+' عناصر إضافية.';
+   if(!items.some(item=>item.hidden))wrap.remove();
+  });
+  wrap.append(button,status);
+  list.insertAdjacentElement('afterend',wrap);
+ });
+})();
+
 /* Article category cloud: query-string filters preserve shareable category URLs. */
 (()=>{'use strict';
  const params=new URLSearchParams(location.search),category=params.get('category');

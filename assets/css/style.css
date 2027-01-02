@@ -4319,3 +4319,7 @@ table {
   .article-page .content p,
   .article-page .body p { margin-block: .85rem 1.1rem; }
 }
+
+/* Topic taxonomy progressive load-more items. */
+.topics-directory [data-load-more-list] > [hidden],.topics-directory .topics-children > [hidden],.topics-directory .topics-groups > [hidden]{display:none!important}
+.taxonomy-load-more{margin-top:1.25rem}
