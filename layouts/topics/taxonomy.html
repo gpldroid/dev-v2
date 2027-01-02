@@ -22,6 +22,7 @@
   {{ if .Params.taxonomy_child }}
     {{ $matched := slice }}
     {{ range site.RegularPages }}
+      {{ if strings.Contains .File.Path "blogger-speed-optimization" }}{{ warnf "TOPIC-LOOKUP blogger file_path=%q section=%q type=%q assignment=%#v params_categories=%#v params_tags=%#v" .File.Path .Section .Type (index $assignments .File.Path) .Params.categories .Params.tags }}{{ end }}
       {{ $assignment := index $assignments .File.Path }}
       {{ if and $assignment (eq (index $assignment "parent") $.Params.taxonomy_parent) (eq (index $assignment "child") $.Params.taxonomy_child) }}
         {{ $matched = $matched | append . }}
