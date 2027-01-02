@@ -22,6 +22,7 @@
   {{ if .Params.taxonomy_child }}
     {{ $matched := slice }}
     {{ range site.RegularPages }}
+      {{ if strings.Contains .File.Path "blogger-speed-optimization" }}{{ warnf "TOPIC-DIAG path=%q section=%q type=%q kind=%q categories=%T:%v tags=%T:%v url=%q" .File.Path .Section .Type .Kind .Params.categories .Params.categories .Params.tags .Params.tags .RelPermalink }}{{ end }}
       {{ if and (in .Params.categories $.Params.taxonomy_parent) (in .Params.tags $.Params.taxonomy_child) }}
         {{ $matched = $matched | append . }}
       {{ end }}
