@@ -233,6 +233,10 @@ def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
     body = re.sub(r"(?m)^#\s+.*$", "", body, count=1).strip()
     if len(re.findall(r"(?m)^##\s+\S", body)) < 4:
         raise RuntimeError("المقال لا يحتوي على أربعة عناوين H2 على الأقل")
+    fence_marker = chr(96) * 3
+    fence_lines = [line.strip() for line in body.splitlines() if line.strip().startswith(fence_marker)]
+    if any(index % 2 == 0 and line == fence_marker for index, line in enumerate(fence_lines)):
+        raise RuntimeError("كل كتلة كود مفتوحة يجب أن تحدد لغتها")
     body = re.sub(r"(?m)^\[[^\]]+\]\([^\)]+\)\s*$", "", body)
     # Deterministic contextual links to known, published articles only.
     internal_block = "\n\n## مقالات ذات صلة\n\n" + "، و".join(
