@@ -2,11 +2,13 @@
 """Free, local-model daily Arabic article-series generator for GitHub Actions."""
 from __future__ import annotations
 import datetime as dt
+import difflib
 import json
 import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -87,7 +89,7 @@ def read_inventory() -> tuple[list[str], list[dict[str, str]]]:
     titles: list[str] = []
     articles: list[dict[str, str]] = []
     for section in SECTIONS:
-        for path in sorted((ROOT / "content" / section).glob("*.md")):
+        for path in sorted((ROOT / "content" / section).rglob("*.md")):
             if path.name == "_index.md":
                 continue
             raw = path.read_text(encoding="utf-8")
@@ -104,17 +106,30 @@ def read_inventory() -> tuple[list[str], list[dict[str, str]]]:
     return titles, articles
 
 def normalize_title(value: str) -> str:
-    return re.sub(r"[^\w]+", " ", value.casefold(), flags=re.UNICODE).strip()
+    value = unicodedata.normalize("NFKC", value).casefold().replace("ـ", "")
+    value = "".join(c for c in unicodedata.normalize("NFD", value) if unicodedata.category(c) != "Mn")
+    value = re.sub(r"[إأآٱ]", "ا", value).replace("ى", "ي")
+    return re.sub(r"[^\\w]+", " ", value, flags=re.UNICODE).strip()
 
+
+def title_conflict(title: str, existing_titles: list[str]) -> str | None:
+    candidate = normalize_title(title)
+    for previous in existing_titles:
+        other = normalize_title(previous)
+        if candidate == other:
+            return "exact"
+        if min(len(candidate), len(other)) >= 18 and difflib.SequenceMatcher(None, candidate, other).ratio() >= 0.90:
+            return "near-duplicate"
+    return None
 
 def plan_series(existing_titles: list[str], articles: list[dict[str, str]]) -> dict[str, Any]:
     base_prompt = f"""أنت محرر مناهج تقنية عربية. ابتكر سلسلة تعليمية جديدة من ثلاثة دروس مترابطة، متدرجة، غير مكررة.
 اختر موضوعاً عملياً يخدم قراء موقع تقني عربي يغطي تطوير الويب والذكاء الاصطناعي والتسويق الرقمي وPython.
 أعد JSON صالحاً فقط بهذا الشكل:
 {{"series":"اسم السلسلة","section":"أحد: web-development, artificial-intelligence, digital-marketing, python","lessons":[{{"title":"عنوان عربي دقيق","slug":"english-kebab-case-slug","description":"وصف عربي واضح","keyword":"الكلمة المفتاحية","tags":["وسم1","وسم2","وسم3"]}}]}}
-الشروط: ثلاثة دروس بالضبط، تسلسل من الأساس إلى التطبيق، عناوين وslugs فريدة وغير منشورة. لا تختَر عنواناً منشوراً أو تعِد صياغته فقط.
+الشروط: ثلاثة دروس بالضبط، تسلسل من الأساس إلى التطبيق، عناوين قصيرة من 4 إلى 8 كلمات وslugs فريدة. لا تختَر عنواناً منشوراً أو قريباً جداً منه.
 عناوين موجودة (تجنبها تماماً):
-{json.dumps(existing_titles[-260:], ensure_ascii=False)}
+{json.dumps(existing_titles, ensure_ascii=False)}
 """
     known_titles = {normalize_title(title) for title in existing_titles}
     known_slugs = {item["url"].rstrip("/").split("/")[-1] for item in articles if item.get("url")}
@@ -144,8 +159,13 @@ def plan_series(existing_titles: list[str], articles: list[dict[str, str]]) -> d
                 errors.append("slug غير صالح: " + slug)
             if slug in known_slugs or slug in seen_slugs:
                 errors.append("slug مستخدم مسبقاً: " + slug)
-            if title_key in known_titles or title_key in seen_titles:
-                errors.append("عنوان مكرر أو منشور: " + item["title"])
+            conflict = title_conflict(item["title"], existing_titles)
+            if conflict:
+                errors.append("عنوان متطابق أو شبه مكرر (" + conflict + "): " + item["title"])
+            if len(item["title"].strip()) > 65 or len(item["title"].strip()) < 18:
+                errors.append("العنوان يجب أن يكون موجزاً بين 18 و65 حرفاً: " + item["title"])
+            if not (80 <= len(item["description"].strip()) <= 170):
+                errors.append("الوصف التعريفي يجب أن يكون بين 80 و170 حرفاً: " + item["title"])
             seen_slugs.add(slug)
             seen_titles.add(title_key)
             try:
@@ -187,10 +207,10 @@ def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
 السياق: {progression}
 المطلوب:
 - أعد JSON صالحاً يحتوي مفتاحاً واحداً اسمه body، وقيمته نص Markdown فقط.
-- اكتب من 900 إلى 1300 كلمة عربية مفيدة قدر الإمكان، مع أمثلة عملية صحيحة ومتدرجة وشرح سبب كل خطوة.
+- اكتب بصياغة إنسانية طبيعية باسم عماد لمراني، مع مقدمة شيقة تحفيزية وخلاصة تشجع القارئ على التطبيق.\n- اجعل العناوين قصيرة وهادفة، واستخدم 5 إلى 7 عناوين H2، وH3 عند الحاجة فقط. لا تكتب H1 داخل المتن لأن قالب الموقع يضيفه تلقائياً.\n- اكتب من 900 إلى 1300 كلمة عربية مفيدة قدر الإمكان، بفقرات منتظمة وأمثلة عملية صحيحة ومتدرجة.
 - ابدأ بمقدمة، ثم ستة أقسام H2 مرقمة بالضبط، ثم خلاصة قصيرة.
 - يجب أن يتضمن جدول Markdown مفيداً، وأمثلة أو خطوات قابلة للتطبيق، وأخطاء شائعة وحدود الحل واعتبارات الأمان عند اللزوم.
-- لا تكتب Front Matter ولا روابط Markdown ولا مصادر خارجية؛ ستضاف الروابط الموثوقة آلياً بعد التوليد.
+- لا تكتب Front Matter أو H1 أو روابط Markdown أو مصادر خارجية؛ ستضاف الروابط الموثوقة آلياً بعد التوليد.\n- في المقالات البرمجية ضع الأكواد داخل fenced code blocks مع تحديد اللغة واشرح كل مثال؛ لا تضف أكواداً لموضوع غير برمجي.
 - لا تخترع نتائج اختبارات أو إصدارات أو أرقاماً أو ادعاءات غير مؤكدة. ميّز بوضوح بين المثال التعليمي ومتطلبات الإنتاج.
 - لا تكرر الفقرات ولا تستخدم حشواً SEO. استخدم المصطلحات التقنية الإنجليزية عند الحاجة واشرحها عربياً.
 - تجنب مقدمة عامة مكررة، واجعل الأمثلة خاصة بموضوع هذا الدرس.
@@ -238,8 +258,6 @@ def main() -> int:
             f'tags: ["{lesson["child"]}"]',
             "series: [" + json.dumps(plan["series"], ensure_ascii=False) + "]",
             "---",
-            "",
-            f"# {lesson['title']}",
             "",
         ]
         content = "\n".join(front) + body
