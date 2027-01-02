@@ -77,7 +77,7 @@
         <p>{{ len $parentPages }} مقالاً منشوراً ضمن هذا القسم، مرتبة من الأحدث إلى الأقدم.</p>
       </header>
       {{ if $parentPages }}
-        <div class="grid blog-article-grid">
+        <div class="grid blog-article-grid" data-load-more-list="articles">
           {{ range sort $parentPages "Date" "desc" }}
             {{ partial "article-card.html" . }}
           {{ end }}
