@@ -190,10 +190,11 @@ def choose_internal_links(articles: list[dict[str, str]], section: str,
         if article["title"] in current_titles:
             continue
         article_terms = set(normalize_title(article["title"] + " " + article.get("url", "")).split())
-        score = len(terms & article_terms)
-        if article.get("section") == section:
-            score += 1
-        scored.append((score, article))
+        overlap = len(terms & article_terms)
+        # A same-section match alone is not enough to call an article relevant.
+        if overlap:
+            score = overlap + (1 if article.get("section") == section else 0)
+            scored.append((score, article))
     scored.sort(key=lambda item: (item[0], item[1]["url"]), reverse=True)
     return [article for score, article in scored[:3]]
 
