@@ -109,7 +109,7 @@ def normalize_title(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).casefold().replace("ـ", "")
     value = "".join(c for c in unicodedata.normalize("NFD", value) if unicodedata.category(c) != "Mn")
     value = re.sub(r"[إأآٱ]", "ا", value).replace("ى", "ي")
-    return re.sub(r"[^\\w]+", " ", value, flags=re.UNICODE).strip()
+    return re.sub(r"[^\w]+", " ", value, flags=re.UNICODE).strip()
 
 
 def title_conflict(title: str, existing_titles: list[str]) -> str | None:
