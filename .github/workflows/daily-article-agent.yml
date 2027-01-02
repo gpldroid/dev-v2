@@ -1,35 +1,31 @@
-name: Daily AI article series
+name: Daily AI article publishing
 
 on:
-  push:
-    branches: ["main"]
-    paths:
-      - ".github/scripts/daily_article_agent.py"
-      - ".github/workflows/daily-article-agent.yml"
   schedule:
     - cron: "47 15 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
+  actions: write
 
 concurrency:
-  group: daily-article-agent
+  group: daily-article-publishing
   cancel-in-progress: false
 
 jobs:
   generate:
-    name: Generate and validate three Arabic lessons
+    name: Generate, validate, and publish an Arabic article series
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
-      - name: Install Ollama and the free local model
+      - name: Install Ollama and the local model
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
           ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
@@ -37,39 +33,64 @@ jobs:
             if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
             sleep 2
           done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
           ollama pull qwen2.5:3b
 
-      - name: Generate three articles locally
+      - name: Generate a non-duplicated Arabic article series
         env:
           OLLAMA_MODEL: qwen2.5:3b
           OLLAMA_HOST: http://127.0.0.1:11434
         run: python3 .github/scripts/daily_article_agent.py
 
-      - name: Create isolated content branch
-        id: branch
+      - name: Commit generated articles locally
         run: |
-          BRANCH="bot/daily-articles-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
-          git switch -c "$BRANCH"
-          echo "name=$BRANCH" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add CHANGELOG.md content/
           git diff --cached --check
-          git commit -m "Add daily Arabic educational article series"
+          if git diff --cached --quiet; then
+            echo "No new articles were generated."
+            exit 1
+          fi
+          git commit -m "Publish daily Arabic educational article series"
 
-      - name: Validate article quality
+      - name: Validate article quality, SEO structure, and internal links
         run: python3 .github/scripts/validate_article_quality.py --base origin/main
 
-      - name: Push branch and open review pull request
+      - name: Set up Python and install cover dependencies
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.8"
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.170.1"
+          extended: true
+
+      - name: Build the site with branded article and social covers
+        run: |
+          python -m pip install --upgrade pip==25.0.1
+          python -m pip install --requirement requirements-build.txt
+          python3 generate_article_images.py
+          hugo --minify --destination public
+          test -s public/index.html
+          test -s public/sitemap.xml
+
+      - name: Publish validated content and start the site deployment
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          ARTICLE_BRANCH: ${{ steps.branch.outputs.name }}
         run: |
           set -euo pipefail
-          git push --set-upstream origin "$ARTICLE_BRANCH"
-          gh pr create \
-            --base main \
-            --head "$ARTICLE_BRANCH" \
-            --title "مقالات تعليمية يومية — $(date -u +%Y-%m-%d)" \
-            --body "## دفعة المقالات اليومية\n\n- ثلاثة دروس عربية ضمن سلسلة تعليمية واحدة.\n- أُنشئت محلياً باستخدام Qwen 2.5 3B عبر Ollama؛ لا توجد واجهة API مدفوعة.\n- اجتازت فحوص بنية المقالات وبناء Hugo.\n- تتطلب مراجعة بشرية لصحة التفاصيل والمراجع قبل الدمج والنشر.\n\nموعد التشغيل: 15:47 UTC يومياً."
+          git push origin HEAD:main
+          gh workflow run hugo-build.yml --ref main
+          {
+            echo "## Article publishing"
+            echo "- Generated content passed article quality and Hugo build checks."
+            echo "- The validated commit was pushed to main."
+            echo "- Hugo deployment was explicitly dispatched."
+            echo "- Video generation was not invoked."
+          } >> "$GITHUB_STEP_SUMMARY"
