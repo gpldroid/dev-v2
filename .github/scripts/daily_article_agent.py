@@ -178,17 +178,28 @@ def plan_series(existing_titles: list[str], articles: list[dict[str, str]]) -> d
         feedback = "\n\nأعد إنشاء الخطة كاملة مع الالتزام بهذه الأخطاء: " + "؛ ".join(errors) + ". لا تكرر العناوين أو slugs السابقة."
     raise RuntimeError("تعذر إنشاء خطة مقالات فريدة ومتوافقة مع التصنيفات بعد خمس محاولات.")
 
-def choose_internal_links(articles: list[dict[str, str]], section: str, current_titles: set[str]) -> list[dict[str, str]]:
-    pool = [a for a in articles if a["title"] not in current_titles and a["section"] == section]
-    if len(pool) < 3:
-        pool = [a for a in articles if a["title"] not in current_titles]
-    # Prefer the most recent paths, but keep links deterministic.
-    return pool[-3:]
+def choose_internal_links(articles: list[dict[str, str]], section: str,
+                          current_titles: set[str], lesson: dict[str, Any]) -> list[dict[str, str]]:
+    stop = {"من", "في", "على", "إلى", "عن", "مع", "هذا", "هذه", "دليل", "شرح", "كيفية", "أفضل"}
+    query = normalize_title(" ".join([lesson.get("title", ""), lesson.get("description", ""), lesson.get("keyword", "")]))
+    terms = {word for word in query.split() if len(word) > 2 and word not in stop}
+    scored = []
+    for article in articles:
+        if article["title"] in current_titles:
+            continue
+        article_terms = set(normalize_title(article["title"] + " " + article.get("url", "")).split())
+        score = len(terms & article_terms)
+        if article.get("section") == section:
+            score += 1
+        scored.append((score, article))
+    scored.sort(key=lambda item: (item[0], item[1]["url"]), reverse=True)
+    return [article for score, article in scored[:3]]
+
 
 def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
                   articles: list[dict[str, str]], existing_titles: list[str]) -> str:
     section = plan["section"]
-    links = choose_internal_links(articles, section, set(existing_titles))
+    links = choose_internal_links(articles, section, set(existing_titles), lesson)
     if len(links) < 3:
         raise RuntimeError("لا تتوفر ثلاثة روابط داخلية منشورة مناسبة")
     previous = plan["lessons"][index - 1]["title"] if index else None
