@@ -199,7 +199,7 @@ def choose_internal_links(articles: list[dict[str, str]], section: str,
 def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
                   articles: list[dict[str, str]], existing_titles: list[str]) -> str:
     section = plan["section"]
-    links = choose_internal_links(articles, section, set(existing_titles), lesson)
+    links = choose_internal_links(articles, section, set(), lesson)
     if len(links) < 3:
         raise RuntimeError("لا تتوفر ثلاثة روابط داخلية منشورة مناسبة")
     previous = plan["lessons"][index - 1]["title"] if index else None
