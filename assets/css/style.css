@@ -4247,3 +4247,75 @@ table {
   background: #86efac;
   border-color: #86efac;
 }
+
+
+/* Editorial reading rhythm: clear separation between titles, paragraphs and lists. */
+.article-page .post h1 {
+  margin-block: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 2vw, 1.4rem);
+  line-height: 1.55 !important;
+  text-wrap: pretty;
+}
+.article-page .post .meta + .meta { margin-block-start: .45rem; }
+.article-page .content,
+.article-page .body {
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+.article-page .content h2,
+.article-page .body h2 {
+  margin-block: clamp(2.25rem, 5vw, 3.25rem) 1.15rem;
+  padding-block-end: .55rem;
+  border-block-end: 1px solid rgba(212,175,55,.2);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.article-page .content h3,
+.article-page .body h3 {
+  margin-block: 1.8rem .8rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.article-page .content h4,
+.article-page .body h4 {
+  margin-block: 1.45rem .65rem;
+  line-height: 1.6;
+}
+.article-page .content p,
+.article-page .body p {
+  margin-block: 1rem 1.25rem;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+.article-page .content ul,
+.article-page .content ol,
+.article-page .body ul,
+.article-page .body ol {
+  margin-block: 1rem 1.5rem;
+  padding-inline-start: 1.6rem;
+}
+.article-page .content li,
+.article-page .body li {
+  margin-block: .65rem;
+  padding-inline-start: .2rem;
+  line-height: 1.9;
+}
+.article-page .content h2 + p,
+.article-page .content h3 + p,
+.article-page .body h2 + p,
+.article-page .body h3 + p { margin-block-start: .65rem; }
+.article-page .content pre,
+.article-page .body pre { margin-block: 1.5rem; }
+.article-page .content blockquote,
+.article-page .body blockquote {
+  margin-block: 1.5rem;
+  padding: 1rem 1.2rem;
+  line-height: 1.9;
+}
+@media (max-width: 640px) {
+  .article-page .content,
+  .article-page .body { padding: 1.15rem; }
+  .article-page .content h2,
+  .article-page .body h2 { margin-block-start: 2rem; }
+  .article-page .content p,
+  .article-page .body p { margin-block: .85rem 1.1rem; }
+}
