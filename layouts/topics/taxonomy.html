@@ -22,8 +22,7 @@
   {{ if .Params.taxonomy_child }}
     {{ $matched := slice }}
     {{ range site.RegularPages }}
-      {{ $assignment := index $assignments (.File.Path) }}
-      {{ if and $assignment (eq $assignment.parent $.Params.taxonomy_parent) (eq $assignment.child $.Params.taxonomy_child) }}
+      {{ if and (in .Params.categories $.Params.taxonomy_parent) (in .Params.tags $.Params.taxonomy_child) }}
         {{ $matched = $matched | append . }}
       {{ end }}
     {{ end }}
@@ -41,8 +40,7 @@
   {{ else if .Params.taxonomy_parent }}
     {{ $parentPages := slice }}
     {{ range site.RegularPages }}
-      {{ $assignment := index $assignments (.File.Path) }}
-      {{ if and $assignment (eq $assignment.parent $.Params.taxonomy_parent) }}
+      {{ if in .Params.categories $.Params.taxonomy_parent }}
         {{ $parentPages = $parentPages | append . }}
       {{ end }}
     {{ end }}
@@ -56,8 +54,7 @@
               {{ $child := . }}
               {{ $count := 0 }}
               {{ range $parentPages }}
-                {{ $assignment := index $assignments (.File.Path) }}
-                {{ if and $assignment (eq $assignment.parent $parent.slug) (eq $assignment.child $child.slug) }}
+                {{ if and (in .Params.categories $parent.slug) (in .Params.tags $child.slug) }}
                   {{ $count = add $count 1 }}
                 {{ end }}
               {{ end }}
@@ -91,8 +88,7 @@
         {{ $parent := . }}
         {{ $parentCount := 0 }}
         {{ range site.RegularPages }}
-          {{ $assignment := index $assignments (.File.Path) }}
-          {{ if and $assignment (eq $assignment.parent $parent.slug) }}
+          {{ if in .Params.categories $parent.slug }}
             {{ $parentCount = add $parentCount 1 }}
           {{ end }}
         {{ end }}
@@ -110,8 +106,7 @@
               {{ $child := . }}
               {{ $count := 0 }}
               {{ range site.RegularPages }}
-                {{ $assignment := index $assignments (.File.Path) }}
-                {{ if and $assignment (eq $assignment.parent $parent.slug) (eq $assignment.child $child.slug) }}
+                {{ if and (in .Params.categories $parent.slug) (in .Params.tags $child.slug) }}
                   {{ $count = add $count 1 }}
                 {{ end }}
               {{ end }}
