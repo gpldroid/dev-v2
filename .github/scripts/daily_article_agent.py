@@ -230,7 +230,7 @@ def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
     body = result.get("body") if isinstance(result, dict) else None
     if not isinstance(body, str) or len(body.strip()) < 4500:
         raise RuntimeError(f"المقال قصير أو غير صالح: {lesson['slug']}")
-    body = re.sub(r"(?m)^#\s+.*$", "", body).strip()
+    body = re.sub(r"(?m)^#\s+.*$", "", body, count=1).strip()
     if len(re.findall(r"(?m)^##\s+\S", body)) < 4:
         raise RuntimeError("المقال لا يحتوي على أربعة عناوين H2 على الأقل")
     body = re.sub(r"(?m)^\[[^\]]+\]\([^\)]+\)\s*$", "", body)
