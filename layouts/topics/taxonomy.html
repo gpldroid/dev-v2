@@ -31,7 +31,7 @@
     {{ end }}
     <p class="taxonomy-description">{{ len $matched }} مقالاً ضمن هذا الموضوع.</p>
     {{ if $matched }}
-      <div class="grid blog-article-grid">
+      <div class="grid blog-article-grid" data-load-more-list="articles">
         {{ range sort $matched "Date" "desc" }}
           {{ partial "article-card.html" . }}
         {{ end }}
