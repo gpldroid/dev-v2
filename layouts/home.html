@@ -12,10 +12,6 @@
         {{ with $featuredArticles }}
           {{ if $featuredArticles }}
             <section class="home-featured-section" aria-labelledby="home-featured-title" data-discovery-section>
-              <div class="home-featured-heading">
-                <h2 id="home-featured-title">أحدث المقالات</h2>
-                <p>اقرأ أحدث الشروحات والأدلة العملية، واختر الموضوع الذي يساعدك على تطوير موقعك وتحسين أدائه وإدارته بكفاءة.</p>
-              </div>
               {{ partial "news-tickers.html" $ }}
               <div class="home-featured-grid homepage-article-grid">
                 {{ range $index, $article := first 20 $featuredArticles }}

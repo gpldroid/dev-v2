@@ -26,10 +26,6 @@ structuredData: |
       <span class="eyebrow">Larache Web Dev</span>
       <h1>مرجع عملي لتطوير المواقع وإدارتها وتحسينها</h1>
       <p>مقالات تقنية واضحة، وكتب PDF تعليمية، وأدوات ويب وSEO مجانية تساعد أصحاب المواقع والمطورين ومدوني Blogger في إنجاز مهامهم اليومية وفهم المشكلات التقنية ومعالجتها.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="/blog/">تصفح المقالات</a>
-        <a class="btn btn-ghost" href="/tools/">اكتشف الأدوات المجانية</a>
-      </div>
     </div>
   </div>
 </section>

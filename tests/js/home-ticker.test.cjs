@@ -14,7 +14,7 @@ test("news tickers appear on articles, books, homepage, tools, and services", ()
   assert.match(list, /eq \.Section "blog"[\s\S]*?news-tickers\.html/);
   assert.match(single, /eq \.Section "services"[\s\S]*?news-tickers\.html/);
   assert.match(books, /news-tickers\.html/);
-  assert.match(home, /home-featured-title[\s\S]*?news-tickers\.html/);
+  assert.match(home, /home-featured-section[\s\S]*?news-tickers\.html/);
   assert.match(partial, /\.IsHome/);
   assert.match(partial, /eq \$section "tools"/);
   assert.match(partial, /eq \$section "services"/);
@@ -65,7 +65,7 @@ test("homepage article discovery reuses the standard article card and chronologi
   assert.match(home, /if lt \$index 8/);
   assert.match(home, /partial "article-card\.html" \$article/);
   assert.match(home, /class="discovery-load-more"/);
-  assert.match(home, /id="home-featured-title">أحدث المقالات/);
+  assert.doesNotMatch(home, /أحدث المقالات|اقرأ أحدث الشروحات والأدلة العملية/);
   assert.doesNotMatch(home, /home-category-grid-section|اكتشف حسب المجال|مختارات متنوعة/);
   assert.match(read("layouts/partials/home-sidebar.html"), /أقسام الموقع/);
   assert.doesNotMatch(home, /home-featured-card|home-featured-cover/);

@@ -1,16 +1,7 @@
 name: Generate article explainer videos
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "content/web-development/**"
-      - "content/artificial-intelligence/**"
-      - "content/digital-marketing/**"
-      - "content/python/**"
-      - ".github/scripts/article-video-batch.mjs"
-      - "static/images/article-video-teacher.svg"
-      - ".github/workflows/article-video-batch.yml"
+  # Video production is intentionally manual and opt-in only.
   workflow_dispatch:
     inputs:
       video_style:
@@ -26,8 +17,6 @@ on:
         required: false
         default: "3"
         type: string
-  schedule:
-    - cron: "35 2 * * *"
 
 permissions:
   contents: write

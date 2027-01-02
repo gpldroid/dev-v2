@@ -4213,3 +4213,109 @@ table {
 @media(max-width:980px){.home-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:560px){.home-tools-section{margin-top:28px;padding-top:23px}.home-tools-grid{grid-template-columns:1fr;gap:13px}.home-tool-body{padding:13px 14px 15px}.home-tool-body h3{font-size:.98rem}.home-tool-body p{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.home-tool-card,.home-tool-art>img:first-child,.home-tool-action{transition:none}.home-tool-card:hover,.home-tool-card:focus-within{transform:none}.home-tool-card:hover .home-tool-art>img:first-child{transform:none}}
+
+
+/* Accessible copy control for code examples in editorial articles. */
+.content pre.code-block-copy {
+  position: relative;
+  padding-top: 3rem;
+}
+.content .code-copy-button {
+  position: absolute;
+  inset-block-start: .55rem;
+  inset-inline-start: .65rem;
+  z-index: 2;
+  min-width: 3.5rem;
+  padding: .35rem .7rem;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: .45rem;
+  color: #f8fafc;
+  background: #263449;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.content .code-copy-button:hover,
+.content .code-copy-button:focus-visible {
+  background: #354a66;
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+.content .code-copy-button.is-copied {
+  color: #052e1a;
+  background: #86efac;
+  border-color: #86efac;
+}
+
+
+/* Editorial reading rhythm: clear separation between titles, paragraphs and lists. */
+.article-page .post h1 {
+  margin-block: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 2vw, 1.4rem);
+  line-height: 1.55 !important;
+  text-wrap: pretty;
+}
+.article-page .post .meta + .meta { margin-block-start: .45rem; }
+.article-page .content,
+.article-page .body {
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+.article-page .content h2,
+.article-page .body h2 {
+  margin-block: clamp(2.25rem, 5vw, 3.25rem) 1.15rem;
+  padding-block-end: .55rem;
+  border-block-end: 1px solid rgba(212,175,55,.2);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.article-page .content h3,
+.article-page .body h3 {
+  margin-block: 1.8rem .8rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.article-page .content h4,
+.article-page .body h4 {
+  margin-block: 1.45rem .65rem;
+  line-height: 1.6;
+}
+.article-page .content p,
+.article-page .body p {
+  margin-block: 1rem 1.25rem;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+.article-page .content ul,
+.article-page .content ol,
+.article-page .body ul,
+.article-page .body ol {
+  margin-block: 1rem 1.5rem;
+  padding-inline-start: 1.6rem;
+}
+.article-page .content li,
+.article-page .body li {
+  margin-block: .65rem;
+  padding-inline-start: .2rem;
+  line-height: 1.9;
+}
+.article-page .content h2 + p,
+.article-page .content h3 + p,
+.article-page .body h2 + p,
+.article-page .body h3 + p { margin-block-start: .65rem; }
+.article-page .content pre,
+.article-page .body pre { margin-block: 1.5rem; }
+.article-page .content blockquote,
+.article-page .body blockquote {
+  margin-block: 1.5rem;
+  padding: 1rem 1.2rem;
+  line-height: 1.9;
+}
+@media (max-width: 640px) {
+  .article-page .content,
+  .article-page .body { padding: 1.15rem; }
+  .article-page .content h2,
+  .article-page .body h2 { margin-block-start: 2rem; }
+  .article-page .content p,
+  .article-page .body p { margin-block: .85rem 1.1rem; }
+}

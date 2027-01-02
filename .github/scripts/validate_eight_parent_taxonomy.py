@@ -143,6 +143,19 @@ def main() -> int:
     except (OSError, ET.ParseError) as error:
         raise SystemExit(f"Invalid sitemap.xml: {error}")
 
+    # Route existence alone is insufficient: verify every assigned article
+    # appears as a link on both its parent and child archive pages.
+    for relative, path in article_files.items():
+        fm = front_matter(path)
+        assignment = assignments[relative]
+        child_key = f"{assignment.get('parent')}/{assignment.get('child')}"
+        expected_route = article_route(path, fm)
+        child_html = route_file(PUBLIC, f"/topics/{child_key}/").read_text(encoding="utf-8")
+        parent_html = route_file(PUBLIC, f"/topics/{assignment.get('parent')}/").read_text(encoding="utf-8")
+        if expected_route not in child_html:
+            raise SystemExit(f"Article is not linked from its child topic archive: {relative} -> {child_key}")
+        if expected_route not in parent_html:
+            raise SystemExit(f"Article is not linked from its parent topic archive: {relative} -> {assignment.get('parent')}")
     for relative, path in article_files.items():
         fm = front_matter(path)
         assignment = assignments[relative]

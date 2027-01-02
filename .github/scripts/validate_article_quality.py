@@ -95,7 +95,7 @@ def main() -> int:
 
     known: set[str] = set()
     for section in ARTICLE_SECTIONS:
-        for article in (ARTICLE_ROOT / section).glob("*.md"):
+        for article in (ARTICLE_ROOT / section).rglob("*.md"):
             try:
                 raw = article.read_text(encoding="utf-8")
                 match = FRONT.match(raw)
@@ -138,6 +138,21 @@ def main() -> int:
                 fail(name, f"missing or invalid front matter field: {field}")
         if not items(fm, "authors"):
             fail(name, "authors must be a non-empty inline list")
+        title_match = re.search(r"^title:\s*[\"\']?(.*?)[\"\']?\s*$", fm, re.M)
+        description_match = re.search(r"^description:\s*[\"\']?(.*?)[\"\']?\s*$", fm, re.M)
+        if title_match and len(title_match.group(1).strip()) > 65:
+            fail(name, "title should be concise (65 characters maximum)")
+        if description_match and not (80 <= len(description_match.group(1).strip()) <= 170):
+            fail(name, "meta description should be between 80 and 170 characters")
+        if re.search(r"(?m)^#\s+\S", body):
+            fail(name, "do not add a Markdown H1 inside the article body; the Hugo template supplies the page H1")
+        h2_count = len(re.findall(r"(?m)^##\s+\S", body))
+        if h2_count < 4:
+            fail(name, "article needs at least four meaningful H2 sections")
+        fence_marker = chr(96) * 3
+        fence_lines = [line.strip() for line in body.splitlines() if line.strip().startswith(fence_marker)]
+        if any(index % 2 == 0 and line == fence_marker for index, line in enumerate(fence_lines)):
+            fail(name, "every opening fenced code block must declare its language for readable syntax highlighting")
         categories, tags = items(fm, "categories"), items(fm, "tags")
         if len(categories) != 1 or categories[0] not in PARENT_CHILDREN:
             fail(name, "categories must contain exactly one approved parent slug")
