@@ -95,7 +95,7 @@ def main() -> int:
 
     known: set[str] = set()
     for section in ARTICLE_SECTIONS:
-        for article in (ARTICLE_ROOT / section).glob("*.md"):
+        for article in (ARTICLE_ROOT / section).rglob("*.md"):
             try:
                 raw = article.read_text(encoding="utf-8")
                 match = FRONT.match(raw)
