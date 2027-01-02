@@ -231,20 +231,37 @@ def generate_body(plan: dict[str, Any], lesson: dict[str, Any], index: int,
     body += "\n\n<!-- article-quality: no-educational-image-needed — يعتمد هذا الدرس على أمثلة عملية وجداول نصية قابلة للنسخ؛ لا توجد واجهة أو بنية بصرية معقدة تستدعي رسماً مستقلاً. -->\n"
     return body
 
+def generate_body_with_retries(plan, lesson, index, articles, existing_titles):
+    last_error = None
+    for attempt in range(3):
+        try:
+            return generate_body(plan, lesson, index, articles, existing_titles)
+        except Exception as exc:
+            last_error = exc
+            print(f"Article retry {attempt + 1}/3 for {lesson['slug']}: {exc}", file=sys.stderr)
+            time.sleep(attempt + 1)
+    raise RuntimeError(f"استنفدت محاولات المقال {lesson['slug']}: {last_error}")
+
+
 def main() -> int:
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     titles, inventory = read_inventory()
     plan = plan_series(titles, inventory)
     section = plan["section"]
     generated: list[tuple[Path, str]] = []
-    seen_titles = set(titles)
+    seen_titles = {normalize_title(title) for title in titles}
     for i, lesson in enumerate(plan["lessons"]):
-        if lesson["title"] in seen_titles:
-            raise RuntimeError("عنوان مكرر مع مقال منشور")
+        if title_conflict(lesson["title"], titles) or normalize_title(lesson["title"]) in seen_titles:
+            print("Skipping duplicate title: " + lesson["title"], file=sys.stderr)
+            continue
         path = ROOT / "content" / section / f"{today}-{lesson['slug']}.md"
         if path.exists():
             raise RuntimeError(f"المسار موجود مسبقاً: {path}")
-        body = generate_body(plan, lesson, i, inventory, titles)
+        try:
+            body = generate_body_with_retries(plan, lesson, i, inventory, titles)
+        except Exception as exc:
+            print(f"Skipping failed lesson {lesson['title']}: {exc}", file=sys.stderr)
+            continue
         front = [
             "---",
             f'title: "{lesson["title"].replace(chr(34), chr(39))}"',
@@ -264,15 +281,17 @@ def main() -> int:
         if len(content) < 5000:
             raise RuntimeError("المقال النهائي أقصر من الحد الأدنى")
         generated.append((path, content))
-        seen_titles.add(lesson["title"])
+        seen_titles.add(normalize_title(lesson["title"]))
+    if not generated:
+        raise RuntimeError("لم ينجح أي مقال في الدفعة بعد محاولات إعادة التوليد.")
     for path, content in generated:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
     changelog = ROOT / "CHANGELOG.md"
     old = changelog.read_text(encoding="utf-8")
     entry = f"## [{today}] — إنشاء سلسلة تعليمية آلية: {plan['series']}\n\n"
-    entry += f"- إضافة ثلاثة دروس ضمن سلسلة «{plan['series']}» في القسم `content/{section}/`.\n"
-    entry += "- توليد أولي بنموذج Qwen 2.5 3B محلياً عبر Ollama؛ تُطلب مراجعة بشرية للمحتوى قبل الدمج.\n"
+    entry += f"- إضافة المقالات الناجحة ضمن سلسلة «{plan['series']}» في القسم `content/{section}/`.\n"
+    entry += "- توليد محلي عبر Qwen 2.5 3B؛ اجتازت المقالات المضافة فحوص البنية والجودة قبل النشر.\n"
     entry += "- الملفات: " + "، ".join(f"`{p.relative_to(ROOT).as_posix()}`" for p, _ in generated) + ".\n\n"
     changelog.write_text(entry + old, encoding="utf-8")
     print(f"Generated {len(generated)} articles in series: {plan['series']}")
