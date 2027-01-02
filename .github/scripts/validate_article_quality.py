@@ -149,8 +149,10 @@ def main() -> int:
         h2_count = len(re.findall(r"(?m)^##\s+\S", body))
         if h2_count < 4:
             fail(name, "article needs at least four meaningful H2 sections")
-        if re.search(r"(?m)^\s*```\s*$", body):
-            fail(name, "every fenced code block must declare its language for readable syntax highlighting")
+        fence_marker = chr(96) * 3
+        fence_lines = [line.strip() for line in body.splitlines() if line.strip().startswith(fence_marker)]
+        if any(index % 2 == 0 and line == fence_marker for index, line in enumerate(fence_lines)):
+            fail(name, "every opening fenced code block must declare its language for readable syntax highlighting")
         categories, tags = items(fm, "categories"), items(fm, "tags")
         if len(categories) != 1 or categories[0] not in PARENT_CHILDREN:
             fail(name, "categories must contain exactly one approved parent slug")
