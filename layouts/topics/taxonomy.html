@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ warnf "TOPIC-TEMPLATE-EXEC page=%q type=%q kind=%q file=%q" .RelPermalink .Type .Kind .File.Path }}
 {{ $parents := site.Data.taxonomy.parents }}
 {{ $assignments := site.Data.article_taxonomy.articles }}
 <section class="container section taxonomy-page topics-directory">
