@@ -82,6 +82,7 @@ python3 .github/scripts/validate_article_quality.py --base origin/main
 - لا تحذف أدوات الفيديو أو Manifest؛ تبقى متاحة لمن يختار تشغيلها.
 - لا تضف حقول فيديو إلى Front Matter أو Decap CMS، ولا تعدّل Markdown لإدراج المشغل؛ يعتمد الربط على `data/article_videos.json`.
 - لا تخلط نجاح نشر المقال مع نجاح إنتاج الفيديو؛ لكل منهما دورة مستقلة.
+
 ## 6. الواجهة والأصول
 
 - راجع `assets/` و`static/` قبل إضافة ملفات جديدة.
