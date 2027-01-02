@@ -1,6 +1,5 @@
 {{ define "main" }}
 {{ $parents := site.Data.taxonomy.parents }}
-{{ $assignments := site.Data.article_taxonomy.articles }}
 <section class="container section taxonomy-page topics-directory">
   <header class="section-head">
     <span class="kicker">مكتبة المعرفة</span>
@@ -88,8 +87,7 @@
         {{ $parent := . }}
         {{ $parentCount := 0 }}
         {{ range site.RegularPages }}
-          {{ $assignment := index $assignments .File.Path }}
-          {{ if and $assignment (eq $assignment.parent $parent.slug) }}
+          {{ if in .Params.categories $parent.slug }}
             {{ $parentCount = add $parentCount 1 }}
           {{ end }}
         {{ end }}
