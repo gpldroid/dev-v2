@@ -267,7 +267,8 @@ def main() -> int:
             continue
         path = ROOT / "content" / section / f"{today}-{lesson['slug']}.md"
         if path.exists():
-            raise RuntimeError(f"المسار موجود مسبقاً: {path}")
+            print(f"Skipping existing article path: {path}", file=sys.stderr)
+            continue
         try:
             body = generate_body_with_retries(plan, lesson, i, inventory, titles)
         except Exception as exc:
@@ -290,7 +291,8 @@ def main() -> int:
         ]
         content = "\n".join(front) + body
         if len(content) < 5000:
-            raise RuntimeError("المقال النهائي أقصر من الحد الأدنى")
+            print("Skipping short generated article: " + lesson["title"], file=sys.stderr)
+            continue
         generated.append((path, content))
         seen_titles.add(normalize_title(lesson["title"]))
     if not generated:
