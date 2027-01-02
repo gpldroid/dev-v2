@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ warnf "TOPIC-TEMPLATE-EXEC page=%q type=%q kind=%q file=%q" .RelPermalink .Type .Kind .File.Path }}
 {{ $parents := site.Data.taxonomy.parents }}
 {{ $assignments := site.Data.article_taxonomy.articles }}
 <section class="container section taxonomy-page topics-directory">
@@ -22,7 +23,9 @@
   {{ if .Params.taxonomy_child }}
     {{ $matched := slice }}
     {{ range site.RegularPages }}
-      {{ if and (in .Params.categories $.Params.taxonomy_parent) (in .Params.tags $.Params.taxonomy_child) }}
+      {{ if strings.Contains .File.Path "blogger-speed-optimization" }}{{ warnf "TOPIC-LOOKUP blogger file_path=%q section=%q type=%q assignment=%#v params_categories=%#v params_tags=%#v" .File.Path .Section .Type (index $assignments .File.Path) .Params.categories .Params.tags }}{{ end }}
+      {{ $assignment := index $assignments .File.Path }}
+      {{ if and $assignment (eq (index $assignment "parent") $.Params.taxonomy_parent) (eq (index $assignment "child") $.Params.taxonomy_child) }}
         {{ $matched = $matched | append . }}
       {{ end }}
     {{ end }}
@@ -40,7 +43,8 @@
   {{ else if .Params.taxonomy_parent }}
     {{ $parentPages := slice }}
     {{ range site.RegularPages }}
-      {{ if in .Params.categories $.Params.taxonomy_parent }}
+      {{ $assignment := index $assignments .File.Path }}
+      {{ if and $assignment (eq (index $assignment "parent") $.Params.taxonomy_parent) }}
         {{ $parentPages = $parentPages | append . }}
       {{ end }}
     {{ end }}
@@ -54,7 +58,8 @@
               {{ $child := . }}
               {{ $count := 0 }}
               {{ range $parentPages }}
-                {{ if and (in .Params.categories $parent.slug) (in .Params.tags $child.slug) }}
+                {{ $assignment := index $assignments .File.Path }}
+                {{ if and $assignment (eq (index $assignment "parent") $parent.slug) (eq (index $assignment "child") $child.slug) }}
                   {{ $count = add $count 1 }}
                 {{ end }}
               {{ end }}
@@ -88,7 +93,8 @@
         {{ $parent := . }}
         {{ $parentCount := 0 }}
         {{ range site.RegularPages }}
-          {{ if in .Params.categories $parent.slug }}
+          {{ $assignment := index $assignments .File.Path }}
+          {{ if and $assignment (eq (index $assignment "parent") $parent.slug) }}
             {{ $parentCount = add $parentCount 1 }}
           {{ end }}
         {{ end }}
@@ -106,7 +112,8 @@
               {{ $child := . }}
               {{ $count := 0 }}
               {{ range site.RegularPages }}
-                {{ if and (in .Params.categories $parent.slug) (in .Params.tags $child.slug) }}
+                {{ $assignment := index $assignments .File.Path }}
+                {{ if and $assignment (eq (index $assignment "parent") $parent.slug) (eq (index $assignment "child") $child.slug) }}
                   {{ $count = add $count 1 }}
                 {{ end }}
               {{ end }}
