@@ -22,7 +22,7 @@
   {{ if .Params.taxonomy_child }}
     {{ $matched := slice }}
     {{ range site.RegularPages }}
-      {{ $assignment := index $assignments (printf "%s/%s.md" .Section .File.ContentBaseName) }}
+      {{ $assignment := index $assignments (.File.Path) }}
       {{ if and $assignment (eq $assignment.parent $.Params.taxonomy_parent) (eq $assignment.child $.Params.taxonomy_child) }}
         {{ $matched = $matched | append . }}
       {{ end }}
@@ -41,7 +41,7 @@
   {{ else if .Params.taxonomy_parent }}
     {{ $parentPages := slice }}
     {{ range site.RegularPages }}
-      {{ $assignment := index $assignments (printf "%s/%s.md" .Section .File.ContentBaseName) }}
+      {{ $assignment := index $assignments (.File.Path) }}
       {{ if and $assignment (eq $assignment.parent $.Params.taxonomy_parent) }}
         {{ $parentPages = $parentPages | append . }}
       {{ end }}
@@ -56,7 +56,7 @@
               {{ $child := . }}
               {{ $count := 0 }}
               {{ range $parentPages }}
-                {{ $assignment := index $assignments (printf "%s/%s.md" .Section .File.ContentBaseName) }}
+                {{ $assignment := index $assignments (.File.Path) }}
                 {{ if and $assignment (eq $assignment.parent $parent.slug) (eq $assignment.child $child.slug) }}
                   {{ $count = add $count 1 }}
                 {{ end }}
@@ -91,7 +91,7 @@
         {{ $parent := . }}
         {{ $parentCount := 0 }}
         {{ range site.RegularPages }}
-          {{ $assignment := index $assignments (printf "%s/%s.md" .Section .File.ContentBaseName) }}
+          {{ $assignment := index $assignments (.File.Path) }}
           {{ if and $assignment (eq $assignment.parent $parent.slug) }}
             {{ $parentCount = add $parentCount 1 }}
           {{ end }}
