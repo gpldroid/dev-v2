@@ -2,7 +2,7 @@ name: Hugo build and GitHub Pages deployment
 
 on:
   push:
-    branches: ["main", "refactor/**", "feature/**", "fix/**", "perf/**", "quality/**", "taxonomy/**", "quality-improvements", "prompt-encyclopedia-batch-01"]
+    branches: ["main", "feat/**", "refactor/**", "feature/**", "fix/**", "perf/**", "quality/**", "taxonomy/**", "quality-improvements", "prompt-encyclopedia-batch-01"]
   pull_request:
     branches: ["main"]
     types: [opened, synchronize, reopened, ready_for_review]
