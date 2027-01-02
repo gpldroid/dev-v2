@@ -110,7 +110,8 @@
               {{ $child := . }}
               {{ $count := 0 }}
               {{ range site.RegularPages }}
-                {{ if and (in .Params.categories $parent.slug) (in .Params.tags $child.slug) }}
+                {{ $assignment := index $assignments (.File.Path) }}
+                {{ if and $assignment (eq $assignment.parent $parent.slug) (eq $assignment.child $child.slug) }}
                   {{ $count = add $count 1 }}
                 {{ end }}
               {{ end }}
